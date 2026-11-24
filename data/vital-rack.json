@@ -72,19 +72,19 @@
    "channel_id": "UCle9AaDvd89jq8qWT1QiWkw"
   }
  ],
- "set": "2026-11-23T12:17Z",
+ "set": "2026-11-24T12:18Z",
  "covered": {
   "derek-sarno": {
    "long": [
     [
      "2026-05-13T01:51:37Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2023-12-17T13:50:49Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -92,13 +92,13 @@
    "long": [
     [
      "2026-01-21T17:01:34Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2024-06-25T17:41:47Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -106,13 +106,13 @@
    "long": [
     [
      "2026-06-21T13:12:12Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2023-11-17T18:22:08Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -120,13 +120,13 @@
    "long": [
     [
      "2025-05-17T16:11:03Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-07-29T21:55:18Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -134,13 +134,13 @@
    "long": [
     [
      "2024-05-03T15:53:16Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T17:51:42Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -148,13 +148,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-03-27T16:41:33Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -162,13 +162,13 @@
    "long": [
     [
      "2026-06-10T16:00:02Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2025-03-17T14:24:38Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -176,13 +176,13 @@
    "long": [
     [
      "2026-08-08T14:00:06Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-07T13:15:29Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -190,13 +190,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-08-28T18:16:47Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -204,13 +204,13 @@
    "long": [
     [
      "2026-03-29T16:00:59Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2026-04-02T16:01:06Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   },
@@ -218,13 +218,13 @@
    "long": [
     [
      "2026-06-17T16:06:03Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ],
    "short": [
     [
      "2025-11-15T01:00:09Z",
-     "2026-11-23T12:17:53Z"
+     "2026-11-24T12:18:33Z"
     ]
    ]
   }
@@ -279,16 +279,6 @@
    "state": "screen",
    "runs": 1334,
    "channel": "Derek Sarno"
-  },
-  {
-   "id": "GI4JojpYW_0",
-   "source": "rainbow-plant-life",
-   "form": "long",
-   "title": "The Cheap and Easy Soup you’ll make all winter long",
-   "published": "2026-10-24T15:00:23Z",
-   "state": "screen",
-   "runs": 425,
-   "channel": "Rainbow Plant Life"
   },
   {
    "id": "ZExywL1h6w8",
@@ -371,16 +361,6 @@
    "channel": "Andrew Bernard | The Nard Dog Cooks"
   },
   {
-   "id": "1mz94SwI0TQ",
-   "source": "sarahs-vegan-kitchen",
-   "form": "long",
-   "title": "Soup & bread season is finally here 🍂",
-   "published": "2026-10-24T13:54:41Z",
-   "state": "screen",
-   "runs": 1670,
-   "channel": "Sarah's Vegan Kitchen"
-  },
-  {
    "id": "Ut_EQZNJiZc",
    "source": "sarahs-vegan-kitchen",
    "form": "long",
@@ -431,24 +411,14 @@
    "channel": "Sarah's Vegan Kitchen"
   },
   {
-   "id": "zhYLGxpUnPY",
-   "source": "ahmad-noori",
-   "form": "long",
-   "title": "3 Cozy Vegan Soups You'll Want on Repeat",
-   "published": "2026-10-24T16:30:09Z",
+   "id": "o_xIveIh6IY",
+   "source": "sarahs-vegan-kitchen",
+   "form": "short",
+   "title": "The best (and easiest) last minute vegan gravy",
+   "published": "2026-11-23T18:37:54Z",
    "state": "screen",
-   "runs": 86,
-   "channel": "Ahmad Noori"
-  },
-  {
-   "id": "p3JnUY9kiN4",
-   "source": "ahmad-noori",
-   "form": "long",
-   "title": "3 Crispy Vegan Snacks You Need to Try",
-   "published": "2026-10-25T01:30:34Z",
-   "state": "screen",
-   "runs": 84,
-   "channel": "Ahmad Noori"
+   "runs": 23,
+   "channel": "Sarah's Vegan Kitchen"
   },
   {
    "id": "y5Ba6WMH9bU",
@@ -671,16 +641,6 @@
    "channel": "VeganProteins"
   },
   {
-   "id": "olKg1tKadHk",
-   "source": "pb-with-j",
-   "form": "long",
-   "title": "Avocado Banana Brownies? Somehow, They’re Delicious",
-   "published": "2026-10-24T14:00:07Z",
-   "state": "screen",
-   "runs": 572,
-   "channel": "PB with J"
-  },
-  {
    "id": "L9n4shonC6U",
    "source": "pb-with-j",
    "form": "long",
@@ -836,6 +796,16 @@
    "form": "short",
    "title": "Red lentil stew ! #recipe",
    "published": "2026-11-11T15:49:53Z",
+   "state": "screen",
+   "runs": 42,
+   "channel": "Carleigh Bodrug"
+  },
+  {
+   "id": "4x8sH8_zqzc",
+   "source": "carleigh-bodrug",
+   "form": "short",
+   "title": "Caramelized onion scalloped potatoes #recipe",
+   "published": "2026-11-23T15:20:17Z",
    "state": "screen",
    "runs": 42,
    "channel": "Carleigh Bodrug"
