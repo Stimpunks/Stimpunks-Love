@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-11-23T12:16Z",
+  "set": "2026-11-24T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "love",
@@ -439,27 +439,37 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "William's music under Community Constructionism",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/54d623a4d80e0dbefd6ff4399632bd09d4f30051",
-          "date": "2026-11-21T07:34:13Z",
-          "sha": "54d623a",
+          "title": "Music Book: contents list, Find a song, and a now-playing strip",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/fff7c474fba9a672d5df0d3c1fd235d22100bf59",
+          "date": "2026-11-24T07:49:14Z",
+          "sha": "fff7c47",
           "by": [
-            "ryanboren",
+            "AutisticRealms",
             "Claude Opus 5.5"
           ]
         },
         {
-          "title": "Community Constructionism on the front page",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/053ed5f06da09dd9ea7d23adac8050689e1a951c",
-          "date": "2026-11-20T15:01:16Z",
-          "sha": "053ed5f",
+          "title": "Choose any song in Helen's playlists, slimmer record shelves, one pla…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/95004ca9f573cc68fa547082168660c694d9aba5",
+          "date": "2026-11-24T07:17:03Z",
+          "sha": "95004ca",
           "by": [
-            "ryanboren",
+            "AutisticRealms",
+            "Claude Opus 5.5"
+          ]
+        },
+        {
+          "title": "Every Music Book playlist is a bar to play and host, and the yurt map…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/7906d8bcc8b2eeee9cbb2f96e63d1901762f4cb8",
+          "date": "2026-11-24T06:59:31Z",
+          "sha": "7906d8b",
+          "by": [
+            "AutisticRealms",
             "Claude Opus 5.5"
           ]
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     },
     {
       "id": "garden",
@@ -528,7 +538,7 @@
           "anon": true
         }
       ],
-      "read": "2026-11-23T12:16Z"
+      "read": "2026-11-24T12:16Z"
     }
   ]
 }
