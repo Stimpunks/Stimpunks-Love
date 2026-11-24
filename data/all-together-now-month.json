@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-23T12:26Z",
+ "set": "2026-11-24T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-23T12:26:58Z"
+     "2026-11-24T12:25:40Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-23T12:26:58Z"
+     "2026-11-24T12:25:40Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "h7H_4cvs7ew",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "How to Start Farming",
-   "published": "2026-10-24T17:48:02Z",
-   "state": "screen",
-   "runs": 296,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "aJe-_8nDBJ0",
    "source": "farming-while-beige",
@@ -585,6 +575,16 @@
    "published": "2026-11-23T12:01:10Z",
    "state": "screen",
    "runs": 125,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "nOZ9hr8ue5o",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "We have tallow soaps at long last!",
+   "published": "2026-11-23T22:08:51Z",
+   "state": "screen",
+   "runs": 134,
    "channel": "Farming While Beige"
   }
  ]
