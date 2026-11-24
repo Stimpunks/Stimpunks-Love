@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-11-23T12:20Z",
+ "set": "2026-11-24T12:20Z",
  "log": [
   {
    "id": "kmnApfAmoj0",
@@ -213,6 +213,16 @@
    "channel": "AI LABS"
   },
   {
+   "id": "eFog2ttK95g",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "How To Make Claude Motion Graphics Better Than 90% Of People",
+   "published": "2026-11-23T16:45:10Z",
+   "state": "screen",
+   "runs": 654,
+   "channel": "AI LABS"
+  },
+  {
    "id": "AtjFk9f44HE",
    "source": "matt-wolfe",
    "form": "long",
@@ -310,16 +320,6 @@
    "published": "2026-11-20T19:00:16Z",
    "state": "screen",
    "runs": 1980,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "u3WV4nf8Jdo",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Open-Source AI Models Caught Up! (Kimi K3.1 Pro)",
-   "published": "2026-10-24T18:44:59Z",
-   "state": "screen",
-   "runs": 80,
    "channel": "Matt Wolfe"
   },
   {
@@ -613,14 +613,14 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "qDYe2eTl_D4",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Black October Isn't Just A PHP Bug. Attackers Want Your AI Keys.",
-   "published": "2026-10-24T15:00:26Z",
+   "id": "u1ozwejEwBo",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Believe it or not, this ISN’T AI",
+   "published": "2026-11-23T21:09:34Z",
    "state": "screen",
-   "runs": 1546,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 71,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "RvnQZQAHUDc",
@@ -793,13 +793,13 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "Dpr4GqZEc5o",
+   "id": "y0WVOisJ6Js",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "AI agents = messy roommates",
-   "published": "2026-10-25T03:00:09Z",
+   "form": "long",
+   "title": "GPT-6.2 Astra got brutal reviews. Gemini 4 Neon got raves. Here's why both are right.",
+   "published": "2026-11-23T15:00:17Z",
    "state": "screen",
-   "runs": 30,
+   "runs": 1348,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -1203,6 +1203,16 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "l1PlTcVGqok",
+   "source": "theo",
+   "form": "short",
+   "title": "Fable 5.2 Is More Capable But Not \"Better\"",
+   "published": "2026-11-23T19:00:15Z",
+   "state": "screen",
+   "runs": 29,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "9WTqqWBPCsk",
    "source": "paul-j-lipsky",
    "form": "long",
@@ -1383,6 +1393,16 @@
    "channel": "Paul J Lipsky"
   },
   {
+   "id": "VJOG2tis9eE",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "Fable 5.2 vs Opus 5.5 with Creative Work (Higgsfield MCP)",
+   "published": "2026-11-23T16:00:20Z",
+   "state": "screen",
+   "runs": 1187,
+   "channel": "Paul J Lipsky"
+  },
+  {
    "id": "QBClwotyT3Y",
    "source": "austin-marchese",
    "form": "long",
@@ -1460,6 +1480,16 @@
    "published": "2026-11-21T14:45:00Z",
    "state": "screen",
    "runs": 1004,
+   "channel": "Austin Marchese"
+  },
+  {
+   "id": "7697mRwbgk0",
+   "source": "austin-marchese",
+   "form": "long",
+   "title": "Claude Duet vs Grok Bot: Which Should You ACTUALLY Use?",
+   "published": "2026-11-23T14:45:32Z",
+   "state": "screen",
+   "runs": 1020,
    "channel": "Austin Marchese"
   },
   {
@@ -1600,6 +1630,16 @@
    "published": "2026-11-20T21:16:27Z",
    "state": "screen",
    "runs": 66,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "yg6KRjokjaE",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "With Claude Code... I edit my videos BEFORE I film them.",
+   "published": "2026-11-23T17:51:25Z",
+   "state": "screen",
+   "runs": 139,
    "channel": "Riley Brown"
   },
   {
@@ -1746,7 +1786,7 @@
    "id": "Xt_pAY0Mg4Q",
    "source": "nate-herk",
    "form": "long",
-   "title": "What Anthropic's $900 Billion Bet Means for You",
+   "title": "Anthropic's IPO Clearly Explained in 7 Minutes",
    "published": "2026-11-21T14:08:25Z",
    "state": "screen",
    "runs": 429,
@@ -1780,6 +1820,26 @@
    "published": "2026-11-23T01:52:25Z",
    "state": "screen",
    "runs": 834,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "TqsT28sRag8",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "I Paid Claude $1 vs $1,000 to Build a Video Game",
+   "published": "2026-11-23T13:55:10Z",
+   "state": "screen",
+   "runs": 513,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "RFfaZMSWG6w",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "Jensen is back",
+   "published": "2026-11-23T20:14:44Z",
+   "state": "screen",
+   "runs": 420,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2083,6 +2143,16 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
+   "id": "QTJIj5Zb-Cc",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "$1 vs $1,000 Video Game",
+   "published": "2026-11-23T17:41:14Z",
+   "state": "screen",
+   "runs": 72,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
    "id": "NzVuLc_mc5Y",
    "source": "chase-ai",
    "form": "long",
@@ -2373,6 +2443,16 @@
    "channel": "Greg Isenberg"
   },
   {
+   "id": "TXzJ4pGW59o",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Robots are the new apps (and you’re early)",
+   "published": "2026-11-23T18:45:05Z",
+   "state": "screen",
+   "runs": 2947,
+   "channel": "Greg Isenberg"
+  },
+  {
    "id": "35sh2FkQn-k",
    "source": "greg-isenberg",
    "form": "short",
@@ -2390,6 +2470,16 @@
    "published": "2026-11-22T18:12:28Z",
    "state": "screen",
    "runs": 36,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "RV9JbYtfCOo",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "$1.1B robotics founder: millions of robots will exist in 10 years",
+   "published": "2026-11-24T04:43:29Z",
+   "state": "screen",
+   "runs": 59,
    "channel": "Greg Isenberg"
   },
   {
@@ -2583,6 +2673,16 @@
    "channel": "Jay E | RoboNuggets"
   },
   {
+   "id": "IMSYKloMFrE",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
+   "published": "2026-11-23T23:02:47Z",
+   "state": "screen",
+   "runs": 994,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
    "id": "L-YeJqL73-I",
    "source": "robonuggets",
    "form": "short",
@@ -2698,13 +2798,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2712,13 +2812,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2726,13 +2826,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2740,13 +2840,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2754,13 +2854,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2768,13 +2868,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2782,13 +2882,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2796,13 +2896,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2810,13 +2910,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2824,13 +2924,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2838,13 +2938,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2852,13 +2952,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2866,13 +2966,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   },
@@ -2880,13 +2980,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-11-23T12:20:23Z"
+     "2026-11-24T12:20:38Z"
     ]
    ]
   }
