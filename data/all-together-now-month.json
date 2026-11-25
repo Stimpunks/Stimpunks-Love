@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-24T12:25Z",
+ "set": "2026-11-25T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-24T12:25:40Z"
+     "2026-11-25T12:25:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-24T12:25:40Z"
+     "2026-11-25T12:25:09Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "aJe-_8nDBJ0",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "First Generation Farming!",
-   "published": "2026-10-25T18:27:15Z",
-   "state": "screen",
-   "runs": 456,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "2OOmSgbDYa8",
    "source": "farming-while-beige",
@@ -115,26 +105,6 @@
    "published": "2026-11-21T14:53:03Z",
    "state": "screen",
    "runs": 407,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "tT8-O_tgpes",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Scary soup with you know who",
-   "published": "2026-10-25T13:22:43Z",
-   "state": "screen",
-   "runs": 122,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "h_xGSRtQpxk",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "No matter how insignificant it seems… keep going. One day you’ll wake up 100X bigger :-)",
-   "published": "2026-10-26T11:33:29Z",
-   "state": "screen",
-   "runs": 62,
    "channel": "Farming While Beige"
   },
   {
@@ -585,6 +555,16 @@
    "published": "2026-11-23T22:08:51Z",
    "state": "screen",
    "runs": 134,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "mRnpvXR2iZ4",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "You’re being scammed by yolk color",
+   "published": "2026-11-24T23:41:02Z",
+   "state": "screen",
+   "runs": 42,
    "channel": "Farming While Beige"
   }
  ]
