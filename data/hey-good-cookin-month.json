@@ -452,6 +452,16 @@
    "channel": "America's Test Kitchen"
   },
   {
+   "id": "GPKYI2yXN4g",
+   "source": "americas-test-kitchen",
+   "form": "short",
+   "title": "The Thanksgiving Turkey You Can Make Days Ahead",
+   "published": "2026-11-24T18:59:46Z",
+   "state": "screen",
+   "runs": 90,
+   "channel": "America's Test Kitchen"
+  },
+  {
    "id": "LFYTDmT-y74",
    "source": "alton-brown",
    "form": "long",
@@ -679,26 +689,6 @@
    "published": "2026-11-23T21:00:21Z",
    "state": "screen",
    "runs": 1266,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "4CyPrCd451M",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Tomorrow You will thank Today You for making these perfect Spinach Egg Bites #breakfast #eggs",
-   "published": "2026-10-25T13:00:37Z",
-   "state": "screen",
-   "runs": 25,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "2fJ0PrLLpnA",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Here’s how to make lomo saltado at home #peruvian #cooking",
-   "published": "2026-10-25T20:00:30Z",
-   "state": "screen",
-   "runs": 28,
    "channel": "NYT Cooking"
   },
   {
@@ -947,6 +937,46 @@
    "form": "short",
    "title": "We challenged Andy Baraghani to host a Thanksgiving dinner in NYC on a $100 budget, with a few rules",
    "published": "2026-11-20T12:39:05Z",
+   "state": "screen",
+   "runs": 33,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "EeQvg0JPGls",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Amy Poehler and Geraldine Viswanathan, stars of the new show “Dig, take on the Pizza Interview",
+   "published": "2026-11-24T14:57:19Z",
+   "state": "screen",
+   "runs": 35,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "uv_G1fuN7LU",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "What dishes do you think Amy Poehler and Geraldine Viswanathan would be? #pizzainterview #nytcooking",
+   "published": "2026-11-24T15:05:24Z",
+   "state": "screen",
+   "runs": 40,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "zpp-Nf56D84",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Can someone please help Amy Poehler’s sourdough starter come back to life? #pizzainterview",
+   "published": "2026-11-24T15:15:19Z",
+   "state": "screen",
+   "runs": 42,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "c6aBU_5TFgo",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Amy Poehler and Geraldine Viswanathan stopped by our kitchen studio to make pizza #nytcooking",
+   "published": "2026-11-24T15:21:23Z",
    "state": "screen",
    "runs": 33,
    "channel": "NYT Cooking"
@@ -1252,6 +1282,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "OihJeG1vv70",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Garlicmaxing 101 - put it in early and it sweet, later and it’s super pungent.",
+   "published": "2026-11-25T09:57:36Z",
+   "state": "screen",
+   "runs": 38,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "32PovtjVQnw",
    "source": "back-of-house",
    "form": "long",
@@ -1452,24 +1492,14 @@
    "channel": "The Pasta Queen"
   },
   {
-   "id": "XGFjqdNigzo",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Insane Wok Skills! Fried Rice and Pork Bowls at a Packed Japanese Diner",
-   "published": "2026-10-25T22:00:26Z",
+   "id": "eleOVKFtWW4",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "My HOLIDAY Cake ♥️",
+   "published": "2026-11-24T20:53:24Z",
    "state": "screen",
-   "runs": 1413,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "2WhRwvu0XIM",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "27-Year-Old Onigiri Vendor Crosses the Sea to Ehime — Devoted Fans Form a Huge Line",
-   "published": "2026-10-26T00:00:35Z",
-   "state": "screen",
-   "runs": 3478,
-   "channel": "Japanese Food Noodles"
+   "runs": 74,
+   "channel": "The Pasta Queen"
   },
   {
    "id": "cEi7GnUCmJM",
@@ -1962,6 +1992,16 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "crZjZ1AkhHk",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Just $1 Okonomiyaki! A 30-Year Skewer Master Runs This Japanese Grill Alone",
+   "published": "2026-11-24T22:00:20Z",
+   "state": "screen",
+   "runs": 2014,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "YX6TOLZn4d0",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -2092,13 +2132,13 @@
    "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "Z615j1SdUT4",
+   "id": "0mnsHMvi7Cg",
    "source": "japanese-food-craftsman",
-   "form": "short",
-   "title": "【幼稚園】5歳で薪割り・火おこし・料理まで！？サバイバル力が凄い！",
-   "published": "2026-10-26T09:15:34Z",
+   "form": "long",
+   "title": "Homemade Ramen and INCREDIBLE Tsukune at a Tiny Japanese Yatai!",
+   "published": "2026-11-25T09:50:29Z",
    "state": "screen",
-   "runs": 16,
+   "runs": 983,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2219,6 +2259,16 @@
    "published": "2026-11-19T11:00:13Z",
    "state": "screen",
    "runs": 33,
+   "channel": "Japanese Food Craftsman"
+  },
+  {
+   "id": "3ZdRmPjTze0",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "In rural Japan, the village blacksmith didn’t just make knives.",
+   "published": "2026-11-25T02:13:30Z",
+   "state": "screen",
+   "runs": 21,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2352,13 +2402,13 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "GLfkOmqKQ60",
+   "id": "wcyyhN_KIkU",
    "source": "bon-appetit",
-   "form": "short",
-   "title": "The Japanese Secret to More Flavorful Fish",
-   "published": "2026-10-25T16:00:05Z",
+   "form": "long",
+   "title": "Testing Every Secret Ingredient You Can Add to Scrambled Eggs | Bon Appétit",
+   "published": "2026-11-24T17:00:03Z",
    "state": "screen",
-   "runs": 52,
+   "runs": 1068,
    "channel": "Bon Appétit"
   },
   {
@@ -2529,6 +2579,16 @@
    "published": "2026-11-23T16:30:03Z",
    "state": "screen",
    "runs": 55,
+   "channel": "Bon Appétit"
+  },
+  {
+   "id": "3ko2ODN8QK8",
+   "source": "bon-appetit",
+   "form": "short",
+   "title": "Why This Chef Puts Peaches in a BLT",
+   "published": "2026-11-24T16:30:03Z",
+   "state": "screen",
+   "runs": 64,
    "channel": "Bon Appétit"
   },
   {
@@ -2892,16 +2952,6 @@
    "channel": "Eater"
   },
   {
-   "id": "iJO3qw5lx-M",
-   "source": "eater",
-   "form": "short",
-   "title": "How to make the ultimate sourdough focaccia barese #focaccia #sourdoughbaking #homemade",
-   "published": "2026-10-25T13:00:03Z",
-   "state": "screen",
-   "runs": 84,
-   "channel": "Eater"
-  },
-  {
    "id": "ACDzOs4rvds",
    "source": "eater",
    "form": "short",
@@ -2979,6 +3029,16 @@
    "published": "2026-11-20T15:00:26Z",
    "state": "screen",
    "runs": 72,
+   "channel": "Eater"
+  },
+  {
+   "id": "LNtIAUAcXyI",
+   "source": "eater",
+   "form": "short",
+   "title": "William H. Macy’s Thanksgiving stuffing rant is legendary #shorts #thanksgiving",
+   "published": "2026-11-24T15:00:28Z",
+   "state": "screen",
+   "runs": 28,
    "channel": "Eater"
   },
   {
@@ -3119,6 +3179,16 @@
    "published": "2026-11-20T23:22:58Z",
    "state": "screen",
    "runs": 2745,
+   "channel": "Strictly Dumpling"
+  },
+  {
+   "id": "eDlKxLV1RS0",
+   "source": "strictly-dumpling",
+   "form": "long",
+   "title": "Unlimited KING CRAB & LOBSTER at a 3 MICHELIN STAR Chef’s Brunch Buffet in Morocco!",
+   "published": "2026-11-24T16:14:29Z",
+   "state": "screen",
+   "runs": 1437,
    "channel": "Strictly Dumpling"
   },
   {
@@ -3410,6 +3480,16 @@
    "state": "screen",
    "runs": 61,
    "channel": "JOLLY"
+  },
+  {
+   "id": "7gPT8o3N-LE",
+   "source": "jolly",
+   "form": "short",
+   "title": "Brits can't comprehend Real Texan Thanksgiving Feast!",
+   "published": "2026-11-24T23:45:19Z",
+   "state": "screen",
+   "runs": 74,
+   "channel": "JOLLY"
   }
  ],
  "covered": {
@@ -3417,13 +3497,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3431,13 +3511,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3445,13 +3525,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3459,13 +3539,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3473,13 +3553,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3487,13 +3567,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3501,13 +3581,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3515,13 +3595,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3529,13 +3609,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3543,13 +3623,13 @@
    "long": [
     [
      "2026-09-25T22:00:24Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3557,13 +3637,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3571,13 +3651,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3585,13 +3665,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3599,13 +3679,13 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-03T10:23:40Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3613,13 +3693,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3627,13 +3707,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3641,13 +3721,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3655,13 +3735,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3669,13 +3749,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3683,13 +3763,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3697,13 +3777,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3711,13 +3791,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3725,13 +3805,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   },
@@ -3739,16 +3819,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-11-24T12:21:46Z"
+     "2026-11-25T12:21:43Z"
     ]
    ]
   }
  },
- "set": "2026-11-24T12:21Z"
+ "set": "2026-11-25T12:21Z"
 }
