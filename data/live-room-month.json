@@ -23,36 +23,6 @@
  ],
  "log": [
   {
-   "id": "JkabSEpqmxw",
-   "source": "acl",
-   "form": "long",
-   "title": "SIENNA SPIRO - Backstage | Austin City Limits TV",
-   "published": "2026-10-26T16:01:40Z",
-   "state": "screen",
-   "runs": 1171,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "1qKZ6tihPh4",
-   "source": "acl",
-   "form": "long",
-   "title": "Ari Lennox - Soft Girl Era | Live on Austin City Limits TV",
-   "published": "2026-10-26T20:47:39Z",
-   "state": "screen",
-   "runs": 145,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "lDypDqH4FYU",
-   "source": "acl",
-   "form": "long",
-   "title": "Ari Lennox - Under the Moon | Live on Austin City Limits TV",
-   "published": "2026-10-26T20:48:06Z",
-   "state": "screen",
-   "runs": 222,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "TVjZ77uDcYs",
    "source": "acl",
    "form": "long",
@@ -233,6 +203,16 @@
    "channel": "Austin City Limits"
   },
   {
+   "id": "seLFaFMPe4Q",
+   "source": "acl",
+   "form": "long",
+   "title": "Backstage - Sebastián Yatra | Austin City Limits TV",
+   "published": "2026-11-25T19:37:38Z",
+   "state": "screen",
+   "runs": 1016,
+   "channel": "Austin City Limits"
+  },
+  {
    "id": "iW5mJxC58ng",
    "source": "acl",
    "form": "short",
@@ -341,56 +321,6 @@
    "state": "screen",
    "runs": 30,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "4QR09jzaQ1o",
-   "source": "kexp",
-   "form": "long",
-   "title": "Wildwood Sessions - Full Performance (Live on KEXP)",
-   "published": "2026-10-26T15:00:05Z",
-   "state": "screen",
-   "runs": 1961,
-   "channel": "KEXP"
-  },
-  {
-   "id": "6JNs-PwQ8ws",
-   "source": "kexp",
-   "form": "long",
-   "title": "motifs - summersad (Live on KEXP)",
-   "published": "2026-10-27T11:00:03Z",
-   "state": "screen",
-   "runs": 372,
-   "channel": "KEXP"
-  },
-  {
-   "id": "naZjvpM60Lk",
-   "source": "kexp",
-   "form": "long",
-   "title": "motifs - remember a stranger (Live on KEXP)",
-   "published": "2026-10-27T11:00:05Z",
-   "state": "screen",
-   "runs": 289,
-   "channel": "KEXP"
-  },
-  {
-   "id": "C3SOErvGfAk",
-   "source": "kexp",
-   "form": "long",
-   "title": "motifs - Aug 16 (Live on KEXP)",
-   "published": "2026-10-27T11:00:21Z",
-   "state": "screen",
-   "runs": 223,
-   "channel": "KEXP"
-  },
-  {
-   "id": "d1zWRL72ihk",
-   "source": "kexp",
-   "form": "long",
-   "title": "motifs - hourglass (Live on KEXP)",
-   "published": "2026-10-27T11:00:24Z",
-   "state": "screen",
-   "runs": 274,
-   "channel": "KEXP"
   },
   {
    "id": "RwAum_atcqo",
@@ -1513,16 +1443,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "EtHUxtxgeE0",
-   "source": "kexp",
-   "form": "short",
-   "title": "LAIKA's Wildwood Sessions featuring Portland artists are available on our channel.",
-   "published": "2026-10-26T17:10:24Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "KEXP"
-  },
-  {
    "id": "JLNinD44mgY",
    "source": "kexp",
    "form": "short",
@@ -1938,13 +1858,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ]
   },
@@ -1952,13 +1872,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ]
   },
@@ -1966,16 +1886,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-25T12:28:57Z"
+     "2026-11-26T12:28:03Z"
     ]
    ]
   }
  },
- "set": "2026-11-25T12:28Z"
+ "set": "2026-11-26T12:28Z"
 }
