@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-11-26T12:20Z",
+ "set": "2026-11-27T12:20Z",
  "log": [
   {
    "id": "kmnApfAmoj0",
@@ -320,16 +320,6 @@
    "published": "2026-11-20T19:00:16Z",
    "state": "screen",
    "runs": 1980,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "EUjd_UBApoA",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Crazy Spy Tech You Can Use For Free!",
-   "published": "2026-10-27T16:43:52Z",
-   "state": "screen",
-   "runs": 67,
    "channel": "Matt Wolfe"
   },
   {
@@ -623,14 +613,14 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "NIRFVjttNvA",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Are Your AI Agents Doing Real Work Or Productivity Theater? Here Are 4 Principles I Use.",
-   "published": "2026-10-27T14:00:31Z",
+   "id": "4omPdu3mAEE",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Get Your Uber Eats Via Drone",
+   "published": "2026-11-27T01:01:54Z",
    "state": "screen",
-   "runs": 1130,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 61,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "EAEixlPC6L4",
@@ -903,14 +893,14 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "2obqnM6KXps",
-   "source": "less-bitter",
-   "form": "long",
-   "title": "AI found a new result. Nobody can explain it.",
-   "published": "2026-10-27T20:20:27Z",
+   "id": "IbBWjp-kLis",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Why Gemini 4 feels better than ChatGPT 6.2 #gemini #openai",
+   "published": "2026-11-26T15:00:34Z",
    "state": "screen",
-   "runs": 329,
-   "channel": "Less Bitter"
+   "runs": 50,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
    "id": "E-gnrKYWDQ0",
@@ -1651,16 +1641,6 @@
    "state": "screen",
    "runs": 94,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "BQJRLZ2q_Ns",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "4 Claude Systems That Sell For $3000+ Right Now (With PROOF)",
-   "published": "2026-10-27T15:12:50Z",
-   "state": "screen",
-   "runs": 660,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "DByAR5Su1Yw",
@@ -2703,14 +2683,14 @@
    "channel": "Two Minute Papers"
   },
   {
-   "id": "yMnFHFf43Qg",
-   "source": "robonuggets",
+   "id": "u6UYsl-KEoc",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "Anthropic Just Shipped Claude 2.0 (Master it in 17 minutes)",
-   "published": "2026-10-28T01:48:38Z",
+   "title": "DeepMind’s New AI Just Changed The AI Race",
+   "published": "2026-11-27T08:42:30Z",
    "state": "screen",
-   "runs": 1026,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 478,
+   "channel": "Two Minute Papers"
   },
   {
    "id": "0SFKD0xkdR8",
@@ -2938,13 +2918,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -2952,13 +2932,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -2966,13 +2946,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -2980,13 +2960,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -2994,13 +2974,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3008,13 +2988,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3022,13 +3002,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3036,13 +3016,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3050,13 +3030,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3064,13 +3044,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3078,13 +3058,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3092,13 +3072,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3106,13 +3086,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   },
@@ -3120,13 +3100,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-11-26T12:20:14Z"
+     "2026-11-27T12:20:47Z"
     ]
    ]
   }
