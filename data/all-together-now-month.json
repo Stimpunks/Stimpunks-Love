@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-27T12:24Z",
+ "set": "2026-11-28T12:24Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-27T12:24:36Z"
+     "2026-11-28T12:24:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-27T12:24:36Z"
+     "2026-11-28T12:24:25Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "5mQPp-ZAexU",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "A Day in the Life of a “Farmer”",
-   "published": "2026-10-29T09:57:37Z",
-   "state": "screen",
-   "runs": 280,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "3YvjsjOr96g",
    "source": "farming-while-beige",
@@ -105,16 +95,6 @@
    "published": "2026-11-26T12:17:24Z",
    "state": "screen",
    "runs": 566,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "t_KFlKrffbM",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "We got dogs. And chicken. And problems.",
-   "published": "2026-10-28T23:16:33Z",
-   "state": "screen",
-   "runs": 75,
    "channel": "Farming While Beige"
   },
   {
@@ -545,6 +525,26 @@
    "published": "2026-11-26T20:30:01Z",
    "state": "screen",
    "runs": 93,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "W21Sy1eix_I",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Eggs in the yiddies, tho?",
+   "published": "2026-11-27T17:16:37Z",
+   "state": "screen",
+   "runs": 149,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "jKlnM6424s0",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "The guys that spent 100s of millions of $ to kill a billionaire tax will never give away dividends",
+   "published": "2026-11-27T23:11:08Z",
+   "state": "screen",
+   "runs": 156,
    "channel": "Farming While Beige"
   }
  ]
