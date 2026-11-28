@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-11-27T12:17Z",
+  "set": "2026-11-28T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -12,6 +12,26 @@
       "feed": "https://github.com/Stimpunks/Star-Stuff/commits/main.atom",
       "note": "Every zine, field guide, broadside and working paper on starstuff.earth, and the tools that check each one before it goes up.",
       "items": [
+        {
+          "title": "Regenerate the derived files for edition fourteen, and catch a shallo…",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/db08f3b94b64c8594c22ba30834716f16b44e17c",
+          "date": "2026-11-27T12:44:03Z",
+          "sha": "db08f3b",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
+        {
+          "title": "Glimmer Wire, edition fourteen: a category drawn across something wit…",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/3200f5b5941702224406ae21f846fc24548cb51c",
+          "date": "2026-11-27T12:39:35Z",
+          "sha": "3200f5b",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
         {
           "title": "Regenerate the derived files for edition thirteen, and fix two faults…",
           "url": "https://github.com/Stimpunks/Star-Stuff/commit/dbc298be547d99b500a22ffbf308698ae2e04360",
@@ -51,29 +71,9 @@
             "claude",
             "Claude Opus 5"
           ]
-        },
-        {
-          "title": "Regenerate the derived files for Glimmer Wire edition eleven",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/24a487ce37638963260eb44a5f44dd090cd68588",
-          "date": "2026-11-06T12:51:18Z",
-          "sha": "24a487c",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
-        },
-        {
-          "title": "Glimmer Wire, edition eleven: eight filed, six held, and three papers…",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/b2ac05186125d2507f4c20bab4f2682ec84bbd04",
-          "date": "2026-11-06T12:45:38Z",
-          "sha": "b2ac051",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "love",
@@ -469,7 +469,7 @@
           ]
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     },
     {
       "id": "garden",
@@ -538,7 +538,7 @@
           "anon": true
         }
       ],
-      "read": "2026-11-27T12:17Z"
+      "read": "2026-11-28T12:16Z"
     }
   ]
 }
