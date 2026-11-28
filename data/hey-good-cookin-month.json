@@ -152,16 +152,6 @@
  ],
  "log": [
   {
-   "id": "JPWsv_cVQvE",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "How to Easily Make Poached Eggs (New Orleans Style) | America's Test Kitchen",
-   "published": "2026-10-28T15:59:49Z",
-   "state": "screen",
-   "runs": 428,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "kN2I28FAbsU",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -292,13 +282,13 @@
    "channel": "America's Test Kitchen"
   },
   {
-   "id": "cr5DFnCkbhk",
+   "id": "IuQASA7uKHQ",
    "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "Lumpy Batter Makes Better Pancakes",
-   "published": "2026-10-28T15:59:55Z",
+   "form": "long",
+   "title": "A Cheeseburger-Forward Take on Mac and Cheese | America’s Test Kitchen",
+   "published": "2026-11-27T16:59:51Z",
    "state": "screen",
-   "runs": 52,
+   "runs": 427,
    "channel": "America's Test Kitchen"
   },
   {
@@ -482,6 +472,16 @@
    "channel": "America's Test Kitchen"
   },
   {
+   "id": "bhh26jZ8W14",
+   "source": "americas-test-kitchen",
+   "form": "short",
+   "title": "The Secret Ingredient for Easy-to-Roll Pie Dough",
+   "published": "2026-11-27T18:59:53Z",
+   "state": "screen",
+   "runs": 48,
+   "channel": "America's Test Kitchen"
+  },
+  {
    "id": "LFYTDmT-y74",
    "source": "alton-brown",
    "form": "long",
@@ -530,16 +530,6 @@
    "state": "screen",
    "runs": 1408,
    "channel": "Binging with Babish"
-  },
-  {
-   "id": "BrLTf27eUL0",
-   "source": "epicurious",
-   "form": "long",
-   "title": "Butcher Explains Which Steak to Buy | Ultimate Buying Guide | Epicurious",
-   "published": "2026-10-28T16:00:13Z",
-   "state": "screen",
-   "runs": 1143,
-   "channel": "Epicurious"
   },
   {
    "id": "N6JDgJmiMFM",
@@ -1032,16 +1022,6 @@
    "channel": "Iron Chef Dad"
   },
   {
-   "id": "-F9McxVWKdU",
-   "source": "andy-cooks",
-   "form": "long",
-   "title": "Can I Recreate a Restaurant Dish Without the Recipe?",
-   "published": "2026-10-29T06:10:20Z",
-   "state": "screen",
-   "runs": 1565,
-   "channel": "Andy Cooks"
-  },
-  {
    "id": "cgLmzcmxHpU",
    "source": "andy-cooks",
    "form": "long",
@@ -1312,6 +1292,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "h1ApKSRfvOw",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Bánh Mì Cá Mòi (Sardine)",
+   "published": "2026-11-28T10:12:00Z",
+   "state": "screen",
+   "runs": 32,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "32PovtjVQnw",
    "source": "back-of-house",
    "form": "long",
@@ -1359,16 +1349,6 @@
    "published": "2026-11-12T21:01:45Z",
    "state": "screen",
    "runs": 220,
-   "channel": "The Pasta Queen"
-  },
-  {
-   "id": "N1eD-LMAMBQ",
-   "source": "the-pasta-queen",
-   "form": "short",
-   "title": "Roman-Style Pizza 🍕",
-   "published": "2026-10-28T19:23:20Z",
-   "state": "screen",
-   "runs": 89,
    "channel": "The Pasta Queen"
   },
   {
@@ -1512,24 +1492,14 @@
    "channel": "The Pasta Queen"
   },
   {
-   "id": "OiQoMxJUSQg",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "200 Bowls a Day! Why U.S. Service Members at Iwakuni Love This Tonkotsu Ramen",
-   "published": "2026-10-28T22:00:38Z",
+   "id": "hg-dWi4x5w0",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Our Family Secret Is Finally Out 🤫",
+   "published": "2026-11-27T19:31:20Z",
    "state": "screen",
-   "runs": 2656,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "oKPn1ZD55U0",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Why Workers Rush to This Tokyo Steakhouse for Huge Steaks and Rice",
-   "published": "2026-10-29T00:00:01Z",
-   "state": "screen",
-   "runs": 1882,
-   "channel": "Japanese Food Noodles"
+   "runs": 80,
+   "channel": "The Pasta Queen"
   },
   {
    "id": "AYMFleY6_hg",
@@ -2032,6 +2002,16 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "1jZ3iN825xg",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "24 Hours, 50 Sq Ft! Tokyo’s Tiny Standing Ramen Shop Serves Bowls at Lightning Speed",
+   "published": "2026-11-27T22:00:39Z",
+   "state": "screen",
+   "runs": 1842,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "YX6TOLZn4d0",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -2319,6 +2299,16 @@
    "published": "2026-11-27T10:00:38Z",
    "state": "screen",
    "runs": 39,
+   "channel": "Japanese Food Craftsman"
+  },
+  {
+   "id": "HLdwZN9ZlSg",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "【福岡・長浜】初の２０代女将の誕生。子育てしながら夫婦で屋台を盛り上げる。２人で手掛けるラーメンとつくねが絶品！",
+   "published": "2026-11-28T10:00:24Z",
+   "state": "screen",
+   "runs": 33,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2642,6 +2632,16 @@
    "channel": "Bon Appétit"
   },
   {
+   "id": "hsZTkO-PH7E",
+   "source": "bon-appetit",
+   "form": "short",
+   "title": "Turning Thanksgiving Leftovers Into an Italian Sub",
+   "published": "2026-11-27T17:00:09Z",
+   "state": "screen",
+   "runs": 145,
+   "channel": "Bon Appétit"
+  },
+  {
    "id": "7v9TuvkOX9U",
    "source": "insider-food",
    "form": "long",
@@ -2650,16 +2650,6 @@
    "state": "screen",
    "runs": 776,
    "channel": "Insider Food"
-  },
-  {
-   "id": "PghM3UavVjc",
-   "source": "fallow",
-   "form": "long",
-   "title": "Why 40 Cloves of Garlic Makes Chicken Incredible",
-   "published": "2026-10-28T18:00:08Z",
-   "state": "screen",
-   "runs": 707,
-   "channel": "Fallow"
   },
   {
    "id": "O0np-mY8Fw4",
@@ -2832,6 +2822,16 @@
    "channel": "Fallow"
   },
   {
+   "id": "kaKS8weRL8U",
+   "source": "fallow",
+   "form": "short",
+   "title": "Cooking Potatoes in Seawater",
+   "published": "2026-11-27T16:34:49Z",
+   "state": "screen",
+   "runs": 37,
+   "channel": "Fallow"
+  },
+  {
    "id": "p9ODQpflK5Q",
    "source": "guga",
    "form": "long",
@@ -2869,6 +2869,16 @@
    "published": "2026-11-20T16:15:19Z",
    "state": "screen",
    "runs": 1159,
+   "channel": "Guga"
+  },
+  {
+   "id": "nEoqc20PAKw",
+   "source": "guga",
+   "form": "long",
+   "title": "I Know Steak… But This Cheesesteak Put Me in My PLACE!",
+   "published": "2026-11-27T16:15:25Z",
+   "state": "screen",
+   "runs": 851,
    "channel": "Guga"
   },
   {
@@ -3002,16 +3012,6 @@
    "channel": "Eater"
   },
   {
-   "id": "ACDzOs4rvds",
-   "source": "eater",
-   "form": "short",
-   "title": "Why duck eggs make the best noodles #shorts #noodles",
-   "published": "2026-10-28T13:00:26Z",
-   "state": "screen",
-   "runs": 71,
-   "channel": "Eater"
-  },
-  {
    "id": "WSup9-C9Ik4",
    "source": "eater",
    "form": "short",
@@ -3102,16 +3102,6 @@
    "channel": "Eater"
   },
   {
-   "id": "jLFwDTE2XCg",
-   "source": "munchies",
-   "form": "long",
-   "title": "Pro Skater Ben Kadow's Insane Radicchio Egg Noodles | Obscene Flavor Explosion",
-   "published": "2026-10-28T15:00:35Z",
-   "state": "screen",
-   "runs": 588,
-   "channel": "Munchies"
-  },
-  {
    "id": "TT9kQ58cHLw",
    "source": "munchies",
    "form": "long",
@@ -3179,6 +3169,16 @@
    "published": "2026-11-20T17:15:21Z",
    "state": "screen",
    "runs": 31,
+   "channel": "Joshua Weissman"
+  },
+  {
+   "id": "ry0LWGQBylo",
+   "source": "joshua-weissman",
+   "form": "short",
+   "title": "Worlds Most Famous Buffet",
+   "published": "2026-11-27T15:00:18Z",
+   "state": "screen",
+   "runs": 42,
    "channel": "Joshua Weissman"
   },
   {
@@ -3322,13 +3322,13 @@
    "channel": "JOLLY"
   },
   {
-   "id": "Ke9OsIFaVt8",
+   "id": "yfXUrLRbiyQ",
    "source": "jolly",
-   "form": "short",
-   "title": "British Highschoolers try American Halloween Candy for the first time!",
-   "published": "2026-10-28T18:30:38Z",
+   "form": "long",
+   "title": "48 Hours Eating Only in Singapore's Marina Bay Sands!",
+   "published": "2026-11-28T12:00:20Z",
    "state": "screen",
-   "runs": 70,
+   "runs": 2008,
    "channel": "JOLLY"
   },
   {
@@ -3530,6 +3530,16 @@
    "state": "screen",
    "runs": 74,
    "channel": "JOLLY"
+  },
+  {
+   "id": "s3Cd71jUjnw",
+   "source": "jolly",
+   "form": "short",
+   "title": "We gave Colin Farrell a Special Gift!",
+   "published": "2026-11-27T23:15:33Z",
+   "state": "screen",
+   "runs": 62,
+   "channel": "JOLLY"
   }
  ],
  "covered": {
@@ -3537,13 +3547,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3551,13 +3561,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3565,13 +3575,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3579,13 +3589,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3593,13 +3603,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3607,13 +3617,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3621,13 +3631,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3635,13 +3645,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3649,13 +3659,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3663,13 +3673,13 @@
    "long": [
     [
      "2026-09-25T22:00:24Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3677,13 +3687,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3691,13 +3701,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3705,13 +3715,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3719,13 +3729,13 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-08-03T10:23:40Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3733,13 +3743,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3747,13 +3757,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3761,13 +3771,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3775,13 +3785,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3789,13 +3799,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3803,13 +3813,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3817,13 +3827,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3831,13 +3841,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3845,13 +3855,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   },
@@ -3859,16 +3869,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-11-27T12:21:36Z"
+     "2026-11-28T12:21:19Z"
     ]
    ]
   }
  },
- "set": "2026-11-27T12:21Z"
+ "set": "2026-11-28T12:21Z"
 }
