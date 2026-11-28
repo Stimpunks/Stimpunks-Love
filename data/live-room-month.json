@@ -23,26 +23,6 @@
  ],
  "log": [
   {
-   "id": "TVjZ77uDcYs",
-   "source": "acl",
-   "form": "long",
-   "title": "Ari Lennox - Backstage | Austin City Limits TV",
-   "published": "2026-10-28T15:36:37Z",
-   "state": "screen",
-   "runs": 1008,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "daX4pYcZN5c",
-   "source": "acl",
-   "form": "long",
-   "title": "Miguel - Perderme | Live on Austin City Limits TV",
-   "published": "2026-10-29T10:45:08Z",
-   "state": "screen",
-   "runs": 148,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "WO92yJtFx_c",
    "source": "acl",
    "form": "long",
@@ -213,16 +193,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "iW5mJxC58ng",
-   "source": "acl",
-   "form": "short",
-   "title": "Gracie Abrams - I Love You, I'm Sorry clip | Live on Austin City Limits TV",
-   "published": "2026-10-28T16:12:45Z",
-   "state": "screen",
-   "runs": 57,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "ZTTgp5JIckA",
    "source": "acl",
    "form": "short",
@@ -321,76 +291,6 @@
    "state": "screen",
    "runs": 30,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "419q0kKmd8M",
-   "source": "kexp",
-   "form": "long",
-   "title": "Yellow Fang - Day To Dark (Live on KEXP)",
-   "published": "2026-10-28T13:00:12Z",
-   "state": "screen",
-   "runs": 243,
-   "channel": "KEXP"
-  },
-  {
-   "id": "_EI6dafwR3Q",
-   "source": "kexp",
-   "form": "long",
-   "title": "Yellow Fang - Unreal (Live on KEXP)",
-   "published": "2026-10-28T13:00:31Z",
-   "state": "screen",
-   "runs": 342,
-   "channel": "KEXP"
-  },
-  {
-   "id": "7hAX5Jfc7jk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Yellow Fang - Full Performance (Live on KEXP)",
-   "published": "2026-10-28T15:00:02Z",
-   "state": "screen",
-   "runs": 1660,
-   "channel": "KEXP"
-  },
-  {
-   "id": "vHVPpmSYWbc",
-   "source": "kexp",
-   "form": "long",
-   "title": "Basajan - Nadoman (Live on KEXP)",
-   "published": "2026-10-29T11:00:11Z",
-   "state": "screen",
-   "runs": 261,
-   "channel": "KEXP"
-  },
-  {
-   "id": "nto3RG0_EDo",
-   "source": "kexp",
-   "form": "long",
-   "title": "Basajan - Pileuleuyan / Uleman (Live on KEXP)",
-   "published": "2026-10-29T11:00:13Z",
-   "state": "screen",
-   "runs": 228,
-   "channel": "KEXP"
-  },
-  {
-   "id": "SFeLVXqLLeQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "Basajan - Budak Leutik Bisa Ngapung (Live on KEXP)",
-   "published": "2026-10-29T11:00:19Z",
-   "state": "screen",
-   "runs": 245,
-   "channel": "KEXP"
-  },
-  {
-   "id": "8-FkJpU3JqY",
-   "source": "kexp",
-   "form": "long",
-   "title": "Basajan - Panonpoé (Live on KEXP) (Live on KEXP)",
-   "published": "2026-10-29T11:00:36Z",
-   "state": "screen",
-   "runs": 292,
-   "channel": "KEXP"
   },
   {
    "id": "MJYbHo6VG_c",
@@ -1383,16 +1283,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "-SoSPKOl5a4",
-   "source": "kexp",
-   "form": "short",
-   "title": "Yellow Fang performs \"Athithan\" & more Live on KEXP at AXEAN Festival",
-   "published": "2026-10-28T17:09:37Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "KEXP"
-  },
-  {
    "id": "qQidG4OpvqU",
    "source": "kexp",
    "form": "short",
@@ -1583,16 +1473,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "XhGLbIavVqY",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Peter Bjorn and John: Live on KCRW",
-   "published": "2026-10-28T14:00:32Z",
-   "state": "screen",
-   "runs": 3203,
-   "channel": "KCRW"
-  },
-  {
    "id": "VI64E4wSKLQ",
    "source": "kcrw",
    "form": "long",
@@ -1778,13 +1658,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ]
   },
@@ -1792,13 +1672,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ]
   },
@@ -1806,16 +1686,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-27T12:28:09Z"
+     "2026-11-28T12:27:56Z"
     ]
    ]
   }
  },
- "set": "2026-11-27T12:28Z"
+ "set": "2026-11-28T12:27Z"
 }
