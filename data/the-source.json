@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-11-28T12:16Z",
+  "set": "2026-11-29T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "cavendish",
@@ -154,6 +154,16 @@
       "feed": "https://github.com/Stimpunks/Cavendish-Cards/commits/main.atom",
       "note": "The Cavendish Cards deck and the site that holds it. The repository kept the deck's name.",
       "items": [
+        {
+          "title": "Add /height-of-a-child: the primary classroom, looked at again",
+          "url": "https://github.com/Stimpunks/Cavendish-Cards/commit/6becccaff651d351fccbc601f2a7ed80bafd4edf",
+          "date": "2026-11-29T10:10:23Z",
+          "sha": "6beccca",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.5"
+          ]
+        },
         {
           "title": "Add /third-places: a third place needs a cave",
           "url": "https://github.com/Stimpunks/Cavendish-Cards/commit/6c1d9dc24e9dc639d77ce3d8038ed6e80c136f7e",
@@ -203,19 +213,9 @@
             "ryanboren",
             "Claude Opus 5.5"
           ]
-        },
-        {
-          "title": "One list per section, not one list per bullet",
-          "url": "https://github.com/Stimpunks/Cavendish-Cards/commit/a701e9874c87807ced22a93555e949e944453174",
-          "date": "2026-09-20T14:42:10Z",
-          "sha": "a701e98",
-          "by": [
-            "ryanboren",
-            "Claude Opus 5"
-          ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "love",
@@ -469,7 +469,7 @@
           ]
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     },
     {
       "id": "garden",
@@ -538,7 +538,7 @@
           "anon": true
         }
       ],
-      "read": "2026-11-28T12:16Z"
+      "read": "2026-11-29T12:16Z"
     }
   ]
 }
