@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-28T12:24Z",
+ "set": "2026-11-29T12:23Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-28T12:24:25Z"
+     "2026-11-29T12:23:44Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-28T12:24:25Z"
+     "2026-11-29T12:23:44Z"
     ]
    ]
   }
@@ -95,26 +95,6 @@
    "published": "2026-11-26T12:17:24Z",
    "state": "screen",
    "runs": 566,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "TSbpObnSd-A",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Bruh… do you want some oil and to be alone? 😂",
-   "published": "2026-10-29T13:03:51Z",
-   "state": "screen",
-   "runs": 144,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "4ZUBV0s7mvU",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "My wife put her scary ahh art on clothes at bogwitchandbeige.com and now I feel like I’m in trouble.",
-   "published": "2026-10-29T20:52:11Z",
-   "state": "screen",
-   "runs": 69,
    "channel": "Farming While Beige"
   },
   {
@@ -545,6 +525,26 @@
    "published": "2026-11-27T23:11:08Z",
    "state": "screen",
    "runs": 156,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "4473PrsN7Xw",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Imagine if this dude made his own content",
+   "published": "2026-11-28T18:31:14Z",
+   "state": "screen",
+   "runs": 114,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "LoB5xpUdrrk",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "ICYMI, the Bog Witch’s website is live and has weird sh*t on it",
+   "published": "2026-11-29T03:21:29Z",
+   "state": "screen",
+   "runs": 174,
    "channel": "Farming While Beige"
   }
  ]
