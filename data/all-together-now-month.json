@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-29T12:23Z",
+ "set": "2026-11-30T12:18Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-29T12:23:44Z"
+     "2026-11-30T12:18:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-29T12:23:44Z"
+     "2026-11-30T12:18:47Z"
     ]
    ]
   }
@@ -98,13 +98,23 @@
    "channel": "Farming While Beige"
   },
   {
-   "id": "DhNx54V9ofo",
+   "id": "bQRu69vHf58",
    "source": "farming-while-beige",
-   "form": "short",
-   "title": "Why agricultural collectivism is a terrible idea in our current place and time.",
-   "published": "2026-10-30T22:01:28Z",
+   "form": "long",
+   "title": "How I Met the Bog Witch",
+   "published": "2026-11-29T20:37:16Z",
    "state": "screen",
-   "runs": 179,
+   "runs": 296,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "DIZKn6SMre0",
+   "source": "farming-while-beige",
+   "form": "long",
+   "title": "I Am Asking Michelle Cottrell to Adopt Me",
+   "published": "2026-11-30T03:40:17Z",
+   "state": "screen",
+   "runs": 278,
    "channel": "Farming While Beige"
   },
   {
