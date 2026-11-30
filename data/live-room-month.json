@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "WO92yJtFx_c",
-   "source": "acl",
-   "form": "long",
-   "title": "Ty Myers - Backstage | Austin City Limits TV",
-   "published": "2026-10-30T23:00:07Z",
-   "state": "screen",
-   "runs": 144,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "2cFb4EumJDM",
    "source": "acl",
    "form": "long",
@@ -193,26 +183,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "ZTTgp5JIckA",
-   "source": "acl",
-   "form": "short",
-   "title": "Watch Ty Myers on ACL TV This Weekend",
-   "published": "2026-10-30T17:12:25Z",
-   "state": "screen",
-   "runs": 15,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "Wo-Kaz0UA7U",
-   "source": "acl",
-   "form": "short",
-   "title": "Ty Myers - Backstage clip | Austin City Limits TV",
-   "published": "2026-10-30T23:39:27Z",
-   "state": "screen",
-   "runs": 26,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "3qFPs59URWc",
    "source": "acl",
    "form": "short",
@@ -291,16 +261,6 @@
    "state": "screen",
    "runs": 30,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "egDlxXlgfH8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Russian Circles - Full Performance (Live on KEXP)",
-   "published": "2026-10-30T15:13:27Z",
-   "state": "screen",
-   "runs": 2335,
-   "channel": "KEXP"
   },
   {
    "id": "P-a0yWL-u98",
@@ -1223,13 +1183,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "GefvKVW2-ig",
+   "id": "7rQOAjrGVIw",
    "source": "kexp",
-   "form": "short",
-   "title": "Russian Circles performs \"Eluvial\" & more Live on KEXP",
-   "published": "2026-10-30T17:05:08Z",
+   "form": "long",
+   "title": "dälek - Better Than (Live on KEXP)",
+   "published": "2026-11-30T12:00:07Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 265,
+   "channel": "KEXP"
+  },
+  {
+   "id": "x0DqWSAg-J0",
+   "source": "kexp",
+   "form": "long",
+   "title": "dälek - Decimation (Dis Nation) (Live on KEXP)",
+   "published": "2026-11-30T12:00:25Z",
+   "state": "screen",
+   "runs": 224,
+   "channel": "KEXP"
+  },
+  {
+   "id": "I1pC1iQulrc",
+   "source": "kexp",
+   "form": "long",
+   "title": "dälek - Echoes Of... (Live on KEXP)",
+   "published": "2026-11-30T12:00:37Z",
+   "state": "screen",
+   "runs": 234,
+   "channel": "KEXP"
+  },
+  {
+   "id": "DzbzJKVU4ak",
+   "source": "kexp",
+   "form": "long",
+   "title": "dälek - Ever Somber (Live on KEXP)",
+   "published": "2026-11-30T12:00:38Z",
+   "state": "screen",
+   "runs": 311,
    "channel": "KEXP"
   },
   {
@@ -1523,16 +1513,6 @@
    "channel": "KCRW"
   },
   {
-   "id": "X5rbuIM5NXg",
-   "source": "kcrw",
-   "form": "short",
-   "title": "Sébastien Tellier \"La Ritournelle\" Live On KCRW",
-   "published": "2026-10-30T14:00:31Z",
-   "state": "screen",
-   "runs": 54,
-   "channel": "KCRW"
-  },
-  {
    "id": "g25GOrTH9XY",
    "source": "kcrw",
    "form": "short",
@@ -1578,13 +1558,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ]
   },
@@ -1592,13 +1572,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ]
   },
@@ -1606,16 +1586,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-11-29T12:27:15Z"
+     "2026-11-30T12:22:15Z"
     ]
    ]
   }
  },
- "set": "2026-11-29T12:27Z"
+ "set": "2026-11-30T12:22Z"
 }
