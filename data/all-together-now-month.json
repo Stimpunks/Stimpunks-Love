@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-11-30T12:18Z",
+ "set": "2026-12-01T12:45Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-30T12:18:47Z"
+     "2026-12-01T12:45:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-11-30T12:18:47Z"
+     "2026-12-01T12:45:12Z"
     ]
    ]
   }
@@ -555,6 +555,16 @@
    "published": "2026-11-29T03:21:29Z",
    "state": "screen",
    "runs": 174,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "7Rcpg4PAkKs",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Goat problems…",
+   "published": "2026-11-30T23:33:57Z",
+   "state": "screen",
+   "runs": 64,
    "channel": "Farming While Beige"
   }
  ]
