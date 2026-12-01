@@ -15,8 +15,9 @@
    are the ways through, each in her own words off her page: the round
    door into the Play Pod, the Alchemist's Arch to Myths and Legends, the
    glowing mushroom under the Glimmer Window down into Glow Wild Hollow, the
-   curtain through to the Cinema, the phonograph through to the Music Room and
-   her bookcase through to the Reading Room. The doors are OURS too, drawn
+   stone arch through to The Road to Rivendell, the curtain through to the
+   Cinema, the phonograph through to the Music Room and her bookcase through to
+   the Reading Room. The doors are OURS too, drawn
    in her colours, and hers to keep or send back.
 
    NOTHING MOVES. Her lights twinkle on her page at MAX; here they are lit and
@@ -125,6 +126,44 @@
         s.appendChild(el('circle', { cx: cx, cy: h * k, r: 16, fill: j ? 'var(--myth-amber)' : 'var(--myth-amethyst-2)' }));
       });
     });
+    return s;
+  }
+
+  // The stone arch, the way through to The Road to Rivendell: carved pale
+  // stone, pointed, a star on its keystone, and through it the valley at dusk
+  // in that room's own colours: far peaks with snow on them, stars, a white
+  // fall coming down, and the dotted road going in.
+  function stoneArch(w, h) {
+    var s = svg(w, h), cx = w / 2;
+    var out = function (x, ww, hh) {
+      return 'M' + x + ' ' + h + ' V' + (h - hh * 0.5) + ' Q' + (x + ww * 0.05) + ' ' + (h - hh * 0.86) + ' ' + (x + ww / 2) + ' ' + (h - hh) +
+        ' Q' + (x + ww * 0.95) + ' ' + (h - hh * 0.86) + ' ' + (x + ww) + ' ' + (h - hh * 0.5) + ' V' + h + ' Z';
+    };
+    var hole = out(70, w - 140, h - 110);
+    s.appendChild(el('path', { fill: 'var(--rvd-stone)', d: out(0, w, h - 10) }));
+    s.appendChild(el('path', { fill: 'var(--rvd-dusk)', d: hole }));
+    var clip = el('clipPath', { id: 'riven-arch-view' });
+    clip.appendChild(el('path', { d: hole }));
+    s.appendChild(clip);
+    var view = el('g', { 'clip-path': 'url(#riven-arch-view)' });
+    s.appendChild(view);
+    for (var i = 0; i < 26; i++) {
+      view.appendChild(el('circle', { cx: 90 + (i * 97) % (w - 180), cy: 130 + (i * 53) % 230, r: 2 + i % 3, fill: i % 4 ? 'var(--rvd-fall)' : 'var(--rvd-star)' }));
+    }
+    view.appendChild(el('path', { fill: 'var(--rvd-rock)', 'fill-opacity': '0.55',
+      d: 'M0 ' + h * 0.62 + ' L' + w * 0.2 + ' ' + h * 0.4 + ' L' + w * 0.34 + ' ' + h * 0.52 + ' L' + w * 0.5 + ' ' + h * 0.33 + ' L' + w * 0.66 + ' ' + h * 0.5 + ' L' + w * 0.82 + ' ' + h * 0.38 + ' L' + w + ' ' + h * 0.6 + ' V' + h + ' H0 Z' }));
+    view.appendChild(el('path', { fill: 'var(--rvd-fall)',
+      d: 'M' + w * 0.5 + ' ' + h * 0.33 + ' L' + w * 0.545 + ' ' + h * 0.385 + ' L' + w * 0.51 + ' ' + h * 0.37 + ' L' + w * 0.49 + ' ' + h * 0.4 + ' L' + w * 0.455 + ' ' + h * 0.385 + ' Z' }));
+    view.appendChild(el('path', { fill: 'var(--rvd-pine)', d: 'M0 ' + h * 0.66 + ' L' + w * 0.3 + ' ' + h * 0.6 + ' L' + w * 0.4 + ' ' + h + ' H0 Z M' + w + ' ' + h * 0.64 + ' L' + w * 0.7 + ' ' + h * 0.6 + ' L' + w * 0.6 + ' ' + h + ' H' + w + ' Z' }));
+    view.appendChild(el('path', { fill: 'none', stroke: 'var(--rvd-fall)', 'stroke-width': 14, 'stroke-linecap': 'round', d: 'M' + w * 0.27 + ' ' + h * 0.61 + ' Q' + w * 0.285 + ' ' + h * 0.76 + ' ' + w * 0.275 + ' ' + h * 0.9 }));
+    view.appendChild(el('ellipse', { cx: w * 0.275, cy: h * 0.905, rx: 60, ry: 18, fill: 'var(--rvd-fall)', 'fill-opacity': '0.25' }));
+    view.appendChild(el('path', { fill: 'none', stroke: 'var(--rvd-star)', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '2 22',
+      d: 'M' + cx + ' ' + h + ' Q' + (cx + 40) + ' ' + h * 0.9 + ' ' + (cx - 10) + ' ' + h * 0.8 }));
+    for (var k = 0; k < 7; k++) {
+      var a = Math.PI * (k + 0.5) / 7, rr = w / 2 - 34;
+      s.appendChild(el('ellipse', { cx: cx - Math.cos(a) * rr, cy: h * 0.5 - Math.sin(a) * (h * 0.44), rx: 9, ry: 15, fill: 'var(--rvd-rock)' }));
+    }
+    s.appendChild(el('path', { fill: 'var(--rvd-star)', d: 'M' + cx + ' 26 L' + (cx + 7) + ' 47 L' + (cx + 28) + ' 54 L' + (cx + 7) + ' 61 L' + cx + ' 82 L' + (cx - 7) + ' 61 L' + (cx - 28) + ' 54 L' + (cx - 7) + ' 47 Z' }));
     return s;
   }
 
@@ -243,6 +282,8 @@
       way('glow-wild-hollow.html', glimmer(600, 900), { phi: -Math.PI * 0.79, r: R - 50, w: 600, h: 900, cls: 'yurt-walk-shroom', most: F * 1.2,
         name: 'Down and into the rhizome', no: 'Glow Wild Hollow', stop: 'by the glowing mushroom under the Glimmer Window, the way down into Glow Wild Hollow' });
 
+      way('the-road-to-rivendell.html', stoneArch(560, 900), { phi: Math.PI * 0.17, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-riven', most: F * 1.2,
+        name: 'Through the stone arch', no: 'The Road to Rivendell', stop: 'at the stone arch, the valley at dusk through it, the way through to The Road to Rivendell' });
       way('faery-cinema-room.html', curtain(560, 900), { phi: Math.PI * 0.37, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-curtain', most: F * 1.2,
         name: 'Through to the Cinema', stop: 'at the curtain drawn back from a doorway, the way through to the Cinema' });
       way('faery-music-room.html', phonograph(460, 760), { phi: Math.PI * 0.58, r: R - 120, w: 460, h: 760, cls: 'yurt-walk-phono', most: F * 1.2,

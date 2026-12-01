@@ -8524,10 +8524,13 @@ html[data-intensity="max"] .yurt-arch__glint { animation: myth-glint 3.4s ease-i
 .yurt-shroom svg { display: block; width: 100%; height: auto; }
 .room-yurt .yurt-shroom:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
 /* The stone arch to The Road to Rivendell (Helen's ask, 2026-12-01), drawn in
-   that room's own inks, as the mushroom above is drawn in the hollow's. */
-.yurt-arch { display: block; width: min(100%, 300px); margin: 22px auto 0; border-radius: 12px; }
-.yurt-arch svg { display: block; width: 100%; height: auto; }
-.room-yurt .yurt-arch:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
+   that room's own inks, as the mushroom above is drawn in the hollow's. It has
+   a name of its own: .yurt-arch is the Alchemist's Arch, and for a day this
+   rule shared that name and made her arch a little narrower. Nothing on it
+   moves at any setting. */
+.yurt-stonearch { display: block; width: min(100%, 340px); margin: 22px auto 0; border-radius: 12px; }
+.yurt-stonearch svg { display: block; width: 100%; height: auto; }
+.room-yurt .yurt-stonearch:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
 html[data-intensity="max"] .yurt-shroom__glow { animation: hollow-breathe 6s ease-in-out infinite alternate; }
 /* The round door into the Play Pod (§131), Helen's ask, 2026-10-28: the pod's
    tray glowing under its lamp, seen through the door, in §131's colours. */
@@ -9151,6 +9154,11 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
 .yurt-walk-books .ps-way { top: 330px; }
 .yurt-walk-phono .ps-way { top: 430px; }
 .yurt-walk-curtain .ps-way { top: 290px; height: 220px; padding: 0 165px; }
+/* The stone arch to The Road to Rivendell: its words stand in the dusk seen
+   through it, in that room's own pale inks. */
+.yurt-walk-riven .ps-way { --ps-way: var(--rvd-fall); top: 560px; height: 200px; padding: 0 130px; }
+.yurt-walk-riven .ps-way__no { color: var(--rvd-star); }
+.yurt-walk-riven .ps-walkin { top: 770px; }
 /* "You can walk in" sits on each way rather than under the floor. */
 .yurt-walk-books .ps-walkin { top: 470px; }
 .yurt-walk-phono .ps-walkin { top: 570px; }
@@ -34861,6 +34869,19 @@ body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-f
 .rvd-ways { padding-left: 22px; }
 .rvd-credits p { font-size: 17px; color: var(--rvd-ink-2); }
 .rvd-credits b { color: var(--rvd-ink); }
+
+/* §153, the room walked on Paper Street (walk-the-road-to-rivendell.js): the
+   stage's own clothes, her page in the hall's great doorway with a lit edge
+   of the windows' gold, and the two things lifted off her page, the map and
+   the writing desk, which are the only things there that take a pointer. */
+.rvd-walk { --ps-frame: var(--rvd-rock); --ps-back: var(--rvd-dusk); --ps-backcloth: none; }
+.rvd-walk-page { --ps-takes: auto; overflow: hidden; background: var(--rvd-dusk); border-radius: 6px; box-shadow: 0 0 0 4px var(--rvd-star), 0 0 0 12px var(--rvd-stone); }
+.rvd-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--rvd-dusk); }
+.rvd-walk-map { --ps-takes: auto; }
+.rvd-walk-map .rvd-chart { margin: 0; }
+.rvd-walk-desk { --ps-takes: auto; color: var(--rvd-ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; line-height: 1.5; }
+.rvd-walk-desk .rvd-desk { margin: 0; }
+.rvd-walk-desk p { margin: 0 0 12px; }
 
 /* MAX GLITTER, and only MAX: the stars, the falls and the mist. §3 takes all
    of it away at Gentle, and in a low-stimulation mode. */

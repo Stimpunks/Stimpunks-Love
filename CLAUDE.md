@@ -1784,7 +1784,7 @@ heading and name again in Tengwar by running `tengwar.js` at build time; it refu
 drawing, and the page without `data-start="max"`. The vellum (the leaf and the map) is the one pale thing; the autumn trees are in the valley, never the
 ground under words. **On Cel Street the valley is `cel-in-the-road-to-rivendell.js`** (`from` the yurt, `vr: true`, `look: 'real'`): the map, the desk
 (wired to `tengwar.js` and `rivendell.js`), the trailers and the records are lifted off her page, `falls` is its sound in `cel-sounds.js`, and
-`cel-street.html` links `tengwar.css` so a lifted leaf can be drawn. It is ours and Helen's to keep or send back.
+`cel-street.html` and `paper-street.html` link `tengwar.css` so a lifted leaf can be drawn. **On Paper Street it is `walk-the-road-to-rivendell.js`** (the same day, her "do this"), with the map and the desk lifted and its way in `stoneArch` in `walk-faery-yurt.js`; Paper Street draws nothing further off than fifteen focal lengths, so its far peaks stand only as far back as that allows. **The arch on her yurt's page is `.yurt-stonearch`, never `.yurt-arch`**, which is the Alchemist's Arch: sharing the name narrowed her arch for a day. Both scenes are ours and Helen's to keep or send back.
 **The friendly edits are a box that translates English into Sindarin or Quenya** (a guess in somebody's language, in the format most
 likely to be tattooed), **a famous line from the books on the page "because everybody knows it"**, **a still or a design from the films**
 (the trailers play on a press and nothing else of the films is here), **the published map traced "so it is accurate"**, **the Tengwar
