@@ -182,6 +182,23 @@
       });
     } });
 
+  // THE FALLS (The Road to Rivendell): white water coming down a cliff into
+  // a pool. A steady rush with no waves in it, which is what holds it off the
+  // sea: hiss high up, a body in the middle, a low drum under it from the
+  // pool, the whole swelling and easing a little on two slow tides.
+  kind('falls', { level: 0.8,
+    bed: function (sr) {
+      return loop(sr, 20, 1.5, function (out, n) {
+        var lp = 0, lp2 = 0, low = 0, i;
+        for (i = 0; i < n; i++) {
+          var x = white(), y = white();
+          lp += (x - lp) * 0.32; lp2 += (lp - lp2) * 0.04; low += (y - low) * 0.012;
+          var sw = 0.8 + 0.12 * Math.sin(Math.PI * 2 * i / (sr * 10)) + 0.08 * Math.sin(Math.PI * 2 * i / (sr * 4) + 1.1);
+          out[i] = ((lp - lp2) * 0.34 + (x - lp) * 0.05 + low * 1.6) * sw;
+        }
+      });
+    } });
+
   // THE BUBBLE TUBE (the Play Pod): the pump's hum under the floor of the
   // tube, and bubbles rising, each a small rising note as a bubble is.
   kind('bubbles', { level: 0.6,

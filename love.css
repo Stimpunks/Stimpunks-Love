@@ -3220,15 +3220,22 @@
      the ground and the sky, --rvd-slate every panel and the far peaks,
      --rvd-ink every word, --rvd-ink-2 the fine print, --rvd-fall the falls
      themselves and the headings they light, --rvd-star the lit windows, the
-     road and every link. --rvd-page and --rvd-pen are the one pale thing in
-     the room, the leaf the Tengwar is written on, and its ink. The rest are
-     the drawings' and carry no word: --rvd-pine the wooded cliffs and the
-     forests on the map, --rvd-water the rivers, --rvd-rock the peaks. Every
-     one is in check-contrast.py. */
+     road and every link. --rvd-page and --rvd-pen are the vellum on the desk
+     and its sepia ink: the leaf the Tengwar is written on and, since Helen
+     asked for "much more like lord of the rings and more magical, far more
+     detail" (2026-12-01), the map, drawn the way an old map is, with
+     --rvd-red the red ink its names and the road are written in. The rest are
+     the drawings' and carry no word: --rvd-pine the wooded cliffs,
+     --rvd-water the rivers, --rvd-rock the peaks, --rvd-stone the carved
+     stone of the house, --rvd-leaf and --rvd-ember the valley's autumn
+     trees, --rvd-deep the top of the sky and the far dark under the
+     cliffs. Every one is in check-contrast.py. */
   --rvd-dusk:    #10262E;  --rvd-slate:  #183640;  --rvd-ink:    #DFE9E2;
   --rvd-ink-2:   #A9C1BD;  --rvd-fall:   #E6F4F3;  --rvd-star:   #F2DC9B;
-  --rvd-page:    #EEF0E2;  --rvd-pen:    #17313A;
+  --rvd-page:    #EADFC2;  --rvd-pen:    #33241A;  --rvd-red:    #8A2A1E;
   --rvd-pine:    #1F4A44;  --rvd-water:  #8FC3CC;  --rvd-rock:   #6F8A8F;
+  --rvd-stone:   #C6D0CB;  --rvd-leaf:   #D9A441;  --rvd-ember:  #B5622F;
+  --rvd-deep:    #091A20;
 
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
@@ -34687,34 +34694,43 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
    Tolkien Gateway. Her calls: our own drawing of the whole west of Middle-earth,
    the Alcarin Tengwar font, Tengwar on the CB too, and the room's name.
 
-   THE WORLD is a hidden valley at dusk. The sun has left it, no lamp has been
-   brought out, and THE WATERFALLS ARE THE LIGHT: white water coming down the
-   cliffs is the brightest thing there is, so the only bright things on the
-   page are a thin thread of falling water over each heading, the headings it
-   lands on, and the lit windows of the house, which are every link. Nothing
-   glows, nothing has a lit side, and there is no flame anywhere.
+   THE WORLD is a hidden valley at dusk. The sun has left it, and THE
+   WATERFALLS ARE THE LIGHT: white water coming down the cliffs is the brightest
+   thing there is, with the windows of the house lit under it and the stars
+   coming out overhead. Since Helen asked, the same day, for "much more like
+   lord of the rings and more magical. - far more detail", every picture is
+   drawn by tools/rivendell_art.py: two ranges of peaks, falls everywhere, a
+   house of pale stone, autumn trees, the road in five scenes, the Company's
+   emblems, a vine between the sections, and every heading and name written
+   again under itself in Tengwar.
 
    WHAT IT MUST NOT BECOME. The Faery Yurt it hangs off is candlelit brown,
-   cream on dark, with fairy lights: there is no brown and no candle here.
-   Sithen is the other fae night, one mound under a full moon overhead, grey
-   violet with no green in it: this is blue-green, enclosed by cliffs, and lit
-   from the side by water. The campgrounds are a cold open field under the sky;
-   this is a narrow valley you look up out of. Glow Wild Hollow's lights are
-   alive and points; these are long falling lines. If a moon, a lantern or a
-   warm ground ever appears in §153, it has become one of those, and it is this
-   room that moves.
+   cream on dark, with fairy lights: there is no brown ground and no candle
+   here. Sithen is the other fae night, one mound under a full moon overhead,
+   grey violet with no green in it: this is blue-green, enclosed by cliffs,
+   lit from the side by water, and has no moon. The campgrounds are a cold
+   open field under the sky; this is a narrow valley you look up out of. Glow
+   Wild Hollow's lights are alive and points; these are long falling lines.
+   If a moon or a warm ground under the words ever appears in §153, it has
+   become one of those, and it is this room that moves. The autumn leaves and
+   the vellum are things in the valley, never the ground the page stands on.
 
-   THE LEAF IS THE ONE PALE THING: a sheet of paper on the desk, where the
-   Tengwar is written dark on pale, because letters nobody here grew up reading
-   need all the contrast there is. THE TENGWAR FACE (Alcarin Tengwar, declared
-   by tengwar.css, never in §1) sets the leaf and the chart of letters and no
-   word of English. Cormorant Garamond and Crimson Pro are the yurt's own faces,
-   as in Helen's other rooms behind it.
+   THE VELLUM IS THE ONE PALE THING, and there are two sheets of it on the
+   desk: the leaf, where the Tengwar is written dark on pale because letters
+   nobody here grew up reading need all the contrast there is, and the map,
+   drawn the way an old map is, sepia ink with the road and the great names in
+   red. THE TENGWAR FACE (Alcarin Tengwar, declared by tengwar.css, never in
+   §1) sets the leaf, the chart of letters and the ornament lines, and no word
+   of English. Cormorant Garamond and Crimson Pro are the yurt's own faces, as
+   in Helen's other rooms behind it.
 
-   NOTHING MOVES AT ANY SETTING, and there is no keyframe, animation,
-   transition or transform in this section. The map's names are real text laid
-   over the drawing by tools/make-road-to-rivendell.py, each from a point with
-   no size, so nothing is turned or shifted to place one. */
+   AT MAX GLITTER, WHERE HELEN'S ROOMS START, three things move and nothing
+   else: the stars twinkle (a slow fade, never under four seconds, never to
+   nothing), the falls run (short streaks sliding down a white line) and the
+   mist drifts a few pixels side to side. Nothing flashes, nothing turns, and
+   at Regular and Gentle nothing moves at all. The map's names are real text
+   laid over the drawing by tools/make-road-to-rivendell.py, each from a point
+   with no size, so nothing is turned or shifted to place one. */
 body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 19px; line-height: 1.6; }
 .room-rivendell a { color: var(--rvd-star); text-underline-offset: 3px; }
 .room-rivendell a:hover { color: var(--rvd-fall); }
@@ -34727,44 +34743,73 @@ body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-f
 .rvd-top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; }
 .rvd-top__note { margin: 0; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .04em; }
 .rvd-head { margin-top: 22px; }
-.rvd-vale { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rvd-rock); }
+.rvd-vale { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rvd-rock); box-shadow: 0 0 0 5px var(--rvd-slate), 0 0 0 6px var(--rvd-rock); }
+.rvd-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* The vine between sections, and a line of Tengwar: ornament, hidden from a
+   screen reader, which has just read the words it writes again. */
+.rvd-rule { display: block; width: min(100%, 440px); height: auto; margin: 0 0 18px; color: var(--rvd-ink-2); }
+.rvd .rvd-tw { margin: 0 0 8px; max-width: none; font-family: 'Alcarin Tengwar', serif; font-size: 24px; line-height: 1.9; color: var(--rvd-ink-2); overflow-wrap: anywhere; }
+.rvd .rvd-tw--title { margin: 0; font-size: clamp(26px, 4.4vw, 42px); color: var(--rvd-star); }
+.rvd .rvd-tw--head { margin: -10px 0 14px; font-size: clamp(22px, 3vw, 28px); }
 .rvd-head__words { margin-top: 26px; }
 .rvd-eyebrow { margin: 0 0 6px; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
 .rvd h1 { margin: 0 0 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(44px, 8vw, 84px); line-height: 1.02; color: var(--rvd-fall); }
 .rvd-lede { font-size: 22px; line-height: 1.5; max-width: 60ch; }
-.rvd h2 { position: relative; margin: 0 0 16px; padding-top: 46px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--rvd-fall); }
-/* The thread of falling water each heading stands under. */
-.rvd h2::before { content: ""; position: absolute; left: 4px; top: 0; width: 3px; height: 36px; border-radius: 2px; background: var(--rvd-fall); }
+.rvd h2 { position: relative; margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--rvd-fall); }
 .rvd h3 { margin: 30px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; color: var(--rvd-fall); }
 .rvd h4 { margin: 22px 0 8px; font-family: 'Crimson Pro', Georgia, serif; font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
 .rvd-intro { color: var(--rvd-ink); }
 .rvd-note { padding: 14px 18px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
 
-/* The map. The sheet is never narrower than its names can be read at, so on a
-   small screen the box scrolls sideways and says so. */
-.rvd-chart { margin: 18px 0 8px; overflow-x: auto; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
-.rvd-chart:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 3px; }
-.rvd-chart__sheet { position: relative; min-width: 860px; container-type: inline-size; background: var(--rvd-slate); color: var(--rvd-ink); }
+/* The road in stages: a drawing, the place's name, the name in Tengwar, and
+   what happens there. The Company: an emblem, a name, the name in Tengwar. */
+.rvd-road { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: rvd-stage; }
+.rvd-stage { margin: 0; max-width: none; padding: 0 0 14px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); overflow: hidden; }
+.rvd-stage__pic { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--rvd-rock); }
+.rvd-stage :where(h3, p) { margin-left: 16px; margin-right: 16px; }
+.rvd .rvd-stage__name { margin: 14px 16px 0; }
+.rvd .rvd-stage .rvd-tw { margin: 0 16px 8px; }
+.rvd-stage p { font-size: 17px; line-height: 1.5; }
+.rvd-company { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.rvd-walker { margin: 0; max-width: none; padding: 16px 16px 6px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-walker__mark { display: block; width: 72px; height: 72px; padding: 8px; border: 1px solid var(--rvd-rock); border-radius: 50%; background: var(--rvd-dusk); }
+.rvd .rvd-walker__name { margin: 12px 0 0; font-size: 24px; }
+.rvd-walker p { font-size: 17px; line-height: 1.45; }
+.rvd .rvd-walker__kind { margin: 0 0 6px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+
+/* The map: a sheet of vellum lying on the dusk, sepia ink and red. The sheet
+   is never narrower than its names can be read at, so on a small screen the
+   box scrolls sideways and says so. Every name has a little of the vellum
+   round it, so a peak or a tree behind it never runs into its letters. */
+.rvd-chart { margin: 18px 0 8px; overflow-x: auto; border: 1px solid var(--rvd-rock); border-radius: 6px; background: var(--rvd-page); box-shadow: 0 0 0 5px var(--rvd-slate), 0 0 0 6px var(--rvd-rock); }
+.rvd-chart:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 8px; }
+.rvd-chart__sheet { position: relative; min-width: 860px; container-type: inline-size; background: var(--rvd-page); color: var(--rvd-pen); }
 .rvd-chart__sheet svg { display: block; width: 100%; height: auto; }
-.rvd-chart__name { position: absolute; display: flex; width: 0; height: 0; white-space: nowrap; font-size: max(12px, 1.5cqw); line-height: 1; }
+.rvd-chart__name { position: absolute; display: flex; width: 0; height: 0; white-space: nowrap; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: max(13px, 1.7cqw); line-height: 1; color: var(--rvd-pen); text-shadow: 0 0 2px var(--rvd-page), 0 0 3px var(--rvd-page), 0 0 4px var(--rvd-page); }
 .rvd-chart__name > span { flex: 0 0 auto; padding: .12em .3em; }
-.rvd-chart__name--e  { align-items: center; justify-content: flex-start; padding-left: .7cqw; }
+.rvd-chart__name--e  { align-items: center; justify-content: flex-start; padding-left: 1.2cqw; }
 .rvd-chart__name--w  { align-items: center; justify-content: flex-end; }
-.rvd-chart__name--w > span { margin-right: .7cqw; }
+.rvd-chart__name--w > span { margin-right: 1.2cqw; }
 .rvd-chart__name--n  { align-items: flex-end; justify-content: center; }
-.rvd-chart__name--n > span { margin-bottom: .8cqw; }
+.rvd-chart__name--n > span { margin-bottom: 1.5cqw; }
 .rvd-chart__name--s  { align-items: flex-start; justify-content: center; }
 .rvd-chart__name--s > span { margin-top: .8cqw; }
 .rvd-chart__name--ne { align-items: flex-end; justify-content: flex-start; }
-.rvd-chart__name--ne > span { margin: 0 0 .5cqw .6cqw; }
+.rvd-chart__name--ne > span { margin: 0 0 .9cqw 1cqw; }
 .rvd-chart__name--nw { align-items: flex-end; justify-content: flex-end; }
-.rvd-chart__name--nw > span { margin: 0 .6cqw .5cqw 0; }
+.rvd-chart__name--nw > span { margin: 0 1cqw .9cqw 0; }
 .rvd-chart__name--se { align-items: flex-start; justify-content: flex-start; }
-.rvd-chart__name--se > span { margin: .5cqw 0 0 .6cqw; }
+.rvd-chart__name--se > span { margin: .6cqw 0 0 1cqw; }
 .rvd-chart__name--sw { align-items: flex-start; justify-content: flex-end; }
-.rvd-chart__name--sw > span { margin: .5cqw .6cqw 0 0; }
-.rvd-chart__name--end { color: var(--rvd-star); font-weight: 700; font-size: max(13px, 1.75cqw); }
-.rvd-chart__name--land { align-items: center; justify-content: center; color: var(--rvd-ink-2); font-size: max(11px, 1.35cqw); letter-spacing: .22em; text-transform: uppercase; }
+.rvd-chart__name--sw > span { margin: .6cqw 1cqw 0 0; }
+.rvd-chart__name--end { color: var(--rvd-red); font-size: max(15px, 2.1cqw); }
+.rvd-chart__name--land, .rvd-chart__name--water, .rvd-chart__name--range, .rvd-chart__name--title, .rvd-chart__name--tw, .rvd-chart__name--north { align-items: center; justify-content: center; }
+.rvd-chart__name--land { color: var(--rvd-red); font-style: normal; font-size: max(12px, 1.6cqw); letter-spacing: .26em; text-transform: uppercase; }
+.rvd-chart__name--water, .rvd-chart__name--range { font-size: max(11px, 1.35cqw); }
+.rvd-chart__name--range { letter-spacing: .06em; }
+.rvd-chart__name--title { font-style: normal; font-size: max(13px, 1.75cqw); letter-spacing: .08em; text-shadow: none; }
+.rvd-chart__name--tw { font-family: 'Alcarin Tengwar', serif; font-style: normal; font-weight: 400; font-size: max(13px, 1.7cqw); text-shadow: none; }
+.rvd-chart__name--north { color: var(--rvd-red); font-style: normal; font-size: max(13px, 1.8cqw); }
 .rvd-places__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 22px; margin: 0; }
 .rvd-places__list > div { padding: 12px 16px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
 .rvd-places__list dt { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--rvd-fall); }
@@ -34776,7 +34821,11 @@ body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-f
 .rvd-desk__box { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-ink); font: inherit; font-size: 20px; resize: vertical; }
 .rvd-desk__box:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 2px; }
 .rvd-desk__help { margin: 6px 0 16px; font-size: 16px; color: var(--rvd-ink-2); }
-.rvd-leaf { margin: 0 0 8px; max-width: none; min-height: 2.2em; padding: 14px 20px 20px; border-radius: 6px; background: var(--rvd-page); color: var(--rvd-pen); font-family: 'Alcarin Tengwar', serif; font-size: clamp(30px, 6vw, 46px); line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rvd-desk__try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; max-width: none; }
+.rvd-desk__try .rvd-desk__label { margin: 0 6px 0 0; }
+.rvd-try { padding: 5px 12px; border: 1px solid var(--rvd-star); border-radius: 999px; background: var(--rvd-dusk); color: var(--rvd-star); font: inherit; font-size: 16px; cursor: pointer; }
+.rvd-try:hover { background: var(--rvd-slate); color: var(--rvd-fall); border-color: var(--rvd-fall); }
+.rvd-leaf { margin: 0 0 8px; max-width: none; min-height: 2.2em; padding: 14px 20px 20px; border-radius: 6px; border: 1px solid var(--rvd-pen); box-shadow: inset 0 0 0 4px var(--rvd-page), inset 0 0 0 5px var(--rvd-red); background: var(--rvd-page); color: var(--rvd-pen); font-family: 'Alcarin Tengwar', serif; font-size: clamp(30px, 6vw, 46px); line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rvd-desk__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
 .rvd-btn { padding: 10px 16px; border: 2px solid var(--rvd-star); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-star); font: inherit; font-size: 18px; cursor: pointer; }
 .rvd-btn:hover { background: var(--rvd-slate); color: var(--rvd-fall); border-color: var(--rvd-fall); }
@@ -34812,6 +34861,17 @@ body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-f
 .rvd-ways { padding-left: 22px; }
 .rvd-credits p { font-size: 17px; color: var(--rvd-ink-2); }
 .rvd-credits b { color: var(--rvd-ink); }
+
+/* MAX GLITTER, and only MAX: the stars, the falls and the mist. §3 takes all
+   of it away at Gentle, and in a low-stimulation mode. */
+html[data-intensity="max"] .rvd-vale__star { animation: rvd-twinkle 5.5s ease-in-out infinite; }
+html[data-intensity="max"] .rvd-vale__star:nth-of-type(3n) { animation-duration: 7s; animation-delay: -2.5s; }
+html[data-intensity="max"] .rvd-vale__star:nth-of-type(3n + 1) { animation-duration: 4.5s; animation-delay: -1.2s; }
+html[data-intensity="max"] .rvd-vale__run { animation: rvd-run 2.6s linear infinite; }
+html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out infinite alternate; }
+@keyframes rvd-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes rvd-run { to { stroke-dashoffset: -12; } }
+@keyframes rvd-mist { from { translate: -7px 0; } to { translate: 7px 0; } }
 
 @media (max-width: 560px) {
   body.room-rivendell { font-size: 18px; }

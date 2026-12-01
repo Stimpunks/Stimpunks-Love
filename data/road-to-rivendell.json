@@ -328,6 +328,7 @@
     1000,
     760
   ],
+  "chart_title": "The West of Middle-earth",
   "road": [
     "Hobbiton",
     "Bree",
@@ -341,21 +342,24 @@
       "y": 268,
       "at": "sw",
       "says": "Hobbiton, in the Shire",
-      "about": "Where the hobbits live, and where this road starts: a green country of small farms and round doors in hillsides, far in the west."
+      "about": "Where the hobbits live, and where this road starts: a green country of small farms and round doors in hillsides, far in the west.",
+      "sym": "smial"
     },
     {
       "name": "Bree",
       "x": 372,
       "y": 266,
       "at": "s",
-      "about": "A village of Men and hobbits at a crossroads, east of the Shire, with an inn for travellers."
+      "about": "A village of Men and hobbits at a crossroads, east of the Shire, with an inn for travellers.",
+      "sym": "town"
     },
     {
       "name": "Weathertop",
       "x": 430,
       "y": 262,
       "at": "n",
-      "about": "A bare hill with the ruin of a watchtower on its top, about halfway along the road."
+      "about": "A bare hill with the ruin of a watchtower on its top, about halfway along the road.",
+      "sym": "ruin"
     },
     {
       "name": "Rivendell",
@@ -363,120 +367,136 @@
       "y": 252,
       "at": "ne",
       "star": true,
-      "about": "A hidden valley at the feet of the Misty Mountains, with Elrond's house in it. The end of this road, and the room you are in."
+      "about": "A hidden valley at the feet of the Misty Mountains, with Elrond's house in it. The end of this road, and the room you are in.",
+      "sym": "star"
     },
     {
       "name": "The Grey Havens",
       "x": 186,
       "y": 240,
-      "at": "e",
-      "about": "The Elves' harbour on the western sea, where their ships leave Middle-earth."
+      "at": "s",
+      "about": "The Elves' harbour on the western sea, where their ships leave Middle-earth.",
+      "sym": "haven"
     },
     {
       "name": "Fornost",
       "x": 366,
       "y": 204,
       "at": "ne",
-      "about": "The ruin of a city of the old North-kingdom, on the downs north of Bree."
+      "about": "The ruin of a city of the old North-kingdom, on the downs north of Bree.",
+      "sym": "ruin"
     },
     {
       "name": "Carn Dûm",
       "x": 480,
       "y": 90,
       "at": "n",
-      "about": "An old fortress in the cold far north, once the Witch-king's."
+      "about": "An old fortress in the cold far north, once the Witch-king's.",
+      "sym": "keep"
     },
     {
       "name": "Tharbad",
       "x": 408,
       "y": 396,
       "at": "se",
-      "about": "A ruined town where the old road south crosses the river Greyflood."
+      "about": "A ruined town where the old road south crosses the river Greyflood.",
+      "sym": "ruin"
     },
     {
       "name": "Moria",
       "x": 530,
       "y": 340,
       "at": "w",
-      "about": "The Dwarves' great old halls under the Misty Mountains, long empty and dark."
+      "about": "The Dwarves' great old halls under the Misty Mountains, long empty and dark.",
+      "sym": "gate"
     },
     {
       "name": "Lothlórien",
       "x": 580,
       "y": 366,
       "at": "e",
-      "about": "The Golden Wood east of the mountains, where Elves live among very tall trees."
+      "about": "The Golden Wood east of the mountains, where Elves live among very tall trees.",
+      "sym": "none"
     },
     {
       "name": "Fangorn",
       "x": 548,
       "y": 430,
       "at": "w",
-      "wood": true,
-      "about": "An old, old forest at the south end of the Misty Mountains, where the Ents are."
+      "about": "An old, old forest at the south end of the Misty Mountains, where the Ents are.",
+      "sym": "none"
     },
     {
       "name": "Isengard",
       "x": 504,
       "y": 472,
       "at": "w",
-      "about": "A ring of stone round a tall black tower, at the south end of the Misty Mountains."
+      "about": "A ring of stone round a tall black tower, at the south end of the Misty Mountains.",
+      "sym": "keep"
     },
     {
       "name": "Helm's Deep",
       "x": 522,
       "y": 540,
       "at": "sw",
-      "about": "A fortress in a gorge of the White Mountains, in Rohan."
+      "about": "A fortress in a gorge of the White Mountains, in Rohan.",
+      "sym": "tower"
     },
     {
       "name": "Edoras",
       "x": 568,
       "y": 534,
       "at": "ne",
-      "about": "The hill town of the kings of Rohan, with a golden hall at the top."
+      "about": "The hill town of the kings of Rohan, with a golden hall at the top.",
+      "sym": "hall"
     },
     {
       "name": "Minas Tirith",
       "x": 664,
       "y": 568,
       "at": "sw",
-      "about": "The white city of Gondor, built in seven levels against a mountain."
+      "about": "The white city of Gondor, built in seven levels against a mountain.",
+      "sym": "city"
     },
     {
       "name": "Osgiliath",
       "x": 686,
       "y": 558,
       "at": "n",
-      "about": "A ruined city on both banks of the Great River, between Minas Tirith and Mordor."
+      "about": "A ruined city on both banks of the Great River, between Minas Tirith and Mordor.",
+      "sym": "ruin"
     },
     {
       "name": "Minas Morgul",
       "x": 724,
       "y": 578,
       "at": "s",
-      "about": "A dead city in the mountains on Mordor's side of the river."
+      "about": "A dead city in the mountains on Mordor's side of the river.",
+      "sym": "keep"
     },
     {
       "name": "The Black Gate",
       "x": 738,
       "y": 486,
       "at": "n",
-      "about": "The way into Mordor from the north."
+      "about": "The way into Mordor from the north.",
+      "sym": "gate"
     },
     {
       "name": "Mount Doom",
       "x": 792,
       "y": 548,
       "at": "se",
-      "about": "The mountain of fire in the middle of Mordor, where the Ring was made."
+      "about": "The mountain of fire in the middle of Mordor, where the Ring was made.",
+      "sym": "fire"
     },
     {
       "name": "Barad-dûr",
       "x": 830,
       "y": 522,
       "at": "e",
-      "about": "The Dark Tower, Sauron's fortress in Mordor."
+      "about": "The Dark Tower, Sauron's fortress in Mordor.",
+      "sym": "keep"
     },
     {
       "name": "Erebor",
@@ -484,103 +504,119 @@
       "y": 158,
       "at": "ne",
       "says": "Erebor, the Lonely Mountain",
-      "about": "A mountain standing by itself in the north-east, with a kingdom of Dwarves under it."
+      "about": "A mountain standing by itself in the north-east, with a kingdom of Dwarves under it.",
+      "sym": "mount"
     },
     {
       "name": "Lake-town",
       "x": 744,
       "y": 204,
       "at": "e",
-      "about": "A town built out on a lake, south of the Lonely Mountain."
+      "about": "A town built out on a lake, south of the Lonely Mountain.",
+      "sym": "lake"
     },
     {
       "name": "The Elvenking's halls",
       "x": 716,
       "y": 176,
       "at": "w",
-      "about": "Caves in the north of Mirkwood where the Wood-elves live."
+      "about": "Caves in the north of Mirkwood where the Wood-elves live.",
+      "sym": "cave"
     },
     {
       "name": "Dol Guldur",
       "x": 652,
       "y": 384,
       "at": "sw",
-      "about": "A dark fortress on a hill in the south of Mirkwood."
+      "about": "A dark fortress on a hill in the south of Mirkwood.",
+      "sym": "keep"
     },
     {
       "name": "Dol Amroth",
       "x": 446,
       "y": 646,
-      "at": "n",
-      "about": "A castle of princes on a headland of Gondor's southern coast."
+      "at": "s",
+      "about": "A castle of princes on a headland of Gondor's southern coast.",
+      "sym": "tower"
     },
     {
       "name": "Pelargir",
       "x": 646,
       "y": 640,
       "at": "e",
-      "about": "Gondor's old port on the Great River, near the sea."
+      "about": "Gondor's old port on the Great River, near the sea.",
+      "sym": "haven"
     }
   ],
   "lands": [
     {
       "name": "The Sea",
-      "x": 62,
-      "y": 470,
-      "about": "The Great Sea, along the whole of the west."
+      "x": 70,
+      "y": 410,
+      "about": "The Great Sea, along the whole of the west. Two ships are drawn on it, off the Grey Havens, and the compass."
     },
     {
       "name": "Eriador",
-      "x": 318,
-      "y": 344,
+      "x": 372,
+      "y": 356,
       "about": "The wide, mostly empty lands between the Blue Mountains and the Misty Mountains. The Shire, Bree and the road to Rivendell are in it."
     },
     {
+      "name": "The Shire",
+      "x": 270,
+      "y": 226,
+      "kind": "range",
+      "about": "The hobbits' own small green country, in the west of Eriador, with Hobbiton in the middle of it."
+    },
+    {
       "name": "The Misty Mountains",
-      "x": 452,
-      "y": 308,
-      "about": "The long range down the middle of the map, north to south. Rivendell is at their western feet and Moria is under them."
+      "x": 612,
+      "y": 134,
+      "about": "The long range down the middle of the map, north to south. Rivendell is at their western feet and Moria is under them.",
+      "kind": "range"
     },
     {
       "name": "Mirkwood",
       "x": 702,
       "y": 270,
-      "about": "The great forest east of the Great River."
+      "about": "The great forest east of the Great River, drawn tree by tree."
     },
     {
-      "name": "The Great River",
-      "x": 694,
-      "y": 440,
-      "about": "Anduin, running south between the Misty Mountains and Mirkwood, past Lothlórien and Minas Tirith to the sea."
+      "name": "Anduin",
+      "x": 597,
+      "y": 262,
+      "kind": "water",
+      "says": "Anduin, the Great River",
+      "about": "The Great River, running south between the Misty Mountains and Mirkwood, past Lothlórien and Minas Tirith to the sea."
     },
     {
       "name": "Rohan",
-      "x": 600,
-      "y": 502,
+      "x": 606,
+      "y": 482,
       "about": "Wide grassland north of the White Mountains, the country of the horse-lords."
     },
     {
       "name": "Gondor",
-      "x": 548,
-      "y": 622,
+      "x": 560,
+      "y": 618,
       "about": "The South-kingdom of Men, south of the White Mountains and along the coast."
     },
     {
       "name": "Mordor",
-      "x": 846,
-      "y": 590,
-      "about": "The Black Land in the south-east, walled by mountains on three sides."
+      "x": 892,
+      "y": 556,
+      "about": "The Black Land in the south-east, walled by mountains on three sides and drawn in shadow."
     },
     {
       "name": "Rhûn",
-      "x": 888,
+      "x": 900,
       "y": 356,
       "about": "The East, round an inland sea."
     },
     {
       "name": "Harad",
-      "x": 720,
-      "y": 724,
+      "x": 760,
+      "y": 716,
       "about": "The hot lands of the far south."
     },
     {
@@ -588,7 +624,193 @@
       "x": 400,
       "y": 44,
       "about": "The cold north, above everything."
+    },
+    {
+      "name": "The Blue Mountains",
+      "x": 208,
+      "y": 346,
+      "kind": "range",
+      "about": "The range along the western shore, in two parts, with the gulf and the Grey Havens between them."
+    },
+    {
+      "name": "The Grey Mountains",
+      "x": 668,
+      "y": 80,
+      "kind": "range",
+      "about": "The range across the north, above Mirkwood."
+    },
+    {
+      "name": "The Iron Hills",
+      "x": 868,
+      "y": 124,
+      "kind": "range",
+      "about": "Hills in the far north-east where Dwarves live, east of the Lonely Mountain."
+    },
+    {
+      "name": "The White Mountains",
+      "x": 452,
+      "y": 608,
+      "kind": "range",
+      "about": "The range running west to east between Rohan and Gondor."
+    },
+    {
+      "name": "The Ettenmoors",
+      "x": 458,
+      "y": 150,
+      "kind": "range",
+      "about": "Cold empty moors north of Rivendell, where trolls are."
+    },
+    {
+      "name": "The Old Forest",
+      "x": 344,
+      "y": 320,
+      "kind": "range",
+      "about": "A small, very old wood on the eastern edge of the Shire."
+    },
+    {
+      "name": "Dunland",
+      "x": 446,
+      "y": 452,
+      "kind": "range",
+      "about": "Hill country west of the Misty Mountains' southern end."
+    },
+    {
+      "name": "The Dead Marshes",
+      "x": 694,
+      "y": 444,
+      "kind": "range",
+      "about": "A wide marsh north-west of the Black Gate, on the way into Mordor."
+    },
+    {
+      "name": "The Brandywine",
+      "x": 290,
+      "y": 392,
+      "kind": "water",
+      "about": "The river along the Shire's eastern side, running south-west to the sea."
+    },
+    {
+      "name": "The Greyflood",
+      "x": 336,
+      "y": 466,
+      "kind": "water",
+      "about": "The river that gathers the waters of Eriador, Rivendell's among them, and takes them to the sea."
+    },
+    {
+      "name": "The Isen",
+      "x": 398,
+      "y": 528,
+      "kind": "water",
+      "about": "The river that runs west from Isengard to the sea."
+    },
+    {
+      "name": "The River Running",
+      "x": 836,
+      "y": 226,
+      "kind": "water",
+      "about": "The river from the Lonely Mountain, through the Long Lake and away east."
+    },
+    {
+      "name": "The Ice Bay",
+      "x": 140,
+      "y": 58,
+      "kind": "water",
+      "says": "The Ice Bay of Forochel",
+      "about": "A cold bay of the sea in the far north-west."
     }
+  ],
+  "stages": [
+    {
+      "key": "hobbiton",
+      "name": "Hobbiton",
+      "about": "The road starts at a round door in a hillside in the Shire. Bilbo runs out of it one spring morning without so much as a pocket handkerchief, and years later Frodo walks away from it on an autumn evening with two friends and a pack.",
+      "says": "A round door in the side of a green hill at night, lit from inside, with a round lit window on each side of it, a chimney with a curl of smoke, a tree in autumn leaf on top of the hill, a fence, flowers in the grass and a dotted path leading away from the door."
+    },
+    {
+      "key": "bree",
+      "name": "Bree",
+      "about": "Some days east, where the road meets the old way north, there is a village on the side of a hill with an inn in it, the Prancing Pony. It is where the hobbits meet the Ranger called Strider, who knows the way on.",
+      "says": "A village on a hillside in the rain at night: a large inn with a lit arched doorway, rows of lit windows and a signboard hanging from a bracket under a lamp, smaller houses either side, a hedge, and puddles on the dotted road."
+    },
+    {
+      "key": "weathertop",
+      "name": "Weathertop",
+      "about": "About halfway, one hill stands apart from the rest with a ring of broken stone on its top, which is all that is left of a great watchtower. From it you can see the road a long way in both directions, and be seen. It is where Frodo is wounded.",
+      "says": "A steep bare hill standing alone under a sky full of stars, with the broken teeth of a ruined tower on its top, low dark hills behind, and the dotted road passing through scrub at its foot."
+    },
+    {
+      "key": "ford",
+      "name": "The Ford",
+      "about": "Just before the valley the road goes down to a river, the Loudwater, and across it at a ford. When the Black Riders ride into the water after Frodo the river rises against them in a flood, and there are shapes like white horses and riders in the foam of it.",
+      "says": "A wide river with stepping stones where the dotted road crosses it, firs on the far bank and snowy mountains behind. From the left a great white flood is coming down the river, with curling crests along its top."
+    },
+    {
+      "key": "valley",
+      "name": "The edge of the valley",
+      "about": "Then the moor stops at an edge you cannot see until you are standing on it, and there is the valley below, with lights in it and the sound of water coming up. A steep path goes down through the pines and over a narrow bridge with no rail to the door of the house.",
+      "says": "Looking down from the moor's edge into a deep cleft between wooded slopes: thin white waterfalls, a thread of river, small warm lights among the dark, snowy peaks beyond and one great star overhead. The dotted road comes to the edge among heather."
+    }
+  ],
+  "company": [
+    {
+      "key": "ring",
+      "name": "Frodo Baggins",
+      "kind": "hobbit",
+      "about": "Bilbo's heir, who carries the Ring. The plain gold ring on its chain is his to bear."
+    },
+    {
+      "key": "pot",
+      "name": "Samwise Gamgee",
+      "kind": "hobbit",
+      "about": "Frodo's gardener, who will not be left behind, and who carries the cooking pans all the way."
+    },
+    {
+      "key": "pipe",
+      "name": "Meriadoc Brandybuck",
+      "kind": "hobbit",
+      "about": "Merry, of Buckland, who knows more than he lets on and is fond of a pipe."
+    },
+    {
+      "key": "leaf",
+      "name": "Peregrin Took",
+      "kind": "hobbit",
+      "about": "Pippin, the youngest. The leaf is the brooch he lets fall on purpose, as a sign for the friends following."
+    },
+    {
+      "key": "hat",
+      "name": "Gandalf",
+      "kind": "wizard",
+      "about": "The Grey Pilgrim, in a tall pointed hat, with a staff."
+    },
+    {
+      "key": "sword",
+      "name": "Aragorn",
+      "kind": "man",
+      "about": "Strider, a Ranger of the North and the heir of kings. His is the sword that was broken, made new in Rivendell."
+    },
+    {
+      "key": "bow",
+      "name": "Legolas",
+      "kind": "elf",
+      "about": "An Elf of Mirkwood, the Elvenking's son, with a bow."
+    },
+    {
+      "key": "axe",
+      "name": "Gimli",
+      "kind": "dwarf",
+      "about": "A Dwarf of the Lonely Mountain, Glóin's son, with an axe."
+    },
+    {
+      "key": "horn",
+      "name": "Boromir",
+      "kind": "man",
+      "about": "A man of Minas Tirith, the Steward's son, who carries a great horn."
+    }
+  ],
+  "try": [
+    "Welcome, friend",
+    "You are among friends here",
+    "Stay as long as you like",
+    "May your road be easy"
   ],
   "refused": {
     "translation": [

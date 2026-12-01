@@ -11,7 +11,8 @@
    THE DESK KEEPS NOTHING AND SENDS NOTHING. No storage, no request, no timer.
    What you type is gone when you leave the page. tools/make-road-to-rivendell.py
    reads this file for exactly that. The desk ships hidden, so a page with no
-   script shows no box that does nothing. */
+   script shows no box that does nothing. The words to try under the box are
+   the data's, ours, and each only fills the box. */
 (function () {
   var desk = document.querySelector('[data-tw-desk]');
   if (!desk || !window.loveTengwar) return;
@@ -36,7 +37,9 @@
 
   desk.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('button') : null;
-    if (!b || !plain()) return;
+    if (!b) return;
+    if (b.hasAttribute('data-tw-try')) { box.value = b.getAttribute('data-tw-try'); draw(); say('Written. Change the words in the box to write your own.'); return; }
+    if (!plain()) return;
     if (b.hasAttribute('data-tw-copy')) {
       if (!navigator.clipboard || !navigator.clipboard.writeText) { say('This browser will not let a page copy. Save it as a picture instead.'); return; }
       navigator.clipboard.writeText(written()).then(

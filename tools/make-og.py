@@ -3236,10 +3236,11 @@ def card_rvd(p):
         f'<p class="og-lede">{p["desc"]}</p>'
         f'</div></div>'
         f'</div>',
-        f"A card the deep blue-green of a valley at dusk. On the left, a drawing of the valley: two "
-        f"dark wooded cliffs, snowy peaks far behind under a few stars, three white waterfalls that "
-        f"are the brightest things in the picture, a river, a long house of lit arches on a shelf of "
-        f"rock, and a narrow bridge with a dotted road coming up to it. Beside it, small pale "
+        f"A card the deep blue-green of a valley at dusk. On the left, a drawing of the valley: snowy "
+        f"peaks far behind under a sky full of stars and one great star, dark wooded cliffs with white "
+        f"waterfalls coming down them everywhere, the brightest things in the picture, a river, a house "
+        f"of pale stone with a row of pointed arches lit gold, a dome and a slim tower, trees in autumn "
+        f"gold, and a narrow bridge with a dotted road coming up to it. Beside it, small pale "
         f"capitals reading off the faery yurt, through the stone arch, then \u201c{p['h1text']}\u201d "
         f"in a large pale italic serif. Under that: {p['desc_plain']}",
     )

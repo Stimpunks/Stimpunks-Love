@@ -1758,8 +1758,8 @@ fixed seed, every name real text laid over it, every place also in words), the c
 credits. **Middle-earth is J. R. R. Tolkien's and still in copyright**: every drawing is ours, no line of the books is printed (the tool
 refuses a `<blockquote>` and an `<img>` on the page), places are said in our own words, and the credits say Stimpunks is not connected
 with the Tolkien Estate or Middle-earth Enterprises. **The world is a hidden valley at dusk where the waterfalls are the light**: no
-moon, no lantern, no flame, no brown; its collisions (the yurt, Sithen, the campgrounds, Glow Wild Hollow) are in §153, and nothing in
-it moves at any setting. **`tengwar.js` writes English words in Tengwar and never translates** (`loveTengwar.write`): one common way,
+moon, no lantern, no flame, no brown; its collisions (the yurt, Sithen, the campgrounds, Glow Wild Hollow) are in §153, and at MAX GLITTER, where
+the room starts (`data-start="max"`, Helen's standing call), its stars twinkle, its falls run and its mist drifts, and nothing else moves. **`tengwar.js` writes English words in Tengwar and never translates** (`loveTengwar.write`): one common way,
 after Appendix E's general use (a vowel is a mark over the consonant that follows, a carrier where there is none, a dot under for a
 silent final e, a bar under for a doubled letter, a bar over for n or m before t, d, k, p, b, and Tolkien's short forms of the, of and
 and). Its letters are written into it between `tengwar:letters` markers from the data (never hand-edit them), and the tool runs it under
@@ -1776,11 +1776,19 @@ font (`.cb-tengwar` in `cb.css`; `/tengwar.css` is put into the page the first t
 channel with no Tengwar on it), hidden from a screen reader and said as "Tengwar letters". **The trailers are Warner Bros.
 Entertainment's own uploads and the records Howard Shore's own channel's albums**, every track its own press with its runtime, an
 album's runtime its tracks added up (refused if the sum disagrees), `data-embed-one` on the body, and `check-jukebox.py` knows the file
-by its `trailers` key. The yurt's map carries the stone arch as a place, not a way, because the yurt on Cel Street has no arch yet.
+by its `trailers` key. The yurt's map carries the stone arch as a way, at the angle the arch stands at in `cel-in-faery-yurt.js`.
+**Every picture is drawn by code, and nobody is drawn** (Helen, the same day: "i need it much more like lord of the rings and more magical. - far more
+detail"): `tools/rivendell_art.py` draws the valley, the road's scenes (`stages` in the data) and the Company's emblems (`company`) from fixed seeds, and the
+tool draws the map as an old map (sepia `--rvd-pen` and red `--rvd-red` on vellum `--rvd-page`, a little picture per place by its `sym`) and writes every
+heading and name again in Tengwar by running `tengwar.js` at build time; it refuses a stage or an emblem without its drawing, a colour written out in a
+drawing, and the page without `data-start="max"`. The vellum (the leaf and the map) is the one pale thing; the autumn trees are in the valley, never the
+ground under words. **On Cel Street the valley is `cel-in-the-road-to-rivendell.js`** (`from` the yurt, `vr: true`, `look: 'real'`): the map, the desk
+(wired to `tengwar.js` and `rivendell.js`), the trailers and the records are lifted off her page, `falls` is its sound in `cel-sounds.js`, and
+`cel-street.html` links `tengwar.css` so a lifted leaf can be drawn. It is ours and Helen's to keep or send back.
 **The friendly edits are a box that translates English into Sindarin or Quenya** (a guess in somebody's language, in the format most
 likely to be tattooed), **a famous line from the books on the page "because everybody knows it"**, **a still or a design from the films**
 (the trailers play on a press and nothing else of the films is here), **the published map traced "so it is accurate"**, **the Tengwar
-font added to `fonts/` "so the Foundry is complete"**, and **Tengwar posted with no English after it**, which leaves a screen reader and
+font added to `fonts/` "so the Foundry is complete"**, **a face for anybody in the Company "so the cards are friendlier"**, **the map's names typed into the drawing** (they are real text laid over it), **a moon in the valley**, and **Tengwar posted with no English after it**, which leaves a screen reader and
 anybody who cannot read Tengwar with nothing. `DECISIONS.md` has what is open.
 
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
