@@ -86,6 +86,9 @@ WHAT NEITHER LICENCE COVERS, and cannot:
     tools/pull-foundry.py, kept in data/foundry-faces.json and shown on
     foundry.html; fonts/_sources.json says where each file came from. (This line
     said every face was OFL until 2026-09-28, which was never true.)
+  - Alcarin Tengwar, in tengwar/, the Tengwar letters of The Road to Rivendell
+    and of Tengwar on the CB. It is Toshi Omagari's, used unchanged under the
+    SIL Open Font License 1.1, which travels with it as tengwar/OFL.txt.
   - three.js, in vendor/, which draws Cel Street. It is the three.js authors'
     work under the MIT licence, which travels with it as vendor/three-LICENSE.txt.
   - The songs reachable from Pink Pony Club. Every one belongs to the artist who

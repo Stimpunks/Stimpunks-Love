@@ -12,6 +12,7 @@
   "places": [
     { "name": "the door out to the campgrounds", "short": "the way in", "angle": 180, "r": 1.0, "section": "by-the-door" },
     { "name": "the regulation nook and its egg chair", "short": "the nook", "angle": 145, "r": 0.62, "section": "regulation-nook" },
+    { "name": "the stone arch, the way to The Road to Rivendell", "short": "the stone arch", "angle": 160, "r": 0.86, "section": "the-road-to-rivendell" },
     { "name": "the beanbags", "short": "beanbags", "angle": 95, "r": 0.62 },
     { "name": "her own page, on the far wall", "short": "her page", "angle": 0, "r": 0.85 },
     { "name": "the Glimmer Window", "short": "the Glimmer Window", "angle": -38, "r": 0.82, "section": "glimmer-window" },

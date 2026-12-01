@@ -1,0 +1,1069 @@
+{
+  "_source": "Helen Edgar's ask, 2026-12-01: \"a Lord of the Rings Portal with a map and rivendell and an elvish translator to my yurt area ... so people can write messages in Tengwar\". Her calls the same day: our own drawing of the whole of the west of Middle-earth, the Alcarin Tengwar font, Tengwar on the CB as well as on the page, and the name The Road to Rivendell. Middle-earth, its places and their names are J. R. R. Tolkien's. Every drawing here is ours, made for this room; nothing is drawn from the books' maps, from the films or from anybody's painting, and no line of the books is quoted, because nothing here can check one against the page it came from. What each place is, is said in our own words and kept to what the books plainly say.",
+  "_tengwar": "The letters are code points in the private use area as the Alcarin Tengwar font maps them (Toshi Omagari, SIL Open Font License 1.1, after the Free Tengwar project's mapping), read off the font's own Character mapping README on 2026-12-01. tools/make-road-to-rivendell.py writes them into tengwar.js and into the room's chart of letters. The way of writing is one common way of writing English, after the general use Tolkien describes in Appendix E of The Lord of the Rings: it is not the only way, and the room says so.",
+  "font": {
+    "family": "Alcarin Tengwar",
+    "by": "Toshi Omagari",
+    "licence": "SIL Open Font License 1.1",
+    "from": "https://github.com/Tosche/Alcarin-Tengwar",
+    "file": "tengwar/alcarin-tengwar-400.woff2",
+    "sha256": "2a61343541191cb30755013dffc8d75dacc8452e6b3f8b840f9b5710c09f7814",
+    "version": "0.83, 2 July 2023",
+    "why_not_in_fonts": "It is a script and not a face for setting English, so it is kept out of fonts/ and off the Foundry's shelves, the Mopery's picker and the sticker drawer: words set in it there would come out in the Latin letters the file borrows from Noto Serif and pass for a face they are not."
+  },
+  "letters": {
+    "tinco": "E000",
+    "parma": "E001",
+    "calma": "E002",
+    "quesse": "E003",
+    "ando": "E004",
+    "umbar": "E005",
+    "anga": "E006",
+    "ungwe": "E007",
+    "thule": "E008",
+    "formen": "E009",
+    "harma": "E00A",
+    "ampa": "E00D",
+    "unque": "E00F",
+    "numen": "E010",
+    "malta": "E011",
+    "nwalme": "E013",
+    "ore": "E014",
+    "vala": "E015",
+    "anna": "E016",
+    "the": "E01C",
+    "of": "E01D",
+    "romen": "E020",
+    "lambe": "E022",
+    "silme": "E024",
+    "silmeN": "E025",
+    "esse": "E026",
+    "esseN": "E027",
+    "hyarmen": "E028",
+    "hwestaS": "E029",
+    "ure": "E02B",
+    "long": "E02C",
+    "short": "E02E",
+    "a": "E040",
+    "y": "E042",
+    "i": "E044",
+    "under": "E045",
+    "e": "E046",
+    "ee": "E048",
+    "o": "E04A",
+    "u": "E04C",
+    "bar": "E050",
+    "double": "E051",
+    "hook": "E059",
+    "comma": "E060",
+    "stop": "E061",
+    "bang": "E065",
+    "ask": "E066"
+  },
+  "chart": [
+    {
+      "group": "Letters",
+      "about": "Each of these is a tengwa, a letter. The name under it is the letter's Elvish name.",
+      "rows": [
+        [
+          "tinco",
+          "t",
+          "tinco"
+        ],
+        [
+          "parma",
+          "p",
+          "parma"
+        ],
+        [
+          "calma",
+          "ch",
+          "calma"
+        ],
+        [
+          "quesse",
+          "k, q, hard c",
+          "quesse"
+        ],
+        [
+          "ando",
+          "d",
+          "ando"
+        ],
+        [
+          "umbar",
+          "b",
+          "umbar"
+        ],
+        [
+          "anga",
+          "j",
+          "anga"
+        ],
+        [
+          "ungwe",
+          "g",
+          "ungwe"
+        ],
+        [
+          "thule",
+          "th",
+          "thúle"
+        ],
+        [
+          "formen",
+          "f, ph",
+          "formen"
+        ],
+        [
+          "harma",
+          "sh",
+          "harma"
+        ],
+        [
+          "unque",
+          "gh",
+          "unque"
+        ],
+        [
+          "ampa",
+          "v",
+          "ampa"
+        ],
+        [
+          "numen",
+          "n",
+          "númen"
+        ],
+        [
+          "malta",
+          "m",
+          "malta"
+        ],
+        [
+          "nwalme",
+          "ng",
+          "nwalme"
+        ],
+        [
+          "ore",
+          "r before a consonant or at the end",
+          "óre"
+        ],
+        [
+          "romen",
+          "r before a vowel",
+          "rómen"
+        ],
+        [
+          "vala",
+          "w",
+          "vala"
+        ],
+        [
+          "anna",
+          "y",
+          "anna"
+        ],
+        [
+          "lambe",
+          "l",
+          "lambe"
+        ],
+        [
+          "silme",
+          "s",
+          "silme"
+        ],
+        [
+          "silmeN",
+          "s under a vowel, and soft c",
+          "silme nuquerna"
+        ],
+        [
+          "esse",
+          "z",
+          "esse"
+        ],
+        [
+          "hyarmen",
+          "h",
+          "hyarmen"
+        ],
+        [
+          "hwestaS",
+          "wh",
+          "hwesta sindarinwa"
+        ],
+        [
+          "ure",
+          "u or w after a vowel",
+          "úre"
+        ]
+      ]
+    },
+    {
+      "group": "Vowels",
+      "about": "A vowel is a mark over the letter that comes after it. Here each sits on a short carrier, which is what holds a vowel with no letter after it.",
+      "rows": [
+        [
+          "short+a",
+          "a",
+          "three dots"
+        ],
+        [
+          "short+e",
+          "e",
+          "a stroke"
+        ],
+        [
+          "short+i",
+          "i",
+          "one dot"
+        ],
+        [
+          "short+o",
+          "o",
+          "a curl to the right"
+        ],
+        [
+          "short+u",
+          "u",
+          "a curl to the left"
+        ],
+        [
+          "long+e",
+          "ee at the end of a word",
+          "a long carrier"
+        ],
+        [
+          "short+y",
+          "y in the middle of a word",
+          "two dots"
+        ]
+      ]
+    },
+    {
+      "group": "Short forms and marks",
+      "about": "Tolkien's own short ways of writing three common words, and the marks this desk adds to a letter.",
+      "rows": [
+        [
+          "the",
+          "the",
+          "a tall ando"
+        ],
+        [
+          "of",
+          "of",
+          "a tall umbar"
+        ],
+        [
+          "ando+bar",
+          "and",
+          "ando with a bar over it"
+        ],
+        [
+          "tinco+bar",
+          "nt (a bar over is n or m before the letter)",
+          "a bar over"
+        ],
+        [
+          "lambe+double",
+          "ll (a bar under doubles the letter)",
+          "a bar under"
+        ],
+        [
+          "malta+under",
+          "a silent e after the letter",
+          "a dot under"
+        ],
+        [
+          "quesse+hook",
+          "x",
+          "quesse with a hook"
+        ],
+        [
+          "comma",
+          "a comma",
+          "one dot"
+        ],
+        [
+          "stop",
+          "a full stop",
+          "two dots"
+        ],
+        [
+          "bang",
+          "!",
+          ""
+        ],
+        [
+          "ask",
+          "?",
+          ""
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "mellon": "malta lambe double e numen o",
+    "hello friend": "hyarmen lambe double e short o / formen romen short i ando bar e",
+    "the road to rivendell": "the / romen short o ando a / tinco short o / romen ampa i ando bar e lambe double e",
+    "home": "hyarmen malta o under",
+    "tree": "tinco romen long e",
+    "story": "silme tinco romen o anna",
+    "they": "thule anna e",
+    "how": "hyarmen ure o",
+    "you": "anna ure o",
+    "queen": "quesse vala numen ee",
+    "month": "malta numen o thule",
+    "dance": "ando numen a silmeN under",
+    "ring": "romen nwalme i",
+    "water": "vala tinco a ore e",
+    "of": "of",
+    "and": "ando bar",
+    "Hello, friend!": "hyarmen lambe double e short o comma / formen romen short i ando bar e bang"
+  },
+  "chart_size": [
+    1000,
+    760
+  ],
+  "road": [
+    "Hobbiton",
+    "Bree",
+    "Weathertop",
+    "Rivendell"
+  ],
+  "places": [
+    {
+      "name": "Hobbiton",
+      "x": 284,
+      "y": 268,
+      "at": "sw",
+      "says": "Hobbiton, in the Shire",
+      "about": "Where the hobbits live, and where this road starts: a green country of small farms and round doors in hillsides, far in the west."
+    },
+    {
+      "name": "Bree",
+      "x": 372,
+      "y": 266,
+      "at": "s",
+      "about": "A village of Men and hobbits at a crossroads, east of the Shire, with an inn for travellers."
+    },
+    {
+      "name": "Weathertop",
+      "x": 430,
+      "y": 262,
+      "at": "n",
+      "about": "A bare hill with the ruin of a watchtower on its top, about halfway along the road."
+    },
+    {
+      "name": "Rivendell",
+      "x": 538,
+      "y": 252,
+      "at": "ne",
+      "star": true,
+      "about": "A hidden valley at the feet of the Misty Mountains, with Elrond's house in it. The end of this road, and the room you are in."
+    },
+    {
+      "name": "The Grey Havens",
+      "x": 186,
+      "y": 240,
+      "at": "e",
+      "about": "The Elves' harbour on the western sea, where their ships leave Middle-earth."
+    },
+    {
+      "name": "Fornost",
+      "x": 366,
+      "y": 204,
+      "at": "ne",
+      "about": "The ruin of a city of the old North-kingdom, on the downs north of Bree."
+    },
+    {
+      "name": "Carn Dûm",
+      "x": 480,
+      "y": 90,
+      "at": "n",
+      "about": "An old fortress in the cold far north, once the Witch-king's."
+    },
+    {
+      "name": "Tharbad",
+      "x": 408,
+      "y": 396,
+      "at": "se",
+      "about": "A ruined town where the old road south crosses the river Greyflood."
+    },
+    {
+      "name": "Moria",
+      "x": 530,
+      "y": 340,
+      "at": "w",
+      "about": "The Dwarves' great old halls under the Misty Mountains, long empty and dark."
+    },
+    {
+      "name": "Lothlórien",
+      "x": 580,
+      "y": 366,
+      "at": "e",
+      "about": "The Golden Wood east of the mountains, where Elves live among very tall trees."
+    },
+    {
+      "name": "Fangorn",
+      "x": 548,
+      "y": 430,
+      "at": "w",
+      "wood": true,
+      "about": "An old, old forest at the south end of the Misty Mountains, where the Ents are."
+    },
+    {
+      "name": "Isengard",
+      "x": 504,
+      "y": 472,
+      "at": "w",
+      "about": "A ring of stone round a tall black tower, at the south end of the Misty Mountains."
+    },
+    {
+      "name": "Helm's Deep",
+      "x": 522,
+      "y": 540,
+      "at": "sw",
+      "about": "A fortress in a gorge of the White Mountains, in Rohan."
+    },
+    {
+      "name": "Edoras",
+      "x": 568,
+      "y": 534,
+      "at": "ne",
+      "about": "The hill town of the kings of Rohan, with a golden hall at the top."
+    },
+    {
+      "name": "Minas Tirith",
+      "x": 664,
+      "y": 568,
+      "at": "sw",
+      "about": "The white city of Gondor, built in seven levels against a mountain."
+    },
+    {
+      "name": "Osgiliath",
+      "x": 686,
+      "y": 558,
+      "at": "n",
+      "about": "A ruined city on both banks of the Great River, between Minas Tirith and Mordor."
+    },
+    {
+      "name": "Minas Morgul",
+      "x": 724,
+      "y": 578,
+      "at": "s",
+      "about": "A dead city in the mountains on Mordor's side of the river."
+    },
+    {
+      "name": "The Black Gate",
+      "x": 738,
+      "y": 486,
+      "at": "n",
+      "about": "The way into Mordor from the north."
+    },
+    {
+      "name": "Mount Doom",
+      "x": 792,
+      "y": 548,
+      "at": "se",
+      "about": "The mountain of fire in the middle of Mordor, where the Ring was made."
+    },
+    {
+      "name": "Barad-dûr",
+      "x": 830,
+      "y": 522,
+      "at": "e",
+      "about": "The Dark Tower, Sauron's fortress in Mordor."
+    },
+    {
+      "name": "Erebor",
+      "x": 738,
+      "y": 158,
+      "at": "ne",
+      "says": "Erebor, the Lonely Mountain",
+      "about": "A mountain standing by itself in the north-east, with a kingdom of Dwarves under it."
+    },
+    {
+      "name": "Lake-town",
+      "x": 744,
+      "y": 204,
+      "at": "e",
+      "about": "A town built out on a lake, south of the Lonely Mountain."
+    },
+    {
+      "name": "The Elvenking's halls",
+      "x": 716,
+      "y": 176,
+      "at": "w",
+      "about": "Caves in the north of Mirkwood where the Wood-elves live."
+    },
+    {
+      "name": "Dol Guldur",
+      "x": 652,
+      "y": 384,
+      "at": "sw",
+      "about": "A dark fortress on a hill in the south of Mirkwood."
+    },
+    {
+      "name": "Dol Amroth",
+      "x": 446,
+      "y": 646,
+      "at": "n",
+      "about": "A castle of princes on a headland of Gondor's southern coast."
+    },
+    {
+      "name": "Pelargir",
+      "x": 646,
+      "y": 640,
+      "at": "e",
+      "about": "Gondor's old port on the Great River, near the sea."
+    }
+  ],
+  "lands": [
+    {
+      "name": "The Sea",
+      "x": 62,
+      "y": 470,
+      "about": "The Great Sea, along the whole of the west."
+    },
+    {
+      "name": "Eriador",
+      "x": 318,
+      "y": 344,
+      "about": "The wide, mostly empty lands between the Blue Mountains and the Misty Mountains. The Shire, Bree and the road to Rivendell are in it."
+    },
+    {
+      "name": "The Misty Mountains",
+      "x": 452,
+      "y": 308,
+      "about": "The long range down the middle of the map, north to south. Rivendell is at their western feet and Moria is under them."
+    },
+    {
+      "name": "Mirkwood",
+      "x": 702,
+      "y": 270,
+      "about": "The great forest east of the Great River."
+    },
+    {
+      "name": "The Great River",
+      "x": 694,
+      "y": 440,
+      "about": "Anduin, running south between the Misty Mountains and Mirkwood, past Lothlórien and Minas Tirith to the sea."
+    },
+    {
+      "name": "Rohan",
+      "x": 600,
+      "y": 502,
+      "about": "Wide grassland north of the White Mountains, the country of the horse-lords."
+    },
+    {
+      "name": "Gondor",
+      "x": 548,
+      "y": 622,
+      "about": "The South-kingdom of Men, south of the White Mountains and along the coast."
+    },
+    {
+      "name": "Mordor",
+      "x": 846,
+      "y": 590,
+      "about": "The Black Land in the south-east, walled by mountains on three sides."
+    },
+    {
+      "name": "Rhûn",
+      "x": 888,
+      "y": 356,
+      "about": "The East, round an inland sea."
+    },
+    {
+      "name": "Harad",
+      "x": 720,
+      "y": 724,
+      "about": "The hot lands of the far south."
+    },
+    {
+      "name": "Forodwaith",
+      "x": 400,
+      "y": 44,
+      "about": "The cold north, above everything."
+    }
+  ],
+  "refused": {
+    "translation": [
+      "translates into Elvish",
+      "translate into Elvish",
+      "translated into Sindarin",
+      "translated into Quenya",
+      "English to Elvish translator"
+    ]
+  },
+  "_films": "Helen's asks the same day: \"add lord of the rings trailers and youtube music links for the sound track too\" and a link to Tolkien Gateway. The trailers are the studio's own uploads on Warner Bros. Entertainment's channel, and the records are the three soundtrack albums as Howard Shore's own channel on YouTube holds them; every id, title, channel and length was read off its own watch page on 2026-12-01 (status OK and playable in a frame, every one), and an album's length is its tracks added up. Nothing of the films is drawn or shown on the page until somebody presses play. tools/check-jukebox.py asks after every one.",
+  "read": "2026-12-01",
+  "trailers": [
+    {
+      "id": "_nZdmwHrcnw",
+      "film": "The Fellowship of the Ring",
+      "year": 2001,
+      "title": "The Fellowship of the Ring | The Lord of the Rings 4K Ultra HD | Warner Bros. Entertainment",
+      "channel": "Warner Bros. Entertainment",
+      "runtime": "1:53"
+    },
+    {
+      "id": "nuTU5XcZTLA",
+      "film": "The Two Towers",
+      "year": 2002,
+      "title": "The Two Towers | The Lord of the Rings 4K Ultra HD | Warner Bros. Entertainment",
+      "channel": "Warner Bros. Entertainment",
+      "runtime": "1:43"
+    },
+    {
+      "id": "zckJCxYxn1g",
+      "film": "The Return of the King",
+      "year": 2003,
+      "title": "The Return of the King | The Lord of the Rings 4K Ultra HD | Warner Bros. Entertainment",
+      "channel": "Warner Bros. Entertainment",
+      "runtime": "1:40"
+    }
+  ],
+  "albums": [
+    {
+      "film": "The Fellowship of the Ring",
+      "year": 2001,
+      "name": "The Lord of the Rings: The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+      "artist": "Howard Shore",
+      "list": "OLAK5uy_kuXKMo2ku9Zse-t8vyv4IvM8N_bZM5w7k",
+      "opens": "a1oJyHrhDlU",
+      "runtime": "1:10:43",
+      "tracks": [
+        {
+          "id": "a1oJyHrhDlU",
+          "title": "The Prophecy",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:55"
+        },
+        {
+          "id": "CL_3mlOPnGI",
+          "title": "Concerning Hobbits",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:55"
+        },
+        {
+          "id": "t032o9ECs0c",
+          "title": "The Shadow of the Past",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:33"
+        },
+        {
+          "id": "AUpKHeTB0-4",
+          "title": "The Treason of Isengard",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:01"
+        },
+        {
+          "id": "mHcnOYSZe1o",
+          "title": "The Black Rider",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:48"
+        },
+        {
+          "id": "vf7rb6IMXko",
+          "title": "At the Sign of the Prancing Pony",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:14"
+        },
+        {
+          "id": "FcuwAp7Reg8",
+          "title": "A Knife in the Dark",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:34"
+        },
+        {
+          "id": "DZAQZ4v91Rc",
+          "title": "Flight to the Ford",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:15"
+        },
+        {
+          "id": "k3PqqcmWYas",
+          "title": "Many Meetings",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:05"
+        },
+        {
+          "id": "w6LfRXAuRD0",
+          "title": "The Council of Elrond (feat. \"Aniron\") [Theme for Aragorn and Arwen]",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:49"
+        },
+        {
+          "id": "jpJIdwB0R6g",
+          "title": "The Ring Goes South",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:03"
+        },
+        {
+          "id": "MW5w0-xOXu8",
+          "title": "A Journey in the Dark",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:20"
+        },
+        {
+          "id": "vbKy6FuACKg",
+          "title": "The Bridge of Khazad Dum",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:57"
+        },
+        {
+          "id": "PuzcCtcIrp0",
+          "title": "Lothlorien (feat. \"Lament for Gandalf\")",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:34"
+        },
+        {
+          "id": "UgicPlpxsfs",
+          "title": "The Great River",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:43"
+        },
+        {
+          "id": "vKgaMsMHAH8",
+          "title": "Amon Hen",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:02"
+        },
+        {
+          "id": "fowHzOH9rqk",
+          "title": "The Breaking of the Fellowship (feat. \"In Dreams\")",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "7:21"
+        },
+        {
+          "id": "nt3Ggo1CE3g",
+          "title": "Enya - May It Be (Official Lyric Video)",
+          "artist": "enyatv",
+          "channel": "enyatv",
+          "runtime": "3:34"
+        }
+      ]
+    },
+    {
+      "film": "The Two Towers",
+      "year": 2002,
+      "name": "The Lord of the Rings: The Two Towers (Original Motion Picture Soundtrack)",
+      "artist": "Howard Shore",
+      "list": "OLAK5uy_ll227kyB07zXbqNRaX17ey-pKP0chutYY",
+      "opens": "doUsh8YHjeo",
+      "runtime": "1:17:23",
+      "tracks": [
+        {
+          "id": "doUsh8YHjeo",
+          "title": "Foundations of Stone",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:52"
+        },
+        {
+          "id": "6NhtKhifSQ4",
+          "title": "The Taming of Smeagol",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:49"
+        },
+        {
+          "id": "ZNx5uPWbBIc",
+          "title": "The Riders of Rohan",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:06"
+        },
+        {
+          "id": "Tg-sYK0Hjbg",
+          "title": "The Passage of the Marshes",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:46"
+        },
+        {
+          "id": "vyugbFCSTzM",
+          "title": "The Uruk-hai",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:58"
+        },
+        {
+          "id": "0SFwdcT4QOs",
+          "title": "The King of the Golden Hall",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:49"
+        },
+        {
+          "id": "__81psSFafU",
+          "title": "The Black Gate Is Closed",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:18"
+        },
+        {
+          "id": "2mu6faleFUg",
+          "title": "Evenstar",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:16"
+        },
+        {
+          "id": "HgV-prS1tyU",
+          "title": "The White Rider",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:28"
+        },
+        {
+          "id": "ZAfIvtlvOUU",
+          "title": "Treebeard",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:44"
+        },
+        {
+          "id": "UFSm5Q3LLSs",
+          "title": "The Leave Taking",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:41"
+        },
+        {
+          "id": "99kB9REDqJk",
+          "title": "Helm's Deep",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:53"
+        },
+        {
+          "id": "7kLIwHUnZIA",
+          "title": "The Forbidden Pool",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:27"
+        },
+        {
+          "id": "aw_zj3PWlz4",
+          "title": "Breath of Life",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:08"
+        },
+        {
+          "id": "Nrwy5Adm2mg",
+          "title": "The Hornburg",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:37"
+        },
+        {
+          "id": "HG9NwkLY9sg",
+          "title": "Forth Eorlingas",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:16"
+        },
+        {
+          "id": "SzM2c7deWVg",
+          "title": "Isengard Unleashed",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:01"
+        },
+        {
+          "id": "AOpsPVthV5I",
+          "title": "Samwise the Brave",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:46"
+        },
+        {
+          "id": "yPwZQiYsL4w",
+          "title": "Gollum's Song",
+          "artist": "Emiliana Torrini",
+          "channel": "Emiliana Torrini - Topic",
+          "runtime": "5:51"
+        },
+        {
+          "id": "gRHbORLIATA",
+          "title": "Farewell to Lorien",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:37"
+        }
+      ]
+    },
+    {
+      "film": "The Return of the King",
+      "year": 2003,
+      "name": "Lord Of The Rings 3: The Return Of The King",
+      "artist": "Howard Shore",
+      "list": "OLAK5uy_maPqMVd8kd6yA2k1HQSQScsjc1riW22_A",
+      "opens": "ZCiuVEy7Frg",
+      "runtime": "1:12:04",
+      "tracks": [
+        {
+          "id": "ZCiuVEy7Frg",
+          "title": "A Storm Is Coming",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:52"
+        },
+        {
+          "id": "zl8zSD4rlXM",
+          "title": "Hope and Memory",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "1:46"
+        },
+        {
+          "id": "Xx8C0RWUb5A",
+          "title": "Minas Tirith (feat. Ben Del Maestro)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:37"
+        },
+        {
+          "id": "kbf94uPFXNA",
+          "title": "The White Tree",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:25"
+        },
+        {
+          "id": "MPxH3ciqXvE",
+          "title": "The Steward of Gondor (feat. Billy Boyd)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:53"
+        },
+        {
+          "id": "_rmc4DQTE8E",
+          "title": "Minas Morgul",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "1:58"
+        },
+        {
+          "id": "8mQcpTraUDQ",
+          "title": "The Ride of the Rohirrim",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:09"
+        },
+        {
+          "id": "7aYKeV3EU-8",
+          "title": "Twilight and Shadow (feat. Renee Fleming)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:30"
+        },
+        {
+          "id": "MwxlxM7RZLs",
+          "title": "Cirith Ungol",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "1:44"
+        },
+        {
+          "id": "49_fQAG-hCI",
+          "title": "Anduril",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:35"
+        },
+        {
+          "id": "ikVTkH4eDCY",
+          "title": "Shelob's Lair",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:07"
+        },
+        {
+          "id": "U-HjcaKOxWM",
+          "title": "Ash and Smoke",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:25"
+        },
+        {
+          "id": "eSfYQ_mJ7S0",
+          "title": "The Fields of the Pelennor",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "3:26"
+        },
+        {
+          "id": "VZqGQrs-zyQ",
+          "title": "Hope Fails",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "2:21"
+        },
+        {
+          "id": "ZTaTo4yyKvo",
+          "title": "The Black Gate Opens (feat. Sir James Galway)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "4:02"
+        },
+        {
+          "id": "t8KCwmMYGiU",
+          "title": "The End of All Things (feat. Renee Fleming)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:13"
+        },
+        {
+          "id": "4s2gNErMozc",
+          "title": "The Return of the King (feat. Sir James Galway, Viggo Mortensen and Renee Fleming)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "10:14"
+        },
+        {
+          "id": "eYo4jbBPRT0",
+          "title": "The Grey Havens (feat. Sir James Galway)",
+          "artist": "Howard Shore",
+          "channel": "Howard Shore - Topic",
+          "runtime": "5:59"
+        },
+        {
+          "id": "HvF31-2bVNE",
+          "title": "Into the West",
+          "artist": "Annie Lennox",
+          "channel": "Annie Lennox - Topic",
+          "runtime": "5:48"
+        }
+      ]
+    }
+  ],
+  "gateway": {
+    "name": "Tolkien Gateway",
+    "url": "https://tolkiengateway.net/wiki/",
+    "about": "a fan-made encyclopedia of Tolkien's world, run by its readers"
+  }
+}

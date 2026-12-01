@@ -1,0 +1,18 @@
+/* Alcarin Tengwar, Toshi Omagari's, under the SIL Open Font License 1.1 (its
+   licence is beside the file, in tengwar/OFL.txt). The one Tengwar font on the
+   street, for the writing desk in The Road to Rivendell and for Tengwar on the CB.
+
+   IT IS A SCRIPT AND NOT A FACE FOR SETTING ENGLISH, which is why it is here and
+   not in fonts/ or in love.css's list of faces: the Foundry's shelves, the
+   Mopery's picker and the sticker drawer hold faces you can set any words in, and
+   this file's Latin letters are borrowed from Noto Serif. The unicode-range below
+   keeps it to the Tengwar letters themselves (the private use area the font maps
+   them to), so no Latin letter, numeral or space is ever drawn from it and a
+   browser fetches it only for a page that has Tengwar on it. */
+@font-face {
+  font-family: 'Alcarin Tengwar';
+  src: url('tengwar/alcarin-tengwar-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+E000-E0FF;
+}

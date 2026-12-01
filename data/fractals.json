@@ -2487,6 +2487,20 @@
         "--lgh-red"
       ]
     },
+    "the-road-to-rivendell.html": {
+      "kind": "julia",
+      "c": [-0.512, 0.521],
+      "orbit": 0.014,
+      "spin": 0.16,
+      "ground": "--rvd-dusk",
+      "inks": [
+        "--rvd-slate",
+        "--rvd-water",
+        "--rvd-fall",
+        "--rvd-star",
+        "--rvd-pine"
+      ]
+    },
     "faery-reading-room.html": {
       "kind": "orbit",
       "trap": "ring",

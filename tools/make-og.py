@@ -2107,6 +2107,13 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--lgh h1 {{ font-size: 84px; margin: 0 !important; }}
 .og--lgh .lgh-mirror {{ margin: 0; font-size: 40px; }}
 .og--lgh .og-lede {{ font-size: 26px; color: var(--lgh-ink-2); }}
+.og--rvd {{ width: 100%; padding: 40px 60px; }}
+.og--rvd .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--rvd .rvd-vale {{ flex: 0 0 auto; width: 540px; margin: 0; }}
+.og--rvd .og-words {{ display: flex; flex-direction: column; gap: 12px; }}
+.og--rvd .rvd-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--rvd h1 {{ font-size: 82px; margin: 0 !important; }}
+.og--rvd .og-lede {{ font-size: 25px; line-height: 1.4; color: var(--rvd-ink); }}
 .og--pod .og-lede {{ font-size: 24px; color: var(--ppd-ink-2); }}
 .og--yurt .og-lede {{ font-family: 'Crimson Pro', serif; color: #C2AC91; max-width: 1000px; }}
 .og--yurt .og-foot {{ font-family: 'Caveat', cursive; color: #A4907B;
@@ -3216,6 +3223,25 @@ def card_hollow(p):
         f"the water. Beside it, small pale capitals reading behind the faery yurt, down "
         f"and into the rhizome, then \u201c{p['h1text']}\u201d in large pale "
         f"italic serif. Under that: {p['desc_plain']}",
+    )
+
+
+def card_rvd(p):
+    return (
+        "",
+        f'<div class="rvd og og--rvd" data-fit="card">'
+        f'<div class="og-head">{p["rvdvale"]}<div class="og-words">'
+        f'<p class="rvd-eyebrow">off the faery yurt &middot; through the stone arch</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card the deep blue-green of a valley at dusk. On the left, a drawing of the valley: two "
+        f"dark wooded cliffs, snowy peaks far behind under a few stars, three white waterfalls that "
+        f"are the brightest things in the picture, a river, a long house of lit arches on a shelf of "
+        f"rock, and a narrow bridge with a dotted road coming up to it. Beside it, small pale "
+        f"capitals reading off the faery yurt, through the stone arch, then \u201c{p['h1text']}\u201d "
+        f"in a large pale italic serif. Under that: {p['desc_plain']}",
     )
 
 
@@ -6769,6 +6795,7 @@ CARDS = {
     "room-hollow":  card_hollow,
     "room-pod":     card_pod,
     "room-looking-glass": card_lgh,
+    "room-rivendell": card_rvd,
     "hermitage":    card_herm,
     "club":         card_club,
     "room-latibulum": card_latibulum,
@@ -6880,6 +6907,7 @@ def main():
         ("hscene",   "glow-wild-hollow.html", r'(<svg class="hollow-scene".*?</svg>)'),
         ("podscene", "play-pod.html",     r'(<svg class="ppd-scene".*?</svg>)'),
         ("lghglass", "looking-glass-house.html", r'(<svg class="lgh-glass".*?</svg>)'),
+        ("rvdvale", "the-road-to-rivendell.html", r'(<svg class="rvd-vale".*?</svg>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),
         ("cabin",    "solarpunk-hermitage.html", r'(<div class="cabin".*?</svg>\s*</div>)'),
         ("esmx",     "quill-drift.html",  r'(<svg class="sprite".*?</svg>)'),

@@ -1157,6 +1157,10 @@ PPD_NIGHT, PPD_TRAY, PPD_INK, PPD_INK2, PPD_YELLOW, PPD_PINK = "#110726", "#1D12
 # LOOKING-GLASS HOUSE (§148): every word dark on the silver, on a panel of it, or
 # on a card pinned to the cork; links in a deep rose, and the red pawn marker.
 LGH_GLASS, LGH_PANE, LGH_CARD, LGH_INK, LGH_INK2, LGH_LINK, LGH_RED = "#E4EAE6", "#D3DDD8", "#FCF9EF", "#16211E", "#3C4A45", "#7B1F4B", "#A3233A"
+# THE ROAD TO RIVENDELL (§153): every word pale on the dusk or on a panel of
+# slate; the falls' white on the headings; the lit windows' gold on every link
+# and the road; and the one pale thing, the leaf, with its dark ink.
+RVD_DUSK, RVD_SLATE, RVD_INK, RVD_INK2, RVD_FALL, RVD_STAR, RVD_PAGE, RVD_PEN = "#10262E", "#183640", "#DFE9E2", "#A9C1BD", "#E6F4F3", "#F2DC9B", "#EEF0E2", "#17313A"
 
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
@@ -1676,6 +1680,15 @@ PAIRS = [
     (LGH_LINK,  LGH_GLASS, False, "looking-glass house: links and the tagline on the silver"),
     (LGH_LINK,  LGH_PANE,  False, "looking-glass house: a link on a panel"),
     (LGH_RED,   LGH_GLASS, False, "looking-glass house: the red pawn on the guild's board, lying on the silver"),
+    (RVD_INK,   RVD_DUSK,  False, "the road to rivendell: body text on the dusk"),
+    (RVD_INK,   RVD_SLATE, False, "the road to rivendell: a place's words, the desk, a record and every name on the map, on a panel"),
+    (RVD_INK2,  RVD_DUSK,  False, "the road to rivendell: the eyebrow, the fine print, the credits and the sign-off on the dusk"),
+    (RVD_INK2,  RVD_SLATE, False, "the road to rivendell: the desk's labels and help, a land's name on the map and a record's fine print, on a panel"),
+    (RVD_FALL,  RVD_DUSK,  False, "the road to rivendell: the name of the room and every heading, lit by the falls"),
+    (RVD_FALL,  RVD_SLATE, False, "the road to rivendell: a place's name, a record's name and what the desk says back, on a panel"),
+    (RVD_STAR,  RVD_DUSK,  False, "the road to rivendell: links and the desk's buttons on the dusk, and the pen nib on the guild's board"),
+    (RVD_STAR,  RVD_SLATE, False, "the road to rivendell: a link on a panel, and Rivendell's own name on the map"),
+    (RVD_PEN,   RVD_PAGE,  False, "the road to rivendell: the Tengwar on the leaf, and each letter and what it says on the chart"),
     # THE ARCADE (love.css §15). The first room lit by a screen.
     # Three grounds the room declares and two it composites, and every ink is
     # held against the composite as well as the flat colour, because the flat
@@ -4702,6 +4715,9 @@ ORNAMENT = {
     "#a9c29a": "looking-glass house: --lgh-field, the green fields of the chessboard country, 1.62 on the meadow. It carries no word.",
     "#5e7f55": "looking-glass house: --lgh-hedge, the hedges between the fields, 3.80 on the meadow. It carries no word.",
     "#4f7fa3": "looking-glass house: --lgh-brook, the brooks across the board, 3.61 on the meadow. It carries no word.",
+    "#1f4a44": "the road to rivendell: --rvd-pine, the wooded cliffs of the valley and the forests on the map, 1.58 on the dusk and 1.29 on the slate; a forest's name stands on it at 7.96. It carries no word of its own.",
+    "#8fc3cc": "the road to rivendell: --rvd-water, the rivers and lakes of the map and the river in the valley, 6.61 on the slate. It carries no word.",
+    "#6f8a8f": "the road to rivendell: --rvd-rock, the peaks on the map, the sea's ruled lines and the edge of every panel, 3.48 on the slate and 4.26 on the dusk. It carries no word.",
     "#8a5cff": "play pod: --ppd-uv, the UV tube and its glow, the trays' rims and the panels' edges, 4.67 on the night. The lamp's light; it carries no word.",
     "#ff5cc8": "play pod: --ppd-pink, the foam paint glowing in the drawing and an idea's edge, 7.04 on the night. It carries no word, though it would clear the bar.",
     "#5cffa3": "play pod: --ppd-green, foam paint and a glow stick in the drawing and an idea's edge, 15.05 on the night. It carries no word.",

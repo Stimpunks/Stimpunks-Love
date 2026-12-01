@@ -3214,6 +3214,22 @@
   --cpc-sky:     #DCE8EB;  --cpc-glass:  #B8C9CF;  --cpc-screen: #3B4447;
   --cpc-steel:   #9FA7A8;  --cpc-lamp:   #F4D9A2;  --cpc-dusk:   #2A2735;
 
+  /* The Road to Rivendell (§153), Helen Edgar's, behind her Faery Yurt through
+     a stone arch: an appreciation of The Lord of the Rings. A hidden valley at
+     dusk, in its own shadow, WHERE THE WATERFALLS ARE THE LIGHT. --rvd-dusk is
+     the ground and the sky, --rvd-slate every panel and the far peaks,
+     --rvd-ink every word, --rvd-ink-2 the fine print, --rvd-fall the falls
+     themselves and the headings they light, --rvd-star the lit windows, the
+     road and every link. --rvd-page and --rvd-pen are the one pale thing in
+     the room, the leaf the Tengwar is written on, and its ink. The rest are
+     the drawings' and carry no word: --rvd-pine the wooded cliffs and the
+     forests on the map, --rvd-water the rivers, --rvd-rock the peaks. Every
+     one is in check-contrast.py. */
+  --rvd-dusk:    #10262E;  --rvd-slate:  #183640;  --rvd-ink:    #DFE9E2;
+  --rvd-ink-2:   #A9C1BD;  --rvd-fall:   #E6F4F3;  --rvd-star:   #F2DC9B;
+  --rvd-page:    #EEF0E2;  --rvd-pen:    #17313A;
+  --rvd-pine:    #1F4A44;  --rvd-water:  #8FC3CC;  --rvd-rock:   #6F8A8F;
+
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
      a smart home at night, blue-charcoal and never brown, and the ground the
@@ -8500,6 +8516,11 @@ html[data-intensity="max"] .yurt-arch__glint { animation: myth-glint 3.4s ease-i
 .yurt-shroom { display: block; width: min(100%, 320px); margin: 22px auto 0; border-radius: 12px; }
 .yurt-shroom svg { display: block; width: 100%; height: auto; }
 .room-yurt .yurt-shroom:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
+/* The stone arch to The Road to Rivendell (Helen's ask, 2026-12-01), drawn in
+   that room's own inks, as the mushroom above is drawn in the hollow's. */
+.yurt-arch { display: block; width: min(100%, 300px); margin: 22px auto 0; border-radius: 12px; }
+.yurt-arch svg { display: block; width: 100%; height: auto; }
+.room-yurt .yurt-arch:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
 html[data-intensity="max"] .yurt-shroom__glow { animation: hollow-breathe 6s ease-in-out infinite alternate; }
 /* The round door into the Play Pod (§131), Helen's ask, 2026-10-28: the pod's
    tray glowing under its lamp, seen through the door, in §131's colours. */
@@ -20032,7 +20053,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §154
+   class on it is `bb-`, its sizes are in points and millimetres, and §155
    prints it and nothing else. */
 
 .room-broadside {
@@ -20093,7 +20114,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §154 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §155 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -34659,7 +34680,147 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
   .cpc-set { padding: 14px; }
 }
 
-/* §153 ── Small screens───────────────────────────────────────────────────────
+/* §153 ── SUBROOM: The Road to Rivendell (behind the Faery Yurt, through the stone arch)
+   Helen Edgar's ask, 2026-12-01: "a Lord of the Rings Portal with a map and
+   rivendell and an elvish translator to my yurt area ... so people can write
+   messages in Tengwar", then the films' trailers, the soundtrack and a link to
+   Tolkien Gateway. Her calls: our own drawing of the whole west of Middle-earth,
+   the Alcarin Tengwar font, Tengwar on the CB too, and the room's name.
+
+   THE WORLD is a hidden valley at dusk. The sun has left it, no lamp has been
+   brought out, and THE WATERFALLS ARE THE LIGHT: white water coming down the
+   cliffs is the brightest thing there is, so the only bright things on the
+   page are a thin thread of falling water over each heading, the headings it
+   lands on, and the lit windows of the house, which are every link. Nothing
+   glows, nothing has a lit side, and there is no flame anywhere.
+
+   WHAT IT MUST NOT BECOME. The Faery Yurt it hangs off is candlelit brown,
+   cream on dark, with fairy lights: there is no brown and no candle here.
+   Sithen is the other fae night, one mound under a full moon overhead, grey
+   violet with no green in it: this is blue-green, enclosed by cliffs, and lit
+   from the side by water. The campgrounds are a cold open field under the sky;
+   this is a narrow valley you look up out of. Glow Wild Hollow's lights are
+   alive and points; these are long falling lines. If a moon, a lantern or a
+   warm ground ever appears in §153, it has become one of those, and it is this
+   room that moves.
+
+   THE LEAF IS THE ONE PALE THING: a sheet of paper on the desk, where the
+   Tengwar is written dark on pale, because letters nobody here grew up reading
+   need all the contrast there is. THE TENGWAR FACE (Alcarin Tengwar, declared
+   by tengwar.css, never in §1) sets the leaf and the chart of letters and no
+   word of English. Cormorant Garamond and Crimson Pro are the yurt's own faces,
+   as in Helen's other rooms behind it.
+
+   NOTHING MOVES AT ANY SETTING, and there is no keyframe, animation,
+   transition or transform in this section. The map's names are real text laid
+   over the drawing by tools/make-road-to-rivendell.py, each from a point with
+   no size, so nothing is turned or shifted to place one. */
+body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 19px; line-height: 1.6; }
+.room-rivendell a { color: var(--rvd-star); text-underline-offset: 3px; }
+.room-rivendell a:hover { color: var(--rvd-fall); }
+.room-rivendell :focus-visible { outline-color: var(--rvd-star); }
+.room-rivendell .signoff { color: var(--rvd-ink-2); }
+.room-rivendell .quest__panel { background: var(--rvd-slate); color: var(--rvd-ink); border-color: var(--rvd-rock); }
+.rvd { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 26px 0 60px; }
+.rvd :where(p, li, dd) { margin: 0 0 14px; max-width: 68ch; }
+.rvd section { margin-top: 56px; }
+.rvd-top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; }
+.rvd-top__note { margin: 0; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .04em; }
+.rvd-head { margin-top: 22px; }
+.rvd-vale { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rvd-rock); }
+.rvd-head__words { margin-top: 26px; }
+.rvd-eyebrow { margin: 0 0 6px; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.rvd h1 { margin: 0 0 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(44px, 8vw, 84px); line-height: 1.02; color: var(--rvd-fall); }
+.rvd-lede { font-size: 22px; line-height: 1.5; max-width: 60ch; }
+.rvd h2 { position: relative; margin: 0 0 16px; padding-top: 46px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--rvd-fall); }
+/* The thread of falling water each heading stands under. */
+.rvd h2::before { content: ""; position: absolute; left: 4px; top: 0; width: 3px; height: 36px; border-radius: 2px; background: var(--rvd-fall); }
+.rvd h3 { margin: 30px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; color: var(--rvd-fall); }
+.rvd h4 { margin: 22px 0 8px; font-family: 'Crimson Pro', Georgia, serif; font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+.rvd-intro { color: var(--rvd-ink); }
+.rvd-note { padding: 14px 18px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
+
+/* The map. The sheet is never narrower than its names can be read at, so on a
+   small screen the box scrolls sideways and says so. */
+.rvd-chart { margin: 18px 0 8px; overflow-x: auto; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-chart:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 3px; }
+.rvd-chart__sheet { position: relative; min-width: 860px; container-type: inline-size; background: var(--rvd-slate); color: var(--rvd-ink); }
+.rvd-chart__sheet svg { display: block; width: 100%; height: auto; }
+.rvd-chart__name { position: absolute; display: flex; width: 0; height: 0; white-space: nowrap; font-size: max(12px, 1.5cqw); line-height: 1; }
+.rvd-chart__name > span { flex: 0 0 auto; padding: .12em .3em; }
+.rvd-chart__name--e  { align-items: center; justify-content: flex-start; padding-left: .7cqw; }
+.rvd-chart__name--w  { align-items: center; justify-content: flex-end; }
+.rvd-chart__name--w > span { margin-right: .7cqw; }
+.rvd-chart__name--n  { align-items: flex-end; justify-content: center; }
+.rvd-chart__name--n > span { margin-bottom: .8cqw; }
+.rvd-chart__name--s  { align-items: flex-start; justify-content: center; }
+.rvd-chart__name--s > span { margin-top: .8cqw; }
+.rvd-chart__name--ne { align-items: flex-end; justify-content: flex-start; }
+.rvd-chart__name--ne > span { margin: 0 0 .5cqw .6cqw; }
+.rvd-chart__name--nw { align-items: flex-end; justify-content: flex-end; }
+.rvd-chart__name--nw > span { margin: 0 .6cqw .5cqw 0; }
+.rvd-chart__name--se { align-items: flex-start; justify-content: flex-start; }
+.rvd-chart__name--se > span { margin: .5cqw 0 0 .6cqw; }
+.rvd-chart__name--sw { align-items: flex-start; justify-content: flex-end; }
+.rvd-chart__name--sw > span { margin: .5cqw .6cqw 0 0; }
+.rvd-chart__name--end { color: var(--rvd-star); font-weight: 700; font-size: max(13px, 1.75cqw); }
+.rvd-chart__name--land { align-items: center; justify-content: center; color: var(--rvd-ink-2); font-size: max(11px, 1.35cqw); letter-spacing: .22em; text-transform: uppercase; }
+.rvd-places__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 22px; margin: 0; }
+.rvd-places__list > div { padding: 12px 16px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
+.rvd-places__list dt { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--rvd-fall); }
+.rvd-places__list dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+
+/* The desk: a box to type in, and the leaf. */
+.rvd-desk { margin: 20px 0; padding: 20px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-desk__label { display: block; margin: 0 0 6px; max-width: none; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+.rvd-desk__box { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-ink); font: inherit; font-size: 20px; resize: vertical; }
+.rvd-desk__box:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 2px; }
+.rvd-desk__help { margin: 6px 0 16px; font-size: 16px; color: var(--rvd-ink-2); }
+.rvd-leaf { margin: 0 0 8px; max-width: none; min-height: 2.2em; padding: 14px 20px 20px; border-radius: 6px; background: var(--rvd-page); color: var(--rvd-pen); font-family: 'Alcarin Tengwar', serif; font-size: clamp(30px, 6vw, 46px); line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rvd-desk__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.rvd-btn { padding: 10px 16px; border: 2px solid var(--rvd-star); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-star); font: inherit; font-size: 18px; cursor: pointer; }
+.rvd-btn:hover { background: var(--rvd-slate); color: var(--rvd-fall); border-color: var(--rvd-fall); }
+.rvd-desk__says { min-height: 1.5em; margin: 12px 0 0; color: var(--rvd-fall); }
+.rvd-abc { margin-top: 8px; }
+.rvd-abc__about { color: var(--rvd-ink-2); font-size: 17px; }
+.rvd-abc__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rvd-abc__list li { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; max-width: none; padding: 6px 10px 12px; border-radius: 6px; background: var(--rvd-page); color: var(--rvd-pen); text-align: center; }
+.rvd-abc__tw { font-family: 'Alcarin Tengwar', serif; font-size: 40px; line-height: 2; }
+.rvd-abc__says { font-size: 17px; line-height: 1.25; font-weight: 700; }
+.rvd-abc__name { font-size: 15px; line-height: 1.25; font-style: italic; }
+
+/* The films and the music. A pressed button becomes a div.facade, so every
+   pressed state is styled from its container (the Pebble Board's rule). */
+.rvd .facade { border-color: var(--rvd-star); background: var(--rvd-slate); color: var(--rvd-ink); }
+.rvd button.facade:hover { background: var(--rvd-dusk); color: var(--rvd-fall); }
+.rvd-films { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.rvd-film { margin: 0; max-width: none; }
+.rvd-film__name, .rvd-record__name { margin: 0 0 8px; }
+.rvd-film__year { font-family: 'Crimson Pro', Georgia, serif; font-size: 17px; font-weight: 400; color: var(--rvd-ink-2); }
+.rvd-film__by, .rvd-record__by, .rvd-record__out { margin: 8px 0 0; font-size: 16px; color: var(--rvd-ink-2); }
+.rvd-record { margin-top: 28px; padding: 18px 20px 20px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-record .facade { background: var(--rvd-dusk); }
+.rvd-record__play { margin-top: 12px; max-width: 640px; }
+.rvd-record__play button.facade { aspect-ratio: auto; width: 100%; min-height: 0; padding: 14px 18px; text-align: left; }
+.rvd-record__more { margin-top: 12px; }
+.rvd-record__more summary { cursor: pointer; color: var(--rvd-star); font-size: 18px; }
+.rvd-tracks { margin: 10px 0 0; padding-left: 28px; }
+.rvd-track { margin: 0 0 6px; max-width: none; }
+.rvd-track__by { color: var(--rvd-ink-2); font-size: 16px; }
+.rvd-track button.facade { display: inline-block; aspect-ratio: auto; width: auto; min-height: 0; margin-left: 6px; padding: 3px 12px; border-width: 1px; font-size: 16px; }
+.rvd-track div.facade { display: block; width: min(100%, 560px); margin: 8px 0 12px; }
+.rvd-ways { padding-left: 22px; }
+.rvd-credits p { font-size: 17px; color: var(--rvd-ink-2); }
+.rvd-credits b { color: var(--rvd-ink); }
+
+@media (max-width: 560px) {
+  body.room-rivendell { font-size: 18px; }
+  .rvd { width: calc(100% - 28px); }
+  .rvd-desk { padding: 14px; }
+  .rvd-track button.facade { display: block; margin: 4px 0 0; }
+}
+
+/* §154 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -34763,7 +34924,7 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §153 says every
+   shipped with no rule here at all — which on a street whose §154 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -34887,7 +35048,7 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §154 ── Print ───────────────────────────────────────────────────────────────
+/* §155 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

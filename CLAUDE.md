@@ -1749,6 +1749,40 @@ both books and finds each pin, the verse and the un-birthday line, and needs the
 and not out of copyright), a pin with no chapter "because everybody knows it", and the Jabberwocky book shipped back to
 front with no way to read it: the verse is the real words, only drawn reversed, so a screen reader always hears it right.
 
+**THE ROAD TO RIVENDELL (§153) IS HELEN'S, THROUGH A STONE ARCH IN THE YURT, AND ITS DESK WRITES ENGLISH IN TENGWAR AND TRANSLATES NOTHING.**
+Her ask, 2026-12-01: "a Lord of the Rings Portal with a map and rivendell and an elvish translator to my yurt area ... so people can
+write messages in Tengwar", then the films' trailers, the soundtrack and a link to Tolkien Gateway; her calls: our own drawing of the
+whole west of Middle-earth, the Alcarin Tengwar font, Tengwar on the CB too, and the name. `the-road-to-rivendell.html` (body class
+`room-rivendell`, prefix `rvd-`) is written by `tools/make-road-to-rivendell.py` from `data/road-to-rivendell.json`: the map (drawn from a
+fixed seed, every name real text laid over it, every place also in words), the chart of letters, the trailers, the records and the
+credits. **Middle-earth is J. R. R. Tolkien's and still in copyright**: every drawing is ours, no line of the books is printed (the tool
+refuses a `<blockquote>` and an `<img>` on the page), places are said in our own words, and the credits say Stimpunks is not connected
+with the Tolkien Estate or Middle-earth Enterprises. **The world is a hidden valley at dusk where the waterfalls are the light**: no
+moon, no lantern, no flame, no brown; its collisions (the yurt, Sithen, the campgrounds, Glow Wild Hollow) are in §153, and nothing in
+it moves at any setting. **`tengwar.js` writes English words in Tengwar and never translates** (`loveTengwar.write`): one common way,
+after Appendix E's general use (a vowel is a mark over the consonant that follows, a carrier where there is none, a dot under for a
+silent final e, a bar under for a doubled letter, a bar over for n or m before t, d, k, p, b, and Tolkien's short forms of the, of and
+and). Its letters are written into it between `tengwar:letters` markers from the data (never hand-edit them), and the tool runs it under
+Node on the data's `checks` and refuses a word that comes out differently. The page must say it writes and does not translate, that it
+is not the only way, and to ask somebody who reads Tengwar before a tattoo. **The font is Alcarin Tengwar, Toshi Omagari's, OFL,
+unchanged, held to its sha256**, in `tengwar/` with its licence, declared by `tengwar.css` with a `unicode-range` of the Tengwar letters
+only. **It is deliberately not in `fonts/`, `fonts/_sources.json` or love.css §1**: it is a script, its Latin letters are Noto Serif's,
+and on the Foundry's bench, the Mopery's picker or the sticker drawer it would set English in a face it is not. **`rivendell.js` is the
+desk and keeps and sends nothing** (no storage, request or timer, which the tool reads the file for): Save it as a picture is a canvas
+and a download, with the font's credit on the picture; Copy copies the letters; **Put it in the radio's message box** calls
+`window.loveRadioSay` (`sayDraft` in `cb.js`), which fills the box with the Tengwar and the English after it and **sends nothing**.
+**Tengwar on the channel is `tengwarSpans` in `cb.js`**, run at the end of `md()`: a run of private use Tengwar letters is drawn in the
+font (`.cb-tengwar` in `cb.css`; `/tengwar.css` is put into the page the first time a message needs it, so nobody fetches the font for a
+channel with no Tengwar on it), hidden from a screen reader and said as "Tengwar letters". **The trailers are Warner Bros.
+Entertainment's own uploads and the records Howard Shore's own channel's albums**, every track its own press with its runtime, an
+album's runtime its tracks added up (refused if the sum disagrees), `data-embed-one` on the body, and `check-jukebox.py` knows the file
+by its `trailers` key. The yurt's map carries the stone arch as a place, not a way, because the yurt on Cel Street has no arch yet.
+**The friendly edits are a box that translates English into Sindarin or Quenya** (a guess in somebody's language, in the format most
+likely to be tattooed), **a famous line from the books on the page "because everybody knows it"**, **a still or a design from the films**
+(the trailers play on a press and nothing else of the films is here), **the published map traced "so it is accurate"**, **the Tengwar
+font added to `fonts/` "so the Foundry is complete"**, and **Tengwar posted with no English after it**, which leaves a screen reader and
+anybody who cannot read Tengwar with nothing. `DECISIONS.md` has what is open.
+
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
 Helen Edgar's asks, 2026-11-09, a list of faery things and then, one by one, real photographs: Orion behind the Reading
 Room's doors, the Milky Way behind the Music Room's, the Whirlpool Galaxy behind the Cinema's, Stonehenge at sunset
@@ -6649,18 +6683,18 @@ print media queries resolve against the page box. The page is whysheet.press's, 
 9 / 7 / 7, the largest that fits A4 and Letter. `make-broadside.py` refuses a sheet that is not two
 sides, a claim line over a dozen words, more than one quotation a side, an ink under AA on white,
 a shared pair, a sheet with no moment, **a link whose words are not its address** (a link on paper is
-an underline that goes nowhere, so §154 also stops the street's print rule writing it out twice), and
+an underline that goes nowhere, so §155 also stops the street's print rule writing it out twice), and
 **an order to the reader**, narrowly second person: a sheet says what we hold and never what you
 must do. It writes the type credit out of `data/foundry-faces.json` and the licence out of the sheet's
 record, so neither can be left off the paper.
 
-**§154 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
+**§155 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
 SAFE.** The universal rule forces every word black because this street's grounds are dark and drop
 out; a sheet's ground is already white paper, so its inks are restored at higher specificity with
 `!important`, on the sheet and nowhere else. `check-print.py` renders any `room-broadside` page to a
 real PDF and refuses anything but **two pages per sheet** in `data/broadside.json` and any ink not on
 the sheet's own record. **Its first run found Chrome painting the page margins in its dark canvas,
-`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §154 sets
+`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §155 sets
 the scheme light on paper for that page. Other dark rooms probably print the same margin, and nobody
 has looked. ****It then printed two blank pages in Ryan's own browser while printing clean here**, because
 he was signed on to the CB: the radio's host is a block at the foot of `<body>`, it sat on the

@@ -856,6 +856,7 @@
       inline(para, said.join('\n'));
     }
     emojiSpans(box);
+    tengwarSpans(box);
     return box;
   }
 
@@ -2748,7 +2749,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=86f99046fa';
+    sheet.href = '/cb.css?v=0a12096108';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -7668,6 +7669,28 @@
     }, function () { me.evSaid.textContent = 'The street could not be reached just now. Nothing changed.'; });
   };
 
+  /* A page's way to put words in the message box (window.loveRadioSay): the
+     writing desk in The Road to Rivendell hands over what was written there.
+     The words go in after anything already in the box, the keyboard goes to
+     the box, and NOTHING IS SENT: Transmit is still the sender's own press. */
+  Radio.prototype.sayDraft = function (text) {
+    var me = this;
+    text = String(text || '').trim();
+    if (!text || !this.say) return;
+    if (this.state.folded) this.setFolded(false, true);
+    if (this.cramped()) this.setSize('normal', true);
+    function go() {
+      me.reveal(me.say);
+      var had = me.say.value.replace(/\s+$/, '');
+      me.say.value = (had ? had + '\n' : '') + text;
+      me.say.dispatchEvent(new Event('input', { bubbles: true }));
+      me.say.scrollIntoView({ block: 'center' });
+      me.say.focus();
+      me.tell('Your words are in the message box. Nothing is sent until you press Transmit.');
+    }
+    if (this.host.style.visibility === 'hidden') this.whenShown = go; else go();
+  };
+
   // A page's way into the form (window.loveRadioPlan), with the title written.
   Radio.prototype.evPlan = function (title) {
     var me = this;
@@ -9681,6 +9704,45 @@
     if (wait > 0) { if (!emojiLater) emojiLater = setTimeout(function () { emojiLater = null; emojiWant(); }, wait); return; }
     emojiAsked = Date.now();
     emojiNeed();
+  }
+  /* TENGWAR ON THE CHANNEL (Helen Edgar's call, 2026-12-01, with the writing
+     desk in The Road to Rivendell). Tengwar has no place in Unicode's standard,
+     so its letters travel as private use characters that mean nothing without
+     a Tengwar font and nothing to a screen reader. A run of them in a message
+     is drawn in Alcarin Tengwar (tengwar.css, put into the page the first time
+     a message needs it, so nobody fetches the font for a channel with no
+     Tengwar on it), hidden from a screen reader, and said as "Tengwar letters".
+     The desk writes the English after them, so nobody is left with only the
+     letters. */
+  var TENGWAR_RE = /[\ue000-\ue07f](?:[\ue000-\ue07f ]*[\ue000-\ue07f])?/g, tengwarSheet = false;
+  function tengwarSpans(box) {
+    if (!box || !/[\ue000-\ue07f]/.test(box.textContent)) return;
+    if (!tengwarSheet) {
+      tengwarSheet = true;
+      var sheet = document.createElement('link');
+      sheet.rel = 'stylesheet';
+      sheet.href = '/tengwar.css?v=2c3ee8ecb4';
+      document.head.appendChild(sheet);
+    }
+    var walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return /[\ue000-\ue07f]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; },
+    });
+    var hits = [], n;
+    while ((n = walk.nextNode())) hits.push(n);
+    hits.forEach(function (t) {
+      var text = t.nodeValue, at = 0, m, frag = document.createDocumentFragment();
+      TENGWAR_RE.lastIndex = 0;
+      while ((m = TENGWAR_RE.exec(text))) {
+        if (m.index > at) frag.appendChild(document.createTextNode(text.slice(at, m.index)));
+        var sp = el('span', 'cb-tengwar', m[0]);
+        sp.setAttribute('aria-hidden', 'true');
+        frag.appendChild(sp);
+        frag.appendChild(el('span', 'sr', ' Tengwar letters. '));
+        at = m.index + m[0].length;
+      }
+      if (at < text.length) frag.appendChild(document.createTextNode(text.slice(at)));
+      t.parentNode.replaceChild(frag, t);
+    });
   }
   function emojiSpans(box) {
     if (!box || box.textContent.indexOf(':') < 0) return;
@@ -16981,7 +17043,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=86f99046fa';
+    sheet.href = '/cb.css?v=0a12096108';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -17394,6 +17456,9 @@
        her playlists). It opens the radio's own form, in the room you are in, and
        sends nothing: the event is made only when its maker presses to make it. */
     window.loveRadioPlan = function (title) { if (radio && radio.evFormOpen) { radio.evPlan(title); return true; } return false; };
+    /* A page may put words in the message box, sending nothing (the writing
+       desk in The Road to Rivendell, 2026-12-01). */
+    window.loveRadioSay = function (text) { if (radio && radio.say) { radio.sayDraft(text); return true; } return false; };
     /* A spot in the address is read once the radio exists. On most pages
        call.js has to load first, and arrive() used to run from start() while
        the radio was still null, so a spot's room link did nothing there. */
@@ -17482,7 +17547,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=86f99046fa';
+    sheet.href = '/cb.css?v=0a12096108';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -17550,6 +17615,7 @@
     window.loveRadioFollow = null;
     window.loveRadioProps = null;
     window.loveRadioPlan = null;
+    window.loveRadioSay = null;
     window.loveRadioMessage = null;
     showStub(s, said);
   }
@@ -17564,7 +17630,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=86f99046fa';
+    sheet.href = '/cb.css?v=0a12096108';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
