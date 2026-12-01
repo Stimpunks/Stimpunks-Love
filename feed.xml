@@ -7,7 +7,14 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Tue, 24 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Start anywhere, plan a listen-along, and the Music Book in 3D</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-01-music-book-more</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-01-music-book-more</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Every playlist in Helen Edgar’s Music Book has Start anywhere, at her pick: the playlist begins at one of its songs picked at random and plays on in order from there. YouTube’s player cannot truly shuffle, so it never says shuffle. Plan a listen-along beside each playlist opens the radio’s event form with the playlist’s name written in, for anybody signed on to the CB. Nothing is sent until you choose when and make the event. The Music Book hangs on the right-hand wall of the Music Room on Cel Street, every playlist and song playable from there, with a place to stand at it. The book can now be brought up to date from Helen’s YouTube channel when she adds songs or playlists, by a tool that says what would change before it writes anything.</description>
+    </item>
     <item>
       <title>William’s music under Community Constructionism</title>
       <link>https://stimpunks.world/changelog.html#2026-11-21-william</link>

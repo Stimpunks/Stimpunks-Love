@@ -28834,6 +28834,12 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
 .room-music .mus-book__play .facade__play { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; letter-spacing: .12em; color: var(--rdr-flame-2); inset: auto auto 16px 18px; }
 .mus-book__title { margin: 0; padding: 16px 18px; background: var(--rdr-panel); border: 1px dashed rgba(214,176,106,.5); border-radius: 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 20px; }
 .mus-book__more { max-width: 720px; padding: 0 4px; }
+/* Start anywhere and Plan a listen-along (Helen's picks, 2026-11-24): two small
+   word buttons on one line under the bar, in the room's flame ink. */
+.mus-book__also { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.room-music .mus-book__alsobtn { padding: 2px 0; cursor: pointer; background: none; border: 0; font: inherit; font-size: 15px; font-style: italic; color: var(--rdr-flame-2); text-decoration: underline; text-decoration-color: rgba(255,199,110,.45); text-underline-offset: 3px; }
+.room-music .mus-book__alsobtn:hover { text-decoration-color: var(--rdr-flame-2); }
+.room-music .mus-book__alsobtn:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
 .mus-book__name { cursor: pointer; padding: 8px 0; font-size: 15px; font-style: italic; color: var(--rdr-ink-2); }
 .mus-book__go { margin: 4px 0 8px; font-size: 16px; }
 .mus-book__go--soon { font-style: italic; color: var(--rdr-ink-2); }

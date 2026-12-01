@@ -22,14 +22,40 @@
     var own = book.querySelector('.mus-book__play button.facade');
     if (own) plates.set(book, own.outerHTML);
   });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-mb-song]'), function (b) { b.hidden = false; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mb-song], [data-mb-also]'), function (b) { b.hidden = false; });
+
+  /* START ANYWHERE (Helen's pick, 2026-11-24): the playlist begins at one of its
+     songs picked at random and plays on in order from there. YouTube's player
+     cannot truly shuffle (Club Chronic measured it), so it never says shuffle.
+     PLAN A LISTEN-ALONG opens the radio's own event form with the playlist named,
+     through window.loveRadioPlan, and sends nothing: the event is made only when
+     its maker presses to make it. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-mb-random], [data-mb-plan]') : null;
+    if (!b) return;
+    var book = b.closest('[data-mb-list]');
+    if (!book) return;
+    if (b.hasAttribute('data-mb-random')) {
+      var all = book.querySelectorAll('[data-mb-song]');
+      if (all.length) start(book, all[Math.floor(Math.random() * all.length)].getAttribute('data-mb-song'));
+      return;
+    }
+    var name = book.getAttribute('data-mb-name') || 'a playlist';
+    if (!(window.loveRadioPlan && window.loveRadioPlan('Listen-along: ' + name))) {
+      b.textContent = 'Sign on to the CB to plan one';
+    }
+  });
 
   document.addEventListener('click', function (e) {
     var song = e.target && e.target.closest ? e.target.closest('[data-mb-song]') : null;
-    if (!song || !window.loveEmbed) return;
+    if (!song) return;
     var book = song.closest('[data-mb-list]');
-    if (!book) return;
-    var list = book.getAttribute('data-mb-list'), id = song.getAttribute('data-mb-song');
+    if (book) start(book, song.getAttribute('data-mb-song'));
+  });
+
+  function start(book, id) {
+    if (!window.loveEmbed) return;
+    var list = book.getAttribute('data-mb-list');
     var bar = book.querySelector('.mus-book__play');
     var btn = bar && bar.querySelector('button.facade');
     if (!btn && window.loveEmbed.toEntry(id, 0, true, list)) return;
@@ -40,7 +66,7 @@
     }
     btn.setAttribute('data-embed-entry', id);
     window.loveEmbed.press(btn);
-  });
+  }
 
   /* FIND A SONG (Helen's pick, 2026-11-24). Typing shows only the playlists with
      the words in a song, an artist or the playlist's name, their songs opened and
@@ -59,7 +85,7 @@
       wasOpen.set(l, !!(d && d.open));
       Array.prototype.forEach.call(l.querySelectorAll('.mus-book__songs li'), function (li, i) { li.value = i + 1; });
     });
-    var fold = function (s) { return (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+    var fold = function (s) { return (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     var wait = null;
     var run = function () {
       var said = box.value.trim(), q = fold(said), any = false;

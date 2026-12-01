@@ -103,7 +103,7 @@ out = ['<section class="mus-book" aria-labelledby="music-book">',
 for para in DATA["welcome"]:
     out.append(f'    <p class="mus-book__lede">{esc(para)}</p>')
 waiting = any(not pl.get("list") for p in parts for pl in p["lists"])
-out.append('    <p class="mus-book__how">Every playlist is a bar: press it and the whole playlist goes on right here, and runs until you stop it. Under each bar are its songs, in the playlist&rsquo;s own order: press &#9654; beside a song and the playlist plays from that song, in its own bar. There is also a link that opens it on YouTube. Nothing plays, and nothing is fetched from YouTube, until you press.'
+out.append('    <p class="mus-book__how">Every playlist is a bar: press it and the whole playlist goes on right here, and runs until you stop it. Under each bar are its songs, in the playlist&rsquo;s own order: press &#9654; beside a song and the playlist plays from that song, in its own bar. Start anywhere begins it at a song picked at random and plays on in order; Plan a listen-along opens the radio&rsquo;s Events with the playlist named, for a time to listen together while you host it. There is also a link that opens it on YouTube. Nothing plays, and nothing is fetched from YouTube, until you press.'
            + (' A playlist that says it is not on YouTube yet is on its way.' if waiting else '') + '</p>')
 opened = False
 # A CONTENTS LIST, A FINDER AND A NOW-PLAYING STRIP (Helen's picks, 2026-11-24, of ideas for
@@ -164,8 +164,10 @@ for p in parts:
         first_open = "" if opened or not pl.get("list") else " open"
         opened = opened or bool(first_open)
         mb = f' data-mb-list="{pl["list"]}" data-mb-name="{name}"' if pl.get("list") else ""
+        also = ("\n        " + f'<p class="mus-book__also" data-mb-also hidden><button type="button" class="mus-book__alsobtn" data-mb-random>Start anywhere</button> '
+                f'<button type="button" class="mus-book__alsobtn" data-mb-plan>Plan a listen-along</button></p>') if pl.get("list") and any(tracks) else ""
         out.append(f'''      <div class="mus-book__list" id="music-book-{slug(pl["name"])}"{mb}>
-        {top}
+        {top}{also}
         <details class="mus-book__more"{first_open}>
           <summary class="mus-book__name">The songs on {name}</summary>
           {go}

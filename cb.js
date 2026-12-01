@@ -7668,6 +7668,22 @@
     }, function () { me.evSaid.textContent = 'The street could not be reached just now. Nothing changed.'; });
   };
 
+  // A page's way into the form (window.loveRadioPlan), with the title written.
+  Radio.prototype.evPlan = function (title) {
+    var me = this;
+    if (this.state.folded) this.setFolded(false, true);
+    if (this.cramped()) this.setSize('normal', true);
+    function go() {
+      if (me.evSec && me.evSec.hidden) { me.tell('Events cannot be planned from here just now.'); return; }
+      me.reveal(me.evMakeBtn);
+      me.evFormOpen(null);
+      var t = me.evForm.querySelector('#cb-ev-f-title');
+      if (t) { t.value = String(title || '').slice(0, 100); t.scrollIntoView({ block: 'center' }); t.focus(); }
+      me.tell('The event form is open with its title written. Choose when, then make it, or leave it.');
+    }
+    if (this.host.style.visibility === 'hidden') this.whenShown = go; else go();
+  };
+
   /* SCHEDULE AN EVENT, or change one: a form in the tray, every field labelled,
      every time in your own clock and zone, which is the clock a repeating
      event keeps to from then on. */
@@ -17373,6 +17389,11 @@
        page never writes it. */
     window.loveRadioFollow = function (tag, on) { return radio ? radio.followTag(tag, on) : false; };
     window.loveRadioProps = function () { if (radio) { radio.toProps(); return true; } return false; };
+    /* A page may start an event the way Schedule an event does, with its title
+       filled in (Helen's Music Room, 2026-11-24: plan a listen-along for one of
+       her playlists). It opens the radio's own form, in the room you are in, and
+       sends nothing: the event is made only when its maker presses to make it. */
+    window.loveRadioPlan = function (title) { if (radio && radio.evFormOpen) { radio.evPlan(title); return true; } return false; };
     /* A spot in the address is read once the radio exists. On most pages
        call.js has to load first, and arrive() used to run from start() while
        the radio was still null, so a spot's room link did nothing there. */
@@ -17528,6 +17549,7 @@
     window.loveRadioEditCard = null;
     window.loveRadioFollow = null;
     window.loveRadioProps = null;
+    window.loveRadioPlan = null;
     window.loveRadioMessage = null;
     showStub(s, said);
   }
