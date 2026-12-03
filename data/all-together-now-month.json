@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-02T12:19Z",
+ "set": "2026-12-03T12:18Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-02T12:19:17Z"
+     "2026-12-03T12:18:54Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-02T12:19:17Z"
+     "2026-12-03T12:18:54Z"
     ]
    ]
   }
@@ -105,26 +105,6 @@
    "published": "2026-12-02T10:44:33Z",
    "state": "screen",
    "runs": 589,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "TL07FkL0S38",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Still blows my mind that I used to do farmers markets",
-   "published": "2026-11-02T14:57:54Z",
-   "state": "screen",
-   "runs": 30,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "bt2sZJB2YJM",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "This country could be so good. It could be so, so, so good y’all…",
-   "published": "2026-11-03T00:22:32Z",
-   "state": "screen",
-   "runs": 94,
    "channel": "Farming While Beige"
   },
   {
@@ -565,6 +545,16 @@
    "published": "2026-12-01T17:45:47Z",
    "state": "screen",
    "runs": 73,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "xlp_BVs-syg",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "She got powers 😳",
+   "published": "2026-12-02T14:14:23Z",
+   "state": "screen",
+   "runs": 160,
    "channel": "Farming While Beige"
   }
  ]
