@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-03T12:18Z",
+ "set": "2026-12-04T12:32Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-03T12:18:54Z"
+     "2026-12-04T12:32:07Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-03T12:18:54Z"
+     "2026-12-04T12:32:07Z"
     ]
    ]
   }
@@ -108,23 +108,13 @@
    "channel": "Farming While Beige"
   },
   {
-   "id": "qW1iAVv3UaY",
+   "id": "Ruv98dBwDeM",
    "source": "farming-while-beige",
-   "form": "short",
-   "title": "Willow and Oak… and communism…",
-   "published": "2026-11-03T17:29:08Z",
+   "form": "long",
+   "title": "The Road to Hell and Noble Savage Mythology",
+   "published": "2026-12-03T16:12:41Z",
    "state": "screen",
-   "runs": 49,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "IcOl8XYL31o",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "The stickers have finally arrived!",
-   "published": "2026-11-03T22:49:30Z",
-   "state": "screen",
-   "runs": 46,
+   "runs": 241,
    "channel": "Farming While Beige"
   },
   {
@@ -555,6 +545,16 @@
    "published": "2026-12-02T14:14:23Z",
    "state": "screen",
    "runs": 160,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "_HBwTPS8Cos",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "I suspect the fragile one is the guy having a meltdown in a strangers comments 😅",
+   "published": "2026-12-03T20:41:56Z",
+   "state": "screen",
+   "runs": 142,
    "channel": "Farming While Beige"
   }
  ]
