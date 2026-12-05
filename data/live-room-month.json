@@ -243,76 +243,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "5tFv_E2WQes",
-   "source": "kexp",
-   "form": "long",
-   "title": "sub:shaman - Apnea (Live on KEXP)",
-   "published": "2026-11-04T14:00:11Z",
-   "state": "screen",
-   "runs": 275,
-   "channel": "KEXP"
-  },
-  {
-   "id": "GNOjXB9p2_s",
-   "source": "kexp",
-   "form": "long",
-   "title": "sub:shaman - eat my tongue (Live on KEXP)",
-   "published": "2026-11-04T14:00:30Z",
-   "state": "screen",
-   "runs": 254,
-   "channel": "KEXP"
-  },
-  {
-   "id": "GXVZMiDbtiM",
-   "source": "kexp",
-   "form": "long",
-   "title": "sub:shaman - Full Performance (Live on KEXP)",
-   "published": "2026-11-04T16:00:20Z",
-   "state": "screen",
-   "runs": 1548,
-   "channel": "KEXP"
-  },
-  {
-   "id": "wj7Hkryx7hg",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - Whoa!!! (Live on KEXP)",
-   "published": "2026-11-05T12:00:10Z",
-   "state": "screen",
-   "runs": 127,
-   "channel": "KEXP"
-  },
-  {
-   "id": "9utHd3OrPeE",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - Christine Thompson (Live on KEXP)",
-   "published": "2026-11-05T12:00:17Z",
-   "state": "screen",
-   "runs": 180,
-   "channel": "KEXP"
-  },
-  {
-   "id": "ewRuCAeb1EU",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - This Kind Of Meth (Make You Confess) (Live on KEXP)",
-   "published": "2026-11-05T12:00:34Z",
-   "state": "screen",
-   "runs": 174,
-   "channel": "KEXP"
-  },
-  {
-   "id": "jJZ7ZeS06NQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - Roomful Of Cool (Live on KEXP)",
-   "published": "2026-11-05T12:00:39Z",
-   "state": "screen",
-   "runs": 163,
-   "channel": "KEXP"
-  },
-  {
    "id": "_kWuO8rN-hE",
    "source": "kexp",
    "form": "long",
@@ -1173,13 +1103,13 @@
    "channel": "KEXP"
   },
   {
-   "id": "dF4A4uB5Scs",
+   "id": "ZlzHXgDY2mU",
    "source": "kexp",
-   "form": "short",
-   "title": "sub:shaman performs \"eat my tongue\" & more Live on KEXP",
-   "published": "2026-11-04T18:04:19Z",
+   "form": "long",
+   "title": "Nick Hakim - Full Performance (Live on KEXP)",
+   "published": "2026-12-04T16:00:37Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 1768,
    "channel": "KEXP"
   },
   {
@@ -1343,14 +1273,14 @@
    "channel": "KEXP"
   },
   {
-   "id": "jWJ3KuGTaVI",
-   "source": "kcrw",
-   "form": "long",
-   "title": "This Is Lorelei: Live On KCRW",
-   "published": "2026-11-04T15:00:35Z",
+   "id": "DxebdYpY298",
+   "source": "kexp",
+   "form": "short",
+   "title": "Nick Hakim performs \"I Can See\" & more Live on KEXP",
+   "published": "2026-12-04T18:12:47Z",
    "state": "screen",
-   "runs": 997,
-   "channel": "KCRW"
+   "runs": 60,
+   "channel": "KEXP"
   },
   {
    "id": "3-MGhXw0laU",
@@ -1463,16 +1393,6 @@
    "channel": "KCRW"
   },
   {
-   "id": "fqmPCGOykMg",
-   "source": "kcrw",
-   "form": "short",
-   "title": "Rostam's Must-Listen CD",
-   "published": "2026-11-04T15:00:01Z",
-   "state": "screen",
-   "runs": 68,
-   "channel": "KCRW"
-  },
-  {
    "id": "lG3tidQlNjk",
    "source": "kcrw",
    "form": "short",
@@ -1498,13 +1418,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ]
   },
@@ -1512,13 +1432,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ]
   },
@@ -1526,16 +1446,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-04T12:35:44Z"
+     "2026-12-05T12:23:36Z"
     ]
    ]
   }
  },
- "set": "2026-12-04T12:35Z"
+ "set": "2026-12-05T12:23Z"
 }
