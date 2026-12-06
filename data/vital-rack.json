@@ -72,19 +72,19 @@
    "channel_id": "UCle9AaDvd89jq8qWT1QiWkw"
   }
  ],
- "set": "2026-12-05T12:16Z",
+ "set": "2026-12-06T12:16Z",
  "covered": {
   "derek-sarno": {
    "long": [
     [
      "2026-05-13T01:51:37Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2023-12-17T13:50:49Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -92,13 +92,13 @@
    "long": [
     [
      "2026-01-21T17:01:34Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2024-06-25T17:41:47Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -106,13 +106,13 @@
    "long": [
     [
      "2026-06-21T13:12:12Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2023-11-17T18:22:08Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -120,13 +120,13 @@
    "long": [
     [
      "2025-05-17T16:11:03Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-07-29T21:55:18Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -134,13 +134,13 @@
    "long": [
     [
      "2024-05-03T15:53:16Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T17:51:42Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -148,13 +148,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-03-27T16:41:33Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -162,13 +162,13 @@
    "long": [
     [
      "2026-06-10T16:00:02Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2025-03-17T14:24:38Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -176,13 +176,13 @@
    "long": [
     [
      "2026-08-08T14:00:06Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-09-07T13:15:29Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -190,13 +190,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-08-28T18:16:47Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -204,13 +204,13 @@
    "long": [
     [
      "2026-03-29T16:00:59Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2026-04-02T16:01:06Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   },
@@ -218,28 +218,18 @@
    "long": [
     [
      "2026-06-17T16:06:03Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ],
    "short": [
     [
      "2025-11-15T01:00:09Z",
-     "2026-12-05T12:16:39Z"
+     "2026-12-06T12:16:16Z"
     ]
    ]
   }
  },
  "telly": [
-  {
-   "id": "tnq-rSup_NE",
-   "source": "derek-sarno",
-   "form": "long",
-   "title": "Cooking For a Farm That Gives Me Hope",
-   "published": "2026-11-05T22:22:46Z",
-   "state": "screen",
-   "runs": 1701,
-   "channel": "Derek Sarno"
-  },
   {
    "id": "Tf47_i0MxKc",
    "source": "derek-sarno",
@@ -298,6 +288,16 @@
    "published": "2026-11-07T16:00:13Z",
    "state": "screen",
    "runs": 746,
+   "channel": "Rainbow Plant Life"
+  },
+  {
+   "id": "om2YW2Th4v0",
+   "source": "rainbow-plant-life",
+   "form": "long",
+   "title": "5-Ingredient Dinners (that actually taste great)",
+   "published": "2026-12-05T16:00:23Z",
+   "state": "screen",
+   "runs": 868,
    "channel": "Rainbow Plant Life"
   },
   {
@@ -421,16 +421,6 @@
    "channel": "Ahmad Noori"
   },
   {
-   "id": "6soIcyfjg-g",
-   "source": "ahmad-noori",
-   "form": "short",
-   "title": "How to Make Crispy Potato Rings at Home #cookinghacks #shorts",
-   "published": "2026-11-05T15:00:13Z",
-   "state": "screen",
-   "runs": 24,
-   "channel": "Ahmad Noori"
-  },
-  {
    "id": "EWScp8FcS2o",
    "source": "ahmad-noori",
    "form": "short",
@@ -509,16 +499,6 @@
    "state": "screen",
    "runs": 34,
    "channel": "So Vegan"
-  },
-  {
-   "id": "nRdLqZ1DJ_8",
-   "source": "veganproteins",
-   "form": "long",
-   "title": "My Fall Meal Prep: Dr. Greger's Daily Dozen + 128g Protein/Day",
-   "published": "2026-11-05T16:45:25Z",
-   "state": "screen",
-   "runs": 3488,
-   "channel": "VeganProteins"
   },
   {
    "id": "ka-hlg5g6Hs",
@@ -621,15 +601,6 @@
    "channel": "PB with J"
   },
   {
-   "id": "z3YvcHLAJp0",
-   "source": "pb-with-j",
-   "form": "long",
-   "title": "What to Eat When You're Tired of Dieting",
-   "published": "2026-12-01T16:10:00Z",
-   "state": "pending",
-   "why": "live, or not out yet"
-  },
-  {
    "id": "QNBKFv0Kb7A",
    "source": "pb-with-j",
    "form": "long",
@@ -640,13 +611,13 @@
    "channel": "PB with J"
   },
   {
-   "id": "_6KR7V8vSFk",
+   "id": "z3YvcHLAJp0",
    "source": "pb-with-j",
-   "form": "short",
-   "title": "Weight Loss: Oil-Free Recipes & Calorie Density Explained #shorts",
-   "published": "2026-11-05T13:42:31Z",
+   "form": "long",
+   "title": "What to Eat When You're Tired of Dieting",
+   "published": "2026-12-05T15:00:18Z",
    "state": "screen",
-   "runs": 45,
+   "runs": 723,
    "channel": "PB with J"
   },
   {
@@ -750,16 +721,6 @@
    "channel": "Yeung Man Cooking"
   },
   {
-   "id": "QBlKgmuIuzw",
-   "source": "yeung-man-cooking",
-   "form": "short",
-   "title": "Simple is Best!  #recipe #cooking #pasta #yeungmancooking",
-   "published": "2026-11-05T17:00:18Z",
-   "state": "screen",
-   "runs": 97,
-   "channel": "Yeung Man Cooking"
-  },
-  {
    "id": "bdkg9y6ruqg",
    "source": "yeung-man-cooking",
    "form": "short",
@@ -798,16 +759,6 @@
    "state": "screen",
    "runs": 46,
    "channel": "Yeung Man Cooking"
-  },
-  {
-   "id": "C63ghyTtxCw",
-   "source": "merle-oneal",
-   "form": "long",
-   "title": "$25. 21 Meals. One Week… AGAIN",
-   "published": "2026-11-05T21:15:57Z",
-   "state": "screen",
-   "runs": 1236,
-   "channel": "Merle O'Neal"
   },
   {
    "id": "AIeCFlkzuqM",
