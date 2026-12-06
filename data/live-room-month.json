@@ -243,66 +243,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "_kWuO8rN-hE",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - Radio Burst (Live on KEXP)",
-   "published": "2026-11-05T14:00:36Z",
-   "state": "screen",
-   "runs": 192,
-   "channel": "KEXP"
-  },
-  {
-   "id": "u-pJE8Udvpg",
-   "source": "kexp",
-   "form": "long",
-   "title": "Hariguem Zaboy - Full Performance (Live on KEXP)",
-   "published": "2026-11-05T16:00:22Z",
-   "state": "screen",
-   "runs": 835,
-   "channel": "KEXP"
-  },
-  {
-   "id": "0-N61rZsowk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Shabazz Palaces - Jheri Curl Jump (Live on KEXP)",
-   "published": "2026-11-06T12:00:14Z",
-   "state": "screen",
-   "runs": 222,
-   "channel": "KEXP"
-  },
-  {
-   "id": "FToJTq6fMgQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "Shabazz Palaces - Tongue In Chic (Live on KEXP)",
-   "published": "2026-11-06T12:00:14Z",
-   "state": "screen",
-   "runs": 254,
-   "channel": "KEXP"
-  },
-  {
-   "id": "1pfZ-p2A-8c",
-   "source": "kexp",
-   "form": "long",
-   "title": "Shabazz Palaces - Are You…Can You… Were You? (Felt) (Live on KEXP)",
-   "published": "2026-11-06T12:00:21Z",
-   "state": "screen",
-   "runs": 361,
-   "channel": "KEXP"
-  },
-  {
-   "id": "DAaFOY4fc00",
-   "source": "kexp",
-   "form": "long",
-   "title": "Shabazz Palaces - An Echo From The Hosts That Profess Infinitum (Live on KEXP)",
-   "published": "2026-11-06T12:00:27Z",
-   "state": "screen",
-   "runs": 335,
-   "channel": "KEXP"
-  },
-  {
    "id": "V8KJ89LFjD8",
    "source": "kexp",
    "form": "long",
@@ -1113,16 +1053,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "QAN9tM68JlM",
-   "source": "kexp",
-   "form": "short",
-   "title": "Hargiuem Zaboy performs \"Whoa!!!\" & more Live on KEXP at AXEAN Festival",
-   "published": "2026-11-05T18:05:25Z",
-   "state": "screen",
-   "runs": 59,
-   "channel": "KEXP"
-  },
-  {
    "id": "R4qXTklMJTc",
    "source": "kexp",
    "form": "short",
@@ -1393,16 +1323,6 @@
    "channel": "KCRW"
   },
   {
-   "id": "lG3tidQlNjk",
-   "source": "kcrw",
-   "form": "short",
-   "title": "Melody's Echo Chamber's Must Listen CD",
-   "published": "2026-11-05T15:00:11Z",
-   "state": "screen",
-   "runs": 51,
-   "channel": "KCRW"
-  },
-  {
    "id": "7qMVNHJ8DiU",
    "source": "kcrw",
    "form": "short",
@@ -1418,13 +1338,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ]
   },
@@ -1432,13 +1352,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ]
   },
@@ -1446,16 +1366,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-05T12:23:36Z"
+     "2026-12-06T12:22:46Z"
     ]
    ]
   }
  },
- "set": "2026-12-05T12:23Z"
+ "set": "2026-12-06T12:22Z"
 }
