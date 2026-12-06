@@ -9,34 +9,24 @@
    "channel_id": "UCj0VqueTI8SeTUS4rykh7Pw"
   }
  ],
- "set": "2026-12-05T12:18Z",
+ "set": "2026-12-06T12:17Z",
  "covered": {
   "future-in-bloom": {
    "long": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-05T12:18:06Z"
+     "2026-12-06T12:17:29Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-05T12:18:06Z"
+     "2026-12-06T12:17:29Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "1__vSL7kjNs",
-   "source": "future-in-bloom",
-   "form": "long",
-   "title": "How to Tell the Future of Climate Tech | Nat Bullard, Halcyon",
-   "published": "2026-11-05T13:00:20Z",
-   "state": "screen",
-   "runs": 2302,
-   "channel": "Future in Bloom with Steph Speirs"
-  },
   {
    "id": "zMgdEHUUJx4",
    "source": "future-in-bloom",
