@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-05T12:19Z",
+ "set": "2026-12-06T12:19Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-05T12:19:55Z"
+     "2026-12-06T12:19:16Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-05T12:19:55Z"
+     "2026-12-06T12:19:16Z"
     ]
    ]
   }
@@ -115,16 +115,6 @@
    "published": "2026-12-03T16:12:41Z",
    "state": "screen",
    "runs": 241,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "PRCxdJ39rEo",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "They picked another senator 😂",
-   "published": "2026-11-05T23:17:24Z",
-   "state": "screen",
-   "runs": 75,
    "channel": "Farming While Beige"
   },
   {
@@ -545,6 +535,16 @@
    "published": "2026-12-04T14:48:16Z",
    "state": "screen",
    "runs": 171,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "FheZ5gqlGVM",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "We sell chicken and eggs and beef and lamb and pet treats and junk and stuff 🥰",
+   "published": "2026-12-05T13:14:29Z",
+   "state": "screen",
+   "runs": 115,
    "channel": "Farming While Beige"
   }
  ]
