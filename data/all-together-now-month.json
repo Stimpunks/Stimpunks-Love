@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-06T12:19Z",
+ "set": "2026-12-07T12:19Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-06T12:19:16Z"
+     "2026-12-07T12:19:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-06T12:19:16Z"
+     "2026-12-07T12:19:00Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "OlPQcgdEESo",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "Abdul El-Sayed’s Agriculture Plan",
-   "published": "2026-11-07T01:57:36Z",
-   "state": "screen",
-   "runs": 538,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "nrZi_Ld4qQk",
    "source": "farming-while-beige",
@@ -545,6 +535,26 @@
    "published": "2026-12-05T13:14:29Z",
    "state": "screen",
    "runs": 115,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "i6SDt7Mj7Ig",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Liam, heavy cream, and my $300 a day habit",
+   "published": "2026-12-06T15:20:03Z",
+   "state": "screen",
+   "runs": 158,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "737U0BBIm0U",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "You need to activate your Trump account right now.",
+   "published": "2026-12-07T02:38:18Z",
+   "state": "screen",
+   "runs": 125,
    "channel": "Farming While Beige"
   }
  ]
