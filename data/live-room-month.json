@@ -183,16 +183,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "MCB7w3rwtpM",
-   "source": "acl",
-   "form": "short",
-   "title": "Gary Clark Jr. - What About The Children clip | Live on Austin City Limits TV",
-   "published": "2026-11-06T17:08:28Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "YcgB4zTUuME",
    "source": "acl",
    "form": "short",
@@ -243,14 +233,14 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "V8KJ89LFjD8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Shabazz Palaces - Full Performance (Live on KEXP)",
-   "published": "2026-11-06T16:00:24Z",
+   "id": "8b7Gd9DoxXM",
+   "source": "acl",
+   "form": "short",
+   "title": "Jelly Roll / The War and Treaty - S50 Episode Promo | Live From Austin City Limits TV",
+   "published": "2026-12-06T21:47:21Z",
    "state": "screen",
-   "runs": 1471,
-   "channel": "KEXP"
+   "runs": 28,
+   "channel": "Austin City Limits"
   },
   {
    "id": "fJjg0QykS5Q",
@@ -1053,13 +1043,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "R4qXTklMJTc",
+   "id": "2ff94j7NKnQ",
    "source": "kexp",
-   "form": "short",
-   "title": "Shabazz Palaces performs \"Tongue In Chic\" & more Live on KEXP",
-   "published": "2026-11-06T18:03:38Z",
+   "form": "long",
+   "title": "The Animeros - Mamba Mambo (Live on KEXP)",
+   "published": "2026-12-07T12:00:11Z",
    "state": "screen",
-   "runs": 61,
+   "runs": 255,
+   "channel": "KEXP"
+  },
+  {
+   "id": "ePSkkM3U2HU",
+   "source": "kexp",
+   "form": "long",
+   "title": "The Animeros  - La Camita (Live on KEXP)",
+   "published": "2026-12-07T12:00:15Z",
+   "state": "screen",
+   "runs": 213,
+   "channel": "KEXP"
+  },
+  {
+   "id": "tOyYlpvS79Q",
+   "source": "kexp",
+   "form": "long",
+   "title": "The Animeros - Ponchote de Ritmo (Live on KEXP)",
+   "published": "2026-12-07T12:00:17Z",
+   "state": "screen",
+   "runs": 270,
+   "channel": "KEXP"
+  },
+  {
+   "id": "d4Ahl66ZtP8",
+   "source": "kexp",
+   "form": "long",
+   "title": "The Animeros - Danza de Los Saguaros (Live on KEXP)",
+   "published": "2026-12-07T12:00:27Z",
+   "state": "screen",
+   "runs": 169,
    "channel": "KEXP"
   },
   {
@@ -1321,16 +1341,6 @@
    "state": "screen",
    "runs": 2917,
    "channel": "KCRW"
-  },
-  {
-   "id": "7qMVNHJ8DiU",
-   "source": "kcrw",
-   "form": "short",
-   "title": "Melody's Echo Chamber \"I Follow You\" Live On KCRW",
-   "published": "2026-11-06T15:00:19Z",
-   "state": "screen",
-   "runs": 46,
-   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1338,13 +1348,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ]
   },
@@ -1352,13 +1362,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ]
   },
@@ -1366,16 +1376,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-06T12:22:46Z"
+     "2026-12-07T12:22:34Z"
     ]
    ]
   }
  },
- "set": "2026-12-06T12:22Z"
+ "set": "2026-12-07T12:22Z"
 }
