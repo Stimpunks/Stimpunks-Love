@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-07T12:19Z",
+ "set": "2026-12-08T12:18Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-07T12:19:00Z"
+     "2026-12-08T12:18:34Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-07T12:19:00Z"
+     "2026-12-08T12:18:34Z"
     ]
    ]
   }
@@ -105,26 +105,6 @@
    "published": "2026-12-03T16:12:41Z",
    "state": "screen",
    "runs": 241,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "YxHPy3vmGI4",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "No more hero worship.",
-   "published": "2026-11-07T16:34:54Z",
-   "state": "screen",
-   "runs": 65,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "F5SD3bRjNvw",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Abdul talking about farming is like me talking about tech? 😂",
-   "published": "2026-11-07T18:11:16Z",
-   "state": "screen",
-   "runs": 76,
    "channel": "Farming While Beige"
   },
   {
@@ -555,6 +535,36 @@
    "published": "2026-12-07T02:38:18Z",
    "state": "screen",
    "runs": 125,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "D4YDxuME794",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "This is a level of hubris I could only ever dream of aspiring to 😂",
+   "published": "2026-12-07T14:42:27Z",
+   "state": "screen",
+   "runs": 41,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "qh_8ZXBHh8Y",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Elon doesn’t have a tax problem or a stock price problem. He has a political problem.",
+   "published": "2026-12-07T19:07:07Z",
+   "state": "screen",
+   "runs": 143,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "OuqHRPZEDJA",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "What money laundering ain’t,",
+   "published": "2026-12-07T23:04:28Z",
+   "state": "screen",
+   "runs": 114,
    "channel": "Farming While Beige"
   }
  ]
