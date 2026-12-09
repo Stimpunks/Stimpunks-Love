@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "5poLXxo1Tt8",
-   "source": "acl",
-   "form": "long",
-   "title": "Black Pumas - Ice Cream (Pay Phone) clip | Live on Austin City Limits TV",
-   "published": "2026-11-08T21:27:25Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "l5_64GLzoFA",
    "source": "acl",
    "form": "long",
@@ -183,6 +173,16 @@
    "channel": "Austin City Limits"
   },
   {
+   "id": "huHfW5DjRVs",
+   "source": "acl",
+   "form": "long",
+   "title": "Marcus King Band - No Room For Blue | Live on Austin City Limits TV",
+   "published": "2026-12-08T17:39:58Z",
+   "state": "screen",
+   "runs": 239,
+   "channel": "Austin City Limits"
+  },
+  {
    "id": "e3g0zYUgbuo",
    "source": "acl",
    "form": "short",
@@ -231,56 +231,6 @@
    "state": "screen",
    "runs": 28,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "fJjg0QykS5Q",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - Full Performance (Live on KEXP)",
-   "published": "2026-11-09T03:31:38Z",
-   "state": "screen",
-   "runs": 2027,
-   "channel": "KEXP"
-  },
-  {
-   "id": "o06k79idM9E",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - Sunshine (Live on KEXP)",
-   "published": "2026-11-09T12:00:04Z",
-   "state": "screen",
-   "runs": 295,
-   "channel": "KEXP"
-  },
-  {
-   "id": "Eym4VYd6OsM",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - In Real Time (Live on KEXP)",
-   "published": "2026-11-09T12:00:12Z",
-   "state": "screen",
-   "runs": 196,
-   "channel": "KEXP"
-  },
-  {
-   "id": "rbgBXm-GnJo",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - My World (Beyond) (Live on KEXP)",
-   "published": "2026-11-09T12:00:15Z",
-   "state": "screen",
-   "runs": 296,
-   "channel": "KEXP"
-  },
-  {
-   "id": "rlJ7aOPueXI",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - Dreamer Too (Live on KEXP)",
-   "published": "2026-11-09T12:00:37Z",
-   "state": "screen",
-   "runs": 279,
-   "channel": "KEXP"
   },
   {
    "id": "xdr2Wm_byXk",
@@ -1123,6 +1073,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "cM-Ys-qeERo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sababa 5 - Full Performance (Live on KEXP)",
+   "published": "2026-12-08T16:00:34Z",
+   "state": "screen",
+   "runs": 2015,
+   "channel": "KEXP"
+  },
+  {
    "id": "2tyQWtK8wbQ",
    "source": "kexp",
    "form": "short",
@@ -1283,6 +1243,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "rzab4aUhHm0",
+   "source": "kexp",
+   "form": "short",
+   "title": "Sababa 5 performs \"Pur\" & more Live on KEXP",
+   "published": "2026-12-08T18:45:58Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "KEXP"
+  },
+  {
    "id": "3-MGhXw0laU",
    "source": "kcrw",
    "form": "long",
@@ -1391,6 +1361,16 @@
    "state": "screen",
    "runs": 2917,
    "channel": "KCRW"
+  },
+  {
+   "id": "MSFZKmjIe5g",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Boys Noize's Must-Listen Albums",
+   "published": "2026-12-08T15:00:39Z",
+   "state": "screen",
+   "runs": 767,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1398,13 +1378,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ]
   },
@@ -1412,13 +1392,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ]
   },
@@ -1426,16 +1406,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-08T12:22:07Z"
+     "2026-12-09T12:22:38Z"
     ]
    ]
   }
  },
- "set": "2026-12-08T12:22Z"
+ "set": "2026-12-09T12:22Z"
 }
