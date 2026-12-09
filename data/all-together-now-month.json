@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-08T12:18Z",
+ "set": "2026-12-09T12:19Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-08T12:18:34Z"
+     "2026-12-09T12:19:01Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-08T12:18:34Z"
+     "2026-12-09T12:19:01Z"
     ]
    ]
   }
@@ -565,6 +565,16 @@
    "published": "2026-12-07T23:04:28Z",
    "state": "screen",
    "runs": 114,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "O7rrV7zMrJ8",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "This is the wildest story I’ve heard in a minute 😂",
+   "published": "2026-12-08T14:03:33Z",
+   "state": "screen",
+   "runs": 136,
    "channel": "Farming While Beige"
   }
  ]
