@@ -90,8 +90,28 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-11-28T12:20Z",
+ "set": "2026-12-10T12:26Z",
  "log": [
+  {
+   "id": "nPeqb7so9L4",
+   "source": "tina-huang",
+   "form": "long",
+   "title": "Local AI Memory (build with me)",
+   "published": "2026-12-05T11:15:12Z",
+   "state": "screen",
+   "runs": 890,
+   "channel": "Tina Huang"
+  },
+  {
+   "id": "evmxl4KGqbY",
+   "source": "tina-huang",
+   "form": "long",
+   "title": "Local AI In 19 Minutes",
+   "published": "2026-12-07T11:47:04Z",
+   "state": "screen",
+   "runs": 1137,
+   "channel": "Tina Huang"
+  },
   {
    "id": "kmnApfAmoj0",
    "source": "tina-huang",
@@ -113,54 +133,14 @@
    "channel": "Tina Huang"
   },
   {
-   "id": "S49gppZl8H0",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Anthropic Just Released A New System For Using Claude Code",
-   "published": "2026-10-30T15:18:27Z",
+   "id": "V65WECyJMBE",
+   "source": "tina-huang",
+   "form": "short",
+   "title": "Office For My AI Agents",
+   "published": "2026-12-09T14:49:31Z",
    "state": "screen",
-   "runs": 958,
-   "channel": "AI LABS"
-  },
-  {
-   "id": "oTWUyW_bR-g",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Insane GitHub Repos To Actually 10x Claude Video Editing",
-   "published": "2026-11-02T15:00:15Z",
-   "state": "screen",
-   "runs": 896,
-   "channel": "AI LABS"
-  },
-  {
-   "id": "3DklR44DHnM",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Deepseek Just Released The Greatest Claude Code Workflow Ever",
-   "published": "2026-11-05T15:00:29Z",
-   "state": "screen",
-   "runs": 856,
-   "channel": "AI LABS"
-  },
-  {
-   "id": "of628n5754g",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Head Of Design At X's New Claude Skill Is Insane",
-   "published": "2026-11-07T15:00:30Z",
-   "state": "screen",
-   "runs": 736,
-   "channel": "AI LABS"
-  },
-  {
-   "id": "6gT2sGrYgHk",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "This Finally Cut Claude Code's Token Usage In Half",
-   "published": "2026-11-09T15:00:32Z",
-   "state": "screen",
-   "runs": 786,
-   "channel": "AI LABS"
+   "runs": 57,
+   "channel": "Tina Huang"
   },
   {
    "id": "-bv2xKQzZio",
@@ -233,44 +213,54 @@
    "channel": "AI LABS"
   },
   {
-   "id": "eDiQNFa-zYg",
-   "source": "matt-wolfe",
+   "id": "c23zV72oegc",
+   "source": "ai-labs",
    "form": "long",
-   "title": "AI News: The Only 6 Stories Worth Knowing This Week",
-   "published": "2026-10-30T21:15:04Z",
+   "title": "Anthropic Says You Don't Need Agents Anymore (Do This Now)",
+   "published": "2026-11-29T15:00:27Z",
    "state": "screen",
-   "runs": 1760,
-   "channel": "Matt Wolfe"
+   "runs": 889,
+   "channel": "AI LABS"
   },
   {
-   "id": "ep4psgAFOqc",
-   "source": "matt-wolfe",
+   "id": "lF2SJeaDHFI",
+   "source": "ai-labs",
    "form": "long",
-   "title": "How I Get Claude To Edit My Videos (Step-By-Step)",
-   "published": "2026-11-04T16:40:16Z",
+   "title": "Stripe’s Designer Revealed How To Actually Design Using Claude Code",
+   "published": "2026-12-02T15:30:39Z",
    "state": "screen",
-   "runs": 1964,
-   "channel": "Matt Wolfe"
+   "runs": 905,
+   "channel": "AI LABS"
   },
   {
-   "id": "IrAHINf0M6E",
-   "source": "matt-wolfe",
+   "id": "Cm-aOd5qSyY",
+   "source": "ai-labs",
    "form": "long",
-   "title": "AI News: New ChatGPT & Google Models (14 Updates Worth Knowing)",
-   "published": "2026-11-06T18:20:31Z",
+   "title": "This Is The Only Claude Code Tutorial You Ever Need",
+   "published": "2026-12-04T18:47:44Z",
    "state": "screen",
-   "runs": 1483,
-   "channel": "Matt Wolfe"
+   "runs": 1639,
+   "channel": "AI LABS"
   },
   {
-   "id": "2TM8W66NI_8",
-   "source": "matt-wolfe",
+   "id": "NAcXnV03r_w",
+   "source": "ai-labs",
    "form": "long",
-   "title": "Anthropic's Fable 5.2 is the World’s Best AI Model",
-   "published": "2026-11-09T23:16:34Z",
+   "title": "Cursor Engineer's Fastest Growing Repo Is The Best Claude Code System",
+   "published": "2026-12-06T15:00:10Z",
    "state": "screen",
-   "runs": 1247,
-   "channel": "Matt Wolfe"
+   "runs": 904,
+   "channel": "AI LABS"
+  },
+  {
+   "id": "X1M1ceOcGjs",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "Google's New Way Of Using Claude Code Is Actually Insane",
+   "published": "2026-12-08T15:15:47Z",
+   "state": "screen",
+   "runs": 831,
+   "channel": "AI LABS"
   },
   {
    "id": "pvl3z_GyU2Y",
@@ -323,113 +313,23 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "evXFML_Rnc0",
+   "id": "vWbrjkqwXkQ",
    "source": "matt-wolfe",
-   "form": "short",
-   "title": "3 Critical Tasks AI Can Automate For You",
-   "published": "2026-10-29T15:28:47Z",
+   "form": "long",
+   "title": "AI News: Did AI Just Break The Entire Internet?",
+   "published": "2026-12-04T20:20:12Z",
    "state": "screen",
-   "runs": 62,
+   "runs": 1744,
    "channel": "Matt Wolfe"
   },
   {
-   "id": "4sGplZdBy6A",
+   "id": "Bf2pAcn394M",
    "source": "matt-wolfe",
-   "form": "short",
-   "title": "When a humanoid and a drone become besties",
-   "published": "2026-10-30T19:21:44Z",
+   "form": "long",
+   "title": "Sneaky AI Breakthroughs Everybody Missed",
+   "published": "2026-12-09T15:30:31Z",
    "state": "screen",
-   "runs": 57,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "_9R7QOhJh-o",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Glasses That Make You Telepathic",
-   "published": "2026-10-31T18:16:57Z",
-   "state": "screen",
-   "runs": 75,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "h5SNFLIZl_U",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Would you be excited to see this at Disneyland?",
-   "published": "2026-11-02T04:16:43Z",
-   "state": "screen",
-   "runs": 74,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "lZes3U_WIug",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Generate Worlds in Real-Time (Free & Open Source)",
-   "published": "2026-11-02T23:12:03Z",
-   "state": "screen",
-   "runs": 75,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "PRAY_SewRxI",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "A real-life speeder bike from Return of the Jedi (Not AI)",
-   "published": "2026-11-03T20:51:24Z",
-   "state": "screen",
-   "runs": 64,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "hniPlxcQ7X4",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "What will people REALLY use these for?",
-   "published": "2026-11-05T19:07:54Z",
-   "state": "screen",
-   "runs": 79,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "w3z3Fa7ACt8",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "That is Some Crazy Fabric",
-   "published": "2026-11-07T07:36:33Z",
-   "state": "screen",
-   "runs": 70,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "A5SfzBD6M3o",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Claude Code Just Called My Phone",
-   "published": "2026-11-07T17:00:37Z",
-   "state": "screen",
-   "runs": 67,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "jKjir4-HmQI",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "This controls games characters AND robots",
-   "published": "2026-11-08T18:30:51Z",
-   "state": "screen",
-   "runs": 74,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "GcFRheDNh5U",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "This Airtaxi is Ready For Primetime!",
-   "published": "2026-11-10T04:29:38Z",
-   "state": "screen",
-   "runs": 83,
+   "runs": 1079,
    "channel": "Matt Wolfe"
   },
   {
@@ -623,64 +523,54 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "c3HHFL_lsLM",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "The Future Of The Internet Isn't Open For Your Agent. Muse, Dots And Claude Duet Will Find Out.",
-   "published": "2026-10-31T15:00:28Z",
+   "id": "7URsZ4F9BNs",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "3D Printing in OPEN SPACE?!",
+   "published": "2026-11-30T16:02:33Z",
    "state": "screen",
-   "runs": 1702,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 108,
+   "channel": "Matt Wolfe"
   },
   {
-   "id": "KDGxQtfjBj0",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Salesforce Just Helped Microsoft. You're Picking The Winner Of A Trillion-Dollar Fight.",
-   "published": "2026-11-01T17:00:32Z",
+   "id": "XLluTk3LyKY",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "These Headphones Can Hear Your Silent Thoughts",
+   "published": "2026-12-03T15:40:54Z",
    "state": "screen",
-   "runs": 1761,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 74,
+   "channel": "Matt Wolfe"
   },
   {
-   "id": "JFoDdKuRmSk",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "You've Never Lost $19 Billion. So Why Are You Playing It Safer Than Zuckerberg?",
-   "published": "2026-11-03T15:00:08Z",
+   "id": "MnpZBhxzFss",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "HUGE AI Encryption Scandal Explained",
+   "published": "2026-12-05T14:15:12Z",
    "state": "screen",
-   "runs": 1346,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 128,
+   "channel": "Matt Wolfe"
   },
   {
-   "id": "-5cDYPwNf5g",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Elon's AI Agent Has a Massive Cost Problem",
-   "published": "2026-11-04T15:00:03Z",
+   "id": "F3-3L9NtaeY",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Real Steel in Real Life!",
+   "published": "2026-12-07T15:56:34Z",
    "state": "screen",
-   "runs": 968,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 60,
+   "channel": "Matt Wolfe"
   },
   {
-   "id": "S6SEgMooZpE",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "The end of git? OpenAI CTO on the future of coding.",
-   "published": "2026-11-06T15:00:23Z",
+   "id": "tFy9VPSs1Xw",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Honest review of the \"most realistic\" AI ever...",
+   "published": "2026-12-09T20:00:15Z",
    "state": "screen",
-   "runs": 966,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
-  },
-  {
-   "id": "illf65HD_t4",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Is the AI Boom Over? Let's Talk About It.",
-   "published": "2026-11-08T17:00:26Z",
-   "state": "screen",
-   "runs": 1172,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 114,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "OEY-vm7qRHc",
@@ -766,7 +656,7 @@
    "id": "y0WVOisJ6Js",
    "source": "nate-b-jones",
    "form": "long",
-   "title": "GPT-6.2 Astra got brutal reviews. Gemini 4 Neon got raves. Here's why both are right.",
+   "title": "You're Judging the AI Race Wrong. OpenAI, Google and Anthropic aren't Building the Same AI Anymore.",
    "published": "2026-11-23T15:00:17Z",
    "state": "screen",
    "runs": 1348,
@@ -786,30 +676,70 @@
    "id": "sVz7k4rlXU8",
    "source": "nate-b-jones",
    "form": "long",
-   "title": "Is AI Just Making You Faster At A Job You Never Wanted? 4 Steps To Find A Better Use For It.",
+   "title": "Everyone's Telling You To Be More Ambitious With AI. Ambitious About What?",
    "published": "2026-11-27T16:00:16Z",
    "state": "screen",
    "runs": 1429,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "eDafFeXAOYk",
+   "id": "3RthLAVII2E",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "Big Tech is shifting, and you need to pay attention #tech #ai #business",
-   "published": "2026-11-02T22:29:05Z",
+   "form": "long",
+   "title": "Stop Hitting Try Again on Weird AI Answers (Do This Instead)",
+   "published": "2026-11-29T17:00:16Z",
    "state": "screen",
-   "runs": 32,
+   "runs": 990,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "XuUEgWtLfMw",
+   "id": "GHqxg1NWgZE",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "Stop wasting time: How to value your hours #time #efficiency #tips",
-   "published": "2026-11-05T17:27:44Z",
+   "form": "long",
+   "title": "How To Survive The Next Year Of AI At Work. 10 Changes I'm Seeing Inside Companies.",
+   "published": "2026-12-01T15:00:22Z",
    "state": "screen",
-   "runs": 34,
+   "runs": 1029,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "hPLF5QdEwc4",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "The App Era Is Ending. Even Salesforce Says You Might Never Need To Log In Again.",
+   "published": "2026-12-02T21:30:37Z",
+   "state": "screen",
+   "runs": 1698,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "D5Ozt3W4CI0",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "If You're Scared AI Will End Humanity, Watch This",
+   "published": "2026-12-04T15:00:37Z",
+   "state": "screen",
+   "runs": 645,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "lPizO6OsJv0",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "Leopold Aschenbrenner's 2027 Predictions Miss How Companies Actually Change.",
+   "published": "2026-12-06T17:00:03Z",
+   "state": "screen",
+   "runs": 951,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "CbH_hTv5xfc",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "7 AI Predictions For 2027 (And Why You Can Stop Chasing Every Release)",
+   "published": "2026-12-08T15:00:10Z",
+   "state": "screen",
+   "runs": 1135,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -903,24 +833,74 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "CErdtZLKp8w",
-   "source": "less-bitter",
-   "form": "long",
-   "title": "\"I Don't Feel Safe at Anthropic\"",
-   "published": "2026-11-02T23:40:53Z",
+   "id": "TtmlpKNMxcg",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "The One Move AI Can't Teach You 🧠 #creativity #ai #shorts",
+   "published": "2026-11-30T17:40:31Z",
    "state": "screen",
-   "runs": 614,
-   "channel": "Less Bitter"
+   "runs": 30,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "bmUvwAY-aPA",
-   "source": "less-bitter",
-   "form": "long",
-   "title": "AI was responsible for the biggest hack in human history",
-   "published": "2026-11-04T14:25:28Z",
+   "id": "R7urWnxO7vk",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Same job title, totally different expectations #ai #career #futureofwork",
+   "published": "2026-12-03T04:00:03Z",
    "state": "screen",
-   "runs": 625,
-   "channel": "Less Bitter"
+   "runs": 21,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "ya5GKwNIWqQ",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Why we need to rebuild the internet #tech #quantum #innovation",
+   "published": "2026-12-03T16:54:54Z",
+   "state": "screen",
+   "runs": 143,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "05sM59UnZa0",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Did AI just break encryption? ⚠️  What the NSA warning means for you. #ai #quantum #cybersecurity",
+   "published": "2026-12-04T03:18:40Z",
+   "state": "screen",
+   "runs": 177,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "J2__mDyrqs8",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "How to hack the world (theoretically) #cybersecurity #math #computerscience",
+   "published": "2026-12-05T15:00:37Z",
+   "state": "screen",
+   "runs": 116,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "kbmVuZqhg00",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Get Paid up to $8k/Month by OpenAI to help small businesses #ai #business #sidehustle",
+   "published": "2026-12-07T15:00:19Z",
+   "state": "screen",
+   "runs": 75,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "PZc9_cGi_38",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "How to survive the AI career evolution #careertips #ai",
+   "published": "2026-12-09T15:00:15Z",
+   "state": "screen",
+   "runs": 45,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
    "id": "4BnLL7tUGmI",
@@ -941,136 +921,6 @@
    "state": "screen",
    "runs": 433,
    "channel": "Less Bitter"
-  },
-  {
-   "id": "dhB_bL8MTRQ",
-   "source": "less-bitter",
-   "form": "short",
-   "title": "Why aren't you rich?",
-   "published": "2026-10-29T23:25:57Z",
-   "state": "screen",
-   "runs": 21,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "C9qX9m1BGPo",
-   "source": "less-bitter",
-   "form": "short",
-   "title": "Humans can't code.",
-   "published": "2026-10-30T22:12:03Z",
-   "state": "screen",
-   "runs": 16,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "sPrfU9q0uWA",
-   "source": "less-bitter",
-   "form": "short",
-   "title": "Privacy is dead. #ai #claude #chatgpt #tech",
-   "published": "2026-10-31T02:33:19Z",
-   "state": "screen",
-   "runs": 21,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "SUBmORwWtNI",
-   "source": "less-bitter",
-   "form": "short",
-   "title": "Only one man hasn't been wrong about AI #ai #claude",
-   "published": "2026-11-01T14:42:28Z",
-   "state": "screen",
-   "runs": 23,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "PR4RLsImTJg",
-   "source": "less-bitter",
-   "form": "short",
-   "title": "\"I don't feel safe at Anthropic\"",
-   "published": "2026-11-03T22:04:15Z",
-   "state": "screen",
-   "runs": 25,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "uLGxb4F3SyI",
-   "source": "theo",
-   "form": "long",
-   "title": "T3 Code broke me",
-   "published": "2026-10-29T17:34:08Z",
-   "state": "screen",
-   "runs": 2509,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "ebILGCoN4UU",
-   "source": "theo",
-   "form": "long",
-   "title": "My last video about ai harnesses",
-   "published": "2026-10-30T21:42:50Z",
-   "state": "screen",
-   "runs": 2969,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "y5TEATUDDfc",
-   "source": "theo",
-   "form": "long",
-   "title": "Anthropic can't stop winning",
-   "published": "2026-11-02T09:10:01Z",
-   "state": "screen",
-   "runs": 1006,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "Hq2c7pww1Ds",
-   "source": "theo",
-   "form": "long",
-   "title": "OpenAI is getting desperate",
-   "published": "2026-11-03T05:05:32Z",
-   "state": "screen",
-   "runs": 950,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "xq0eB8vxeqk",
-   "source": "theo",
-   "form": "long",
-   "title": "Agents Sucked At UI (Until Today)",
-   "published": "2026-11-03T23:00:28Z",
-   "state": "screen",
-   "runs": 1904,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "tc8GNdrhozA",
-   "source": "theo",
-   "form": "long",
-   "title": "I can't believe Pewdiepie made this",
-   "published": "2026-11-05T08:36:45Z",
-   "state": "screen",
-   "runs": 2462,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "TFCDWrEBaFM",
-   "source": "theo",
-   "form": "long",
-   "title": "How Claude Fixes It's Own Code",
-   "published": "2026-11-06T23:00:39Z",
-   "state": "screen",
-   "runs": 2534,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "GtJKFhztgdM",
-   "source": "theo",
-   "form": "long",
-   "title": "Coding Isn't About Code Anymore",
-   "published": "2026-11-09T06:41:14Z",
-   "state": "screen",
-   "runs": 2721,
-   "channel": "Theo - t3․gg"
   },
   {
    "id": "yh5IAUow4Hc",
@@ -1163,6 +1013,46 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "jI25v3pp5aY",
+   "source": "theo",
+   "form": "long",
+   "title": "So about Antigravity...",
+   "published": "2026-12-01T21:22:13Z",
+   "state": "screen",
+   "runs": 993,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "DkNUoPbqdQ4",
+   "source": "theo",
+   "form": "long",
+   "title": "Your prompts should feel delusional",
+   "published": "2026-12-05T19:50:15Z",
+   "state": "screen",
+   "runs": 1419,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "z2m8RI1upl4",
+   "source": "theo",
+   "form": "long",
+   "title": "GPT-6.2 Is Destroying Your Codebase",
+   "published": "2026-12-08T09:35:01Z",
+   "state": "screen",
+   "runs": 642,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "fpjDwg-1ATA",
+   "source": "theo",
+   "form": "long",
+   "title": "I think I'm addicted to Neon",
+   "published": "2026-12-09T13:00:35Z",
+   "state": "screen",
+   "runs": 810,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "l1PlTcVGqok",
    "source": "theo",
    "form": "short",
@@ -1181,76 +1071,6 @@
    "state": "screen",
    "runs": 22,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "F3MEjYzc1OY",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Starting a Solo AI Business Using The New X Subscription",
-   "published": "2026-10-29T19:59:05Z",
-   "state": "screen",
-   "runs": 999,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "lXLmgsNP3MY",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "AI News: New ChatGPT Limits, iMessage Dot, Gemini 4 Carbon & A Terrifying Voice Model",
-   "published": "2026-10-30T13:00:18Z",
-   "state": "screen",
-   "runs": 1555,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "J55M-rnX-hY",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "AI Agents on iPhone Duo Are Just Incredible",
-   "published": "2026-11-02T14:00:29Z",
-   "state": "screen",
-   "runs": 1764,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "oBaT-wo9RTY",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Google Antigravity Explained for Normal People (Full Tutorial)",
-   "published": "2026-11-05T14:00:28Z",
-   "state": "screen",
-   "runs": 1377,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "85mhGo9jNGY",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "AI News: New Grok Bot Limits, Muse Voice Is Here, ChatGPT Images 2.6 and More!",
-   "published": "2026-11-06T14:00:23Z",
-   "state": "screen",
-   "runs": 1733,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "FAhzpiTmwqw",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Meta Muse Just Got Insanely Powerful (3 Free Updates)",
-   "published": "2026-11-09T14:00:21Z",
-   "state": "screen",
-   "runs": 1064,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "5oHVBWzSBT8",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Fable 5.2 Just Dropped (Full Breakdown)",
-   "published": "2026-11-09T20:08:53Z",
-   "state": "screen",
-   "runs": 517,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "YTA_DsiYwAc",
@@ -1383,34 +1203,64 @@
    "channel": "Paul J Lipsky"
   },
   {
-   "id": "QBClwotyT3Y",
-   "source": "austin-marchese",
+   "id": "tZFwxWID-qE",
+   "source": "paul-j-lipsky",
    "form": "long",
-   "title": "Stop Watching Tutorials - Build These 4 Claude Artifacts to 10x Output",
-   "published": "2026-10-29T13:45:26Z",
+   "title": "5 Genius Ways People Are Using AI Right Now",
+   "published": "2026-11-30T14:00:10Z",
    "state": "screen",
-   "runs": 946,
-   "channel": "Austin Marchese"
+   "runs": 713,
+   "channel": "Paul J Lipsky"
   },
   {
-   "id": "42Y6z9KKRKc",
-   "source": "austin-marchese",
+   "id": "oeNGgRFsbxY",
+   "source": "paul-j-lipsky",
    "form": "long",
-   "title": "Nate Herk: The Most Valuable AI Skill to Learn In 2027",
-   "published": "2026-10-30T13:45:29Z",
+   "title": "Google Just Released The Ultimate Skill For Neon",
+   "published": "2026-12-02T14:00:33Z",
    "state": "screen",
-   "runs": 1180,
-   "channel": "Austin Marchese"
+   "runs": 652,
+   "channel": "Paul J Lipsky"
   },
   {
-   "id": "BgbJFggbTVE",
-   "source": "austin-marchese",
+   "id": "GSJzMTa8XbY",
+   "source": "paul-j-lipsky",
    "form": "long",
-   "title": "7 NEW Claude Features That Will Save You HOURS",
-   "published": "2026-11-05T21:00:14Z",
+   "title": "AI News: Beautiful New ChatGPT App, Huge Grok Bot Update, and Anthropic Slows Down",
+   "published": "2026-12-04T14:00:27Z",
    "state": "screen",
-   "runs": 1050,
-   "channel": "Austin Marchese"
+   "runs": 1778,
+   "channel": "Paul J Lipsky"
+  },
+  {
+   "id": "rysij0jFDDM",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples)",
+   "published": "2026-12-07T15:47:10Z",
+   "state": "screen",
+   "runs": 1098,
+   "channel": "Paul J Lipsky"
+  },
+  {
+   "id": "NG8OgwHLy9U",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "How I Control Grok Bot and Muse From My AI Glasses (Even G2 Smart Display Glasses)",
+   "published": "2026-12-08T14:00:26Z",
+   "state": "screen",
+   "runs": 756,
+   "channel": "Paul J Lipsky"
+  },
+  {
+   "id": "DJL4sFZQNUg",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "Nano Banana 3 Is Here (Fully Tested)",
+   "published": "2026-12-08T17:02:34Z",
+   "state": "screen",
+   "runs": 1106,
+   "channel": "Paul J Lipsky"
   },
   {
    "id": "fFktpPMQzjI",
@@ -1473,34 +1323,44 @@
    "channel": "Austin Marchese"
   },
   {
-   "id": "vMvkR8WEOpE",
-   "source": "riley-brown",
+   "id": "qUApfGl0Xgk",
+   "source": "austin-marchese",
    "form": "long",
-   "title": "ChatGPT Just Changed A LOT AGAIN (Here’s What’s New)",
-   "published": "2026-10-31T14:00:02Z",
+   "title": "7 Claude Skills, But They Get Increasingly More Powerful",
+   "published": "2026-11-30T14:45:14Z",
    "state": "screen",
-   "runs": 1019,
-   "channel": "Riley Brown"
+   "runs": 1070,
+   "channel": "Austin Marchese"
   },
   {
-   "id": "8QPd6WD9Zzg",
-   "source": "riley-brown",
+   "id": "KPaI1IpyZOk",
+   "source": "austin-marchese",
    "form": "long",
-   "title": "I Built My Most Useful App Ever (Full Guide)",
-   "published": "2026-11-02T21:20:19Z",
+   "title": "AI Just Changed Cybersecurity Forever (Here's How To Protect Yourself)",
+   "published": "2026-12-02T16:00:34Z",
    "state": "screen",
-   "runs": 1003,
-   "channel": "Riley Brown"
+   "runs": 1122,
+   "channel": "Austin Marchese"
   },
   {
-   "id": "zU0jqYKTgMs",
-   "source": "riley-brown",
+   "id": "PI9w5yc3oxc",
+   "source": "austin-marchese",
    "form": "long",
-   "title": "Claude Duet Can Control Your Entire Computer (Full Guide)",
-   "published": "2026-11-08T21:01:20Z",
+   "title": "Anthropic's NEW Rules for Prompting Claude in 2027",
+   "published": "2026-12-04T18:30:36Z",
    "state": "screen",
-   "runs": 751,
-   "channel": "Riley Brown"
+   "runs": 948,
+   "channel": "Austin Marchese"
+  },
+  {
+   "id": "ErWXbg3ac-Q",
+   "source": "austin-marchese",
+   "form": "long",
+   "title": "Everything You Know About Claude Plugins Is OUTDATED",
+   "published": "2026-12-09T15:45:09Z",
+   "state": "screen",
+   "runs": 954,
+   "channel": "Austin Marchese"
   },
   {
    "id": "XQfbNtp67OE",
@@ -1563,13 +1423,73 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "TGqnAY2KWe8",
+   "id": "96dhYm4z89Y",
    "source": "riley-brown",
-   "form": "short",
-   "title": "Claude Fable 5.2 is distubingly good with Blender",
-   "published": "2026-11-10T02:02:42Z",
+   "form": "long",
+   "title": "How To Use Claude + Blender To Make 4K Movies (Without GPU)",
+   "published": "2026-11-28T18:50:36Z",
    "state": "screen",
-   "runs": 121,
+   "runs": 592,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "bkPkPmwCaU0",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "How Smart People Use AI in 2027 (9 Insane Use Cases)",
+   "published": "2026-12-02T23:07:19Z",
+   "state": "screen",
+   "runs": 2221,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "d9DXwtHdqgw",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "The New ChatGPT App Is WAY More Powerful Than You Think",
+   "published": "2026-12-03T17:53:32Z",
+   "state": "screen",
+   "runs": 1000,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "djB-2L5STiA",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "I Finally Understand ChatGPT Dots (It’s Scary Good)",
+   "published": "2026-12-04T22:11:04Z",
+   "state": "screen",
+   "runs": 1229,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "cj1KIJu9-LI",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "I Put All My AI Agents into One App... I'm Never Going Back",
+   "published": "2026-12-07T19:58:42Z",
+   "state": "screen",
+   "runs": 995,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "Gx6o1LyyjQo",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "Ranking Every Single AI Model for 2027 (Image, Video & Audio)",
+   "published": "2026-12-08T23:33:03Z",
+   "state": "screen",
+   "runs": 3316,
+   "channel": "Riley Brown"
+  },
+  {
+   "id": "VwKJVavqmqA",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "Gemini 4 Neon Changed His Company in a Week",
+   "published": "2026-12-09T19:51:27Z",
+   "state": "screen",
+   "runs": 2569,
    "channel": "Riley Brown"
   },
   {
@@ -1613,44 +1533,44 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "DByAR5Su1Yw",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Told Claude to \"Make it better\" 100 Times (It Went Too Far)",
-   "published": "2026-10-30T00:45:46Z",
+   "id": "xU3WIlGhcqs",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "Introducing v2.video, the GitHub for agentic video editing.",
+   "published": "2026-11-29T19:08:26Z",
    "state": "screen",
-   "runs": 830,
-   "channel": "Nate Herk | AI Automation"
+   "runs": 177,
+   "channel": "Riley Brown"
   },
   {
-   "id": "tcb5q_6jwvY",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Every Claude 2.0 Concept Explained for Normal People",
-   "published": "2026-10-30T23:25:18Z",
+   "id": "UzEKDRBFUOM",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "My AI Agent Can Log In Without Seeing My Password",
+   "published": "2026-11-30T15:00:32Z",
    "state": "screen",
-   "runs": 1299,
-   "channel": "Nate Herk | AI Automation"
+   "runs": 95,
+   "channel": "Riley Brown"
   },
   {
-   "id": "O3g_m2i2IGU",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Every AI Business Ranked from Worst to Best",
-   "published": "2026-11-05T10:13:40Z",
+   "id": "S7Ar2X7iVDE",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "Gemini for business is agentic #GoogleCloudPartner",
+   "published": "2026-12-02T16:25:25Z",
    "state": "screen",
-   "runs": 880,
-   "channel": "Nate Herk | AI Automation"
+   "runs": 108,
+   "channel": "Riley Brown"
   },
   {
-   "id": "mImbbszCjCI",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Studied 10,000 AI Websites… Here’s what I learned",
-   "published": "2026-11-09T09:53:40Z",
+   "id": "aSuy4w23eZI",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "Build an interactive learning site with AI",
+   "published": "2026-12-04T17:27:25Z",
    "state": "screen",
-   "runs": 678,
-   "channel": "Nate Herk | AI Automation"
+   "runs": 45,
+   "channel": "Riley Brown"
   },
   {
    "id": "dlkZr61G6vA",
@@ -1843,193 +1763,123 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "PmSVAtTKZ8U",
+   "id": "5Yco9lHkNG8",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Make It Better Reel   FINAL",
-   "published": "2026-10-30T13:34:58Z",
+   "form": "long",
+   "title": "I Tried to Make Claude Go Rogue 100 Times",
+   "published": "2026-11-28T16:19:30Z",
    "state": "screen",
-   "runs": 74,
+   "runs": 521,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "sUsfO3dm8m4",
+   "id": "T8IReVFl-lM",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Which AI tool do you use the most? Claude vs everything else",
-   "published": "2026-10-30T13:35:41Z",
+   "form": "long",
+   "title": "I Gave Claude 100 Real Freelance Jobs (It Earned $12,564)",
+   "published": "2026-11-29T16:06:14Z",
    "state": "screen",
-   "runs": 53,
+   "runs": 643,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "LP_ErrhiD-M",
+   "id": "8FZPXup49MQ",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Favorite AI model? Asking people at Oracle AI World",
-   "published": "2026-10-31T01:01:02Z",
+   "form": "long",
+   "title": "Anthropic Just Delayed the Next Claude",
+   "published": "2026-11-30T15:49:55Z",
    "state": "screen",
-   "runs": 53,
+   "runs": 320,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "F9YdbCwBX3c",
+   "id": "2PfpYZjPAxM",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Who's your favorite person in AI?",
-   "published": "2026-10-31T13:02:12Z",
+   "form": "long",
+   "title": "Higgsfield Co-Founder: Anyone Can Make Money With AI Video",
+   "published": "2026-12-01T13:48:45Z",
    "state": "screen",
-   "runs": 52,
+   "runs": 925,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "V0PzEBcnAdk",
+   "id": "H2nWsau3ItE",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Claude code mods are insane. Steal these 3.",
-   "published": "2026-10-31T22:31:03Z",
+   "form": "long",
+   "title": "Unfortunately, Never Hitting Your Claude Limit is Too Easy",
+   "published": "2026-12-02T14:44:02Z",
    "state": "screen",
-   "runs": 34,
+   "runs": 705,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "wTYKO_5nonc",
+   "id": "csuqL67z0iE",
    "source": "nate-herk",
-   "form": "short",
-   "title": "One word for AI agents in 2027",
-   "published": "2026-11-01T01:01:05Z",
+   "form": "long",
+   "title": "AI Just Changed the Rules of the Internet.",
+   "published": "2026-12-03T14:04:42Z",
    "state": "screen",
-   "runs": 47,
+   "runs": 466,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "sOK6kSXff0M",
+   "id": "hdFfDdPXRVk",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Would you let AI answer your texts for a week?",
-   "published": "2026-11-01T14:02:12Z",
+   "form": "long",
+   "title": "39 Essential Claude Code Tricks in Just 17 Minutes",
+   "published": "2026-12-04T13:00:47Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 1052,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "z8qXJFlcqlM",
+   "id": "M7DZS0WnrGA",
    "source": "nate-herk",
-   "form": "short",
-   "title": "The dumbest things people have asked AI",
-   "published": "2026-11-02T02:01:11Z",
+   "form": "long",
+   "title": "SpaceX Engineer Explains: The New Rules of Building With AI",
+   "published": "2026-12-05T14:10:40Z",
    "state": "screen",
-   "runs": 59,
+   "runs": 705,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "1I2dLDAFNaY",
+   "id": "cSZlKTpLZWw",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Do you say please to AI?",
-   "published": "2026-11-02T14:01:05Z",
+   "form": "long",
+   "title": "AI Filmmaker Explains: AI Video Is the Biggest Opportunity of 2027",
+   "published": "2026-12-07T14:26:57Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 2463,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "_EChYLC3Vag",
+   "id": "BNBex2O6hG4",
    "source": "nate-herk",
-   "form": "short",
-   "title": "I Turned Codex Into My AI Operating System",
-   "published": "2026-11-02T18:00:01Z",
+   "form": "long",
+   "title": "The 10 AI Skills That Will Create Millionaires in 2027",
+   "published": "2026-12-08T15:40:39Z",
    "state": "screen",
-   "runs": 47,
+   "runs": 994,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "fkeK5J7sjpI",
+   "id": "7DuqiSJj5kA",
    "source": "nate-herk",
-   "form": "short",
-   "title": "AI co-founder or human co-founder?",
-   "published": "2026-11-03T02:00:58Z",
+   "form": "long",
+   "title": "Nano Banana 3 Just Changed Claude Web Design Forever",
+   "published": "2026-12-09T00:28:30Z",
    "state": "screen",
-   "runs": 57,
+   "runs": 579,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "iboJevEybdg",
+   "id": "QvQciQvf9Zo",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Which AI tool do people at Oracle AI World use the most?",
-   "published": "2026-11-03T14:01:03Z",
+   "form": "long",
+   "title": "Claude Just Released the New Rules of How to Prompt it",
+   "published": "2026-12-09T17:03:00Z",
    "state": "screen",
-   "runs": 55,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "wuTk_G_UtCI",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "What's your favorite AI model?",
-   "published": "2026-11-04T02:01:16Z",
-   "state": "screen",
-   "runs": 53,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "eJqHvjD4060",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Favorite person in AI? Asking people at Oracle AI World",
-   "published": "2026-11-04T14:02:03Z",
-   "state": "screen",
-   "runs": 53,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "P-zrKj-odIE",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Describe AI agents in 2027 in one word",
-   "published": "2026-11-05T02:00:48Z",
-   "state": "screen",
-   "runs": 47,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "UD_F6EJ86PY",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Would you let AI text for you for a week?",
-   "published": "2026-11-05T14:01:13Z",
-   "state": "screen",
-   "runs": 61,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "EN9IcNncjxE",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "What's the dumbest thing you've asked AI?",
-   "published": "2026-11-06T02:01:05Z",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "16lpGeMZlzY",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Do people say please to AI?",
-   "published": "2026-11-06T14:01:00Z",
-   "state": "screen",
-   "runs": 61,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "9qvqlSxgzgk",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Would you pick an AI co-founder or a human one?",
-   "published": "2026-11-07T02:00:49Z",
-   "state": "screen",
-   "runs": 57,
+   "runs": 845,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2183,24 +2033,144 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "NzVuLc_mc5Y",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "Claude Fable 5.2 is LIVE: Cheaper, Faster, Stronger",
-   "published": "2026-11-09T19:36:37Z",
+   "id": "DfrKr4d8IRA",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "I Tried to Make Claude Go Rogue 100 Times...",
+   "published": "2026-11-28T19:17:10Z",
    "state": "screen",
-   "runs": 336,
-   "channel": "Chase AI"
+   "runs": 36,
+   "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "c_McosB62a4",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "Anthropic's Ten NEW Rules for Prompting Fable 5.2 (Full Guide)",
-   "published": "2026-11-10T05:29:39Z",
+   "id": "oiGL80JVD80",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "I Gave Claude 100 Real Freelance Jobs",
+   "published": "2026-11-29T16:25:43Z",
    "state": "screen",
-   "runs": 641,
-   "channel": "Chase AI"
+   "runs": 76,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "vQx0NAkGtnQ",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Anthropic Just Delayed the Next Claude Model",
+   "published": "2026-11-30T14:32:58Z",
+   "state": "screen",
+   "runs": 87,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "B5V4GRW1rQI",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Claude runs our marketing",
+   "published": "2026-11-30T20:00:27Z",
+   "state": "screen",
+   "runs": 43,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "NtYOoa4MypA",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "An entire outbound campaign with one prompt",
+   "published": "2026-12-01T22:05:25Z",
+   "state": "screen",
+   "runs": 79,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "A_bVS6B_Ll8",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "How to Get Your Claude Wrapped 2026",
+   "published": "2026-12-02T14:15:09Z",
+   "state": "screen",
+   "runs": 33,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "_gnKuGCk850",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Get ChatGPT and Codex on your desktophttps://chatgpt.com/download/@ChatGPT #ChatGPT_Partner",
+   "published": "2026-12-02T19:18:15Z",
+   "state": "screen",
+   "runs": 57,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "sljH_6ptzrI",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Unfortunately, Never HItting Your Claude Limit is Too Easy",
+   "published": "2026-12-03T12:00:38Z",
+   "state": "screen",
+   "runs": 64,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "IexHFMKgfKE",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Scared to Let AI Make Decisions? Watch This.",
+   "published": "2026-12-04T20:26:15Z",
+   "state": "screen",
+   "runs": 61,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "-JvzhXYqjaY",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "GPUs Were Made for Video Games. Why Does AI Need Them?",
+   "published": "2026-12-06T17:47:21Z",
+   "state": "screen",
+   "runs": 76,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "hB5sq4QV6NA",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Elon says we've entered \"the singularity\". What does that mean?",
+   "published": "2026-12-07T14:53:25Z",
+   "state": "screen",
+   "runs": 76,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "AWKnQEPqkmk",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Build Agents That Work On Their Own",
+   "published": "2026-12-08T18:17:26Z",
+   "state": "screen",
+   "runs": 67,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "P9YaRyvQHt0",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Nano Banana 3 is a Huge Upgrade",
+   "published": "2026-12-08T19:04:32Z",
+   "state": "screen",
+   "runs": 75,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "epWzsTTrEBQ",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Claude's New Rules of How to ACTUALLY Prompt it",
+   "published": "2026-12-09T17:29:42Z",
+   "state": "screen",
+   "runs": 83,
+   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "lAE78Iorby0",
@@ -2303,33 +2273,83 @@
    "channel": "Chase AI"
   },
   {
-   "id": "it3kt7rEQoE",
+   "id": "N-vO8lhdxS4",
    "source": "chase-ai",
-   "form": "short",
-   "title": "The Only Claude OS Breakdown You'll Ever Need",
-   "published": "2026-10-30T23:15:38Z",
+   "form": "long",
+   "title": "Seriously, Watch This Before You Design Anything With Claude Again",
+   "published": "2026-11-29T22:23:53Z",
    "state": "screen",
-   "runs": 108,
+   "runs": 627,
    "channel": "Chase AI"
   },
   {
-   "id": "fXzTB8f9JMw",
+   "id": "uoRNXp77Vwc",
    "source": "chase-ai",
-   "form": "short",
-   "title": "Claude Max 20x Plan Is No More",
-   "published": "2026-10-31T02:45:07Z",
+   "form": "long",
+   "title": "Give Me 13 Minutes, I'll Make You Disgustingly Good at Motion Design",
+   "published": "2026-11-30T17:26:16Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 777,
    "channel": "Chase AI"
   },
   {
-   "id": "1NUcb_XpxA0",
+   "id": "UVVnhrg3ErM",
    "source": "chase-ai",
-   "form": "short",
-   "title": "Dots Is The Most Underrated AI Tool In The World Today",
-   "published": "2026-11-09T17:02:44Z",
+   "form": "long",
+   "title": "Amazon Just Stole The AI Open Source Crown",
+   "published": "2026-12-02T08:07:31Z",
    "state": "screen",
-   "runs": 45,
+   "runs": 903,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "-g_mz75HR7o",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "I Will Make You a Top 1% Claude User in 10 Minutes (2027 Guide)",
+   "published": "2026-12-02T19:19:00Z",
+   "state": "screen",
+   "runs": 588,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "rS8NQr95Ddo",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "The NEW Claude OS Is Disgustingly Good (Here's How To Build It)",
+   "published": "2026-12-03T18:26:46Z",
+   "state": "screen",
+   "runs": 1111,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "H5YzNSF2j0U",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "The Secret Workflow That Makes Claude a 3D Genius",
+   "published": "2026-12-04T18:27:38Z",
+   "state": "screen",
+   "runs": 906,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "EYzW3slyG24",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "The #1 Claude Video Editing Workflow Just Dropped",
+   "published": "2026-12-07T21:47:26Z",
+   "state": "screen",
+   "runs": 1215,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "a23gfI0mVqw",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta",
+   "published": "2026-12-10T00:37:44Z",
+   "state": "screen",
+   "runs": 766,
    "channel": "Chase AI"
   },
   {
@@ -2433,44 +2453,24 @@
    "channel": "Chase AI"
   },
   {
-   "id": "AqqjH_uv-_w",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "SaaS is dead?",
-   "published": "2026-10-29T19:25:16Z",
+   "id": "PtCDQusJCyc",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "5 Repos That Turn Claude Into a Design Genius",
+   "published": "2026-12-02T12:45:33Z",
    "state": "screen",
-   "runs": 672,
-   "channel": "Greg Isenberg"
+   "runs": 71,
+   "channel": "Chase AI"
   },
   {
-   "id": "67BmkptgTms",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "The $1M+ Solo Grok Bot Business (Full Course)",
-   "published": "2026-11-02T19:15:08Z",
+   "id": "kNdxa1iu-pM",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Claude Can Finally Scrape Social Media With This Skill",
+   "published": "2026-12-02T19:00:04Z",
    "state": "screen",
-   "runs": 2972,
-   "channel": "Greg Isenberg"
-  },
-  {
-   "id": "b3tMAOFB71o",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "8 Businesses for the AI Age",
-   "published": "2026-11-04T20:30:20Z",
-   "state": "screen",
-   "runs": 1328,
-   "channel": "Greg Isenberg"
-  },
-  {
-   "id": "uJuxenfe-NU",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "AI Agents are too good at marketing now",
-   "published": "2026-11-09T18:15:17Z",
-   "state": "screen",
-   "runs": 3120,
-   "channel": "Greg Isenberg"
+   "runs": 41,
+   "channel": "Chase AI"
   },
   {
    "id": "G3i2k6DdI0o",
@@ -2520,6 +2520,46 @@
    "published": "2026-11-23T18:45:05Z",
    "state": "screen",
    "runs": 2947,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "MVUWsJIktdA",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Open Source + AI is Creating Millionaires",
+   "published": "2026-11-30T18:05:33Z",
+   "state": "screen",
+   "runs": 2259,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "fEq_UxAnMVg",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Voice AI is getting too good",
+   "published": "2026-12-03T16:00:03Z",
+   "state": "screen",
+   "runs": 2793,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "_EoL9DN3Bx8",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "How to go viral (without getting lucky)",
+   "published": "2026-12-07T17:00:03Z",
+   "state": "screen",
+   "runs": 2899,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "oYPrhYiPaMY",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Build a 1-Person Business with AI Agents",
+   "published": "2026-12-09T20:30:09Z",
+   "state": "screen",
+   "runs": 2396,
    "channel": "Greg Isenberg"
   },
   {
@@ -2573,44 +2613,144 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "CWdTBLsbaQs",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "OpenAI Claims It Just Did The Impossible",
-   "published": "2026-10-30T15:57:16Z",
+   "id": "bjdJ51vWMR0",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Startup Idea: AI Secret Shopper",
+   "published": "2026-12-04T15:00:30Z",
    "state": "screen",
-   "runs": 441,
-   "channel": "Two Minute Papers"
+   "runs": 154,
+   "channel": "Greg Isenberg"
   },
   {
-   "id": "XgC1QTs6A2U",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "The Future of AI Is Absolutely Incredible (Spencer Huang)",
-   "published": "2026-11-06T07:27:02Z",
+   "id": "L-vMIFI-GyI",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Startup Idea: Repair Agent that can see",
+   "published": "2026-12-04T18:00:39Z",
    "state": "screen",
-   "runs": 2779,
-   "channel": "Two Minute Papers"
+   "runs": 108,
+   "channel": "Greg Isenberg"
   },
   {
-   "id": "GJ6PMUm5oTA",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "OpenAI's Astra Just Opened The Black Box Of AI",
-   "published": "2026-11-07T16:24:47Z",
+   "id": "yB_OegSxL2Q",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "My Four-Question Framework for Voice Agents",
+   "published": "2026-12-04T21:00:28Z",
    "state": "screen",
-   "runs": 348,
-   "channel": "Two Minute Papers"
+   "runs": 72,
+   "channel": "Greg Isenberg"
   },
   {
-   "id": "vug73goPJaM",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "Is Software Over?",
-   "published": "2026-11-10T10:15:57Z",
+   "id": "MOhOTv1oG6o",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "4 Steps to selling Voice Agents",
+   "published": "2026-12-05T15:00:00Z",
    "state": "screen",
-   "runs": 385,
-   "channel": "Two Minute Papers"
+   "runs": 100,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "-cYYlhQEg8Q",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "3 Ways to Build Voice Agents",
+   "published": "2026-12-05T18:00:36Z",
+   "state": "screen",
+   "runs": 179,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "spxFUe6mCTw",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "The Voice AI Tech Stack Explained",
+   "published": "2026-12-05T21:00:14Z",
+   "state": "screen",
+   "runs": 110,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "ZlUt8FD-G9I",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Upgrade your Voice Agents with Decision Models",
+   "published": "2026-12-06T15:00:08Z",
+   "state": "screen",
+   "runs": 132,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "4YY7JWKwFzc",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Applying to jobs, save this video",
+   "published": "2026-12-06T23:59:09Z",
+   "state": "screen",
+   "runs": 47,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "b-KMSH-P6RM",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Dominate Content through Scale",
+   "published": "2026-12-08T15:00:26Z",
+   "state": "screen",
+   "runs": 127,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "VdBshOWDRFc",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Take a proven format to a new niche",
+   "published": "2026-12-08T18:00:14Z",
+   "state": "screen",
+   "runs": 127,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "Xiz47XgrRCU",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "How to scale creator programs",
+   "published": "2026-12-08T21:00:08Z",
+   "state": "screen",
+   "runs": 128,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "lHL3yc7liNQ",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Organic Media vs Paid Ads",
+   "published": "2026-12-09T00:00:11Z",
+   "state": "screen",
+   "runs": 70,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "QW-r_A0oss4",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "The secret to going viral in any niche",
+   "published": "2026-12-09T13:31:16Z",
+   "state": "screen",
+   "runs": 113,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "nlhoFF8JOZQ",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "How to find viral formats before anyone else",
+   "published": "2026-12-09T16:30:28Z",
+   "state": "screen",
+   "runs": 76,
+   "channel": "Greg Isenberg"
   },
   {
    "id": "gPNiuyYirfw",
@@ -2683,44 +2823,44 @@
    "channel": "Two Minute Papers"
   },
   {
-   "id": "P_hvEpI0twQ",
-   "source": "robonuggets",
+   "id": "qDpU-JsDfz4",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "The NEW Grok Bot is Here (Biggest Updates Explained in 11 mins)",
-   "published": "2026-10-30T21:32:36Z",
+   "title": "DeepMind Just Showed Us What AI Was Made For",
+   "published": "2026-12-02T09:36:15Z",
    "state": "screen",
-   "runs": 704,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 413,
+   "channel": "Two Minute Papers"
   },
   {
-   "id": "SY5dzP48pvE",
-   "source": "robonuggets",
+   "id": "rQktQuQajV0",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "Jack Dorsey's Dessa listens and talks at the same time #shorts",
-   "published": "2026-11-02T22:00:23Z",
+   "title": "Claude’s New Discovery Is Not What You Think",
+   "published": "2026-12-03T09:52:34Z",
    "state": "screen",
-   "runs": 58,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 554,
+   "channel": "Two Minute Papers"
   },
   {
-   "id": "nIgKOAe3dxs",
-   "source": "robonuggets",
+   "id": "9cAkSBXcPUk",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "The ONLY Grok Bot Tutorial You'll Ever Need (ALL 38 Features Explained Simply)",
-   "published": "2026-11-04T08:40:55Z",
+   "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+   "published": "2026-12-08T14:23:44Z",
    "state": "screen",
-   "runs": 1696,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 322,
+   "channel": "Two Minute Papers"
   },
   {
-   "id": "9RPUZLJ4v7Q",
-   "source": "robonuggets",
+   "id": "BsfkD3cw1fU",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "Anthropic Just Launched Claude DASHBOARDS (Master it in 14 mins)",
-   "published": "2026-11-05T19:59:15Z",
+   "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+   "published": "2026-12-10T09:22:15Z",
    "state": "screen",
-   "runs": 888,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 470,
+   "channel": "Two Minute Papers"
   },
   {
    "id": "QCSavlDtZOE",
@@ -2783,113 +2923,143 @@
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "L-YeJqL73-I",
+   "id": "at053oNEsgc",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "The NEW Claude Apps is Unreal for Custom Software (Master it in 13 mins)",
+   "published": "2026-12-04T07:56:31Z",
+   "state": "screen",
+   "runs": 783,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "XGyc4Q7wAVE",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "People are Doing Crazy Things with Claude (12 Examples)",
+   "published": "2026-12-08T09:57:56Z",
+   "state": "screen",
+   "runs": 606,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "W3vSpFSgNcA",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "Anthropic Just Launched Claude EXPLORE (All You Need to Know in 3 Mins)",
+   "published": "2026-12-09T22:23:14Z",
+   "state": "screen",
+   "runs": 227,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "vfZpSJAnhJY",
    "source": "robonuggets",
    "form": "short",
-   "title": "People are using Claude to strip the ads off their TVs #shorts",
-   "published": "2026-11-02T06:00:22Z",
+   "title": "This free AI model runs offline on a normal laptop #shorts",
+   "published": "2026-12-01T02:00:42Z",
    "state": "screen",
    "runs": 36,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "FAb-c725iAY",
+   "id": "dVDVV5Em_kM",
    "source": "robonuggets",
    "form": "short",
-   "title": "One Claude chat can now run all your other sessions #shorts",
-   "published": "2026-11-03T06:00:16Z",
+   "title": "How to delete what ChatGPT has saved about you #shorts",
+   "published": "2026-12-02T02:00:23Z",
    "state": "screen",
-   "runs": 26,
+   "runs": 35,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "Gnzqp_PAFOA",
+   "id": "a-OJvMuEqN8",
    "source": "robonuggets",
    "form": "short",
-   "title": "Two Grok Bots that pull your number off spam call lists #shorts",
-   "published": "2026-11-03T22:00:30Z",
+   "title": "This free Claude Code add-on audits your website for you #shorts",
+   "published": "2026-12-03T02:00:23Z",
+   "state": "screen",
+   "runs": 28,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "DDYFlad8JG8",
+   "source": "robonuggets",
+   "form": "short",
+   "title": "This free plugin reverse engineers any viral video #shorts",
+   "published": "2026-12-04T02:00:29Z",
    "state": "screen",
    "runs": 32,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "k7xFQlEZ-RY",
+   "id": "XLQqi-a0j0c",
    "source": "robonuggets",
    "form": "short",
-   "title": "3 free tools that make your Claude video edits sound pro #shorts",
-   "published": "2026-11-04T06:00:32Z",
+   "title": "Stop paying hundreds of dollars for AI API keys #shorts",
+   "published": "2026-12-05T02:00:27Z",
    "state": "screen",
-   "runs": 33,
+   "runs": 27,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "cE7dlVqMDXM",
+   "id": "VbAJFIyf81Y",
    "source": "robonuggets",
    "form": "short",
-   "title": "AI-powered artifacts put Claude inside your dashboards #shorts",
-   "published": "2026-11-04T22:00:42Z",
+   "title": "13 free Claude skills that script your Instagram reels #shorts",
+   "published": "2026-12-08T22:01:12Z",
    "state": "screen",
-   "runs": 39,
+   "runs": 32,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "BI280kDWejA",
+   "id": "jV9oaFie0J4",
    "source": "robonuggets",
    "form": "short",
-   "title": "Jev for Images just changed visual automations forever #shorts",
-   "published": "2026-11-05T06:00:28Z",
+   "title": "Gemini Tasks keeps working for you while you sleep #shorts",
+   "published": "2026-12-09T02:01:12Z",
    "state": "screen",
-   "runs": 38,
+   "runs": 21,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "Tw5d-6XS29Y",
+   "id": "OmLGzzb2PAE",
    "source": "robonuggets",
    "form": "short",
-   "title": "This one question makes Claude work like a top expert #shorts",
-   "published": "2026-11-05T22:00:53Z",
+   "title": "Claude is now on Apple Watch #shorts",
+   "published": "2026-12-09T06:00:20Z",
    "state": "screen",
-   "runs": 37,
+   "runs": 19,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "sbgk-LBSviI",
+   "id": "SVivHfAIzr8",
    "source": "robonuggets",
    "form": "short",
-   "title": "Run your Claude Code sessions from your phone #shorts",
-   "published": "2026-11-06T06:00:23Z",
+   "title": "Google Translate turns any headphones into live translators #shorts",
+   "published": "2026-12-09T22:01:16Z",
    "state": "screen",
-   "runs": 29,
+   "runs": 25,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "yM_UwE49ZCI",
+   "id": "EGQLh_NkCzo",
    "source": "robonuggets",
    "form": "short",
-   "title": "3 Claude Design tricks that stop the AI slop look #shorts",
-   "published": "2026-11-06T22:00:29Z",
+   "title": "Google's Pillowfort makes a playable game from a chat #shorts",
+   "published": "2026-12-10T02:01:18Z",
    "state": "screen",
-   "runs": 43,
+   "runs": 30,
    "channel": "Jay E | RoboNuggets"
   },
   {
-   "id": "pu244PSxE9Y",
+   "id": "-B6kj-wfrAg",
    "source": "robonuggets",
    "form": "short",
-   "title": "Someone just gave Claude Code ears and 200+ free sound effects #shorts",
-   "published": "2026-11-07T06:00:19Z",
+   "title": "A free Spotify Wrapped for your year in Claude Code #shorts",
+   "published": "2026-12-10T06:00:24Z",
    "state": "screen",
-   "runs": 26,
-   "channel": "Jay E | RoboNuggets"
-  },
-  {
-   "id": "HPZILs6sqhY",
-   "source": "robonuggets",
-   "form": "short",
-   "title": "People are using Claude to strip the ads off their TVs #shorts",
-   "published": "2026-11-07T22:00:39Z",
-   "state": "screen",
-   "runs": 37,
+   "runs": 25,
    "channel": "Jay E | RoboNuggets"
   }
  ],
@@ -2898,13 +3068,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2912,13 +3082,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2926,13 +3096,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2940,13 +3110,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2954,13 +3124,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2968,13 +3138,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2982,13 +3152,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -2996,13 +3166,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3010,13 +3180,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3024,13 +3194,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3038,13 +3208,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3052,13 +3222,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3066,13 +3236,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   },
@@ -3080,13 +3250,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-11-28T12:20:18Z"
+     "2026-12-10T12:26:25Z"
     ]
    ]
   }
