@@ -9,19 +9,19 @@
    "channel_id": "UCj0VqueTI8SeTUS4rykh7Pw"
   }
  ],
- "set": "2026-12-06T12:17Z",
+ "set": "2026-12-10T12:38Z",
  "covered": {
   "future-in-bloom": {
    "long": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-06T12:17:29Z"
+     "2026-12-10T12:38:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-06T12:17:29Z"
+     "2026-12-10T12:38:00Z"
     ]
    ]
   }
@@ -35,16 +35,6 @@
    "published": "2026-12-02T13:00:27Z",
    "state": "screen",
    "runs": 2158,
-   "channel": "Future in Bloom with Steph Speirs"
-  },
-  {
-   "id": "BRdZICl8lEM",
-   "source": "future-in-bloom",
-   "form": "short",
-   "title": "From Climate Tech To Just \"Tech\"",
-   "published": "2026-11-07T12:00:31Z",
-   "state": "screen",
-   "runs": 41,
    "channel": "Future in Bloom with Steph Speirs"
   },
   {
@@ -85,6 +75,16 @@
    "published": "2026-11-25T16:37:48Z",
    "state": "screen",
    "runs": 155,
+   "channel": "Future in Bloom with Steph Speirs"
+  },
+  {
+   "id": "vzBU_1awAuQ",
+   "source": "future-in-bloom",
+   "form": "short",
+   "title": "How Can Clean Energy Beat Gas?",
+   "published": "2026-12-08T12:00:02Z",
+   "state": "screen",
+   "runs": 128,
    "channel": "Future in Bloom with Steph Speirs"
   }
  ]
