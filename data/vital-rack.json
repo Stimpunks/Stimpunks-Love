@@ -72,19 +72,19 @@
    "channel_id": "UCle9AaDvd89jq8qWT1QiWkw"
   }
  ],
- "set": "2026-12-09T12:16Z",
+ "set": "2026-12-10T12:20Z",
  "covered": {
   "derek-sarno": {
    "long": [
     [
      "2026-05-13T01:51:37Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2023-12-17T13:50:49Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -92,13 +92,13 @@
    "long": [
     [
      "2026-01-21T17:01:34Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2024-06-25T17:41:47Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -106,13 +106,13 @@
    "long": [
     [
      "2026-06-21T13:12:12Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2023-11-17T18:22:08Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -120,13 +120,13 @@
    "long": [
     [
      "2025-05-17T16:11:03Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-07-29T21:55:18Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -134,13 +134,13 @@
    "long": [
     [
      "2024-05-03T15:53:16Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T17:51:42Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -148,13 +148,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-03-27T16:41:33Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -162,13 +162,13 @@
    "long": [
     [
      "2026-06-10T16:00:02Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2025-03-17T14:24:38Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -176,13 +176,13 @@
    "long": [
     [
      "2026-08-08T14:00:06Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-09-07T13:15:29Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -190,13 +190,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-08-28T18:16:47Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -204,13 +204,13 @@
    "long": [
     [
      "2026-03-29T16:00:59Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2026-04-02T16:01:06Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   },
@@ -218,28 +218,18 @@
    "long": [
     [
      "2026-06-17T16:06:03Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ],
    "short": [
     [
      "2025-11-15T01:00:09Z",
-     "2026-12-09T12:16:46Z"
+     "2026-12-10T12:20:30Z"
     ]
    ]
   }
  },
  "telly": [
-  {
-   "id": "Tf47_i0MxKc",
-   "source": "derek-sarno",
-   "form": "long",
-   "title": "The Best Vegan Stuffing I’ve Ever Made",
-   "published": "2026-11-10T11:47:26Z",
-   "state": "screen",
-   "runs": 803,
-   "channel": "Derek Sarno"
-  },
   {
    "id": "zKaWwdd7ylA",
    "source": "derek-sarno",
@@ -391,6 +381,16 @@
    "channel": "Sarah's Vegan Kitchen"
   },
   {
+   "id": "MeUbflSMtps",
+   "source": "sarahs-vegan-kitchen",
+   "form": "short",
+   "title": "The cozy soup I make when it snows ❄️",
+   "published": "2026-12-09T23:00:58Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "Sarah's Vegan Kitchen"
+  },
+  {
    "id": "a2yo1w2pfXs",
    "source": "ahmad-noori",
    "form": "long",
@@ -451,6 +451,16 @@
    "channel": "Ahmad Noori"
   },
   {
+   "id": "UzAv0pH6YxQ",
+   "source": "ahmad-noori",
+   "form": "short",
+   "title": "How to get the perfect crispy Mini Hasselback Potatoes #cooking #potatoes",
+   "published": "2026-12-09T15:00:35Z",
+   "state": "screen",
+   "runs": 27,
+   "channel": "Ahmad Noori"
+  },
+  {
    "id": "_tQmJy0HLH8",
    "source": "so-vegan",
    "form": "short",
@@ -468,6 +478,16 @@
    "published": "2026-12-02T15:20:52Z",
    "state": "screen",
    "runs": 34,
+   "channel": "So Vegan"
+  },
+  {
+   "id": "KAGrmO-Do3E",
+   "source": "so-vegan",
+   "form": "short",
+   "title": "Harissa Brothy Rice with Crispy Lemon Tofu 🔥 recipe in description!",
+   "published": "2026-12-09T20:19:11Z",
+   "state": "screen",
+   "runs": 42,
    "channel": "So Vegan"
   },
   {
@@ -758,6 +778,16 @@
    "published": "2026-11-30T22:11:46Z",
    "state": "screen",
    "runs": 728,
+   "channel": "Merle O'Neal"
+  },
+  {
+   "id": "NsmA5cc6RhY",
+   "source": "merle-oneal",
+   "form": "long",
+   "title": "The $3 Breakfasts I Can’t Stop Making (40g+ Protein)",
+   "published": "2026-12-09T19:11:22Z",
+   "state": "screen",
+   "runs": 751,
    "channel": "Merle O'Neal"
   },
   {
