@@ -233,54 +233,14 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "xdr2Wm_byXk",
-   "source": "kexp",
-   "form": "long",
-   "title": "anaiis - Green Juice (Live on KEXP)",
-   "published": "2026-11-09T14:00:30Z",
+   "id": "u8QJQy6oido",
+   "source": "acl",
+   "form": "short",
+   "title": "Marcus King Band - No Room For Blue clip | Live From Austin City Limits TV",
+   "published": "2026-12-10T01:17:25Z",
    "state": "screen",
-   "runs": 337,
-   "channel": "KEXP"
-  },
-  {
-   "id": "3BAJorSN7Y8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Slowwves - Labyrinth (Live on KEXP)",
-   "published": "2026-11-10T12:00:30Z",
-   "state": "screen",
-   "runs": 211,
-   "channel": "KEXP"
-  },
-  {
-   "id": "EeI8OkqYbbQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "Slowwves - Anywhere Else (Live on KEXP)",
-   "published": "2026-11-10T12:00:31Z",
-   "state": "screen",
-   "runs": 247,
-   "channel": "KEXP"
-  },
-  {
-   "id": "OGBXbNoFWEw",
-   "source": "kexp",
-   "form": "long",
-   "title": "Slowwves - Evangeline (Live on KEXP)",
-   "published": "2026-11-10T12:00:33Z",
-   "state": "screen",
-   "runs": 392,
-   "channel": "KEXP"
-  },
-  {
-   "id": "UNE8a-AGo3Q",
-   "source": "kexp",
-   "form": "long",
-   "title": "Slowwves - Vortex (Live on KEXP)",
-   "published": "2026-11-10T12:00:39Z",
-   "state": "screen",
-   "runs": 221,
-   "channel": "KEXP"
+   "runs": 60,
+   "channel": "Austin City Limits"
   },
   {
    "id": "GRunLx0PZKk",
@@ -1083,13 +1043,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "2tyQWtK8wbQ",
+   "id": "0G5syXXbEDo",
    "source": "kexp",
-   "form": "short",
-   "title": "anaiis performs \"Dreamer Too\" & more Live on KEXP",
-   "published": "2026-11-09T18:21:37Z",
+   "form": "long",
+   "title": "Messa - Immolation (Live on KEXP)",
+   "published": "2026-12-10T12:00:06Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 294,
+   "channel": "KEXP"
+  },
+  {
+   "id": "lLCqYpcYnjo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Messa - The Dress (Live on KEXP)",
+   "published": "2026-12-10T12:00:25Z",
+   "state": "screen",
+   "runs": 497,
+   "channel": "KEXP"
+  },
+  {
+   "id": "d5G5jM_Dy5o",
+   "source": "kexp",
+   "form": "long",
+   "title": "Messa - Reveal (Live on KEXP)",
+   "published": "2026-12-10T12:00:28Z",
+   "state": "screen",
+   "runs": 293,
+   "channel": "KEXP"
+  },
+  {
+   "id": "9TgCpwCz7Mw",
+   "source": "kexp",
+   "form": "long",
+   "title": "Messa - At Races (Live on KEXP)",
+   "published": "2026-12-10T12:00:37Z",
+   "state": "screen",
+   "runs": 377,
    "channel": "KEXP"
   },
   {
@@ -1253,26 +1243,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "3-MGhXw0laU",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Joy Oladokun on radical hope, the acoustic guitar, and love | KCRW Interview",
-   "published": "2026-11-09T15:00:23Z",
-   "state": "screen",
-   "runs": 1562,
-   "channel": "KCRW"
-  },
-  {
-   "id": "MQi0WJcps9w",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Music in Nature | 8 Hour Ambient Mix",
-   "published": "2026-11-09T16:00:20Z",
-   "state": "screen",
-   "runs": 28909,
-   "channel": "KCRW"
-  },
-  {
    "id": "KZ2OEZArv5g",
    "source": "kcrw",
    "form": "long",
@@ -1371,6 +1341,16 @@
    "state": "screen",
    "runs": 767,
    "channel": "KCRW"
+  },
+  {
+   "id": "Uf0QLCMkgPQ",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Genesis Owusu: Live on KCRW",
+   "published": "2026-12-09T15:00:02Z",
+   "state": "screen",
+   "runs": 1065,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1378,13 +1358,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ]
   },
@@ -1392,13 +1372,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ]
   },
@@ -1406,16 +1386,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-09T12:22:38Z"
+     "2026-12-10T12:43:16Z"
     ]
    ]
   }
  },
- "set": "2026-12-09T12:22Z"
+ "set": "2026-12-10T12:43Z"
 }
