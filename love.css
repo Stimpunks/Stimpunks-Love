@@ -3214,6 +3214,29 @@
   --cpc-sky:     #DCE8EB;  --cpc-glass:  #B8C9CF;  --cpc-screen: #3B4447;
   --cpc-steel:   #9FA7A8;  --cpc-lamp:   #F4D9A2;  --cpc-dusk:   #2A2735;
 
+  /* The Road to Rivendell (§153), Helen Edgar's, behind her Faery Yurt through
+     a stone arch: an appreciation of The Lord of the Rings. A hidden valley at
+     dusk, in its own shadow, WHERE THE WATERFALLS ARE THE LIGHT. --rvd-dusk is
+     the ground and the sky, --rvd-slate every panel and the far peaks,
+     --rvd-ink every word, --rvd-ink-2 the fine print, --rvd-fall the falls
+     themselves and the headings they light, --rvd-star the lit windows, the
+     road and every link. --rvd-page and --rvd-pen are the vellum on the desk
+     and its sepia ink: the leaf the Tengwar is written on and, since Helen
+     asked for "much more like lord of the rings and more magical, far more
+     detail" (2026-12-01), the map, drawn the way an old map is, with
+     --rvd-red the red ink its names and the road are written in. The rest are
+     the drawings' and carry no word: --rvd-pine the wooded cliffs,
+     --rvd-water the rivers, --rvd-rock the peaks, --rvd-stone the carved
+     stone of the house, --rvd-leaf and --rvd-ember the valley's autumn
+     trees, --rvd-deep the top of the sky and the far dark under the
+     cliffs. Every one is in check-contrast.py. */
+  --rvd-dusk:    #10262E;  --rvd-slate:  #183640;  --rvd-ink:    #DFE9E2;
+  --rvd-ink-2:   #A9C1BD;  --rvd-fall:   #E6F4F3;  --rvd-star:   #F2DC9B;
+  --rvd-page:    #EADFC2;  --rvd-pen:    #33241A;  --rvd-red:    #8A2A1E;
+  --rvd-pine:    #1F4A44;  --rvd-water:  #8FC3CC;  --rvd-rock:   #6F8A8F;
+  --rvd-stone:   #C6D0CB;  --rvd-leaf:   #D9A441;  --rvd-ember:  #B5622F;
+  --rvd-deep:    #091A20;
+
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
      a smart home at night, blue-charcoal and never brown, and the ground the
@@ -8500,6 +8523,14 @@ html[data-intensity="max"] .yurt-arch__glint { animation: myth-glint 3.4s ease-i
 .yurt-shroom { display: block; width: min(100%, 320px); margin: 22px auto 0; border-radius: 12px; }
 .yurt-shroom svg { display: block; width: 100%; height: auto; }
 .room-yurt .yurt-shroom:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
+/* The stone arch to The Road to Rivendell (Helen's ask, 2026-12-01), drawn in
+   that room's own inks, as the mushroom above is drawn in the hollow's. It has
+   a name of its own: .yurt-arch is the Alchemist's Arch, and for a day this
+   rule shared that name and made her arch a little narrower. Nothing on it
+   moves at any setting. */
+.yurt-stonearch { display: block; width: min(100%, 340px); margin: 22px auto 0; border-radius: 12px; }
+.yurt-stonearch svg { display: block; width: 100%; height: auto; }
+.room-yurt .yurt-stonearch:focus-visible { outline: 3px solid var(--candle); outline-offset: 6px; }
 html[data-intensity="max"] .yurt-shroom__glow { animation: hollow-breathe 6s ease-in-out infinite alternate; }
 /* The round door into the Play Pod (§131), Helen's ask, 2026-10-28: the pod's
    tray glowing under its lamp, seen through the door, in §131's colours. */
@@ -9123,6 +9154,11 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
 .yurt-walk-books .ps-way { top: 330px; }
 .yurt-walk-phono .ps-way { top: 430px; }
 .yurt-walk-curtain .ps-way { top: 290px; height: 220px; padding: 0 165px; }
+/* The stone arch to The Road to Rivendell: its words stand in the dusk seen
+   through it, in that room's own pale inks. */
+.yurt-walk-riven .ps-way { --ps-way: var(--rvd-fall); top: 560px; height: 200px; padding: 0 130px; }
+.yurt-walk-riven .ps-way__no { color: var(--rvd-star); }
+.yurt-walk-riven .ps-walkin { top: 770px; }
 /* "You can walk in" sits on each way rather than under the floor. */
 .yurt-walk-books .ps-walkin { top: 470px; }
 .yurt-walk-phono .ps-walkin { top: 570px; }
@@ -9363,7 +9399,18 @@ html[data-intensity="max"] body[data-moon="full"] .crown-light { fill: var(--tal
 .room-yurt .yurt-map { max-width: 760px; margin: 26px auto 0; }
 .room-yurt .yurt-map h2 { margin-top: 0; }
 .yurt-map__lede, .yurt-map__how { color: var(--tallow-2); font-size: 16px; line-height: 1.55; }
-.yurt-map__fig { margin: 10px 0 6px; }
+.yurt-map__fig { margin: 10px 0 6px; position: relative; container-type: inline-size; }
+/* The names on the plan are links laid over the drawing (Helen's ask, 2026-11-24), each
+   box covering its mark on the wall and its name; the tool writes where each stands as
+   percentages of the drawing, and the lettering is sized by the drawing's width so it
+   stays where the drawing puts it, never under a size that can be read on a phone. */
+.room-yurt a.yurt-map__go { position: absolute; display: flex; box-sizing: border-box; white-space: nowrap; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: max(11px, 2.5cqw); line-height: 1.15; }
+.yurt-map__go--start { justify-content: flex-start; }
+.yurt-map__go--end { justify-content: flex-end; }
+.yurt-map__go--middle { justify-content: center; }
+.yurt-map__go--up { align-items: flex-start; }
+.yurt-map__go--down { align-items: flex-end; }
+.room-yurt a.yurt-map__go--place { font-weight: 400; font-style: italic; font-size: max(10px, 1.974cqw); }
 .yurt-map__plan { display: block; width: 100%; height: auto; color: var(--tallow); }
 .yurt-map__floor { fill: var(--canvas); }
 .yurt-map__rug { fill: var(--canvas-2); }
@@ -20021,7 +20068,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §154
+   class on it is `bb-`, its sizes are in points and millimetres, and §155
    prints it and nothing else. */
 
 .room-broadside {
@@ -20082,7 +20129,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §154 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §155 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -28714,16 +28761,23 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
    under it is the card's own facade, kept because the CB's watch-together
    finds a song by it. Nothing on the shelf moves. */
 .mus-lp-case {
-  box-sizing: border-box; width: min(100%, 640px); margin: 14px auto 0; padding: 0 12px;
+  box-sizing: border-box; width: 100%; margin: 14px auto 0; padding: 0 12px;
   background: rgba(0,0,0,.34); border: 10px solid var(--rdr-timber); border-bottom-width: 14px;
-  border-radius: 320px 320px 4px 4px / 250px 250px 4px 4px;
+  border-radius: 120px 120px 4px 4px / 60px 60px 4px 4px;
   box-shadow: inset 0 0 28px rgba(0,0,0,.6), 0 12px 20px -12px rgba(0,0,0,.8), inset 0 0 0 1px rgba(214,176,106,.14);
 }
+/* ONE SHELF TO A PLAYLIST, SCROLLED SIDEWAYS (Helen's ask, 2026-11-24: "keep the record
+   shelves but condense some how", without "1000s of rows of shelves of records"). Every
+   record is still on its shelf, in the playlist's order, on one plank you scroll along,
+   by touch, a trackpad, the scrollbar, or Tab from sleeve to sleeve. The case's arch is
+   lowered to suit one shelf. */
 .mus-lp {
-  list-style: none; margin: 0 -12px; padding: 62px 12px 0;
-  display: grid; grid-template-columns: repeat(auto-fill, 132px); justify-content: center;
-  grid-auto-rows: minmax(216px, auto); gap: 18px 14px; align-items: end;
+  list-style: none; margin: 0 -12px; padding: 34px 12px 14px;
+  display: flex; flex-wrap: nowrap; gap: 14px; align-items: end;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  scrollbar-color: var(--rdr-brass) transparent;
 }
+.mus-lp__slot { flex: 0 0 auto; scroll-snap-align: start; }
 .mus-lp__slot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-inline: -7px; padding: 0 7px 10px; border-bottom: 14px solid var(--rdr-timber); box-shadow: 0 16px 0 -10px rgba(0,0,0,.45); }
 .mus-lp__slot p { margin: 0; }
 .room-music .mus-lp__sleeve {
@@ -28799,13 +28853,68 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
 .room-music .mus-book__part { font-size: 24px; font-style: italic; margin: 30px 0 4px; }
 .mus-book__about { margin: 0 0 12px; font-size: 16px; color: var(--rdr-ink-2); }
 .mus-book__shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-items: start; }
-.mus-book__list { background: var(--rdr-panel); border: 1px solid rgba(214,176,106,.28); border-top: 3px solid var(--rdr-brass); border-radius: 6px; padding: 0 14px; }
-.mus-book__list[open] { grid-column: 1 / -1; }
-.mus-book__name { cursor: pointer; padding: 12px 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 21px; color: var(--rdr-ink); }
-.mus-book__go { margin: 0 0 8px; font-size: 16px; }
+/* Every playlist is a bar like the phonograph's plates (Helen's asks, 2026-11-21 and
+   2026-11-24), always in sight, its songs folded under it. The bar is the button;
+   the frame a press builds (div.facade) keeps §4's 16:9, because only the button
+   opts out, and a playlist that is playing or has its songs open takes the whole
+   row, held to a reading width so it is not all screen. */
+.mus-book__list { min-width: 0; }
+.mus-book__list:has(.mus-book__more[open]), .mus-book__list:has(.mus-book__play > div) { grid-column: 1 / -1; }
+.room-music .mus-book__play { max-width: 720px; margin: 0; }
+.room-music .mus-book__play .facade {
+  background: var(--rdr-panel); color: var(--rdr-ink); border: 1px solid rgba(214,176,106,.28); border-top: 3px solid var(--rdr-brass); border-radius: 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.3; padding: 16px 18px;
+}
+.room-music .mus-book__play button.facade { aspect-ratio: auto; width: 100%; min-height: 112px; padding-bottom: 50px; text-align: left; }
+.room-music .mus-book__play button.facade:hover { border-color: var(--rdr-flame-2); }
+.room-music .mus-book__play .facade__play { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; letter-spacing: .12em; color: var(--rdr-flame-2); inset: auto auto 16px 18px; }
+.mus-book__title { margin: 0; padding: 16px 18px; background: var(--rdr-panel); border: 1px dashed rgba(214,176,106,.5); border-radius: 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 20px; }
+.mus-book__more { max-width: 720px; padding: 0 4px; }
+/* Start anywhere and Plan a listen-along (Helen's picks, 2026-11-24): two small
+   word buttons on one line under the bar, in the room's flame ink. */
+.mus-book__also { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.room-music .mus-book__alsobtn { padding: 2px 0; cursor: pointer; background: none; border: 0; font: inherit; font-size: 15px; font-style: italic; color: var(--rdr-flame-2); text-decoration: underline; text-decoration-color: rgba(255,199,110,.45); text-underline-offset: 3px; }
+.room-music .mus-book__alsobtn:hover { text-decoration-color: var(--rdr-flame-2); }
+.room-music .mus-book__alsobtn:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
+.mus-book__name { cursor: pointer; padding: 8px 0; font-size: 15px; font-style: italic; color: var(--rdr-ink-2); }
+.mus-book__go { margin: 4px 0 8px; font-size: 16px; }
 .mus-book__go--soon { font-style: italic; color: var(--rdr-ink-2); }
 .mus-book__songs { margin: 0 0 14px; padding-left: 2.2em; font-size: 16px; line-height: 1.5; columns: 18em; column-gap: 2em; }
-.mus-book__songs li { break-inside: avoid; }
+.mus-book__songs li { break-inside: avoid; position: relative; }
+/* Go straight to a playlist, find a song, and what is playing (Helen's picks,
+   2026-11-24), in the room's own panel, brass and inks. */
+.mus-book__toc { margin: 18px 0 10px; padding: 12px 16px; background: var(--rdr-panel); border: 1px solid rgba(214,176,106,.28); border-radius: 6px; }
+.mus-book__tochead { margin: 0 0 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 19px; }
+.mus-book__toc ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.7; }
+.mus-book__toc li + li { margin-top: 4px; }
+.room-music a.mus-book__tocpart { font-weight: 700; }
+.mus-book__find { margin: 12px 0 6px; }
+.mus-book__find label { display: block; margin-bottom: 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 18px; }
+.room-music .mus-book__find input { box-sizing: border-box; width: min(100%, 420px); min-height: 40px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--rdr-ink); background: var(--rdr-stone); border: 1px solid var(--rdr-brass); border-radius: 6px; }
+.room-music .mus-book__find input:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
+.mus-book__found { margin: 6px 0 0; min-height: 1.4em; font-size: 15px; font-style: italic; color: var(--rdr-ink-2); }
+.room-music .mus-book__now {
+  position: fixed; left: 16px; bottom: 16px; z-index: 60; box-sizing: border-box; width: min(460px, calc(100% - 32px));
+  padding: 10px 14px; background: var(--rdr-panel); color: var(--rdr-ink); border: 1px solid var(--rdr-brass); border-top: 3px solid var(--rdr-brass); border-radius: 6px;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.85);
+}
+@media (max-width: 700px) { .room-music .mus-book__now { bottom: auto; top: 8px; } }
+.mus-book__nowsays { margin: 0 0 8px; font-size: 16px; line-height: 1.35; }
+.mus-book__nowdo { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.room-music .mus-book__nowbtn { min-height: 36px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: 15px; color: var(--rdr-flame-2); background: transparent; border: 1px solid var(--rdr-brass); border-radius: 6px; }
+.room-music .mus-book__nowbtn:hover { border-color: var(--rdr-flame-2); }
+.room-music .mus-book__nowbtn:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
+/* A song's button (her ask, 2026-11-24): a small play mark beside its words, whose
+   press reaches across the whole line, so tapping the song plays the playlist from it. */
+.room-music .mus-book__song {
+  min-width: 26px; min-height: 26px; margin-right: 2px; padding: 0 4px; vertical-align: 1px; cursor: pointer;
+  background: transparent; border: 1px solid rgba(214,176,106,.45); border-radius: 50%;
+  color: var(--rdr-flame-2); font-size: 11px; line-height: 1;
+}
+.room-music .mus-book__song::after { content: ""; position: absolute; inset: 0; }
+.room-music .mus-book__songs li:has(.mus-book__song:hover) { color: var(--rdr-flame-2); }
+.room-music .mus-book__song:hover { border-color: var(--rdr-flame-2); }
+.room-music .mus-book__song:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
 .mus-book__from { margin: 22px 0 0; font-size: 15px; font-style: italic; color: var(--rdr-ink-2); text-align: center; }
 
 /* §116 ── SUBROOM: Fantasy Fancy Dress (through the curtain behind the Dopamine Dress-Up Den)
@@ -34586,7 +34695,213 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
   .cpc-set { padding: 14px; }
 }
 
-/* §153 ── Small screens───────────────────────────────────────────────────────
+/* §153 ── SUBROOM: The Road to Rivendell (behind the Faery Yurt, through the stone arch)
+   Helen Edgar's ask, 2026-12-01: "a Lord of the Rings Portal with a map and
+   rivendell and an elvish translator to my yurt area ... so people can write
+   messages in Tengwar", then the films' trailers, the soundtrack and a link to
+   Tolkien Gateway. Her calls: our own drawing of the whole west of Middle-earth,
+   the Alcarin Tengwar font, Tengwar on the CB too, and the room's name.
+
+   THE WORLD is a hidden valley at dusk. The sun has left it, and THE
+   WATERFALLS ARE THE LIGHT: white water coming down the cliffs is the brightest
+   thing there is, with the windows of the house lit under it and the stars
+   coming out overhead. Since Helen asked, the same day, for "much more like
+   lord of the rings and more magical. - far more detail", every picture is
+   drawn by tools/rivendell_art.py: two ranges of peaks, falls everywhere, a
+   house of pale stone, autumn trees, the road in five scenes, the Company's
+   emblems, a vine between the sections, and every heading and name written
+   again under itself in Tengwar.
+
+   WHAT IT MUST NOT BECOME. The Faery Yurt it hangs off is candlelit brown,
+   cream on dark, with fairy lights: there is no brown ground and no candle
+   here. Sithen is the other fae night, one mound under a full moon overhead,
+   grey violet with no green in it: this is blue-green, enclosed by cliffs,
+   lit from the side by water, and has no moon. The campgrounds are a cold
+   open field under the sky; this is a narrow valley you look up out of. Glow
+   Wild Hollow's lights are alive and points; these are long falling lines.
+   If a moon or a warm ground under the words ever appears in §153, it has
+   become one of those, and it is this room that moves. The autumn leaves and
+   the vellum are things in the valley, never the ground the page stands on.
+
+   THE VELLUM IS THE ONE PALE THING, and there are two sheets of it on the
+   desk: the leaf, where the Tengwar is written dark on pale because letters
+   nobody here grew up reading need all the contrast there is, and the map,
+   drawn the way an old map is, sepia ink with the road and the great names in
+   red. THE TENGWAR FACE (Alcarin Tengwar, declared by tengwar.css, never in
+   §1) sets the leaf, the chart of letters and the ornament lines, and no word
+   of English. Cormorant Garamond and Crimson Pro are the yurt's own faces, as
+   in Helen's other rooms behind it.
+
+   AT MAX GLITTER, WHERE HELEN'S ROOMS START, three things move and nothing
+   else: the stars twinkle (a slow fade, never under four seconds, never to
+   nothing), the falls run (short streaks sliding down a white line) and the
+   mist drifts a few pixels side to side. Nothing flashes, nothing turns, and
+   at Regular and Gentle nothing moves at all. The map's names are real text
+   laid over the drawing by tools/make-road-to-rivendell.py, each from a point
+   with no size, so nothing is turned or shifted to place one. */
+body.room-rivendell { background: var(--rvd-dusk); color: var(--rvd-ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 19px; line-height: 1.6; }
+.room-rivendell a { color: var(--rvd-star); text-underline-offset: 3px; }
+.room-rivendell a:hover { color: var(--rvd-fall); }
+.room-rivendell :focus-visible { outline-color: var(--rvd-star); }
+.room-rivendell .signoff { color: var(--rvd-ink-2); }
+.room-rivendell .quest__panel { background: var(--rvd-slate); color: var(--rvd-ink); border-color: var(--rvd-rock); }
+.rvd { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 26px 0 60px; }
+.rvd :where(p, li, dd) { margin: 0 0 14px; max-width: 68ch; }
+.rvd section { margin-top: 56px; }
+.rvd-top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; }
+.rvd-top__note { margin: 0; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .04em; }
+.rvd-head { margin-top: 22px; }
+.rvd-vale { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rvd-rock); box-shadow: 0 0 0 5px var(--rvd-slate), 0 0 0 6px var(--rvd-rock); }
+.rvd-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* The vine between sections, and a line of Tengwar: ornament, hidden from a
+   screen reader, which has just read the words it writes again. */
+.rvd-rule { display: block; width: min(100%, 440px); height: auto; margin: 0 0 18px; color: var(--rvd-ink-2); }
+.rvd .rvd-tw { margin: 0 0 8px; max-width: none; font-family: 'Alcarin Tengwar', serif; font-size: 24px; line-height: 1.9; color: var(--rvd-ink-2); overflow-wrap: anywhere; }
+.rvd .rvd-tw--title { margin: 0; font-size: clamp(26px, 4.4vw, 42px); color: var(--rvd-star); }
+.rvd .rvd-tw--head { margin: -10px 0 14px; font-size: clamp(22px, 3vw, 28px); }
+.rvd-head__words { margin-top: 26px; }
+.rvd-eyebrow { margin: 0 0 6px; max-width: none; color: var(--rvd-ink-2); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.rvd h1 { margin: 0 0 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(44px, 8vw, 84px); line-height: 1.02; color: var(--rvd-fall); }
+.rvd-lede { font-size: 22px; line-height: 1.5; max-width: 60ch; }
+.rvd h2 { position: relative; margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--rvd-fall); }
+.rvd h3 { margin: 30px 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; color: var(--rvd-fall); }
+.rvd h4 { margin: 22px 0 8px; font-family: 'Crimson Pro', Georgia, serif; font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+.rvd-intro { color: var(--rvd-ink); }
+.rvd-note { padding: 14px 18px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
+
+/* The road in stages: a drawing, the place's name, the name in Tengwar, and
+   what happens there. The Company: an emblem, a name, the name in Tengwar. */
+.rvd-road { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: rvd-stage; }
+.rvd-stage { margin: 0; max-width: none; padding: 0 0 14px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); overflow: hidden; }
+.rvd-stage__pic { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--rvd-rock); }
+.rvd-stage :where(h3, p) { margin-left: 16px; margin-right: 16px; }
+.rvd .rvd-stage__name { margin: 14px 16px 0; }
+.rvd .rvd-stage .rvd-tw { margin: 0 16px 8px; }
+.rvd-stage p { font-size: 17px; line-height: 1.5; }
+.rvd-company { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.rvd-walker { margin: 0; max-width: none; padding: 16px 16px 6px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-walker__mark { display: block; width: 72px; height: 72px; padding: 8px; border: 1px solid var(--rvd-rock); border-radius: 50%; background: var(--rvd-dusk); }
+.rvd .rvd-walker__name { margin: 12px 0 0; font-size: 24px; }
+.rvd-walker p { font-size: 17px; line-height: 1.45; }
+.rvd .rvd-walker__kind { margin: 0 0 6px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+
+/* The map: a sheet of vellum lying on the dusk, sepia ink and red. The sheet
+   is never narrower than its names can be read at, so on a small screen the
+   box scrolls sideways and says so. Every name has a little of the vellum
+   round it, so a peak or a tree behind it never runs into its letters. */
+.rvd-chart { margin: 18px 0 8px; overflow-x: auto; border: 1px solid var(--rvd-rock); border-radius: 6px; background: var(--rvd-page); box-shadow: 0 0 0 5px var(--rvd-slate), 0 0 0 6px var(--rvd-rock); }
+.rvd-chart:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 8px; }
+.rvd-chart__sheet { position: relative; min-width: 860px; container-type: inline-size; background: var(--rvd-page); color: var(--rvd-pen); }
+.rvd-chart__sheet svg { display: block; width: 100%; height: auto; }
+.rvd-chart__name { position: absolute; display: flex; width: 0; height: 0; white-space: nowrap; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: max(13px, 1.7cqw); line-height: 1; color: var(--rvd-pen); text-shadow: 0 0 2px var(--rvd-page), 0 0 3px var(--rvd-page), 0 0 4px var(--rvd-page); }
+.rvd-chart__name > span { flex: 0 0 auto; padding: .12em .3em; }
+.rvd-chart__name--e  { align-items: center; justify-content: flex-start; padding-left: 1.2cqw; }
+.rvd-chart__name--w  { align-items: center; justify-content: flex-end; }
+.rvd-chart__name--w > span { margin-right: 1.2cqw; }
+.rvd-chart__name--n  { align-items: flex-end; justify-content: center; }
+.rvd-chart__name--n > span { margin-bottom: 1.5cqw; }
+.rvd-chart__name--s  { align-items: flex-start; justify-content: center; }
+.rvd-chart__name--s > span { margin-top: .8cqw; }
+.rvd-chart__name--ne { align-items: flex-end; justify-content: flex-start; }
+.rvd-chart__name--ne > span { margin: 0 0 .9cqw 1cqw; }
+.rvd-chart__name--nw { align-items: flex-end; justify-content: flex-end; }
+.rvd-chart__name--nw > span { margin: 0 1cqw .9cqw 0; }
+.rvd-chart__name--se { align-items: flex-start; justify-content: flex-start; }
+.rvd-chart__name--se > span { margin: .6cqw 0 0 1cqw; }
+.rvd-chart__name--sw { align-items: flex-start; justify-content: flex-end; }
+.rvd-chart__name--sw > span { margin: .6cqw 1cqw 0 0; }
+.rvd-chart__name--end { color: var(--rvd-red); font-size: max(15px, 2.1cqw); }
+.rvd-chart__name--land, .rvd-chart__name--water, .rvd-chart__name--range, .rvd-chart__name--title, .rvd-chart__name--tw, .rvd-chart__name--north { align-items: center; justify-content: center; }
+.rvd-chart__name--land { color: var(--rvd-red); font-style: normal; font-size: max(12px, 1.6cqw); letter-spacing: .26em; text-transform: uppercase; }
+.rvd-chart__name--water, .rvd-chart__name--range { font-size: max(11px, 1.35cqw); }
+.rvd-chart__name--range { letter-spacing: .06em; }
+.rvd-chart__name--title { font-style: normal; font-size: max(13px, 1.75cqw); letter-spacing: .08em; text-shadow: none; }
+.rvd-chart__name--tw { font-family: 'Alcarin Tengwar', serif; font-style: normal; font-weight: 400; font-size: max(13px, 1.7cqw); text-shadow: none; }
+.rvd-chart__name--north { color: var(--rvd-red); font-style: normal; font-size: max(13px, 1.8cqw); }
+.rvd-places__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 22px; margin: 0; }
+.rvd-places__list > div { padding: 12px 16px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-slate); }
+.rvd-places__list dt { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--rvd-fall); }
+.rvd-places__list dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+
+/* The desk: a box to type in, and the leaf. */
+.rvd-desk { margin: 20px 0; padding: 20px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-desk__label { display: block; margin: 0 0 6px; max-width: none; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--rvd-ink-2); }
+.rvd-desk__box { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--rvd-rock); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-ink); font: inherit; font-size: 20px; resize: vertical; }
+.rvd-desk__box:focus-visible { outline: 3px solid var(--rvd-star); outline-offset: 2px; }
+.rvd-desk__help { margin: 6px 0 16px; font-size: 16px; color: var(--rvd-ink-2); }
+.rvd-desk__try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; max-width: none; }
+.rvd-desk__try .rvd-desk__label { margin: 0 6px 0 0; }
+.rvd-try { padding: 5px 12px; border: 1px solid var(--rvd-star); border-radius: 999px; background: var(--rvd-dusk); color: var(--rvd-star); font: inherit; font-size: 16px; cursor: pointer; }
+.rvd-try:hover { background: var(--rvd-slate); color: var(--rvd-fall); border-color: var(--rvd-fall); }
+.rvd-leaf { margin: 0 0 8px; max-width: none; min-height: 2.2em; padding: 14px 20px 20px; border-radius: 6px; border: 1px solid var(--rvd-pen); box-shadow: inset 0 0 0 4px var(--rvd-page), inset 0 0 0 5px var(--rvd-red); background: var(--rvd-page); color: var(--rvd-pen); font-family: 'Alcarin Tengwar', serif; font-size: clamp(30px, 6vw, 46px); line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rvd-desk__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.rvd-btn { padding: 10px 16px; border: 2px solid var(--rvd-star); border-radius: 8px; background: var(--rvd-dusk); color: var(--rvd-star); font: inherit; font-size: 18px; cursor: pointer; }
+.rvd-btn:hover { background: var(--rvd-slate); color: var(--rvd-fall); border-color: var(--rvd-fall); }
+.rvd-desk__says { min-height: 1.5em; margin: 12px 0 0; color: var(--rvd-fall); }
+.rvd-abc { margin-top: 8px; }
+.rvd-abc__about { color: var(--rvd-ink-2); font-size: 17px; }
+.rvd-abc__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rvd-abc__list li { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; max-width: none; padding: 6px 10px 12px; border-radius: 6px; background: var(--rvd-page); color: var(--rvd-pen); text-align: center; }
+.rvd-abc__tw { font-family: 'Alcarin Tengwar', serif; font-size: 40px; line-height: 2; }
+.rvd-abc__says { font-size: 17px; line-height: 1.25; font-weight: 700; }
+.rvd-abc__name { font-size: 15px; line-height: 1.25; font-style: italic; }
+
+/* The films and the music. A pressed button becomes a div.facade, so every
+   pressed state is styled from its container (the Pebble Board's rule). */
+.rvd .facade { border-color: var(--rvd-star); background: var(--rvd-slate); color: var(--rvd-ink); }
+.rvd button.facade:hover { background: var(--rvd-dusk); color: var(--rvd-fall); }
+.rvd-films { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.rvd-film { margin: 0; max-width: none; }
+.rvd-film__name, .rvd-record__name { margin: 0 0 8px; }
+.rvd-film__year { font-family: 'Crimson Pro', Georgia, serif; font-size: 17px; font-weight: 400; color: var(--rvd-ink-2); }
+.rvd-film__by, .rvd-record__by, .rvd-record__out { margin: 8px 0 0; font-size: 16px; color: var(--rvd-ink-2); }
+.rvd-record { margin-top: 28px; padding: 18px 20px 20px; border: 1px solid var(--rvd-rock); border-radius: 10px; background: var(--rvd-slate); }
+.rvd-record .facade { background: var(--rvd-dusk); }
+.rvd-record__play { margin-top: 12px; max-width: 640px; }
+.rvd-record__play button.facade { aspect-ratio: auto; width: 100%; min-height: 0; padding: 14px 18px; text-align: left; }
+.rvd-record__more { margin-top: 12px; }
+.rvd-record__more summary { cursor: pointer; color: var(--rvd-star); font-size: 18px; }
+.rvd-tracks { margin: 10px 0 0; padding-left: 28px; }
+.rvd-track { margin: 0 0 6px; max-width: none; }
+.rvd-track__by { color: var(--rvd-ink-2); font-size: 16px; }
+.rvd-track button.facade { display: inline-block; aspect-ratio: auto; width: auto; min-height: 0; margin-left: 6px; padding: 3px 12px; border-width: 1px; font-size: 16px; }
+.rvd-track div.facade { display: block; width: min(100%, 560px); margin: 8px 0 12px; }
+.rvd-ways { padding-left: 22px; }
+.rvd-credits p { font-size: 17px; color: var(--rvd-ink-2); }
+.rvd-credits b { color: var(--rvd-ink); }
+
+/* §153, the room walked on Paper Street (walk-the-road-to-rivendell.js): the
+   stage's own clothes, her page in the hall's great doorway with a lit edge
+   of the windows' gold, and the two things lifted off her page, the map and
+   the writing desk, which are the only things there that take a pointer. */
+.rvd-walk { --ps-frame: var(--rvd-rock); --ps-back: var(--rvd-dusk); --ps-backcloth: none; }
+.rvd-walk-page { --ps-takes: auto; overflow: hidden; background: var(--rvd-dusk); border-radius: 6px; box-shadow: 0 0 0 4px var(--rvd-star), 0 0 0 12px var(--rvd-stone); }
+.rvd-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--rvd-dusk); }
+.rvd-walk-map { --ps-takes: auto; }
+.rvd-walk-map .rvd-chart { margin: 0; }
+.rvd-walk-desk { --ps-takes: auto; color: var(--rvd-ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; line-height: 1.5; }
+.rvd-walk-desk .rvd-desk { margin: 0; }
+.rvd-walk-desk p { margin: 0 0 12px; }
+
+/* MAX GLITTER, and only MAX: the stars, the falls and the mist. §3 takes all
+   of it away at Gentle, and in a low-stimulation mode. */
+html[data-intensity="max"] .rvd-vale__star { animation: rvd-twinkle 5.5s ease-in-out infinite; }
+html[data-intensity="max"] .rvd-vale__star:nth-of-type(3n) { animation-duration: 7s; animation-delay: -2.5s; }
+html[data-intensity="max"] .rvd-vale__star:nth-of-type(3n + 1) { animation-duration: 4.5s; animation-delay: -1.2s; }
+html[data-intensity="max"] .rvd-vale__run { animation: rvd-run 2.6s linear infinite; }
+html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out infinite alternate; }
+@keyframes rvd-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes rvd-run { to { stroke-dashoffset: -12; } }
+@keyframes rvd-mist { from { translate: -7px 0; } to { translate: 7px 0; } }
+
+@media (max-width: 560px) {
+  body.room-rivendell { font-size: 18px; }
+  .rvd { width: calc(100% - 28px); }
+  .rvd-desk { padding: 14px; }
+  .rvd-track button.facade { display: block; margin: 4px 0 0; }
+}
+
+/* §154 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -34690,7 +35005,7 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §153 says every
+   shipped with no rule here at all — which on a street whose §154 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -34814,7 +35129,7 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §154 ── Print ───────────────────────────────────────────────────────────────
+/* §155 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

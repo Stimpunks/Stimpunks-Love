@@ -683,7 +683,7 @@
       // in this file; never hand-edit between the markers. Lettered in her
       // Cormorant Garamond in her own inks; YOU ARE HERE is the door.
       /* yurt-map:begin */
-      var YURT_MAP = {"ways": [{"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "hammock", "angle": -133, "r": 0.62}]};
+      var YURT_MAP = {"ways": [{"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Road to Rivendell", "angle": 52, "by": "the stone arch"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "hammock", "angle": -133, "r": 0.62}]};
       
 /* yurt-map:end */
       (function () {
@@ -1193,6 +1193,119 @@
       for (var gl = 0; gl < 6; gl++) kit.piece(new T.SphereGeometry(0.03, 6, 4), M(gm, at(Math.sin(gl / 6 * Math.PI * 2) * 0.5, 1.3 + Math.cos(gl / 6 * Math.PI * 2) * 0.66, 0.1)), '--candle', false);
       stop(GLASS, 'at the looking-glass, the way through to Looking-Glass House', 'looking-glass-house.html', 'Looking-Glass House');
 
+      // THE STONE ARCH, the way through to The Road to Rivendell (Helen's ask,
+      // 2026-12-01: "a Lord of the Rings Portal ... to my yurt area", then "Yes,
+      // build 3D" and "much more like lord of the rings and more magical, far
+      // more detail"): a slender pointed arch of pale carved stone set into the
+      // lattice between the bookcase and the phonograph, with clustered
+      // colonnettes, leaves cut along its curve and a star at the keystone, and through it the valley as her
+      // page draws it: dusk, far peaks with snow on them, wooded cliffs, white
+      // falls, a house of lit windows on a shelf of rock, a slim bridge and the
+      // dotted road going up to it. All of it in that room's own declared
+      // colours (--rvd-*), by name; the glimpse is unlit paint, so it shows by
+      // itself and the yurt keeps under ten point lights. Our design, not the
+      // films' or anybody's painting, and hers to keep or send back.
+      var RIVEN = 52 * DEG;
+      (function () {
+        var rv = round(RIVEN, R - 0.15, 0), A = 0.52, RR = 0.95, SPR = 1.0, TH = 0.12;
+        var TOP = SPR + Math.sqrt((RR + TH) * (RR + TH) - (RR - A) * (RR - A));
+        function fillShape(a, r) {
+          var th = Math.acos((r - a) / r), sh = new T.Shape();
+          sh.moveTo(a, 0); sh.absarc(-(r - a), 0, r, 0, th, false); sh.absarc(r - a, 0, r, Math.PI - th, Math.PI, false); sh.lineTo(a, 0);
+          return sh;
+        }
+        function bandShape(a, r, t) {
+          var to = Math.acos((r - a) / (r + t)), ti = Math.acos((r - a) / r), sh = new T.Shape();
+          sh.moveTo(a + t, 0); sh.absarc(-(r - a), 0, r + t, 0, to, false); sh.absarc(r - a, 0, r + t, Math.PI - to, Math.PI, false);
+          sh.lineTo(-a, 0); sh.absarc(r - a, 0, r, Math.PI, Math.PI - ti, true); sh.absarc(-(r - a), 0, r, ti, 0, true); sh.lineTo(a + t, 0);
+          return sh;
+        }
+        function poly(pts) { var sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]); return new T.ShapeGeometry(sh); }
+        function star(r, rays) { var pts = []; for (var i = 0; i < rays * 2; i++) { var a = i / (rays * 2) * Math.PI * 2, rr = i % 2 ? r * 0.36 : r; pts.push([Math.sin(a) * rr, Math.cos(a) * rr]); } return poly(pts); }
+        // The glimpse, painted in layers a hair apart, one mesh to an ink.
+        var paint = {}, layer = 0;
+        function daub(ink, geo, x, y) { (paint[ink] = paint[ink] || []).push([geo, at(x || 0, y || 0, 0.02 + (layer++) * 0.0008)]); }
+        daub('--rvd-deep', new T.PlaneGeometry(A * 2, SPR), 0, SPR / 2);
+        daub('--rvd-deep', new T.ShapeGeometry(fillShape(A, RR), 12), 0, SPR);
+        daub('--rvd-dusk', poly([[-A, 0], [A, 0], [A, 1.02], [-A, 1.1]]));
+        for (var sn = 0; sn < 16; sn++) daub(sn % 5 ? '--rvd-fall' : '--rvd-star', new T.CircleGeometry(0.004 + hash(sn, 90, 1) * 0.006, 6), (hash(sn, 90, 2) - 0.5) * 0.74, 1.2 + hash(sn, 90, 3) * 0.5 - Math.abs(hash(sn, 90, 2) - 0.5) * 0.5);
+        daub('--rvd-star', star(0.055, 8), 0.13, 1.6);
+        daub('--rvd-fall', star(0.03, 4), 0.13, 1.6);
+        // Far peaks, with snow on them.
+        daub('--rvd-rock', poly([[-A, 0.86], [-0.34, 1.16], [-0.2, 0.98], [-0.04, 1.3], [0.1, 1.02], [0.22, 1.2], [0.36, 0.96], [A, 1.1], [A, 0.5], [-A, 0.5]]));
+        daub('--rvd-fall', poly([[-0.34, 1.16], [-0.38, 1.09], [-0.33, 1.11], [-0.3, 1.07], [-0.27, 1.07]]));
+        daub('--rvd-fall', poly([[-0.04, 1.3], [-0.1, 1.18], [-0.05, 1.21], [-0.02, 1.15], [0.02, 1.2], [0.05, 1.12]]));
+        daub('--rvd-fall', poly([[0.22, 1.2], [0.17, 1.11], [0.21, 1.13], [0.25, 1.08], [0.28, 1.12]]));
+        // The middle cliffs, and a far fall between them.
+        daub('--rvd-slate', poly([[-A, 0.98], [-0.3, 0.9], [-0.16, 0.7], [-0.06, 0.62], [0.06, 0.6], [0.2, 0.74], [0.34, 0.84], [A, 0.92], [A, 0.2], [-A, 0.2]]));
+        daub('--rvd-fall', new T.PlaneGeometry(0.016, 0.3), 0.0, 0.76);
+        // The river, coming out between the near cliffs.
+        daub('--rvd-water', poly([[-0.03, 0.62], [0.04, 0.62], [0.1, 0.4], [0.02, 0.2], [0.16, 0], [-0.22, 0], [-0.1, 0.22], [-0.06, 0.42]]));
+        // The near cliffs, wooded, and the falls down them.
+        daub('--rvd-pine', poly([[-A, 1.0], [-0.4, 0.94], [-0.3, 0.7], [-0.2, 0.56], [-0.14, 0.34], [-0.2, 0], [-A, 0]]));
+        daub('--rvd-pine', poly([[A, 0.94], [0.42, 0.86], [0.3, 0.6], [0.2, 0.5], [0.14, 0.26], [0.2, 0], [A, 0]]));
+        for (var pn = 0; pn < 14; pn++) {
+          var ps = pn % 2 ? 1 : -1, px = ps * (0.26 + hash(pn, 91, 1) * 0.2), py = 0.1 + hash(pn, 91, 2) * 0.62;
+          daub('--rvd-deep', poly([[0, 0.08], [-0.022, 0], [0.022, 0]]), px, py);
+        }
+        daub('--rvd-fall', new T.PlaneGeometry(0.03, 0.42), -0.3, 0.5);
+        daub('--rvd-fall', new T.PlaneGeometry(0.012, 0.36), -0.33, 0.52);
+        daub('--rvd-fall', new T.PlaneGeometry(0.022, 0.2), 0.33, 0.66);
+        daub('--rvd-fall', new T.PlaneGeometry(0.022, 0.2), 0.27, 0.34);
+        // The house on its shelf of rock: arches lit along its foot, windows
+        // above, steep roofs and a slim tower.
+        daub('--rvd-stone', new T.PlaneGeometry(0.2, 0.1), 0.34, 0.52);
+        daub('--rvd-stone', new T.PlaneGeometry(0.035, 0.2), 0.44, 0.57);
+        daub('--rvd-slate', poly([[0.23, 0.57], [0.34, 0.64], [0.45, 0.57]]));
+        daub('--rvd-slate', poly([[0.415, 0.67], [0.44, 0.75], [0.465, 0.67]]));
+        for (var wn = 0; wn < 5; wn++) daub('--rvd-star', new T.PlaneGeometry(0.018, 0.032), 0.262 + wn * 0.036, 0.5);
+        daub('--rvd-star', new T.PlaneGeometry(0.012, 0.022), 0.44, 0.62);
+        // The bridge, and the road coming up to it in dots.
+        daub('--rvd-ink-2', poly([[-0.2, 0.3], [-0.06, 0.345], [0.06, 0.345], [0.2, 0.3], [0.2, 0.285], [0.06, 0.33], [-0.06, 0.33], [-0.2, 0.285]]));
+        for (var dn = 0; dn < 7; dn++) daub('--rvd-star', new T.CircleGeometry(0.008, 6), -0.42 + dn * 0.034 + dn * dn * 0.002, 0.04 + dn * 0.04);
+        Object.keys(paint).forEach(function (ink) { kit.flat(merged(paint[ink]), rv, ink); });
+        // Mist at the foot of each fall, see-through.
+        [[-0.3, 0.28, 0.07], [0.33, 0.55, 0.04], [0.27, 0.23, 0.045], [0, 0.6, 0.03]].forEach(function (mi) {
+          var puff = new T.CircleGeometry(mi[2], 14); puff.scale(1.5, 0.6, 1);
+          var pf = kit.flat(puff, M(rv, at(mi[0], mi[1], 0.1)), '--rvd-fall');
+          pf.material.transparent = true; pf.material.opacity = 0.3;
+        });
+        // The carved stone round it: the arch's band, a finer rim inside it,
+        // jambs with clustered colonnettes on bases and leafy capitals, leaves
+        // cut along the curve, and the star
+        // at the keystone. A worn step at its foot.
+        box(1.34, TOP + 0.04, 0.05, M(rv, at(0, (TOP + 0.04) / 2, -0.045)), '--rvd-slate', false);
+        kit.piece(new T.ExtrudeGeometry(bandShape(A, RR, TH), { depth: 0.16, bevelEnabled: false, curveSegments: 14 }), M(rv, at(0, SPR, 0)), '--rvd-stone', 0.012);
+        kit.piece(new T.ExtrudeGeometry(bandShape(A - 0.035, RR - 0.035, 0.035), { depth: 0.2, bevelEnabled: false, curveSegments: 14 }), M(rv, at(0, SPR, 0)), '--rvd-ink-2', false);
+        [-1, 1].forEach(function (sd) {
+          box(TH, SPR, 0.16, M(rv, at(sd * (A + TH / 2), SPR / 2, 0.08)), '--rvd-stone', 0.012);
+          [[0.035, 0.2], [0.11, 0.13], [-0.03, 0.13]].forEach(function (cn, ci) {
+            var cx = sd * (A + TH / 2 + cn[0] * (ci ? 1 : 0.2)), cz = cn[1];
+            kit.cyl(0.022, 0.026, SPR - 0.2, M(rv, at(cx, SPR / 2 + 0.02, cz)), ci ? '--rvd-ink-2' : '--rvd-stone', false, 8);
+            kit.cyl(0.036, 0.042, 0.05, M(rv, at(cx, 0.1, cz)), '--rvd-stone', false, 8);
+            kit.cyl(0.04, 0.026, 0.06, M(rv, at(cx, SPR - 0.07, cz)), '--rvd-stone', false, 8);
+            for (var lf = 0; lf < 4; lf++) {
+              var cl = new T.SphereGeometry(0.022, 6, 4); cl.scale(0.7, 1.5, 0.45);
+              kit.piece(cl, M(rv, at(cx + Math.sin(lf * Math.PI / 2) * 0.034, SPR - 0.05, cz + Math.cos(lf * Math.PI / 2) * 0.034, lf * Math.PI / 2, -0.5)), '--rvd-stone', false);
+            }
+          });
+          box(TH + 0.1, 0.07, 0.26, M(rv, at(sd * (A + TH / 2 + 0.02), 0.035, 0.11)), '--rvd-stone', 0.008);
+          box(TH + 0.08, 0.05, 0.24, M(rv, at(sd * (A + TH / 2 + 0.02), SPR - 0.01, 0.11)), '--rvd-stone', 0.008);
+          // Leaves cut along the curve, up each side to the point.
+          var to = Math.acos((RR - A) / (RR + TH));
+          for (var lv2 = 1; lv2 < 7; lv2++) {
+            var la3 = to * lv2 / 7.2, lx3 = sd * (-(RR - A) + Math.cos(la3) * (RR + TH + 0.012)), ly3 = SPR + Math.sin(la3) * (RR + TH + 0.012);
+            var crocket = new T.SphereGeometry(0.036, 6, 4); crocket.scale(0.55, 1.5, 0.5);
+            kit.piece(crocket, M(rv, at(lx3, ly3, 0.1, 0, 0, sd * (la3 - Math.PI / 2 + 0.5))), '--rvd-stone', false);
+          }
+        });
+        kit.flat(star(0.085, 8), M(rv, at(0, TOP + 0.02, 0.165)), '--rvd-star');
+        kit.flat(star(0.04, 4), M(rv, at(0, TOP + 0.02, 0.168)), '--rvd-fall');
+        box(1.5, 0.06, 0.42, M(rv, at(0, 0.03, 0.2)), '--rvd-stone', 0.01);
+        box(1.2, 0.012, 0.3, M(rv, at(0, 0.066, 0.2)), '--rvd-ink-2', false, false);
+      })();
+      stop(RIVEN, 'at the stone arch, the way through to The Road to Rivendell', 'the-road-to-rivendell.html', 'The Road to Rivendell');
+
       // EVERY WAY THROUGH, DRESSED AS A PORTAL (see portal(), above): the
       // bookcase, the phonograph, the curtain, the looking-glass, the
       // Alchemist's Arch (which has its own candle already), the round door
@@ -1201,6 +1314,7 @@
       portal(70 * DEG, 1.1, 1.6, { opening: false });
       portal(108 * DEG, 1.3, 1.95, { opening: true });
       portal(GLASS, 1.0, 1.95, { opening: false, ink: '--moonstone-2', lit: true });
+      portal(RIVEN, 1.3, 2.0, { opening: false });
       portal(ARCH, 1.3, 1.9, { opening: true });
       portal(DOOR, 1.5, 1.65, { opening: true });
       portal(-22 * DEG, 1.1, 1.0, { opening: false });
@@ -1300,6 +1414,7 @@
       sign(round(70 * DEG, R - 0.5, 1.98), ['The Music Room'], 1.0);
       sign(round(108 * DEG, R - 0.5, 2.02), ['The Cinema'], 0.9);
       sign(round(GLASS, R - 0.5, 2.03), ['Looking-Glass House'], 1.15);
+      sign(round(RIVEN, R - 0.5, 2.16), ['The Road to Rivendell'], 1.2);
       sign(round(ARCH, R - 0.5, 2.03), ['Myths & Legends'], 1.05);
       sign(round(DOOR, R - 0.5, 1.9), ['The Play Pod'], 0.9);
       // The mushroom's sign stands on a little stake beside it.

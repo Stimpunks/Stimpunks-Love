@@ -2,6 +2,7 @@
   "_source": "Helen Edgar's ask, 2026-11-11: \"A map of your yurt and its rooms ... with a 'you are here'\". Every way through and every place is where it stands in the yurt on Cel Street (cel-in-faery-yurt.js), measured round from the far wall the way a clock's hand goes, seen from above; tools/make-yurt-map.py checks every way's angle against that file, so the map and the room cannot disagree. Degrees: 0 is the far wall, 90 the right-hand side as you come in, 180 the door, -90 (270) the left-hand side.",
   "ways": [
     { "room": "The Reading Room", "page": "faery-reading-room.html", "by": "the bookcase", "angle": 35 },
+    { "room": "The Road to Rivendell", "page": "the-road-to-rivendell.html", "by": "the stone arch", "angle": 52 },
     { "room": "The Music Room", "page": "faery-music-room.html", "by": "the phonograph", "angle": 70 },
     { "room": "The Cinema", "page": "faery-cinema-room.html", "by": "the curtain", "angle": 108 },
     { "room": "Looking-Glass House", "page": "looking-glass-house.html", "by": "the gilt looking-glass", "angle": 126 },

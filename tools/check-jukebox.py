@@ -342,6 +342,11 @@ LISTS = [
     # every song is checked, the cabin's reason. Added in the commit that opened
     # the room.
     ("breaker breaker", "data/breaker-breaker.json", "breaker-breaker.html"),
+    # The Road to Rivendell: the three films' trailers on Warner Bros.
+    # Entertainment's channel, and every track of Howard Shore's three
+    # soundtrack albums on his own. An album played as a list fails if the track
+    # at the top of it has died, so every track is checked, the cabin's reason.
+    ("the road to rivendell", "data/road-to-rivendell.json", "the-road-to-rivendell.html"),
     # The bodymind break's forest, on Relaxation Film's channel: in no room, on
     # the calm screen any page opens from its dial or its CB, and so the one
     # facade here somebody presses when they are least able to find out why it
@@ -390,6 +395,11 @@ def tracks_in(data):
     # BREAKER BREAKER keeps its records beside its slang, which is words rather
     # than videos, and is keyed on 'slang' because no other file has it. Every
     # song on every record is a facade, and so is Convoy.
+    # THE ROAD TO RIVENDELL keeps its trailers and records beside its map and
+    # its letters, and is keyed on 'trailers' because no other file has it.
+    if "trailers" in data:
+        return ([dict(t, artist=t["channel"]) for t in data["trailers"]]
+                + [dict(t) for a in data["albums"] for t in a["tracks"]])
     if "slang" in data:
         return ([dict(t, artist=a["artist"]) for a in data["albums"] for t in a["tracks"]]
                 + [dict(id=data["single"]["id"], title=data["single"]["title"],

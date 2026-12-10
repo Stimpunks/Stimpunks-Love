@@ -911,6 +911,18 @@
         stops.push({ name: 'at the shelf of records off ' + sh.words, x: -W / 2 + 2.6, z: sh.z, yaw: LEFT, pitch: -0.2, frame: it.el });
       });
       kit.wire(frame, 'rack.js');
+      // HER MUSIC BOOK, LIFTED ONTO THE RIGHT-HAND WALL past her page (Helen's
+      // pick, 2026-11-24, "the same on Cel Street"): the book itself, every
+      // playlist's bar, its songs with their play marks, the contents and the
+      // finder, scrolling in a timber frame, and music-book.js, her page's own
+      // script, playing a song from its playlist here as it does there. The
+      // now-playing strip is left on her page, where the window's edge is.
+      var bg = at(W / 2 - 0.02, 0, -8.9, RIGHT);
+      box(1.76, 2.1, 0.06, M(bg, at(0, 1.87, 0)), '--rdr-timber');
+      var bookIt = kit.lift(frame, '.mus-book', { w: 560, h: 680, ww: 1.6, m: M(bg, at(0, 0.9, 0.05)), drop: '.mus-book__now' });
+      sign('The Music Book', 'every playlist of hers, and every song on them, to play from here', 1.3, M(bg, at(0, 3.25, 0.03)));
+      stops.push({ name: 'at the right-hand wall, at her Music Book', x: W / 2 - 2.4, z: -8.9, yaw: RIGHT, pitch: -0.05, frame: bookIt.el });
+      kit.wire(frame, 'music-book.js');
       // A second record out of its sleeve, leaning at the foot of the first
       // shelf's arch (Helen's ask, 2026-11-11, "pick up records to play"),
       // the same disc as the one by the chair; either can be carried to the

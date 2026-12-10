@@ -871,6 +871,10 @@ DRAW = {
     # the floor, in --lgh-red on the glass, 6.02, over the body threshold a
     # marker is held to. It lies still.
     "lgh-pawn": """<path d="M9 26 H23 Q23 21 19 19 Q17 15 18 12 H14 Q15 15 13 19 Q9 21 9 26 Z" fill="none" stroke="var(--lgh-red)" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="9" r="3.6" fill="var(--lgh-red)"/><path d="M5 28.5 H27" stroke="var(--lgh-red)" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>""",
+    # The Road to Rivendell's marker is a pen nib dropped off the writing desk,
+    # in --rvd-star on the dusk, 11.6, over the body threshold a marker is held
+    # to. It lies still.
+    "rvd-nib": """<path d="M16 4 C22 10 23 17 19 23 H13 C9 17 10 10 16 4 Z" fill="none" stroke="var(--rvd-star)" stroke-width="2" stroke-linejoin="round"/><path d="M16 6 V17" stroke="var(--rvd-star)" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="18.4" r="1.7" fill="var(--rvd-star)"/><path d="M13 23 H19 V27 H13 Z" fill="none" stroke="var(--rvd-star)" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 29.5 H26" stroke="var(--rvd-star)" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>""",
     "reading-bookmark": """<path d="M8 6 H24 V26 H8 Z" fill="none" stroke="var(--rdr-brass)" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 6 V26 M12 6 V26" stroke="var(--rdr-brass)" stroke-width="1.4"/><path d="M17 4 V21 L20 18 L23 21 V4 Z" fill="var(--rdr-brass)"/>""",
     "yurt-tallow": """<path d="M11 16 H21 V26 H11 Z" fill="none" stroke="var(--tallow-2)" stroke-width="2.2"/><path d="M16 16 L16 12" stroke="var(--tallow-2)" stroke-width="1.8"/><path d="M16 5 q4 4 0 7 q-4 -3 0 -7 Z" fill="var(--tallow-2)"/>""",
     "meadow-firefly": """<ellipse cx="16" cy="18" rx="4.5" ry="6" fill="none" stroke="var(--glow)" stroke-width="2"/><circle cx="16" cy="22" r="2.6" fill="var(--glow)"/><path d="M12 12 L7 7 M20 12 L25 7" stroke="var(--glow)" stroke-width="1.8" stroke-linecap="round"/>""",

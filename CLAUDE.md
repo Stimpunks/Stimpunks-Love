@@ -1749,6 +1749,48 @@ both books and finds each pin, the verse and the un-birthday line, and needs the
 and not out of copyright), a pin with no chapter "because everybody knows it", and the Jabberwocky book shipped back to
 front with no way to read it: the verse is the real words, only drawn reversed, so a screen reader always hears it right.
 
+**THE ROAD TO RIVENDELL (§153) IS HELEN'S, THROUGH A STONE ARCH IN THE YURT, AND ITS DESK WRITES ENGLISH IN TENGWAR AND TRANSLATES NOTHING.**
+Her ask, 2026-12-01: "a Lord of the Rings Portal with a map and rivendell and an elvish translator to my yurt area ... so people can
+write messages in Tengwar", then the films' trailers, the soundtrack and a link to Tolkien Gateway; her calls: our own drawing of the
+whole west of Middle-earth, the Alcarin Tengwar font, Tengwar on the CB too, and the name. `the-road-to-rivendell.html` (body class
+`room-rivendell`, prefix `rvd-`) is written by `tools/make-road-to-rivendell.py` from `data/road-to-rivendell.json`: the map (drawn from a
+fixed seed, every name real text laid over it, every place also in words), the chart of letters, the trailers, the records and the
+credits. **Middle-earth is J. R. R. Tolkien's and still in copyright**: every drawing is ours, no line of the books is printed (the tool
+refuses a `<blockquote>` and an `<img>` on the page), places are said in our own words, and the credits say Stimpunks is not connected
+with the Tolkien Estate or Middle-earth Enterprises. **The world is a hidden valley at dusk where the waterfalls are the light**: no
+moon, no lantern, no flame, no brown; its collisions (the yurt, Sithen, the campgrounds, Glow Wild Hollow) are in §153, and at MAX GLITTER, where
+the room starts (`data-start="max"`, Helen's standing call), its stars twinkle, its falls run and its mist drifts, and nothing else moves. **`tengwar.js` writes English words in Tengwar and never translates** (`loveTengwar.write`): one common way,
+after Appendix E's general use (a vowel is a mark over the consonant that follows, a carrier where there is none, a dot under for a
+silent final e, a bar under for a doubled letter, a bar over for n or m before t, d, k, p, b, and Tolkien's short forms of the, of and
+and). Its letters are written into it between `tengwar:letters` markers from the data (never hand-edit them), and the tool runs it under
+Node on the data's `checks` and refuses a word that comes out differently. The page must say it writes and does not translate, that it
+is not the only way, and to ask somebody who reads Tengwar before a tattoo. **The font is Alcarin Tengwar, Toshi Omagari's, OFL,
+unchanged, held to its sha256**, in `tengwar/` with its licence, declared by `tengwar.css` with a `unicode-range` of the Tengwar letters
+only. **It is deliberately not in `fonts/`, `fonts/_sources.json` or love.css §1**: it is a script, its Latin letters are Noto Serif's,
+and on the Foundry's bench, the Mopery's picker or the sticker drawer it would set English in a face it is not. **`rivendell.js` is the
+desk and keeps and sends nothing** (no storage, request or timer, which the tool reads the file for): Save it as a picture is a canvas
+and a download, with the font's credit on the picture; Copy copies the letters; **Put it in the radio's message box** calls
+`window.loveRadioSay` (`sayDraft` in `cb.js`), which fills the box with the Tengwar and the English after it and **sends nothing**.
+**Tengwar on the channel is `tengwarSpans` in `cb.js`**, run at the end of `md()`: a run of private use Tengwar letters is drawn in the
+font (`.cb-tengwar` in `cb.css`; `/tengwar.css` is put into the page the first time a message needs it, so nobody fetches the font for a
+channel with no Tengwar on it), hidden from a screen reader and said as "Tengwar letters". **The trailers are Warner Bros.
+Entertainment's own uploads and the records Howard Shore's own channel's albums**, every track its own press with its runtime, an
+album's runtime its tracks added up (refused if the sum disagrees), `data-embed-one` on the body, and `check-jukebox.py` knows the file
+by its `trailers` key. The yurt's map carries the stone arch as a way, at the angle the arch stands at in `cel-in-faery-yurt.js`.
+**Every picture is drawn by code, and nobody is drawn** (Helen, the same day: "i need it much more like lord of the rings and more magical. - far more
+detail"): `tools/rivendell_art.py` draws the valley, the road's scenes (`stages` in the data) and the Company's emblems (`company`) from fixed seeds, and the
+tool draws the map as an old map (sepia `--rvd-pen` and red `--rvd-red` on vellum `--rvd-page`, a little picture per place by its `sym`) and writes every
+heading and name again in Tengwar by running `tengwar.js` at build time; it refuses a stage or an emblem without its drawing, a colour written out in a
+drawing, and the page without `data-start="max"`. The vellum (the leaf and the map) is the one pale thing; the autumn trees are in the valley, never the
+ground under words. **On Cel Street the valley is `cel-in-the-road-to-rivendell.js`** (`from` the yurt, `vr: true`, `look: 'real'`): the map, the desk
+(wired to `tengwar.js` and `rivendell.js`), the trailers and the records are lifted off her page, `falls` is its sound in `cel-sounds.js`, and
+`cel-street.html` and `paper-street.html` link `tengwar.css` so a lifted leaf can be drawn. **On Paper Street it is `walk-the-road-to-rivendell.js`** (the same day, her "do this"), with the map and the desk lifted and its way in `stoneArch` in `walk-faery-yurt.js`; Paper Street draws nothing further off than fifteen focal lengths, so its far peaks stand only as far back as that allows. **The arch on her yurt's page is `.yurt-stonearch`, never `.yurt-arch`**, which is the Alchemist's Arch: sharing the name narrowed her arch for a day. Both scenes are ours and Helen's to keep or send back.
+**The friendly edits are a box that translates English into Sindarin or Quenya** (a guess in somebody's language, in the format most
+likely to be tattooed), **a famous line from the books on the page "because everybody knows it"**, **a still or a design from the films**
+(the trailers play on a press and nothing else of the films is here), **the published map traced "so it is accurate"**, **the Tengwar
+font added to `fonts/` "so the Foundry is complete"**, **a face for anybody in the Company "so the cards are friendlier"**, **the map's names typed into the drawing** (they are real text laid over it), **a moon in the valley**, and **Tengwar posted with no English after it**, which leaves a screen reader and
+anybody who cannot read Tengwar with nothing. `DECISIONS.md` has what is open.
+
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
 Helen Edgar's asks, 2026-11-09, a list of faery things and then, one by one, real photographs: Orion behind the Reading
 Room's doors, the Milky Way behind the Music Room's, the Whirlpool Galaxy behind the Cinema's, Stonehenge at sunset
@@ -1946,7 +1988,11 @@ line says: Myths & Legends' Crystal Wheel and drying herbs press `[data-crystal-
 the basket in Profile are the only record and nothing in the 3D room keeps one; signed off, those buttons are hidden and the room
 says to sign on. **The map** is `tools/make-yurt-map.py` out of `data/yurt-map.json`: a plan and the same plan in words on her
 page, and `YURT_MAP` on a lectern inside the door on Cel Street, and the tool refuses a way whose angle differs from the room's,
-so a door moved in the room stops the build until the map moves too. **The wreath** is `tools/make-yurt-wreath.py` out of
+so a door moved in the room stops the build until the map moves too. **The names on the plan are links** (her ask, 2026-11-24):
+real HTML links the tool lays over the drawing as percentages of it, each box covering its mark on the wall and its name, the
+lettering sized by the drawing's width (cqw), never links inside the SVG, so every script and checker meets an ordinary link and
+the drawing stays an aria-hidden picture; the friendly edit is coordinates typed by hand, or the words under the plan dropped
+"since the map has links now". **The wreath** is `tools/make-yurt-wreath.py` out of
 `data/yurt-wreath.json`, held to her Myths & Legends page's eight festivals and their words for when, drawn in her declared inks
 by name; `yurt-wreath.js` (and the room, which may read `Date`) picks the festival nearest the visitor's own date, once, and
 nothing on it moves. **Its class is `yurt-wreath` because `.yurt-wheel` is Gibbles' wheel.** **The night walk** is
@@ -1957,17 +2003,41 @@ painted tray**, **a crystal kept in the 3D room's own record "so it works signed
 **the wreath changing on a timer at midnight**, **a southern-hemisphere guess from the time zone**, and **the walk reading with
 any voice the browser offers**, which sends the words to somebody's server.
 
-**HER MUSIC BOOK IS HER WORDS, AND A PLAYLIST THAT DOES NOT OPEN HAS NO LINK.** Helen Edgar's document of 2026-11-19
+**HER MUSIC BOOK IS HER WORDS, EVERY PLAYLIST IN IT IS A BAR THAT PLAYS ON A PRESS, AND A PLAYLIST THAT DOES NOT OPEN HAS NO LINK.** Helen Edgar's document of 2026-11-19
 ("Read and push"): `data/music-book.json` holds her welcome, six parts and every playlist's songs as she listed them, and
-`tools/make-music-book.py` writes them into `faery-music-room.html` between `music-book` markers, one folded chapter to a
-playlist with a link out to YouTube. **Nothing in it plays**: no facade and no frame, because the phonograph and its shelves
-are what plays in that room. Every id was asked of YouTube that day; the ones on her channel (@AutisticRealms-w4k) keep
-`list`, and a playlist YouTube said does not exist has `list: null` and the document's id in `was`, its songs shown with "Not
-on YouTube yet" until Helen sends the address. The tool refuses a part whose own count ("Sixteen playlists ...") is not the
-chapters under it, a welcome total that is not the book's, an id not YouTube's shape, and anything that plays. The friendly
-edits are **a link to the id the document gave "since it is hers"**, which opens YouTube's "does not exist", **playing the
-playlists in the room**, which is the phonograph's job and its runtime rules, and **trimming the songs to save length**, which
-is her list.
+`tools/make-music-book.py` writes them into `faery-music-room.html` between `music-book` markers. **Since 2026-11-24 every
+playlist is a bar like the phonograph's plates, always in sight** (her asks, 2026-11-21 and 2026-11-24: "host them too like my
+Strange things will happen and faery yarn", "have them set out like symphrenia chill and strange things will happen", "I don't
+need the records shown any more as there are too many"), **reversing the first day's "nothing in it plays"**: a facade built by
+`love-embed.js` (`/embed/videoseries?list=…&autoplay=1`), so Host this film and Follow work on it as on any list, saying it runs
+until you stop it and never a length, with its songs folded under it beside the link out to YouTube, and no shelf of records. A
+bar that is playing, or whose songs are open, takes the whole row (`:has()` in §115). **Every song has a ▶ that plays the
+playlist from it** (her ask, the same day: "choosing tracks ... without it taking up too much room"): `tracks` in the data, a
+video id for each song in the same place in the playlist, read off YouTube and checked against the song's words (null where the
+place holds another song, which stays words), and `music-book.js`, which builds nothing: it puts the song on the bar's own button
+as `data-embed-entry` and presses it, or moves a playing list with `loveEmbed.toEntry`. **The phonograph's record shelves are one
+sideways-scrolling shelf to a playlist** (`.mus-lp` in §115, her "keep the record shelves but condense"), every record kept. **Only one player plays at a time
+there** (her ask, the same day: "each playlist to stop when i press play on another one"): `data-embed-one` on the room's `<body>`
+makes love-embed.js pause every other playing frame the moment one reports it is playing, whatever started it, the player's own
+button included; it is opt-in by attribute so a room meant to play two things at once is left alone, and `make-music-book.py`
+refuses the page without it. **The book opens with every part and playlist as links, a Find a song box and a now-playing strip** (her picks, the same
+day): the finder (`music-book.js`) hides playlists and songs whose words do not match and keeps and sends nothing; the strip
+shows while a player has started, from `love-embed-state`, an event love-embed.js fires on a player's start, pause, end or turn
+and never on the clock. Both ship hidden. The friendly edits are a song button that plays the song alone (it breaks hosting the
+list), a finder that remembers what you searched, the strip on a timer "so the clock shows", the shelves wrapped back into rows, and one-at-a-time made street-wide "since it is nicer", which is every room's own call. **Start anywhere and Plan a listen-along sit under every bar** (her picks, 2026-12-01, `data-mb-also`, shipped hidden): the first picks one of the list's songs at random and starts the list there through the same `start()` a song's ▶ uses, never called shuffle (Club Chronic's measurement); the second calls `window.loveRadioPlan(title)` in `cb.js`, which opens the radio's own event form (`evPlan`) with the title written and sends nothing until its maker makes the event. **`tools/pull-music-book.py` brings the book up to date from YouTube** when she says "refresh my music book": a dry run says what would change, `--go` writes it; it needs the network, so check-all never runs it; it keeps her words for every song that still matches. **On Cel Street the book is lifted onto the Music Room's right-hand wall** (`cel-in-faery-music-room.js`, `music-book.js` wired, the now-playing strip dropped). The first playlist's songs ship unfolded
+so the render checkers measure them; the rest are the same markup, folded. `since` in the data holds playlists she made after the
+book (Punky Pixie the first), their songs read off YouTube, under a heading of their own so her parts' counts and her welcome's
+total stay her words. Every id is asked of YouTube before it goes in (oEmbed answers 200 for a public list, 403 for a private one
+and 404 for none; the embed page's `previewPlayabilityStatus` says whether it plays in a frame); the ones on her channel
+(@AutisticRealms-w4k) keep `list`, and one YouTube does not show has `list: null` and the document's id in `was`, its songs
+shown with "Not on YouTube yet" and no bar. The tool refuses a part whose own count ("Sixteen playlists ...") is not the
+playlists under it, a welcome total that is not her six parts', an id not YouTube's shape, a playlist given a runtime, a bar
+that is not exactly one to a linked playlist, and a frame or player written into the markers. **The phonograph's plates and
+their record shelves are `make-yurt-yarn.py`'s**; the 3D Music Room's records are read off those shelves, so taking them off
+the page takes them out of that room too. The friendly edits
+are **a link to an id YouTube does not show "since it is hers"**, which opens YouTube's "does not exist", **a runtime on a
+bar**, which is wrong the day she adds a song, **records on a shelf for every playlist**, which she said she does not need,
+and **trimming the songs to save length**, which is her list.
 
 **IN A HEADSET THE DIAL AND THE BREAK ARE ON THE SWITCHES, THE PAGE IS READ OFF THE PAGE, AND NOTHING IS DONE FOR YOU BUT ONE THING, ONCE.** Helen
 Edgar's ask, 2026-11-11 ("All of them", to a list of eight), all of it in `cel-street.js`, so every `vr: true` room has it. **The dial** on the panel
@@ -6621,18 +6691,18 @@ print media queries resolve against the page box. The page is whysheet.press's, 
 9 / 7 / 7, the largest that fits A4 and Letter. `make-broadside.py` refuses a sheet that is not two
 sides, a claim line over a dozen words, more than one quotation a side, an ink under AA on white,
 a shared pair, a sheet with no moment, **a link whose words are not its address** (a link on paper is
-an underline that goes nowhere, so §154 also stops the street's print rule writing it out twice), and
+an underline that goes nowhere, so §155 also stops the street's print rule writing it out twice), and
 **an order to the reader**, narrowly second person: a sheet says what we hold and never what you
 must do. It writes the type credit out of `data/foundry-faces.json` and the licence out of the sheet's
 record, so neither can be left off the paper.
 
-**§154 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
+**§155 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
 SAFE.** The universal rule forces every word black because this street's grounds are dark and drop
 out; a sheet's ground is already white paper, so its inks are restored at higher specificity with
 `!important`, on the sheet and nowhere else. `check-print.py` renders any `room-broadside` page to a
 real PDF and refuses anything but **two pages per sheet** in `data/broadside.json` and any ink not on
 the sheet's own record. **Its first run found Chrome painting the page margins in its dark canvas,
-`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §154 sets
+`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §155 sets
 the scheme light on paper for that page. Other dark rooms probably print the same margin, and nobody
 has looked. ****It then printed two blank pages in Ryan's own browser while printing clean here**, because
 he was signed on to the CB: the radio's host is a block at the foot of `<body>`, it sat on the
