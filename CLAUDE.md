@@ -1791,6 +1791,30 @@ likely to be tattooed), **a famous line from the books on the page "because ever
 font added to `fonts/` "so the Foundry is complete"**, **a face for anybody in the Company "so the cards are friendlier"**, **the map's names typed into the drawing** (they are real text laid over it), **a moon in the valley**, and **Tengwar posted with no English after it**, which leaves a screen reader and
 anybody who cannot read Tengwar with nothing. `DECISIONS.md` has what is open.
 
+**MIDWINTER IN THE YURT IS A BOX THE DATE OPENS, AND EVERYTHING IN IT IS REAL OR SAYS IT IS DRAWN.** Helen Edgar's asks,
+2026-12-11: "start with midwinter in the yurt", and then, for it and everything she asked for after it (the Secret Garden, A
+Midsummer Night's Dream, Avalon, a kaleidoscope, a snow globe, a star window), "make all magical and also use real images, art,
+quotes like the lord of the rings and other pages"; she also said yes that day to downloading Wikimedia Commons pictures for all
+of them. `tools/make-yurt-midwinter.py` writes the section into `faery-yurt.html` between `yurt-midwinter` markers out of
+`data/yurt-midwinter.json`, the crown's snow between `yurt-midwinter:crown` markers in `.crown-sky` (never inside `.crown`, which
+the share card lifts), and the season's first and last day into `cel-in-faery-yurt.js`. **The drawing is
+`tools/yurt_winter_art.py`**, the yurt on a snowy night in her declared inks by name, from a fixed seed, with no word in it.
+`yurt-midwinter.js` reads the visitor's date once: from the first of December to Twelfth Night the box is open and the crown has
+snow on it, the rest of the year it is folded and still opens; the days are the northern hemisphere's and the page says so, the
+wreath's rule. It keeps and sends nothing. **Every picture is a Commons photograph or painting under a licence this site can use,
+in `faery-yurt/midwinter/`, saved with no camera data (ffmpeg, `-map_metadata -1`), credited under itself, with how it is known
+to be real, and nothing is drawn over one**, so the snow falls only in the drawing. **Every quotation is out of copyright
+everywhere and was found word for word in the Project Gutenberg text it names**; `--verify` fetches the texts and looks again,
+and needs the network, so check-all never passes it. **The snow and the lights move only under the dial**: by themselves at MAX,
+the snow at Regular after Let it snow, never at Gentle; each layer of snow is drawn twice a picture apart and falls by one
+translate. On Cel Street the dressing (garland, holly, lantern, blown-in snow, Yule log, mistletoe) is a handful of merged meshes
+shown by date and by a press, and nothing in it moves. The tool refuses a picture without its credit, licence, Commons page or
+`real`, camera data, a quotation without its source, a colour written out in the drawing, an animation outside
+`html[data-intensity]`, a filter on a picture, a script that keeps, sends or runs a timer, and what a plant or the cold does for a
+body. The friendly edits are **snow falling over the photographs "so the whole box snows"**, **a southern-hemisphere guess from the
+time zone**, **a carol's words** (Claude does not type out a song's lyrics; these are poems and a speech), **a quotation typed
+from memory**, and **mistletoe as a remedy** (its line is a warning that the berries are poisonous, and stays one).
+
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
 Helen Edgar's asks, 2026-11-09, a list of faery things and then, one by one, real photographs: Orion behind the Reading
 Room's doors, the Milky Way behind the Music Room's, the Whirlpool Galaxy behind the Cinema's, Stonehenge at sunset

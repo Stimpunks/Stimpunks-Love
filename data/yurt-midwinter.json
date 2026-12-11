@@ -1,0 +1,275 @@
+{
+  "_what": "Midwinter in the Faery Yurt: Helen Edgar's ask, 2026-12-11, off a list of what her yurt could still have ('start with midwinter in the yurt'), and then 'make all magical and also use real images, art, quotes like the lord of the rings and other pages'. tools/make-yurt-midwinter.py writes it into faery-yurt.html between yurt-midwinter markers. The words are in the yurt's voice and are Helen's to change.",
+  "_pictures": "Every photograph is a real one and every painting a real painting, never a picture made by AI: each says in `real` how that is known. Each is on Wikimedia Commons under a licence this site can use, read off the Commons API on 2026-12-11 with Helen's yes to download them, and was scaled to 1280 pixels wide and saved again with no camera data; nothing else was done to it and nothing is drawn over it.",
+  "_quotes": "Every quotation is out of copyright everywhere and was found word for word in the Project Gutenberg text its `source` names, on 2026-12-11. `--verify` on the tool fetches those texts and looks again; it needs the network, so check-all.sh never runs it. Run it when a quotation changes.",
+  "season": {
+    "from": [12, 1],
+    "to": [1, 6],
+    "night": [12, 21],
+    "says": "from the first of December to Twelfth Night, the sixth of January"
+  },
+  "intro": "The year has come round to its darkest corner, so the yurt is dressed for it: snow on the canvas, holly over the door, a lantern in the window and the Yule log on the fire. The photographs and the paintings here are real ones and the lines are from old poems and one play, and each says whose it is. The little picture of the yurt in the snow is drawn.",
+  "scene_says": "A drawing of the yurt on a snowy night. Snow lies thick on its roof and on the fir trees at the edge of the wood, a holly wreath hangs on the door, a lantern stands in the round window, fairy lights run from the roof to the nearest tree, fly agarics poke up through the snow, a robin sits on a post, and footprints lead to the door under the stars.",
+  "parts": [
+    {
+      "id": "the-longest-night",
+      "title": "The longest night",
+      "words": [
+        "Midwinter is the winter solstice, on or about 21 December in the northern half of the world: the shortest day and the longest night of the year. After it the light comes back, slowly at first.",
+        "In Hamlet, a soldier on the night watch tells what people said about this season:"
+      ],
+      "quote": "hamlet",
+      "pictures": ["snow-wood", "aurora"]
+    },
+    {
+      "id": "what-the-frost-makes",
+      "title": "What the frost makes",
+      "words": [
+        "Overnight the frost draws ferns on a cold window and gives every ivy leaf a white edge. Wilson Bentley, a farmer in Vermont, photographed thousands of snowflakes through a microscope from 1885 on, and said he never found two the same. These twelve are his."
+      ],
+      "quote": "frost",
+      "pictures": ["frost-window", "snowflakes", "ivy-frost"]
+    },
+    {
+      "id": "evergreens-by-the-door",
+      "title": "Evergreens by the door",
+      "words": [
+        "Holly keeps its leaves and its berries when everything else has let go, so it has been carried indoors at midwinter for many hundreds of years. The ivy came in through my window frame long ago and never left, so that one was easy.",
+        "Mistletoe grows high in the branches of other trees and never touches the ground. Pliny, a Roman writer, said the druids cut it from an oak with a golden sickle and caught it in a white cloak before it could fall. Its white berries are poisonous, so mine stays up on its branch."
+      ],
+      "pictures": ["holly", "mistletoe"]
+    },
+    {
+      "id": "the-yule-log",
+      "title": "The Yule log",
+      "words": [
+        "The biggest log of the year was brought in at midwinter and lit from a piece kept back from last year's, so one fire ran on from winter to winter. Robert Herrick wrote it down in 1648:"
+      ],
+      "quote": "herrick",
+      "after": "Mine is burning in the Reading Room.",
+      "link": {"href": "faery-reading-room.html", "text": "Go and sit by the fire in the Reading Room"}
+    },
+    {
+      "id": "the-robin",
+      "title": "The robin",
+      "words": [
+        "The robin stays all winter and sings through it. Coleridge put one in the snow at the end of Frost at Midnight, the poem he wrote in February 1798 beside his sleeping baby:"
+      ],
+      "quote": "redbreast",
+      "pictures": ["robin"]
+    },
+    {
+      "id": "the-suns-turn-back",
+      "title": "The sun’s turn back",
+      "words": [
+        "At Newgrange in Ireland, built around 3100 BC, the rising sun at the winter solstice shines through a small opening above the door, along the passage, and floods the chamber at its heart with light. The people who built it were waiting for the same morning we are."
+      ],
+      "source": {"href": "https://en.wikipedia.org/wiki/Newgrange", "text": "Read about Newgrange on Wikipedia"},
+      "link": {"href": "faery-myths-room.html#wheel", "text": "Yule on the Wheel of the Year, in Myths & Legends"},
+      "pictures": ["newgrange"]
+    },
+    {
+      "id": "two-winters-painted",
+      "title": "Two winters, painted",
+      "words": [
+        "Claude Monet painted The Magpie in the winter of 1868 to 1869: one bird on a gate, and blue shadows on the snow. Pieter Bruegel the Elder painted Hunters in the Snow in 1565: a whole village out on the ice below the hill."
+      ],
+      "pictures": ["magpie", "hunters"]
+    }
+  ],
+  "quotes": {
+    "hamlet": {
+      "lines": [
+        "Some say that ever ’gainst that season comes",
+        "Wherein our Saviour’s birth is celebrated,",
+        "The bird of dawning singeth all night long;",
+        "And then, they say, no spirit dare stir abroad,",
+        "The nights are wholesome, then no planets strike,",
+        "No fairy takes, nor witch hath power to charm;",
+        "So hallow’d and so gracious is the time."
+      ],
+      "by": "William Shakespeare",
+      "work": "Hamlet",
+      "where": "Act 1, scene 1, Marcellus speaking",
+      "year": "about 1600",
+      "source": "https://www.gutenberg.org/ebooks/1524",
+      "text": "https://www.gutenberg.org/cache/epub/1524/pg1524.txt",
+      "source_name": "Project Gutenberg’s text of Hamlet"
+    },
+    "frost": {
+      "lines": [
+        "The Frost performs its secret ministry,",
+        "Unhelped by any wind."
+      ],
+      "by": "Samuel Taylor Coleridge",
+      "work": "Frost at Midnight",
+      "where": "its first lines",
+      "year": "1798",
+      "source": "https://www.gutenberg.org/ebooks/29090",
+      "text": "https://www.gutenberg.org/cache/epub/29090/pg29090.txt",
+      "source_name": "Project Gutenberg’s text of The Complete Poetical Works of Samuel Taylor Coleridge, edited by Ernest Hartley Coleridge"
+    },
+    "redbreast": {
+      "lines": [
+        "Therefore all seasons shall be sweet to thee,",
+        "Whether the summer clothe the general earth",
+        "With greenness, or the redbreast sit and sing",
+        "Betwixt the tufts of snow on the bare branch",
+        "Of mossy apple-tree, while the nigh thatch",
+        "Smokes in the sun-thaw; whether the eave-drops fall",
+        "Heard only in the trances of the blast,",
+        "Or if the secret ministry of frost",
+        "Shall hang them up in silent icicles,",
+        "Quietly shining to the quiet Moon."
+      ],
+      "by": "Samuel Taylor Coleridge",
+      "work": "Frost at Midnight",
+      "where": "its last lines",
+      "year": "1798",
+      "source": "https://www.gutenberg.org/ebooks/29090",
+      "text": "https://www.gutenberg.org/cache/epub/29090/pg29090.txt",
+      "source_name": "Project Gutenberg’s text of The Complete Poetical Works of Samuel Taylor Coleridge, edited by Ernest Hartley Coleridge"
+    },
+    "herrick": {
+      "lines": [
+        "Come, bring with a noise,",
+        "My merry, merry boys,",
+        "The Christmas log to the firing;",
+        "While my good dame, she",
+        "Bids ye all be free,",
+        "And drink to your hearts' desiring.",
+        "",
+        "With the last year's brand",
+        "Light the new block, and",
+        "For good success in his spending",
+        "On your psaltries play,",
+        "That sweet luck may",
+        "Come while the log is a-teending."
+      ],
+      "by": "Robert Herrick",
+      "work": "Ceremonies for Christmas",
+      "where": "its first two verses, in Hesperides",
+      "year": "1648",
+      "source": "https://www.gutenberg.org/ebooks/22421",
+      "text": "https://www.gutenberg.org/cache/epub/22421/pg22421.txt",
+      "source_name": "Project Gutenberg’s text of The Hesperides & Noble Numbers, edited by Alfred W. Pollard",
+      "gloss": "A-teending means kindling."
+    }
+  },
+  "pictures": {
+    "snow-wood": {
+      "file": "faery-yurt/midwinter/snow-wood.jpg",
+      "kind": "photograph",
+      "shows": "Tall fir trees heavy with snow on both sides of a lane through a wood, under a pale sky, taken at night in a long exposure.",
+      "by": "Hartwig",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:B%C3%A4ume_Nachts_Im_Schnee_(136648735).jpeg",
+      "real": "Its Commons page says it came from the photographer's own 500px account by January 2016, with the photographer's tags: night, moon, stars, snow, long exposure.",
+      "big": true
+    },
+    "aurora": {
+      "file": "faery-yurt/midwinter/aurora.jpg",
+      "kind": "photograph",
+      "shows": "Green northern lights curling across a dark blue sky over a frozen lake and snow, with a line of trees on the far shore, in Alaska.",
+      "by": "Senior Airman Joshua Strang, United States Air Force",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+      "real": "Its Commons page carries the camera's record: a Nikon D1X, a 25-second exposure, January 2005. It is a featured picture there."
+    },
+    "frost-window": {
+      "file": "faery-yurt/midwinter/frost-window.jpg",
+      "kind": "photograph",
+      "shows": "Frost on a window pane, grown into feathery fern shapes, white and pale blue with warm light behind.",
+      "by": "Alexandr Frolov",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Frost_on_the_window_05.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon EOS 5D Mark II, 8 January 2011."
+    },
+    "snowflakes": {
+      "file": "faery-yurt/midwinter/snowflakes.jpg",
+      "kind": "photograph",
+      "shows": "Twelve snowflakes photographed through a microscope, white on black, each a different six-sided shape.",
+      "by": "Wilson Bentley",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg",
+      "real": "Its Commons page says it is from the Historic NWS Collection, taken at Jericho, Vermont, in the winter of 1902.",
+      "date": "1902"
+    },
+    "ivy-frost": {
+      "file": "faery-yurt/midwinter/ivy-frost.jpg",
+      "kind": "photograph",
+      "shows": "Dark green ivy leaves, each one edged with a thin white line of frost.",
+      "by": "Dietmar Rabich",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Efeu-Blatt_--_2025_--_7118.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon EOS 5D Mark IV, 19 January 2025."
+    },
+    "holly": {
+      "file": "faery-yurt/midwinter/holly.jpg",
+      "kind": "photograph",
+      "shows": "The top of a holly tree thick with red berries, with snow lying on its leaves, against a clear blue sky.",
+      "by": "Patrick Roper",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Holly_berries_and_snow_-_geograph.org.uk_-_5252311.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon PowerShot S3 IS, 3 December 2010."
+    },
+    "mistletoe": {
+      "file": "faery-yurt/midwinter/mistletoe.jpg",
+      "kind": "photograph",
+      "shows": "A sprig of mistletoe with three white berries where its green stems fork, held against a red background.",
+      "by": "Rosser1954",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Viscum_album._A_Mistletoe_shrub_with_berries.jpg",
+      "real": "Its Commons page carries the camera's record: a Sony DSC-WX350, 7 January 2019."
+    },
+    "robin": {
+      "file": "faery-yurt/midwinter/robin.jpg",
+      "kind": "photograph",
+      "shows": "A robin, fluffed up round against the cold, perched on a black bracket with snow on it, with snow falling behind.",
+      "by": "Si Griffiths",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:European_Robin_(Erithacus_rubecula)_In_The_Snow.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon EOS 450D, 18 January 2013.",
+      "big": true
+    },
+    "newgrange": {
+      "file": "faery-yurt/midwinter/newgrange.jpg",
+      "kind": "photograph",
+      "shows": "The entrance to Newgrange: a doorway in a wall of white and grey stone, with the small roof opening above it and a great stone carved with spirals lying in front.",
+      "by": "Frabjousone",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Entrance_to_Newgrange_009.jpg",
+      "real": "Its Commons page says its uploader took it at Newgrange on 10 September 2019.",
+      "tall": true
+    },
+    "magpie": {
+      "file": "faery-yurt/midwinter/magpie.jpg",
+      "kind": "painting",
+      "shows": "A painting of a snowy garden in sunlight: one black magpie sits on a wooden gate in a wattle fence, with blue shadows across the snow and a house behind snow-covered trees.",
+      "by": "Claude Monet",
+      "title": "The Magpie",
+      "date": "1868 to 1869",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
+      "real": "An oil painting in the Musée d'Orsay in Paris, photographed for the Google Art Project. Monet died in 1926."
+    },
+    "hunters": {
+      "file": "faery-yurt/midwinter/hunters.jpg",
+      "kind": "painting",
+      "shows": "A painting of hunters and their dogs coming back over a snowy hill among bare trees, and below them a village with people skating on frozen ponds, under a grey-green sky with mountains far off.",
+      "by": "Pieter Bruegel the Elder",
+      "title": "Hunters in the Snow",
+      "date": "1565",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+      "real": "An oil painting on panel in the Kunsthistorisches Museum in Vienna, photographed for the Google Art Project. Bruegel died in 1569."
+    }
+  }
+}

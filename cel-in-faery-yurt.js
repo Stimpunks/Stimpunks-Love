@@ -1382,6 +1382,95 @@
           return !kit.hidden(cover) ? 'The cover is over the crown, and the night is shut out.' : 'The cover is back, and the night and its stars are in the crown again.';
         } });
       // The faeries, who fly only when asked, as hers drift only when asked.
+      // MIDWINTER IN THE YURT (Helen's ask, 2026-12-11): her page's midwinter
+      // box, in the room. An evergreen garland in swags all round the top of
+      // the wall, tied up with red berries and hung with small gold lights;
+      // holly along the lintel; a lantern by the door, with snow blown in on
+      // the sill; the Yule log waiting by the stove; and a ball of mistletoe
+      // under the crown. It is up from the first of December to Twelfth Night
+      // by the date on the visitor's own device, read once as the room is
+      // built (the days are her page's, written by tools/make-yurt-midwinter.py
+      // between the markers; never hand-edit them), and a press puts it up or
+      // packs it away at any time of year. Her inks only, by name. Nothing in
+      // it moves at any setting, and it is ours, as the yurt here is: Helen's
+      // to keep or send back.
+/* yurt-midwinter:begin */
+      var YURT_MIDWINTER = {"from": [12, 1], "to": [1, 6]};
+/* yurt-midwinter:end */
+      var winter = [];
+      (function () {
+        function keep(mesh) { winter.push(mesh); return mesh; }
+        function ball(r, m, sx, sy, sz) { var g = new T.SphereGeometry(r, 8, 6); g.scale(sx || 1, sy || 1, sz || 1); return [g, m]; }
+        // The garland: boughs every four degrees, sagging between the places
+        // it is tied up, which come every thirty-six.
+        var dark = [], green = [], berries = [], bulbs = [], bows = [];
+        for (var k = 0; k < 90; k++) {
+          var sag = 0.13 * Math.abs(Math.sin(k * Math.PI / 9));
+          var gm = round(k * 4 * DEG, R - 0.2, H - 0.04 - sag);
+          (k % 2 ? green : dark).push(ball(0.2, M(gm, at(0, 0, 0, 0, 0, (hash(k, 71, 1) - 0.5) * 0.6)), 1.15, 0.34, 0.42));
+          if (k % 9 === 0) {
+            [[-0.035, 0], [0.035, 0.006], [0, 0.045]].forEach(function (b) { berries.push(ball(0.032, M(gm, at(b[0], -0.09 + b[1], 0.1)))); });
+            bows.push([new T.BoxGeometry(0.05, 0.3, 0.01), M(gm, at(-0.05, -0.26, 0.09, 0, 0, -0.14))]);
+            bows.push([new T.BoxGeometry(0.05, 0.26, 0.01), M(gm, at(0.05, -0.24, 0.09, 0, 0, 0.16))]);
+          } else if (k % 3 === 0) bulbs.push(ball(0.024, M(gm, at(0, -0.075, 0.1))));
+        }
+        // Holly along the lintel, inside the door.
+        for (var hl = 0; hl < 11; hl++) {
+          var hm = M(dg, at(-0.8 + hl * 0.16, 2.06 + (hl % 2) * 0.03, -0.13, 0, 0, (hl % 2 ? 0.5 : -0.5)));
+          dark.push(ball(0.09, hm, 1.2, 0.5, 0.3));
+          if (hl % 2 === 0) berries.push(ball(0.026, M(hm, at(0.02, -0.03, -0.03))));
+        }
+        // The lantern by the door, and the snow blown in on the sill.
+        var lm = M(dg, at(-1.3, 0, -0.5));
+        var frame = [[new T.BoxGeometry(0.24, 0.03, 0.24), M(lm, at(0, 0.015, 0))], [new T.BoxGeometry(0.24, 0.03, 0.24), M(lm, at(0, 0.385, 0))],
+          [new T.ConeGeometry(0.19, 0.12, 4), M(lm, at(0, 0.46, 0, 0, Math.PI / 4))], [new T.TorusGeometry(0.06, 0.01, 6, 14), M(lm, at(0, 0.56, 0))]];
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { frame.push([new T.BoxGeometry(0.02, 0.36, 0.02), M(lm, at(c[0] * 0.11, 0.2, c[1] * 0.11))]); });
+        var snow = [];
+        [[-0.55, 0.3], [-0.2, 0.42], [0.15, 0.36], [0.5, 0.3], [0.0, 0.26], [-0.95, 0.22], [0.9, 0.2]].forEach(function (d, n) {
+          snow.push(ball(d[1], M(dg, at(d[0], 0.0, -0.1 - (n % 2) * 0.08)), 1, 0.2, 0.6));
+        });
+        snow.push(ball(0.1, M(lm, at(0, 0.52, 0)), 1.3, 0.35, 1.3));
+        // The Yule log by the stove, tied with a ribbon, a sprig of holly on it.
+        var ym = round(-52 * DEG, R - 2.0, 0);
+        var logG = new T.CylinderGeometry(0.17, 0.19, 1.0, 14); logG.rotateZ(Math.PI / 2);
+        var ends = [[new T.CylinderGeometry(0.13, 0.13, 0.012, 14).rotateZ(Math.PI / 2), M(ym, at(-0.5, 0.19, 0))], [new T.CylinderGeometry(0.15, 0.15, 0.012, 14).rotateZ(Math.PI / 2), M(ym, at(0.5, 0.19, 0))]];
+        bows.push([new T.TorusGeometry(0.19, 0.018, 6, 18).rotateY(Math.PI / 2), M(ym, at(0.05, 0.19, 0))]);
+        [[-0.06, 0.2], [0.02, -0.5], [0.1, 0.9]].forEach(function (l2) { dark.push(ball(0.08, M(ym, at(l2[0], 0.37, 0.02, 0, l2[1])), 1.25, 0.3, 0.45)); });
+        [[0, 0], [0.04, 0.03], [-0.02, 0.05]].forEach(function (b) { berries.push(ball(0.024, M(ym, at(b[0], 0.39, b[1])))); });
+        // Mistletoe under the crown, a little off the middle, on a red ribbon.
+        var mm = at(0.7, CROWN - 1.5, 0.5);
+        bows.push([new T.BoxGeometry(0.02, 1.0, 0.004), M(mm, at(0, 0.62, 0))]);
+        var pearls = [];
+        for (var ml = 0; ml < 16; ml++) {
+          var ma = ml * 2.4, mr = 0.1 + hash(ml, 72, 1) * 0.06, my = (hash(ml, 72, 2) - 0.5) * 0.24;
+          green.push(ball(0.07, M(mm, at(mr * Math.sin(ma), my, mr * Math.cos(ma), hash(ml, 72, 3) * 2, ma)), 1.3, 0.28, 0.4));
+          if (ml % 2) pearls.push(ball(0.02, M(mm, at(mr * 0.7 * Math.sin(ma + 0.5), my - 0.03, mr * 0.7 * Math.cos(ma + 0.5)))));
+        }
+        keep(kit.facets(merged(dark), at(0, 0, 0), '--ivy-2'));
+        keep(kit.facets(merged(green), at(0, 0, 0), '--ivy'));
+        keep(kit.facets(merged(berries), at(0, 0, 0), '--toadstool'));
+        keep(kit.facets(merged(bows), at(0, 0, 0), '--toadstool'));
+        keep(kit.flat(merged(bulbs), at(0, 0, 0), '--candle'));
+        keep(kit.facets(merged(frame), at(0, 0, 0), '--timber'));
+        keep(kit.flat(new T.BoxGeometry(0.17, 0.3, 0.17), M(lm, at(0, 0.2, 0)), '--candle'));
+        keep(kit.facets(merged(snow.concat(pearls)), at(0, 0, 0), '--tallow'));
+        keep(kit.facets(logG, M(ym, at(0, 0.19, 0)), '--timber'));
+        keep(kit.facets(merged(ends), at(0, 0, 0), '--tallow-3'));
+        var d0 = new Date(), mo = d0.getMonth() + 1, da = d0.getDate(), f = YURT_MIDWINTER.from, t = YURT_MIDWINTER.to;
+        function onOrAfter(v) { return mo > v[0] || (mo === v[0] && da >= v[1]); }
+        function onOrBefore(v) { return mo < v[0] || (mo === v[0] && da <= v[1]); }
+        var wraps = f[0] > t[0] || (f[0] === t[0] && f[1] > t[1]);
+        var up = wraps ? (onOrAfter(f) || onOrBefore(t)) : (onOrAfter(f) && onOrBefore(t));
+        winter.forEach(function (w) { kit.hide(w, !up); });
+      })();
+      var midwinter = kit.press({ say: function () { return kit.hidden(winter[0]) ? 'Dress the yurt for midwinter' : 'Pack midwinter away'; },
+        at: [kit.touch(1.8, 0.4, 0.4, M(dg, at(0, 2.1, -0.2)))],
+        press: function () {
+          var up = kit.hidden(winter[0]);
+          winter.forEach(function (w) { kit.hide(w, !up); });
+          return up ? 'An evergreen garland goes up all round the top of the wall, tied with red berries and hung with small gold lights. Holly lies along the lintel, a lantern stands by the door with snow blown in on the sill, the Yule log waits by the stove, and a ball of mistletoe hangs under the crown.'
+            : 'Midwinter is packed away in its box until the nights draw in again.';
+        } });
       var faeries = kit.drift(flyers, { say: 'Let the faeries fly',
         at: flyers.filter(function (f, i) { return i % 2 === 0; }).map(function (f) { return kit.touch(0.9, 0.9, 0.9, at(f.about.x, f.about.y, f.about.z)); }),
         said: function (on) { return on ? 'The faeries fly, round and round the portals, each on her own slow loop.' : 'The faeries settle on the ivy where they are.'; } });
@@ -1399,8 +1488,8 @@
         if (st2.page === 'faery-cinema-room.html') st2.acts = [curtain, faeries];
       });
       stops.splice(1, 0, { name: 'at the low table in the middle, set for tea', x: 0.2, z: 1.5, yaw: 0, pitch: -0.42, acts: [pour, candles] });
-      stops[0].acts = [faeries, garden];
-      stops.push({ name: 'under the crown, looking up at the fairy lights and the night', x: 0, z: 0.9, yaw: 0, pitch: 0.95, acts: [crown, lights] });
+      stops[0].acts = [faeries, garden, midwinter];
+      stops.push({ name: 'under the crown, looking up at the fairy lights and the night', x: 0, z: 0.9, yaw: 0, pitch: 0.95, acts: [crown, lights, midwinter] });
       // Close to the things worth looking at closely (the VR round).
       stops.push({ name: 'at the stove’s door, the embers glowing behind the grate', x: (R - 2.1) * Math.sin(-72 * DEG), z: -(R - 2.1) * Math.cos(-72 * DEG), yaw: 72 * DEG, pitch: -0.3, acts: [candles] });
       stops.push({ name: 'at the shelf of jars over the stove, the herbs drying above it', x: (R - 2.4) * Math.sin(-72 * DEG), z: -(R - 2.4) * Math.cos(-72 * DEG), yaw: 72 * DEG, pitch: 0.22 });

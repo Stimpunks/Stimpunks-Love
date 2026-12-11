@@ -9234,6 +9234,49 @@ html:not([data-intensity="gentle"]) .yurt-wings__art.is-fluttering image { anima
 .yurt-wings__art image[data-wings="fritillary"] { animation-duration: 2.5s; animation-delay: .2s; }
 @keyframes yurt-wings-flutter { 0%, 100% { transform: scaleX(1) translateY(0); } 50% { transform: scaleX(.74) translateY(-2px); } }
 .yurt-saucer__art { width: 230px; } /* wider than the other things by the door, so the drops and rings can be seen. */
+/* MIDWINTER IN THE YURT (Helen's ask, 2026-12-11): written by tools/make-yurt-midwinter.py. A drawing
+   of the yurt on a snowy night in her own inks, then real photographs and paintings off Wikimedia
+   Commons, each credited under itself, and quotations out of old poems and one play. The snow falls and
+   the stars and bulbs twinkle only under the dial: by themselves at MAX, the snow at Regular only after
+   Let it snow (data-snow on the section), never at Gentle. Each layer of snow is drawn twice, a whole
+   picture apart, so it falls straight down by one translate with no seam. Nothing is laid over a
+   picture and none is filtered: the snow is in the drawing only. The crown's snow is in the overlay
+   beside the crown (.crown-sky), shown in season by yurt-midwinter.js. */
+.yurt-mw__when { font-style: italic; color: var(--tallow-2); margin: 0 0 12px; }
+.yurt-mw__box > summary { cursor: pointer; color: var(--candle); font-size: 17px; margin: 0 0 14px; }
+.yurt-mw__stage { margin: 0 0 14px; border: 1px solid var(--tallow-3); border-radius: 6px; overflow: hidden; background: var(--hearth); }
+.yurt-mw__scene { display: block; width: 100%; height: auto; }
+.yurt-mw[data-lantern="lit"] .yurt-mw__halo { opacity: .24; }
+.yurt-mw[data-lantern="lit"] .yurt-mw__spill { opacity: .3; }
+.yurt-mw[data-lantern="lit"] .yurt-mw__pane { opacity: .92; }
+.yurt-mw[data-lantern="lit"] .yurt-mw__flame { opacity: 1; }
+.yurt-mw__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
+.yurt-mw__part { margin: 30px 0 0; padding: 22px 0 0; border-top: 1px dashed var(--tallow-3); }
+.room-yurt .yurt-mw__part h3 { margin: 0 0 10px; }
+.yurt-mw__part > p { max-width: 62ch; }
+.yurt-mw__quote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--candle); max-width: 60ch; }
+.yurt-mw__quote blockquote { margin: 0; font-style: italic; font-size: 19px; line-height: 1.55; color: var(--tallow); }
+.yurt-mw__quote blockquote p { margin: 0 0 10px; }
+.yurt-mw__quote figcaption { font-size: 14.5px; color: var(--tallow-2); }
+.yurt-mw__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 18px 0 0; align-items: start; }
+.yurt-mw__pic { margin: 0; }
+.yurt-mw__pic--big { grid-column: 1 / -1; }
+.yurt-mw__pic--tall { max-width: 420px; }
+.yurt-mw__img { display: block; width: 100%; height: auto; border: 1px solid var(--tallow-3); border-radius: 4px; }
+.yurt-mw__credit { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--tallow-2); }
+.yurt-mw__go { margin: 12px 0 0; }
+html[data-intensity="max"] .yurt-mw:not([data-snow="off"]) .yurt-mw__fall,
+html[data-intensity="regular"] .yurt-mw[data-snow="on"] .yurt-mw__fall { animation: yurt-mw-fall 30s linear infinite; }
+html[data-intensity="max"] .yurt-mw:not([data-snow="off"]) .yurt-mw__fall--near,
+html[data-intensity="regular"] .yurt-mw[data-snow="on"] .yurt-mw__fall--near { animation: yurt-mw-fall 17s linear infinite; }
+@keyframes yurt-mw-fall { to { transform: translateY(420px); } }
+html[data-intensity="max"] .yurt-mw__star,
+html[data-intensity="max"] .yurt-mw__bulb { animation: yurt-mw-twinkle 6s ease-in-out infinite; }
+@keyframes yurt-mw-twinkle { 50% { opacity: .35; } }
+.crown-snow__fall { opacity: .85; }
+html[data-intensity="max"] .crown-snow__fall { animation: crown-snow-fall 22s linear infinite; }
+@keyframes crown-snow-fall { to { transform: translateY(110px); } }
+
 /* The wreath on the door (Helen's ask, 2026-11-11): willow and ivy dressed for the festival of the
    Wheel of the Year nearest today, by tools/make-yurt-wreath.py and yurt-wreath.js. Every dressing ships
    hidden and one is shown by date; nothing on it moves at any setting. Its own class, because
