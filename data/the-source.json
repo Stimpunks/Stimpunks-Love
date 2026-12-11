@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-10T12:16Z",
+  "set": "2026-12-11T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "love",
@@ -439,67 +439,26 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "The Road to Rivendell on Paper Street, and a richer stone arch on the…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/6a38ab725dd7e31c443d5f11fd1b9dc8619be32f",
-          "date": "2026-12-01T12:19:45Z",
-          "sha": "6a38ab7",
+          "title": "Catch up share cards and the sitemap after merging Helen's work",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/c7d49379cc4c719d6b88df91edcec8f12bda40fe",
+          "date": "2026-12-10T13:13:04Z",
+          "sha": "c7d4937",
           "by": [
-            "AutisticRealms",
-            "Claude Fable 5.2"
-          ]
-        },
-        {
-          "title": "The Road to Rivendell: far more detail, and the valley in 3D",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/9ff2c0c15f91232fd8417f897a4240d13b0a777a",
-          "date": "2026-12-01T11:55:16Z",
-          "sha": "9ff2c0c",
-          "by": [
-            "AutisticRealms",
-            "Claude Fable 5.2"
-          ]
-        },
-        {
-          "title": "The Road to Rivendell, through a stone arch in Helen's yurt",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ae52e20d269a89dcf76e1f898838c9eaf71e20d8",
-          "date": "2026-12-01T08:15:49Z",
-          "sha": "ae52e20",
-          "by": [
-            "AutisticRealms",
-            "Claude Fable 5.2"
-          ]
-        },
-        {
-          "title": "Music Book: Start anywhere, plan a listen-along, the book on Cel Stre…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/5568b8bed96c16dfb0976035ffacff1453f7c57b",
-          "date": "2026-12-01T07:47:12Z",
-          "sha": "5568b8b",
-          "by": [
-            "AutisticRealms",
+            "ryanboren",
             "Claude Opus 5.5"
           ]
         },
         {
-          "title": "Music Book: contents list, Find a song, and a now-playing strip",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/fff7c474fba9a672d5df0d3c1fd235d22100bf59",
-          "date": "2026-11-24T07:49:14Z",
-          "sha": "fff7c47",
+          "title": "Merge remote-tracking branch 'origin/main'",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e8a0d643fc3b04e8a3e5536c932737d1139e4bae",
+          "date": "2026-12-10T12:13:40Z",
+          "sha": "e8a0d64",
           "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
-        },
-        {
-          "title": "Choose any song in Helen's playlists, slimmer record shelves, one pla…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/95004ca9f573cc68fa547082168660c694d9aba5",
-          "date": "2026-11-24T07:17:03Z",
-          "sha": "95004ca",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
+            "ryanboren"
           ]
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     },
     {
       "id": "garden",
@@ -568,7 +527,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-10T12:16Z"
+      "read": "2026-12-11T12:16Z"
     }
   ]
 }
