@@ -9275,7 +9275,69 @@ html[data-intensity="max"] .yurt-mw__bulb { animation: yurt-mw-twinkle 6s ease-i
 @keyframes yurt-mw-twinkle { 50% { opacity: .35; } }
 .crown-snow__fall { opacity: .85; }
 html[data-intensity="max"] .crown-snow__fall { animation: crown-snow-fall 22s linear infinite; }
+/* The snow globe among the Small odd things: its snow lies where it fell, and a press of Shake the snow
+   globe (the class is-shaken, put on by yurt-midwinter.js) throws every flake up to a place of its own
+   and lets it drift down again in its own time. Never by itself, and never at Gentle. */
+.yurt-globe__art { display: block; width: 210px; max-width: 100%; height: auto; margin: 0 auto; }
+.yurt-globe__fact { font-size: 15px; color: var(--tallow-2); }
+html:not([data-intensity="gentle"]) .yurt-globe__art.is-shaken .yurt-globe__flake { animation-name: yurt-globe-snow; animation-timing-function: ease-out; animation-iteration-count: 1; }
+@keyframes yurt-globe-snow {
+  0% { transform: translate(0, 0); }
+  9% { transform: translate(var(--ux), var(--uy)); }
+  55% { transform: translate(calc(var(--ux) * .45 + var(--sx)), calc(var(--uy) * .42)); }
+  100% { transform: translate(0, 0); }
+}
+html[data-intensity="max"] .yurt-globe__star { animation: yurt-mw-twinkle 7s ease-in-out infinite; }
 @keyframes crown-snow-fall { to { transform: translateY(110px); } }
+
+/* THE STAR WINDOW AND THE KALEIDOSCOPE (Helen's asks, 2026-12-11): written by tools/make-yurt-wonders.py.
+   The star window's chart is an SVG yurt-stars.js builds: the night inside a ring of the yurt's own
+   timber, as if seen up through the crown. Its stars twinkle at MAX GLITTER only, by a slow change of
+   opacity, and nothing else in it moves. The kaleidoscope is a canvas, so its colours are read off these
+   same properties by its script; nothing in it moves unless somebody is painting or has pressed Let it
+   turn slowly. No picture is filtered or covered. */
+.yurt-won__quote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--candle); max-width: 60ch; }
+.yurt-won__quote blockquote { margin: 0; font-style: italic; font-size: 19px; line-height: 1.55; color: var(--tallow); }
+.yurt-won__quote blockquote p { margin: 0 0 10px; }
+.yurt-won__quote figcaption { font-size: 14.5px; color: var(--tallow-2); }
+.yurt-won__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
+.yurt-won__pic { margin: 0; }
+.yurt-won__pic--big { grid-column: 1 / -1; }
+.yurt-won__img { display: block; width: 100%; height: auto; border: 1px solid var(--tallow-3); border-radius: 4px; }
+.yurt-won__credit { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.4; color: var(--tallow-2); }
+.yurt-stars__sky { display: block; width: 100%; max-width: 640px; height: auto; margin: 14px auto 8px; }
+.yurt-stars__ring { fill: var(--timber); stroke: var(--tallow-3); stroke-width: 2; }
+.yurt-stars__night { fill: var(--hearth); }
+.yurt-stars__star { fill: var(--tallow); }
+.yurt-stars__star--bright { fill: var(--candle); }
+.yurt-stars__lines path { fill: none; stroke: var(--tallow-3); stroke-width: 1; opacity: .55; }
+.yurt-stars__lines.is-picked path { stroke: var(--candle); stroke-width: 2.2; opacity: 1; }
+.yurt-stars__name { fill: var(--tallow-2); font-size: 12px; font-family: 'Crimson Pro', Georgia, serif; }
+.yurt-stars__con { fill: var(--candle); font-size: 16px; font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; paint-order: stroke; stroke: var(--hearth); stroke-width: 4px; }
+.yurt-stars__point { fill: var(--tallow); font-size: 14px; font-family: 'Crimson Pro', Georgia, serif; }
+.yurt-stars__when { font-style: italic; color: var(--tallow-2); text-align: center; }
+.yurt-stars__row, .yurt-kal__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.yurt-stars__row { justify-content: center; }
+.yurt-stars__hint, .yurt-kal__hint, .yurt-stars__fine, .yurt-kal__fact, .yurt-stars__under { font-size: 15px; color: var(--tallow-2); }
+.yurt-stars__list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 16px; font-size: 15px; color: var(--tallow-2); }
+.yurt-stars__pick { font: inherit; color: var(--tallow); background: none; border: 0; border-bottom: 1px dotted var(--candle); padding: 2px 0; cursor: pointer; text-align: left; }
+.yurt-stars__pick[aria-pressed="true"] { color: var(--candle); border-bottom-style: solid; }
+.yurt-stars__pick:focus-visible { outline: 3px solid var(--candle); outline-offset: 2px; }
+.yurt-stars__story { min-height: 1.5em; }
+.yurt-stars__tales summary { cursor: pointer; color: var(--candle); }
+.yurt-stars__tales ul { margin: 8px 0 0; padding-left: 1.1em; font-size: 15.5px; }
+html[data-intensity="max"] .yurt-stars__star--bright { animation: yurt-mw-twinkle 6s ease-in-out infinite; }
+.yurt-kal__bench { display: grid; grid-template-columns: minmax(240px, 460px) minmax(220px, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 760px) { .yurt-kal__bench { grid-template-columns: 1fr; } }
+.yurt-kal__glass { display: block; width: 100%; height: auto; border-radius: 50%; border: 6px solid var(--timber); background: var(--hearth); touch-action: none; cursor: crosshair; }
+.yurt-kal[data-kal-mode="look"] .yurt-kal__glass { cursor: default; }
+.yurt-kal__glass:focus-visible { outline: 3px solid var(--candle); outline-offset: 3px; }
+.yurt-kal__label { margin: 0 0 4px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--tallow-2); }
+.yurt-kal__ink { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 15px; color: var(--tallow); background: var(--tent); border: 1px solid var(--tallow-3); border-radius: 999px; padding: 5px 12px 5px 6px; cursor: pointer; }
+.yurt-kal__ink[aria-pressed="true"] { border-color: var(--candle); color: var(--candle); }
+.yurt-kal__ink:focus-visible { outline: 3px solid var(--candle); outline-offset: 2px; }
+.yurt-kal__swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--tallow-3); }
+.yurt-kal__look { display: grid; }
 
 /* The wreath on the door (Helen's ask, 2026-11-11): willow and ivy dressed for the festival of the
    Wheel of the Year nearest today, by tools/make-yurt-wreath.py and yurt-wreath.js. Every dressing ships

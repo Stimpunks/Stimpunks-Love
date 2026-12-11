@@ -90,3 +90,32 @@
     say(f ? 'The snow is held still in the air.' : 'Snow is falling, slowly, straight down past the yurt.');
   });
 })();
+
+/* THE SNOW GLOBE among the Small odd things: Shake the snow globe throws its
+   snow up and lets it settle, at Regular and MAX, and says so in words at every
+   setting; at Gentle only the words. Nothing shakes it by itself, nothing is
+   kept or sent, and it makes no sound. The class comes off when the last flake
+   has landed, so it can be shaken again. */
+(function () {
+  var box = document.querySelector('[data-yurt-globe]');
+  if (!box) return;
+  var btn = box.querySelector('[data-yurt-globe-shake]');
+  var said = box.querySelector('[data-yurt-globe-said]');
+  var art = box.querySelector('.yurt-globe__art');
+  if (!btn || !said || !art) return;
+  var root = document.documentElement, falling = 0;
+  function gentle() { return root.hasAttribute('data-low') || root.getAttribute('data-intensity') === 'gentle'; }
+  art.addEventListener('animationend', function () {
+    falling -= 1;
+    if (falling <= 0) art.classList.remove('is-shaken');
+  });
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    if (gentle()) { said.textContent = box.getAttribute('data-gentle'); return; }
+    art.classList.remove('is-shaken');
+    void art.getBoundingClientRect();
+    falling = art.querySelectorAll('.yurt-globe__flake').length;
+    art.classList.add('is-shaken');
+    said.textContent = box.getAttribute('data-shaken');
+  });
+})();

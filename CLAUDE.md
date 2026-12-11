@@ -1815,6 +1815,27 @@ body. The friendly edits are **snow falling over the photographs "so the whole b
 time zone**, **a carol's words** (Claude does not type out a song's lyrics; these are poems and a speech), **a quotation typed
 from memory**, and **mistletoe as a remedy** (its line is a warning that the berries are poisonous, and stays one).
 
+**THE STAR WINDOW IS ARITHMETIC OVER ONE FILE OF OURS, THE KALEIDOSCOPE IS A CANVAS, AND `tools/yurt_rooms.py` HOLDS WHAT A PICTURE AND A
+QUOTATION OWE.** Helen Edgar's asks, 2026-12-11. `tools/make-yurt-wonders.py` writes both sections into `faery-yurt.html` (`yurt-stars`,
+`yurt-kaleidoscope` markers) out of `data/yurt-wonders.json`. **`tools/yurt_rooms.py` is shared plumbing for everything she asked for that day**
+(natures.py's arrangement: no colour, no class of its own, no drawing; a room passes its prefix): a picture is a real one on Commons under a
+licence this site can use, a JPEG with no camera data, credited where it hangs, with `real` saying how it is known to be real, never filtered or
+covered; a quotation names its author, work, year and the Project Gutenberg text it was read in, and `--verify` finds every line in that text;
+the room's own words never say what a thing does for a body, never hold a quotation, never count. **The star window** (`yurt-stars.js`) fetches
+`/yurt-stars.json` once, on Open the star window, and nothing else: the stars to magnitude 4.6, the constellations' lines and names, cut from
+d3-celestial's data (Olaf Frohn, BSD 3-Clause, `data/yurt-stars-LICENSE.txt`, credited in the liner notes; the tool refuses the credit gone).
+Sidereal time from the date, then each star's height and bearing; the chart is zenith in the middle, north up, east on the left, and everything
+on it is also in words, with a button per constellation that is up. **The place is the Moon Calendar's**, through `window.loveYurtMoon`
+(`where`, `clock`, `today`), which `yurt-moon.js` now exposes, with a `love-yurt-place` event when it changes; the star window keeps nothing and
+never asks the browser where anybody is. A tale is a story or how to find it, never a horoscope (`FORTUNE`). Its brightest stars twinkle at MAX
+only. **The kaleidoscope** (`yurt-kaleidoscope.js`) paints with N-fold mirrored strokes (pointer, or arrow keys with Space for the brush, or
+Paint one for me) in her declared inks read off the page, or mirrors a wedge of one of the yurt's real photographs; Let it turn slowly is the
+one thing that moves by itself, only after its press, never quicker than `TURN` (the tool refuses under 60 seconds), never at Gentle or in a
+hidden tab. Save is a download. **The snow globe** is `make-yurt-midwinter.py`'s (`yurt-midwinter:globe`, `art.globe()`), shaken only on a press.
+The friendly edits are **the star window asking the browser for a location "to save typing"**, **a star sign's character in a tale**, **the star
+list fetched on page load**, **the kaleidoscope turning by itself at MAX "because it is pretty"** (a turning pattern unasked is motion the dial
+never promised), **a faster turn**, and **remembering a painted mandala in storage**.
+
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
 Helen Edgar's asks, 2026-11-09, a list of faery things and then, one by one, real photographs: Orion behind the Reading
 Room's doors, the Milky Way behind the Music Room's, the Whirlpool Galaxy behind the Cinema's, Stonehenge at sunset

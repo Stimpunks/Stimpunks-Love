@@ -1,0 +1,236 @@
+{
+  "_what": "The Star Window and the Kaleidoscope in the Faery Yurt: Helen Edgar's asks, 2026-12-11, off a list of what her yurt could still have, with 'make all magical and also use real images, art, quotes'. tools/make-yurt-wonders.py writes both sections into faery-yurt.html between yurt-stars and yurt-kaleidoscope markers. The words are the yurt's and Helen's to change.",
+  "_catalogue": "The stars, the constellations' lines and their names come from d3-celestial's data files (Olaf Frohn, BSD 3-Clause; its licence is data/yurt-stars-LICENSE.txt and is credited in the liner notes), read off github.com/ofrohn/d3-celestial on 2026-12-11 and cut down to the stars the eye can see.",
+  "_tales": "Each tale is ours, a line or two in plain words about a constellation's best-known story or how to find it. A story is told as a story ('in Greek stories') and never as a fact about anybody's life: no horoscope, no star sign's character, no fortune.",
+  "_pictures": "Every photograph is a real one and every painting a real painting, never a picture made by AI: each says in `real` how that is known. Each is on Wikimedia Commons under a licence this site can use, read off the Commons API on 2026-12-11 with Helen's yes to download them, scaled to 1280 pixels wide and saved again with no camera data. Three are the yurt's own already (the northern lights and the frost from Midwinter, the Whirlpool Galaxy from behind the Cinema's doors).",
+  "stars": {
+    "intro": "Lie back on the cushions and look up: this is the sky over the yurt, through the crown, for tonight and for wherever the Moon Calendar is set to. North is at the top and east is on the left, as it is when you are on your back with your head to the north. Every star on it is a real one in its real place.",
+    "fine": "Nothing is fetched until you open the window, and then one small file of our own, the list of stars. It is worked out from the date and the place, right to about a degree: a chart to find things by. It uses the Moon Calendar's place, below, and keeps nothing itself. At MAX GLITTER the brightest stars twinkle; nothing else moves.",
+    "tales": {
+      "Ori": "Orion is a hunter in Greek stories. Three stars in a row make his belt, red Betelgeuse is his shoulder and blue-white Rigel his foot.",
+      "UMa": "The Great Bear. Its seven brightest stars are the Plough, which some call the Big Dipper; the two at the end of the Plough point to the North Star.",
+      "UMi": "The Little Bear. The star at the end of its tail is Polaris, the North Star, and the whole northern sky seems to turn about it.",
+      "Cas": "Cassiopeia is a queen in Greek stories, set in the sky on her throne. Her five bright stars make a W, or an M, depending on the hour.",
+      "Tau": "Taurus is the bull, with the red star Aldebaran for his eye. The little cluster on his shoulder is the Pleiades, the Seven Sisters; most eyes count six.",
+      "Gem": "Gemini is the twins. Castor and Pollux are the brothers in the Greek stories, and they are also its two brightest stars.",
+      "Leo": "Leo is the lion. A hook of stars like a backwards question mark makes his head and mane, with bright Regulus at its foot.",
+      "Cyg": "Cygnus is the swan, flying down the Milky Way with its wings out. It is also called the Northern Cross.",
+      "Lyr": "Lyra is the lyre, the small harp Orpheus played in Greek stories. Its bright star is Vega.",
+      "Sco": "Scorpius is the scorpion the stories set against Orion, which is why the two are never in the sky together. Its red heart is Antares.",
+      "And": "Andromeda is a princess in Greek stories, chained to a rock by the sea and freed by Perseus. The Andromeda Galaxy is in it, the farthest thing most eyes can see without help.",
+      "Peg": "Pegasus is the winged horse. Four stars make his Great Square, which is easier to find than the horse.",
+      "Per": "Perseus is the hero who freed Andromeda in the Greek stories, and stands beside her still.",
+      "CMa": "The Great Dog, at Orion's heel. Sirius, the brightest star in the night sky, is in it.",
+      "Cru": "The Southern Cross, the smallest constellation of all, and seen only from the south.",
+      "Boo": "The Herdsman. Follow the curve of the Plough's handle away from the bowl and you come to its bright orange star, Arcturus.",
+      "Aql": "Aquila is the eagle. Its bright star Altair makes a great triangle with Vega and Deneb on summer nights in the north.",
+      "Dra": "Draco is the dragon, winding between the two bears."
+    },
+    "quote": "hopkins",
+    "pictures": [
+      "starry-rhone",
+      "pleiades",
+      "star-trails"
+    ],
+    "under": "Vincent van Gogh painted the stars over the river at Arles in 1888, and wrote in a letter that the Great Bear was in his sky. The Pleiades are the little cluster on the Bull's shoulder. And the last is what a camera sees if it is left looking north for half an hour: every star drawing a circle round the North Star.",
+    "source": {
+      "href": "https://en.wikipedia.org/wiki/Starry_Night_Over_the_Rh%C3%B4ne",
+      "text": "Read about the painting on Wikipedia"
+    }
+  },
+  "kaleidoscope": {
+    "intro": "A round glass that does two things. Paint in it, and every stroke you make is drawn again all the way round and mirrored, so whatever you draw comes out as a mandala. Or look through it at a real photograph, and the picture is cut into a wedge and mirrored round the circle, the way the mirrors in a real kaleidoscope do it.",
+    "fact": {
+      "says": "Sir David Brewster made the first kaleidoscope while experimenting with light and mirrors, and it was patented in July 1817. He made its name out of Greek words for beautiful and form.",
+      "source": "https://en.wikipedia.org/wiki/Kaleidoscope",
+      "source_name": "Wikipedia"
+    },
+    "fine": "Nothing in it moves unless you are painting, or have pressed Let it turn slowly, which turns the picture once round in a minute and a half and stops when you say or when you leave the tab; it never turns at Gentle. Nothing flashes. It keeps nothing and sends nothing: Save it as a picture is a download to your own device. Seen through the glass a photograph is changed, which its licence allows; each one hangs below as it really is, with whose it is.",
+    "inks": [
+      [
+        "--candle",
+        "Candle gold"
+      ],
+      [
+        "--ember-2",
+        "Ember"
+      ],
+      [
+        "--yurt-fog-rose",
+        "Rose"
+      ],
+      [
+        "--yurt-fog-lilac",
+        "Lilac"
+      ],
+      [
+        "--yurt-fog-sky",
+        "Sky blue"
+      ],
+      [
+        "--yurt-fog-mint",
+        "Mint"
+      ],
+      [
+        "--toadstool",
+        "Toadstool red"
+      ],
+      [
+        "--tallow",
+        "Cream"
+      ]
+    ],
+    "looks": [
+      [
+        "rose-window",
+        "a rose window"
+      ],
+      [
+        "peacock",
+        "a peacock feather"
+      ],
+      [
+        "autumn-leaves",
+        "autumn leaves"
+      ],
+      [
+        "bismuth",
+        "a bismuth crystal"
+      ],
+      [
+        "aurora",
+        "the northern lights"
+      ],
+      [
+        "frost-window",
+        "frost on a window"
+      ],
+      [
+        "whirlpool",
+        "the Whirlpool Galaxy"
+      ]
+    ]
+  },
+  "quotes": {
+    "hopkins": {
+      "lines": [
+        "LOOK at the stars! look, look up at the skies!",
+        "O look at all the fire-folk sitting in the air!",
+        "The bright boroughs, the circle-citadels there!",
+        "Down in dim woods the diamond delves! the elves'-eyes!",
+        "The grey lawns cold where gold, where quickgold lies!",
+        "Wind-beat whitebeam! airy abeles set on a flare!",
+        "Flake-doves sent floating forth at a farmyard scare!--"
+      ],
+      "by": "Gerard Manley Hopkins",
+      "work": "The Starlight Night",
+      "where": "its first seven lines",
+      "year": "written in 1877",
+      "source": "https://www.gutenberg.org/ebooks/22403",
+      "text": "https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
+      "source_name": "Project Gutenberg’s text of Poems of Gerard Manley Hopkins, edited by Robert Bridges"
+    }
+  },
+  "pictures": {
+    "starry-rhone": {
+      "file": "faery-yurt/wonders/starry-rhone.jpg",
+      "kind": "painting",
+      "shows": "A painting of a night sky full of large yellow stars over a dark blue river, with the gaslights of a town reflected in long gold streaks on the water and two small figures walking on the bank.",
+      "by": "Vincent van Gogh",
+      "title": "Starry Night Over the Rhône",
+      "date": "1888",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "real": "An oil painting in the Musée d'Orsay in Paris, photographed for the Google Art Project. Van Gogh died in 1890.",
+      "big": true
+    },
+    "pleiades": {
+      "file": "faery-yurt/wonders/pleiades.jpg",
+      "kind": "photograph",
+      "shows": "The Pleiades: a handful of brilliant blue-white stars wrapped in faint blue haze, with many fainter stars round them.",
+      "by": "NASA, ESA and AURA/Caltech, from Palomar Observatory",
+      "date": "2004",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+      "real": "A photograph from the Palomar Observatory's sky survey, released by NASA and ESA with the Hubble Space Telescope's work on the cluster in 2004."
+    },
+    "star-trails": {
+      "file": "faery-yurt/wonders/star-trails.jpg",
+      "kind": "photograph",
+      "shows": "Stars drawn out into thin arcs of circles round one still point, the North Star, in a half-hour exposure of a black sky.",
+      "by": "Heyzeuss",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Circumpolar_star_trails.jpg",
+      "real": "Its Commons page carries the camera's record: a Nikon D7000, 30 November 2011, a thirty-minute exposure."
+    },
+    "rose-window": {
+      "file": "faery-yurt/wonders/rose-window.jpg",
+      "kind": "photograph",
+      "shows": "The north rose window of Chartres Cathedral: a great wheel of stained glass in deep blue and red, ringed with squares and circles of glass, above five tall windows.",
+      "by": "Eusebius",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Chartres_-_cath%C3%A9drale_-_rosace_nord.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon EOS 450D, 7 February 2009. It is a featured picture there.",
+      "tall": true
+    },
+    "peacock": {
+      "file": "faery-yurt/wonders/peacock.jpg",
+      "kind": "photograph",
+      "shows": "The eye of a peacock's tail feather, very close: a dark blue heart inside rings of turquoise, bronze and green, among fine green barbs.",
+      "by": "Mister rf",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Peacock_feather_close-up.jpg",
+      "real": "Its Commons page says its uploader took it on 10 May 2023. It is a featured picture there."
+    },
+    "autumn-leaves": {
+      "file": "faery-yurt/wonders/autumn-leaves.jpg",
+      "kind": "photograph",
+      "shows": "Red and orange maple leaves on a branch, with soft yellow and white light behind.",
+      "by": "Sumitsurai",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Autumn_Leaves_-_Caversham_Court_-_Reading.jpg",
+      "real": "Its Commons page says its uploader took it in Caversham Court Gardens, Reading, in December 2025. It is a quality image there."
+    },
+    "bismuth": {
+      "file": "faery-yurt/wonders/bismuth.jpg",
+      "kind": "photograph",
+      "shows": "A crystal of bismuth, built of square stepped spirals, its surface shining gold, pink, green and blue, on a white ground.",
+      "by": "Dschwen",
+      "licence": "CC BY 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by/2.5",
+      "commons": "https://commons.wikimedia.org/wiki/File:Bismuth_crystal_macro.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon PowerShot G3, 5 January 2006."
+    },
+    "aurora": {
+      "file": "faery-yurt/midwinter/aurora.jpg",
+      "kind": "photograph",
+      "shows": "Green northern lights curling across a dark blue sky over a frozen lake and snow, with a line of trees on the far shore, in Alaska.",
+      "by": "Senior Airman Joshua Strang, United States Air Force",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+      "real": "Its Commons page carries the camera's record: a Nikon D1X, a 25-second exposure, January 2005. It is a featured picture there."
+    },
+    "frost-window": {
+      "file": "faery-yurt/midwinter/frost-window.jpg",
+      "kind": "photograph",
+      "shows": "Frost on a window pane, grown into feathery fern shapes, white and pale blue with warm light behind.",
+      "by": "Alexandr Frolov",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Frost_on_the_window_05.jpg",
+      "real": "Its Commons page carries the camera's record: a Canon EOS 5D Mark II, 8 January 2011."
+    },
+    "whirlpool": {
+      "file": "faery-yurt/whirlpool.jpg",
+      "kind": "photograph",
+      "shows": "The Whirlpool Galaxy: a great spiral of stars seen face on, its arms blue and pink round a bright yellow heart, with a smaller galaxy at the end of one arm.",
+      "by": "NASA and ESA, from the Hubble Space Telescope",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg",
+      "real": "A photograph from the Hubble Space Telescope, released by NASA and ESA."
+    }
+  }
+}

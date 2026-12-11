@@ -14,6 +14,10 @@ It writes, into faery-yurt.html:
     parts, each with its words, its photographs or paintings, and a quotation;
   * between yurt-midwinter:crown markers, in the overlay beside the crown at
     the head of the page, a cap of snow and a few flakes, shipped hidden;
+  * between yurt-midwinter:globe markers, among the Small odd things, a snow
+    globe with the yurt in it (the same drawing, small), there all year, whose
+    snow flies up and settles on a press of Shake the snow globe and never by
+    itself: at Regular and MAX, with the words the same at Gentle;
 
 and into cel-in-faery-yurt.js, between yurt-midwinter markers, YURT_MIDWINTER:
 the same first and last day, which the room on Cel Street dresses itself by.
@@ -221,6 +225,27 @@ def section():
   """
 
 
+def globe():
+    g = DATA["globe"]
+    f = g["fact"]
+    for txt in (g["words"], f["says"]):
+        m = CURE.search(txt)
+        if m:
+            refuse(f"the snow globe: {m.group(0)!r} in its words.")
+    if not str(f.get("source", "")).startswith("https://"):
+        refuse("the snow globe's fact names no source.")
+    return f"""
+      <div class="yurt-door__thing yurt-globe" data-yurt-globe data-shaken="{esc(g['shaken'])}" data-gentle="{esc(g['gentle'])}">
+        {art.globe()}
+        <h3 id="a-snow-globe-on-the-sill">{esc(g['title'])}</h3>
+        <p>{esc(g['words'])}</p>
+        <p class="yurt-globe__fact">{esc(f['says'])} <a href="{esc(f['source'])}">Read about snow globes on {esc(f['source_name'])}</a></p>
+        <button type="button" class="yurt-magic__btn" data-yurt-globe-shake hidden>Shake the snow globe</button>
+        <p class="yurt-bell__said" data-yurt-globe-said aria-live="polite"></p>
+      </div>
+      """
+
+
 def swap(src, name, body):
     a, b = f"<!-- {name}:begin -->", f"<!-- {name}:end -->"
     if src.count(a) != 1 or src.count(b) != 1:
@@ -243,7 +268,7 @@ def check_art():
 
 
 def check_css():
-    moving = ("yurt-mw__fall", "yurt-mw__star", "yurt-mw__bulb", "crown-snow__fall")
+    moving = ("yurt-mw__fall", "yurt-mw__star", "yurt-mw__bulb", "crown-snow__fall", "yurt-globe__flake", "yurt-globe__star")
     for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
         if re.search(r"\banimation(-name)?\s*:", body) and any(m in sel for m in moving):
             for one in sel.split(","):
@@ -304,6 +329,7 @@ def main():
     src = PAGE.read_text()
     out = swap(src, "yurt-midwinter", section())
     out = swap(out, "yurt-midwinter:crown", art.crown_snow())
+    out = swap(out, "yurt-midwinter:globe", globe())
     if 'href="#midwinter"' not in out:
         refuse("the yurt's contents list has no line for Midwinter in the yurt.")
     if '<script src="yurt-midwinter.js" defer></script>' not in out:

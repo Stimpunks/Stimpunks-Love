@@ -234,6 +234,14 @@
 
   /* The calendar. */
   var where = load() || home();
+  // For the Star Window (yurt-stars.js), which shows the sky from the same
+  // place: where the calendar is set to, the time there, and the start of
+  // today there. It reads; only this file keeps the place.
+  window.loveYurtMoon = {
+    where: function () { return { name: where.name, lat: where.lat, lon: where.lon, tz: where.tz }; },
+    clock: function (ms) { return clock(ms, where.tz); },
+    today: function () { var p = parts(Date.now(), where.tz); return midnight(p.y, p.m, p.d, where.tz); }
+  };
   crownDraw(where);
   if (!cal) return;
   var sel = cal.querySelector('[data-mooncal-select]'), custom = cal.querySelector('[data-mooncal-custom]');
@@ -296,6 +304,7 @@
 
   function setWhere(w, tell) {
     where = w; save(w); crownDraw(w); draw();
+    try { document.dispatchEvent(new CustomEvent('love-yurt-place')); } catch (e) { /* an old browser */ }
     if (forget) forget.hidden = w.key === PLACES[0][0];
     if (said && tell) said.textContent = tell;
   }

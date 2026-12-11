@@ -3,9 +3,18 @@
   "_pictures": "Every photograph is a real one and every painting a real painting, never a picture made by AI: each says in `real` how that is known. Each is on Wikimedia Commons under a licence this site can use, read off the Commons API on 2026-12-11 with Helen's yes to download them, and was scaled to 1280 pixels wide and saved again with no camera data; nothing else was done to it and nothing is drawn over it.",
   "_quotes": "Every quotation is out of copyright everywhere and was found word for word in the Project Gutenberg text its `source` names, on 2026-12-11. `--verify` on the tool fetches those texts and looks again; it needs the network, so check-all.sh never runs it. Run it when a quotation changes.",
   "season": {
-    "from": [12, 1],
-    "to": [1, 6],
-    "night": [12, 21],
+    "from": [
+      12,
+      1
+    ],
+    "to": [
+      1,
+      6
+    ],
+    "night": [
+      12,
+      21
+    ],
     "says": "from the first of December to Twelfth Night, the sixth of January"
   },
   "intro": "The year has come round to its darkest corner, so the yurt is dressed for it: snow on the canvas, holly over the door, a lantern in the window and the Yule log on the fire. The photographs and the paintings here are real ones and the lines are from old poems and one play, and each says whose it is. The little picture of the yurt in the snow is drawn.",
@@ -19,7 +28,10 @@
         "In Hamlet, a soldier on the night watch tells what people said about this season:"
       ],
       "quote": "hamlet",
-      "pictures": ["snow-wood", "aurora"]
+      "pictures": [
+        "snow-wood",
+        "aurora"
+      ]
     },
     {
       "id": "what-the-frost-makes",
@@ -28,7 +40,11 @@
         "Overnight the frost draws ferns on a cold window and gives every ivy leaf a white edge. Wilson Bentley, a farmer in Vermont, photographed thousands of snowflakes through a microscope from 1885 on, and said he never found two the same. These twelve are his."
       ],
       "quote": "frost",
-      "pictures": ["frost-window", "snowflakes", "ivy-frost"]
+      "pictures": [
+        "frost-window",
+        "snowflakes",
+        "ivy-frost"
+      ]
     },
     {
       "id": "evergreens-by-the-door",
@@ -37,7 +53,10 @@
         "Holly keeps its leaves and its berries when everything else has let go, so it has been carried indoors at midwinter for many hundreds of years. The ivy came in through my window frame long ago and never left, so that one was easy.",
         "Mistletoe grows high in the branches of other trees and never touches the ground. Pliny, a Roman writer, said the druids cut it from an oak with a golden sickle and caught it in a white cloak before it could fall. Its white berries are poisonous, so mine stays up on its branch."
       ],
-      "pictures": ["holly", "mistletoe"]
+      "pictures": [
+        "holly",
+        "mistletoe"
+      ]
     },
     {
       "id": "the-yule-log",
@@ -47,7 +66,10 @@
       ],
       "quote": "herrick",
       "after": "Mine is burning in the Reading Room.",
-      "link": {"href": "faery-reading-room.html", "text": "Go and sit by the fire in the Reading Room"}
+      "link": {
+        "href": "faery-reading-room.html",
+        "text": "Go and sit by the fire in the Reading Room"
+      }
     },
     {
       "id": "the-robin",
@@ -56,7 +78,9 @@
         "The robin stays all winter and sings through it. Coleridge put one in the snow at the end of Frost at Midnight, the poem he wrote in February 1798 beside his sleeping baby:"
       ],
       "quote": "redbreast",
-      "pictures": ["robin"]
+      "pictures": [
+        "robin"
+      ]
     },
     {
       "id": "the-suns-turn-back",
@@ -64,9 +88,17 @@
       "words": [
         "At Newgrange in Ireland, built around 3100 BC, the rising sun at the winter solstice shines through a small opening above the door, along the passage, and floods the chamber at its heart with light. The people who built it were waiting for the same morning we are."
       ],
-      "source": {"href": "https://en.wikipedia.org/wiki/Newgrange", "text": "Read about Newgrange on Wikipedia"},
-      "link": {"href": "faery-myths-room.html#wheel", "text": "Yule on the Wheel of the Year, in Myths & Legends"},
-      "pictures": ["newgrange"]
+      "source": {
+        "href": "https://en.wikipedia.org/wiki/Newgrange",
+        "text": "Read about Newgrange on Wikipedia"
+      },
+      "link": {
+        "href": "faery-myths-room.html#wheel",
+        "text": "Yule on the Wheel of the Year, in Myths & Legends"
+      },
+      "pictures": [
+        "newgrange"
+      ]
     },
     {
       "id": "two-winters-painted",
@@ -74,7 +106,10 @@
       "words": [
         "Claude Monet painted The Magpie in the winter of 1868 to 1869: one bird on a gate, and blue shadows on the snow. Pieter Bruegel the Elder painted Hunters in the Snow in 1565: a whole village out on the ice below the hill."
       ],
-      "pictures": ["magpie", "hunters"]
+      "pictures": [
+        "magpie",
+        "hunters"
+      ]
     }
   ],
   "quotes": {
@@ -271,5 +306,16 @@
       "commons": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
       "real": "An oil painting on panel in the Kunsthistorisches Museum in Vienna, photographed for the Google Art Project. Bruegel died in 1569."
     }
+  },
+  "globe": {
+    "title": "A snow globe on the sill",
+    "words": "The yurt, very small, under glass, with its own two firs and its own weather. Shake it and the snow flies up and takes its time coming down; nobody can hurry a snow globe.",
+    "fact": {
+      "says": "The story goes that about 1900 Erwin Perzy, who made surgical instruments in Vienna, was trying to make a brighter lamp out of a flask of water, and what he put in the water to scatter the light reminded him of snow falling. His family still makes snow globes there.",
+      "source": "https://en.wikipedia.org/wiki/Snow_globe",
+      "source_name": "Wikipedia"
+    },
+    "shaken": "Shaken. The snow flies up round the yurt and drifts down again, each flake in its own time; it takes about a quarter of a minute to settle.",
+    "gentle": "Shaken, gently. At Gentle the snow stays where it lies, on the roof and round the door, and the globe keeps its own counsel."
   }
 }

@@ -191,3 +191,42 @@ def crown_snow():
             f'<path d="M10 90 Q30 84 52 88 Q40 92 26 92 Q16 94 10 90 Z M148 88 Q170 84 190 90 Q182 94 172 92 Q158 92 148 88 Z" fill="{ink("tallow")}" opacity=".9"/>'
             f'<g class="crown-snow__fall" fill="{ink("tallow")}" opacity=".85"><g>{body}</g><g transform="translate(0 -110)">{body}</g></g>'
             '</g>')
+
+
+def globe():
+    """The snow globe on the windowsill: the yurt and two firs under glass on a
+    wooden foot. Its snow lies where it fell; Shake the snow globe (the page's
+    CSS, on a press) throws every flake up to a place of its own and lets it
+    come down again, each in its own time. No word is drawn; the brass plate on
+    the foot is blank."""
+    rnd = random.Random(1900)
+    cx, cy, r = 130, 124, 104
+    o = ['<defs><clipPath id="yurt-globe-glass"><circle cx="130" cy="124" r="101"/></clipPath></defs>']
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{ink("hearth")}" stroke="{ink("tallow-3")}" stroke-width="3"/>')
+    o.append('<g clip-path="url(#yurt-globe-glass)">')
+    o.append(stars(rnd, 16, w=260, h=110, cls="yurt-globe__star"))
+    o.append(f'<path d="M20 196 Q80 170 130 184 T240 178 L240 240 L20 240 Z" fill="{ink("tent")}"/>')
+    o.append(fir(62, 196, 74, rnd) + fir(204, 194, 88, rnd))
+    o.append(f'<path d="M20 190 Q76 180 130 190 T240 186 L240 240 L20 240 Z" fill="{ink("tallow")}"/>')
+    o.append(f'<path d="M20 208 Q90 198 150 210 T240 204 L240 240 L20 240 Z" fill="{ink("yurt-fog-sky")}" opacity=".24"/>')
+    o.append(yurt(134, 198, .42, lamp=False))
+    flakes_ = []
+    for i in range(46):
+        # where it lies, on the snow or on the roof, and where a shake throws it
+        if i % 5 == 0:
+            a = rnd.uniform(-1, 1)
+            x, y = 134 + a * 40, 198 - 74 + abs(a) * 26 + rnd.uniform(-2, 2)
+        else:
+            x, y = rnd.uniform(44, 216), rnd.uniform(196, 214)
+        ux, uy = rnd.uniform(40, 220) - x, rnd.uniform(38, 150) - y
+        flakes_.append(f'<circle class="yurt-globe__flake" cx="{n(x)}" cy="{n(y)}" r="{n(rnd.uniform(1.3, 2.4))}" '
+                       f'style="--ux:{n(ux)}px;--uy:{n(uy)}px;--sx:{n(rnd.uniform(-14, 14))}px;animation-duration:{n(rnd.uniform(9, 16))}s"/>')
+    o.append(f'<g fill="{ink("tallow")}">' + "".join(flakes_) + "</g>")
+    o.append("</g>")
+    # the shine on the glass, and the foot
+    o.append(f'<path d="M58 74 Q74 44 108 32" fill="none" stroke="{ink("tallow")}" stroke-width="5" stroke-linecap="round" opacity=".35"/>')
+    o.append(f'<path d="M50 96 Q52 88 56 82" fill="none" stroke="{ink("tallow")}" stroke-width="4" stroke-linecap="round" opacity=".28"/>')
+    o.append(f'<path d="M52 212 Q130 236 208 212 L222 250 Q130 268 38 250 Z" fill="{ink("timber")}" stroke="{ink("tallow-3")}" stroke-width="1.5"/>')
+    o.append(f'<path d="M46 232 Q130 252 214 232" fill="none" stroke="{ink("ember")}" stroke-width="2" opacity=".7"/>')
+    o.append(f'<rect x="104" y="238" width="52" height="12" rx="2" fill="{ink("candle")}" opacity=".85"/>')
+    return ('<svg class="yurt-globe__art" viewBox="0 0 260 272" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>")
