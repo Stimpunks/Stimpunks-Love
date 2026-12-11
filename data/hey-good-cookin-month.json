@@ -502,16 +502,6 @@
    "channel": "Epicurious"
   },
   {
-   "id": "eZY8Js-eE6k",
-   "source": "epicurious",
-   "form": "short",
-   "title": "The Secret to Perfect Tiramisu Is in the Ladyfingers",
-   "published": "2026-11-10T17:02:02Z",
-   "state": "screen",
-   "runs": 130,
-   "channel": "Epicurious"
-  },
-  {
    "id": "VVcuTh-I6Ns",
    "source": "nyt-cooking",
    "form": "long",
@@ -649,26 +639,6 @@
    "published": "2026-12-09T21:00:01Z",
    "state": "screen",
    "runs": 1064,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "SsOCHXKOCa0",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "It's a giant Cranberry Curd Tart Crème Brûlée. Cran Brûlée? #thanksgiving #dessert",
-   "published": "2026-11-10T20:04:34Z",
-   "state": "screen",
-   "runs": 30,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "bqITa08ZcnE",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Everyone at friendsgiving will love you for these. #thanksgiving #dessert",
-   "published": "2026-11-11T03:30:10Z",
-   "state": "screen",
-   "runs": 24,
    "channel": "NYT Cooking"
   },
   {
@@ -1022,16 +992,6 @@
    "channel": "Andy Cooks"
   },
   {
-   "id": "Ozct6ywQRPQ",
-   "source": "andy-cooks",
-   "form": "short",
-   "title": "Black pudding!",
-   "published": "2026-11-11T09:45:35Z",
-   "state": "screen",
-   "runs": 62,
-   "channel": "Andy Cooks"
-  },
-  {
    "id": "DBg7iX0Dzb0",
    "source": "andy-cooks",
    "form": "short",
@@ -1232,6 +1192,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "vznef-fAv7o",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "How did Australia become one of the biggest and best producers of wagyu beef in the world?",
+   "published": "2026-12-11T10:30:08Z",
+   "state": "screen",
+   "runs": 91,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "tG5vGVXVi54",
    "source": "back-of-house",
    "form": "long",
@@ -1289,16 +1259,6 @@
    "published": "2026-12-06T17:00:33Z",
    "state": "screen",
    "runs": 822,
-   "channel": "The Pasta Queen"
-  },
-  {
-   "id": "ZSwGaXE8Mas",
-   "source": "the-pasta-queen",
-   "form": "short",
-   "title": "HOLIDAY Creamy Mushroom Meat Sauce",
-   "published": "2026-11-10T20:47:45Z",
-   "state": "screen",
-   "runs": 81,
    "channel": "The Pasta Queen"
   },
   {
@@ -1430,16 +1390,6 @@
    "state": "screen",
    "runs": 89,
    "channel": "The Pasta Queen"
-  },
-  {
-   "id": "oHXnlyiWNqk",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "This Japanese Diner Serves Fried Rice for Just 100 Yen",
-   "published": "2026-11-10T22:00:12Z",
-   "state": "screen",
-   "runs": 1454,
-   "channel": "Japanese Food Noodles"
   },
   {
    "id": "ArtQn416MOc",
@@ -1872,6 +1822,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "JHLKC0Vsyeg",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "100 Bowls in 2 Hours! Chanko Hot Pot & Rolled Omelets in Osaka",
+   "published": "2026-12-10T22:00:10Z",
+   "state": "screen",
+   "runs": 2078,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "YRGfJ7EsbUg",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "88 lbs of Beef Offal Sold Out in 90 Minutes! Workers Rush for Huge Rice Bowls in Japan",
+   "published": "2026-12-11T02:00:37Z",
+   "state": "screen",
+   "runs": 2264,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1940,16 +1910,6 @@
    "state": "screen",
    "runs": 1107,
    "channel": "FOOD☆STAR フードスター"
-  },
-  {
-   "id": "lh8GAk8W6iI",
-   "source": "japanese-food-craftsman",
-   "form": "long",
-   "title": "\"Everyone Pitches In. That's the RULE!\" Japanese Fishmonger Story",
-   "published": "2026-11-11T09:50:11Z",
-   "state": "screen",
-   "runs": 1404,
-   "channel": "Japanese Food Craftsman"
   },
   {
    "id": "3j6C8GyNJ2E",
@@ -2042,13 +2002,13 @@
    "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "xryd3dSWvro",
+   "id": "grTEU5fnUbU",
    "source": "japanese-food-craftsman",
-   "form": "short",
-   "title": "ここ本当にカラオケ店？本格料理がすごすぎる！",
-   "published": "2026-11-11T09:15:34Z",
+   "form": "long",
+   "title": "Why Does This Guinness World Record Holder Own 228 Knives?!",
+   "published": "2026-12-11T09:30:07Z",
    "state": "screen",
-   "runs": 31,
+   "runs": 1656,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2292,14 +2252,14 @@
    "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "xS02sPTgWc8",
-   "source": "bon-appetit",
-   "form": "long",
-   "title": "Our 5 Favorite Party Appetizers | Test Kitchen Talks | Bon Appétit",
-   "published": "2026-11-10T17:00:12Z",
+   "id": "o4644dowptI",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "【社員食堂】たった300円！？野菜10種類を使った手作りランチが凄すぎる！",
+   "published": "2026-12-11T10:15:06Z",
    "state": "screen",
-   "runs": 960,
-   "channel": "Bon Appétit"
+   "runs": 35,
+   "channel": "Japanese Food Craftsman"
   },
   {
    "id": "9Fy1VJ6GcFI",
@@ -2422,13 +2382,13 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "FNOnylMO7wU",
+   "id": "VM2PVPRRKso",
    "source": "bon-appetit",
-   "form": "short",
-   "title": "The Right Way to Make Fried Rice",
-   "published": "2026-11-10T16:30:02Z",
+   "form": "long",
+   "title": "Inside Chili’s Secret Test Kitchen Creating Viral Foods | Bon Appétit",
+   "published": "2026-12-10T17:00:04Z",
    "state": "screen",
-   "runs": 36,
+   "runs": 911,
    "channel": "Bon Appétit"
   },
   {
@@ -2702,6 +2662,16 @@
    "channel": "Insider Food"
   },
   {
+   "id": "p6q7qGnQxIE",
+   "source": "insider-food",
+   "form": "short",
+   "title": "This food truck uses 8,000 pounds of meat each week for its popular #birria #tacos. #smallbusiness",
+   "published": "2026-12-10T18:16:48Z",
+   "state": "screen",
+   "runs": 121,
+   "channel": "Insider Food"
+  },
+  {
    "id": "oTnI3nbHZjU",
    "source": "fallow",
    "form": "long",
@@ -2749,16 +2719,6 @@
    "published": "2026-12-09T18:30:34Z",
    "state": "screen",
    "runs": 1013,
-   "channel": "Fallow"
-  },
-  {
-   "id": "GsZN2dcMAQw",
-   "source": "fallow",
-   "form": "short",
-   "title": "How To Finish A Sauce",
-   "published": "2026-11-10T16:37:39Z",
-   "state": "screen",
-   "runs": 29,
    "channel": "Fallow"
   },
   {
@@ -2991,16 +2951,6 @@
    "why": "live, or not out yet"
   },
   {
-   "id": "CfGAIg-RieU",
-   "source": "mrnigelng",
-   "form": "short",
-   "title": "Can niece @awkwafina finally learn to cook?",
-   "published": "2026-11-10T16:00:25Z",
-   "state": "screen",
-   "runs": 144,
-   "channel": "mrnigelng"
-  },
-  {
    "id": "4iWry0mSMzc",
    "source": "mrnigelng",
    "form": "short",
@@ -3078,16 +3028,6 @@
    "published": "2026-12-09T05:00:29Z",
    "state": "screen",
    "runs": 885,
-   "channel": "Eater"
-  },
-  {
-   "id": "nXagreOBEro",
-   "source": "eater",
-   "form": "short",
-   "title": "This chef turned papad into a rangoli masterpiece #foodie #cooking #shorts",
-   "published": "2026-11-10T15:00:11Z",
-   "state": "screen",
-   "runs": 96,
    "channel": "Eater"
   },
   {
@@ -3191,6 +3131,16 @@
    "channel": "Eater"
   },
   {
+   "id": "5xSQPPJDbKo",
+   "source": "eater",
+   "form": "short",
+   "title": "Heather McMahan \"Everyone should have to work in restaurants\" #shorts #steak",
+   "published": "2026-12-10T14:00:00Z",
+   "state": "screen",
+   "runs": 115,
+   "channel": "Eater"
+  },
+  {
    "id": "DIiFfgPTA5Y",
    "source": "munchies",
    "form": "long",
@@ -3238,6 +3188,16 @@
    "published": "2026-12-08T16:00:01Z",
    "state": "screen",
    "runs": 615,
+   "channel": "Munchies"
+  },
+  {
+   "id": "GxKDN-VkPU8",
+   "source": "munchies",
+   "form": "long",
+   "title": "Mom And Son Duo Making Portland's Best Haitian Food! - FAMILY FOOD",
+   "published": "2026-12-10T16:00:02Z",
+   "state": "screen",
+   "runs": 1025,
    "channel": "Munchies"
   },
   {
@@ -3351,16 +3311,6 @@
    "channel": "Strictly Dumpling"
   },
   {
-   "id": "kzx6cFLaFeY",
-   "source": "strictly-dumpling",
-   "form": "short",
-   "title": "My FAVORITE Chinese LUNCH DEAL in Florida! #shorts",
-   "published": "2026-11-10T23:44:14Z",
-   "state": "screen",
-   "runs": 129,
-   "channel": "Strictly Dumpling"
-  },
-  {
    "id": "etFCFYdoWiw",
    "source": "strictly-dumpling",
    "form": "short",
@@ -3438,16 +3388,6 @@
    "published": "2026-12-08T18:01:21Z",
    "state": "screen",
    "runs": 1081,
-   "channel": "JOLLY"
-  },
-  {
-   "id": "UYvsC2FSCbc",
-   "source": "jolly",
-   "form": "short",
-   "title": "British Grandparents try Wisconsin Cheese Curds!",
-   "published": "2026-11-10T17:33:25Z",
-   "state": "screen",
-   "runs": 58,
    "channel": "JOLLY"
   },
   {
@@ -3649,6 +3589,16 @@
    "state": "screen",
    "runs": 66,
    "channel": "JOLLY"
+  },
+  {
+   "id": "a_rhCluGL3I",
+   "source": "jolly",
+   "form": "short",
+   "title": "How well do British Grandparents know American Celebs?",
+   "published": "2026-12-10T20:00:10Z",
+   "state": "screen",
+   "runs": 61,
+   "channel": "JOLLY"
   }
  ],
  "covered": {
@@ -3656,13 +3606,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3670,13 +3620,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3684,13 +3634,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3698,13 +3648,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3712,13 +3662,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3726,13 +3676,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3740,13 +3690,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3754,13 +3704,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3768,13 +3718,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3786,13 +3736,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3800,13 +3750,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3814,13 +3764,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3828,13 +3778,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3842,7 +3792,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
@@ -3852,7 +3802,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3860,13 +3810,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3874,13 +3824,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3888,13 +3838,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3902,13 +3852,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3916,13 +3866,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3930,13 +3880,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3944,13 +3894,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3958,13 +3908,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3972,13 +3922,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   },
@@ -3986,16 +3936,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-10T12:31:06Z"
+     "2026-12-11T12:21:43Z"
     ]
    ]
   }
  },
- "set": "2026-12-10T12:31Z"
+ "set": "2026-12-11T12:21Z"
 }
