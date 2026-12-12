@@ -682,5 +682,17 @@
  "zine-table": {
   "made_from": "3cb49ed75ea5ef357861db5c8d9202c5664be8be5a2fb5717115518282566846",
   "png": "b3bbc759c389e3ae445c6645abdd67233d933e588cab4fc4770280d00b4ae550"
+ },
+ "a-midsummer-nights-dream": {
+  "made_from": "9780d903c047019070cb9241011bb9551b7edc64107f50c0146e8524b54fff2d",
+  "png": "b6ccccf874d3a3477b5f9ec3470d8da38e632c37ea459b3d6b098f9480f793d7"
+ },
+ "avalon": {
+  "made_from": "15a75337d258a7984e19301ef25b7c51f884acf985dde00aa00b801f5ccd9e91",
+  "png": "a1b6ddb115dc27b9a6bfd169f65f4007ee7c60432ebe51f74e54c55339963c24"
+ },
+ "the-secret-garden": {
+  "made_from": "767df7da24a3e6d0a4e13a9080d4a85fa43e6db3234c235b92285347b4951313",
+  "png": "51e94a29a5a8dacb0d5b0e29f88b9d45d237c6dd452e88f460c32aab60e4bcf2"
  }
 }

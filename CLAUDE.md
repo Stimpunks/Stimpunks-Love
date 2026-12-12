@@ -1836,6 +1836,27 @@ The friendly edits are **the star window asking the browser for a location "to s
 list fetched on page load**, **the kaleidoscope turning by itself at MAX "because it is pretty"** (a turning pattern unasked is motion the dial
 never promised), **a faster turn**, and **remembering a painted mandala in storage**.
 
+**THE SECRET GARDEN (§154), A MIDSUMMER NIGHT'S DREAM (§155) AND AVALON (§156) ARE THREE ROOMS THROUGH NEW WAYS OUT OF THE YURT, AND ONE TOOL
+WRITES ALL THREE.** Helen Edgar's asks, 2026-12-11. `tools/make-yurt-portals.py` writes each page between `portal` markers out of its own data file
+(`data/the-secret-garden.json`, `data/a-midsummer-nights-dream.json`, `data/avalon.json`) through `tools/yurt_rooms.py`'s rules for a picture and a
+quotation, and writes each room's way through into `faery-yurt.html` between `yurt-portal:<key>` markers: the room's own drawing, small, in that
+room's inks, **every class in it given `yw-` in front**, because a page never wears another room's class names (`.yurt-way` in §14 holds each in its
+first state). **The drawings are `tools/yurt_portal_art.py`'s**, from fixed seeds, in declared inks by name, with nobody in them. Each is its own
+world and the collisions are in its section: **the garden is a wall and a door** (cream and brass on brick, dark ink on the door's faded green
+planks; the Garden through the gate is the one to watch, midday through leaves with no wall); **the dream is the shortest night** (pale words on
+indigo, the afterglow low down, glow-worms unlit until asked; Sithen is the one to watch, a moonlit fort with no green and nothing to go into);
+**Avalon is still water at dawn** (dark ink on pearl mist, a waterline under every card; the Slake is the one to watch, an overcast estuary in
+olive mud). **The scripts (`secret-garden.js`, `midsummer.js`, `avalon.js`) keep nothing, send nothing and run no timer**, and every change is a
+press shown at once; the only motion is the dream's stars and lit glow-worms, by opacity, at MAX. The garden's season is read once off the
+visitor's own date (the northern hemisphere's). **Each room carries a section headed "What this room will not pretend", and the tool refuses the
+page without it**: the garden is not a cure and the book's words about India are not here (the passages where wishing and the garden's Magic make a
+boy strong are left out on purpose); the play's charm is used on sleepers without their say-so, and in the room it lands only on whoever pressed
+and only on a thing off the page's list, never a person (Theseus's line on the lunatic is left out); Avalon is stories, and nothing in it is said
+to heal anybody. The friendly edits are **a line saying the garden makes you well**, **the love charm landing on another visitor or a named
+person "for fun"**, **a child drawn at the door or a king in the boat**, **the abbey photograph with visitors in it** (left out for that), **a
+quotation typed from memory**, and **the three ways drawn in the yurt's own browns "so they match"**. They are pages only: no `cel-in-` or `walk-`
+file yet, so the 3D yurt has no door, honeysuckle or boat, and the map carries them as places, not ways.
+
 **THE YURT'S DOORS OPEN ON PHOTOGRAPHS, ITS MOON IS ARITHMETIC, AND ITS SMALL ODD THINGS ARE DRAWN IN ITS OWN INKS.**
 Helen Edgar's asks, 2026-11-09, a list of faery things and then, one by one, real photographs: Orion behind the Reading
 Room's doors, the Milky Way behind the Music Room's, the Whirlpool Galaxy behind the Cinema's, Stonehenge at sunset
@@ -6736,18 +6757,18 @@ print media queries resolve against the page box. The page is whysheet.press's, 
 9 / 7 / 7, the largest that fits A4 and Letter. `make-broadside.py` refuses a sheet that is not two
 sides, a claim line over a dozen words, more than one quotation a side, an ink under AA on white,
 a shared pair, a sheet with no moment, **a link whose words are not its address** (a link on paper is
-an underline that goes nowhere, so §155 also stops the street's print rule writing it out twice), and
+an underline that goes nowhere, so §158 also stops the street's print rule writing it out twice), and
 **an order to the reader**, narrowly second person: a sheet says what we hold and never what you
 must do. It writes the type credit out of `data/foundry-faces.json` and the licence out of the sheet's
 record, so neither can be left off the paper.
 
-**§155 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
+**§158 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
 SAFE.** The universal rule forces every word black because this street's grounds are dark and drop
 out; a sheet's ground is already white paper, so its inks are restored at higher specificity with
 `!important`, on the sheet and nowhere else. `check-print.py` renders any `room-broadside` page to a
 real PDF and refuses anything but **two pages per sheet** in `data/broadside.json` and any ink not on
 the sheet's own record. **Its first run found Chrome painting the page margins in its dark canvas,
-`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §155 sets
+`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §158 sets
 the scheme light on paper for that page. Other dark rooms probably print the same margin, and nobody
 has looked. ****It then printed two blank pages in Ryan's own browser while printing clean here**, because
 he was signed on to the CB: the radio's host is a block at the foot of `<body>`, it sat on the

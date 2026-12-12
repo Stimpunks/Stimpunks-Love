@@ -1,0 +1,576 @@
+{
+  "_what": "A Midsummer Night's Dream, a room through the honeysuckle in the Faery Yurt: Helen Edgar's ask, 2026-12-11 ('Titania's bower and the faery court in a moonlit wood, with Shakespeare's own lines', off a list of what her yurt could still have, and 'make all magical and also use real images, art, quotes'). tools/make-yurt-portals.py writes the page from this file. The words are the yurt's and Helen's to change.",
+  "_pictures": "Every photograph is a real one and every painting a real painting, never a picture made by AI; each says in `real` how that is known. Gathered from Wikimedia Commons on 2026-12-11 with Helen's yes, each read off the Commons API, scaled to 1280 pixels wide and saved with no camera data.",
+  "_quotes": "Every line was copied out of Project Gutenberg's text of the play (ebook 1514) and checked against it by script on 2026-12-11; --verify on the tool does it again. Theseus's line about the lunatic, the lover and the poet is left out on purpose: the room keeps his lines on the poet and not the ones that make madness the joke.",
+  "plain": "A Midsummer Night's Dream",
+  "author": "William Shakespeare",
+  "eyebrow": "off the Faery Yurt · through the honeysuckle",
+  "note": "midsummer’s eve · a wood near Athens, or near anywhere",
+  "back": "back through the honeysuckle into the yurt",
+  "lede": "The shortest night of the year, in a wood where the fairy king and queen have fallen out and nothing is quite itself until morning. This is Titania’s bank, with every flower Shakespeare put on it, in his own lines, in real photographs and in the old painters’ pictures of the play.",
+  "scene_says": "A drawing of a bank in a wood on midsummer night. The sky is deep indigo with a thin new moon and many stars, and a band of rose light low down where the sun has only just gone. Dark oaks stand on both sides. In the middle is a mound covered in purple thyme, with yellow oxlips standing in it and violets nodding at its foot, under an arch of honeysuckle with cream flowers and white and pink wild roses. On the mound is a bed of petals with nobody in it. One small flower stands apart at the front, purple, white and yellow. Glow-worms sit unlit all through the thyme.",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the stars twinkle slowly and the glow-worms, once you have lit them, breathe. Nothing else in the room moves, at any setting.",
+  "press": {
+    "says": {
+      "worms-on": "The glow-worms light, one after another, small green lamps all through the thyme.",
+      "worms-off": "The glow-worms go dark again, and the bank is lit only by the sky.",
+      "flower": "The juice of the little flower goes on your own eyelids, and nobody else’s. The first thing you see when you open them is {thing}, and you are devoted to it.",
+      "herb": "The other herb takes the charm off. You see as you saw before, and a bank is only a bank, which is quite enough.",
+      "herb-none": "There is no charm on you to take off.",
+      "puck": "Puck is gone and back before the words are out. Forty minutes, he said. On a web page it takes no time at all."
+    },
+    "idleness": [
+      "the wild thyme",
+      "one particular oxlip",
+      "the new moon",
+      "a glow-worm",
+      "the woodbine",
+      "a musk-rose",
+      "the nodding violet",
+      "a wall with a chink in it",
+      "the moonshine in a lantern",
+      "a very small hedgehog",
+      "the dew on a cowslip",
+      "an acorn cup"
+    ]
+  },
+  "parts": [
+    {
+      "id": "i-know-a-bank",
+      "title": "I know a bank",
+      "words": [
+        "Oberon, the fairy king, tells Puck where the queen sleeps. It is the best-known flower bed in English, and every plant in it is a real one. Woodbine is honeysuckle and eglantine is sweet briar; here they all are."
+      ],
+      "quote": "bank",
+      "pictures": [
+        "thyme",
+        "oxlip",
+        "violet",
+        "woodbine",
+        "musk-rose",
+        "eglantine"
+      ]
+    },
+    {
+      "id": "over-hill-over-dale",
+      "title": "Over hill, over dale",
+      "words": [
+        "One of Titania’s fairies meets Puck in the wood and says what her work is: to hang the dew on the flowers before the queen comes."
+      ],
+      "quotes": [
+        "over-hill",
+        "cowslips"
+      ],
+      "pictures": [
+        "cowslip",
+        "rackham-roundel"
+      ]
+    },
+    {
+      "id": "the-quarrel",
+      "title": "The quarrel",
+      "words": [
+        "The king and queen of the fairies have quarrelled, and the weather of the whole world has gone wrong with them: floods, fogs, frost on the roses. Titania says so to his face."
+      ],
+      "quotes": [
+        "forgeries",
+        "seasons"
+      ],
+      "pictures": [
+        "rackham-parting",
+        "blake"
+      ]
+    },
+    {
+      "id": "the-little-western-flower",
+      "title": "The little western flower",
+      "words": [
+        "Oberon sends Puck for a small wild flower called love-in-idleness, which is the wild pansy, or heartsease. Its juice on sleeping eyelids makes the sleeper dote on the first thing they see on waking. The lovers lost in the wood have their own ideas about love already:"
+      ],
+      "quotes": [
+        "love-looks",
+        "true-love"
+      ],
+      "pictures": [
+        "heartsease",
+        "rackham-titania"
+      ]
+    },
+    {
+      "id": "puck",
+      "title": "Puck",
+      "words": [
+        "Puck is Oberon’s messenger, also called Robin Goodfellow, who would rather make mischief than not. Sent for the flower, he promises to be quick."
+      ],
+      "quote": "girdle"
+    },
+    {
+      "id": "bottoms-dream",
+      "title": "Bottom’s dream",
+      "words": [
+        "Nick Bottom, a weaver, is rehearsing a play in the wood when Puck gives him a donkey’s head, and the charmed queen wakes and loves him for a night. In the morning he has his own head back, and no words for it."
+      ],
+      "quote": "bottom-vision",
+      "pictures": [
+        "landseer"
+      ]
+    },
+    {
+      "id": "the-poets-pen",
+      "title": "The poet’s pen",
+      "words": [
+        "Back in the daylight, Duke Theseus does not believe a word of it. But on his way to not believing it he says what poets do, and it is the play’s own best account of itself."
+      ],
+      "quote": "theseus-poet"
+    },
+    {
+      "id": "glimmering-light",
+      "title": "Glimmering light",
+      "words": [
+        "When the humans have gone to bed the fairies come into the house to bless it, and Puck is left alone to say good night to the audience."
+      ],
+      "quotes": [
+        "glimmering",
+        "shadows"
+      ],
+      "pictures": [
+        "bluebell-wood",
+        "moon",
+        "glow-worm",
+        "rackham-glimmer"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What this room will not pretend",
+    "words": [
+      "In the play the flower’s juice is put on sleeping people’s eyes without their say-so, and the whole night turns on that trick. In here the charm only ever lands on you, only when you press for it, and only on a thing, never on a person. The other herb takes it off whenever you like.",
+      "One famous line of the Duke’s is left out, the one that puts the lunatic beside the lover and the poet and laughs at all three. His lines on the poet are here without it.",
+      "Nobody is drawn in the picture at the top. The fairies are in the old paintings, which are their painters’ ideas of them; in two of the paintings some small fairies have no clothes on."
+    ]
+  },
+  "facts_title": "A few true things",
+  "facts": [
+    {
+      "says": "Nobody knows exactly when Shakespeare wrote A Midsummer Night’s Dream; it is usually dated 1595 or early 1596.",
+      "source": "https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "The play was first printed in 1600, as a quarto published by the bookseller Thomas Fisher.",
+      "source": "https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Love-in-idleness is one of the old names of the wild pansy or heartsease, Viola tricolor.",
+      "source": "https://en.wikipedia.org/wiki/Viola_tricolor",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Two moons of Uranus are named Oberon and Titania, after the fairies in the play.",
+      "source": "https://en.wikipedia.org/wiki/Moons_of_Uranus",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Uranus has a moon called Puck too, the largest of its inner moons.",
+      "source": "https://en.wikipedia.org/wiki/Moons_of_Uranus",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Eglantine is another name for sweet briar, Rosa rubiginosa.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_rubiginosa",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Woodbine is another name for honeysuckle, Lonicera periclymenum.",
+      "source": "https://en.wikipedia.org/wiki/Lonicera_periclymenum",
+      "source_name": "Wikipedia"
+    }
+  ],
+  "credits": "A Midsummer Night’s Dream is by William Shakespeare, written about 1595 and first printed in 1600, and out of copyright everywhere. Arthur Rackham’s pictures are from the edition he illustrated in 1908; William Blake’s watercolour is from about 1786, and Edwin Landseer’s painting from about 1850. The room and its words are Helen Edgar’s, in her yurt.",
+  "yurt": {
+    "id": "a-midsummer-nights-dream",
+    "label": "Through the honeysuckle to A Midsummer Night’s Dream",
+    "words": "On midsummer’s eve the honeysuckle by my page grows right down to the floor. Part it, and there is a wood on the other side, a bank of wild thyme, and a bed of petals with nobody in it.",
+    "go": "Part the honeysuckle and go through to A Midsummer Night’s Dream"
+  },
+  "quotes": {
+    "bank": {
+      "lines": [
+        "I know a bank where the wild thyme blows,",
+        "Where oxlips and the nodding violet grows,",
+        "Quite over-canopied with luscious woodbine,",
+        "With sweet musk-roses, and with eglantine.",
+        "There sleeps Titania sometime of the night,",
+        "Lull’d in these flowers with dances and delight;",
+        "And there the snake throws her enamell’d skin,",
+        "Weed wide enough to wrap a fairy in."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, Oberon is speaking",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "over-hill": {
+      "lines": [
+        "Over hill, over dale,",
+        "Thorough bush, thorough brier,",
+        "Over park, over pale,",
+        "Thorough flood, thorough fire,",
+        "I do wander everywhere,",
+        "Swifter than the moon’s sphere;",
+        "And I serve the Fairy Queen,",
+        "To dew her orbs upon the green."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, a Fairy is speaking to Puck",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "cowslips": {
+      "lines": [
+        "The cowslips tall her pensioners be,",
+        "In their gold coats spots you see;",
+        "Those be rubies, fairy favours,",
+        "In those freckles live their savours.",
+        "I must go seek some dew-drops here,",
+        "And hang a pearl in every cowslip’s ear."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, a Fairy is speaking to Puck",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "girdle": {
+      "lines": [
+        "I’ll put a girdle round about the earth",
+        "In forty minutes."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, Puck is speaking",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "forgeries": {
+      "lines": [
+        "These are the forgeries of jealousy:",
+        "And never, since the middle summer’s spring,",
+        "Met we on hill, in dale, forest, or mead,",
+        "By pavèd fountain, or by rushy brook,",
+        "Or on the beachèd margent of the sea,",
+        "To dance our ringlets to the whistling wind,",
+        "But with thy brawls thou hast disturb’d our sport."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, Titania is speaking to Oberon",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "seasons": {
+      "lines": [
+        "And thorough this distemperature we see",
+        "The seasons alter: hoary-headed frosts",
+        "Fall in the fresh lap of the crimson rose;",
+        "And on old Hiems’ thin and icy crown",
+        "An odorous chaplet of sweet summer buds",
+        "Is, as in mockery, set. The spring, the summer,",
+        "The childing autumn, angry winter, change",
+        "Their wonted liveries; and the mazed world,",
+        "By their increase, now knows not which is which."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 2, scene 1, Titania is speaking to Oberon",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "true-love": {
+      "lines": [
+        "Ay me! For aught that I could ever read,",
+        "Could ever hear by tale or history,",
+        "The course of true love never did run smooth."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 1, scene 1, Lysander is speaking to Hermia",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "love-looks": {
+      "lines": [
+        "Love looks not with the eyes, but with the mind;",
+        "And therefore is wing’d Cupid painted blind."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 1, scene 1, Helena is speaking",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "bottom-vision": {
+      "lines": [
+        "I have had a most rare vision. I have had a dream, past the wit of man to say what dream it was. Man is but an ass if he go about to expound this dream."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 4, scene 1, Bottom is speaking as he wakes",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream",
+      "prose": true
+    },
+    "theseus-poet": {
+      "lines": [
+        "The poet’s eye, in a fine frenzy rolling,",
+        "Doth glance from heaven to earth, from earth to heaven;",
+        "And as imagination bodies forth",
+        "The forms of things unknown, the poet’s pen",
+        "Turns them to shapes, and gives to airy nothing",
+        "A local habitation and a name."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 5, scene 1, Theseus is speaking",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "glimmering": {
+      "lines": [
+        "Through the house give glimmering light,",
+        "By the dead and drowsy fire.",
+        "Every elf and fairy sprite",
+        "Hop as light as bird from brier,",
+        "And this ditty after me,",
+        "Sing and dance it trippingly."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 5, scene 1, Oberon is speaking",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    },
+    "shadows": {
+      "lines": [
+        "If we shadows have offended,",
+        "Think but this, and all is mended,",
+        "That you have but slumber’d here",
+        "While these visions did appear.",
+        "And this weak and idle theme,",
+        "No more yielding but a dream,",
+        "Gentles, do not reprehend.",
+        "If you pardon, we will mend."
+      ],
+      "by": "William Shakespeare",
+      "work": "A Midsummer Night’s Dream",
+      "where": "Act 5, scene 1, Puck is speaking the epilogue",
+      "year": "about 1595",
+      "source": "https://www.gutenberg.org/ebooks/1514",
+      "text": "https://www.gutenberg.org/cache/epub/1514/pg1514.txt",
+      "source_name": "Project Gutenberg’s text of A Midsummer Night’s Dream"
+    }
+  },
+  "pictures": {
+    "thyme": {
+      "file": "midsummer/thyme.jpg",
+      "kind": "photograph",
+      "shows": "A thick mat of wild thyme in full flower: hundreds of small pink-lilac flowers with dark red buds between them, and a few blades of grass poking through.",
+      "by": "janetgraham84new",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Thymus_polytrichus,_Wild_Thyme,_Newborough_Warren,_North_Wales,_July_2012.jpg",
+      "real": "Its Commons page says it came from the photographer’s own Flickr account, where Commons’ Flickr review confirmed the licence; its title gives the place and month, Newborough Warren in North Wales, July 2012."
+    },
+    "oxlip": {
+      "file": "midsummer/oxlip.jpg",
+      "kind": "photograph",
+      "shows": "Clumps of pale yellow oxlips flowering on a woodland floor among wood anemone leaves, with fallen branches and bare spring trees behind.",
+      "by": "Bouke ten Cate",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Slanke_sleutelbloem_-_true_oxlip_-_Primula_elatior.jpg",
+      "real": "Its Commons page carries the camera’s record: an Apple iPhone 6s, 11 April 2019, in a wood in Twente in the Netherlands; it is a Commons Quality image."
+    },
+    "violet": {
+      "file": "midsummer/violet.jpg",
+      "kind": "photograph",
+      "shows": "One sweet violet seen close up: five purple-blue petals paling to white at the throat, with an orange centre, above dark green leaves.",
+      "by": "Uoaei1",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Viola_odorata_20210226.jpg",
+      "real": "Its Commons page carries the camera’s record: a Nikon D7100, 26 February 2021, at Neulengbach in Austria; it is a Commons Quality image."
+    },
+    "woodbine": {
+      "file": "midsummer/woodbine.jpg",
+      "kind": "photograph",
+      "shows": "Wild honeysuckle climbing up through a small tree, its twisted stems wound round the trunk and its cream and pale pink flowers hanging among the leaves.",
+      "by": "Krzysztof Ziarnek, Kenraiz",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Lonicera_periclymenum_kz20.jpg",
+      "real": "Its Commons page carries the camera’s record: a Sony DSLR-A350, 17 June 2012, at Wolin in north-west Poland."
+    },
+    "musk-rose": {
+      "file": "midsummer/musk-rose.jpg",
+      "kind": "photograph",
+      "shows": "A single white musk rose with five rounded petals and brown-tipped stamens, beaded with raindrops, among dark green leaves.",
+      "by": "Wilrooij",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Rosa_moschata_-_Rosengarten_am_Schlo%C3%9Fberg.jpg",
+      "real": "Its Commons page carries the camera’s record: a Panasonic DMC-TZ101, 8 August 2024, in the rose garden at Schloßberg, Stephanskirchen, Bavaria."
+    },
+    "eglantine": {
+      "file": "midsummer/eglantine.jpg",
+      "kind": "photograph",
+      "shows": "A sweet briar flower seen close up: five pink petals paling to white round a ring of yellow stamens, with more pink flowers blurred behind.",
+      "by": "Carroll D.",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_flower.jpg",
+      "real": "Its Commons page carries the camera’s record: a Canon EOS 500D, 21 May 2022, in the Landschaftspark Duisburg-Nord in Germany."
+    },
+    "heartsease": {
+      "file": "midsummer/heartsease.jpg",
+      "kind": "photograph",
+      "shows": "One wild pansy in profile on a thin bent stalk: two violet upper petals, two white side petals and a yellow lower petal with dark lines, covered in tiny dewdrops, against blurred green.",
+      "by": "Achim Lammerts (Syntaxys)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:2026-05-19_Z5-8888E_Achim-Lammerts_Viola-tricolor.jpg",
+      "real": "Its Commons page carries the camera’s record: a Nikon Z 5, 19 May 2026, near Jockgrim in Rhineland-Palatinate; it is a focus stack of several exposures and a Commons Quality image."
+    },
+    "cowslip": {
+      "file": "midsummer/cowslip.jpg",
+      "kind": "photograph",
+      "shows": "A clump of cowslips in rough grass, each tall stalk carrying a nodding bunch of small yellow flowers in pale green cups.",
+      "by": "Flocci Nivis",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:20230430_Primula_veris.jpg",
+      "real": "Its Commons page carries the camera’s record: a Nikon D750, 30 April 2023, in the Garchinger Heide nature reserve in Bavaria; it is a Commons Quality image."
+    },
+    "glow-worm": {
+      "file": "midsummer/glow-worm.jpg",
+      "kind": "photograph",
+      "shows": "A female glow-worm clinging to a blade of grass at night, the tip of her tail shining bright yellow-green over stony ground.",
+      "by": "Forza",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Common_glow-worm.jpg",
+      "real": "Its Commons page carries the camera’s record: a Samsung SM-G970F phone at 23:22 on 26 July 2020, in Södermanland County, Sweden."
+    },
+    "bluebell-wood": {
+      "file": "midsummer/bluebell-wood.jpg",
+      "kind": "photograph",
+      "shows": "A beech wood in spring with a carpet of violet-blue bluebells running back between grey-green trunks under fresh green leaves.",
+      "by": "Colin",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Pryor%27s_Wood_Bluebells_2017-04-26-4.jpg",
+      "real": "Its Commons page carries the camera’s record: a Sony ILCA-77M2 at 19:04 on 26 April 2017, in Pryor’s Wood, Stevenage; it is a Commons Featured picture and was a Picture of the Year finalist for 2017.",
+      "big": true
+    },
+    "moon": {
+      "file": "midsummer/moon.jpg",
+      "kind": "photograph",
+      "shows": "A bright moon seen through a tangle of bare birch branches against a deep blue dusk sky.",
+      "by": "W.carter",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Waxing_moon_in_trees.jpg",
+      "real": "Its Commons page carries the camera’s record: a Sony DSC-RX100 at 20:26 on 7 April 2017, at Gåseberg in Lysekil, Sweden; it is a Commons Quality image, released into the public domain by its photographer."
+    },
+    "rackham-titania": {
+      "file": "midsummer/rackham-titania.jpg",
+      "kind": "painting",
+      "shows": "A pen and watercolour picture of Titania asleep on the ground in a long grey gown, her hair spread out, under an old twisted tree hung with honeysuckle and white roses, with violets and daisies in front and a dim blue wood behind.",
+      "by": "Arthur Rackham",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Titania_lying_asleep.jpg",
+      "real": "One of Arthur Rackham’s colour plates for A Midsummer Night’s Dream, signed and dated ’08 in the bottom corner; Commons marks it public domain, and Rackham died in 1939.",
+      "title": "Titania lying asleep",
+      "date": "1908"
+    },
+    "rackham-roundel": {
+      "file": "midsummer/rackham-roundel.jpg",
+      "kind": "painting",
+      "shows": "A pen and watercolour picture of a ring of tiny pale fairies dancing round a ring of toadstools in the grass, beneath great gnarled trees with faces in their bark, against an orange sky.",
+      "by": "Arthur Rackham",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Midsummernightsd00shak_0081.png",
+      "real": "A colour plate scanned from the Internet Archive’s copy of A Midsummer Night’s Dream illustrated by Arthur Rackham, 1908, for Titania’s line in Act 2, scene 2 (Commons gives the line in French); Commons marks it public domain, and Rackham died in 1939.",
+      "title": "Come, now a roundel and a fairy song",
+      "date": "1908"
+    },
+    "rackham-glimmer": {
+      "file": "midsummer/rackham-glimmer.jpg",
+      "kind": "painting",
+      "shows": "A pen and watercolour picture of a dim brown palace hall with tall columns and a staircase, where a procession of small winged fairies carries points of light across the floor and down the stairs.",
+      "by": "Arthur Rackham",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Midsummernightsd00shak_0207.png",
+      "real": "A colour plate scanned from the Internet Archive’s copy of A Midsummer Night’s Dream illustrated by Arthur Rackham, 1908, for Oberon’s lines in Act 5 (Commons gives the lines in French); Commons marks it public domain, and Rackham died in 1939.",
+      "title": "Through the house give glimmering light",
+      "date": "1908"
+    },
+    "rackham-parting": {
+      "file": "midsummer/rackham-parting.jpg",
+      "kind": "painting",
+      "shows": "A pen and watercolour picture of Titania striding away with her chin up, red hair streaming and a wand held high, while small fairies in caps and gowns hurry behind carrying her very long train; rose petals lie on the ground.",
+      "by": "Arthur Rackham",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Midsummernightsd00shak_0065.png",
+      "real": "A colour plate scanned from the Internet Archive’s copy of A Midsummer Night’s Dream illustrated by Arthur Rackham, 1908 (the title is Commons’ description, translated from French); Commons marks it public domain, and Rackham died in 1939.",
+      "title": "The queen of the fairies leaves Oberon",
+      "date": "1908"
+    },
+    "blake": {
+      "file": "midsummer/blake.jpg",
+      "kind": "painting",
+      "shows": "A watercolour of Oberon and Titania standing close together at the left with Puck beside them, arms raised, while fairies in thin floating gowns dance hand in hand in a ring under blue leaves and stars.",
+      "by": "William Blake",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Oberon,_Titania_and_Puck_with_Fairies_Dancing._William_Blake._c.1786.jpg",
+      "real": "A watercolour by William Blake of about 1786, which Commons records as in Tate Britain’s collection and marks public domain; Blake died in 1827.",
+      "title": "Oberon, Titania and Puck with Fairies Dancing",
+      "date": "about 1786"
+    },
+    "landseer": {
+      "file": "midsummer/landseer.jpg",
+      "kind": "painting",
+      "shows": "An oil painting of Titania in a white gown spangled with gold stars leaning fondly against Bottom, who has a donkey’s head crowned with flowers, in a dark grotto; small fairies stand by and ride white hares, and one little fairy in the foreground is unclothed, seen from behind.",
+      "by": "Edwin Landseer",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Edwin_Landseer_-_Scene_from_A_Midsummer_Night%27s_Dream._Titania_and_Bottom_-_Google_Art_Project.jpg",
+      "real": "An oil painting by Edwin Landseer, painted between 1848 and 1851, in the National Gallery of Victoria, Melbourne; Commons’ copy comes from Google Arts & Culture and is marked public domain. Landseer died in 1873.",
+      "title": "Scene from A Midsummer Night’s Dream. Titania and Bottom",
+      "date": "1848 to 1851"
+    }
+  }
+}

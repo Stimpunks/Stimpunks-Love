@@ -3237,6 +3237,28 @@
   --rvd-stone:   #C6D0CB;  --rvd-leaf:   #D9A441;  --rvd-ember:  #B5622F;
   --rvd-deep:    #091A20;
 
+  /* The Secret Garden (§154), A Midsummer Night's Dream (§155) and Avalon (§156): three rooms through new
+     ways out of the Faery Yurt, Helen's asks of 2026-12-11. THE SECRET GARDEN is a wall and a door: cream
+     (--sgd-ink) and old brass (--sgd-key) on brick, dark ink (--sgd-door-ink) and rust (--sgd-rust) on the
+     door's faded green planks; the rest draw the ivy, the seasons, the robin and the key and carry no word.
+     A MIDSUMMER NIGHT'S DREAM is the shortest night: pale words (--mnd-ink), moon (--mnd-moon) and
+     glow-worm green (--mnd-glow) on the night and on a bower's panel; the rest are the flowers of the bank
+     and the afterglow. AVALON is still water at dawn: dark ink and apple red on mist and on a card as pale
+     as the isle; the rest draw the water, the isle, the blossom and the barge. Every pair is in
+     tools/check-contrast.py. */
+  --sgd-brick: #5C3127;  --sgd-brick-2: #43221B;  --sgd-ink: #F6EBDD;  --sgd-ink-2: #E2CDBD;
+  --sgd-door: #C9D4BD;  --sgd-door-ink: #1F2B1D;  --sgd-door-ink-2: #39472F;  --sgd-key: #EFC467;
+  --sgd-rust: #7A2B1B;  --sgd-ivy: #3F5B34;  --sgd-leaf: #8FB069;  --sgd-rose: #EE9AAE;
+  --sgd-bloom: #F4D35E;  --sgd-crocus: #A98BE0;  --sgd-sky: #C6DDEA;  --sgd-stem: #9A9388;
+  --sgd-robin: #DC6A3C;  --sgd-earth: #2C1B15;  --sgd-snow: #F1F0EA;  --sgd-lawn: #6E8F4E;
+  --mnd-deep: #0F0D22;  --mnd-night: #1B1838;  --mnd-bower: #2A2556;  --mnd-ink: #EDE9F7;
+  --mnd-ink-2: #C3BCDF;  --mnd-moon: #F5F0D6;  --mnd-glow: #C9F27C;  --mnd-thyme: #B585E0;
+  --mnd-oxlip: #F2DC6B;  --mnd-violet: #8577EA;  --mnd-woodbine: #F7DDC8;  --mnd-musk: #F8F4EC;
+  --mnd-eglantine: #F29DB9;  --mnd-leaf: #3F6E52;  --mnd-afterglow: #B46A7C;
+  --avl-mist: #E9E5DC;  --avl-isle: #FBF8F1;  --avl-ink: #232E36;  --avl-ink-2: #46545D;
+  --avl-apple: #8E2835;  --avl-gold: #C39A3E;  --avl-water: #AFC2C8;  --avl-deep: #577480;
+  --avl-leaf: #56733F;  --avl-blossom: #F2C4CF;  --avl-barge: #1E252B;
+
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
      a smart home at night, blue-charcoal and never brown, and the ground the
@@ -9338,6 +9360,20 @@ html[data-intensity="max"] .yurt-stars__star--bright { animation: yurt-mw-twinkl
 .yurt-kal__ink:focus-visible { outline: 3px solid var(--candle); outline-offset: 2px; }
 .yurt-kal__swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--tallow-3); }
 .yurt-kal__look { display: grid; }
+
+/* THE WAYS THROUGH to The Secret Garden, A Midsummer Night's Dream and Avalon (Helen's asks, 2026-12-11),
+   written by tools/make-yurt-portals.py: each room's own drawing, small, in that room's inks, as the stone
+   arch shows the valley. A page never wears another room's class names, so here every class in a drawing
+   has yw- in front of it, and these rules hold each drawing in its first state: the door shut with the
+   robin on the spade, the boat tied up in the reeds, the glow-worms unlit. Nothing in them moves. */
+.yurt-way { display: grid; grid-template-columns: minmax(220px, 400px) minmax(220px, 1fr); gap: 24px; align-items: center; }
+@media (max-width: 720px) { .yurt-way { grid-template-columns: 1fr; } }
+.yurt-way__go { display: block; border: 1px solid var(--tallow-3); border-radius: 160px 160px 8px 8px / 110px 110px 8px 8px; overflow: hidden; }
+.yurt-way__go:focus-visible { outline: 3px solid var(--candle); outline-offset: 4px; }
+.yurt-way__go svg { display: block; width: 100%; height: auto; }
+.yw-sgd-season, .yw-sgd-door--open, .yw-sgd-robin--earth, .yw-sgd-robin--door, .yw-sgd-keylying, .yw-sgd-sown,
+.yw-avl-barge, .yw-avl-arm { display: none; }
+.yw-avl-barge--0 { display: inline; }
 
 /* The wreath on the door (Helen's ask, 2026-11-11): willow and ivy dressed for the festival of the
    Wheel of the Year nearest today, by tools/make-yurt-wreath.py and yurt-wreath.js. Every dressing ships
@@ -20173,7 +20209,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §155
+   class on it is `bb-`, its sizes are in points and millimetres, and §158
    prints it and nothing else. */
 
 .room-broadside {
@@ -20234,7 +20270,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §155 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §158 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -35006,7 +35042,184 @@ html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out
   .rvd-track button.facade { display: block; margin: 4px 0 0; }
 }
 
-/* §154 ── Small screens───────────────────────────────────────────────────────
+/* §154 ── SUBROOM: The Secret Garden (behind the Faery Yurt, through the door in the ivy)
+   Helen Edgar's ask, 2026-12-11, off a list of what her yurt could still have, with "real images, art,
+   quotes": Frances Hodgson Burnett's book of 1911, out of copyright everywhere. Written by
+   tools/make-yurt-portals.py out of data/the-secret-garden.json; the drawing is
+   tools/yurt_portal_art.py's; secret-garden.js answers the buttons and keeps nothing.
+
+   THE WORLD IS THE WALL, AND THE GARDEN IS ON THE OTHER SIDE OF IT. You are standing outside, on the
+   shaded side of a high wall of old red brick with ivy over it, and everything in the room is either
+   the wall (cream words on brick) or the door (dark words on its faded green planks, with its iron
+   hinges down the side). The garden itself is seen only through the doorway, once the key is turned,
+   and it is whatever season the date says it is.
+
+   What it must not become: LAUGHINGSTOCK is the other red brick wall, a cellar wall at night with one
+   hard pool of light on it; this is outdoors by day, in open shade, with green on it. THE GARDEN (the
+   street's knowledge garden) is midday through leaves, limewashed boards and beds in the open; this is
+   one shut door. THE DEN and the yurt are the browns; this brick is red. If the wall ever goes brown or
+   the door ever stands open before it is asked, it is this room that moves.
+
+   Nothing in it moves at any setting: every change in the drawing is a press, shown at once. */
+body.room-secret-garden { background: var(--sgd-brick); color: var(--sgd-ink); font-family: 'Old Standard TT', Georgia, serif; font-size: 19px; line-height: 1.62; }
+body.room-secret-garden::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 26px, var(--sgd-brick-2) 26px 28px); opacity: .55; }
+.sgd { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-secret-garden a { color: var(--sgd-key); }
+.room-secret-garden :focus-visible { outline: 3px solid var(--sgd-key); outline-offset: 3px; }
+.sgd-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16px; }
+.sgd-top__note, .sgd-eyebrow { margin: 0; color: var(--sgd-ink-2); letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+.sgd-head { margin: 34px 0 10px; }
+.sgd h1 { margin: 6px 0 12px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: 1.02; color: var(--sgd-ink); }
+.sgd-lede { max-width: 62ch; margin: 0 0 22px; font-size: 21px; }
+.sgd-stage { border: 6px solid var(--sgd-stem); border-radius: 4px; overflow: hidden; background: var(--sgd-brick-2); }
+.sgd-scene { display: block; width: 100%; height: auto; }
+.sgd-season, .sgd-door--open, .sgd-robin--earth, .sgd-robin--door, .sgd-keylying, .sgd-sown { display: none; }
+.sgd-scene[data-season="winter"] .sgd-season--winter, .sgd-scene[data-season="spring"] .sgd-season--spring,
+.sgd-scene[data-season="summer"] .sgd-season--summer, .sgd-scene[data-season="autumn"] .sgd-season--autumn { display: inline; }
+.sgd-stage[data-step="1"] .sgd-robin--wall, .sgd-stage[data-step="2"] .sgd-robin--wall,
+.sgd-stage[data-step="2"] .sgd-door--shut, .sgd-stage[data-step="2"] .sgd-curtain { display: none; }
+.sgd-stage[data-step="1"] .sgd-robin--earth, .sgd-stage[data-step="1"] .sgd-keylying,
+.sgd-stage[data-step="2"] .sgd-door--open, .sgd-stage[data-step="2"] .sgd-robin--door, .sgd-sown.is-up { display: inline; }
+.sgd-press { margin: 14px 0 0; }
+.sgd-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.sgd-label { margin: 0 0 4px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--sgd-ink-2); }
+.sgd-btn { font: inherit; font-size: 17px; color: var(--sgd-ink); background: var(--sgd-brick-2); border: 1px solid var(--sgd-key); border-radius: 3px; padding: 8px 14px; cursor: pointer; }
+.sgd-btn[aria-pressed="true"] { color: var(--sgd-key); border-width: 2px; padding: 7px 13px; }
+.sgd-said { min-height: 1.6em; margin: 6px 0 0; color: var(--sgd-ink-2); font-style: italic; }
+.sgd-dialbox { margin: 30px 0; }
+.sgd-part { position: relative; margin: 34px 0; padding: 28px 30px 26px 44px; background: var(--sgd-door); color: var(--sgd-door-ink); border: 2px solid var(--sgd-earth); border-radius: 4px; }
+.sgd-part::before, .sgd-part::after { content: ""; position: absolute; left: -2px; width: 30px; height: 12px; background: var(--sgd-earth); border-radius: 0 6px 6px 0; }
+.sgd-part::before { top: 26px; } .sgd-part::after { bottom: 26px; }
+.sgd h2 { margin: 0 0 14px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.12; color: var(--sgd-door-ink); }
+.sgd-part > p { max-width: 64ch; }
+.sgd-part a { color: var(--sgd-rust); }
+.sgd-part :focus-visible { outline-color: var(--sgd-rust); }
+.sgd-quote { margin: 18px 0; padding: 2px 0 2px 18px; border-left: 4px solid var(--sgd-ivy); max-width: 62ch; }
+.sgd-quote blockquote { margin: 0; font-style: italic; font-size: 20px; line-height: 1.55; color: var(--sgd-door-ink); }
+.sgd-quote blockquote p { margin: 0 0 10px; }
+.sgd-quote figcaption, .sgd-credit { font-size: 14.5px; line-height: 1.4; color: var(--sgd-door-ink-2); }
+.sgd-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 20px 0 0; align-items: start; }
+.sgd-pic { margin: 0; } .sgd-pic--big { grid-column: 1 / -1; } .sgd-pic--tall { max-width: 420px; }
+.sgd-img { display: block; width: 100%; height: auto; border: 1px solid var(--sgd-earth); border-radius: 2px; }
+.sgd-credit { margin: 6px 0 0; }
+.sgd-notes { border-style: dashed; }
+.sgd-facts { margin: 0; padding-left: 1.1em; } .sgd-facts li { margin: 0 0 10px; }
+
+/* §155 ── SUBROOM: A Midsummer Night's Dream (behind the Faery Yurt, through the honeysuckle)
+   Helen Edgar's ask, 2026-12-11: Titania's bower and the faery court in a moonlit wood, with
+   Shakespeare's own lines. Written by tools/make-yurt-portals.py out of
+   data/a-midsummer-nights-dream.json; midsummer.js answers the buttons and keeps nothing.
+
+   THE WORLD IS THE SHORTEST NIGHT OF THE YEAR, WHICH NEVER GETS QUITE DARK. Deep indigo overhead, and
+   along the foot of the sky the glow the sun left behind and will come back to: at midsummer the dusk
+   and the dawn nearly meet. No lamp, no flame, no full moon (the play begins four days before a new
+   one, and the drawing has the thinnest crescent). What lights the bank is that afterglow, the flowers'
+   own colours, and the glow-worms, which are unlit until somebody asks.
+
+   What it must not become: SITHEN is the other faerie night, grey-violet under a full moon from
+   straight overhead, with no green in it and nothing to go into; this is warm, flowering, and under
+   leaves. THE JUNGLE ROOM is night under a roof of leaves with light falling in patches; here the light
+   is low and level, from the horizon. GLOW WILD HOLLOW's lights are all alive too, and it is a cold
+   wet hollow with no sky; this has the whole sky. THE ROAD TO RIVENDELL next door is blue-green dusk lit
+   by white water. If this sky ever goes black, or a lantern is hung in the bower, it is this room that
+   moves.
+
+   At MAX GLITTER the stars twinkle and lit glow-worms breathe, by a slow change of opacity. Nothing else
+   moves at any setting. */
+body.room-midsummer { background: var(--mnd-night); color: var(--mnd-ink); font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.6; }
+body.room-midsummer::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--mnd-afterglow)); opacity: .28; }
+.mnd { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-midsummer a { color: var(--mnd-glow); }
+.room-midsummer :focus-visible { outline: 3px solid var(--mnd-glow); outline-offset: 3px; }
+.mnd-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 17px; }
+.mnd-top__note, .mnd-eyebrow { margin: 0; color: var(--mnd-ink-2); font-style: italic; }
+.mnd-head { margin: 34px 0 10px; text-align: center; }
+.mnd h1 { margin: 6px 0 12px; font-family: 'Macondo', 'EB Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 7.4vw, 78px); line-height: 1.06; color: var(--mnd-moon); }
+.mnd-lede { max-width: 60ch; margin: 0 auto 22px; font-size: 22px; }
+.mnd-stage { border: 1px solid var(--mnd-thyme); border-radius: 200px 200px 10px 10px / 120px 120px 10px 10px; overflow: hidden; background: var(--mnd-deep); }
+.mnd-scene { display: block; width: 100%; height: auto; }
+.mnd-stage[data-worms="lit"] .mnd-worm { opacity: 1; }
+.mnd-stage[data-worms="lit"] .mnd-worm__halo { opacity: .2; }
+.mnd-press { margin: 14px 0 0; }
+.mnd-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.mnd-btn { font: inherit; font-size: 18px; color: var(--mnd-ink); background: var(--mnd-bower); border: 1px solid var(--mnd-thyme); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.mnd-btn[aria-pressed="true"] { color: var(--mnd-glow); border-color: var(--mnd-glow); }
+.mnd-said { min-height: 1.6em; margin: 6px 0 0; color: var(--mnd-ink-2); font-style: italic; }
+.mnd-dialbox { margin: 30px 0; }
+.mnd-part { margin: 36px 0; padding: 30px 30px 26px; background: var(--mnd-bower); border: 1px solid var(--mnd-thyme); border-radius: 36px 36px 8px 8px; }
+.mnd h2 { margin: 0 0 14px; font-family: 'Macondo', 'EB Garamond', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.14; color: var(--mnd-moon); }
+.mnd-part > p { max-width: 64ch; }
+.mnd-quote { margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--mnd-thyme); max-width: 62ch; }
+.mnd-quote blockquote { margin: 0; font-style: italic; font-size: 22px; line-height: 1.5; color: var(--mnd-moon); }
+.mnd-quote blockquote p { margin: 0 0 10px; }
+.mnd-quote figcaption, .mnd-credit { font-size: 15.5px; line-height: 1.4; color: var(--mnd-ink-2); }
+.mnd-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 20px 0 0; align-items: start; }
+.mnd-pic { margin: 0; } .mnd-pic--big { grid-column: 1 / -1; } .mnd-pic--tall { max-width: 420px; }
+.mnd-img { display: block; width: 100%; height: auto; border: 1px solid var(--mnd-thyme); border-radius: 6px; }
+.mnd-credit { margin: 6px 0 0; }
+.mnd-notes { border-style: dashed; }
+.mnd-facts { margin: 0; padding-left: 1.1em; } .mnd-facts li { margin: 0 0 10px; }
+html[data-intensity="max"] .mnd-star { animation: mnd-twinkle 6s ease-in-out infinite; }
+html[data-intensity="max"] .mnd-stage[data-worms="lit"] .mnd-worm { animation: mnd-breathe 5s ease-in-out infinite; }
+@keyframes mnd-twinkle { 50% { opacity: .3; } }
+@keyframes mnd-breathe { 50% { opacity: .45; } }
+
+/* §156 ── SUBROOM: Avalon (behind the Faery Yurt, down to the boat)
+   Helen Edgar's ask, 2026-12-11: a boat across a misty lake to the isle of apples, with the Arthur
+   legends told as stories, in Malory's and Tennyson's words. Written by tools/make-yurt-portals.py out
+   of data/avalon.json; avalon.js answers the buttons and keeps nothing.
+
+   THE WORLD IS STILL WATER AT DAWN, AND EVERYTHING IN IT STANDS ON ITS OWN REFLECTION. Pearl mist, the
+   sun just up behind the isle, and the lake so flat that the isle is there twice. So every card on the
+   page stands on a waterline, with a pale band of itself under it, and dark words stand on the pale
+   card as on a sheet of mist. It is the yurt's one pale room besides the looking-glass, and its pale is
+   warm pearl and water-blue where that one is silver.
+
+   What it must not become: THE 404 is the other fog, lit from every side with nothing in it and no
+   distance but paleness; here there is a sun, a horizon and an isle to go to. THE MUD ROOM's Slake is
+   the other still water, an overcast estuary of olive mud; this is a lake at sunrise, in pearl, rose and
+   apple red. LOOKING-GLASS HOUSE is the other mirror, upright and silver, giving the yurt back; this one
+   lies flat and gives back the sky. STAY FROSTY's reflections are points in the dark. If a card here
+   ever loses its waterline, or the mist warms to gold all over, it is this room that moves.
+
+   Nothing in it moves at any setting: the boat's four places and the arm in the lake are each a press,
+   shown at once. */
+body.room-avalon { background: var(--avl-mist); color: var(--avl-ink); font-family: 'Cardo', Georgia, serif; font-size: 19px; line-height: 1.65; }
+.avl { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-avalon a { color: var(--avl-apple); }
+.room-avalon :focus-visible { outline: 3px solid var(--avl-apple); outline-offset: 3px; }
+.avl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16px; }
+.avl-top__note, .avl-eyebrow { margin: 0; color: var(--avl-ink-2); letter-spacing: .14em; text-transform: uppercase; font-size: 13.5px; }
+.avl-head { margin: 34px 0 10px; }
+.avl h1 { margin: 6px 0 12px; font-family: 'Marcellus SC', 'Cardo', Georgia, serif; font-weight: 400; font-size: clamp(52px, 10vw, 104px); line-height: 1; letter-spacing: .04em; color: var(--avl-ink); }
+.avl-lede { max-width: 62ch; margin: 0 0 22px; font-size: 21px; }
+.avl-stage { border: 1px solid var(--avl-deep); border-radius: 3px; overflow: hidden; background: var(--avl-isle); }
+.avl-scene { display: block; width: 100%; height: auto; }
+.avl-barge, .avl-arm { display: none; }
+.avl-stage:not([data-row]) .avl-barge--0, .avl-stage[data-row="0"] .avl-barge--0, .avl-stage[data-row="1"] .avl-barge--1,
+.avl-stage[data-row="2"] .avl-barge--2, .avl-stage[data-row="3"] .avl-barge--3, .avl-stage[data-sword="given"] .avl-arm { display: inline; }
+.avl-press { margin: 14px 0 0; }
+.avl-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.avl-btn { font: inherit; font-size: 17px; color: var(--avl-ink); background: var(--avl-isle); border: 1px solid var(--avl-ink); border-radius: 2px; padding: 8px 16px; cursor: pointer; }
+.avl-btn[aria-pressed="true"] { color: var(--avl-apple); border-color: var(--avl-apple); }
+.avl-said { min-height: 1.6em; margin: 6px 0 0; color: var(--avl-ink-2); font-style: italic; }
+.avl-dialbox { margin: 30px 0; }
+.avl-part { position: relative; margin: 34px 0 52px; padding: 28px 30px 26px; background: var(--avl-isle); border-bottom: 3px solid var(--avl-deep); }
+.avl-part::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 3px); height: 18px; background: linear-gradient(180deg, var(--avl-isle), transparent); opacity: .8; pointer-events: none; }
+.avl h2 { margin: 0 0 14px; font-family: 'Marcellus SC', 'Cardo', Georgia, serif; font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.16; letter-spacing: .03em; color: var(--avl-ink); }
+.avl-part > p { max-width: 64ch; }
+.avl-quote { margin: 18px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--avl-apple); max-width: 62ch; }
+.avl-quote blockquote { margin: 0; font-style: italic; font-size: 20px; line-height: 1.55; color: var(--avl-ink); }
+.avl-quote blockquote p { margin: 0 0 10px; }
+.avl-quote figcaption, .avl-credit { font-size: 14.5px; line-height: 1.4; color: var(--avl-ink-2); }
+.avl-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 20px 0 0; align-items: start; }
+.avl-pic { margin: 0; } .avl-pic--big { grid-column: 1 / -1; } .avl-pic--tall { max-width: 420px; }
+.avl-img { display: block; width: 100%; height: auto; border: 1px solid var(--avl-deep); }
+.avl-credit { margin: 6px 0 0; }
+.avl-notes { border-bottom-style: dashed; }
+.avl-facts { margin: 0; padding-left: 1.1em; } .avl-facts li { margin: 0 0 10px; }
+
+/* §157 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -35110,7 +35323,7 @@ html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §154 says every
+   shipped with no rule here at all — which on a street whose §157 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -35234,7 +35447,7 @@ html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §155 ── Print ───────────────────────────────────────────────────────────────
+/* §158 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

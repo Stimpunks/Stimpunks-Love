@@ -149,8 +149,14 @@ class Room:
             else:
                 cur.append(esc(line))
         verses.append(cur)
-        join = "<br>" if q.get("verse", True) else " "
-        body = "".join("<p>" + join.join(v) + "</p>" for v in verses if v)
+        # Verse keeps its lines; prose is a paragraph to a line. Project
+        # Gutenberg marks italics _so_, which the data keeps, so that verify()
+        # finds the line as the text has it, and the page draws as emphasis.
+        if q.get("prose"):
+            body = "".join(f"<p>{line}</p>" for v in verses for line in v)
+        else:
+            body = "".join("<p>" + "<br>".join(v) + "</p>" for v in verses if v)
+        body = re.sub(r"_([^_<>]+)_", r"<em>\1</em>", body)
         gloss = f' {esc(q["gloss"])}' if q.get("gloss") else ""
         return (f'<figure class="{self.p}quote"><blockquote>{body}</blockquote>'
                 f'<figcaption>{esc(q.get("by", ""))}, <cite>{esc(q.get("work", ""))}</cite>, {esc(q.get("year", ""))}: '

@@ -2114,6 +2114,27 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--rvd .rvd-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--rvd h1 {{ font-size: 82px; margin: 0 !important; }}
 .og--rvd .og-lede {{ font-size: 25px; line-height: 1.4; color: var(--rvd-ink); }}
+.og--sgd {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--sgd .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--sgd .sgd-stage {{ flex: 0 0 auto; width: 540px; margin: 0; }}
+.og--sgd .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--sgd .sgd-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--sgd h1 {{ font-size: 74px; margin: 0 !important; }}
+.og--sgd .og-lede {{ font-size: 22px; line-height: 1.4; color: var(--sgd-ink); }}
+.og--mnd {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--mnd .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--mnd .mnd-stage {{ flex: 0 0 auto; width: 540px; margin: 0; }}
+.og--mnd .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--mnd .mnd-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--mnd h1 {{ font-size: 64px; margin: 0 !important; }}
+.og--mnd .og-lede {{ font-size: 24px; line-height: 1.4; color: var(--mnd-ink); }}
+.og--avl {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--avl .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--avl .avl-stage {{ flex: 0 0 auto; width: 540px; margin: 0; }}
+.og--avl .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--avl .avl-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--avl h1 {{ font-size: 104px; margin: 0 !important; }}
+.og--avl .og-lede {{ font-size: 24px; line-height: 1.4; color: var(--avl-ink); }}
 .og--pod .og-lede {{ font-size: 24px; color: var(--ppd-ink-2); }}
 .og--yurt .og-lede {{ font-family: 'Crimson Pro', serif; color: #C2AC91; max-width: 1000px; }}
 .og--yurt .og-foot {{ font-family: 'Caveat', cursive; color: #A4907B;
@@ -3223,6 +3244,62 @@ def card_hollow(p):
         f"the water. Beside it, small pale capitals reading behind the faery yurt, down "
         f"and into the rhizome, then \u201c{p['h1text']}\u201d in large pale "
         f"italic serif. Under that: {p['desc_plain']}",
+    )
+
+
+def card_sgd(p):
+    return (
+        "",
+        f'<div class="sgd og og--sgd" data-fit="card">'
+        f'<div class="og-head">{p["sgdstage"]}<div class="og-words">'
+        f'<p class="sgd-eyebrow">off the faery yurt &middot; through the door in the ivy</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card the dark red of old brick. On the left, a drawing of a high brick wall hung with ivy, "
+        f"and in it an arched door of faded green planks with long iron hinges and a keyhole with light "
+        f"behind it, half under a curtain of ivy. A spade stands in the earth at the foot of the wall "
+        f"with a robin on its handle. Beside it, small pale capitals reading off the faery yurt, through "
+        f"the door in the ivy, then \u201c{p['h1text']}\u201d in large cream serif. Under that: "
+        f"{p['desc_plain']}",
+    )
+
+
+def card_mnd(p):
+    return (
+        "",
+        f'<div class="mnd og og--mnd" data-fit="card">'
+        f'<div class="og-head">{p["mndstage"]}<div class="og-words">'
+        f'<p class="mnd-eyebrow">off the faery yurt &middot; through the honeysuckle</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card the deep indigo of a midsummer night. On the left, under an arch, a drawing of a bank "
+        f"in a wood: a thin new moon and stars, dark oaks, a mound of purple thyme with yellow oxlips "
+        f"and violets under an arch of honeysuckle and wild roses, and a bed of petals with nobody in "
+        f"it. Beside it, small pale italics reading off the faery yurt, through the honeysuckle, then "
+        f"\u201c{p['h1text']}\u201d in large moon-pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_avl(p):
+    return (
+        "",
+        f'<div class="avl og og--avl" data-fit="card">'
+        f'<div class="og-head">{p["avlstage"]}<div class="og-words">'
+        f'<p class="avl-eyebrow">off the faery yurt &middot; down to the boat</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card the pale pearl of mist. On the left, a drawing of a still lake at dawn: an island with "
+        f"a steep hill, a small tower on top and apple trees in blossom along its shore, the sun just up "
+        f"behind it and the whole island upside down in the water, bands of mist, and a dark boat with a "
+        f"lantern waiting in the reeds. Beside it, small dark capitals reading off the faery yurt, down "
+        f"to the boat, then \u201c{p['h1text']}\u201d in large dark capitals. Under that: "
+        f"{p['desc_plain']}",
     )
 
 
@@ -6797,6 +6874,9 @@ CARDS = {
     "room-pod":     card_pod,
     "room-looking-glass": card_lgh,
     "room-rivendell": card_rvd,
+    "room-secret-garden": card_sgd,
+    "room-midsummer": card_mnd,
+    "room-avalon": card_avl,
     "hermitage":    card_herm,
     "club":         card_club,
     "room-latibulum": card_latibulum,
@@ -6909,6 +6989,9 @@ def main():
         ("podscene", "play-pod.html",     r'(<svg class="ppd-scene".*?</svg>)'),
         ("lghglass", "looking-glass-house.html", r'(<svg class="lgh-glass".*?</svg>)'),
         ("rvdvale", "the-road-to-rivendell.html", r'(<svg class="rvd-vale".*?</svg>)'),
+        ("sgdstage", "the-secret-garden.html", r'(<div class="sgd-stage".*?</svg>\s*</div>)'),
+        ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
+        ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),
         ("cabin",    "solarpunk-hermitage.html", r'(<div class="cabin".*?</svg>\s*</div>)'),
         ("esmx",     "quill-drift.html",  r'(<svg class="sprite".*?</svg>)'),

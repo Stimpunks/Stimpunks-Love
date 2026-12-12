@@ -187,6 +187,21 @@
    "room": "The Road to Rivendell"
   },
   {
+   "id": "sgd-key",
+   "title": "A second key",
+   "room": "The Secret Garden"
+  },
+  {
+   "id": "mnd-acorn",
+   "title": "An acorn cup",
+   "room": "A Midsummer Night’s Dream"
+  },
+  {
+   "id": "avl-apple",
+   "title": "A windfall",
+   "room": "Avalon"
+  },
+  {
    "id": "meadow-firefly",
    "title": "The book this room lends",
    "room": "Swaying Sweetgrass"

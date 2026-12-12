@@ -1164,6 +1164,32 @@ LGH_GLASS, LGH_PANE, LGH_CARD, LGH_INK, LGH_INK2, LGH_LINK, LGH_RED = "#E4EAE6",
 RVD_DUSK, RVD_SLATE, RVD_INK, RVD_INK2, RVD_FALL, RVD_STAR, RVD_PAGE, RVD_PEN = "#10262E", "#183640", "#DFE9E2", "#A9C1BD", "#E6F4F3", "#F2DC9B", "#EADFC2", "#33241A"
 RVD_RED = "#8A2A1E"
 
+# THE SECRET GARDEN (§154), A MIDSUMMER NIGHT'S DREAM (§155) and AVALON (§156): three rooms through new
+# ways out of the Faery Yurt, Helen's asks of 2026-12-11. The garden is a wall and a door: cream and old
+# brass on the brick (and on the brick's darker course, which the buttons stand on), dark ink and rust on
+# the door's faded green planks. The dream is pale words, moon and glow-worm green on the night and on a
+# bower's panel. Avalon is dark ink and apple red on the mist and on a card as pale as the isle.
+SGD_BRICK = "#5C3127"
+SGD_BRICK_2 = "#43221B"
+SGD_INK = "#F6EBDD"
+SGD_INK_2 = "#E2CDBD"
+SGD_DOOR = "#C9D4BD"
+SGD_DOOR_INK = "#1F2B1D"
+SGD_DOOR_INK_2 = "#39472F"
+SGD_KEY = "#EFC467"
+SGD_RUST = "#7A2B1B"
+MND_NIGHT = "#1B1838"
+MND_BOWER = "#2A2556"
+MND_INK = "#EDE9F7"
+MND_INK_2 = "#C3BCDF"
+MND_MOON = "#F5F0D6"
+MND_GLOW = "#C9F27C"
+AVL_MIST = "#E9E5DC"
+AVL_ISLE = "#FBF8F1"
+AVL_INK = "#232E36"
+AVL_INK_2 = "#46545D"
+AVL_APPLE = "#8E2835"
+
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
     # colour and its name is set on it in the ink picked for that fill, light
@@ -1692,6 +1718,28 @@ PAIRS = [
     (RVD_STAR,  RVD_SLATE, False, "the road to rivendell: a link on a panel, and Rivendell's own name on the map"),
     (RVD_PEN,   RVD_PAGE,  False, "the road to rivendell: the Tengwar on the leaf, each letter and what it says on the chart, and every place's name on the vellum map"),
     (RVD_RED,   RVD_PAGE,  False, "the road to rivendell: the lands' names, Rivendell's own and the compass's N, in red ink on the vellum map"),
+    (SGD_INK,   SGD_BRICK,   False, "the secret garden: body text and the room's name on the brick"),
+    (SGD_INK_2, SGD_BRICK,   False, "the secret garden: the eyebrow, the labels, what the buttons say back and the sign-off on the brick"),
+    (SGD_KEY,   SGD_BRICK,   False, "the secret garden: links on the brick, and the old key on the guild's board"),
+    (SGD_INK,   SGD_BRICK_2, False, "the secret garden: a button's words, on the brick's darker course"),
+    (SGD_KEY,   SGD_BRICK_2, False, "the secret garden: a pressed season's name on its button"),
+    (SGD_DOOR_INK,   SGD_DOOR, False, "the secret garden: every heading, paragraph and quotation on the door's planks"),
+    (SGD_DOOR_INK_2, SGD_DOOR, False, "the secret garden: a quotation's source and a picture's credit on the door's planks"),
+    (SGD_RUST,  SGD_DOOR,    False, "the secret garden: a link on the door's planks"),
+    (MND_INK,   MND_NIGHT,   False, "a midsummer night's dream: body text on the night"),
+    (MND_INK_2, MND_NIGHT,   False, "a midsummer night's dream: the eyebrow, what the buttons say back and the sign-off on the night"),
+    (MND_MOON,  MND_NIGHT,   False, "a midsummer night's dream: the room's name on the night"),
+    (MND_GLOW,  MND_NIGHT,   False, "a midsummer night's dream: links on the night, and the acorn cup on the guild's board"),
+    (MND_INK,   MND_BOWER,   False, "a midsummer night's dream: paragraphs and a button's words on a bower's panel"),
+    (MND_INK_2, MND_BOWER,   False, "a midsummer night's dream: a quotation's source and a picture's credit on a panel"),
+    (MND_MOON,  MND_BOWER,   False, "a midsummer night's dream: headings and Shakespeare's lines on a panel"),
+    (MND_GLOW,  MND_BOWER,   False, "a midsummer night's dream: a link and a pressed button on a panel"),
+    (AVL_INK,   AVL_MIST,    False, "avalon: body text and the room's name on the mist"),
+    (AVL_INK_2, AVL_MIST,    False, "avalon: the eyebrow, what the buttons say back and the sign-off on the mist"),
+    (AVL_APPLE, AVL_MIST,    False, "avalon: links on the mist, and the apple on the guild's board"),
+    (AVL_INK,   AVL_ISLE,    False, "avalon: headings, paragraphs, quotations and a button's words on a card"),
+    (AVL_INK_2, AVL_ISLE,    False, "avalon: a quotation's source and a picture's credit on a card"),
+    (AVL_APPLE, AVL_ISLE,    False, "avalon: a link and a pressed button on a card"),
     # THE ARCADE (love.css §15). The first room lit by a screen.
     # Three grounds the room declares and two it composites, and every ink is
     # held against the composite as well as the flat colour, because the flat
@@ -4653,6 +4701,32 @@ VIA_COMPOSITE = {
 }
 
 ORNAMENT = {
+    "#3f5b34": "the secret garden: --sgd-ivy, the ivy over the wall and the rule beside a quotation, 1.43 on --sgd-brick and 4.95 on --sgd-door. It carries no word.",
+    "#8fb069": "the secret garden: --sgd-leaf, young leaves and the green points coming up, 4.46 on --sgd-brick and 5.79 on --sgd-brick-2. It carries no word.",
+    "#ee9aae": "the secret garden: --sgd-rose, the roses in the garden behind the door, 6.65 on --sgd-brick-2 and 1.38 on --sgd-door. It carries no word.",
+    "#f4d35e": "the secret garden: --sgd-bloom, the daffodils and the gold leaves of autumn, 9.66 on --sgd-brick-2 and 7.45 on --sgd-brick. It carries no word.",
+    "#a98be0": "the secret garden: --sgd-crocus, the crocuses, 5.03 on --sgd-brick-2 and 3.88 on --sgd-brick. It carries no word.",
+    "#c6ddea": "the secret garden: --sgd-sky, the sky over the garden through the open door, 7.76 on --sgd-brick and 10.07 on --sgd-brick-2. It carries no word.",
+    "#9a9388": "the secret garden: --sgd-stem, the stone of the arch, the sleeping rose stems, the spade and the robin's back, 3.59 on --sgd-brick and 4.65 on --sgd-brick-2. It carries no word.",
+    "#dc6a3c": "the secret garden: --sgd-robin, the robin's breast and the hips on the stems in autumn, 3.21 on --sgd-brick and 4.16 on --sgd-brick-2. It carries no word.",
+    "#2c1b15": "the secret garden: --sgd-earth, the bed at the foot of the wall, the door's iron hinges and the edge of every plank, 1.51 on --sgd-brick and 10.7 on --sgd-door. It carries no word.",
+    "#f1f0ea": "the secret garden: --sgd-snow, snow on the garden in winter, the snowdrops and the white roses, 12.4 on --sgd-brick-2 and 9.56 on --sgd-brick. It carries no word.",
+    "#6e8f4e": "the secret garden: --sgd-lawn, the grass of the garden behind the door, 2.96 on --sgd-brick and 3.84 on --sgd-brick-2. It carries no word.",
+    "#0f0d22": "a midsummer night's dream: --mnd-deep, the top of the sky and the oaks against it, 1.12 on --mnd-night and 1.36 on --mnd-bower. It carries no word.",
+    "#b585e0": "a midsummer night's dream: --mnd-thyme, the wild thyme on the bank and the edge of every panel, 5.99 on --mnd-night and 4.94 on --mnd-bower. It carries no word.",
+    "#f2dc6b": "a midsummer night's dream: --mnd-oxlip, the oxlips, 12.33 on --mnd-night and 10.17 on --mnd-bower. It carries no word.",
+    "#8577ea": "a midsummer night's dream: --mnd-violet, the nodding violets and the little flower's upper petals, 4.72 on --mnd-night and 3.89 on --mnd-bower. It carries no word.",
+    "#f7ddc8": "a midsummer night's dream: --mnd-woodbine, the honeysuckle and the bed of petals, 13.07 on --mnd-night and 10.77 on --mnd-bower. It carries no word.",
+    "#f8f4ec": "a midsummer night's dream: --mnd-musk, the musk-roses, 15.51 on --mnd-night and 12.78 on --mnd-bower. It carries no word.",
+    "#f29db9": "a midsummer night's dream: --mnd-eglantine, the sweet briar, 8.34 on --mnd-night and 6.88 on --mnd-bower. It carries no word.",
+    "#3f6e52": "a midsummer night's dream: --mnd-leaf, the bank and the honeysuckle's stems and leaves, 2.89 on --mnd-night and 2.38 on --mnd-bower. It carries no word.",
+    "#b46a7c": "a midsummer night's dream: --mnd-afterglow, the light low in the sky that the sun left behind, 4.29 on --mnd-night and 3.53 on --mnd-bower. It carries no word.",
+    "#c39a3e": "avalon: --avl-gold, the sun behind the isle, its road on the water and the lantern in the boat, 2.09 on --avl-mist and 2.47 on --avl-isle. It carries no word.",
+    "#afc2c8": "avalon: --avl-water, the lake, the far shores and the top of the sky, 1.47 on --avl-mist and 1.74 on --avl-isle. It carries no word.",
+    "#577480": "avalon: --avl-deep, the isle against the sun, its tower, and the waterline under every card, 3.96 on --avl-mist and 4.7 on --avl-isle. It carries no word.",
+    "#56733f": "avalon: --avl-leaf, the reeds and the apple trees' leaves, 4.26 on --avl-mist and 5.05 on --avl-isle. It carries no word.",
+    "#f2c4cf": "avalon: --avl-blossom, the apple blossom, 1.23 on --avl-mist and 1.46 on --avl-isle. It carries no word.",
+    "#1e252b": "avalon: --avl-barge, the boat and the heads of the reed-mace, 12.33 on --avl-mist and 14.61 on --avl-isle. It carries no word.",
     "#e89ab0": "the faery yurt: the rose wash in the fog behind the looking-glass, 1.82 on the meadow it lies "
                "over. It carries no word: nothing in that fog is one.",
     "#f2b98a": "the faery yurt: the peach wash in the fog behind the looking-glass, 1.46 on the meadow. It "

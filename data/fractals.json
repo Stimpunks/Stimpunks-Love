@@ -2501,6 +2501,48 @@
         "--rvd-pine"
       ]
     },
+    "the-secret-garden.html": {
+      "kind": "julia",
+      "c": [-0.391, 0.587],
+      "orbit": 0.013,
+      "spin": 0.12,
+      "ground": "--sgd-brick-2",
+      "inks": [
+        "--sgd-ivy",
+        "--sgd-leaf",
+        "--sgd-rose",
+        "--sgd-bloom",
+        "--sgd-door"
+      ]
+    },
+    "a-midsummer-nights-dream.html": {
+      "kind": "julia",
+      "c": [-0.79, 0.15],
+      "orbit": 0.016,
+      "spin": 0.14,
+      "ground": "--mnd-deep",
+      "inks": [
+        "--mnd-bower",
+        "--mnd-thyme",
+        "--mnd-violet",
+        "--mnd-glow",
+        "--mnd-moon"
+      ]
+    },
+    "avalon.html": {
+      "kind": "julia",
+      "c": [-0.1, 0.651],
+      "orbit": 0.011,
+      "spin": 0.1,
+      "ground": "--avl-mist",
+      "inks": [
+        "--avl-water",
+        "--avl-deep",
+        "--avl-blossom",
+        "--avl-gold",
+        "--avl-isle"
+      ]
+    },
     "faery-reading-room.html": {
       "kind": "orbit",
       "trap": "ring",

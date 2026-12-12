@@ -1,0 +1,491 @@
+{
+  "_what": "Avalon, a room down to the boat behind the Faery Yurt: Helen Edgar's ask, 2026-12-11 ('a boat across a misty lake to the isle of apples, with the Arthur legends told as stories', off a list of what her yurt could still have, and 'make all magical and also use real images, art, quotes'). tools/make-yurt-portals.py writes the page from this file. The words are the yurt's and Helen's to change.",
+  "_pictures": "Every photograph is a real one and every painting a real painting, never a picture made by AI; each says in `real` how that is known. Gathered from Wikimedia Commons on 2026-12-11 with Helen's yes, each read off the Commons API, scaled to 1280 pixels wide and saved with no camera data.",
+  "_quotes": "Every line was copied out of a Project Gutenberg text (Tennyson's Idylls of the King and his early poems; Malory's Le Morte d'Arthur in Caxton's text) and checked against it by script on 2026-12-11; --verify on the tool does it again. Malory's spelling is his own.",
+  "plain": "Avalon",
+  "author": "Sir Thomas Malory",
+  "eyebrow": "off the Faery Yurt · down to the boat",
+  "note": "the isle of apples · across the water, in the mist",
+  "back": "back up the bank to the yurt",
+  "lede": "A lake so still at dawn that the island in it is there twice. The old stories say a wounded king was rowed across this water to the isle of apples, and that he is there yet. Here are the stories, in Sir Thomas Malory’s words and Tennyson’s, with real photographs of the places people have said it was, and the old paintings.",
+  "scene_says": "A drawing of a still lake at dawn in pearl mist. In the middle distance is an island: a steep hill with a small tower on top and apple trees in pink and white blossom along its shore, with the sun just up behind it, and the whole island upside down in the water under it. Mist lies on the lake in long bands. A dark boat with a lantern on a pole waits in the reeds at the near shore. When the sword is given back, an arm in a white sleeve holds it up out of the water.",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves at any setting: the boat and the arm in the lake each change at a press.",
+  "press": {
+    "says": {
+      "row1": "You push off from the reeds. The water is so still that the boat seems to hang between two skies.",
+      "row2": "Further out, the mist closes in behind and the shore is gone. Ahead, the hill is a shape and nothing more.",
+      "row3": "The boat grounds on the isle. There are apple trees along the shore, and the blossom is coming down on the water like snow that has changed its mind.",
+      "back": "You row back the way you came, and the isle goes into the mist behind you.",
+      "sword-on": "The sword turns over once in the air. An arm in a white sleeve comes up out of the lake, catches it by the hilt, shakes it three times, and draws it under.",
+      "sword-off": "The water is flat again, as if nothing had happened."
+    }
+  },
+  "parts": [
+    {
+      "id": "the-island-valley",
+      "title": "The island-valley",
+      "words": [
+        "At the end of the stories King Arthur is wounded in his last battle, and a barge comes for him. From it he tells Sir Bedivere, the last of his knights, where he is going. This is Tennyson’s telling, of 1842."
+      ],
+      "quote": "avilion",
+      "pictures": [
+        "tor-misty",
+        "tor-fog",
+        "boat-b"
+      ]
+    },
+    {
+      "id": "the-isle-of-apples",
+      "title": "The isle of apples",
+      "words": [
+        "Avalon was first written down by Geoffrey of Monmouth in about 1136, and its name is thought to come from an old Welsh word for an apple tree. So the isle is an orchard, and the blossom is the point of it."
+      ],
+      "pictures": [
+        "orchard-b",
+        "orchard-c",
+        "apples-b"
+      ]
+    },
+    {
+      "id": "the-sword-in-the-stone",
+      "title": "The sword in the stone",
+      "words": [
+        "It begins with a sword too. In Malory, a great stone appears in a churchyard in London with an anvil on it and a sword through the anvil, and gold letters round it:"
+      ],
+      "quote": "malory-sword"
+    },
+    {
+      "id": "the-sword-given-back",
+      "title": "The sword given back",
+      "words": [
+        "The king’s other sword, Excalibur, came out of a lake, held up by an arm in the water, and at the end it has to go back. Bedivere cannot bear to throw it away, and twice he hides it and lies. The third time he does as he was asked. Malory first, and then Tennyson:"
+      ],
+      "quotes": [
+        "malory-hand",
+        "samite"
+      ],
+      "after": "You can give it back yourself, under the picture at the top of this page.",
+      "pictures": [
+        "wyeth",
+        "beardsley-lady",
+        "dozmary",
+        "beardsley-bed",
+        "crane"
+      ]
+    },
+    {
+      "id": "the-barge",
+      "title": "The barge",
+      "words": [
+        "Then the boat comes."
+      ],
+      "quotes": [
+        "barge",
+        "malory-avilion"
+      ],
+      "pictures": [
+        "burne-jones",
+        "archer"
+      ]
+    },
+    {
+      "id": "the-lady-of-shalott",
+      "title": "The Lady of Shalott",
+      "words": [
+        "Tennyson put another island in the same river country: Shalott, upstream of Camelot, where a lady weaves what she sees in a mirror and may not look out of the window."
+      ],
+      "quotes": [
+        "shalott-river",
+        "shalott-mirror"
+      ],
+      "pictures": [
+        "waterhouse"
+      ]
+    },
+    {
+      "id": "not-dead",
+      "title": "Some men say",
+      "words": [
+        "Malory will not say that the king died. He says what people said, and gives the words cut on the tomb: here lies Arthur, the once and future king."
+      ],
+      "quotes": [
+        "malory-not-dead",
+        "old-order"
+      ],
+      "pictures": [
+        "tor-early"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What this room will not pretend",
+    "words": [
+      "These are stories. Nobody knows that there was ever an Arthur, or where Avalon was if it was anywhere. Glastonbury is one of the places people have said, since the monks there announced in 1191 that they had found his grave, not long after their abbey had burned down. The room shows it because it is beautiful in the mist.",
+      "In the stories Avalon is where a wounded king is taken to be healed. That is the story’s word. The room makes no promise of the kind, and nothing in it is said to heal anybody.",
+      "Nobody is drawn in the picture at the top but one arm in a sleeve. The king, the queens and the knights are in the old paintings, which are their painters’ ideas of them."
+    ]
+  },
+  "facts_title": "A few true things",
+  "facts": [
+    {
+      "says": "Avalon first appears in writing in Geoffrey of Monmouth’s History of the Kings of Britain, in about 1136, as the place where Arthur’s sword was made and where he was taken to be healed.",
+      "source": "https://en.wikipedia.org/wiki/Avalon",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "In his later Life of Merlin, about 1150, Geoffrey called it Insula Pomorum, which Wikipedia translates as the Isle of Fruit Trees (it is often put into English as the Isle of Apples).",
+      "source": "https://en.wikipedia.org/wiki/Avalon",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "The name is generally thought to come from the Welsh word afallen, an apple tree or fruit tree.",
+      "source": "https://en.wikipedia.org/wiki/Avalon",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "In 1191 the monks of Glastonbury Abbey said they had found the tomb of King Arthur and Queen Guinevere in their cemetery.",
+      "source": "https://en.wikipedia.org/wiki/Glastonbury_Abbey",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Historians today generally do not believe the find was real: the abbey had burned in 1184 and needed money.",
+      "source": "https://en.wikipedia.org/wiki/Glastonbury_Abbey",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Glastonbury Tor is not an island now, but in the 12th century it was surrounded by marsh, before the fens of the Somerset Levels were drained.",
+      "source": "https://en.wikipedia.org/wiki/Avalon",
+      "source_name": "Wikipedia"
+    },
+    {
+      "says": "Dozmary Pool on Bodmin Moor is one of the places said to be where Sir Bedivere gave Excalibur back to the water.",
+      "source": "https://en.wikipedia.org/wiki/Dozmary_Pool",
+      "source_name": "Wikipedia"
+    }
+  ],
+  "credits": "The stories of Arthur are nobody’s and everybody’s. The words here are Sir Thomas Malory’s, from Le Morte d’Arthur, printed by William Caxton in 1485, and Alfred, Lord Tennyson’s, from The Passing of Arthur and The Lady of Shalott; all are out of copyright everywhere. The room and its words are Helen Edgar’s, in her yurt.",
+  "yurt": {
+    "id": "avalon",
+    "label": "Down to the boat for Avalon",
+    "words": "The stream behind the yurt runs out into a lake I have never found the other side of. There is a boat tied up in the reeds with a lantern in it, and on misty mornings you can just see where it goes.",
+    "go": "Take the boat to Avalon"
+  },
+  "quotes": {
+    "old-order": {
+      "lines": [
+        "The old order changeth, yielding place to new,",
+        "And God fulfils himself in many ways,",
+        "Lest one good custom should corrupt the world."
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "Idylls of the King: The Passing of Arthur",
+      "year": "1869 (grown from his Morte d’Arthur of 1842)",
+      "source": "https://www.gutenberg.org/ebooks/610",
+      "text": "https://www.gutenberg.org/cache/epub/610/pg610.txt",
+      "source_name": "Project Gutenberg’s text of Idylls of the King",
+      "where": "The Passing of Arthur; King Arthur, from the barge, to Sir Bedivere"
+    },
+    "avilion": {
+      "lines": [
+        "But now farewell. I am going a long way",
+        "With these thou seest—if indeed I go",
+        "(For all my mind is clouded with a doubt)—",
+        "To the island-valley of Avilion;",
+        "Where falls not hail, or rain, or any snow,",
+        "Nor ever wind blows loudly; but it lies",
+        "Deep-meadowed, happy, fair with orchard lawns",
+        "And bowery hollows crowned with summer sea,",
+        "Where I will heal me of my grievous wound."
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "Idylls of the King: The Passing of Arthur",
+      "year": "1869 (grown from his Morte d’Arthur of 1842)",
+      "source": "https://www.gutenberg.org/ebooks/610",
+      "text": "https://www.gutenberg.org/cache/epub/610/pg610.txt",
+      "source_name": "Project Gutenberg’s text of Idylls of the King",
+      "where": "The Passing of Arthur; King Arthur’s last words to Sir Bedivere",
+      "note": "Gutenberg’s text prints “Deep-meadowed” and “crowned” in full, not “meadow’d” and “crown’d”."
+    },
+    "samite": {
+      "lines": [
+        "So flashed and fell the brand Excalibur:",
+        "But ere he dipt the surface, rose an arm",
+        "Clothed in white samite, mystic, wonderful,",
+        "And caught him by the hilt, and brandished him",
+        "Three times, and drew him under in the mere."
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "Idylls of the King: The Passing of Arthur",
+      "year": "1869 (grown from his Morte d’Arthur of 1842)",
+      "source": "https://www.gutenberg.org/ebooks/610",
+      "text": "https://www.gutenberg.org/cache/epub/610/pg610.txt",
+      "source_name": "Project Gutenberg’s text of Idylls of the King",
+      "where": "The Passing of Arthur; the narrator, as Sir Bedivere throws Excalibur into the mere"
+    },
+    "barge": {
+      "lines": [
+        "Then saw they how there hove a dusky barge,",
+        "Dark as a funeral scarf from stem to stern,",
+        "Beneath them; and descending they were ware",
+        "That all the decks were dense with stately forms,",
+        "Black-stoled, black-hooded, like a dream—by these",
+        "Three Queens with crowns of gold"
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "Idylls of the King: The Passing of Arthur",
+      "year": "1869 (grown from his Morte d’Arthur of 1842)",
+      "source": "https://www.gutenberg.org/ebooks/610",
+      "text": "https://www.gutenberg.org/cache/epub/610/pg610.txt",
+      "source_name": "Project Gutenberg’s text of Idylls of the King",
+      "where": "The Passing of Arthur; the narrator, as the barge comes for the King",
+      "note": "The last line is cut at its colon; Tennyson’s line goes on “: and from them rose”. Drop the last two lines for a shorter passage."
+    },
+    "shalott-river": {
+      "lines": [
+        "On either side the river lie",
+        "Long fields of barley and of rye,",
+        "That clothe the wold and meet the sky;",
+        "And thro’ the field the road runs by",
+        "To many-tower’d Camelot;",
+        "And up and down the people go,",
+        "Gazing where the lilies blow",
+        "Round an island there below,",
+        "The island of Shalott."
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "The Lady of Shalott",
+      "year": "1832, in the text Tennyson revised for 1842",
+      "source": "https://www.gutenberg.org/ebooks/8601",
+      "text": "https://www.gutenberg.org/cache/epub/8601/pg8601.txt",
+      "source_name": "Project Gutenberg’s text of The Early Poems of Alfred Lord Tennyson, edited by John Churton Collins",
+      "where": "Part I, the first stanza"
+    },
+    "shalott-mirror": {
+      "lines": [
+        "Out flew the web and floated wide;",
+        "The mirror crack’d from side to side;",
+        "“The curse is come upon me,” cried",
+        "The Lady of Shalott."
+      ],
+      "by": "Alfred, Lord Tennyson",
+      "work": "The Lady of Shalott",
+      "year": "1832, in the text Tennyson revised for 1842",
+      "source": "https://www.gutenberg.org/ebooks/8601",
+      "text": "https://www.gutenberg.org/cache/epub/8601/pg8601.txt",
+      "source_name": "Project Gutenberg’s text of The Early Poems of Alfred Lord Tennyson, edited by John Churton Collins",
+      "where": "Part III, the end of the last stanza",
+      "note": "The four lines that close the stanza; the five before them are left off because Gutenberg’s text has an editor’s footnote number inside one of them."
+    },
+    "malory-sword": {
+      "lines": [
+        "Whoso pulleth out this sword of this stone and anvil, is rightwise king born of all England."
+      ],
+      "by": "Sir Thomas Malory",
+      "work": "Le Morte d’Arthur",
+      "year": "written 1469 to 1470, printed by William Caxton in 1485",
+      "source": "https://www.gutenberg.org/ebooks/1251",
+      "text": "https://www.gutenberg.org/cache/epub/1251/pg1251.txt",
+      "source_name": "Project Gutenberg’s text of Le Morte d’Arthur, volume 1 (Caxton’s text in modern spelling, edited by A. W. Pollard)",
+      "where": "Book I, chapter V; the letters written in gold about the sword in the stone",
+      "prose": true
+    },
+    "malory-hand": {
+      "lines": [
+        "Then Sir Bedivere departed, and went to the sword, and lightly took it up, and went to the water side; and there he bound the girdle about the hilts, and then he threw the sword as far into the water as he might; and there came an arm and an hand above the water and met it, and caught it, and so shook it thrice and brandished, and then vanished away the hand with the sword in the water."
+      ],
+      "by": "Sir Thomas Malory",
+      "work": "Le Morte d’Arthur",
+      "year": "written 1469 to 1470, printed by William Caxton in 1485",
+      "source": "https://www.gutenberg.org/ebooks/1252",
+      "text": "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+      "source_name": "Project Gutenberg’s text of Le Morte d’Arthur, volume 2 (Caxton’s text in modern spelling, edited by A. W. Pollard)",
+      "where": "Book XXI, chapter V; the narrator, as Sir Bedivere throws Excalibur into the water",
+      "prose": true
+    },
+    "malory-avilion": {
+      "lines": [
+        "Comfort thyself, said the king, and do as well as thou mayst, for in me is no trust for to trust in; for I will into the vale of Avilion to heal me of my grievous wound: and if thou hear never more of me, pray for my soul."
+      ],
+      "by": "Sir Thomas Malory",
+      "work": "Le Morte d’Arthur",
+      "year": "written 1469 to 1470, printed by William Caxton in 1485",
+      "source": "https://www.gutenberg.org/ebooks/1252",
+      "text": "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+      "source_name": "Project Gutenberg’s text of Le Morte d’Arthur, volume 2 (Caxton’s text in modern spelling, edited by A. W. Pollard)",
+      "where": "Book XXI, chapter V; King Arthur, from the barge, to Sir Bedivere",
+      "prose": true
+    },
+    "malory-not-dead": {
+      "lines": [
+        "Yet some men say in many parts of England that King Arthur is not dead, but had by the will of our Lord Jesu into another place; and men say that he shall come again, and he shall win the holy cross.",
+        "I will not say it shall be so, but rather I will say: here in this world he changed his life.",
+        "But many men say that there is written upon his tomb this verse: _Hic jacet Arthurus, Rex quondam, Rexque futurus._"
+      ],
+      "by": "Sir Thomas Malory",
+      "work": "Le Morte d’Arthur",
+      "year": "written 1469 to 1470, printed by William Caxton in 1485",
+      "source": "https://www.gutenberg.org/ebooks/1252",
+      "text": "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+      "source_name": "Project Gutenberg’s text of Le Morte d’Arthur, volume 2 (Caxton’s text in modern spelling, edited by A. W. Pollard)",
+      "where": "Book XXI, chapter VII; Malory in his own voice",
+      "note": "Gutenberg’s text sets the Latin verse in italics (marked there with underscores). It means: Here lies Arthur, king once, and king to be.",
+      "prose": true
+    }
+  },
+  "pictures": {
+    "tor-misty": {
+      "file": "avalon/tor-misty.jpg",
+      "kind": "photograph",
+      "shows": "A wide view from a hilltop at morning: the flat country below is filled with white mist like a lake, with dark hedges and a farmhouse in the foreground and the sun behind broken cloud.",
+      "by": "Andrew M",
+      "licence": "CC BY 2.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Misty_Morning_-_Flickr_-_Andrew_The_Professor.jpg",
+      "real": "Its Commons page carries the camera’s record: a ILCA-77M2, on 2017-09-16. Taken from Glastonbury Tor, looking out over the Somerset Levels.",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "tor-early": {
+      "file": "avalon/tor-early.jpg",
+      "kind": "photograph",
+      "shows": "A steep green hill with a ruined stone tower on its top, under a pale morning sky, with a path and hedges in front.",
+      "by": "Poliphilo",
+      "licence": "CC0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Glastonbury_Tor,_early_morning.jpg",
+      "real": "Its Commons page carries the camera’s record: a E4600, on 2008-01-22. Glastonbury Tor in the early morning; released into the public domain (CC0) by its photographer."
+    },
+    "tor-fog": {
+      "file": "avalon/tor-fog.jpg",
+      "kind": "photograph",
+      "shows": "The sun rising gold over a sea of fog that fills the whole low country, with dark trees and hedges in the foreground.",
+      "by": "Neil Owen",
+      "licence": "CC BY-SA 2.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Somerset_sinking_in_a_sea_of_fog_-_geograph.org.uk_-_7730456.jpg",
+      "real": "Its Commons page carries the camera’s record: a COOLPIX P7800, on 2024-03-06. Somerset under fog, from the Geograph Britain and Ireland project.",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "boat-b": {
+      "file": "avalon/boat-b.jpg",
+      "kind": "photograph",
+      "shows": "Two small wooden rowing boats lying perfectly still on a loch at sunrise, each with its reflection, with mist on the water and a wooded island behind.",
+      "by": "Ian Dick",
+      "licence": "CC BY 2.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Loch_Rusky_-_Flickr_-_Ian_D_(1).jpg",
+      "real": "Its Commons page carries the camera’s record: a X-T2, on 2018-08-25. Loch Rusky in Scotland; it came to Commons from Flickr.",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "orchard-b": {
+      "file": "avalon/orchard-b.jpg",
+      "kind": "photograph",
+      "shows": "An old apple tree white with blossom in a wild orchard, in long grass full of yellow flowers.",
+      "by": "Mars 2002",
+      "licence": "CC BY-SA 3.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Leutratal-Apfelbl%C3%BCte-0581.jpg",
+      "real": "Its Commons page carries the camera’s record: a KODAK Z612 ZOOM DIGITAL CAMERA, on 2009-04-26. In the Leutratal nature reserve near Jena, Germany.",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "orchard-c": {
+      "file": "avalon/orchard-c.jpg",
+      "kind": "photograph",
+      "shows": "Pink and white apple blossom and deep pink buds among fresh green leaves, close up.",
+      "by": "Digihum",
+      "licence": "CC0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Apple_blossom_in_the_Wincheap_orchards.jpg",
+      "real": "A photograph dated 2025-04-21 on its Commons page. In the Wincheap orchards; released into the public domain (CC0) by its photographer."
+    },
+    "apples-b": {
+      "file": "avalon/apples-b.jpg",
+      "kind": "photograph",
+      "shows": "An apple tree in an orchard, its branches hung all over with small red apples.",
+      "by": "Gerda Arendt",
+      "licence": "CC0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Ehrenbach,_tree_with_red_apples_in_orchard.jpg",
+      "real": "Its Commons page carries the camera’s record: a SM-S901B, on 2026-09-29. At Ehrenbach, Germany; released into the public domain (CC0) by its photographer."
+    },
+    "dozmary": {
+      "file": "avalon/dozmary.jpg",
+      "kind": "photograph",
+      "shows": "A grey, still pool under a grey sky on open moorland, with rough green rushes along the near bank and a low hill beyond.",
+      "by": "Eric Foster",
+      "licence": "CC BY-SA 2.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Dozmary_Pool_-_geograph.org.uk_-_2645179.jpg",
+      "real": "Its Commons page carries the camera’s record: a Photosmart M627, on 2009-07-20. Dozmary Pool on Bodmin Moor, from the Geograph Britain and Ireland project.",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "burne-jones": {
+      "file": "avalon/burne-jones.jpg",
+      "kind": "painting",
+      "shows": "A very wide oil painting of a king lying asleep on a couch under a golden canopy in a garden court, with queens in long robes sitting round him and watchers standing at each side.",
+      "by": "Edward Burne-Jones",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Burne-Jones_Last_Sleep_of_Arthur_in_Avalon_v2.jpg",
+      "real": "An oil painting by Edward Burne-Jones, worked on from 1881 until his death in 1898, now in the Museo de Arte de Ponce, Puerto Rico; Commons’ copy is scanned from a book of his work and marked public domain.",
+      "title": "The Last Sleep of Arthur in Avalon",
+      "date": "1881 to 1898"
+    },
+    "archer": {
+      "file": "avalon/archer.jpg",
+      "kind": "painting",
+      "shows": "An oil painting of a dying king lying on the grass by the sea with his head in a queen’s lap, three other women mourning round him under the trees, and a dark boat coming in over the water.",
+      "by": "James Archer",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:The_Death_of_King_Arthur_by_James_Archer_(1860).jpg",
+      "real": "An oil painting by James Archer, about 1860; Commons marks it public domain. Archer died in 1904.",
+      "title": "The Death of King Arthur",
+      "date": "about 1860"
+    },
+    "waterhouse": {
+      "file": "avalon/waterhouse.jpg",
+      "kind": "painting",
+      "shows": "An oil painting of a woman with long red hair in a white dress, sitting in a dark boat among reeds on a river and letting go of its chain, with a tapestry trailing over the side into the water and three candles in the bow.",
+      "by": "John William Waterhouse",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project.jpg",
+      "real": "An oil painting by John William Waterhouse, 1888, in Tate Britain; Commons’ copy comes from Google Arts & Culture and is marked public domain. Waterhouse died in 1917.",
+      "title": "The Lady of Shalott",
+      "date": "1888"
+    },
+    "wyeth": {
+      "file": "avalon/wyeth.jpg",
+      "kind": "painting",
+      "shows": "A painting of a king in armour standing in a small boat on a still lake, reaching for a sword that a hand holds up out of the water, with swans flying over and an old cloaked man sitting behind him.",
+      "by": "N. C. Wyeth",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Boys_King_Arthur_-_N._C._Wyeth_-_p16_(cropped).jpg",
+      "real": "A colour plate by N. C. Wyeth for The Boy’s King Arthur, cropped from a scan of the book that Commons dates 1922; Commons marks it public domain. Wyeth died in 1945.",
+      "title": "A plate from The Boy’s King Arthur",
+      "date": "1922"
+    },
+    "beardsley-bed": {
+      "file": "avalon/beardsley-bed.jpg",
+      "kind": "painting",
+      "shows": "A black and white drawing of a knight in armour among tall reeds at the edge of a lake, looking out to where a hand rises from the water holding a sword, inside a border of flowers.",
+      "by": "Aubrey Beardsley",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:Bedivere.jpg",
+      "real": "A drawing by Aubrey Beardsley for the edition of Le Morte d’Arthur that J. M. Dent published from 1893; Commons marks it public domain. Beardsley died in 1898.",
+      "title": "How Sir Bedivere Cast the Sword Excalibur into the Water",
+      "date": "1893 to 1894"
+    },
+    "beardsley-lady": {
+      "file": "avalon/beardsley-lady.jpg",
+      "kind": "painting",
+      "shows": "A black and white drawing of a woman in a long robe speaking to a knight in armour and a robed old man in a wood beside a pool, inside a border of thorny briars, with its title lettered at the foot.",
+      "by": "Aubrey Beardsley",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:The_Lady_of_the_Lake_telleth_Arthur_of_the_sword_Excalibur.jpg",
+      "real": "A drawing by Aubrey Beardsley for the edition of Le Morte d’Arthur that J. M. Dent published from 1893; Commons marks it public domain. Beardsley died in 1898.",
+      "title": "The Lady of the Lake Telleth Arthur of the Sword Excalibur",
+      "date": "1893"
+    },
+    "crane": {
+      "file": "avalon/crane.jpg",
+      "kind": "painting",
+      "shows": "A colour picture of a knight in chain mail standing in the reeds at a lake’s edge with both arms flung up, as an arm rises from the water and catches a sword in the air.",
+      "by": "Walter Crane",
+      "licence": "Public domain",
+      "commons": "https://commons.wikimedia.org/wiki/File:King_Arthur_Sir_Bedivere_throwing_Excalibur_into_the_lake_by_Walter_Crane.jpg",
+      "real": "A colour illustration by Walter Crane; Commons marks it public domain. Crane died in 1915.",
+      "title": "Sir Bedivere throwing Excalibur into the lake",
+      "date": "before 1915"
+    }
+  }
+}
