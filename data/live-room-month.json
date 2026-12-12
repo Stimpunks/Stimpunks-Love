@@ -243,54 +243,14 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "BlKQ30FYJNg",
-   "source": "kexp",
-   "form": "long",
-   "title": "Inspirative - Full Performance (Live on KEXP)",
-   "published": "2026-11-11T16:00:31Z",
+   "id": "emcVENXtufw",
+   "source": "acl",
+   "form": "short",
+   "title": "Wyatt Flores - Please Don't Go clip | Live From Austin City Limits TV",
+   "published": "2026-12-11T22:17:27Z",
    "state": "screen",
-   "runs": 1714,
-   "channel": "KEXP"
-  },
-  {
-   "id": "AK1Py16KkJE",
-   "source": "kexp",
-   "form": "long",
-   "title": "Commemorate - Away (Live on KEXP)",
-   "published": "2026-11-11T22:59:39Z",
-   "state": "screen",
-   "runs": 335,
-   "channel": "KEXP"
-  },
-  {
-   "id": "PrOmq2WIHyA",
-   "source": "kexp",
-   "form": "long",
-   "title": "Commemorate - P.S. (Please Stay) (Live on KEXP)",
-   "published": "2026-11-12T12:00:06Z",
-   "state": "screen",
-   "runs": 431,
-   "channel": "KEXP"
-  },
-  {
-   "id": "g2yDVKYRVbU",
-   "source": "kexp",
-   "form": "long",
-   "title": "Commemorate - Slow Down (Live on KEXP)",
-   "published": "2026-11-12T12:00:21Z",
-   "state": "screen",
-   "runs": 278,
-   "channel": "KEXP"
-  },
-  {
-   "id": "n9dxtkilLws",
-   "source": "kexp",
-   "form": "long",
-   "title": "Commemorate - Dazed (Live on KEXP)",
-   "published": "2026-11-12T12:00:31Z",
-   "state": "screen",
-   "runs": 362,
-   "channel": "KEXP"
+   "runs": 60,
+   "channel": "Austin City Limits"
   },
   {
    "id": "X9pTek80J4I",
@@ -1083,13 +1043,53 @@
    "channel": "KEXP"
   },
   {
-   "id": "m3Jmctjs3tM",
+   "id": "WNH3c8_Gjzc",
    "source": "kexp",
-   "form": "short",
-   "title": "Inspirative performs \"Follow the GPS\" & more Live on KEXP",
-   "published": "2026-11-11T18:04:13Z",
+   "form": "long",
+   "title": "Grace Cummings - Fly A Kite (Live on KEXP)",
+   "published": "2026-12-11T14:00:00Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 269,
+   "channel": "KEXP"
+  },
+  {
+   "id": "QXl7X7Y41Lk",
+   "source": "kexp",
+   "form": "long",
+   "title": "Grace Cummings - I'm Not Crazy (Live on KEXP)",
+   "published": "2026-12-11T14:00:04Z",
+   "state": "screen",
+   "runs": 197,
+   "channel": "KEXP"
+  },
+  {
+   "id": "3eH2UltrzVU",
+   "source": "kexp",
+   "form": "long",
+   "title": "Grace Cummings - Heaven (Live on KEXP)",
+   "published": "2026-12-11T14:00:28Z",
+   "state": "screen",
+   "runs": 275,
+   "channel": "KEXP"
+  },
+  {
+   "id": "nXWvjQctc3o",
+   "source": "kexp",
+   "form": "long",
+   "title": "Grace Cummings - Judy's Pool (Live on KEXP)",
+   "published": "2026-12-11T14:00:32Z",
+   "state": "screen",
+   "runs": 265,
+   "channel": "KEXP"
+  },
+  {
+   "id": "PgKpiGBrWHc",
+   "source": "kexp",
+   "form": "long",
+   "title": "Grace Cummings - Full Performance (Live on KEXP)",
+   "published": "2026-12-11T16:00:15Z",
+   "state": "screen",
+   "runs": 2504,
    "channel": "KEXP"
   },
   {
@@ -1243,14 +1243,14 @@
    "channel": "KEXP"
   },
   {
-   "id": "_NEAz1SSKOU",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Joy Oladokun: Live On KCRW",
-   "published": "2026-11-11T15:00:10Z",
+   "id": "XCWuAsbv2jk",
+   "source": "kexp",
+   "form": "short",
+   "title": "Grace Cummings performs \"I'm Not Crazy \" & more Live on KEXP",
+   "published": "2026-12-11T18:36:01Z",
    "state": "screen",
-   "runs": 1005,
-   "channel": "KCRW"
+   "runs": 60,
+   "channel": "KEXP"
   },
   {
    "id": "h_DUGB7D_OQ",
@@ -1348,13 +1348,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ]
   },
@@ -1362,13 +1362,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ]
   },
@@ -1376,16 +1376,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-11T12:29:19Z"
+     "2026-12-12T12:28:39Z"
     ]
    ]
   }
  },
- "set": "2026-12-11T12:29Z"
+ "set": "2026-12-12T12:28Z"
 }
