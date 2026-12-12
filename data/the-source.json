@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-11T12:16Z",
+  "set": "2026-12-12T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -12,6 +12,26 @@
       "feed": "https://github.com/Stimpunks/Star-Stuff/commits/main.atom",
       "note": "Every zine, field guide, broadside and working paper on starstuff.earth, and the tools that check each one before it goes up.",
       "items": [
+        {
+          "title": "Regenerate the derived files for edition sixteen, after unshallowing …",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/446c1f1386d8340f6057348ecf7e387b798eff01",
+          "date": "2026-12-11T13:47:46Z",
+          "sha": "446c1f1",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
+        {
+          "title": "Glimmer Wire, edition sixteen: seven of eight filed papers are papers…",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/1608a0776d15a16b00e8e746a9701a06f4a831f2",
+          "date": "2026-12-11T13:41:38Z",
+          "sha": "1608a07",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
         {
           "title": "Regenerate the derived files for edition fifteen",
           "url": "https://github.com/Stimpunks/Star-Stuff/commit/2a36abe5e73c971a1876d80226d36a9454f7cf54",
@@ -51,29 +71,9 @@
             "claude",
             "Claude Opus 5"
           ]
-        },
-        {
-          "title": "Regenerate the derived files for edition thirteen, and fix two faults…",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/dbc298be547d99b500a22ffbf308698ae2e04360",
-          "date": "2026-11-20T12:47:32Z",
-          "sha": "dbc298b",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
-        },
-        {
-          "title": "Glimmer Wire, edition thirteen: a deficit hypothesis rejected by the …",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/4bcb6ec2f395d1f1ad5079964f927b23a7703616",
-          "date": "2026-11-20T12:38:36Z",
-          "sha": "4bcb6ec",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "love",
@@ -439,6 +439,26 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
+          "title": "A star window, a kaleidoscope and a snow globe in the Faery Yurt",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/140b56e657c632243fcf7e20ec871172ceb3e272",
+          "date": "2026-12-11T20:51:31Z",
+          "sha": "140b56e",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
+          "title": "Midwinter in the Faery Yurt",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ccdd0b577ef42e5705755ceb80e47a34c1f71200",
+          "date": "2026-12-11T20:30:06Z",
+          "sha": "ccdd0b5",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
           "title": "Catch up share cards and the sitemap after merging Helen's work",
           "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/c7d49379cc4c719d6b88df91edcec8f12bda40fe",
           "date": "2026-12-10T13:13:04Z",
@@ -447,18 +467,9 @@
             "ryanboren",
             "Claude Opus 5.5"
           ]
-        },
-        {
-          "title": "Merge remote-tracking branch 'origin/main'",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e8a0d643fc3b04e8a3e5536c932737d1139e4bae",
-          "date": "2026-12-10T12:13:40Z",
-          "sha": "e8a0d64",
-          "by": [
-            "ryanboren"
-          ]
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     },
     {
       "id": "garden",
@@ -527,7 +538,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-11T12:16Z"
+      "read": "2026-12-12T12:16Z"
     }
   ]
 }
