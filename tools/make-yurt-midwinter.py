@@ -63,6 +63,7 @@ import yurt_winter_art as art  # noqa: E402
 
 DATA = json.loads((ROOT / "data" / "yurt-midwinter.json").read_text())
 PAGE = ROOT / "faery-yurt.html"
+ROOMPAGE = ROOT / "midwinter-in-the-yurt.html"
 CSS = (ROOT / "love.css").read_text()
 SCRIPT = ROOT / "yurt-midwinter.js"
 ROOM = ROOT / "cel-in-faery-yurt.js"
@@ -136,10 +137,10 @@ def picture(key):
         who = f'<cite>{esc(ph["title"])}</cite> by {esc(ph["by"])}{when}'
     else:
         who = f'Photograph by {esc(ph["by"])}{when}'
-    cls = "yurt-mw__pic" + (" yurt-mw__pic--big" if ph.get("big") else "") + (" yurt-mw__pic--tall" if ph.get("tall") else "")
-    return (f'<figure class="{cls}"><img class="yurt-mw__img" src="{esc(ph["file"])}" {imgsize.attrs(f)} '
+    cls = "mdw__pic" + (" mdw__pic--big" if ph.get("big") else "") + (" mdw__pic--tall" if ph.get("tall") else "")
+    return (f'<figure class="{cls}"><img class="mdw__img" src="{esc(ph["file"])}" {imgsize.attrs(f)} '
             f'alt="{esc(ph.get("shows", ""))}" loading="lazy" decoding="async">'
-            f'<figcaption class="yurt-mw__credit">{who}, {lic}, <a href="{esc(ph["commons"])}">via Wikimedia Commons</a>; resized.</figcaption></figure>')
+            f'<figcaption class="mdw__credit">{who}, {lic}, <a href="{esc(ph["commons"])}">via Wikimedia Commons</a>; resized.</figcaption></figure>')
 
 
 def quote(key):
@@ -163,13 +164,13 @@ def quote(key):
     verses.append(cur)
     body = "".join("<p>" + "<br>".join(v) + "</p>" for v in verses if v)
     gloss = f' {esc(q["gloss"])}' if q.get("gloss") else ""
-    return (f'<figure class="yurt-mw__quote"><blockquote>{body}</blockquote>'
+    return (f'<figure class="mdw__quote"><blockquote>{body}</blockquote>'
             f'<figcaption>{esc(q.get("by", ""))}, <cite>{esc(q.get("work", ""))}</cite>, {esc(q.get("year", ""))}: '
             f'{esc(q.get("where", ""))}. Read in <a href="{esc(q.get("source", ""))}">{esc(q.get("source_name", ""))}</a>.{gloss}</figcaption></figure>')
 
 
 def link(l):
-    return f'<p class="yurt-mw__go"><a href="{esc(l["href"])}">{esc(l["text"])}</a></p>'
+    return f'<p class="mdw__go"><a href="{esc(l["href"])}">{esc(l["text"])}</a></p>'
 
 
 def part(p):
@@ -184,7 +185,7 @@ def part(p):
             refuse(f"{w}: {m.group(0)!r} in its words. Nothing in the midwinter box says what a plant or the cold does for a body.")
         if "“" in s or '"' in s:
             refuse(f"{w}: a quotation inside its own words. A quotation goes in `quotes`, with its source.")
-    o = [f'<div class="yurt-mw__part"><h3 id="{esc(p["id"])}">{esc(p["title"])}</h3>']
+    o = [f'<section class="mdw-card mdw__part" aria-labelledby="{esc(p["id"])}"><h2 id="{esc(p["id"])}">{esc(p["title"])}</h2>']
     o += [f"<p>{esc(s)}</p>" for s in p.get("words", [])]
     if p.get("quote"):
         o.append(quote(p["quote"]))
@@ -192,35 +193,68 @@ def part(p):
         o.append(f'<p>{esc(p["after"])}</p>')
     pics = [picture(k) for k in p.get("pictures", [])]
     if pics:
-        o.append('<div class="yurt-mw__pics">' + "".join(pics) + "</div>")
+        o.append('<div class="mdw__pics">' + "".join(pics) + "</div>")
     if p.get("source"):
         o.append(link(p["source"]))
     if p.get("link"):
         o.append(link(p["link"]))
-    o.append("</div>")
-    return "\n      ".join(o)
+    o.append("</section>")
+    return "\n    ".join(o)
+
+
+def dial():
+    return f"""
+  <section class="mdw-dialbox">
+    <div class="dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">{esc(DATA['room']['dial'])}</p>
+    </div>
+  </section>"""
 
 
 def section():
-    s = DATA["season"]
+    """The whole room, between the midwinter markers in its own page."""
+    s, r = DATA["season"], DATA["room"]
     md = lambda v: f"{v[0]}-{v[1]}"  # noqa: E731
-    parts = "\n      ".join(part(p) for p in DATA["parts"])
+    for txt in (r["note"], r["eyebrow"], r["back"], r["dial"], r["credits"]):
+        m = CURE.search(txt)
+        if m:
+            refuse(f"the room's own words: {m.group(0)!r}.")
+    parts = "\n    ".join(part(p) for p in DATA["parts"])
     return f"""
-  <section class="hearth-card yurt-mw" aria-labelledby="midwinter" data-yurt-midwinter data-from="{md(s['from'])}" data-to="{md(s['to'])}" data-night="{md(s['night'])}">
-    <h2 id="midwinter">Midwinter in the yurt</h2>
-    <p class="yurt-mw__when" data-yurt-mw-when>The yurt is dressed for midwinter {esc(s['says'])}, by the date on your own device. The days are the northern hemisphere&rsquo;s.</p>
-    <details class="yurt-mw__box" data-yurt-mw-box open>
-      <summary>The midwinter box</summary>
-      <p class="section-intro">{esc(DATA['intro'])}</p>
-      <div class="yurt-mw__stage">{art.scene()}</div>
-      <p class="sr">{esc(DATA['scene_says'])}</p>
-      <div class="yurt-mw__row" data-yurt-mw-controls hidden>
-        <button type="button" class="yurt-magic__btn" data-yurt-mw-lantern aria-pressed="false">Light the lantern</button>
-        <button type="button" class="yurt-magic__btn" data-yurt-mw-snow aria-pressed="false">Let it snow</button>
-      </div>
-      <p class="yurt-bell__said" data-yurt-mw-said aria-live="polite"></p>
-      {parts}
-    </details>
+  <div class="mdw-top">
+    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; {esc(r['back'])}</a>
+    <p class="mdw-top__note">{esc(r['note'])}</p>
+  </div>
+  <header class="mdw-head">
+    <p class="mdw-eyebrow">{esc(r['eyebrow'])}</p>
+    <h1>Midwinter in the Yurt</h1>
+    <p class="mdw-lede">{esc(DATA['intro'])}</p>
+  </header>
+  <section class="mdw" aria-label="The yurt in the snow" data-yurt-midwinter data-from="{md(s['from'])}" data-to="{md(s['to'])}" data-night="{md(s['night'])}">
+    <p class="mdw__when" data-mdw-when>The yurt is dressed for midwinter {esc(s['says'])}, by the date on your own device. The days are the northern hemisphere&rsquo;s.</p>
+    <div class="mdw__stage">{art.scene()}</div>
+    <p class="sr">{esc(DATA['scene_says'])}</p>
+    <div class="mdw__row" data-mdw-controls hidden>
+      <button type="button" class="mdw-btn" data-mdw-lantern aria-pressed="false">Light the lantern</button>
+      <button type="button" class="mdw-btn" data-mdw-snow aria-pressed="false">Let it snow</button>
+    </div>
+    <p class="mdw-said" data-mdw-said aria-live="polite"></p>
+  </section>
+{dial()}
+  <div class="mdw-parts">
+    {parts}
+    {globe()}
+  </div>
+  <section class="mdw-card mdw-credits" aria-labelledby="mdw-credits">
+    <h2 id="mdw-credits">Whose all this is</h2>
+    <p>{esc(r['credits'])} Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#midwinter-in-the-yurt">the liner notes</a>.</p>
   </section>
   """
 
@@ -235,21 +269,20 @@ def globe():
     if not str(f.get("source", "")).startswith("https://"):
         refuse("the snow globe's fact names no source.")
     return f"""
-      <div class="yurt-door__thing yurt-globe" data-yurt-globe data-shaken="{esc(g['shaken'])}" data-gentle="{esc(g['gentle'])}">
+<section class="mdw-card mdw-globe" aria-labelledby="a-snow-globe-on-the-sill" data-mdw-globe data-shaken="{esc(g['shaken'])}" data-gentle="{esc(g['gentle'])}">
         {art.globe()}
-        <h3 id="a-snow-globe-on-the-sill">{esc(g['title'])}</h3>
+        <h2 id="a-snow-globe-on-the-sill">{esc(g['title'])}</h2>
         <p>{esc(g['words'])}</p>
-        <p class="yurt-globe__fact">{esc(f['says'])} <a href="{esc(f['source'])}">Read about snow globes on {esc(f['source_name'])}</a></p>
-        <button type="button" class="yurt-magic__btn" data-yurt-globe-shake hidden>Shake the snow globe</button>
-        <p class="yurt-bell__said" data-yurt-globe-said aria-live="polite"></p>
-      </div>
-      """
+        <p class="mdw-globe__fact">{esc(f['says'])} <a href="{esc(f['source'])}">Read about snow globes on {esc(f['source_name'])}</a></p>
+        <button type="button" class="mdw-btn" data-mdw-globe-shake hidden>Shake the snow globe</button>
+        <p class="mdw-said" data-mdw-globe-said aria-live="polite"></p>
+      </section>"""
 
 
-def swap(src, name, body):
+def swap(src, name, body, where="faery-yurt.html"):
     a, b = f"<!-- {name}:begin -->", f"<!-- {name}:end -->"
     if src.count(a) != 1 or src.count(b) != 1:
-        refuse(f"faery-yurt.html needs exactly one pair of {name} markers.")
+        refuse(f"{where} needs exactly one pair of {name} markers.")
         return src
     i, j = src.index(a) + len(a), src.index(b)
     return src[:i] + body + src[j:]
@@ -268,7 +301,7 @@ def check_art():
 
 
 def check_css():
-    moving = ("yurt-mw__fall", "yurt-mw__star", "yurt-mw__bulb", "crown-snow__fall", "yurt-globe__flake", "yurt-globe__star")
+    moving = ("mdw__fall", "mdw__star", "mdw__bulb", "crown-snow__fall", "mdw-globe__flake", "mdw-globe__star")
     for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
         if re.search(r"\banimation(-name)?\s*:", body) and any(m in sel for m in moving):
             for one in sel.split(","):
@@ -276,9 +309,9 @@ def check_css():
                     refuse(f"love.css animates {one.strip()!r} outside the dial. The snow and the lights move only under html[data-intensity].")
                 if any(m in one for m in moving) and 'data-intensity="gentle"' in one and ":not(" not in one:
                     refuse(f"love.css animates {one.strip()!r} at Gentle.")
-        if "yurt-mw__img" in sel and re.search(r"\bfilter\s*:|mix-blend-mode|opacity\s*:", body):
+        if "mdw__img" in sel and re.search(r"\bfilter\s*:|mix-blend-mode|opacity\s*:", body):
             refuse(f"love.css filters or fades a midwinter picture ({sel.strip()!r}). Nothing is done to a picture but framing it.")
-    for k in ("yurt-mw__fall", "yurt-mw__img", "yurt-mw__quote", "crown-snow"):
+    for k in ("mdw__fall", "mdw__img", "mdw__quote", "crown-snow"):
         if k not in CSS:
             refuse(f"love.css has no rule for .{k}.")
 
@@ -326,14 +359,27 @@ def main():
     ids = [p.get("id") for p in DATA["parts"]]
     if len(ids) != len(set(ids)):
         refuse("two parts share an id.")
+    # The yurt's own page keeps one thing, the snow past its crown, with the
+    # season's days on it for yurt-midwinter.js. Everything else is the room's.
+    s = DATA["season"]
+    days = f' data-from="{s["from"][0]}-{s["from"][1]}" data-to="{s["to"][0]}-{s["to"][1]}"'
+    crown = art.crown_snow().replace(" data-crown-snow", " data-crown-snow" + days, 1)
     src = PAGE.read_text()
-    out = swap(src, "yurt-midwinter", section())
-    out = swap(out, "yurt-midwinter:crown", art.crown_snow())
-    out = swap(out, "yurt-midwinter:globe", globe())
-    if 'href="#midwinter"' not in out:
-        refuse("the yurt's contents list has no line for Midwinter in the yurt.")
+    out = swap(src, "yurt-midwinter:crown", crown)
     if '<script src="yurt-midwinter.js" defer></script>' not in out:
-        refuse("faery-yurt.html does not load yurt-midwinter.js.")
+        refuse("faery-yurt.html does not load yurt-midwinter.js, which shows the snow past the crown.")
+    for gone in ("<!-- yurt-midwinter:begin -->", "<!-- yurt-midwinter:globe:begin -->", 'id="midwinter"'):
+        if gone in out:
+            refuse("faery-yurt.html still carries the midwinter section. Helen asked for it off her first page, in a room of its own (2026-12-12).")
+    if 'href="midwinter-in-the-yurt.html"' not in out:
+        refuse("faery-yurt.html does not link to Midwinter in the Yurt; its map does that.")
+    rsrc = ROOMPAGE.read_text()
+    rout = swap(rsrc, "midwinter", section(), "midwinter-in-the-yurt.html")
+    for need, why in (('<script src="yurt-midwinter.js" defer></script>', "does not load yurt-midwinter.js"),
+                      ('data-start="max"', "does not start at MAX GLITTER, Helen's standing call for her rooms"),
+                      ('class="backlink" href="faery-yurt.html', "has no way back to the yurt")):
+        if need not in rout:
+            refuse(f"midwinter-in-the-yurt.html {why}.")
     room = ROOM.read_text()
     a, b = "/* yurt-midwinter:begin */", "/* yurt-midwinter:end */"
     if room.count(a) != 1 or room.count(b) != 1:
@@ -350,9 +396,11 @@ def main():
         sys.exit(1)
     if out != src:
         PAGE.write_text(out)
+    if rout != rsrc:
+        ROOMPAGE.write_text(rout)
     if room2 != room:
         ROOM.write_text(room2)
-    print("Midwinter in the yurt: written into faery-yurt.html, every picture credited and every quotation sourced.")
+    print("Midwinter in the Yurt: its room written, with the snow past the crown on the yurt's own page; every picture credited and every quotation sourced.")
 
 
 if __name__ == "__main__":

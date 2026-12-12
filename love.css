@@ -3258,6 +3258,19 @@
   --avl-mist: #E9E5DC;  --avl-isle: #FBF8F1;  --avl-ink: #232E36;  --avl-ink-2: #46545D;
   --avl-apple: #8E2835;  --avl-gold: #C39A3E;  --avl-water: #AFC2C8;  --avl-deep: #577480;
   --avl-leaf: #56733F;  --avl-blossom: #F2C4CF;  --avl-barge: #1E252B;
+  /* Midwinter in the Yurt (§157), The Star Window (§158) and The Kaleidoscope (§159): three more rooms off
+     the Faery Yurt, Helen's asks of 2026-12-11, moved off her first page on 2026-12-12. MIDWINTER is the
+     longest night in snow: snow-white words (--mdw-snow) and lantern gold links (--mdw-lantern) on the
+     night and on a drift's darker blue; --mdw-frost draws rules and carries no word. THE STAR WINDOW is
+     straight up: starlight words and gold on the sky and on a panel; --stw-line joins the constellations.
+     THE KALEIDOSCOPE is the inside of the tube: pale words and brass on plum velvet; --kld-tube is the
+     tube's rim. Every pair is in tools/check-contrast.py. */
+  --mdw-night: #0F1A30;  --mdw-drift: #1A2947;  --mdw-snow: #F2F5FA;  --mdw-ink-2: #BCC8DC;
+  --mdw-lantern: #F4C873;  --mdw-frost: #7FA6C9;
+  --stw-sky: #080B14;  --stw-panel: #121A2C;  --stw-ink: #E9EEFB;  --stw-ink-2: #AAB6D3;
+  --stw-gold: #EFD58B;  --stw-line: #5E6F9E;
+  --kld-velvet: #1D1226;  --kld-panel: #2A1B36;  --kld-ink: #F6EEF8;  --kld-ink-2: #CDBAD5;
+  --kld-brass: #EFC56B;  --kld-tube: #8A5FA8;
 
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
@@ -9256,110 +9269,13 @@ html:not([data-intensity="gentle"]) .yurt-wings__art.is-fluttering image { anima
 .yurt-wings__art image[data-wings="fritillary"] { animation-duration: 2.5s; animation-delay: .2s; }
 @keyframes yurt-wings-flutter { 0%, 100% { transform: scaleX(1) translateY(0); } 50% { transform: scaleX(.74) translateY(-2px); } }
 .yurt-saucer__art { width: 230px; } /* wider than the other things by the door, so the drops and rings can be seen. */
-/* MIDWINTER IN THE YURT (Helen's ask, 2026-12-11): written by tools/make-yurt-midwinter.py. A drawing
-   of the yurt on a snowy night in her own inks, then real photographs and paintings off Wikimedia
-   Commons, each credited under itself, and quotations out of old poems and one play. The snow falls and
-   the stars and bulbs twinkle only under the dial: by themselves at MAX, the snow at Regular only after
-   Let it snow (data-snow on the section), never at Gentle. Each layer of snow is drawn twice, a whole
-   picture apart, so it falls straight down by one translate with no seam. Nothing is laid over a
-   picture and none is filtered: the snow is in the drawing only. The crown's snow is in the overlay
-   beside the crown (.crown-sky), shown in season by yurt-midwinter.js. */
-.yurt-mw__when { font-style: italic; color: var(--tallow-2); margin: 0 0 12px; }
-.yurt-mw__box > summary { cursor: pointer; color: var(--candle); font-size: 17px; margin: 0 0 14px; }
-.yurt-mw__stage { margin: 0 0 14px; border: 1px solid var(--tallow-3); border-radius: 6px; overflow: hidden; background: var(--hearth); }
-.yurt-mw__scene { display: block; width: 100%; height: auto; }
-.yurt-mw[data-lantern="lit"] .yurt-mw__halo { opacity: .24; }
-.yurt-mw[data-lantern="lit"] .yurt-mw__spill { opacity: .3; }
-.yurt-mw[data-lantern="lit"] .yurt-mw__pane { opacity: .92; }
-.yurt-mw[data-lantern="lit"] .yurt-mw__flame { opacity: 1; }
-.yurt-mw__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
-.yurt-mw__part { margin: 30px 0 0; padding: 22px 0 0; border-top: 1px dashed var(--tallow-3); }
-.room-yurt .yurt-mw__part h3 { margin: 0 0 10px; }
-.yurt-mw__part > p { max-width: 62ch; }
-.yurt-mw__quote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--candle); max-width: 60ch; }
-.yurt-mw__quote blockquote { margin: 0; font-style: italic; font-size: 19px; line-height: 1.55; color: var(--tallow); }
-.yurt-mw__quote blockquote p { margin: 0 0 10px; }
-.yurt-mw__quote figcaption { font-size: 14.5px; color: var(--tallow-2); }
-.yurt-mw__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 18px 0 0; align-items: start; }
-.yurt-mw__pic { margin: 0; }
-.yurt-mw__pic--big { grid-column: 1 / -1; }
-.yurt-mw__pic--tall { max-width: 420px; }
-.yurt-mw__img { display: block; width: 100%; height: auto; border: 1px solid var(--tallow-3); border-radius: 4px; }
-.yurt-mw__credit { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--tallow-2); }
-.yurt-mw__go { margin: 12px 0 0; }
-html[data-intensity="max"] .yurt-mw:not([data-snow="off"]) .yurt-mw__fall,
-html[data-intensity="regular"] .yurt-mw[data-snow="on"] .yurt-mw__fall { animation: yurt-mw-fall 30s linear infinite; }
-html[data-intensity="max"] .yurt-mw:not([data-snow="off"]) .yurt-mw__fall--near,
-html[data-intensity="regular"] .yurt-mw[data-snow="on"] .yurt-mw__fall--near { animation: yurt-mw-fall 17s linear infinite; }
-@keyframes yurt-mw-fall { to { transform: translateY(420px); } }
-html[data-intensity="max"] .yurt-mw__star,
-html[data-intensity="max"] .yurt-mw__bulb { animation: yurt-mw-twinkle 6s ease-in-out infinite; }
-@keyframes yurt-mw-twinkle { 50% { opacity: .35; } }
+/* MIDWINTER'S SNOW PAST THE CROWN (Helen's asks, 2026-12-11 and 2026-12-12): the one thing of midwinter
+   left on the yurt's own page. It is in the overlay beside the crown (.crown-sky), written by
+   tools/make-yurt-midwinter.py and shown in season by yurt-midwinter.js, and it falls at MAX GLITTER
+   only. Midwinter itself, the Star Window and the Kaleidoscope have rooms of their own (§157 to §159). */
 .crown-snow__fall { opacity: .85; }
 html[data-intensity="max"] .crown-snow__fall { animation: crown-snow-fall 22s linear infinite; }
-/* The snow globe among the Small odd things: its snow lies where it fell, and a press of Shake the snow
-   globe (the class is-shaken, put on by yurt-midwinter.js) throws every flake up to a place of its own
-   and lets it drift down again in its own time. Never by itself, and never at Gentle. */
-.yurt-globe__art { display: block; width: 210px; max-width: 100%; height: auto; margin: 0 auto; }
-.yurt-globe__fact { font-size: 15px; color: var(--tallow-2); }
-html:not([data-intensity="gentle"]) .yurt-globe__art.is-shaken .yurt-globe__flake { animation-name: yurt-globe-snow; animation-timing-function: ease-out; animation-iteration-count: 1; }
-@keyframes yurt-globe-snow {
-  0% { transform: translate(0, 0); }
-  9% { transform: translate(var(--ux), var(--uy)); }
-  55% { transform: translate(calc(var(--ux) * .45 + var(--sx)), calc(var(--uy) * .42)); }
-  100% { transform: translate(0, 0); }
-}
-html[data-intensity="max"] .yurt-globe__star { animation: yurt-mw-twinkle 7s ease-in-out infinite; }
 @keyframes crown-snow-fall { to { transform: translateY(110px); } }
-
-/* THE STAR WINDOW AND THE KALEIDOSCOPE (Helen's asks, 2026-12-11): written by tools/make-yurt-wonders.py.
-   The star window's chart is an SVG yurt-stars.js builds: the night inside a ring of the yurt's own
-   timber, as if seen up through the crown. Its stars twinkle at MAX GLITTER only, by a slow change of
-   opacity, and nothing else in it moves. The kaleidoscope is a canvas, so its colours are read off these
-   same properties by its script; nothing in it moves unless somebody is painting or has pressed Let it
-   turn slowly. No picture is filtered or covered. */
-.yurt-won__quote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--candle); max-width: 60ch; }
-.yurt-won__quote blockquote { margin: 0; font-style: italic; font-size: 19px; line-height: 1.55; color: var(--tallow); }
-.yurt-won__quote blockquote p { margin: 0 0 10px; }
-.yurt-won__quote figcaption { font-size: 14.5px; color: var(--tallow-2); }
-.yurt-won__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
-.yurt-won__pic { margin: 0; }
-.yurt-won__pic--big { grid-column: 1 / -1; }
-.yurt-won__img { display: block; width: 100%; height: auto; border: 1px solid var(--tallow-3); border-radius: 4px; }
-.yurt-won__credit { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.4; color: var(--tallow-2); }
-.yurt-stars__sky { display: block; width: 100%; max-width: 640px; height: auto; margin: 14px auto 8px; }
-.yurt-stars__ring { fill: var(--timber); stroke: var(--tallow-3); stroke-width: 2; }
-.yurt-stars__night { fill: var(--hearth); }
-.yurt-stars__star { fill: var(--tallow); }
-.yurt-stars__star--bright { fill: var(--candle); }
-.yurt-stars__lines path { fill: none; stroke: var(--tallow-3); stroke-width: 1; opacity: .55; }
-.yurt-stars__lines.is-picked path { stroke: var(--candle); stroke-width: 2.2; opacity: 1; }
-.yurt-stars__name { fill: var(--tallow-2); font-size: 12px; font-family: 'Crimson Pro', Georgia, serif; }
-.yurt-stars__con { fill: var(--candle); font-size: 16px; font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; paint-order: stroke; stroke: var(--hearth); stroke-width: 4px; }
-.yurt-stars__point { fill: var(--tallow); font-size: 14px; font-family: 'Crimson Pro', Georgia, serif; }
-.yurt-stars__when { font-style: italic; color: var(--tallow-2); text-align: center; }
-.yurt-stars__row, .yurt-kal__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
-.yurt-stars__row { justify-content: center; }
-.yurt-stars__hint, .yurt-kal__hint, .yurt-stars__fine, .yurt-kal__fact, .yurt-stars__under { font-size: 15px; color: var(--tallow-2); }
-.yurt-stars__list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 16px; font-size: 15px; color: var(--tallow-2); }
-.yurt-stars__pick { font: inherit; color: var(--tallow); background: none; border: 0; border-bottom: 1px dotted var(--candle); padding: 2px 0; cursor: pointer; text-align: left; }
-.yurt-stars__pick[aria-pressed="true"] { color: var(--candle); border-bottom-style: solid; }
-.yurt-stars__pick:focus-visible { outline: 3px solid var(--candle); outline-offset: 2px; }
-.yurt-stars__story { min-height: 1.5em; }
-.yurt-stars__tales summary { cursor: pointer; color: var(--candle); }
-.yurt-stars__tales ul { margin: 8px 0 0; padding-left: 1.1em; font-size: 15.5px; }
-html[data-intensity="max"] .yurt-stars__star--bright { animation: yurt-mw-twinkle 6s ease-in-out infinite; }
-.yurt-kal__bench { display: grid; grid-template-columns: minmax(240px, 460px) minmax(220px, 1fr); gap: 22px; align-items: start; }
-@media (max-width: 760px) { .yurt-kal__bench { grid-template-columns: 1fr; } }
-.yurt-kal__glass { display: block; width: 100%; height: auto; border-radius: 50%; border: 6px solid var(--timber); background: var(--hearth); touch-action: none; cursor: crosshair; }
-.yurt-kal[data-kal-mode="look"] .yurt-kal__glass { cursor: default; }
-.yurt-kal__glass:focus-visible { outline: 3px solid var(--candle); outline-offset: 3px; }
-.yurt-kal__label { margin: 0 0 4px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--tallow-2); }
-.yurt-kal__ink { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 15px; color: var(--tallow); background: var(--tent); border: 1px solid var(--tallow-3); border-radius: 999px; padding: 5px 12px 5px 6px; cursor: pointer; }
-.yurt-kal__ink[aria-pressed="true"] { border-color: var(--candle); color: var(--candle); }
-.yurt-kal__ink:focus-visible { outline: 3px solid var(--candle); outline-offset: 2px; }
-.yurt-kal__swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--tallow-3); }
-.yurt-kal__look { display: grid; }
 
 /* THE WAYS THROUGH to The Secret Garden, A Midsummer Night's Dream and Avalon (Helen's asks, 2026-12-11),
    written by tools/make-yurt-portals.py: each room's own drawing, small, in that room's inks, as the stone
@@ -20209,7 +20125,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §158
+   class on it is `bb-`, its sizes are in points and millimetres, and §161
    prints it and nothing else. */
 
 .room-broadside {
@@ -20270,7 +20186,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §158 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §161 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -35219,7 +35135,202 @@ body.room-avalon { background: var(--avl-mist); color: var(--avl-ink); font-fami
 .avl-notes { border-bottom-style: dashed; }
 .avl-facts { margin: 0; padding-left: 1.1em; } .avl-facts li { margin: 0 0 10px; }
 
-/* §157 ── Small screens───────────────────────────────────────────────────────
+/* §157 ── SUBROOM: Midwinter in the Yurt (off the Faery Yurt, out in the snow)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's: asked for on 2026-12-11 as a box on her yurt's first page, and given a room of its own
+   on 2026-12-12 ("make all these separate rooms and not on first page and add to my map"). Written by
+   tools/make-yurt-midwinter.py out of data/yurt-midwinter.json; the picture of the yurt and the snow
+   globe are tools/yurt_winter_art.py's, in her yurt's own inks, because they are pictures of her yurt.
+
+   THE WORLD IS OUTSIDE THE YURT ON THE LONGEST NIGHT, AND THE SNOW HAS SETTLED ON EVERYTHING THAT STAYS
+   STILL. Deep blue all round, the cold side of the canvas, and every card carries a cap of snow along
+   its top edge, because the cards have been standing there all night. The one warm colour is the
+   lantern's, which is the links.
+
+   What it must not become: THE CAMPGROUNDS outside the door is the same field, blue-green, with no
+   snow and nothing lying on anything. RESCUE A DOG is snow by day under a low sun. THE MOPERY is
+   blue-black stone indoors by candle. A MIDSUMMER NIGHT'S DREAM is the opposite night, warm and never
+   dark. And the yurt itself is candlelit brown: if this blue ever warms, or the snow comes off the
+   cards, it is this room that moves.
+
+   The snow in the picture falls and its stars and bulbs twinkle only under the dial: by themselves at
+   MAX, the snow at Regular only after Let it snow (data-snow on .mdw), never at Gentle. Each layer of
+   snow is drawn twice, a whole picture apart, so it falls straight down by one translate with no seam.
+   The globe's snow is thrown up only by a press. Nothing is laid over a photograph and none is filtered. */
+body.room-midwinter { background: var(--mdw-night); color: var(--mdw-snow); font-family: 'Spectral', Georgia, serif; font-size: 19.5px; line-height: 1.62; }
+.mdw-page { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-midwinter a { color: var(--mdw-lantern); }
+.room-midwinter :focus-visible { outline: 3px solid var(--mdw-lantern); outline-offset: 3px; }
+.mdw-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.mdw-top__note, .mdw-eyebrow { margin: 0; color: var(--mdw-ink-2); letter-spacing: .06em; }
+.mdw-head { margin: 32px 0 18px; }
+.mdw-page h1 { margin: 6px 0 12px; font-family: 'Della Respira', 'Spectral', Georgia, serif; font-weight: 400; font-size: clamp(42px, 7.6vw, 80px); line-height: 1.05; color: var(--mdw-snow); }
+.mdw-lede { max-width: 62ch; margin: 0 0 8px; font-size: 21px; }
+.mdw-page h2 { margin: 0 0 12px; font-family: 'Della Respira', 'Spectral', Georgia, serif; font-weight: 400; font-size: clamp(26px, 4.2vw, 36px); line-height: 1.15; color: var(--mdw-snow); }
+.mdw-btn { font: inherit; font-size: 17.5px; color: var(--mdw-snow); background: var(--mdw-drift); border: 1px solid var(--mdw-frost); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.mdw-btn[aria-pressed="true"] { color: var(--mdw-lantern); border-color: var(--mdw-lantern); }
+.mdw-said { min-height: 1.6em; margin: 8px 0 0; color: var(--mdw-ink-2); font-style: italic; }
+.mdw-dialbox { margin: 30px 0; }
+.mdw__when { font-style: italic; color: var(--mdw-ink-2); margin: 0 0 12px; }
+.mdw__stage { margin: 0 0 14px; border: 1px solid var(--mdw-frost); border-top: 7px solid var(--mdw-snow); border-radius: 14px 14px 6px 6px; overflow: hidden; background: var(--hearth); }
+.mdw__scene { display: block; width: 100%; height: auto; }
+.mdw[data-lantern="lit"] .mdw__halo { opacity: .24; }
+.mdw[data-lantern="lit"] .mdw__spill { opacity: .3; }
+.mdw[data-lantern="lit"] .mdw__pane { opacity: .92; }
+.mdw[data-lantern="lit"] .mdw__flame { opacity: 1; }
+.mdw__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
+.mdw-card { margin: 34px 0; padding: 24px 28px 24px; background: var(--mdw-drift); border: 1px solid var(--mdw-frost); border-top: 7px solid var(--mdw-snow); border-radius: 14px 14px 6px 6px; }
+.mdw-card > p { max-width: 64ch; }
+.mdw__quote { margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--mdw-lantern); max-width: 62ch; }
+.mdw__quote blockquote { margin: 0; font-style: italic; font-size: 21px; line-height: 1.5; color: var(--mdw-snow); }
+.mdw__quote blockquote p { margin: 0 0 10px; }
+.mdw__quote figcaption { font-size: 15px; line-height: 1.4; color: var(--mdw-ink-2); }
+.mdw__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 18px 0 0; align-items: start; }
+.mdw__pic { margin: 0; }
+.mdw__pic--big { grid-column: 1 / -1; }
+.mdw__pic--tall { max-width: 420px; }
+.mdw__img { display: block; width: 100%; height: auto; border: 1px solid var(--mdw-frost); border-radius: 4px; }
+.mdw__credit { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--mdw-ink-2); }
+.mdw__go { margin: 12px 0 0; }
+.mdw-globe__art { display: block; width: 230px; max-width: 100%; height: auto; margin: 0 auto 10px; }
+.mdw-globe__fact { font-size: 16.5px; color: var(--mdw-ink-2); }
+html[data-intensity="max"] .mdw:not([data-snow="off"]) .mdw__fall,
+html[data-intensity="regular"] .mdw[data-snow="on"] .mdw__fall { animation: mdw-fall 30s linear infinite; }
+html[data-intensity="max"] .mdw:not([data-snow="off"]) .mdw__fall--near,
+html[data-intensity="regular"] .mdw[data-snow="on"] .mdw__fall--near { animation: mdw-fall 17s linear infinite; }
+@keyframes mdw-fall { to { transform: translateY(420px); } }
+html[data-intensity="max"] .mdw__star,
+html[data-intensity="max"] .mdw__bulb { animation: mdw-twinkle 6s ease-in-out infinite; }
+html[data-intensity="max"] .mdw-globe__star { animation: mdw-twinkle 7s ease-in-out infinite; }
+@keyframes mdw-twinkle { 50% { opacity: .35; } }
+html:not([data-intensity="gentle"]) .mdw-globe__art.is-shaken .mdw-globe__flake { animation-name: mdw-globe-snow; animation-timing-function: ease-out; animation-iteration-count: 1; }
+@keyframes mdw-globe-snow {
+  0% { transform: translate(0, 0); }
+  9% { transform: translate(var(--ux), var(--uy)); }
+  55% { transform: translate(calc(var(--ux) * .45 + var(--sx)), calc(var(--uy) * .42)); }
+  100% { transform: translate(0, 0); }
+}
+
+/* §158 ── SUBROOM: The Star Window (off the Faery Yurt, up through the crown)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's: asked for on 2026-12-11, a room of its own since 2026-12-12. Written by
+   tools/make-yurt-wonders.py out of data/yurt-wonders.json; the chart is an SVG that yurt-stars.js builds
+   from /yurt-stars.json, for the place the Moon Calendar in her yurt is set to (yurt-moon.js).
+
+   THE WORLD IS STRAIGHT UP. You are on your back on the yurt's floor and the page is what is overhead:
+   the night through one round hole, so everything is centred on the chart, the chart is a circle inside
+   a ring of the yurt's own timber, and there is no horizon and no ground anywhere on the page.
+
+   What it must not become: DANNY THE STREET is the other plan view, straight down onto a road under
+   sodium; this is straight up, and cold. THE REPEATER's sky is warm cloud lit from below with
+   everything a silhouette against it; here nothing stands against the sky at all. THE FEED is the
+   other near-black, a machine lit through a mask. MIDWINTER next door is blue with snow on it. If a
+   horizon, a tree line or a lamp ever appears here, it is this room that moves.
+
+   The brightest stars twinkle at MAX GLITTER only, by a slow change of opacity; nothing else moves. */
+body.room-star-window { background: var(--stw-sky); color: var(--stw-ink); font-family: 'Ysabeau Infant', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.stw-page { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-star-window a { color: var(--stw-gold); }
+.room-star-window :focus-visible { outline: 3px solid var(--stw-gold); outline-offset: 3px; }
+.stw-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.stw-top__note, .stw-eyebrow { margin: 0; color: var(--stw-ink-2); letter-spacing: .06em; }
+.stw-head { margin: 32px 0 18px; text-align: center; }
+.stw-page h1 { margin: 6px 0 12px; font-family: 'Bellefair', 'Ysabeau Infant', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8vw, 86px); line-height: 1.05; color: var(--stw-ink); }
+.stw-lede { max-width: 62ch; margin: 0 auto 8px; font-size: 21px; }
+.stw-page h2 { margin: 0 0 12px; font-family: 'Bellefair', 'Ysabeau Infant', Georgia, serif; font-weight: 400; font-size: clamp(26px, 4.2vw, 36px); line-height: 1.15; color: var(--stw-ink); }
+.stw-btn { font: inherit; font-size: 17.5px; color: var(--stw-ink); background: var(--stw-panel); border: 1px solid var(--stw-line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.stw-btn[aria-pressed="true"] { color: var(--stw-gold); border-color: var(--stw-gold); }
+.stw-said { min-height: 1.6em; margin: 8px 0 0; color: var(--stw-ink-2); font-style: italic; }
+.stw-dialbox { margin: 30px 0; }
+.stw { text-align: center; }
+.stw .stw-quote { margin-left: auto; margin-right: auto; text-align: left; }
+.stw__sky { display: block; width: 100%; max-width: 660px; height: auto; margin: 14px auto 8px; }
+.stw__ring { fill: var(--timber); stroke: var(--tallow-3); stroke-width: 2; }
+.stw__night { fill: var(--stw-sky); }
+.stw__star { fill: var(--stw-ink); }
+.stw__star--bright { fill: var(--stw-gold); }
+.stw__lines path { fill: none; stroke: var(--stw-line); stroke-width: 1; opacity: .75; }
+.stw__lines.is-picked path { stroke: var(--stw-gold); stroke-width: 2.2; opacity: 1; }
+.stw__name { fill: var(--stw-ink-2); font-size: 12px; font-family: 'Ysabeau Infant', sans-serif; }
+.stw__con { fill: var(--stw-gold); font-size: 17px; font-family: 'Bellefair', Georgia, serif; paint-order: stroke; stroke: var(--stw-sky); stroke-width: 4px; }
+.stw__point { fill: var(--tallow); font-size: 14px; font-family: 'Ysabeau Infant', sans-serif; }
+.stw__when { font-style: italic; color: var(--stw-ink-2); }
+.stw__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.stw__hint, .stw__fine, .stw__under { font-size: 16.5px; color: var(--stw-ink-2); }
+.stw__list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 16px; font-size: 16.5px; color: var(--stw-ink-2); text-align: left; }
+.stw__pick { font: inherit; color: var(--stw-ink); background: none; border: 0; border-bottom: 1px dotted var(--stw-gold); padding: 2px 0; cursor: pointer; text-align: left; }
+.stw__pick[aria-pressed="true"] { color: var(--stw-gold); border-bottom-style: solid; }
+.stw__story { min-height: 1.5em; }
+.stw-card { margin: 34px 0; padding: 26px 28px; background: var(--stw-panel); border: 1px solid var(--stw-line); border-radius: 50px 50px 8px 8px / 30px 30px 8px 8px; }
+.stw-card > p { max-width: 64ch; }
+.stw__tales summary { cursor: pointer; color: var(--stw-gold); }
+.stw__tales ul { margin: 8px 0 0; padding-left: 1.1em; font-size: 17px; }
+.stw-quote { margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--stw-gold); max-width: 62ch; }
+.stw-quote blockquote { margin: 0; font-style: italic; font-size: 21px; line-height: 1.5; color: var(--stw-ink); }
+.stw-quote blockquote p { margin: 0 0 10px; }
+.stw-quote figcaption { font-size: 15px; line-height: 1.4; color: var(--stw-ink-2); }
+.stw-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
+.stw-pic { margin: 0; }
+.stw-pic--big { grid-column: 1 / -1; }
+.stw-img { display: block; width: 100%; height: auto; border: 1px solid var(--stw-line); border-radius: 4px; }
+.stw-credit { margin: 6px 0 8px; font-size: 14.5px; line-height: 1.4; color: var(--stw-ink-2); }
+html[data-intensity="max"] .stw__star--bright { animation: stw-twinkle 6s ease-in-out infinite; }
+@keyframes stw-twinkle { 50% { opacity: .35; } }
+
+/* §159 ── SUBROOM: The Kaleidoscope (off the Faery Yurt, in at the eyepiece)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's: asked for on 2026-12-11, a room of its own since 2026-12-12. Written by
+   tools/make-yurt-wonders.py out of data/yurt-wonders.json; the glass is a canvas yurt-kaleidoscope.js
+   draws, and its paints are her yurt's own colours, read off these properties by name.
+
+   THE WORLD IS THE INSIDE OF THE TUBE. Dark plum velvet all the way down, and the only bright thing in
+   it is the round glass at the far end; everything round it is a dim brass fitting. So nothing on the
+   page is brighter than the glass, and the page's own colours are few: velvet, brass, and the pale of
+   the words.
+
+   What it must not become: THE DOPAMINE DRESS-UP DEN is the other room of made colour, white daylight
+   taken apart by a crystal onto a lavender wall; this has no daylight and no wall. THE CHAPPELL is
+   coloured glass too, fixed in the windows of a building, indigo and gold. GLOW GO GEE GAWS glows after
+   a press and fades. If this velvet ever lightens to lavender, or a second bright thing joins the
+   glass, it is this room that moves.
+
+   Nothing moves unless somebody is painting or has pressed Let it turn slowly; never at Gentle. No
+   photograph is filtered or covered where it hangs. */
+body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); font-family: 'Proza Libre', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.kld-page { max-width: 940px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-kaleidoscope a { color: var(--kld-brass); }
+.room-kaleidoscope :focus-visible { outline: 3px solid var(--kld-brass); outline-offset: 3px; }
+.kld-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.kld-top__note, .kld-eyebrow { margin: 0; color: var(--kld-ink-2); letter-spacing: .06em; }
+.kld-head { margin: 32px 0 18px; }
+.kld-page h1 { margin: 6px 0 12px; font-family: 'Mystery Quest', 'Proza Libre', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: 1.05; color: var(--kld-ink); }
+.kld-lede { max-width: 62ch; margin: 0 0 8px; font-size: 21px; }
+.kld-page h2 { margin: 0 0 12px; font-family: 'Mystery Quest', 'Proza Libre', Georgia, serif; font-weight: 400; font-size: clamp(26px, 4.2vw, 36px); line-height: 1.15; color: var(--kld-ink); }
+.kld-btn { font: inherit; font-size: 17.5px; color: var(--kld-ink); background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.kld-btn[aria-pressed="true"] { color: var(--kld-brass); border-color: var(--kld-brass); }
+.kld-said { min-height: 1.6em; margin: 8px 0 0; color: var(--kld-ink-2); font-style: italic; }
+.kld-dialbox { margin: 30px 0; }
+.kld { margin: 10px 0 0; }
+.kld__bench { display: grid; grid-template-columns: minmax(240px, 480px) minmax(220px, 1fr); gap: 24px; align-items: start; }
+.kld__glass { display: block; width: 100%; height: auto; border-radius: 50%; border: 8px solid var(--kld-tube); background: var(--hearth); touch-action: none; cursor: crosshair; }
+.kld[data-kal-mode="look"] .kld__glass { cursor: default; }
+@media (max-width: 760px) { .kld__bench { grid-template-columns: 1fr; } }
+.kld__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.kld__label { margin: 0 0 4px; font-size: 14.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--kld-ink-2); }
+.kld__ink { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 16px; color: var(--kld-ink); background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 999px; padding: 5px 12px 5px 6px; cursor: pointer; }
+.kld__ink[aria-pressed="true"] { border-color: var(--kld-brass); color: var(--kld-brass); }
+.kld__swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--kld-tube); }
+.kld__hint, .kld__fact, .kld__fine { font-size: 16.5px; color: var(--kld-ink-2); }
+.kld-page .kld h2 { margin-top: 34px; }
+.kld-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 18px 0; align-items: start; }
+.kld-pic { margin: 0; }
+.kld__look { display: grid; }
+.kld-img { display: block; width: 100%; height: auto; border: 1px solid var(--kld-tube); border-radius: 4px; }
+.kld-credit { margin: 6px 0 8px; font-size: 14.5px; line-height: 1.4; color: var(--kld-ink-2); }
+.kld-card { margin: 34px 0; padding: 24px 28px; background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 8px; }
+.kld-card > p { max-width: 64ch; }
+
+/* §160 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -35323,7 +35434,7 @@ body.room-avalon { background: var(--avl-mist); color: var(--avl-ink); font-fami
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §157 says every
+   shipped with no rule here at all — which on a street whose §160 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -35447,7 +35558,7 @@ body.room-avalon { background: var(--avl-mist); color: var(--avl-ink); font-fami
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §158 ── Print ───────────────────────────────────────────────────────────────
+/* §161 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

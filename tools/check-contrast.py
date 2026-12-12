@@ -1190,6 +1190,25 @@ AVL_INK = "#232E36"
 AVL_INK_2 = "#46545D"
 AVL_APPLE = "#8E2835"
 
+# MIDWINTER IN THE YURT (§157), THE STAR WINDOW (§158) and THE KALEIDOSCOPE (§159): three rooms off the
+# Faery Yurt, Helen's asks of 2026-12-11, moved off her first page on 2026-12-12. Each is pale words and
+# one warm metal on a dark ground and on a card a little lighter.
+MDW_NIGHT = "#0F1A30"
+MDW_DRIFT = "#1A2947"
+MDW_SNOW = "#F2F5FA"
+MDW_INK2 = "#BCC8DC"
+MDW_LANTERN = "#F4C873"
+STW_SKY = "#080B14"
+STW_PANEL = "#121A2C"
+STW_INK = "#E9EEFB"
+STW_INK2 = "#AAB6D3"
+STW_GOLD = "#EFD58B"
+KLD_VELVET = "#1D1226"
+KLD_PANEL = "#2A1B36"
+KLD_INK = "#F6EEF8"
+KLD_INK2 = "#CDBAD5"
+KLD_BRASS = "#EFC56B"
+
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
     # colour and its name is set on it in the ink picked for that fill, light
@@ -1718,6 +1737,24 @@ PAIRS = [
     (RVD_STAR,  RVD_SLATE, False, "the road to rivendell: a link on a panel, and Rivendell's own name on the map"),
     (RVD_PEN,   RVD_PAGE,  False, "the road to rivendell: the Tengwar on the leaf, each letter and what it says on the chart, and every place's name on the vellum map"),
     (RVD_RED,   RVD_PAGE,  False, "the road to rivendell: the lands' names, Rivendell's own and the compass's N, in red ink on the vellum map"),
+    (MDW_SNOW,    MDW_NIGHT, False, "midwinter in the yurt: body text and the room's name on the night"),
+    (MDW_INK2,    MDW_NIGHT, False, "midwinter in the yurt: the eyebrow, the season's line, what the buttons say back and the sign-off on the night"),
+    (MDW_LANTERN, MDW_NIGHT, False, "midwinter in the yurt: links on the night, and the holly on the guild's board"),
+    (MDW_SNOW,    MDW_DRIFT, False, "midwinter in the yurt: headings, paragraphs, quotations and a button's words on a drift"),
+    (MDW_INK2,    MDW_DRIFT, False, "midwinter in the yurt: a quotation's source and a picture's credit on a drift"),
+    (MDW_LANTERN, MDW_DRIFT, False, "midwinter in the yurt: a link and a pressed button on a drift"),
+    (STW_INK,     STW_SKY,   False, "the star window: body text, the room's name and the stars on the sky"),
+    (STW_INK2,    STW_SKY,   False, "the star window: the eyebrow, the time, the hints, a star's name on the chart and the sign-off"),
+    (STW_GOLD,    STW_SKY,   False, "the star window: links, a picked constellation's name on the chart, and the fallen star on the guild's board"),
+    (STW_INK,     STW_PANEL, False, "the star window: paragraphs, the tales and a button's words on a panel"),
+    (STW_INK2,    STW_PANEL, False, "the star window: a picture's credit and the fine print on a panel"),
+    (STW_GOLD,    STW_PANEL, False, "the star window: a link, the tales' summary and a pressed button on a panel"),
+    (KLD_INK,     KLD_VELVET, False, "the kaleidoscope: body text and the room's name on the velvet"),
+    (KLD_INK2,    KLD_VELVET, False, "the kaleidoscope: the eyebrow, the labels, the hints, a picture's credit and the sign-off"),
+    (KLD_BRASS,   KLD_VELVET, False, "the kaleidoscope: links on the velvet, and the glass bead on the guild's board"),
+    (KLD_INK,     KLD_PANEL, False, "the kaleidoscope: a button's and a paint's words, and the credits card"),
+    (KLD_INK2,    KLD_PANEL, False, "the kaleidoscope: small words on the credits card"),
+    (KLD_BRASS,   KLD_PANEL, False, "the kaleidoscope: a pressed button and a link on the credits card"),
     (SGD_INK,   SGD_BRICK,   False, "the secret garden: body text and the room's name on the brick"),
     (SGD_INK_2, SGD_BRICK,   False, "the secret garden: the eyebrow, the labels, what the buttons say back and the sign-off on the brick"),
     (SGD_KEY,   SGD_BRICK,   False, "the secret garden: links on the brick, and the old key on the guild's board"),
@@ -4701,6 +4738,9 @@ VIA_COMPOSITE = {
 }
 
 ORNAMENT = {
+    "#7fa6c9": "midwinter in the yurt: --mdw-frost, the edge of every card, picture and button, 6.77 on --mdw-night and 5.65 on --mdw-drift. It carries no word.",
+    "#5e6f9e": "the star window: --stw-line, the lines that join the constellations and the edge of every panel and button, 3.97 on --stw-sky and 3.51 on --stw-panel. It carries no word; a picked constellation is drawn in the gold.",
+    "#8a5fa8": "the kaleidoscope: --kld-tube, the rim of the glass and the edge of every button and picture, 3.67 on --kld-velvet and 3.27 on --kld-panel. It carries no word.",
     "#3f5b34": "the secret garden: --sgd-ivy, the ivy over the wall and the rule beside a quotation, 1.43 on --sgd-brick and 4.95 on --sgd-door. It carries no word.",
     "#8fb069": "the secret garden: --sgd-leaf, young leaves and the green points coming up, 4.46 on --sgd-brick and 5.79 on --sgd-brick-2. It carries no word.",
     "#ee9aae": "the secret garden: --sgd-rose, the roses in the garden behind the door, 6.65 on --sgd-brick-2 and 1.38 on --sgd-door. It carries no word.",

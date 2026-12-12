@@ -2543,6 +2543,47 @@
         "--avl-isle"
       ]
     },
+    "midwinter-in-the-yurt.html": {
+      "kind": "newton",
+      "degree": 6,
+      "relax": 0.22,
+      "ground": "--mdw-night",
+      "inks": [
+        "--mdw-drift",
+        "--mdw-frost",
+        "--mdw-ink-2",
+        "--mdw-snow",
+        "--mdw-lantern"
+      ]
+    },
+    "the-star-window.html": {
+      "kind": "mandel",
+      "center": [-0.1011, 0.9563],
+      "depth": 140,
+      "span": 0.9,
+      "ground": "--stw-sky",
+      "inks": [
+        "--stw-panel",
+        "--stw-line",
+        "--stw-ink-2",
+        "--stw-gold",
+        "--stw-ink"
+      ]
+    },
+    "the-kaleidoscope.html": {
+      "kind": "julia",
+      "c": [-0.4, 0.6],
+      "orbit": 0.018,
+      "spin": 0.16,
+      "ground": "--kld-velvet",
+      "inks": [
+        "--kld-panel",
+        "--kld-tube",
+        "--kld-brass",
+        "--kld-ink-2",
+        "--kld-ink"
+      ]
+    },
     "faery-reading-room.html": {
       "kind": "orbit",
       "trap": "ring",

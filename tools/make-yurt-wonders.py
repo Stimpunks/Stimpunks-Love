@@ -51,6 +51,8 @@ from yurt_rooms import ROOT, esc, swap  # noqa: E402
 
 DATA = yurt_rooms.load("yurt-wonders.json")
 PAGE = ROOT / "faery-yurt.html"
+STARS_PAGE = ROOT / "the-star-window.html"
+KAL_PAGE = ROOT / "the-kaleidoscope.html"
 CSS = (ROOT / "love.css").read_text()
 STARS_JS = ROOT / "yurt-stars.js"
 KAL_JS = ROOT / "yurt-kaleidoscope.js"
@@ -58,184 +60,240 @@ MOON_JS = ROOT / "yurt-moon.js"
 CATALOGUE = ROOT / "yurt-stars.json"
 FORTUNE = re.compile(r"\b(horoscopes?|star signs?|zodiac sign|born under|your sign|fortune|destin(y|ed)|fate|"
                      r"personalit(y|ies)|lucky|luck|compatib\w+|rules? (your|their))\b", re.I)
-room = yurt_rooms.Room("the Star Window and the Kaleidoscope", "yurt-won__", DATA)
+# Two rooms out of one data file: each is held to its own pictures and lines.
+_kal_pics = [k for k, _ in DATA["kaleidoscope"]["looks"]]
+sroom = yurt_rooms.Room("The Star Window", "stw-", {"pictures": {k: v for k, v in DATA["pictures"].items() if k not in _kal_pics}, "quotes": DATA["quotes"]})
+kroom = yurt_rooms.Room("The Kaleidoscope", "kld-", {"pictures": {k: DATA["pictures"][k] for k in _kal_pics}, "quotes": {}})
+
+
+def dial(key, words):
+    return f"""
+  <section class="{key}-dialbox">
+    <div class="dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">{esc(words)}</p>
+    </div>
+  </section>"""
+
+
+def frame(key, title, lede, r, body, room):
+    """The page round a room: the way back, its name, the room, the dial, the credits."""
+    room.words(title, [r["note"], r["eyebrow"], r["back"], r["dial"], r["credits"]])
+    return f"""
+  <div class="{key}-top">
+    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; {esc(r['back'])}</a>
+    <p class="{key}-top__note">{esc(r['note'])}</p>
+  </div>
+  <header class="{key}-head">
+    <p class="{key}-eyebrow">{esc(r['eyebrow'])}</p>
+    <h1>{esc(title)}</h1>
+    <p class="{key}-lede">{esc(lede)}</p>
+  </header>
+{body}
+{dial(key, r['dial'])}
+  <section class="{key}-card {key}-credits" aria-labelledby="{key}-credits">
+    <h2 id="{key}-credits">Whose all this is</h2>
+    <p>{esc(r['credits'])} Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#the-star-window-and-the-kaleidoscope">the liner notes</a>.</p>
+  </section>
+  """
 
 
 def stars():
     import json
     s = DATA["stars"]
-    room.words("the star window", [s["intro"], s["fine"], s["under"]])
+    sroom.words("the star window", [s["intro"], s["fine"], s["under"]])
     try:
         cat = json.loads(CATALOGUE.read_text())
     except (OSError, ValueError):
-        room.refuse("yurt-stars.json is missing or is not JSON.")
+        sroom.refuse("yurt-stars.json is missing or is not JSON.")
         cat = {"stars": [], "lines": {}, "constellations": {}}
     if len(cat["stars"]) < 500 or not all(len(x) >= 3 for x in cat["stars"]):
-        room.refuse("yurt-stars.json has too few stars, or a star without its place and brightness.")
+        sroom.refuse("yurt-stars.json has too few stars, or a star without its place and brightness.")
     if "Olaf Frohn" not in cat.get("_source", "") or not (ROOT / "data" / "yurt-stars-LICENSE.txt").is_file():
-        room.refuse("the star catalogue has lost its credit to Olaf Frohn's d3-celestial, or its licence file in data/.")
+        sroom.refuse("the star catalogue has lost its credit to Olaf Frohn's d3-celestial, or its licence file in data/.")
     for cid in cat["constellations"]:
         if cid not in cat["lines"]:
-            room.refuse(f"yurt-stars.json names the constellation {cid} and has no lines for it.")
+            sroom.refuse(f"yurt-stars.json names the constellation {cid} and has no lines for it.")
     tales = []
     for cid, tale in s["tales"].items():
         c = cat["constellations"].get(cid)
         if not c:
-            room.refuse(f"a tale for {cid!r}, which the catalogue does not have.")
+            sroom.refuse(f"a tale for {cid!r}, which the catalogue does not have.")
             continue
-        room.words(f"the tale of {c['name']}", [tale])
+        sroom.words(f"the tale of {c['name']}", [tale])
         m = FORTUNE.search(tale)
         if m:
-            room.refuse(f"the tale of {c['name']}: {m.group(0)!r}. A tale is a story or how to find it, never a fortune.")
+            sroom.refuse(f"the tale of {c['name']}: {m.group(0)!r}. A tale is a story or how to find it, never a fortune.")
         tales.append(f'<li><b>{esc(c["name"])}</b>: <span data-stars-tale="{esc(cid)}">{esc(tale)}</span></li>')
     link = s["source"]
-    return f"""
-  <section class="hearth-card yurt-stars" aria-labelledby="star-window" data-yurt-stars>
-    <h2 id="star-window">The Star Window</h2>
-    <p class="section-intro">{esc(s['intro'])}</p>
-    {room.quote(s['quote'])}
-    <button type="button" class="yurt-magic__btn" data-stars-open hidden>Open the star window</button>
-    <p class="yurt-bell__said" data-stars-said aria-live="polite"></p>
-    <div class="yurt-stars__panel" data-stars-panel hidden>
-      <svg class="yurt-stars__sky" data-stars-sky viewBox="0 0 640 640" role="img" aria-label="A chart of the sky, with north at the top and east on the left. The same sky is in words underneath."></svg>
-      <p class="yurt-stars__when" data-stars-when></p>
-      <div class="yurt-stars__row" role="group" aria-label="Turn the sky to another time">
-        <button type="button" class="yurt-magic__btn" data-stars-step="-1">An hour earlier</button>
-        <button type="button" class="yurt-magic__btn" data-stars-step="now">Now</button>
-        <button type="button" class="yurt-magic__btn" data-stars-step="nine">Tonight at nine</button>
-        <button type="button" class="yurt-magic__btn" data-stars-step="midnight">Midnight</button>
-        <button type="button" class="yurt-magic__btn" data-stars-step="1">An hour later</button>
+    body = f"""
+  <section class="stw" aria-label="The sky through the crown" data-yurt-stars>
+    {sroom.quote(s['quote'])}
+    <button type="button" class="stw-btn" data-stars-open hidden>Open the star window</button>
+    <p class="stw-said" data-stars-said aria-live="polite"></p>
+    <div class="stw__panel" data-stars-panel hidden>
+      <svg class="stw__sky" data-stars-sky viewBox="0 0 640 640" role="img" aria-label="A chart of the sky, with north at the top and east on the left. The same sky is in words underneath."></svg>
+      <p class="stw__when" data-stars-when></p>
+      <div class="stw__row" role="group" aria-label="Turn the sky to another time">
+        <button type="button" class="stw-btn" data-stars-step="-1">An hour earlier</button>
+        <button type="button" class="stw-btn" data-stars-step="now">Now</button>
+        <button type="button" class="stw-btn" data-stars-step="nine">Tonight at nine</button>
+        <button type="button" class="stw-btn" data-stars-step="midnight">Midnight</button>
+        <button type="button" class="stw-btn" data-stars-step="1">An hour later</button>
       </div>
-      <h3 id="up-now">Up now</h3>
-      <p class="yurt-stars__hint">Highest first. Press one to pick it out on the chart and hear about it.</p>
-      <ul class="yurt-stars__list" data-stars-list></ul>
-      <p class="yurt-stars__story" data-stars-story aria-live="polite"></p>
+      <h2 id="up-now">Up now</h2>
+      <p class="stw__hint">Highest first. Press one to pick it out on the chart and hear about it.</p>
+      <ul class="stw__list" data-stars-list></ul>
+      <p class="stw__story" data-stars-story aria-live="polite"></p>
     </div>
-    <details class="yurt-stars__tales">
+  </section>
+  <section class="stw-card" aria-labelledby="stw-more">
+    <h2 id="stw-more">Stories and pictures</h2>
+    <details class="stw__tales">
       <summary>What the stories say about some of them</summary>
       <ul>
         {chr(10).join("        " + t for t in tales).strip()}
       </ul>
     </details>
-    {room.pictures(s['pictures'])}
-    <p class="yurt-stars__under">{esc(s['under'])} <a href="{esc(link['href'])}">{esc(link['text'])}</a></p>
-    <p class="yurt-stars__fine">{esc(s['fine'])} The place is set in <a href="#moon-calendar">the Moon Calendar</a>.</p>
-  </section>
-  """
+    {sroom.pictures(s['pictures'])}
+    <p class="stw__under">{esc(s['under'])} <a href="{esc(link['href'])}">{esc(link['text'])}</a></p>
+    <p class="stw__fine">{esc(s['fine'])} The place is set in <a href="faery-yurt.html#moon-calendar">the Moon Calendar, in the yurt</a>.</p>
+  </section>"""
+    return frame("stw", "The Star Window", s["intro"], s["room"], body, sroom)
 
 
 def kaleidoscope():
     k = DATA["kaleidoscope"]
-    room.words("the kaleidoscope", [k["intro"], k["fine"], k["fact"]["says"]])
+    kroom.words("the kaleidoscope", [k["intro"], k["fine"], k["fact"]["says"]])
     declared = set(re.findall(r"(--[a-z0-9-]+)\s*:", CSS))
     inks = []
     for i, (name, says) in enumerate(k["inks"]):
         if name not in declared:
-            room.refuse(f"the kaleidoscope paints in {name}, which love.css does not declare.")
-        inks.append(f'<button type="button" class="yurt-kal__ink" data-kal-ink="{esc(name)}" aria-pressed="{"true" if i == 0 else "false"}">'
-                    f'<span class="yurt-kal__swatch" style="background:var({esc(name)})" aria-hidden="true"></span>{esc(says)}</button>')
+            kroom.refuse(f"the kaleidoscope paints in {name}, which love.css does not declare.")
+        inks.append(f'<button type="button" class="kld__ink" data-kal-ink="{esc(name)}" aria-pressed="{"true" if i == 0 else "false"}">'
+                    f'<span class="kld__swatch" style="background:var({esc(name)})" aria-hidden="true"></span>{esc(says)}</button>')
     looks = []
     for key, says in k["looks"]:
-        ph = room.check_picture(key)
+        ph = kroom.check_picture(key)
         if not ph:
             continue
-        credit = re.sub(r"<[^>]+>", "", room.credit(ph)).replace("; resized.", ".")
-        looks.append(f'<figure class="yurt-won__pic yurt-kal__look"><img class="yurt-won__img" src="{esc(ph["file"])}" {yurt_rooms.imgsize.attrs(ROOT / ph["file"])} '
+        credit = re.sub(r"<[^>]+>", "", kroom.credit(ph)).replace("; resized.", ".")
+        looks.append(f'<figure class="kld-pic kld__look"><img class="kld-img" src="{esc(ph["file"])}" {yurt_rooms.imgsize.attrs(ROOT / ph["file"])} '
                      f'alt="{esc(ph["shows"])}" loading="lazy" decoding="async">'
-                     f'<figcaption class="yurt-won__credit">{room.credit(ph)}</figcaption>'
-                     f'<button type="button" class="yurt-magic__btn" data-kal-pic="{esc(ph["file"])}" data-kal-says="{esc(says)}" data-kal-credit="{esc(credit)}" aria-pressed="false" hidden>Look at {esc(says)} through it</button></figure>')
+                     f'<figcaption class="kld-credit">{kroom.credit(ph)}</figcaption>'
+                     f'<button type="button" class="kld-btn" data-kal-pic="{esc(ph["file"])}" data-kal-says="{esc(says)}" data-kal-credit="{esc(credit)}" aria-pressed="false" hidden>Look at {esc(says)} through it</button></figure>')
     f = k["fact"]
-    parts = "".join(f'<button type="button" class="yurt-magic__btn" data-kal-parts="{n}" aria-pressed="{"true" if n == 8 else "false"}">{n}</button>' for n in (6, 8, 12, 16))
-    widths = "".join(f'<button type="button" class="yurt-magic__btn" data-kal-width="{w}" aria-pressed="{"true" if w == 6 else "false"}">{says}</button>'
+    parts = "".join(f'<button type="button" class="kld-btn" data-kal-parts="{n}" aria-pressed="{"true" if n == 8 else "false"}">{n}</button>' for n in (6, 8, 12, 16))
+    widths = "".join(f'<button type="button" class="kld-btn" data-kal-width="{w}" aria-pressed="{"true" if w == 6 else "false"}">{says}</button>'
                      for w, says in ((3, "Fine"), (6, "Medium"), (12, "Bold")))
-    return f"""
-  <section class="hearth-card yurt-kal" aria-labelledby="kaleidoscope" data-yurt-kal>
-    <h2 id="kaleidoscope">The Kaleidoscope</h2>
-    <p class="section-intro">{esc(k['intro'])}</p>
-    <div class="yurt-kal__bench">
-      <canvas class="yurt-kal__glass" data-kal-glass width="900" height="900" role="img" aria-label="The glass of the kaleidoscope."></canvas>
-      <div class="yurt-kal__controls" data-kal-controls hidden>
-        <div class="yurt-kal__row" role="group" aria-label="What the glass does">
-          <button type="button" class="yurt-magic__btn" data-kal-mode-btn="paint" aria-pressed="true">Paint a mandala</button>
-          <button type="button" class="yurt-magic__btn" data-kal-mode-btn="look" aria-pressed="false">Look through the kaleidoscope</button>
+    body = f"""
+  <section class="kld" aria-label="The glass" data-yurt-kal>
+    <div class="kld__bench">
+      <canvas class="kld__glass" data-kal-glass width="900" height="900" role="img" aria-label="The glass of the kaleidoscope."></canvas>
+      <div class="kld__controls" data-kal-controls hidden>
+        <div class="kld__row" role="group" aria-label="What the glass does">
+          <button type="button" class="kld-btn" data-kal-mode-btn="paint" aria-pressed="true">Paint a mandala</button>
+          <button type="button" class="kld-btn" data-kal-mode-btn="look" aria-pressed="false">Look through the kaleidoscope</button>
         </div>
-        <p class="yurt-kal__label" id="kal-parts">How many parts</p>
-        <div class="yurt-kal__row" role="group" aria-labelledby="kal-parts">{parts}</div>
+        <p class="kld__label" id="kal-parts">How many parts</p>
+        <div class="kld__row" role="group" aria-labelledby="kal-parts">{parts}</div>
         <div data-kal-for="paint">
-          <p class="yurt-kal__label" id="kal-inks">Paint in</p>
-          <div class="yurt-kal__row" role="group" aria-labelledby="kal-inks">{''.join(inks)}</div>
-          <p class="yurt-kal__label" id="kal-brush">Brush</p>
-          <div class="yurt-kal__row" role="group" aria-labelledby="kal-brush">{widths}</div>
-          <div class="yurt-kal__row">
-            <button type="button" class="yurt-magic__btn" data-kal-one>Paint one for me</button>
-            <button type="button" class="yurt-magic__btn" data-kal-undo>Take that back</button>
-            <button type="button" class="yurt-magic__btn" data-kal-clear>Start again</button>
+          <p class="kld__label" id="kal-inks">Paint in</p>
+          <div class="kld__row" role="group" aria-labelledby="kal-inks">{''.join(inks)}</div>
+          <p class="kld__label" id="kal-brush">Brush</p>
+          <div class="kld__row" role="group" aria-labelledby="kal-brush">{widths}</div>
+          <div class="kld__row">
+            <button type="button" class="kld-btn" data-kal-one>Paint one for me</button>
+            <button type="button" class="kld-btn" data-kal-undo>Take that back</button>
+            <button type="button" class="kld-btn" data-kal-clear>Start again</button>
           </div>
-          <p class="yurt-kal__hint">Drag in the glass to paint. With a keyboard, Tab to the glass, then the arrow keys move the brush and Space puts it down and lifts it.</p>
+          <p class="kld__hint">Drag in the glass to paint. With a keyboard, Tab to the glass, then the arrow keys move the brush and Space puts it down and lifts it.</p>
         </div>
         <div data-kal-for="look" hidden>
-          <div class="yurt-kal__row">
-            <button type="button" class="yurt-magic__btn" data-kal-turn>Turn it</button>
-            <button type="button" class="yurt-magic__btn" data-kal-drift aria-pressed="false">Let it turn slowly</button>
+          <div class="kld__row">
+            <button type="button" class="kld-btn" data-kal-turn>Turn it</button>
+            <button type="button" class="kld-btn" data-kal-drift aria-pressed="false">Let it turn slowly</button>
           </div>
-          <p class="yurt-kal__hint">Choose what to look at from the photographs below.</p>
+          <p class="kld__hint">Choose what to look at from the photographs below.</p>
         </div>
-        <div class="yurt-kal__row"><button type="button" class="yurt-magic__btn" data-kal-save>Save it as a picture</button></div>
+        <div class="kld__row"><button type="button" class="kld-btn" data-kal-save>Save it as a picture</button></div>
       </div>
     </div>
-    <p class="yurt-bell__said" data-kal-said aria-live="polite"></p>
-    <h3 id="what-it-can-look-at">What it can look at</h3>
-    <div class="yurt-won__pics">{''.join(looks)}</div>
-    <p class="yurt-kal__fact">{esc(f['says'])} <a href="{esc(f['source'])}">Read about kaleidoscopes on {esc(f['source_name'])}</a></p>
-    <p class="yurt-stars__fine">{esc(k['fine'])}</p>
-  </section>
-  """
+    <p class="kld-said" data-kal-said aria-live="polite"></p>
+    <h2 id="what-it-can-look-at">What it can look at</h2>
+    <div class="kld-pics">{''.join(looks)}</div>
+    <p class="kld__fact">{esc(f['says'])} <a href="{esc(f['source'])}">Read about kaleidoscopes on {esc(f['source_name'])}</a></p>
+    <p class="kld__fine">{esc(k['fine'])}</p>
+  </section>"""
+    return frame("kld", "The Kaleidoscope", k["intro"], k["room"], body, kroom)
 
 
 def check_scripts():
-    room.check_script(STARS_JS, allow=("send",))
+    sroom.check_script(STARS_JS, allow=("send",))
     if STARS_JS.is_file():
         js = re.sub(r"/\*.*?\*/", "", STARS_JS.read_text(), flags=re.S)
         got = re.findall(r"fetch\(\s*'([^']+)'", js)
         if got != ["/yurt-stars.json"]:
-            room.refuse(f"yurt-stars.js fetches {got}. It fetches /yurt-stars.json, once, on a press, and nothing else.")
-    room.check_script(KAL_JS, allow=("timer",))
+            sroom.refuse(f"yurt-stars.js fetches {got}. It fetches /yurt-stars.json, once, on a press, and nothing else.")
+    kroom.check_script(KAL_JS, allow=("timer",))
     if KAL_JS.is_file():
         js = re.sub(r"/\*.*?\*/", "", KAL_JS.read_text(), flags=re.S)
         m = re.search(r"var TURN = (\d+)", js)
         if not m or int(m.group(1)) < 60:
-            room.refuse("yurt-kaleidoscope.js turns quicker than once round in a minute (TURN). Slower is the rule.")
+            kroom.refuse("yurt-kaleidoscope.js turns quicker than once round in a minute (TURN). Slower is the rule.")
         if "setInterval" in js or "setTimeout" in js:
-            room.refuse("yurt-kaleidoscope.js runs a timer. It draws while turning, by animation frames, and only after a press.")
+            kroom.refuse("yurt-kaleidoscope.js runs a timer. It draws while turning, by animation frames, and only after a press.")
         if "level() === 'gentle'" not in js or "document.hidden" not in js:
-            room.refuse("yurt-kaleidoscope.js no longer stops turning at Gentle or in a hidden tab.")
+            kroom.refuse("yurt-kaleidoscope.js no longer stops turning at Gentle or in a hidden tab.")
         if "requestAnimationFrame(frame)" not in js or js.count("turning = requestAnimationFrame(frame)") != 2:
-            room.refuse("yurt-kaleidoscope.js starts turning somewhere other than the press and its own next frame.")
+            kroom.refuse("yurt-kaleidoscope.js starts turning somewhere other than the press and its own next frame.")
     if "window.loveYurtMoon" not in MOON_JS.read_text():
-        room.refuse("yurt-moon.js no longer tells the star window where the Moon Calendar is set to (window.loveYurtMoon).")
+        sroom.refuse("yurt-moon.js no longer tells the star window where the Moon Calendar is set to (window.loveYurtMoon).")
 
 
 def main():
     if "--verify" in sys.argv:
-        sys.exit(0 if room.verify() else 1)
-    src = PAGE.read_text()
-    out = swap(room, src, "yurt-stars", stars(), "faery-yurt.html")
-    out = swap(room, out, "yurt-kaleidoscope", kaleidoscope(), "faery-yurt.html")
-    for href, what in (('href="#star-window"', "The Star Window"), ('href="#kaleidoscope"', "The Kaleidoscope")):
-        if href not in out:
-            room.refuse(f"the yurt's contents list has no line for {what}.")
-    for js in ("yurt-stars.js", "yurt-kaleidoscope.js"):
-        if f'<script src="{js}" defer></script>' not in out:
-            room.refuse(f"faery-yurt.html does not load {js}.")
-    room.unused()
-    room.check_css(CSS, moving=("yurt-stars__star",))
+        sys.exit(0 if sroom.verify() else 1)
+    ssrc, ksrc, ysrc = STARS_PAGE.read_text(), KAL_PAGE.read_text(), PAGE.read_text()
+    sout = swap(sroom, ssrc, "star-window", stars(), "the-star-window.html")
+    kout = swap(kroom, ksrc, "kaleidoscope", kaleidoscope(), "the-kaleidoscope.html")
+    # Helen asked for both off her first page, in rooms of their own (2026-12-12).
+    for gone in ("<!-- yurt-stars:begin -->", "<!-- yurt-kaleidoscope:begin -->", 'id="star-window"', 'id="kaleidoscope"'):
+        if gone in ysrc:
+            sroom.refuse("faery-yurt.html still carries the star window or the kaleidoscope. They are rooms of their own now.")
+    for page, room, out, scripts in (("the-star-window.html", sroom, sout, ("yurt-moon.js", "yurt-stars.js")), ("the-kaleidoscope.html", kroom, kout, ("yurt-kaleidoscope.js",))):
+        if f'href="{page}"' not in ysrc:
+            room.refuse(f"faery-yurt.html does not link to {page}; its map does that.")
+        for js in scripts:
+            if f'<script src="{js}" defer></script>' not in out:
+                room.refuse(f"{page} does not load {js}.")
+        if 'data-start="max"' not in out:
+            room.refuse(f"{page} does not start at MAX GLITTER, Helen's standing call for her rooms.")
+        if 'class="backlink" href="faery-yurt.html' not in out:
+            room.refuse(f"{page} has no way back to the yurt.")
+    if sout.index("yurt-moon.js") > sout.index("yurt-stars.js"):
+        sroom.refuse("the-star-window.html loads yurt-stars.js before yurt-moon.js, which tells it where the Moon Calendar is set to.")
+    sroom.unused()
+    kroom.unused()
+    sroom.check_css(CSS, moving=("stw__star",))
     for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
-        if "yurt-stars__star" in sel and re.search(r"\banimation(-name)?\s*:", body) and 'data-intensity="max"' not in sel:
-            room.refuse(f"love.css twinkles the star window's stars outside MAX GLITTER ({sel.strip()!r}).")
+        if "stw__star" in sel and re.search(r"\banimation(-name)?\s*:", body) and 'data-intensity="max"' not in sel:
+            sroom.refuse(f"love.css twinkles the star window's stars outside MAX GLITTER ({sel.strip()!r}).")
     check_scripts()
-    room.done("The Star Window and the Kaleidoscope: written into faery-yurt.html, every picture credited and every quotation sourced.")
-    if out != src:
-        PAGE.write_text(out)
+    ok = not (sroom.fail or kroom.fail)
+    sroom.done("The Star Window: its room written, every picture credited and every quotation sourced.")
+    kroom.done("The Kaleidoscope: its room written, every picture credited.")
+    if ok:
+        if sout != ssrc:
+            STARS_PAGE.write_text(sout)
+        if kout != ksrc:
+            KAL_PAGE.write_text(kout)
 
 
 if __name__ == "__main__":

@@ -1,23 +1,38 @@
-/* Midwinter in the Faery Yurt (Helen Edgar's ask, 2026-12-11). The section and
-   its drawing are written by tools/make-yurt-midwinter.py; this only reads the
-   date on the visitor's own device, once, when the page opens, and answers two
-   buttons. In season (the days are on the section, the northern hemisphere's)
-   it shows the snow on the crown at the head of the page and says how many
-   nights it is to the longest one; out of season it folds the box, which still
-   opens. Light the lantern lights the window in the drawing. Let it snow lets
-   the drawing's snow fall at Regular, and holds it still at MAX; at Gentle the
-   snow stays still and the words say so. It keeps nothing and sends nothing,
-   and a page left open past midnight changes when it is opened again. */
+/* Midwinter in the Yurt (Helen Edgar's asks, 2026-12-11 and 2026-12-12). The
+   room and its drawing are written by tools/make-yurt-midwinter.py. This file
+   is loaded by two pages. On the yurt's own page it does one thing: in season
+   (the days are on the crown's snow, the northern hemisphere's) it shows the
+   snow past the crown. In the room, midwinter-in-the-yurt.html, it reads the
+   date on the visitor's own device, once, says how many nights it is to the
+   longest one, and answers the buttons: Light the lantern lights the window in
+   the drawing; Let it snow lets the drawing's snow fall at Regular, and holds
+   it still at MAX; at Gentle the snow stays still and the words say so; Shake
+   the snow globe throws its snow up. It keeps nothing and sends nothing, and a
+   page left open past midnight changes when it is opened again. */
+(function () {
+  // The season, off whichever element carries its days.
+  function season(el) {
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    function day(name) { var p = (el.getAttribute(name) || '').split('-'); return { m: +p[0] - 1, d: +p[1] }; }
+    function after(a) { return today.getMonth() > a.m || (today.getMonth() === a.m && today.getDate() >= a.d); }
+    function before(a) { return today.getMonth() < a.m || (today.getMonth() === a.m && today.getDate() <= a.d); }
+    var from = day('data-from'), to = day('data-to');
+    var wraps = from.m > to.m || (from.m === to.m && from.d > to.d);
+    return wraps ? (after(from) || before(to)) : (after(from) && before(to));
+  }
+  var crown = document.querySelector('[data-crown-snow]');
+  if (crown && season(crown)) crown.removeAttribute('hidden');
+})();
+
 (function () {
   var box = document.querySelector('[data-yurt-midwinter]');
   if (!box) return;
   var root = document.documentElement;
-  var when = box.querySelector('[data-yurt-mw-when]');
-  var fold = box.querySelector('[data-yurt-mw-box]');
-  var said = box.querySelector('[data-yurt-mw-said]');
-  var controls = box.querySelector('[data-yurt-mw-controls]');
-  var lantern = box.querySelector('[data-yurt-mw-lantern]');
-  var snow = box.querySelector('[data-yurt-mw-snow]');
+  var when = box.querySelector('[data-mdw-when]');
+  var said = box.querySelector('[data-mdw-said]');
+  var controls = box.querySelector('[data-mdw-controls]');
+  var lantern = box.querySelector('[data-mdw-lantern]');
+  var snow = box.querySelector('[data-mdw-snow]');
   var DAY = 86400000;
   var now = new Date();
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -34,8 +49,6 @@
 
   function nights(n) { return n === 1 ? 'one night' : n + ' nights'; }
   if (inSeason) {
-    var crown = document.querySelector('[data-crown-snow]');
-    if (crown) crown.removeAttribute('hidden');
     // The longest night of this winter: this year's, or last year's once the
     // new year has come.
     var year = wraps && before(to) && !after(from) ? today.getFullYear() - 1 : today.getFullYear();
@@ -47,8 +60,7 @@
         : 'The longest night was ' + nights(-gap) + ' ago, and the light is coming back.';
     }
   } else {
-    if (fold) fold.removeAttribute('open');
-    if (when) when.textContent = 'Midwinter is packed away in its box until the first of December. Open the box to look anyway. The days are the northern hemisphere’s.';
+    if (when) when.textContent = 'By the date on your device it is not midwinter now, and the yurt is not dressed for it. The room is here all the same. The days are the northern hemisphere’s.';
   }
 
   function say(words) { if (said) said.textContent = words; }
@@ -91,17 +103,17 @@
   });
 })();
 
-/* THE SNOW GLOBE among the Small odd things: Shake the snow globe throws its
+/* THE SNOW GLOBE on the sill: Shake the snow globe throws its
    snow up and lets it settle, at Regular and MAX, and says so in words at every
    setting; at Gentle only the words. Nothing shakes it by itself, nothing is
    kept or sent, and it makes no sound. The class comes off when the last flake
    has landed, so it can be shaken again. */
 (function () {
-  var box = document.querySelector('[data-yurt-globe]');
+  var box = document.querySelector('[data-mdw-globe]');
   if (!box) return;
-  var btn = box.querySelector('[data-yurt-globe-shake]');
-  var said = box.querySelector('[data-yurt-globe-said]');
-  var art = box.querySelector('.yurt-globe__art');
+  var btn = box.querySelector('[data-mdw-globe-shake]');
+  var said = box.querySelector('[data-mdw-globe-said]');
+  var art = box.querySelector('.mdw-globe__art');
   if (!btn || !said || !art) return;
   var root = document.documentElement, falling = 0;
   function gentle() { return root.hasAttribute('data-low') || root.getAttribute('data-intensity') === 'gentle'; }
@@ -114,7 +126,7 @@
     if (gentle()) { said.textContent = box.getAttribute('data-gentle'); return; }
     art.classList.remove('is-shaken');
     void art.getBoundingClientRect();
-    falling = art.querySelectorAll('.yurt-globe__flake').length;
+    falling = art.querySelectorAll('.mdw-globe__flake').length;
     art.classList.add('is-shaken');
     said.textContent = box.getAttribute('data-shaken');
   });

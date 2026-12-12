@@ -2114,6 +2114,27 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--rvd .rvd-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--rvd h1 {{ font-size: 82px; margin: 0 !important; }}
 .og--rvd .og-lede {{ font-size: 25px; line-height: 1.4; color: var(--rvd-ink); }}
+.og--mdw {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--mdw .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--mdw .mdw__stage {{ flex: 0 0 auto; width: 540px; margin: 0; }}
+.og--mdw .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--mdw .mdw-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--mdw h1 {{ font-size: 70px; margin: 0 !important; }}
+.og--mdw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--stw {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--stw .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--stw .stw__sky {{ flex: 0 0 auto; width: 440px; margin: 0; }}
+.og--stw .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--stw .stw-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--stw h1 {{ font-size: 84px; margin: 0 !important; }}
+.og--stw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--kld {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
+.og--kld .og-head {{ display: flex; align-items: center; gap: 48px; }}
+.og--kld .og-kaleid {{ flex: 0 0 440px; width: 440px; height: 440px; margin: 0; }}
+.og--kld .og-words {{ display: flex; flex-direction: column; gap: 12px; text-align: left; }}
+.og--kld .kld-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--kld h1 {{ font-size: 70px; margin: 0 !important; }}
+.og--kld .og-lede {{ font-size: 23px; line-height: 1.4; }}
 .og--sgd {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
 .og--sgd .og-head {{ display: flex; align-items: center; gap: 48px; }}
 .og--sgd .sgd-stage {{ flex: 0 0 auto; width: 540px; margin: 0; }}
@@ -3244,6 +3265,108 @@ def card_hollow(p):
         f"the water. Beside it, small pale capitals reading behind the faery yurt, down "
         f"and into the rhizome, then \u201c{p['h1text']}\u201d in large pale "
         f"italic serif. Under that: {p['desc_plain']}",
+    )
+
+
+def _og_sky():
+    """The Star Window's card: the round window with a sky in it, drawn here from a
+    fixed seed in the room's own classes (the page's chart is drawn in the
+    visitor's browser, for their own night, so there is nothing to lift)."""
+    import math
+    import random
+    rnd = random.Random(1877)
+    o = ['<svg class="stw__sky" viewBox="0 0 640 640" aria-hidden="true">',
+         '<circle class="stw__ring" cx="320" cy="320" r="312"/>', '<circle class="stw__night" cx="320" cy="320" r="300"/>']
+    pts = []
+    for _ in range(230):
+        a, r = rnd.uniform(0, 2 * math.pi), 292 * math.sqrt(rnd.random())
+        pts.append((320 + r * math.cos(a), 320 + r * math.sin(a), rnd.choice((1.1, 1.3, 1.6, 2.0, 2.6))))
+    # A few shapes: from a bright star, to the nearest star not yet joined, and on.
+    free = list(range(len(pts)))
+    for seed in [i for i, q in enumerate(pts) if q[2] > 2.5][:11]:
+        if seed not in free:
+            continue
+        chain, here = [seed], seed
+        free.remove(seed)
+        for _ in range(rnd.choice((3, 4, 5))):
+            near = min(free, key=lambda j: (pts[j][0] - pts[here][0]) ** 2 + (pts[j][1] - pts[here][1]) ** 2)
+            free.remove(near)
+            chain.append(near)
+            here = near
+        d = " L".join(f"{pts[j][0]:.0f} {pts[j][1]:.0f}" for j in chain)
+        o.append(f'<g class="stw__lines"><path d="M{d}"/></g>')
+    for x, y, r in pts:
+        o.append(f'<circle class="stw__star{" stw__star--bright" if r > 2.5 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>')
+    return "".join(o) + "</svg>"
+
+
+def _og_glass():
+    """The Kaleidoscope's card: a mandala in the glass, drawn here in the yurt's
+    paints on the glass's own ground (the page's glass is a canvas)."""
+    import math
+    o = ['<svg class="og-kaleid" viewBox="0 0 400 400" width="440" height="440" aria-hidden="true">',
+         '<circle cx="200" cy="200" r="194" fill="var(--hearth)" stroke="var(--kld-tube)" stroke-width="10"/>']
+    for k in range(16):
+        a = k * 22.5
+        o.append(f'<g transform="rotate({a} 200 200)">'
+                 f'<path d="M200 200 C214 150 214 110 200 70 C186 110 186 150 200 200 Z" fill="none" stroke="var(--yurt-fog-rose)" stroke-width="3"/>'
+                 f'<path d="M200 60 C224 44 224 26 200 16 C176 26 176 44 200 60 Z" fill="none" stroke="var(--yurt-fog-sky)" stroke-width="3"/>'
+                 f'<circle cx="200" cy="112" r="6" fill="var(--candle)"/><circle cx="222" cy="150" r="4" fill="var(--yurt-fog-mint)"/>'
+                 f'<path d="M200 200 L212 168 L200 150 L188 168 Z" fill="var(--yurt-fog-lilac)"/></g>')
+    o.append('<circle cx="200" cy="200" r="14" fill="var(--toadstool)"/><circle cx="200" cy="200" r="6" fill="var(--candle)"/>')
+    return "".join(o) + "</svg>"
+
+
+def card_mdw(p):
+    return (
+        "",
+        f'<div class="mdw-page og og--mdw" data-fit="card">'
+        f'<div class="og-head">{p["mdwstage"]}<div class="og-words">'
+        f'<p class="mdw-eyebrow">off the faery yurt &middot; out in the snow</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card the deep blue of a snowy night. On the left, under a cap of snow, a drawing of a round "
+        f"tent with snow on its roof, a wreath on its door and a lantern in its round window, among "
+        f"snowy fir trees under a moon, with fairy lights strung to a tree and snow in the air. Beside "
+        f"it, small pale words reading off the faery yurt, out in the snow, then "
+        f"\u201c{p['h1text']}\u201d in large snow-white lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_stw(p):
+    return (
+        "",
+        f'<div class="stw-page og og--stw" data-fit="card">'
+        f'<div class="og-head">{_og_sky()}<div class="og-words">'
+        f'<p class="stw-eyebrow">off the faery yurt &middot; up through the crown</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A near-black card. On the left, a round window ringed in dark timber with a night sky in it: "
+        f"hundreds of small stars, a few of them gold, and thin lines joining some into shapes. Beside "
+        f"it, small pale words reading off the faery yurt, up through the crown, then "
+        f"\u201c{p['h1text']}\u201d in large thin pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_kld(p):
+    return (
+        "",
+        f'<div class="kld-page og og--kld" data-fit="card">'
+        f'<div class="og-head">{_og_glass()}<div class="og-words">'
+        f'<p class="kld-eyebrow">off the faery yurt &middot; in at the eyepiece</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div></div>'
+        f'</div>',
+        f"A card of dark plum velvet. On the left, a round glass with a purple rim and a mandala in "
+        f"it: sixteen rose petals, sky-blue buds, gold and mint beads and lilac darts, all the way "
+        f"round a red and gold centre. Beside it, small pale words reading off the faery yurt, in at "
+        f"the eyepiece, then \u201c{p['h1text']}\u201d in large pale curly lettering. Under that: "
+        f"{p['desc_plain']}",
     )
 
 
@@ -6875,6 +6998,9 @@ CARDS = {
     "room-looking-glass": card_lgh,
     "room-rivendell": card_rvd,
     "room-secret-garden": card_sgd,
+    "room-midwinter": card_mdw,
+    "room-star-window": card_stw,
+    "room-kaleidoscope": card_kld,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
     "hermitage":    card_herm,
@@ -6990,6 +7116,7 @@ def main():
         ("lghglass", "looking-glass-house.html", r'(<svg class="lgh-glass".*?</svg>)'),
         ("rvdvale", "the-road-to-rivendell.html", r'(<svg class="rvd-vale".*?</svg>)'),
         ("sgdstage", "the-secret-garden.html", r'(<div class="sgd-stage".*?</svg>\s*</div>)'),
+        ("mdwstage", "midwinter-in-the-yurt.html", r'(<div class="mdw__stage".*?</svg>\s*</div>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),

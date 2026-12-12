@@ -1017,6 +1017,57 @@
    "learned": "Avalon is Helen Edgar's, down to a boat behind her yurt: the isle of apples the old stories say King Arthur was rowed to, in Sir Thomas Malory's words and Tennyson's, with real photographs of Glastonbury Tor in the mist and the old paintings. The room says that these are stories, that nobody knows there was ever an Arthur, and that nothing in it is said to heal anybody."
   },
   {
+   "id": "mdw-holly",
+   "page": "midwinter-in-the-yurt.html",
+   "room": "Midwinter in the Yurt",
+   "title": "A sprig of holly",
+   "posted": "A sprig of holly has come off the garland over the door in Midwinter in the Yurt, off the Faery Yurt. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, and a coat",
+   "target": "a sprig of holly lying in the snow",
+   "code": "HOLLY",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and into the yurt at pitch 01.",
+    "In the yurt, look at the map by the door. Midwinter is out in the snow, just beside the way in.",
+    "At the very bottom of Midwinter in the Yurt, under whose it all is."
+   ],
+   "learned": "Midwinter in the Yurt is Helen Edgar's, off her yurt: the yurt on the longest night of the year, in the snow, with a lantern to light, snow to let fall and a snow globe to shake, real photographs of frost, holly, mistletoe and a robin, Monet's and Bruegel's winters, and lines from Shakespeare, Coleridge and Herrick. From the first of December to Twelfth Night there is snow past the crown of the yurt itself."
+  },
+  {
+   "id": "stw-star",
+   "page": "the-star-window.html",
+   "room": "The Star Window",
+   "title": "A fallen star",
+   "posted": "Something small and bright has come down through the crown and landed in The Star Window, off the Faery Yurt. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, lying down",
+   "target": "a small star lying on the floor",
+   "code": "FALLENSTAR",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and into the yurt at pitch 01.",
+    "In the yurt, look at the map by the door. The Star Window is in the middle, up through the crown.",
+    "At the very bottom of The Star Window, under whose it all is."
+   ],
+   "learned": "The Star Window is Helen Edgar's, off her yurt: the real night sky for tonight, looking straight up through the crown, from wherever her Moon Calendar is set to. Every star the eye can see is in its real place, worked out in your own browser, with the constellations joined up, their stories, and the whole sky in words as well. A story there is a story or a way to find a star, never a fortune."
+  },
+  {
+   "id": "kld-bead",
+   "page": "the-kaleidoscope.html",
+   "room": "The Kaleidoscope",
+   "title": "A glass bead",
+   "posted": "One of the glass beads has rolled out of the end of The Kaleidoscope, off the Faery Yurt. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, and one eye shut",
+   "target": "a glass bead lying on the floor",
+   "code": "GLASSBEAD",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and into the yurt at pitch 01.",
+    "In the yurt, look at the map by the door. The Kaleidoscope is on the low table.",
+    "At the very bottom of The Kaleidoscope, under whose it all is."
+   ],
+   "learned": "The Kaleidoscope is Helen Edgar's, off her yurt: a round glass to paint a mandala in, where every stroke is drawn again all the way round and mirrored, with a pointer or the keyboard, or to look through at a real photograph. It turns only when you ask it to, slowly, and never at Gentle, and what you make is yours to save."
+  },
+  {
    "id": "meadow-firefly",
    "page": "swaying-sweetgrass.html",
    "room": "Swaying Sweetgrass",

@@ -92,6 +92,13 @@ ids = set(re.findall(r'\bid="([\w-]+)"', page_src))
 for p in DATA["places"]:
     if p.get("section") and p["section"] not in ids:
         refuse(f"the map's place {p['name']!r} links to #{p['section']}, which her yurt's page does not have.")
+    # A place can be a room of its own that has no way through in the 3D yurt
+    # yet (Helen's ask, 2026-12-12: Midwinter, the Star Window and the
+    # Kaleidoscope off her first page and onto her map). Its name links to its page.
+    if p.get("page") and not (ROOT / p["page"]).exists():
+        refuse(f"the map's place {p['name']!r} goes to {p['page']}, which is not a page on the street.")
+    if p.get("page") and p.get("section"):
+        refuse(f"the map's place {p['name']!r} has a page and a section. One or the other.")
 
 # ── The drawing ──────────────────────────────────────────────────────────────
 W, H, CX, CY, R = 760, 640, 380, 316, 210
@@ -163,8 +170,8 @@ for p in DATA["places"]:
     anchor = "middle" if abs(math.sin(math.radians(p["angle"]))) < 0.3 else ("end" if math.sin(math.radians(p["angle"])) > 0 else "start")
     dx = {"middle": 0, "end": -10, "start": 10}[anchor]
     dy = 20 if abs(math.sin(math.radians(p["angle"]))) < 0.3 and math.cos(math.radians(p["angle"])) > 0 else 5
-    if p.get("section"):
-        go("#" + p["section"], p["short"], (x, y), (x + dx, y + dy), anchor, "place")
+    if p.get("section") or p.get("page"):
+        go(p.get("page") or "#" + p["section"], p["short"], (x, y), (x + dx, y + dy), anchor, "place")
     else:
         out.append(f'<text class="yurt-map__placename" x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{esc(p["short"])}</text>')
 for w in DATA["ways"]:
@@ -196,7 +203,8 @@ for w in items:
 places_words = sorted([p for p in DATA["places"] if p["angle"] != 180], key=lambda p: (p["angle"] - 180) % 360)
 pl = []
 for p in places_words:
-    name = f'<a href="#{p["section"]}">{esc(p["name"])}</a>' if p.get("section") else esc(p["name"])
+    name = (f'<a href="{p["page"]}">{esc(p["name"])}</a>' if p.get("page")
+            else f'<a href="#{p["section"]}">{esc(p["name"])}</a>' if p.get("section") else esc(p["name"]))
     pl.append(f"{name} at about {clock(p['angle'])}")
 block = f"""<section class="yurt-map hearth-card" aria-labelledby="yurt-map-h">
     <h2 id="yurt-map-h">A map of the yurt</h2>

@@ -317,5 +317,12 @@
     },
     "shaken": "Shaken. The snow flies up round the yurt and drifts down again, each flake in its own time; it takes about a quarter of a minute to settle.",
     "gentle": "Shaken, gently. At Gentle the snow stays where it lies, on the roof and round the door, and the globe keeps its own counsel."
+  },
+  "room": {
+    "eyebrow": "off the Faery Yurt · out in the snow",
+    "note": "the longest night · and the light coming back",
+    "back": "back to the yurt and its map",
+    "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the snow in the picture falls and its stars and lights twinkle slowly; at Regular the snow falls once you press Let it snow; at Gentle nothing moves. The snow globe is shaken only when you press it.",
+    "credits": "Midwinter in the Yurt is Helen Edgar’s, asked for on 11 December 2026 and given a room of its own the next day. The picture of the yurt in the snow and the snow globe are drawn by code, in her yurt’s own colours. The lines are William Shakespeare’s, Samuel Taylor Coleridge’s and Robert Herrick’s, each found word for word in its Project Gutenberg text."
   }
 }

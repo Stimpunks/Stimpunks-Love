@@ -50,7 +50,7 @@ def fir(x, base, h, rnd, snow=True):
     return "".join(out)
 
 
-def stars(rnd, count, w=W, h=H * .5, cls="yurt-mw__star"):
+def stars(rnd, count, w=W, h=H * .5, cls="mdw__star"):
     out = []
     for i in range(count):
         x, y = rnd.uniform(6, w - 6), rnd.uniform(6, h)
@@ -61,7 +61,7 @@ def stars(rnd, count, w=W, h=H * .5, cls="yurt-mw__star"):
     return "".join(out)
 
 
-def flakes(rnd, count, w=W, h=H, big=False, cls="yurt-mw__fall"):
+def flakes(rnd, count, w=W, h=H, big=False, cls="mdw__fall"):
     """One layer of snow: the flakes, and the same flakes a whole picture higher."""
     one = []
     for _ in range(count):
@@ -102,7 +102,7 @@ def yurt(cx, base, s=1.0, lamp=True):
     o.append(f'<ellipse cx="{X(0)}" cy="{Y(178)}" rx="{n(19 * s)}" ry="{n(5 * s)}" fill="{ink("canvas")}" stroke="{ink("timber")}" stroke-width="{n(2 * s)}"/>')
     o.append(f'<ellipse cx="{X(0)}" cy="{Y(178)}" rx="{n(10 * s)}" ry="{n(2.4 * s)}" fill="{ink("candle")}" opacity=".85"/>')
     for i, dx in enumerate((-5, 2, 8)):
-        o.append(f'<path class="yurt-mw__smoke" d="M{X(dx)} {Y(184)} q{n(7 * s)} {n(-12 * s)} 0 {n(-24 * s)} t0 {n(-24 * s)} t{n(3 * s)} {n(-20 * s)}" '
+        o.append(f'<path class="mdw__smoke" d="M{X(dx)} {Y(184)} q{n(7 * s)} {n(-12 * s)} 0 {n(-24 * s)} t0 {n(-24 * s)} t{n(3 * s)} {n(-20 * s)}" '
                  f'stroke="{ink("tallow-3")}" stroke-width="{n((3 - i * .6) * s)}" stroke-linecap="round" fill="none" opacity="{n(.42 - i * .08)}"/>')
     # the door, its flap tied back, and the holly wreath on it
     o.append(f'<path d="M{X(-22)} {Y(-3)} L{X(-22)} {Y(52)} Q{X(0)} {Y(74)} {X(22)} {Y(52)} L{X(22)} {Y(-3)} Z" fill="{ink("hearth")}" stroke="{ink("candle")}" stroke-width="{n(1.4 * s)}"/>')
@@ -112,13 +112,13 @@ def yurt(cx, base, s=1.0, lamp=True):
         o.append(f'<circle cx="{n(cx + (0 + 9 * math.cos(math.radians(a))) * s)}" cy="{n(base - (42 + 9 * math.sin(math.radians(a))) * s)}" r="{n(1.7 * s)}" fill="{ink("toadstool")}"/>')
     # the round window, and the lantern standing in it
     if lamp:
-        o.append(f'<ellipse class="yurt-mw__spill" cx="{X(-72)}" cy="{Y(-12)}" rx="{n(58 * s)}" ry="{n(11 * s)}" fill="{ink("candle")}" opacity="0"/>')
-        o.append(f'<circle class="yurt-mw__halo" cx="{X(-72)}" cy="{Y(40)}" r="{n(40 * s)}" fill="{ink("candle")}" opacity="0"/>')
+        o.append(f'<ellipse class="mdw__spill" cx="{X(-72)}" cy="{Y(-12)}" rx="{n(58 * s)}" ry="{n(11 * s)}" fill="{ink("candle")}" opacity="0"/>')
+        o.append(f'<circle class="mdw__halo" cx="{X(-72)}" cy="{Y(40)}" r="{n(40 * s)}" fill="{ink("candle")}" opacity="0"/>')
     o.append(f'<circle cx="{X(-72)}" cy="{Y(40)}" r="{n(17 * s)}" fill="{ink("hearth")}" stroke="{ink("tallow-3")}" stroke-width="{n(2.4 * s)}"/>')
-    o.append(f'<circle class="yurt-mw__pane" cx="{X(-72)}" cy="{Y(40)}" r="{n(15 * s)}" fill="{ink("candle")}" opacity=".16"/>')
+    o.append(f'<circle class="mdw__pane" cx="{X(-72)}" cy="{Y(40)}" r="{n(15 * s)}" fill="{ink("candle")}" opacity=".16"/>')
     o.append(f'<path d="M{X(-78)} {Y(27)} L{X(-66)} {Y(27)} L{X(-64)} {Y(46)} L{X(-80)} {Y(46)} Z" fill="{ink("timber")}" stroke="{ink("tallow-3")}" stroke-width="{n(1 * s)}"/>')
     o.append(f'<path d="M{X(-78)} {Y(46)} Q{X(-72)} {Y(56)} {X(-66)} {Y(46)}" fill="none" stroke="{ink("tallow-3")}" stroke-width="{n(1.2 * s)}"/>')
-    o.append(f'<path class="yurt-mw__flame" d="M{X(-72)} {Y(30)} Q{X(-67)} {Y(36)} {X(-72)} {Y(44)} Q{X(-77)} {Y(36)} {X(-72)} {Y(30)} Z" fill="{ink("ember-2")}" opacity=".35"/>')
+    o.append(f'<path class="mdw__flame" d="M{X(-72)} {Y(30)} Q{X(-67)} {Y(36)} {X(-72)} {Y(44)} Q{X(-77)} {Y(36)} {X(-72)} {Y(30)} Z" fill="{ink("ember-2")}" opacity=".35"/>')
     o.append(f'<path d="M{X(-89)} {Y(40)} L{X(-55)} {Y(40)} M{X(-72)} {Y(57)} L{X(-72)} {Y(23)}" stroke="{ink("tallow-3")}" stroke-width="{n(1.1 * s)}" opacity=".7"/>')
     return "".join(o)
 
@@ -165,7 +165,7 @@ def scene():
     o.append(f'<path d="M478 250 Q540 262 598 196" fill="none" stroke="{ink("tallow-3")}" stroke-width="1"/>')
     for i, (x, y) in enumerate(((492, 254), (510, 255), (528, 252), (546, 245), (562, 235), (577, 222), (590, 207))):
         c = ("ember-2", "candle", "yurt-fog-rose", "yurt-fog-mint", "candle", "yurt-fog-sky", "ember-2")[i]
-        o.append(f'<circle class="yurt-mw__bulb" cx="{x}" cy="{y}" r="2.6" fill="{ink(c)}" style="animation-delay:{n(i * .6)}s"/>')
+        o.append(f'<circle class="mdw__bulb" cx="{x}" cy="{y}" r="2.6" fill="{ink(c)}" style="animation-delay:{n(i * .6)}s"/>')
     o.append(yurt(352, 338))
     # footprints up to the door, and what stands in the snow
     for i in range(7):
@@ -176,7 +176,7 @@ def scene():
     # the snow coming down, far and near
     o.append(flakes(rnd, 70))
     o.append(flakes(rnd, 34, big=True))
-    return (f'<svg class="yurt-mw__scene" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">'
+    return (f'<svg class="mdw__scene" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">'
             + "".join(o) + "</svg>")
 
 
@@ -201,10 +201,10 @@ def globe():
     the foot is blank."""
     rnd = random.Random(1900)
     cx, cy, r = 130, 124, 104
-    o = ['<defs><clipPath id="yurt-globe-glass"><circle cx="130" cy="124" r="101"/></clipPath></defs>']
+    o = ['<defs><clipPath id="mdw-globe-glass"><circle cx="130" cy="124" r="101"/></clipPath></defs>']
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{ink("hearth")}" stroke="{ink("tallow-3")}" stroke-width="3"/>')
-    o.append('<g clip-path="url(#yurt-globe-glass)">')
-    o.append(stars(rnd, 16, w=260, h=110, cls="yurt-globe__star"))
+    o.append('<g clip-path="url(#mdw-globe-glass)">')
+    o.append(stars(rnd, 16, w=260, h=110, cls="mdw-globe__star"))
     o.append(f'<path d="M20 196 Q80 170 130 184 T240 178 L240 240 L20 240 Z" fill="{ink("tent")}"/>')
     o.append(fir(62, 196, 74, rnd) + fir(204, 194, 88, rnd))
     o.append(f'<path d="M20 190 Q76 180 130 190 T240 186 L240 240 L20 240 Z" fill="{ink("tallow")}"/>')
@@ -219,7 +219,7 @@ def globe():
         else:
             x, y = rnd.uniform(44, 216), rnd.uniform(196, 214)
         ux, uy = rnd.uniform(40, 220) - x, rnd.uniform(38, 150) - y
-        flakes_.append(f'<circle class="yurt-globe__flake" cx="{n(x)}" cy="{n(y)}" r="{n(rnd.uniform(1.3, 2.4))}" '
+        flakes_.append(f'<circle class="mdw-globe__flake" cx="{n(x)}" cy="{n(y)}" r="{n(rnd.uniform(1.3, 2.4))}" '
                        f'style="--ux:{n(ux)}px;--uy:{n(uy)}px;--sx:{n(rnd.uniform(-14, 14))}px;animation-duration:{n(rnd.uniform(9, 16))}s"/>')
     o.append(f'<g fill="{ink("tallow")}">' + "".join(flakes_) + "</g>")
     o.append("</g>")
@@ -229,4 +229,4 @@ def globe():
     o.append(f'<path d="M52 212 Q130 236 208 212 L222 250 Q130 268 38 250 Z" fill="{ink("timber")}" stroke="{ink("tallow-3")}" stroke-width="1.5"/>')
     o.append(f'<path d="M46 232 Q130 252 214 232" fill="none" stroke="{ink("ember")}" stroke-width="2" opacity=".7"/>')
     o.append(f'<rect x="104" y="238" width="52" height="12" rx="2" fill="{ink("candle")}" opacity=".85"/>')
-    return ('<svg class="yurt-globe__art" viewBox="0 0 260 272" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>")
+    return ('<svg class="mdw-globe__art" viewBox="0 0 260 272" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>")

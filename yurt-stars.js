@@ -31,7 +31,7 @@
   var R = 300, C = 320;                       // the chart's radius and centre, in its own units
   var data = null, when = 0, picked = '';
   var stories = {};
-  Array.prototype.forEach.call(box.querySelectorAll('[data-stars-tale]'), function (li) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stars-tale]'), function (li) {
     stories[li.getAttribute('data-stars-tale')] = li.textContent;
   });
 
@@ -79,15 +79,15 @@
   function draw() {
     var w = place(), T = lst(when, w.lon);
     while (sky.firstChild) sky.removeChild(sky.firstChild);
-    sky.appendChild(el('circle', { cx: C, cy: C, r: R + 12, 'class': 'yurt-stars__ring' }));
-    sky.appendChild(el('circle', { cx: C, cy: C, r: R, 'class': 'yurt-stars__night' }));
+    sky.appendChild(el('circle', { cx: C, cy: C, r: R + 12, 'class': 'stw__ring' }));
+    sky.appendChild(el('circle', { cx: C, cy: C, r: R, 'class': 'stw__night' }));
     [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) {
       var p = spot({ alt: -5.5, az: c[1] });
-      sky.appendChild(el('text', { x: p.x, y: p.y + 5, 'class': 'yurt-stars__point', 'text-anchor': 'middle' }, c[0]));
+      sky.appendChild(el('text', { x: p.x, y: p.y + 5, 'class': 'stw__point', 'text-anchor': 'middle' }, c[0]));
     });
     var up = [];
     Object.keys(data.lines).forEach(function (id) {
-      var g = el('g', { 'class': 'yurt-stars__lines' + (id === picked ? ' is-picked' : ''), 'data-con': id });
+      var g = el('g', { 'class': 'stw__lines' + (id === picked ? ' is-picked' : ''), 'data-con': id });
       var seen = 0, all = 0;
       data.lines[id].forEach(function (seg) {
         var d = '', pen = false;
@@ -112,13 +112,13 @@
       var p = spot(s), m = st[2];
       var r = m < 0 ? 4.4 : m < 1 ? 3.6 : m < 2 ? 2.8 : m < 3 ? 2.1 : m < 4 ? 1.5 : 1.05;
       sky.appendChild(el('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: r,
-        'class': 'yurt-stars__star' + (m < 1.6 ? ' yurt-stars__star--bright' : ''), style: 'animation-delay:' + ((st[0] * 7) % 5).toFixed(1) + 's' }));
-      if (st[3] && s.alt > 6) sky.appendChild(el('text', { x: (p.x + r + 4).toFixed(1), y: (p.y + 4).toFixed(1), 'class': 'yurt-stars__name' }, st[3]));
+        'class': 'stw__star' + (m < 1.6 ? ' stw__star--bright' : ''), style: 'animation-delay:' + ((st[0] * 7) % 5).toFixed(1) + 's' }));
+      if (st[3] && s.alt > 6) sky.appendChild(el('text', { x: (p.x + r + 4).toFixed(1), y: (p.y + 4).toFixed(1), 'class': 'stw__name' }, st[3]));
     });
     up.forEach(function (u) {
       if (u.id !== picked || u.alt < 4) return;
       var p = spot(u);
-      sky.appendChild(el('text', { x: p.x.toFixed(1), y: p.y.toFixed(1), 'class': 'yurt-stars__con', 'text-anchor': 'middle' }, u.name));
+      sky.appendChild(el('text', { x: p.x.toFixed(1), y: p.y.toFixed(1), 'class': 'stw__con', 'text-anchor': 'middle' }, u.name));
     });
     // The same sky in words, and a button for every constellation that is up.
     up.sort(function (a, b) { return b.alt - a.alt; });
@@ -126,7 +126,7 @@
     while (list.firstChild) list.removeChild(list.firstChild);
     up.forEach(function (u) {
       var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.className = 'yurt-stars__pick'; b.setAttribute('aria-pressed', u.id === picked ? 'true' : 'false');
+      b.type = 'button'; b.className = 'stw__pick'; b.setAttribute('aria-pressed', u.id === picked ? 'true' : 'false');
       b.textContent = u.name + (u.en && u.en !== u.name ? ', ' + u.en : '');
       b.addEventListener('click', function () { pick(u); });
       li.appendChild(b);

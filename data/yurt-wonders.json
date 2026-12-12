@@ -36,6 +36,13 @@
     "source": {
       "href": "https://en.wikipedia.org/wiki/Starry_Night_Over_the_Rh%C3%B4ne",
       "text": "Read about the painting on Wikipedia"
+    },
+    "room": {
+      "eyebrow": "off the Faery Yurt · up through the crown",
+      "note": "lie back · north is at the top",
+      "back": "back to the yurt and its map",
+      "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the brightest stars on the chart twinkle slowly. Nothing else in the room moves, at any setting.",
+      "credits": "The Star Window is Helen Edgar’s, asked for on 11 December 2026 and given a room of its own the next day. The chart is drawn in your own browser from Olaf Frohn’s list of stars, from d3-celestial, under its BSD licence. The lines are Gerard Manley Hopkins’s."
     }
   },
   "kaleidoscope": {
@@ -109,7 +116,14 @@
         "whirlpool",
         "the Whirlpool Galaxy"
       ]
-    ]
+    ],
+    "room": {
+      "eyebrow": "off the Faery Yurt · in at the eyepiece",
+      "note": "paint a mandala · or look through it",
+      "back": "back to the yurt and its map",
+      "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves by itself at any setting: the glass turns slowly only after you press Let it turn slowly, and never at Gentle.",
+      "credits": "The Kaleidoscope is Helen Edgar’s, asked for on 11 December 2026 and given a room of its own the next day. The glass is a canvas drawn in your own browser, and its paints are her yurt’s own colours."
+    }
   },
   "quotes": {
     "hopkins": {

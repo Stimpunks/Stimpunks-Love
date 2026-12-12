@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-start="max">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kaleidoscope &mdash; Stimpunks.World</title>
+<meta name="description" content="Off Helen&#x27;s Faery Yurt: a round glass to paint a mandala in, where every stroke is drawn again all the way round and mirrored, with a pointer or the keyboard. Or look through it at a real photograph of a rose window, a peacock feather, frost or a galaxy, and save what you made as a picture.">
+<link rel="canonical" href="https://stimpunks.world/the-kaleidoscope.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1D1226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stimpunks.World">
+<meta property="og:title" content="The Kaleidoscope &mdash; Stimpunks.World">
+<meta property="og:description" content="Off Helen&#x27;s Faery Yurt: paint a mandala in a round glass, every stroke mirrored all the way round, or look through it at a rose window, a peacock feather, frost or a galaxy.">
+<meta property="og:url" content="https://stimpunks.world/the-kaleidoscope.html">
+<meta property="og:image" content="https://stimpunks.world/og/the-kaleidoscope.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A card of dark plum velvet. On the left, a round glass with a purple rim and a mandala in it: sixteen rose petals, sky-blue buds, gold and mint beads and lilac darts, all the way round a red and gold centre. Beside it, small pale words reading off the faery yurt, in at the eyepiece, then “The Kaleidoscope” in large pale curly lettering. Under that: Off Helen&#x27;s Faery Yurt: paint a mandala in a round glass, every stroke mirrored all the way round, or look through it at a rose window, a peacock feather, frost or a galaxy.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Stimpunks.World — what changed on the street">
+<link rel="preload" href="fonts/mystery-quest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="love.css">
+<!-- The dial's default, applied BEFORE first paint. Deferred to love.js it would
+     flash the loud version at somebody whose device asked for the quiet one. A
+     stored choice wins over the media query, including a choice to turn it UP. -->
+<script>var d=document.documentElement,v=matchMedia('(prefers-reduced-motion: reduce)').matches?'gentle':'regular';try{var s=localStorage.getItem('love-intensity');if(s==='gentle'||s==='regular'||s==='max'){v=s;}var l=localStorage.getItem('love-low');if(l==='warm'||l==='cool'||l==='green'||l==='red'){d.setAttribute('data-low',l);v='gentle';}}catch(e){}d.setAttribute('data-intensity',v);</script>
+<!-- structured-data:begin -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/the-kaleidoscope.html#webpage","url":"https://stimpunks.world/the-kaleidoscope.html","name":"The Kaleidoscope — Stimpunks.World","description":"Off Helen's Faery Yurt: a round glass to paint a mandala in, where every stroke is drawn again all the way round and mirrored, with a pointer or the keyboard. Or look through it at a real photograph of a rose window, a peacock feather, frost or a galaxy, and save what you made as a picture.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
+<!-- structured-data:end -->
+</head>
+<body class="room-kaleidoscope" id="top">
+<a class="skip" href="#main">Skip to The Kaleidoscope</a>
+
+<main id="main" class="kld-page">
+
+  <!-- THE KALEIDOSCOPE: Helen Edgar's, off her Faery Yurt. Asked for on
+       2026-12-11 as part of her yurt's first page, and given a room of its own
+       on 2026-12-12 ("make all these separate rooms and not on first page and
+       add to my map"). Everything between the markers is written by
+       tools/make-yurt-wonders.py out of data/yurt-wonders.json.
+       Never hand-edit between the markers. -->
+  <!-- kaleidoscope:begin -->
+  <div class="kld-top">
+    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back to the yurt and its map</a>
+    <p class="kld-top__note">paint a mandala · or look through it</p>
+  </div>
+  <header class="kld-head">
+    <p class="kld-eyebrow">off the Faery Yurt · in at the eyepiece</p>
+    <h1>The Kaleidoscope</h1>
+    <p class="kld-lede">A round glass that does two things. Paint in it, and every stroke you make is drawn again all the way round and mirrored, so whatever you draw comes out as a mandala. Or look through it at a real photograph, and the picture is cut into a wedge and mirrored round the circle, the way the mirrors in a real kaleidoscope do it.</p>
+  </header>
+
+  <section class="kld" aria-label="The glass" data-yurt-kal>
+    <div class="kld__bench">
+      <canvas class="kld__glass" data-kal-glass width="900" height="900" role="img" aria-label="The glass of the kaleidoscope."></canvas>
+      <div class="kld__controls" data-kal-controls hidden>
+        <div class="kld__row" role="group" aria-label="What the glass does">
+          <button type="button" class="kld-btn" data-kal-mode-btn="paint" aria-pressed="true">Paint a mandala</button>
+          <button type="button" class="kld-btn" data-kal-mode-btn="look" aria-pressed="false">Look through the kaleidoscope</button>
+        </div>
+        <p class="kld__label" id="kal-parts">How many parts</p>
+        <div class="kld__row" role="group" aria-labelledby="kal-parts"><button type="button" class="kld-btn" data-kal-parts="6" aria-pressed="false">6</button><button type="button" class="kld-btn" data-kal-parts="8" aria-pressed="true">8</button><button type="button" class="kld-btn" data-kal-parts="12" aria-pressed="false">12</button><button type="button" class="kld-btn" data-kal-parts="16" aria-pressed="false">16</button></div>
+        <div data-kal-for="paint">
+          <p class="kld__label" id="kal-inks">Paint in</p>
+          <div class="kld__row" role="group" aria-labelledby="kal-inks"><button type="button" class="kld__ink" data-kal-ink="--candle" aria-pressed="true"><span class="kld__swatch" style="background:var(--candle)" aria-hidden="true"></span>Candle gold</button><button type="button" class="kld__ink" data-kal-ink="--ember-2" aria-pressed="false"><span class="kld__swatch" style="background:var(--ember-2)" aria-hidden="true"></span>Ember</button><button type="button" class="kld__ink" data-kal-ink="--yurt-fog-rose" aria-pressed="false"><span class="kld__swatch" style="background:var(--yurt-fog-rose)" aria-hidden="true"></span>Rose</button><button type="button" class="kld__ink" data-kal-ink="--yurt-fog-lilac" aria-pressed="false"><span class="kld__swatch" style="background:var(--yurt-fog-lilac)" aria-hidden="true"></span>Lilac</button><button type="button" class="kld__ink" data-kal-ink="--yurt-fog-sky" aria-pressed="false"><span class="kld__swatch" style="background:var(--yurt-fog-sky)" aria-hidden="true"></span>Sky blue</button><button type="button" class="kld__ink" data-kal-ink="--yurt-fog-mint" aria-pressed="false"><span class="kld__swatch" style="background:var(--yurt-fog-mint)" aria-hidden="true"></span>Mint</button><button type="button" class="kld__ink" data-kal-ink="--toadstool" aria-pressed="false"><span class="kld__swatch" style="background:var(--toadstool)" aria-hidden="true"></span>Toadstool red</button><button type="button" class="kld__ink" data-kal-ink="--tallow" aria-pressed="false"><span class="kld__swatch" style="background:var(--tallow)" aria-hidden="true"></span>Cream</button></div>
+          <p class="kld__label" id="kal-brush">Brush</p>
+          <div class="kld__row" role="group" aria-labelledby="kal-brush"><button type="button" class="kld-btn" data-kal-width="3" aria-pressed="false">Fine</button><button type="button" class="kld-btn" data-kal-width="6" aria-pressed="true">Medium</button><button type="button" class="kld-btn" data-kal-width="12" aria-pressed="false">Bold</button></div>
+          <div class="kld__row">
+            <button type="button" class="kld-btn" data-kal-one>Paint one for me</button>
+            <button type="button" class="kld-btn" data-kal-undo>Take that back</button>
+            <button type="button" class="kld-btn" data-kal-clear>Start again</button>
+          </div>
+          <p class="kld__hint">Drag in the glass to paint. With a keyboard, Tab to the glass, then the arrow keys move the brush and Space puts it down and lifts it.</p>
+        </div>
+        <div data-kal-for="look" hidden>
+          <div class="kld__row">
+            <button type="button" class="kld-btn" data-kal-turn>Turn it</button>
+            <button type="button" class="kld-btn" data-kal-drift aria-pressed="false">Let it turn slowly</button>
+          </div>
+          <p class="kld__hint">Choose what to look at from the photographs below.</p>
+        </div>
+        <div class="kld__row"><button type="button" class="kld-btn" data-kal-save>Save it as a picture</button></div>
+      </div>
+    </div>
+    <p class="kld-said" data-kal-said aria-live="polite"></p>
+    <h2 id="what-it-can-look-at">What it can look at</h2>
+    <div class="kld-pics"><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/wonders/rose-window.jpg" width="1280" height="1772" alt="The north rose window of Chartres Cathedral: a great wheel of stained glass in deep blue and red, ringed with squares and circles of glass, above five tall windows." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Eusebius, public domain, <a href="https://commons.wikimedia.org/wiki/File:Chartres_-_cath%C3%A9drale_-_rosace_nord.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/wonders/rose-window.jpg" data-kal-says="a rose window" data-kal-credit="Photograph by Eusebius, public domain, via Wikimedia Commons." aria-pressed="false" hidden>Look at a rose window through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/wonders/peacock.jpg" width="1280" height="984" alt="The eye of a peacock&#x27;s tail feather, very close: a dark blue heart inside rings of turquoise, bronze and green, among fine green barbs." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Mister rf, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Peacock_feather_close-up.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/wonders/peacock.jpg" data-kal-says="a peacock feather" data-kal-credit="Photograph by Mister rf, CC BY-SA 4.0, via Wikimedia Commons." aria-pressed="false" hidden>Look at a peacock feather through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/wonders/autumn-leaves.jpg" width="1280" height="854" alt="Red and orange maple leaves on a branch, with soft yellow and white light behind." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Sumitsurai, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Autumn_Leaves_-_Caversham_Court_-_Reading.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/wonders/autumn-leaves.jpg" data-kal-says="autumn leaves" data-kal-credit="Photograph by Sumitsurai, CC BY-SA 4.0, via Wikimedia Commons." aria-pressed="false" hidden>Look at autumn leaves through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/wonders/bismuth.jpg" width="1280" height="960" alt="A crystal of bismuth, built of square stepped spirals, its surface shining gold, pink, green and blue, on a white ground." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Dschwen, <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a>, <a href="https://commons.wikimedia.org/wiki/File:Bismuth_crystal_macro.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/wonders/bismuth.jpg" data-kal-says="a bismuth crystal" data-kal-credit="Photograph by Dschwen, CC BY 2.5, via Wikimedia Commons." aria-pressed="false" hidden>Look at a bismuth crystal through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/midwinter/aurora.jpg" width="1280" height="834" alt="Green northern lights curling across a dark blue sky over a frozen lake and snow, with a line of trees on the far shore, in Alaska." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Senior Airman Joshua Strang, United States Air Force, public domain, <a href="https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/midwinter/aurora.jpg" data-kal-says="the northern lights" data-kal-credit="Photograph by Senior Airman Joshua Strang, United States Air Force, public domain, via Wikimedia Commons." aria-pressed="false" hidden>Look at the northern lights through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/midwinter/frost-window.jpg" width="1280" height="742" alt="Frost on a window pane, grown into feathery fern shapes, white and pale blue with warm light behind." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by Alexandr Frolov, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Frost_on_the_window_05.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/midwinter/frost-window.jpg" data-kal-says="frost on a window" data-kal-credit="Photograph by Alexandr Frolov, CC BY-SA 4.0, via Wikimedia Commons." aria-pressed="false" hidden>Look at frost on a window through it</button></figure><figure class="kld-pic kld__look"><img class="kld-img" src="faery-yurt/whirlpool.jpg" width="1400" height="971" alt="The Whirlpool Galaxy: a great spiral of stars seen face on, its arms blue and pink round a bright yellow heart, with a smaller galaxy at the end of one arm." loading="lazy" decoding="async"><figcaption class="kld-credit">Photograph by NASA and ESA, from the Hubble Space Telescope, public domain, <a href="https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg">via Wikimedia Commons</a>; resized.</figcaption><button type="button" class="kld-btn" data-kal-pic="faery-yurt/whirlpool.jpg" data-kal-says="the Whirlpool Galaxy" data-kal-credit="Photograph by NASA and ESA, from the Hubble Space Telescope, public domain, via Wikimedia Commons." aria-pressed="false" hidden>Look at the Whirlpool Galaxy through it</button></figure></div>
+    <p class="kld__fact">Sir David Brewster made the first kaleidoscope while experimenting with light and mirrors, and it was patented in July 1817. He made its name out of Greek words for beautiful and form. <a href="https://en.wikipedia.org/wiki/Kaleidoscope">Read about kaleidoscopes on Wikipedia</a></p>
+    <p class="kld__fine">Nothing in it moves unless you are painting, or have pressed Let it turn slowly, which turns the picture once round in a minute and a half and stops when you say or when you leave the tab; it never turns at Gentle. Nothing flashes. It keeps nothing and sends nothing: Save it as a picture is a download to your own device. Seen through the glass a photograph is changed, which its licence allows; each one hangs below as it really is, with whose it is.</p>
+  </section>
+
+  <section class="kld-dialbox">
+    <div class="dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves by itself at any setting: the glass turns slowly only after you press Let it turn slowly, and never at Gentle.</p>
+    </div>
+  </section>
+  <section class="kld-card kld-credits" aria-labelledby="kld-credits">
+    <h2 id="kld-credits">Whose all this is</h2>
+    <p>The Kaleidoscope is Helen Edgar’s, asked for on 11 December 2026 and given a room of its own the next day. The glass is a canvas drawn in your own browser, and its paints are her yurt’s own colours. Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#the-star-window-and-the-kaleidoscope">the liner notes</a>.</p>
+  </section>
+  <!-- kaleidoscope:end -->
+
+  <!-- quest:kld-bead:begin -->
+  <details class="quest" data-quest="kld-bead" data-code="GLASSBEAD">
+    <summary class="quest__mark">
+      <svg class="quest__draw" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="10" fill="none" stroke="var(--kld-brass)" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="none" stroke="var(--kld-brass)" stroke-width="2"/><path d="M16 6 V13 M16 19 V26 M6 16 H13 M19 16 H26" stroke="var(--kld-brass)" stroke-width="1.8" stroke-linecap="round"/><path d="M10 9 q2 -2 4 -2" fill="none" stroke="var(--kld-brass)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="quest__label">Job marker &mdash; a glass bead lying on the floor</span>
+    </summary>
+    <div class="quest__panel">
+      <p class="quest__what"><b>You have found a job marker.</b> The Adventurer&rsquo;s Guild is a shopfront on the street, and it posts jobs that send you round these rooms. Take the code below to its board and that job is done. Nothing here is scored, nothing expires, and one is a perfectly good number of jobs to do.</p>
+      <p class="quest__job"><b>The job:</b> A glass bead</p>
+      <p class="quest__code">Quest code: <b class="quest__word">GLASSBEAD</b></p>
+      <p class="quest__go"><a href="adventurers-guild.html?code=GLASSBEAD">Hand it in at the Adventurer&rsquo;s Guild &rarr;</a></p>
+    </div>
+  </details>
+<!-- quest:kld-bead:end -->
+
+</main>
+
+<!-- signoff:begin -->
+<footer class="signoff">
+  <p class="signoff__line"><a href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a> &middot; <a href="map.html#at-the-kaleidoscope">Where am I?</a> &middot; <a href="about.html">About</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="mission.html">Mission</a> &middot; <a href="design.html">How it’s made</a> &middot; <a href="your-room.html">Your Room</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="feed.xml">Feed</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street. <a href="https://www.netlify.com/">This site is powered by Netlify</a>.</p>
+  <p class="signoff__fx" hidden><button type="button" class="signoff__fx-btn" data-fx="{&quot;kind&quot;:&quot;julia&quot;,&quot;c&quot;:[-0.4,0.6],&quot;orbit&quot;:0.018,&quot;spin&quot;:0.16,&quot;ground&quot;:&quot;--kld-velvet&quot;,&quot;inks&quot;:[&quot;--kld-panel&quot;,&quot;--kld-tube&quot;,&quot;--kld-brass&quot;,&quot;--kld-ink-2&quot;,&quot;--kld-ink&quot;]}" aria-describedby="signoff-fx-about">Switch on the fractal window</button> <span id="signoff-fx-about">A slow fractal in this room’s own colours, drawn in your browser in a window of its own. It is not synced to any music, it never flashes at any speed, and it runs until you switch it off or leave the room.</span></p>
+</footer>
+<!-- signoff:end -->
+
+<script src="love.js" defer></script>
+<script src="quest.js" defer></script>
+<script src="yurt-kaleidoscope.js" defer></script>
+</body>
+</html>

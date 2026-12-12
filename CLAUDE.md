@@ -1791,6 +1791,24 @@ likely to be tattooed), **a famous line from the books on the page "because ever
 font added to `fonts/` "so the Foundry is complete"**, **a face for anybody in the Company "so the cards are friendlier"**, **the map's names typed into the drawing** (they are real text laid over it), **a moon in the valley**, and **Tengwar posted with no English after it**, which leaves a screen reader and
 anybody who cannot read Tengwar with nothing. `DECISIONS.md` has what is open.
 
+**MIDWINTER IN THE YURT (§157), THE STAR WINDOW (§158) AND THE KALEIDOSCOPE (§159) ARE ROOMS OF THEIR OWN, OFF HER MAP, AND NOT ON HER FIRST PAGE.**
+Helen Edgar, 2026-12-12, the day after they went onto `faery-yurt.html`: "make all these separate rooms and not on first page and add to my map".
+The two paragraphs below were written for the first build and their rules all still hold, with these changes. `tools/make-yurt-midwinter.py`
+writes `midwinter-in-the-yurt.html` between `midwinter` markers (the snow globe is on its sill there) and, on the yurt's page, **only the snow past
+the crown** (`yurt-midwinter:crown`, with the season's days on it), and it refuses the yurt's page carrying the old section again.
+`tools/make-yurt-wonders.py` writes `the-star-window.html` and `the-kaleidoscope.html` (`star-window`, `kaleidoscope` markers), each held to its own
+pictures by a `yurt_rooms.Room` of its own (`stw-`, `kld-`), and refuses either back on the yurt's page. **Nothing folds by date any more**: the
+room is always open and its first line says whether the yurt is dressed. `yurt-midwinter.js` is loaded by both pages, the yurt's for the crown's
+snow alone. **The Star Window's page loads `yurt-moon.js` before `yurt-stars.js`**, which finds no calendar there, sets `window.loveYurtMoon` from
+the place kept under `love-yurt-moon` and stops; the tool refuses the other order. Each room is its own world and the collisions are in its
+section: **Midwinter is out in the snow, deep blue, with a cap of snow along the top of every card**; **the Star Window is straight up, near
+black, with no horizon anywhere**; **the Kaleidoscope is the inside of the tube, plum velvet, with the glass the only bright thing**. The picture
+of the yurt, the globe, the chart's ring and the kaleidoscope's paints stay in her yurt's own inks, because they are pictures of her yurt and its
+paints. **The map (`data/yurt-map.json`) carries them as places with `page`**, which `make-yurt-map.py` links straight to the room (a place has a
+`page` or a `section`, never both); the three portal rooms' places go straight to their rooms too. None of them is in the 3D yurt yet, so none
+is a `way`. The friendly edits are **putting a section back on her first page "so people find it"**, **the three rooms in the yurt's browns "so
+they match"**, and **a place picker in the Star Window that keeps a second place**.
+
 **MIDWINTER IN THE YURT IS A BOX THE DATE OPENS, AND EVERYTHING IN IT IS REAL OR SAYS IT IS DRAWN.** Helen Edgar's asks,
 2026-12-11: "start with midwinter in the yurt", and then, for it and everything she asked for after it (the Secret Garden, A
 Midsummer Night's Dream, Avalon, a kaleidoscope, a snow globe, a star window), "make all magical and also use real images, art,
@@ -6757,18 +6775,18 @@ print media queries resolve against the page box. The page is whysheet.press's, 
 9 / 7 / 7, the largest that fits A4 and Letter. `make-broadside.py` refuses a sheet that is not two
 sides, a claim line over a dozen words, more than one quotation a side, an ink under AA on white,
 a shared pair, a sheet with no moment, **a link whose words are not its address** (a link on paper is
-an underline that goes nowhere, so §158 also stops the street's print rule writing it out twice), and
+an underline that goes nowhere, so §161 also stops the street's print rule writing it out twice), and
 **an order to the reader**, narrowly second person: a sheet says what we hold and never what you
 must do. It writes the type credit out of `data/foundry-faces.json` and the licence out of the sheet's
 record, so neither can be left off the paper.
 
-**§158 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
+**§161 LETS A COLOUR SURVIVE THE PRINT RESET IN EXACTLY ONE PLACE, AND check-print.py IS WHY THAT IS
 SAFE.** The universal rule forces every word black because this street's grounds are dark and drop
 out; a sheet's ground is already white paper, so its inks are restored at higher specificity with
 `!important`, on the sheet and nowhere else. `check-print.py` renders any `room-broadside` page to a
 real PDF and refuses anything but **two pages per sheet** in `data/broadside.json` and any ink not on
 the sheet's own record. **Its first run found Chrome painting the page margins in its dark canvas,
-`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §158 sets
+`#121212`**, because the page says `color-scheme: dark` and the reset only reaches elements; §161 sets
 the scheme light on paper for that page. Other dark rooms probably print the same margin, and nobody
 has looked. ****It then printed two blank pages in Ryan's own browser while printing clean here**, because
 he was signed on to the CB: the radio's host is a block at the foot of `<body>`, it sat on the
