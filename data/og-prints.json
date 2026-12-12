@@ -1,4 +1,8 @@
 {
+ "a-midsummer-nights-dream": {
+  "made_from": "9780d903c047019070cb9241011bb9551b7edc64107f50c0146e8524b54fff2d",
+  "png": "b6ccccf874d3a3477b5f9ec3470d8da38e632c37ea459b3d6b098f9480f793d7"
+ },
  "a-quiet-pint": {
   "made_from": "40e1c06fe69e63f54f1e167b93e2514164675d0aa3b5303d52a19267200a3e50",
   "png": "d78a56e94cd4acb4cca22fef16293311386b7c9507c13effe3a38e351424d922"
@@ -30,6 +34,10 @@
  "arlesglad-caverns": {
   "made_from": "e229e61e9834c63c5a547c6a60d4057aa68e53d73db75346fe06412482af7053",
   "png": "ff822355abd29900df44a78566ee075e72a41691f2e39adba4d78f0977c01513"
+ },
+ "avalon": {
+  "made_from": "15a75337d258a7984e19301ef25b7c51f884acf985dde00aa00b801f5ccd9e91",
+  "png": "a1b6ddb115dc27b9a6bfd169f65f4007ee7c60432ebe51f74e54c55339963c24"
  },
  "big-steep-fermentables": {
   "made_from": "bae6005dfc4d6da6dc4da91206cdc1705becd274d09c2629de9ad1f4681071c2",
@@ -335,6 +343,10 @@
   "made_from": "e510d0cf923d0bcf9defc386a5c8681df7778bf9e71746e3958f2d88d2f68b9c",
   "png": "ef7a0fc1bab5da76e2ec5905aee3d67a32c5bf11fd7f83f219002bad99af7f47"
  },
+ "midwinter-in-the-yurt": {
+  "made_from": "9243b7a4fc0e75181d6e43f1ca181d0bbca8ad264e42172a876440a9b4337682",
+  "png": "21a57e3ca51f3e8669d3c6f5463ab70b72f88f246375369562604e93013becb2"
+ },
  "mission": {
   "made_from": "35dbf0fde98f47f42d33411097e90d8637b57836b9ef9c6a2fd2f666eba1d32c",
   "png": "1b102a9f9d4aabbed98565e179c0404023236ab1dd919229a4d3abb526b5fdc8"
@@ -567,6 +579,10 @@
   "made_from": "ddeede50ac2f41c2a9d651bff12b470bdc3957f3c297805b2617028dba905828",
   "png": "f6f8c6ff182a2ccf1fc5adc2da6e6ca6fbc2f0bd00e11e0cfaffa77300474fb4"
  },
+ "the-kaleidoscope": {
+  "made_from": "847f26e7f78d8ce9671159915f287ebbbaabfcc442a5b88b7eec65388ad3608d",
+  "png": "c8b3a9ffd2ac4e65bfa44b000767d0a2807acdfc7e0a9ccca9e2288f3c15a748"
+ },
  "the-mopery": {
   "made_from": "ee179b4c394cdef1800001620dfbb1f7260107f8b913d6346595800f5644c37b",
   "png": "cb4d1ffd36500ad635fbc124683955b819465fd7583cb60d7b84c025c45593d4"
@@ -607,9 +623,17 @@
   "made_from": "e7acb8d6f8992a8b0e6b441c51fd3e8c6e907fc3a5d2a958bf67b3be4e1e4c01",
   "png": "243aa56cb9ab7cb25a90a43ce555a76bef9628a826ef3af3b8cdc56c13fb9c6c"
  },
+ "the-secret-garden": {
+  "made_from": "767df7da24a3e6d0a4e13a9080d4a85fa43e6db3234c235b92285347b4951313",
+  "png": "51e94a29a5a8dacb0d5b0e29f88b9d45d237c6dd452e88f460c32aab60e4bcf2"
+ },
  "the-source": {
   "made_from": "2ac2499d495ed15caec295dc7c2c9bd23d310c44c682d1ed4f842cf39fa6aaa5",
   "png": "5af4885fc489263a576f24c3656cc5d7aefd1649018302dfc07c29c8e47ea33c"
+ },
+ "the-star-window": {
+  "made_from": "7969503bb0087e49735c6604241b172f9f56b43498ab6485a7d304b6836f2928",
+  "png": "39acc654e1eed635072ba5fd6db73db75ab8f26e275e61ac9fc020b1701cd698"
  },
  "town-hall": {
   "made_from": "c2615930b2bb7246c1326e2b17d0768022fec1ee00322724d4e796acca4aa3de",
@@ -682,29 +706,5 @@
  "zine-table": {
   "made_from": "3cb49ed75ea5ef357861db5c8d9202c5664be8be5a2fb5717115518282566846",
   "png": "b3bbc759c389e3ae445c6645abdd67233d933e588cab4fc4770280d00b4ae550"
- },
- "a-midsummer-nights-dream": {
-  "made_from": "9780d903c047019070cb9241011bb9551b7edc64107f50c0146e8524b54fff2d",
-  "png": "b6ccccf874d3a3477b5f9ec3470d8da38e632c37ea459b3d6b098f9480f793d7"
- },
- "avalon": {
-  "made_from": "15a75337d258a7984e19301ef25b7c51f884acf985dde00aa00b801f5ccd9e91",
-  "png": "a1b6ddb115dc27b9a6bfd169f65f4007ee7c60432ebe51f74e54c55339963c24"
- },
- "the-secret-garden": {
-  "made_from": "767df7da24a3e6d0a4e13a9080d4a85fa43e6db3234c235b92285347b4951313",
-  "png": "51e94a29a5a8dacb0d5b0e29f88b9d45d237c6dd452e88f460c32aab60e4bcf2"
- },
- "midwinter-in-the-yurt": {
-  "made_from": "9243b7a4fc0e75181d6e43f1ca181d0bbca8ad264e42172a876440a9b4337682",
-  "png": "21a57e3ca51f3e8669d3c6f5463ab70b72f88f246375369562604e93013becb2"
- },
- "the-kaleidoscope": {
-  "made_from": "847f26e7f78d8ce9671159915f287ebbbaabfcc442a5b88b7eec65388ad3608d",
-  "png": "c8b3a9ffd2ac4e65bfa44b000767d0a2807acdfc7e0a9ccca9e2288f3c15a748"
- },
- "the-star-window": {
-  "made_from": "7969503bb0087e49735c6604241b172f9f56b43498ab6485a7d304b6836f2928",
-  "png": "39acc654e1eed635072ba5fd6db73db75ab8f26e275e61ac9fc020b1701cd698"
  }
 }

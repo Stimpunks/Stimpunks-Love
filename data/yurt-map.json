@@ -12,7 +12,7 @@
   ],
   "places": [
     { "name": "the door out to the campgrounds", "short": "the way in", "angle": 180, "r": 1.0, "section": "by-the-door" },
-    { "name": "the door in the ivy, to The Secret Garden", "short": "The Secret Garden", "angle": 150, "r": 0.9, "page": "the-secret-garden.html" },
+    { "name": "the door in the ivy, to The Secret Garden", "short": "The Secret Garden", "angle": 42, "r": 0.62, "page": "the-secret-garden.html" },
     { "name": "the regulation nook and its egg chair", "short": "the nook", "angle": 145, "r": 0.62, "section": "regulation-nook" },
     { "name": "the beanbags", "short": "beanbags", "angle": 95, "r": 0.62 },
     { "name": "the honeysuckle, to A Midsummer Night\u2019s Dream", "short": "A Midsummer Night\u2019s Dream", "angle": 60, "r": 0.55, "page": "a-midsummer-nights-dream.html" },
