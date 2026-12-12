@@ -72,19 +72,19 @@
    "channel_id": "UCle9AaDvd89jq8qWT1QiWkw"
   }
  ],
- "set": "2026-12-11T12:18Z",
+ "set": "2026-12-12T12:18Z",
  "covered": {
   "derek-sarno": {
    "long": [
     [
      "2026-05-13T01:51:37Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2023-12-17T13:50:49Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -92,13 +92,13 @@
    "long": [
     [
      "2026-01-21T17:01:34Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2024-06-25T17:41:47Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -106,13 +106,13 @@
    "long": [
     [
      "2026-06-21T13:12:12Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2023-11-17T18:22:08Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -120,13 +120,13 @@
    "long": [
     [
      "2025-05-17T16:11:03Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-07-29T21:55:18Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -134,13 +134,13 @@
    "long": [
     [
      "2024-05-03T15:53:16Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T17:51:42Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -148,13 +148,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-03-27T16:41:33Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -162,13 +162,13 @@
    "long": [
     [
      "2026-06-10T16:00:02Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2025-03-17T14:24:38Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -176,13 +176,13 @@
    "long": [
     [
      "2026-08-08T14:00:06Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-07T13:15:29Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -190,13 +190,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-08-28T18:16:47Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -204,13 +204,13 @@
    "long": [
     [
      "2026-03-29T16:00:59Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2026-04-02T16:01:06Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   },
@@ -218,13 +218,13 @@
    "long": [
     [
      "2026-06-17T16:06:03Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ],
    "short": [
     [
      "2025-11-15T01:00:09Z",
-     "2026-12-11T12:18:11Z"
+     "2026-12-12T12:18:13Z"
     ]
    ]
   }
@@ -381,6 +381,16 @@
    "channel": "Sarah's Vegan Kitchen"
   },
   {
+   "id": "1Yy63ZpQOGk",
+   "source": "sarahs-vegan-kitchen",
+   "form": "short",
+   "title": "The easiest sheet pan bake (with lots of veggies!)",
+   "published": "2026-12-11T19:33:46Z",
+   "state": "screen",
+   "runs": 169,
+   "channel": "Sarah's Vegan Kitchen"
+  },
+  {
    "id": "a2yo1w2pfXs",
    "source": "ahmad-noori",
    "form": "long",
@@ -388,16 +398,6 @@
    "published": "2026-11-21T00:00:28Z",
    "state": "screen",
    "runs": 66,
-   "channel": "Ahmad Noori"
-  },
-  {
-   "id": "6_Y24wBWGPg",
-   "source": "ahmad-noori",
-   "form": "short",
-   "title": "Golden Stuffed Potato Pancakes with a Creamy Surprise! 🥔✨ #potatopancakes #veganrecipes",
-   "published": "2026-11-11T19:05:51Z",
-   "state": "screen",
-   "runs": 22,
    "channel": "Ahmad Noori"
   },
   {
@@ -448,6 +448,16 @@
    "published": "2026-12-09T15:00:35Z",
    "state": "screen",
    "runs": 27,
+   "channel": "Ahmad Noori"
+  },
+  {
+   "id": "sQVBxYVxiiY",
+   "source": "ahmad-noori",
+   "form": "short",
+   "title": "Tofu Skewers with a Vegan Parmesan Crust #recipe #vegan",
+   "published": "2026-12-11T15:00:25Z",
+   "state": "screen",
+   "runs": 24,
    "channel": "Ahmad Noori"
   },
   {
@@ -531,16 +541,6 @@
    "channel": "VeganProteins"
   },
   {
-   "id": "HjlMmRyR2vg",
-   "source": "pb-with-j",
-   "form": "long",
-   "title": "How to Use Fresh Herbs Before They Go to Waste!",
-   "published": "2026-11-11T16:00:09Z",
-   "state": "screen",
-   "runs": 1076,
-   "channel": "PB with J"
-  },
-  {
    "id": "8Kh3qnkneYo",
    "source": "pb-with-j",
    "form": "long",
@@ -611,14 +611,13 @@
    "channel": "PB with J"
   },
   {
-   "id": "Dn7CWRY4EDw",
-   "source": "carleigh-bodrug",
-   "form": "short",
-   "title": "Red lentil stew ! #recipe",
-   "published": "2026-11-11T15:49:53Z",
-   "state": "screen",
-   "runs": 42,
-   "channel": "Carleigh Bodrug"
+   "id": "1o4HQ7U7seg",
+   "source": "pb-with-j",
+   "form": "long",
+   "title": "I Messed Up Blondies… But Made Something Better!",
+   "published": "2026-12-09T21:00:03Z",
+   "state": "pending",
+   "why": "live, or not out yet"
   },
   {
    "id": "4x8sH8_zqzc",
