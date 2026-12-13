@@ -53,6 +53,10 @@ branch="$(git rev-parse --abbrev-ref HEAD)"
 dirty_owned="$(git status --porcelain -- "${OWNED[@]}")"
 [ -z "$dirty_owned" ] || refuse $'the rack'"'"$'s own files are already modified — a session is\n         mid-edit on them. Nothing written.\n'"$dirty_owned"
 
+# Catch up with GitHub by fast-forward only, so a commit made elsewhere cannot
+# strand this run's push. See tools/ff-main.sh.
+. "$REPO/tools/ff-main.sh"
+
 # ── 2 & 3. Ask the searches, refill the rack ─────────────────────────────────
 # pull-green-latest.py reads EVERY search before it writes anything, so a
 # refusal part-way leaves yesterday's rack standing rather than half-filling it.

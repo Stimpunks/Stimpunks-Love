@@ -35,6 +35,10 @@ branch="$(git rev-parse --abbrev-ref HEAD)"
 dirty_owned="$(git status --porcelain -- "${OWNED[@]}")"
 [ -z "$dirty_owned" ] || refuse $'/social'"'"$'s own files are already modified — a session is\n         mid-edit on them. Nothing written.\n'"$dirty_owned"
 
+# Catch up with GitHub by fast-forward only, so a commit made elsewhere cannot
+# strand this run's push. See tools/ff-main.sh.
+. "$REPO/tools/ff-main.sh"
+
 # ── 2 & 3. Fold, rebuild ──────────────────────────────────────────────────
 python3 tools/pull-social.py || refuse "the site did not answer, or answered with something this does not read.
          The page as built yesterday is still standing. See the output above."
