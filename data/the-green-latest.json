@@ -68,8 +68,56 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-11T12:23Z",
+ "set": "2026-12-13T12:22Z",
  "latest": [
+  {
+   "id": "m4zZ9o1eVNg",
+   "title": "Early Summer Walkaround, Fully Edible Garden With Rare Fruit Trees Zone 9B",
+   "channel": "Urban Bounty",
+   "published": "2026-12-12T20:39:45Z",
+   "runs": 2170,
+   "search": "edibles"
+  },
+  {
+   "id": "0_bvuUMuYic",
+   "title": "ময়লার ভাগাড়ে বন! বনানীতে ২৫০ ট্রাক ময়লা সরিয়ে যা হলো! Banani Urban Forest | DNCC | The Press24",
+   "channel": "The Press24",
+   "published": "2026-12-12T08:00:08Z",
+   "runs": 155,
+   "search": "urban-forests"
+  },
+  {
+   "id": "UWI-nepH0Lo",
+   "title": "Community Solar Farm opens in New Orleans East",
+   "channel": "WWLTV",
+   "published": "2026-12-12T00:42:00Z",
+   "runs": 51,
+   "search": "renewable-energy"
+  },
+  {
+   "id": "lE1aWr73do8",
+   "title": "Whittier Urban Forest Management Plan | Public Scoping Meeting | December 3, 2026",
+   "channel": "City of Whittier",
+   "published": "2026-12-11T21:39:48Z",
+   "runs": 4648,
+   "search": "urban-forests"
+  },
+  {
+   "id": "uMyqPqt8Eb8",
+   "title": "Level Up! The Skills You Need to Build the SolarPunk Future",
+   "channel": "SolarPunkPro",
+   "published": "2026-12-11T16:50:55Z",
+   "runs": 3683,
+   "search": "solarpunk"
+  },
+  {
+   "id": "ntpTCyFRZ0g",
+   "title": "5-Acre Modern Urban Forest Established in Karachi | Sindh Govt’s Green Initiative | Dunya News",
+   "channel": "Dunya News",
+   "published": "2026-12-11T16:38:45Z",
+   "runs": 106,
+   "search": "urban-forests"
+  },
   {
    "id": "1yBD1rToYoI",
    "title": "Urban Farming in Kuala Lumpur: Turn Any Rooftop Into a Vegetable Farm",
@@ -93,14 +141,6 @@
    "published": "2026-12-10T19:10:28Z",
    "runs": 78,
    "search": "green-building"
-  },
-  {
-   "id": "vbAioYYM9aU",
-   "title": "State of the Urban Forest 2026",
-   "channel": "Tacoma Tree Foundation",
-   "published": "2026-12-10T17:57:06Z",
-   "runs": 4665,
-   "search": "urban-forests"
   },
   {
    "id": "HjIFO2sxojw",
@@ -127,28 +167,12 @@
    "search": "renewable-energy"
   },
   {
-   "id": "B33_6KTIkqY",
-   "title": "Biochar and Urban Forestry: positive effects on tree growth and reductions in non-CO2 GHG emissions",
-   "channel": "American Biochar Institute",
-   "published": "2026-12-10T06:00:34Z",
-   "runs": 1557,
-   "search": "urban-forests"
-  },
-  {
    "id": "tyy8R_KbTXw",
    "title": "Boston's Urban Farm - just a little something for fun",
    "channel": "Xander Tree",
    "published": "2026-12-10T02:01:42Z",
    "runs": 285,
    "search": "urban-farms"
-  },
-  {
-   "id": "Lo_ekEL1nbA",
-   "title": "Morning at Urban Forest Park Karachi + Shopping & Try-On (Generation & Saya) #park #shoppingvlog",
-   "channel": "A day with Tahira",
-   "published": "2026-12-09T22:44:02Z",
-   "runs": 385,
-   "search": "urban-forests"
   },
   {
    "id": "rFmI0jjj1gc",
@@ -167,36 +191,36 @@
    "search": "renewable-energy"
   },
   {
+   "id": "IJYG6zR6xIo",
+   "title": "Everyday green spaces",
+   "channel": "Nature Towns and Cities",
+   "published": "2026-12-09T09:44:15Z",
+   "runs": 4007,
+   "search": "green-spaces"
+  },
+  {
+   "id": "Pb6lE2ynFlU",
+   "title": "Solarpunk = fantasy novels = better future",
+   "channel": "AMALINA",
+   "published": "2026-12-09T09:33:45Z",
+   "runs": 180,
+   "search": "solarpunk"
+  },
+  {
+   "id": "PPbT2TwgP24",
+   "title": "What is Solarpunk? Part 2 of 2",
+   "channel": "Applied Solarpunk",
+   "published": "2026-12-09T03:33:07Z",
+   "runs": 1270,
+   "search": "solarpunk"
+  },
+  {
    "id": "tDLpJdbIv_0",
    "title": "Amazing Outdoor Green Space Designs",
    "channel": "Garden Bliss 26",
    "published": "2026-12-08T18:42:17Z",
    "runs": 468,
    "search": "green-spaces"
-  },
-  {
-   "id": "O2IZIEngZW4",
-   "title": "My Wife and Friends Told Me What to Build | Minecraft Solarpunk",
-   "channel": "frikkster",
-   "published": "2026-12-07T21:20:46Z",
-   "runs": 921,
-   "search": "solarpunk"
-  },
-  {
-   "id": "O7VC1Z7MTY0",
-   "title": "River Usk - Green spaces & managing flood risk",
-   "channel": "WWFCymru",
-   "published": "2026-12-07T15:39:25Z",
-   "runs": 367,
-   "search": "green-spaces"
-  },
-  {
-   "id": "tmKnbWmoGjc",
-   "title": "How We Afford a Solarpunk Life Without Rent",
-   "channel": "Building Solartime",
-   "published": "2026-12-07T13:30:10Z",
-   "runs": 796,
-   "search": "solarpunk"
   },
   {
    "id": "ydZrgRawuU8",
@@ -205,43 +229,10 @@
    "published": "2026-12-07T01:33:03Z",
    "runs": 46,
    "search": "edibles"
-  },
-  {
-   "id": "1XBquPqPqPE",
-   "title": "Strandfall | Solarpunk Orienteering Larp",
-   "channel": "Adrian Hon",
-   "published": "2026-12-06T18:50:47Z",
-   "runs": 397,
-   "search": "solarpunk"
-  },
-  {
-   "id": "eEMM53LtFwk",
-   "title": "Harvesting Groceries from My Tiny Front Yard Food Forest | Subtropical Australia",
-   "channel": "Riss Little Veggie Patch",
-   "published": "2026-12-06T08:15:39Z",
-   "runs": 1489,
-   "search": "edibles"
-  },
-  {
-   "id": "obFIxx8a2Fg",
-   "title": "Beyond Renewable Energy Targets: Can Kenya and Portugal Deliver by 2030?",
-   "channel": "Tabitha Florence Shikuku",
-   "published": "2026-12-05T22:35:50Z",
-   "runs": 784,
-   "search": "renewable-energy"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "xt4UUDby-ao",
-   "search": "green-spaces",
-   "title": "Philadelphia's Green Spaces reduce crime and depression.",
-   "channel": "Hwat?! Weekly!",
-   "published": "2026-12-04T20:22:18Z",
-   "runs": 193,
-   "state": "screen"
-  },
   {
    "id": "O7VC1Z7MTY0",
    "search": "green-spaces",
@@ -261,21 +252,31 @@
    "state": "screen"
   },
   {
+   "id": "IJYG6zR6xIo",
+   "search": "green-spaces",
+   "title": "Everyday green spaces",
+   "channel": "Nature Towns and Cities",
+   "published": "2026-12-09T09:44:15Z",
+   "runs": 4007,
+   "state": "screen"
+  },
+  {
+   "id": "4Krwk8Q9fpE",
+   "search": "green-spaces",
+   "title": "A Restful Green Space",
+   "channel": "Release - Topic",
+   "published": "2026-12-09T11:48:58Z",
+   "runs": 160,
+   "state": "left",
+   "why": "filed under Music"
+  },
+  {
    "id": "1Ll2GAbYd0o",
    "search": "green-spaces",
    "title": "Shanghai Greenhouse Garden and Expo Center, beautiful green space in the heart of Shanghai. 4k Walk",
    "channel": "Aussies on dream travel",
    "published": "2026-12-10T08:00:27Z",
    "runs": 733,
-   "state": "screen"
-  },
-  {
-   "id": "13sqxCzD0cA",
-   "search": "green-building",
-   "title": "Crediting Climate-Smart Wood in Green Building Certification",
-   "channel": "ClimateSmartWood",
-   "published": "2026-12-04T15:17:57Z",
-   "runs": 3523,
    "state": "screen"
   },
   {
@@ -315,31 +316,11 @@
    "state": "screen"
   },
   {
-   "id": "s0LyIQWiSF8",
+   "id": "tJ9b-3hprHI",
    "search": "urban-forests",
-   "title": "Osaka Night Walk After the Rain Through the Newly Opened Urban Forest, Japan | 大阪 うめきた公園 ノースパーク",
-   "channel": "Hermit Japan",
-   "published": "2026-12-05T09:00:22Z",
-   "runs": 1815,
-   "state": "screen"
-  },
-  {
-   "id": "8tqHgbUNRp8",
-   "search": "urban-forests",
-   "title": "A Wonder in the Heart of Dhaka: ‘Banani Urban Forest’ | Banani Urban Forest | Dhaka Stream",
-   "channel": "Dhaka Stream",
-   "published": "2026-12-05T11:00:03Z",
-   "runs": 250,
-   "state": "screen"
-  },
-  {
-   "id": "htQ5WVQ6e8s",
-   "search": "urban-forests",
-   "title": "KARACHI CLIFTON URBAN FOREST",
-   "channel": "immi321",
-   "published": "2026-12-06T04:05:27Z",
-   "runs": 170,
-   "state": "screen"
+   "title": "Urban Forestry Commission: December 15, 2026",
+   "state": "pending",
+   "why": "live, or not out yet"
   },
   {
    "id": "DqhNgd_52fU",
@@ -357,6 +338,15 @@
    "channel": "Free Audiobook",
    "published": "2026-12-07T05:43:39Z",
    "runs": 300,
+   "state": "screen"
+  },
+  {
+   "id": "XaAjsL0_WWQ",
+   "search": "urban-forests",
+   "title": "Urban forest in the Krabi town",
+   "channel": "To travel or to die.",
+   "published": "2026-12-07T15:12:47Z",
+   "runs": 158,
    "state": "screen"
   },
   {
@@ -403,6 +393,15 @@
    "channel": "Jamuna TV",
    "published": "2026-12-09T14:50:24Z",
    "runs": 180,
+   "state": "screen"
+  },
+  {
+   "id": "PSk0sEdXx-Y",
+   "search": "urban-forests",
+   "title": "ময়লার ভাগাড় বদলে গড়ে উঠল বনানী আরবান ফরেস্ট | Banani |Urban Forest | Green Dhaka | DNCC | Rtv",
+   "channel": "Rtv News",
+   "published": "2026-12-09T15:20:08Z",
+   "runs": 174,
    "state": "screen"
   },
   {
@@ -461,21 +460,30 @@
    "state": "screen"
   },
   {
-   "id": "9A-ztNbeqaw",
-   "search": "urban-farms",
-   "title": "LANDCOLL URBAN FARM",
-   "channel": "Landcoll Urban Farms",
-   "published": "2026-12-05T07:33:53Z",
-   "runs": 994,
+   "id": "ntpTCyFRZ0g",
+   "search": "urban-forests",
+   "title": "5-Acre Modern Urban Forest Established in Karachi | Sindh Govt’s Green Initiative | Dunya News",
+   "channel": "Dunya News",
+   "published": "2026-12-11T16:38:45Z",
+   "runs": 106,
    "state": "screen"
   },
   {
-   "id": "YqxbZVR9oPQ",
-   "search": "urban-farms",
-   "title": "Urban Farm Secrets",
-   "channel": "Enviroscape LA",
-   "published": "2026-12-05T23:09:11Z",
-   "runs": 274,
+   "id": "lE1aWr73do8",
+   "search": "urban-forests",
+   "title": "Whittier Urban Forest Management Plan | Public Scoping Meeting | December 3, 2026",
+   "channel": "City of Whittier",
+   "published": "2026-12-11T21:39:48Z",
+   "runs": 4648,
+   "state": "screen"
+  },
+  {
+   "id": "0_bvuUMuYic",
+   "search": "urban-forests",
+   "title": "ময়লার ভাগাড়ে বন! বনানীতে ২৫০ ট্রাক ময়লা সরিয়ে যা হলো! Banani Urban Forest | DNCC | The Press24",
+   "channel": "The Press24",
+   "published": "2026-12-12T08:00:08Z",
+   "runs": 155,
    "state": "screen"
   },
   {
@@ -533,15 +541,6 @@
    "state": "screen"
   },
   {
-   "id": "eEMM53LtFwk",
-   "search": "edibles",
-   "title": "Harvesting Groceries from My Tiny Front Yard Food Forest | Subtropical Australia",
-   "channel": "Riss Little Veggie Patch",
-   "published": "2026-12-06T08:15:39Z",
-   "runs": 1489,
-   "state": "screen"
-  },
-  {
    "id": "ydZrgRawuU8",
    "search": "edibles",
    "title": "Gulfport's Food Forest Grows Bananas Anyone Can Pick in Clymer Park",
@@ -551,61 +550,12 @@
    "state": "screen"
   },
   {
-   "id": "_o7zL5OIrsU",
-   "search": "solarpunk",
-   "title": "LIVING IN THE SKY / Solarpunk",
-   "channel": "FeatherPuf",
-   "published": "2026-12-04T13:39:18Z",
-   "runs": 1965,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "j8CVl-7EgMk",
-   "search": "solarpunk",
-   "title": "Starting From Nothing in Solarpunk! | Live Part 1",
-   "channel": "stephengaming94",
-   "published": "2026-12-05T04:00:23Z",
-   "runs": 13311,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "N3Na-51gUjU",
-   "search": "solarpunk",
-   "title": "Joel Sucks at Solarpunk with Ash!",
-   "channel": "Joel Sucks at Games",
-   "published": "2026-12-05T06:35:53Z",
-   "runs": 11950,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "RoGTXtKH2fk",
-   "search": "solarpunk",
-   "title": "Solarpunk | Relaxed, No Commentary Gameplay episode 1",
-   "channel": "Starfire Chronicles",
-   "published": "2026-12-05T21:49:41Z",
-   "runs": 2134,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "c_9P4B5hUDo",
-   "search": "solarpunk",
-   "title": "Solarpunk 2001",
-   "channel": "Tech",
-   "published": "2026-12-06T01:05:04Z",
-   "runs": 95,
-   "state": "screen"
-  },
-  {
-   "id": "4271UKXxtIw",
-   "search": "solarpunk",
-   "title": "Solarpunk Is Possible — But It Won’t Look Like You Think",
-   "channel": "Johnplaydown",
-   "published": "2026-12-06T10:07:03Z",
-   "runs": 403,
+   "id": "m4zZ9o1eVNg",
+   "search": "edibles",
+   "title": "Early Summer Walkaround, Fully Edible Garden With Rare Fruit Trees Zone 9B",
+   "channel": "Urban Bounty",
+   "published": "2026-12-12T20:39:45Z",
+   "runs": 2170,
    "state": "screen"
   },
   {
@@ -663,6 +613,34 @@
    "channel": "frikkster",
    "published": "2026-12-07T21:20:46Z",
    "runs": 921,
+   "state": "screen"
+  },
+  {
+   "id": "_fMuxJwKnIM",
+   "search": "solarpunk",
+   "title": "Where Nature Feels at Home | A Solarpunk Future in 4K 60 FPS",
+   "channel": "Alternative Realities",
+   "published": "2026-12-08T11:30:11Z",
+   "runs": 198,
+   "state": "left",
+   "why": "filed under Music"
+  },
+  {
+   "id": "PPbT2TwgP24",
+   "search": "solarpunk",
+   "title": "What is Solarpunk? Part 2 of 2",
+   "channel": "Applied Solarpunk",
+   "published": "2026-12-09T03:33:07Z",
+   "runs": 1270,
+   "state": "screen"
+  },
+  {
+   "id": "Pb6lE2ynFlU",
+   "search": "solarpunk",
+   "title": "Solarpunk = fantasy novels = better future",
+   "channel": "AMALINA",
+   "published": "2026-12-09T09:33:45Z",
+   "runs": 180,
    "state": "screen"
   },
   {
@@ -768,7 +746,7 @@
   {
    "id": "eebH-abGwx4",
    "search": "solarpunk",
-   "title": "A Fresh Start in Solarpunk's NEW Cloudsail Update!",
+   "title": "1. A Fresh Start in Solarpunk's NEW Cloudsail Update!",
    "channel": "ThatFoolishGrrl",
    "published": "2026-12-10T22:00:37Z",
    "runs": 3169,
@@ -806,13 +784,33 @@
    "why": "filed under Gaming"
   },
   {
-   "id": "obFIxx8a2Fg",
-   "search": "renewable-energy",
-   "title": "Beyond Renewable Energy Targets: Can Kenya and Portugal Deliver by 2030?",
-   "channel": "Tabitha Florence Shikuku",
-   "published": "2026-12-05T22:35:50Z",
-   "runs": 784,
+   "id": "uMyqPqt8Eb8",
+   "search": "solarpunk",
+   "title": "Level Up! The Skills You Need to Build the SolarPunk Future",
+   "channel": "SolarPunkPro",
+   "published": "2026-12-11T16:50:55Z",
+   "runs": 3683,
    "state": "screen"
+  },
+  {
+   "id": "O4cUZz_Vcto",
+   "search": "solarpunk",
+   "title": "Helping the People of Cloudsail! | Solarpunk Cloudsail Update Ep 2",
+   "channel": "ThatFoolishGrrl",
+   "published": "2026-12-11T22:00:31Z",
+   "runs": 2147,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "6Tgz5tkpS3E",
+   "search": "solarpunk",
+   "title": "Solarpunk Smart Crafting Table",
+   "channel": "Skyoak",
+   "published": "2026-12-13T02:25:25Z",
+   "runs": 296,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "BDyNpmjBaS4",
@@ -830,6 +828,15 @@
    "channel": "Climate Hive - What Do You Solve? Show",
    "published": "2026-12-10T07:59:50Z",
    "runs": 2950,
+   "state": "screen"
+  },
+  {
+   "id": "UWI-nepH0Lo",
+   "search": "renewable-energy",
+   "title": "Community Solar Farm opens in New Orleans East",
+   "channel": "WWLTV",
+   "published": "2026-12-12T00:42:00Z",
+   "runs": 51,
    "state": "screen"
   }
  ]

@@ -9,19 +9,19 @@
    "channel_id": "UCj0VqueTI8SeTUS4rykh7Pw"
   }
  ],
- "set": "2026-12-11T12:24Z",
+ "set": "2026-12-13T12:23Z",
  "covered": {
   "future-in-bloom": {
    "long": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-11T12:24:09Z"
+     "2026-12-13T12:23:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-11T12:24:09Z"
+     "2026-12-13T12:23:31Z"
     ]
    ]
   }
@@ -35,16 +35,6 @@
    "published": "2026-12-02T13:00:27Z",
    "state": "screen",
    "runs": 2158,
-   "channel": "Future in Bloom with Steph Speirs"
-  },
-  {
-   "id": "bh02ROuQeP0",
-   "source": "future-in-bloom",
-   "form": "short",
-   "title": "Do We Prioritize Servers or Shelters?",
-   "published": "2026-11-12T16:30:01Z",
-   "state": "screen",
-   "runs": 77,
    "channel": "Future in Bloom with Steph Speirs"
   },
   {
