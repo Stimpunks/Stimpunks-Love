@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-12T12:20Z",
+ "set": "2026-12-13T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -151,16 +151,6 @@
    "state": "screen",
    "runs": 67,
    "channel": "Tina Huang"
-  },
-  {
-   "id": "-bv2xKQzZio",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Creator Of The Best Design Skill Just Unveiled His AI Design Workflow",
-   "published": "2026-11-12T15:00:34Z",
-   "state": "screen",
-   "runs": 921,
-   "channel": "AI LABS"
   },
   {
    "id": "EFGvVCpW9zc",
@@ -350,26 +340,6 @@
    "published": "2026-12-11T20:15:34Z",
    "state": "screen",
    "runs": 1705,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "IehCboBcYsA",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "How to automate your photo library",
-   "published": "2026-11-12T17:20:42Z",
-   "state": "screen",
-   "runs": 70,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "iTe0IB5Ugf8",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "MASSIVE AI Shake-Up That Changes Everything",
-   "published": "2026-11-12T20:32:27Z",
-   "state": "screen",
-   "runs": 148,
    "channel": "Matt Wolfe"
   },
   {
@@ -571,16 +541,6 @@
    "state": "screen",
    "runs": 65,
    "channel": "Matt Wolfe"
-  },
-  {
-   "id": "owMtQh_3k4k",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Claude Fable 5.2 read a month of my failed attempts and got it right the first time.",
-   "published": "2026-11-12T15:00:18Z",
-   "state": "screen",
-   "runs": 847,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
    "id": "04ClMCe_-JY",
@@ -903,16 +863,6 @@
    "channel": "Less Bitter"
   },
   {
-   "id": "XtykeVoSmP8",
-   "source": "theo",
-   "form": "long",
-   "title": "I think I figured it out",
-   "published": "2026-11-13T02:34:12Z",
-   "state": "screen",
-   "runs": 2539,
-   "channel": "Theo - t3․gg"
-  },
-  {
    "id": "5BrgFY5jIn4",
    "source": "theo",
    "form": "long",
@@ -1051,16 +1001,6 @@
    "state": "screen",
    "runs": 22,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "bm8x0hopWTU",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Gemini 4 Hydrogen Just Dropped (Personally Tested)",
-   "published": "2026-11-12T18:39:24Z",
-   "state": "screen",
-   "runs": 529,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "nTXUndFOTCw",
@@ -1323,16 +1263,6 @@
    "channel": "Austin Marchese"
   },
   {
-   "id": "VnJiHSS5Pjk",
-   "source": "riley-brown",
-   "form": "long",
-   "title": "Claude Projects is INSANE (Watch Me Build An Entire App From My Phone)",
-   "published": "2026-11-12T19:49:16Z",
-   "state": "screen",
-   "runs": 1476,
-   "channel": "Riley Brown"
-  },
-  {
    "id": "j5BDkyEcML4",
    "source": "riley-brown",
    "form": "long",
@@ -1456,7 +1386,7 @@
    "id": "-V4VI0UIfO0",
    "source": "riley-brown",
    "form": "long",
-   "title": "We are not ready for this...",
+   "title": "I Spent 100 Hours Using GPT-6.3 Astra (This is AGI)",
    "published": "2026-12-12T04:46:02Z",
    "state": "screen",
    "runs": 1225,
@@ -2183,16 +2113,6 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "TRxcLhvhclA",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "Claude Office Just Killed Excel (And Miro And Excalidraw...)",
-   "published": "2026-11-13T01:41:26Z",
-   "state": "screen",
-   "runs": 721,
-   "channel": "Chase AI"
-  },
-  {
    "id": "ynEEbqKQSaY",
    "source": "chase-ai",
    "form": "long",
@@ -2823,14 +2743,24 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "gPNiuyYirfw",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "DeepMind’s AI Just Did The Impossible",
-   "published": "2026-11-12T13:41:41Z",
+   "id": "XJZS1CBMNjE",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "How to prompt GPT-6.3 Astra",
+   "published": "2026-12-12T20:38:49Z",
    "state": "screen",
-   "runs": 326,
-   "channel": "Two Minute Papers"
+   "runs": 74,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "pndtetTCyR0",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Be 10x more ambitious to get the most out of GPT-6.3 Astra",
+   "published": "2026-12-12T23:40:24Z",
+   "state": "screen",
+   "runs": 66,
+   "channel": "Greg Isenberg"
   },
   {
    "id": "x7iwI6WfWS0",
@@ -2931,16 +2861,6 @@
    "state": "screen",
    "runs": 470,
    "channel": "Two Minute Papers"
-  },
-  {
-   "id": "QCSavlDtZOE",
-   "source": "robonuggets",
-   "form": "long",
-   "title": "The NEW Claude Fable 5.2 - No Hype Tests and 7 Great Use Cases",
-   "published": "2026-11-12T13:48:10Z",
-   "state": "screen",
-   "runs": 1032,
-   "channel": "Jay E | RoboNuggets"
   },
   {
    "id": "Qf0EzOEall8",
@@ -3191,6 +3111,16 @@
    "state": "screen",
    "runs": 26,
    "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "mYtFQc9TK3g",
+   "source": "robonuggets",
+   "form": "short",
+   "title": "This free Claude skill makes moving pixel art from one sentence #shorts",
+   "published": "2026-12-12T22:00:33Z",
+   "state": "screen",
+   "runs": 32,
+   "channel": "Jay E | RoboNuggets"
   }
  ],
  "covered": {
@@ -3198,13 +3128,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3212,13 +3142,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3226,13 +3156,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3240,13 +3170,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3254,13 +3184,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3268,13 +3198,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3282,13 +3212,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3296,13 +3226,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3310,13 +3240,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3324,13 +3254,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3338,13 +3268,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3352,13 +3282,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3366,13 +3296,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   },
@@ -3380,13 +3310,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-12T12:20:46Z"
+     "2026-12-13T12:20:35Z"
     ]
    ]
   }
