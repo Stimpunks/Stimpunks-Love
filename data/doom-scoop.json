@@ -114,54 +114,54 @@
    ]
   }
  ],
- "set": "2026-12-12T12:16Z",
+ "set": "2026-12-13T12:17Z",
  "covered": {
   "meidastouch": [
    [
     "2026-12-09T05:30:34Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "closer-look": [
    [
     "2026-07-17T01:00:31Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "late-night-monologues": [
    [
     "2026-07-15T01:00:12Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "kimmel": [
    [
     "2026-12-04T04:35:23Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "jason-salmon": [
    [
     "2026-08-24T15:00:06Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "texas-paul": [
    [
     "2026-11-30T15:47:27Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "tennessee-brando": [
    [
     "2026-12-04T02:00:27Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "lawyer-oyer": [
    [
     "2026-09-01T01:12:06Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "hawk": [
@@ -172,82 +172,26 @@
    [
     "2026-12-12T00:00:27Z",
     "2026-12-12T12:16:49Z"
+   ],
+   [
+    "2026-12-12T19:00:35Z",
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "daily-show": [
    [
     "2026-12-03T02:59:36Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ],
   "heather-cox-richardson": [
    [
     "2026-12-03T22:22:49Z",
-    "2026-12-12T12:16:49Z"
+    "2026-12-13T12:17:03Z"
    ]
   ]
  },
  "scoops": [
-  {
-   "id": "SZBXuCEclp0",
-   "source": "daily-show",
-   "title": "Jon Stewart and The News Team on Schumer's Re-Election & Huang's Senate Grilling | The Daily Show",
-   "published": "2026-12-05T14:00:38Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 2600,
-   "channel": "The Daily Show"
-  },
-  {
-   "id": "HSVkpywodw8",
-   "source": "tennessee-brando",
-   "title": "Can We PLEASE Stop Pretending This Is Normal?",
-   "published": "2026-12-05T16:00:06Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 504,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "hQiusrQE-TE",
-   "source": "texas-paul",
-   "title": "🚨911 Situation🚨  President Donald Trump needs to be removed from office immediately.",
-   "published": "2026-12-05T16:31:38Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "ziwJvbIlLuY",
-   "source": "texas-paul",
-   "title": "MAGA meltdown down over Marion Morrison, sometimes known as John Wayne.",
-   "published": "2026-12-06T01:47:10Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 64,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "Y_l_an42XyY",
-   "source": "heather-cox-richardson",
-   "title": "Self-Evident Truths",
-   "published": "2026-12-06T04:45:04Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 977,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "vY9vLXYQOgA",
-   "source": "heather-cox-richardson",
-   "title": "The Nvidia Scandal",
-   "published": "2026-12-06T05:18:18Z",
-   "edition": "2026-12-06",
-   "state": "screen",
-   "runs": 891,
-   "channel": "Heather Cox Richardson"
-  },
   {
    "id": "zPxhRSTuTy8",
    "source": "kimmel",
@@ -1923,7 +1867,342 @@
    "state": "screen",
    "runs": 922,
    "channel": "MeidasTouch"
+  },
+  {
+   "id": "6qpJ_rYWpqo",
+   "source": "meidastouch",
+   "title": "All HELL BREAKS LOOSE as Zelenskyy CONFRONTS TRUMP!!!",
+   "published": "2026-12-12T14:00:02Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 767,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "P-Ku8dZ9vpY",
+   "source": "daily-show",
+   "title": "Jon Stewart and The News Team on AOC's Senate Run, Lobster Salad-Gate & the AI Race | The Daily Show",
+   "published": "2026-12-12T14:00:35Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 2618,
+   "channel": "The Daily Show"
+  },
+  {
+   "id": "9RHDjdUlJUk",
+   "source": "tennessee-brando",
+   "title": "Netanyahu Is OUT and Trump’s Response Is Something Else!",
+   "published": "2026-12-12T16:00:23Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 878,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "hYlhV349vko",
+   "source": "meidastouch",
+   "title": "🚨Melania Just HIT A NEW LOW….",
+   "published": "2026-12-12T16:00:31Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 935,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "-9H-xKnE2G8",
+   "source": "meidastouch",
+   "title": "🚨Trump SCREAMS and RUSHES OUT IN PANIC!!!",
+   "published": "2026-12-12T18:07:42Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 1154,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "w1ACKgT3_RE",
+   "source": "hawk",
+   "title": "Hayley Stevens is just weird",
+   "published": "2026-12-12T19:00:35Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 19,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "9ILbODBVF8w",
+   "source": "texas-paul",
+   "title": "Milwaukee Islamic Da'wa Center shooting and white Christian nationalism.",
+   "published": "2026-12-12T19:17:02Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 162,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "ccqVeDI6JBs",
+   "source": "meidastouch",
+   "title": "🚨Trump CAUGHT with $550M CASH PALLETS…",
+   "published": "2026-12-12T20:00:17Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 1997,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "sbUg-xG7SPs",
+   "source": "hawk",
+   "title": "Dilley Detention Center",
+   "published": "2026-12-12T20:00:29Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 43,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "ZaJE0jbFVpc",
+   "source": "hawk",
+   "title": "Revenge",
+   "published": "2026-12-12T21:00:23Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 110,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "bfGxuwX9NDk",
+   "source": "meidastouch",
+   "title": "🚨Trump JUST TANKED IT!!!",
+   "published": "2026-12-12T21:30:07Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 921,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "f3tqZ9Q50rM",
+   "source": "tennessee-brando",
+   "title": "MAGA Is Waiting for Something That Ain’t Coming!",
+   "published": "2026-12-12T22:00:20Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 722,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "92XqwEzn_bo",
+   "source": "hawk",
+   "title": "“I never said that”",
+   "published": "2026-12-12T22:00:27Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 25,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "h0v5MlBJLRo",
+   "source": "hawk",
+   "title": "Go Away",
+   "published": "2026-12-12T23:00:13Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 20,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "9O5i1JQEGTQ",
+   "source": "meidastouch",
+   "title": "Trump LOSES IT after BRUTAL FOX Interview AIRS!!!",
+   "published": "2026-12-12T23:00:26Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 801,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "lrztnconjNg",
+   "source": "heather-cox-richardson",
+   "title": "Shifting Momentum",
+   "published": "2026-12-12T23:45:19Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 766,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "-HPI6H-5LR4",
+   "source": "hawk",
+   "title": "CORRUPTION",
+   "published": "2026-12-13T00:00:13Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 91,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "H-nhXM07p5k",
+   "source": "meidastouch",
+   "title": "Trump JUST LOST THEM…",
+   "published": "2026-12-13T00:30:17Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 845,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "AuG3NQ3EpMk",
+   "source": "hawk",
+   "title": "Trump is still a convicted felon",
+   "published": "2026-12-13T01:00:36Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 76,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "CoduI6sTvPM",
+   "source": "hawk",
+   "title": "Milwaukee mosque shooting",
+   "published": "2026-12-13T02:00:39Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 59,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "DC9T2tuF-n4",
+   "source": "meidastouch",
+   "title": "GOP rep HUMILIATES Trump ON THE WAY OUT!!",
+   "published": "2026-12-13T02:30:28Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 550,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "1OtKqudJkpc",
+   "source": "hawk",
+   "title": "Racism is taught",
+   "published": "2026-12-13T03:00:32Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 147,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "q3P5YKeuZyI",
+   "source": "meidastouch",
+   "title": "🚨 Trump's TOP LAWYER Makes FATAL MISTAKE!!!",
+   "published": "2026-12-13T04:00:22Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 910,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "Z2rh8Y5l_ME",
+   "source": "hawk",
+   "title": "They’re the same",
+   "published": "2026-12-13T04:00:37Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 11,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "BTZoWWXnQ_0",
+   "source": "hawk",
+   "title": "Always a young white man",
+   "published": "2026-12-13T05:00:19Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 97,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "ZsBjLbSAw3o",
+   "source": "meidastouch",
+   "title": "🚨 Netanyahu FINALLY FALLS as NEW REALITY Emerges…",
+   "published": "2026-12-13T05:30:12Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 963,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "MEDrhcqHamo",
+   "source": "hawk",
+   "title": "12-11-26",
+   "published": "2026-12-13T06:00:24Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 128,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "-gq8EI0sx8s",
+   "source": "meidastouch",
+   "title": "🚨 Trump PLAYBOOK takes SHOCK TURN in EUROPE…",
+   "published": "2026-12-13T07:00:11Z",
+   "edition": "2026-12-13",
+   "state": "screen",
+   "runs": 639,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "s8g_9p9mvlc",
+   "source": "hawk",
+   "title": "He was a white supremacist",
+   "published": "2026-12-13T07:00:34Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 168,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "qomDsXvgL7o",
+   "source": "hawk",
+   "title": "Buncha malignant potatoes 🥔",
+   "published": "2026-12-13T08:00:04Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 158,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "mdHRYZNyavo",
+   "source": "hawk",
+   "title": "He was a white supremacist",
+   "published": "2026-12-13T09:00:20Z",
+   "edition": "2026-12-13",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 143,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "363Qyvcfwbs",
+   "source": "meidastouch",
+   "title": "Trump gets RUDE AWAKENING as ARRIVAL IS RUINED!!!",
+   "published": "2026-12-13T12:00:28Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 1003,
+   "channel": "MeidasTouch"
   }
  ],
- "newest": "2026-12-12"
+ "newest": "2026-12-13"
 }
