@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-12T12:25Z",
+ "set": "2026-12-13T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-12T12:25:05Z"
+     "2026-12-13T12:25:14Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-12T12:25:05Z"
+     "2026-12-13T12:25:14Z"
     ]
    ]
   }
@@ -115,26 +115,6 @@
    "published": "2026-12-10T12:29:07Z",
    "state": "screen",
    "runs": 448,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "0x_nWbEtUmg",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "How to talk to a woman at the gym",
-   "published": "2026-11-12T14:26:58Z",
-   "state": "screen",
-   "runs": 66,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "kQF7JVl8LNE",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Staring at the Bog Witch…",
-   "published": "2026-11-13T01:29:57Z",
-   "state": "screen",
-   "runs": 92,
    "channel": "Farming While Beige"
   },
   {
@@ -555,6 +535,16 @@
    "published": "2026-12-11T23:04:21Z",
    "state": "screen",
    "runs": 73,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "iN79douob70",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "You can’t spell slaughter without laughter￼",
+   "published": "2026-12-12T20:44:22Z",
+   "state": "screen",
+   "runs": 103,
    "channel": "Farming While Beige"
   }
  ]
