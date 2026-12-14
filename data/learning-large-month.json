@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-13T12:20Z",
+ "set": "2026-12-14T12:58Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -273,14 +273,14 @@
    "channel": "AI LABS"
   },
   {
-   "id": "G_Jrexy_5Bg",
-   "source": "matt-wolfe",
+   "id": "qFO7XklwjQ4",
+   "source": "ai-labs",
    "form": "long",
-   "title": "AI News: Things Will Never Be The Same",
-   "published": "2026-11-13T17:21:49Z",
+   "title": "Insane GitHub Repos You Need To Use Right Now",
+   "published": "2026-12-13T15:00:33Z",
    "state": "screen",
-   "runs": 1630,
-   "channel": "Matt Wolfe"
+   "runs": 845,
+   "channel": "AI LABS"
   },
   {
    "id": "JVHkb8PTMvc",
@@ -543,14 +543,14 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "04ClMCe_-JY",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Why Jensen Huang's Resignation Could Change Your AI Bill",
-   "published": "2026-11-13T15:00:13Z",
+   "id": "z3k6g6RjQ9g",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Self driving car that’s half the price of Tesla?!",
+   "published": "2026-12-14T03:03:22Z",
    "state": "screen",
-   "runs": 663,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 69,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "JlHqTyW8rtA",
@@ -703,13 +703,13 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "4xEuDOEwy5U",
+   "id": "AXOGHQcxBY0",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "Why did the entire US flight system crash? ✈️🤔 #aviation #ai #news",
-   "published": "2026-11-14T12:00:16Z",
+   "form": "long",
+   "title": "Lean Is The Discovery Of The Year (And It’s Not Just Because Of Security)",
+   "published": "2026-12-13T17:00:19Z",
    "state": "screen",
-   "runs": 83,
+   "runs": 1136,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -863,16 +863,6 @@
    "channel": "Less Bitter"
   },
   {
-   "id": "5BrgFY5jIn4",
-   "source": "theo",
-   "form": "long",
-   "title": "It’s so much worse than I thought…",
-   "published": "2026-11-13T23:45:49Z",
-   "state": "screen",
-   "runs": 1179,
-   "channel": "Theo - t3․gg"
-  },
-  {
    "id": "TWoS5Nmyoc8",
    "source": "theo",
    "form": "long",
@@ -1001,16 +991,6 @@
    "state": "screen",
    "runs": 22,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "nTXUndFOTCw",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "The Craziest AI Week of The Year...",
-   "published": "2026-11-13T14:00:32Z",
-   "state": "screen",
-   "runs": 1643,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "oBI5-NabniU",
@@ -1171,16 +1151,6 @@
    "state": "screen",
    "runs": 1853,
    "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "lKz3cDrLgTk",
-   "source": "austin-marchese",
-   "form": "long",
-   "title": "Reverse Engineer Anything Does Way More Than You Think",
-   "published": "2026-11-13T15:45:21Z",
-   "state": "screen",
-   "runs": 1035,
-   "channel": "Austin Marchese"
   },
   {
    "id": "ZAe1nZKChfE",
@@ -1366,7 +1336,7 @@
    "id": "VwKJVavqmqA",
    "source": "riley-brown",
    "form": "long",
-   "title": "Why Everyone Is Switching to Gemini 4 Neon (w/ Google DeepMind)",
+   "title": "Why Everyone Is Switching to Gemini Neon | Google's Logan Kilpatrick",
    "published": "2026-12-09T19:51:27Z",
    "state": "screen",
    "runs": 2569,
@@ -1790,6 +1760,16 @@
    "published": "2026-12-11T22:46:48Z",
    "state": "screen",
    "runs": 650,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "8ccw0DznyRQ",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "15 Mind Blowing Ways to Use Claude in 2027",
+   "published": "2026-12-13T15:15:57Z",
+   "state": "screen",
+   "runs": 894,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2293,6 +2273,16 @@
    "channel": "Chase AI"
   },
   {
+   "id": "ezoixH2YtUQ",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "GPT 6.3 Astra + C++ = Disgustingly Good AI Videos",
+   "published": "2026-12-14T02:16:51Z",
+   "state": "screen",
+   "runs": 847,
+   "channel": "Chase AI"
+  },
+  {
    "id": "BWxWumlw9mI",
    "source": "chase-ai",
    "form": "short",
@@ -2763,14 +2753,14 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "x7iwI6WfWS0",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "AI Can Do Everything…Except This",
-   "published": "2026-11-14T08:40:55Z",
+   "id": "q8YutiAs964",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Using GPT-6.3 Astra in Non-AI Industries is a huge unfair advantage",
+   "published": "2026-12-14T00:28:11Z",
    "state": "screen",
-   "runs": 363,
-   "channel": "Two Minute Papers"
+   "runs": 58,
+   "channel": "Greg Isenberg"
   },
   {
    "id": "gl2U4fGTr6g",
@@ -2860,6 +2850,16 @@
    "published": "2026-12-10T09:22:15Z",
    "state": "screen",
    "runs": 470,
+   "channel": "Two Minute Papers"
+  },
+  {
+   "id": "pcAHBLaR3jY",
+   "source": "two-minute-papers",
+   "form": "long",
+   "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do",
+   "published": "2026-12-14T08:23:10Z",
+   "state": "screen",
+   "runs": 363,
    "channel": "Two Minute Papers"
   },
   {
@@ -3128,13 +3128,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3142,13 +3142,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3156,13 +3156,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3170,13 +3170,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3184,13 +3184,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3198,13 +3198,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3212,13 +3212,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3226,13 +3226,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3240,13 +3240,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3254,13 +3254,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3268,13 +3268,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3282,13 +3282,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3296,13 +3296,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   },
@@ -3310,13 +3310,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-13T12:20:35Z"
+     "2026-12-14T12:58:37Z"
     ]
    ]
   }
