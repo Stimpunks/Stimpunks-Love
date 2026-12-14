@@ -114,54 +114,54 @@
    ]
   }
  ],
- "set": "2026-12-13T12:17Z",
+ "set": "2026-12-14T12:54Z",
  "covered": {
   "meidastouch": [
    [
     "2026-12-09T05:30:34Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "closer-look": [
    [
     "2026-07-17T01:00:31Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "late-night-monologues": [
    [
     "2026-07-15T01:00:12Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "kimmel": [
    [
     "2026-12-04T04:35:23Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "jason-salmon": [
    [
     "2026-08-24T15:00:06Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "texas-paul": [
    [
     "2026-11-30T15:47:27Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "tennessee-brando": [
    [
     "2026-12-04T02:00:27Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "lawyer-oyer": [
    [
     "2026-09-01T01:12:06Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "hawk": [
@@ -175,73 +175,23 @@
    ],
    [
     "2026-12-12T19:00:35Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "daily-show": [
    [
     "2026-12-03T02:59:36Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ],
   "heather-cox-richardson": [
    [
     "2026-12-03T22:22:49Z",
-    "2026-12-13T12:17:03Z"
+    "2026-12-14T12:54:45Z"
    ]
   ]
  },
  "scoops": [
-  {
-   "id": "zPxhRSTuTy8",
-   "source": "kimmel",
-   "title": "This Week in Unnecessary Censorship",
-   "published": "2026-12-06T13:00:14Z",
-   "edition": "2026-12-07",
-   "state": "screen",
-   "runs": 83,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "O4MOtEtzP28",
-   "source": "texas-paul",
-   "title": "Todd Blanche & Gadi Eisenkot let's talk about it.",
-   "published": "2026-12-06T20:34:40Z",
-   "edition": "2026-12-07",
-   "state": "screen",
-   "runs": 108,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "RVv-P9gj3J8",
-   "source": "tennessee-brando",
-   "title": "Trump Needs to GET A GRIP",
-   "published": "2026-12-06T21:15:22Z",
-   "edition": "2026-12-07",
-   "state": "screen",
-   "runs": 624,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "HgfTFCW5nZ4",
-   "source": "lawyer-oyer",
-   "title": "Blanche on Nvidia and Huang",
-   "published": "2026-12-07T00:31:58Z",
-   "edition": "2026-12-07",
-   "state": "screen",
-   "runs": 170,
-   "channel": "Lawyer Oyer"
-  },
-  {
-   "id": "u0Ud9YbtYY8",
-   "source": "tennessee-brando",
-   "title": "Schumer to DEPART on a High Note",
-   "published": "2026-12-07T02:00:13Z",
-   "edition": "2026-12-07",
-   "state": "screen",
-   "runs": 723,
-   "channel": "Tennessee Brando"
-  },
   {
    "id": "h578AetO5b0",
    "source": "texas-paul",
@@ -2202,7 +2152,329 @@
    "state": "screen",
    "runs": 1003,
    "channel": "MeidasTouch"
+  },
+  {
+   "id": "1GIMScXUa5I",
+   "source": "hawk",
+   "title": "If you know, you know…",
+   "published": "2026-12-13T13:00:37Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 4,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "NbWkBnFL2gc",
+   "source": "meidastouch",
+   "title": "FURIOUS World Leaders FREEZE OUT Trump before G20!!!!",
+   "published": "2026-12-13T14:00:24Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 1468,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "cgRAiXzwRyU",
+   "source": "hawk",
+   "title": "But why",
+   "published": "2026-12-13T14:00:30Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 40,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "x-Vww4ozcLo",
+   "source": "hawk",
+   "title": "He murdered her",
+   "published": "2026-12-13T15:00:11Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 115,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "_7nfkTTTs5k",
+   "source": "meidastouch",
+   "title": "🚨Zelenskyy FIRES BACK!!!",
+   "published": "2026-12-13T16:00:25Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 724,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "Av4HnjKQQ90",
+   "source": "hawk",
+   "title": "#stitch with Austin Klar Literally anything but make SF affordable",
+   "published": "2026-12-13T16:00:33Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 178,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "eC2aJIePuyY",
+   "source": "tennessee-brando",
+   "title": "All Eyes Are on the REPUBLICANS",
+   "published": "2026-12-13T16:05:03Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 709,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "dFkEQzbebVc",
+   "source": "hawk",
+   "title": "Who is funding Jake Lang?",
+   "published": "2026-12-13T17:00:16Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 26,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "xTVKof9oa68",
+   "source": "hawk",
+   "title": "The West Bank",
+   "published": "2026-12-13T18:00:09Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 103,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "PUfXhXdkmX0",
+   "source": "meidastouch",
+   "title": "🚨Trump SCREAMS as HIS SUNDAY BLOWS UP!!!",
+   "published": "2026-12-13T18:08:54Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 1337,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "kPX5RA-Jr9E",
+   "source": "hawk",
+   "title": "He’d be dead by now",
+   "published": "2026-12-13T19:00:21Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 66,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "DNMLldP9G8w",
+   "source": "texas-paul",
+   "title": "MAGA is hyperventilating because the mosque in Milwaukee had armed security.",
+   "published": "2026-12-13T19:09:20Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 112,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "vSHH79RmbwU",
+   "source": "lawyer-oyer",
+   "title": "Attacks on the federal workforce (12/13/26)",
+   "published": "2026-12-13T19:49:42Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 177,
+   "channel": "Lawyer Oyer"
+  },
+  {
+   "id": "CmoGyvXXOxU",
+   "source": "hawk",
+   "title": "America’s Islamophobia",
+   "published": "2026-12-13T20:00:17Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 92,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "ZA8BJjtD7Kk",
+   "source": "meidastouch",
+   "title": "All HELL BREAKS LOOSE as ISRAEL BURNS?!!",
+   "published": "2026-12-13T20:00:17Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 937,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "mBK54Hk7fLE",
+   "source": "hawk",
+   "title": "Protect them",
+   "published": "2026-12-13T21:00:09Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 81,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "pwB4S5i3Uzk",
+   "source": "meidastouch",
+   "title": "🚨 Dems DELIVER EARLY BLOW!!!!",
+   "published": "2026-12-13T21:30:08Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 1128,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "tDwj0FevwZs",
+   "source": "hawk",
+   "title": "The 2nd Amendment is for white people",
+   "published": "2026-12-13T22:00:11Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 95,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "5GAxLPIQjPw",
+   "source": "tennessee-brando",
+   "title": "More EMPTY promises from TRUMP",
+   "published": "2026-12-13T22:00:13Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 546,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "KvjLHhUSsI0",
+   "source": "texas-paul",
+   "title": "Russell Vought, head of OMB, is attacking Minnesota again.  Here's why and no it's not fraud.",
+   "published": "2026-12-13T22:43:58Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 90,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "YOH5AhytZxs",
+   "source": "meidastouch",
+   "title": "Trump BLINDSIDED by NVIDIA TESTIMONY...it's BAD!!!!",
+   "published": "2026-12-13T23:00:13Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 630,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "QQysIMVYKIc",
+   "source": "heather-cox-richardson",
+   "title": "Veto Corleone",
+   "published": "2026-12-13T23:06:51Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 397,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "trOa_jEe6yU",
+   "source": "meidastouch",
+   "title": "🚨Trump’s G20 is ALREADY FALLING APART!!!",
+   "published": "2026-12-14T00:30:30Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 764,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "qUE4vfUtCWU",
+   "source": "hawk",
+   "title": "Video removed",
+   "published": "2026-12-14T02:00:30Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 73,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "5j9MG3S8l6c",
+   "source": "meidastouch",
+   "title": "🚨 Vance PUBLICLY BETRAYS Trump as WARNS OF REVOLUTION!!!",
+   "published": "2026-12-14T02:30:34Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 924,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "myPPCHqEEas",
+   "source": "hawk",
+   "title": "Charlie Kirk was incredibly racist",
+   "published": "2026-12-14T03:00:30Z",
+   "edition": "2026-12-14",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 18,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "_OrnCpPdiMU",
+   "source": "meidastouch",
+   "title": "🚨BREAKING: IRAN STRIKES US BASE!!!",
+   "published": "2026-12-14T04:04:17Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 818,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "cIWajjPSKVE",
+   "source": "meidastouch",
+   "title": "Fox News are SICK OF TRUMP’s EXCUSES!!!",
+   "published": "2026-12-14T05:30:12Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 519,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "N9b1HfCPB9c",
+   "source": "meidastouch",
+   "title": "Trump Official TERRIFIED of LOSING IT ALL…",
+   "published": "2026-12-14T07:00:16Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 832,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "Xkgv3XiEf14",
+   "source": "meidastouch",
+   "title": "🚨 Trump's GOVERNMENT Faces ANOTHER SHUTDOWN!!!",
+   "published": "2026-12-14T08:30:09Z",
+   "edition": "2026-12-14",
+   "state": "screen",
+   "runs": 907,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "yzDMMgDkkkc",
+   "source": "meidastouch",
+   "title": "Trump’s G20 INSTANTLY BACKFIRES!!!",
+   "published": "2026-12-14T12:00:30Z",
+   "edition": "2026-12-15",
+   "state": "screen",
+   "runs": 1259,
+   "channel": "MeidasTouch"
   }
  ],
- "newest": "2026-12-13"
+ "newest": "2026-12-14"
 }
