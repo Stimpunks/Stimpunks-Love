@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-13T12:25Z",
+ "set": "2026-12-14T13:03Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-13T12:25:14Z"
+     "2026-12-14T13:03:19Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-13T12:25:14Z"
+     "2026-12-14T13:03:19Z"
     ]
    ]
   }
@@ -118,13 +118,13 @@
    "channel": "Farming While Beige"
   },
   {
-   "id": "d4w51-5CCXU",
+   "id": "ZNxBeowU7xA",
    "source": "farming-while-beige",
-   "form": "short",
-   "title": "Men vs. Fertility",
-   "published": "2026-11-13T17:52:52Z",
+   "form": "long",
+   "title": "Birth of a Non-Profit",
+   "published": "2026-12-14T11:24:19Z",
    "state": "screen",
-   "runs": 163,
+   "runs": 219,
    "channel": "Farming While Beige"
   },
   {
@@ -545,6 +545,16 @@
    "published": "2026-12-12T20:44:22Z",
    "state": "screen",
    "runs": 103,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "Gj7_TAaIeoA",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Buy local, but remember: no farm is exempt from global supply chains",
+   "published": "2026-12-13T15:20:15Z",
+   "state": "screen",
+   "runs": 110,
    "channel": "Farming While Beige"
   }
  ]
