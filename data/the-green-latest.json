@@ -68,8 +68,40 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-13T12:22Z",
+ "set": "2026-12-14T13:01Z",
  "latest": [
+  {
+   "id": "8o-KDU2kJ4s",
+   "title": "Sinkronisasi Pengaturan Green Bond - Instrumen Pembiayaan Green Building - Transisi Green Economy",
+   "channel": "UWP NEWS",
+   "published": "2026-12-14T12:36:10Z",
+   "runs": 237,
+   "search": "green-building"
+  },
+  {
+   "id": "3MtqjE5-_a8",
+   "title": "What's Fruiting in My Food Forest? | Grow Fruits All Year",
+   "channel": "Dan's Food Forest",
+   "published": "2026-12-14T09:00:36Z",
+   "runs": 658,
+   "search": "edibles"
+  },
+  {
+   "id": "qa_C0GZjC2U",
+   "title": "POWERING COMMUNITIES: How Renewable Energy Can Transform Lives and Businesses | ANC",
+   "channel": "ANC 24/7",
+   "published": "2026-12-14T09:00:11Z",
+   "runs": 3142,
+   "search": "renewable-energy"
+  },
+  {
+   "id": "r4T8trPlmbI",
+   "title": "How Groundnuts Grow Underground + 7 Other Crops Thriving on My Urban Farm🏡🥜💚🌽🥦",
+   "channel": "My farm in Kenya",
+   "published": "2026-12-14T08:53:36Z",
+   "runs": 611,
+   "search": "urban-farms"
+  },
   {
    "id": "m4zZ9o1eVNg",
    "title": "Early Summer Walkaround, Fully Edible Garden With Rare Fruit Trees Zone 9B",
@@ -167,28 +199,12 @@
    "search": "renewable-energy"
   },
   {
-   "id": "tyy8R_KbTXw",
-   "title": "Boston's Urban Farm - just a little something for fun",
-   "channel": "Xander Tree",
-   "published": "2026-12-10T02:01:42Z",
-   "runs": 285,
-   "search": "urban-farms"
-  },
-  {
-   "id": "rFmI0jjj1gc",
-   "title": "Green Building Project",
-   "channel": "Archtober Newburgh",
-   "published": "2026-12-09T18:59:42Z",
-   "runs": 4225,
-   "search": "green-building"
-  },
-  {
-   "id": "BDyNpmjBaS4",
-   "title": "How to invest in community solar with the Big Solar Co-op",
-   "channel": "Big Solar Co-op",
-   "published": "2026-12-09T14:38:25Z",
-   "runs": 1556,
-   "search": "renewable-energy"
+   "id": "ITNQg6aU0Qg",
+   "title": "Airport Road Trees Cleared: What Happens to Accra's Urban Green Spaces?",
+   "channel": "ChannelOne TV",
+   "published": "2026-12-09T13:38:38Z",
+   "runs": 278,
+   "search": "green-spaces"
   },
   {
    "id": "IJYG6zR6xIo",
@@ -213,22 +229,6 @@
    "published": "2026-12-09T03:33:07Z",
    "runs": 1270,
    "search": "solarpunk"
-  },
-  {
-   "id": "tDLpJdbIv_0",
-   "title": "Amazing Outdoor Green Space Designs",
-   "channel": "Garden Bliss 26",
-   "published": "2026-12-08T18:42:17Z",
-   "runs": 468,
-   "search": "green-spaces"
-  },
-  {
-   "id": "ydZrgRawuU8",
-   "title": "Gulfport's Food Forest Grows Bananas Anyone Can Pick in Clymer Park",
-   "channel": "DigitalAssetsUS",
-   "published": "2026-12-07T01:33:03Z",
-   "runs": 46,
-   "search": "edibles"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
@@ -240,6 +240,24 @@
    "channel": "WWFCymru",
    "published": "2026-12-07T15:39:25Z",
    "runs": 367,
+   "state": "screen"
+  },
+  {
+   "id": "xlHnm_RtA5M",
+   "search": "green-spaces",
+   "title": "WHAT GREEN SPACE IS FOR: Use and Dysfunction of Designated Parks in, Santiago de Surco, Peru",
+   "channel": "Angela Garibay Guevara",
+   "published": "2026-12-08T04:59:38Z",
+   "runs": 206,
+   "state": "screen"
+  },
+  {
+   "id": "LSnC5KWhHUE",
+   "search": "green-spaces",
+   "title": "The Hidden Power of Urban Green Spaces: Why Concrete Cities Need This Now MP4",
+   "channel": "Mekonene Nigussu",
+   "published": "2026-12-08T09:59:00Z",
+   "runs": 7192,
    "state": "screen"
   },
   {
@@ -271,6 +289,15 @@
    "why": "filed under Music"
   },
   {
+   "id": "ITNQg6aU0Qg",
+   "search": "green-spaces",
+   "title": "Airport Road Trees Cleared: What Happens to Accra's Urban Green Spaces?",
+   "channel": "ChannelOne TV",
+   "published": "2026-12-09T13:38:38Z",
+   "runs": 278,
+   "state": "screen"
+  },
+  {
    "id": "1Ll2GAbYd0o",
    "search": "green-spaces",
    "title": "Shanghai Greenhouse Garden and Expo Center, beautiful green space in the heart of Shanghai. 4k Walk",
@@ -298,6 +325,15 @@
    "state": "screen"
   },
   {
+   "id": "0c3Gs1a3WCk",
+   "search": "green-building",
+   "title": "ROADBOND EN 1 – LEED Advantages for Green Building Projects",
+   "channel": "ROADBOND EN 1®",
+   "published": "2026-12-09T21:03:04Z",
+   "runs": 401,
+   "state": "screen"
+  },
+  {
    "id": "HjIFO2sxojw",
    "search": "green-building",
    "title": "Building a Sustainable Bharat: Beyond Green Buildings | Dr. Niranjan Hiranandani",
@@ -316,29 +352,20 @@
    "state": "screen"
   },
   {
+   "id": "8o-KDU2kJ4s",
+   "search": "green-building",
+   "title": "Sinkronisasi Pengaturan Green Bond - Instrumen Pembiayaan Green Building - Transisi Green Economy",
+   "channel": "UWP NEWS",
+   "published": "2026-12-14T12:36:10Z",
+   "runs": 237,
+   "state": "screen"
+  },
+  {
    "id": "tJ9b-3hprHI",
    "search": "urban-forests",
    "title": "Urban Forestry Commission: December 15, 2026",
    "state": "pending",
    "why": "live, or not out yet"
-  },
-  {
-   "id": "DqhNgd_52fU",
-   "search": "urban-forests",
-   "title": "Vlog - Christmas Market in Urban Forest Cipete",
-   "channel": "Axl Towty",
-   "published": "2026-12-07T02:14:00Z",
-   "runs": 51,
-   "state": "screen"
-  },
-  {
-   "id": "JZoX91EwZ7U",
-   "search": "urban-forests",
-   "title": "Urban Forests Audiobook by Jill Jonnes",
-   "channel": "Free Audiobook",
-   "published": "2026-12-07T05:43:39Z",
-   "runs": 300,
-   "state": "screen"
   },
   {
    "id": "XaAjsL0_WWQ",
@@ -541,12 +568,12 @@
    "state": "screen"
   },
   {
-   "id": "ydZrgRawuU8",
-   "search": "edibles",
-   "title": "Gulfport's Food Forest Grows Bananas Anyone Can Pick in Clymer Park",
-   "channel": "DigitalAssetsUS",
-   "published": "2026-12-07T01:33:03Z",
-   "runs": 46,
+   "id": "r4T8trPlmbI",
+   "search": "urban-farms",
+   "title": "How Groundnuts Grow Underground + 7 Other Crops Thriving on My Urban Farm🏡🥜💚🌽🥦",
+   "channel": "My farm in Kenya",
+   "published": "2026-12-14T08:53:36Z",
+   "runs": 611,
    "state": "screen"
   },
   {
@@ -559,33 +586,22 @@
    "state": "screen"
   },
   {
-   "id": "1XBquPqPqPE",
-   "search": "solarpunk",
-   "title": "Strandfall | Solarpunk Orienteering Larp",
-   "channel": "Adrian Hon",
-   "published": "2026-12-06T18:50:47Z",
-   "runs": 397,
+   "id": "3MtqjE5-_a8",
+   "search": "edibles",
+   "title": "What's Fruiting in My Food Forest? | Grow Fruits All Year",
+   "channel": "Dan's Food Forest",
+   "published": "2026-12-14T09:00:36Z",
+   "runs": 658,
    "state": "screen"
   },
   {
-   "id": "nSQNjUHl_ho",
+   "id": "6q-y8-z63Zo",
    "search": "solarpunk",
-   "title": "Solarpunk | Part 1 | Let's Play",
-   "channel": "CHAMPMAN - Simulation and Management Gaming",
-   "published": "2026-12-07T06:28:55Z",
-   "runs": 5200,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "aVBg7xoM8-I",
-   "search": "solarpunk",
-   "title": "Lobby / Performance Space | Part 85 | Solarpunk",
-   "channel": "True Blue",
-   "published": "2026-12-07T13:00:23Z",
-   "runs": 3729,
-   "state": "left",
-   "why": "filed under Gaming"
+   "title": "Solving the future-solarpunk lab #ai #science #scifi #solarpunk",
+   "channel": "Lianira8",
+   "published": "2026-12-07T13:27:06Z",
+   "runs": 16,
+   "state": "screen"
   },
   {
    "id": "tmKnbWmoGjc",
@@ -803,6 +819,16 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "cnBZ3wnkwbI",
+   "search": "solarpunk",
+   "title": "The Cloudsail is Here! | Part 87 | Solarpunk",
+   "channel": "True Blue",
+   "published": "2026-12-12T13:00:15Z",
+   "runs": 3642,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "6Tgz5tkpS3E",
    "search": "solarpunk",
    "title": "Solarpunk Smart Crafting Table",
@@ -813,12 +839,31 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "0BvqYl3uxhU",
+   "search": "solarpunk",
+   "title": "Productive let's play on my solarpunk island!",
+   "channel": "LilBranchesCrossing",
+   "published": "2026-12-13T18:00:08Z",
+   "runs": 3240,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "BDyNpmjBaS4",
    "search": "renewable-energy",
    "title": "How to invest in community solar with the Big Solar Co-op",
    "channel": "Big Solar Co-op",
    "published": "2026-12-09T14:38:25Z",
    "runs": 1556,
+   "state": "screen"
+  },
+  {
+   "id": "DNG6TNH1QBQ",
+   "search": "renewable-energy",
+   "title": "ETG   Mapping BC's Renewable Energy Potential Presentation",
+   "channel": "UNBC Sustainability",
+   "published": "2026-12-09T18:36:15Z",
+   "runs": 2655,
    "state": "screen"
   },
   {
@@ -837,6 +882,15 @@
    "channel": "WWLTV",
    "published": "2026-12-12T00:42:00Z",
    "runs": 51,
+   "state": "screen"
+  },
+  {
+   "id": "qa_C0GZjC2U",
+   "search": "renewable-energy",
+   "title": "POWERING COMMUNITIES: How Renewable Energy Can Transform Lives and Businesses | ANC",
+   "channel": "ANC 24/7",
+   "published": "2026-12-14T09:00:11Z",
+   "runs": 3142,
    "state": "screen"
   }
  ]
