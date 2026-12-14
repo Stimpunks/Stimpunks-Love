@@ -152,16 +152,6 @@
  ],
  "log": [
   {
-   "id": "efRxUBcrii4",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "We Used Science to Cook the Ultimate Thanksgiving Recipes | America’s Test Kitchen",
-   "published": "2026-11-13T16:59:57Z",
-   "state": "screen",
-   "runs": 1860,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "Yt4vKpQbVdk",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -512,16 +502,6 @@
    "channel": "Epicurious"
   },
   {
-   "id": "3szuDCHEXsM",
-   "source": "nyt-cooking",
-   "form": "long",
-   "title": "Kim Kardashian, Sarah Paulson, Niecy Nash-Betts and Naomi Watts: The Pizza Interview | NYT Cooking",
-   "published": "2026-11-13T19:00:10Z",
-   "state": "screen",
-   "runs": 1117,
-   "channel": "NYT Cooking"
-  },
-  {
    "id": "8bPQEi-dxeE",
    "source": "nyt-cooking",
    "form": "long",
@@ -639,46 +619,6 @@
    "published": "2026-12-09T21:00:01Z",
    "state": "screen",
    "runs": 1064,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "9KywwCBiH0U",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Kim Kardashian and her \"All's Fair\" co-stars feed the World’s Most Famous Sourdough Starter",
-   "published": "2026-11-13T21:14:45Z",
-   "state": "screen",
-   "runs": 39,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "AsVNW9i7HDQ",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "34 seconds of chaos in the kitchen with “All’s Fair” stars #kimkardashian #pizzainterview",
-   "published": "2026-11-13T21:16:01Z",
-   "state": "screen",
-   "runs": 34,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "Hn-OdzjaznA",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Kim Kardashian, Sarah Paulson, Niecy Nash-Betts and Naomi Watts take on the #PizzaInterview",
-   "published": "2026-11-13T21:17:56Z",
-   "state": "screen",
-   "runs": 33,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "w7y5MnAmriw",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Would you frequent Kim Kardashian and Sarah Paulson’s kid food restaurant? #allsfair #pizzainterview",
-   "published": "2026-11-13T21:19:27Z",
-   "state": "screen",
-   "runs": 41,
    "channel": "NYT Cooking"
   },
   {
@@ -912,6 +852,16 @@
    "channel": "Iron Chef Dad"
   },
   {
+   "id": "BOkEEyN2r74",
+   "source": "iron-chef-dad",
+   "form": "short",
+   "title": "Cooking Game of Thrones Style… 🐉 🔥",
+   "published": "2026-12-13T18:47:06Z",
+   "state": "screen",
+   "runs": 54,
+   "channel": "Iron Chef Dad"
+  },
+  {
    "id": "XKmLajyu2P4",
    "source": "andy-cooks",
    "form": "long",
@@ -949,16 +899,6 @@
    "published": "2026-12-10T06:00:06Z",
    "state": "screen",
    "runs": 1092,
-   "channel": "Andy Cooks"
-  },
-  {
-   "id": "_NXxdhNdZOg",
-   "source": "andy-cooks",
-   "form": "short",
-   "title": "I’m on a mission to find the best lemon tart recipe out there ￼🍋",
-   "published": "2026-11-14T09:46:15Z",
-   "state": "screen",
-   "runs": 69,
    "channel": "Andy Cooks"
   },
   {
@@ -1162,6 +1102,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "185k0ZVPWPQ",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "I love my family, but I also love noise-cancelling headphones and a good thriller on @audible",
+   "published": "2026-12-13T23:07:19Z",
+   "state": "screen",
+   "runs": 40,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "tG5vGVXVi54",
    "source": "back-of-house",
    "form": "long",
@@ -1219,16 +1169,6 @@
    "published": "2026-12-06T17:00:33Z",
    "state": "screen",
    "runs": 822,
-   "channel": "The Pasta Queen"
-  },
-  {
-   "id": "qCFwob-DAsM",
-   "source": "the-pasta-queen",
-   "form": "short",
-   "title": "The REAL ITALIAN Mac & Cheese💛",
-   "published": "2026-11-13T21:14:31Z",
-   "state": "screen",
-   "runs": 90,
    "channel": "The Pasta Queen"
   },
   {
@@ -1362,14 +1302,34 @@
    "channel": "The Pasta Queen"
   },
   {
-   "id": "9-C85a-JuPQ",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "No Need to Order! Regulars Pack This Remote Japanese Diner for Monster Steaks",
-   "published": "2026-11-13T23:00:32Z",
+   "id": "HmVIV0aCtHM",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Why I’ll Always Keep My Italian Accent",
+   "published": "2026-12-13T23:30:20Z",
    "state": "screen",
-   "runs": 2374,
-   "channel": "Japanese Food Noodles"
+   "runs": 84,
+   "channel": "The Pasta Queen"
+  },
+  {
+   "id": "0rnSsiXxIQc",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Panettone Tiramisu: Turn a Christmas Cake Into Something Extraordinary",
+   "published": "2026-12-14T01:00:38Z",
+   "state": "screen",
+   "runs": 70,
+   "channel": "The Pasta Queen"
+  },
+  {
+   "id": "eOAYRVI7UyI",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Blue Zones Longevity: The Simple Habits Behind Longer Lives",
+   "published": "2026-12-14T02:30:04Z",
+   "state": "screen",
+   "runs": 72,
+   "channel": "The Pasta Queen"
   },
   {
    "id": "7F2BlkDcDDE",
@@ -1792,6 +1752,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "pOEP9tMQ1OM",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "1,000-Yen Ramen Rush at a Japanese Yakitori Shop",
+   "published": "2026-12-13T22:00:21Z",
+   "state": "screen",
+   "runs": 2413,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "EZiKNBugojs",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "132 lbs of Rice a Day! Nonstop Fried Rice Rush at Ueno’s Old-School Chinese Diner",
+   "published": "2026-12-14T00:00:18Z",
+   "state": "screen",
+   "runs": 2331,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1800,16 +1780,6 @@
    "state": "screen",
    "runs": 49,
    "channel": "JapaneseCooking101"
-  },
-  {
-   "id": "2WkyEla5BL0",
-   "source": "japanese-kitchen-tour",
-   "form": "long",
-   "title": "Nonstop Wok Action! The Granddaughter Who Took Over Her Grandfather’s Chinese Restaurant",
-   "published": "2026-11-14T07:43:57Z",
-   "state": "screen",
-   "runs": 1563,
-   "channel": "Japanese Kitchen Tour"
   },
   {
    "id": "vh5g-OY13o0",
@@ -2342,16 +2312,6 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "df-GNBstagk",
-   "source": "bon-appetit",
-   "form": "short",
-   "title": "Every Great Meal Needs Some Good Bread",
-   "published": "2026-11-13T17:00:09Z",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Bon Appétit"
-  },
-  {
    "id": "f6k0_ma0wOI",
    "source": "bon-appetit",
    "form": "short",
@@ -2652,13 +2612,13 @@
    "channel": "Fallow"
   },
   {
-   "id": "gG9X8DnV3X4",
+   "id": "MZoM1Q3gboc",
    "source": "fallow",
-   "form": "short",
-   "title": "Best Way To Peel Tomatoes",
-   "published": "2026-11-13T12:58:39Z",
+   "form": "long",
+   "title": "This £7 Beef Cut Beats Fillet Steak",
+   "published": "2026-12-13T17:54:44Z",
    "state": "screen",
-   "runs": 45,
+   "runs": 1004,
    "channel": "Fallow"
   },
   {
@@ -2782,14 +2742,14 @@
    "channel": "Fallow"
   },
   {
-   "id": "P_OGnYeWifI",
-   "source": "guga",
-   "form": "long",
-   "title": "I Cooked EVERY Wild Animals WHOLE!",
-   "published": "2026-11-13T16:15:13Z",
+   "id": "U0hxi9Jkzkg",
+   "source": "fallow",
+   "form": "short",
+   "title": "We Made A Blancmange for James Acaster",
+   "published": "2026-12-13T20:16:44Z",
    "state": "screen",
-   "runs": 2767,
-   "channel": "Guga"
+   "runs": 102,
+   "channel": "Fallow"
   },
   {
    "id": "0wp5Z3z4bjM",
@@ -2876,9 +2836,10 @@
    "source": "mrnigelng",
    "form": "long",
    "title": "Uncle Roger Meets Jamie Oliver",
-   "published": "2026-12-08T18:33:40Z",
-   "state": "pending",
-   "why": "live, or not out yet"
+   "published": "2026-12-13T15:00:09Z",
+   "state": "screen",
+   "runs": 1105,
+   "channel": "mrnigelng"
   },
   {
    "id": "3yH6Iowq46U",
@@ -3081,6 +3042,16 @@
    "channel": "Eater"
   },
   {
+   "id": "dHvHjoqK62w",
+   "source": "eater",
+   "form": "short",
+   "title": "Rainbow cookie panettone #shorts",
+   "published": "2026-12-13T14:00:23Z",
+   "state": "screen",
+   "runs": 109,
+   "channel": "Eater"
+  },
+  {
    "id": "bfh7cWGVcmc",
    "source": "munchies",
    "form": "long",
@@ -3148,6 +3119,16 @@
    "published": "2026-11-29T15:30:05Z",
    "state": "screen",
    "runs": 2101,
+   "channel": "Joshua Weissman"
+  },
+  {
+   "id": "0npZBzpDyI4",
+   "source": "joshua-weissman",
+   "form": "long",
+   "title": "I Tried The World's Best Buffets",
+   "published": "2026-12-13T15:30:28Z",
+   "state": "screen",
+   "runs": 1951,
    "channel": "Joshua Weissman"
   },
   {
@@ -3324,20 +3305,10 @@
    "id": "ZBp0TBEG7Z8",
    "source": "jolly",
    "form": "long",
-   "title": "We took our Most British Friend to the Most Texan Places!",
+   "title": "We took our Most British friend to Buc-ee’s and Whataburger!",
    "published": "2026-12-13T12:00:31Z",
    "state": "screen",
    "runs": 2329,
-   "channel": "JOLLY"
-  },
-  {
-   "id": "epDZalEnmn4",
-   "source": "jolly",
-   "form": "short",
-   "title": "British Headmaster tests his Students' Pickle Knowledge!",
-   "published": "2026-11-13T23:58:23Z",
-   "state": "screen",
-   "runs": 41,
    "channel": "JOLLY"
   },
   {
@@ -3536,13 +3507,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3550,13 +3521,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3564,13 +3535,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3578,13 +3549,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3592,13 +3563,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3606,13 +3577,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3620,13 +3591,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3634,13 +3605,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3648,13 +3619,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3666,13 +3637,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3680,13 +3651,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3694,13 +3665,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3708,13 +3679,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3722,7 +3693,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
@@ -3732,7 +3703,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3740,13 +3711,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3754,13 +3725,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3768,13 +3739,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3782,13 +3753,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3796,13 +3767,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3810,13 +3781,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3824,13 +3795,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3838,13 +3809,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3852,13 +3823,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   },
@@ -3866,16 +3837,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-13T12:21:22Z"
+     "2026-12-14T12:59:33Z"
     ]
    ]
   }
  },
- "set": "2026-12-13T12:21Z"
+ "set": "2026-12-14T12:59Z"
 }
