@@ -23,36 +23,6 @@
  ],
  "log": [
   {
-   "id": "l5_64GLzoFA",
-   "source": "acl",
-   "form": "long",
-   "title": "Sufjan Stevens - Casimir Pulaski Day | Live on Austin City Limits",
-   "published": "2026-11-13T17:04:17Z",
-   "state": "screen",
-   "runs": 337,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "-_SRp5Me8KY",
-   "source": "acl",
-   "form": "long",
-   "title": "My Morning Jacket - Wordless Chorus | Live on Austin City Limits TV",
-   "published": "2026-11-13T17:06:50Z",
-   "state": "screen",
-   "runs": 258,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "utV8Q1b7YOE",
-   "source": "acl",
-   "form": "long",
-   "title": "Sonic Youth - Cross The Breeze | Live on Austin City Limits TV",
-   "published": "2026-11-13T17:16:37Z",
-   "state": "screen",
-   "runs": 403,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "6PoiZgFvye8",
    "source": "acl",
    "form": "long",
@@ -261,16 +231,6 @@
    "state": "screen",
    "runs": 28,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "z2bJQRhZze0",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chelsea Wolfe - Full Performance (Live on KEXP)",
-   "published": "2026-11-13T16:00:11Z",
-   "state": "screen",
-   "runs": 1434,
-   "channel": "KEXP"
   },
   {
    "id": "4zW-yEp3mUA",
@@ -1043,13 +1003,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "qMGSFXl6m1k",
+   "id": "7GkM0JhuLF4",
    "source": "kexp",
-   "form": "short",
-   "title": "Chelsea Wolfe performs \"Death Is Not the End\" & more Live on KEXP",
-   "published": "2026-11-13T18:05:43Z",
+   "form": "long",
+   "title": "Fruit Bats - Think Aboutcha (Live on KEXP)",
+   "published": "2026-12-14T12:00:04Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 179,
+   "channel": "KEXP"
+  },
+  {
+   "id": "5pBl3tw84Ww",
+   "source": "kexp",
+   "form": "long",
+   "title": "Fruit Bats - Wild Pony Tower Moment (Live on KEXP)",
+   "published": "2026-12-14T12:00:07Z",
+   "state": "screen",
+   "runs": 215,
+   "channel": "KEXP"
+  },
+  {
+   "id": "rOWFKrO2K9g",
+   "source": "kexp",
+   "form": "long",
+   "title": "Fruit Bats - That Goddamn Sun (Live on KEXP)",
+   "published": "2026-12-14T12:00:33Z",
+   "state": "screen",
+   "runs": 195,
+   "channel": "KEXP"
+  },
+  {
+   "id": "oEATjOgV3DY",
+   "source": "kexp",
+   "form": "long",
+   "title": "Fruit Bats - Hummingbird Sage (Live on KEXP)",
+   "published": "2026-12-14T12:00:54Z",
+   "state": "screen",
+   "runs": 259,
    "channel": "KEXP"
   },
   {
@@ -1288,13 +1278,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ]
   },
@@ -1302,13 +1292,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ]
   },
@@ -1316,16 +1306,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-13T12:28:38Z"
+     "2026-12-14T13:06:52Z"
     ]
    ]
   }
  },
- "set": "2026-12-13T12:28Z"
+ "set": "2026-12-14T13:06Z"
 }
