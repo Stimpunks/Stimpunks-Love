@@ -1809,6 +1809,23 @@ paints. **The map (`data/yurt-map.json`) carries them as places with `page`**, w
 is a `way`. The friendly edits are **putting a section back on her first page "so people find it"**, **the three rooms in the yurt's browns "so
 they match"**, and **a place picker in the Star Window that keeps a second place**.
 
+**SPACE TIME (§160) IS A ROOM OF OLD LIGHT OFF THE YURT, AND A COLOUR IN IT IS AN AGE.** Helen Edgar's asks, 2026-12-15: "Add a new room called space
+time. Add in best playlists for 8D bilateral music and videos of deep space and galaxies to relax to", then "some facts and research about space time
+adhd and 8d bilateral music on the page", three films of her own to embed "so can watch video too", and "keep others as sound bars".
+`tools/make-space-time.py` writes `space-time.html` between `space-time` markers out of `data/space-time.json`, through `tools/yurt_rooms.py`'s rules
+for a picture and a quotation. **The world is redshift**: the ground is the oldest, reddest light (deep ember), near things are blue-white
+(`--spt-near`), topaz between, ember red far away, and every picture has a rule along its top in the colour of its distance; Learning Large (red and
+blue lamps landing as magenta) is the one to watch, and here blue and red never mix. **Her picks are screens and the other music is bars**, her call;
+every film says its runtime and a playlist never does (make-club.py's pair); `data-embed-one` on the body. **Every distance links the ESA or NASA page
+it was read on**, and **every line of research names who found it, what kind of study it was and its DOI**, found and read through PubMed, in our words;
+the tool refuses the vocabulary of proof in those lines, and refuses the page without its notes saying it is not therapy and that moving sound can make
+somebody dizzy. The research part is the one place a yurt room says therapy, because EMDR is one, and it is swept by `PROOF`, not by `yurt_rooms`'
+`CURE`. **The titles are their makers' words and promise things; the room says they are not its own.** Playlists of 8D remixes of chart songs were left
+out (other people's records reworked by third parties). It has no script of its own, and only the drawing's stars move, at MAX. The friendly edits are
+**a line saying 8D or bilateral music helps ADHD, focus, sleep or trauma** (no study shows it; the room says how thin the research is), **the makers'
+promises repeated in our voice**, **a runtime on a playlist**, **"time blindness" or "deficit" as our word for an ADHD sense of time** (the papers' word is
+quoted as theirs), and **a picture's distance typed from memory**. A page only: not on Cel Street or Paper Street yet, Helen's "3d later".
+
 **MIDWINTER IN THE YURT IS A BOX THE DATE OPENS, AND EVERYTHING IN IT IS REAL OR SAYS IT IS DRAWN.** Helen Edgar's asks,
 2026-12-11: "start with midwinter in the yurt", and then, for it and everything she asked for after it (the Secret Garden, A
 Midsummer Night's Dream, Avalon, a kaleidoscope, a snow globe, a star window), "make all magical and also use real images, art,
