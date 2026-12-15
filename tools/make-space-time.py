@@ -210,7 +210,7 @@ def body():
   </header>
   {room.quote('shakespeare')}
 
-  <section class="spt-card" aria-labelledby="looking-back">
+  <section class="spt-card spt-light" aria-labelledby="looking-back">
     <h2 id="looking-back">Looking out is looking back</h2>
     <p>{esc(L['intro'])}</p>
     <ul class="spt-near">
@@ -223,7 +223,7 @@ def body():
   </section>
   {room.quote('teasdale')}
 
-  <section class="spt-card" aria-labelledby="music-that-moves">
+  <section class="spt-card spt-music" aria-labelledby="music-that-moves">
     <h2 id="music-that-moves">Music that moves round you</h2>
     <p>{esc(M['intro'])}</p>
     <ul class="spt-before">
@@ -239,7 +239,7 @@ def body():
     <p class="spt-own">{esc(own['says'])} <a href="{esc(own['href'])}">{esc(own['name'])}</a>.</p>
   </section>
 
-  <section class="spt-card" aria-labelledby="deep-space">
+  <section class="spt-card spt-films" aria-labelledby="deep-space">
     <h2 id="deep-space">Deep space to drift in</h2>
     <p>{esc(F['intro'])}</p>
     <h3 class="spt-sub" id="long-drifts">Long, slow ones</h3>

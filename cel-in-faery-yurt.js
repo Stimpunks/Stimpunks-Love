@@ -683,7 +683,7 @@
       // in this file; never hand-edit between the markers. Lettered in her
       // Cormorant Garamond in her own inks; YOU ARE HERE is the door.
       /* yurt-map:begin */
-      var YURT_MAP = {"ways": [{"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Road to Rivendell", "angle": 52, "by": "the stone arch"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "The Secret Garden", "angle": 42, "r": 0.62}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "A Midsummer Night’s Dream", "angle": 60, "r": 0.55}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "Avalon", "angle": -92, "r": 0.9}, {"short": "hammock", "angle": -133, "r": 0.62}, {"short": "Midwinter", "angle": -130, "r": 0.88}, {"short": "The Star Window", "angle": 172, "r": 0.32}, {"short": "The Kaleidoscope", "angle": -75, "r": 0.36}, {"short": "Space Time", "angle": -103, "r": 0.9}]};
+      var YURT_MAP = {"ways": [{"room": "Space Time", "angle": 19, "by": "the round window of old light"}, {"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Road to Rivendell", "angle": 52, "by": "the stone arch"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "The Secret Garden", "angle": 42, "r": 0.62}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "A Midsummer Night’s Dream", "angle": 60, "r": 0.55}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "Avalon", "angle": -92, "r": 0.9}, {"short": "hammock", "angle": -133, "r": 0.62}, {"short": "Midwinter", "angle": -130, "r": 0.88}, {"short": "The Star Window", "angle": 172, "r": 0.32}, {"short": "The Kaleidoscope", "angle": -75, "r": 0.36}]};
       
 /* yurt-map:end */
       (function () {
@@ -1306,6 +1306,45 @@
       })();
       stop(RIVEN, 'at the stone arch, the way through to The Road to Rivendell', 'the-road-to-rivendell.html', 'The Road to Rivendell');
 
+      // THE WAY TO SPACE TIME (Helen's ask, 2026-12-15, "Yes, build 3D"): a
+      // round window of old light in the lattice between her page and the
+      // bookcase, and through it a deep field as her room draws it: the
+      // farthest galaxies small and ember red, topaz ones nearer, a few
+      // blue-white near ones, a bright star with spikes, and red arcs round
+      // a pale cluster. All of it in that room's own declared colours
+      // (--spt-*), by name, as unlit paint, so the yurt keeps under ten point
+      // lights; the frame is the yurt's own timber. Ours, and hers to keep or
+      // send back.
+      var SPACE = 19 * DEG;
+      (function () {
+        var sv = round(SPACE, R - 0.15, 0), CY = 1.22, RW = 0.4, paint = {}, layer = 0;
+        function daub(ink, geo, x, y) { (paint[ink] = paint[ink] || []).push([geo, at(x || 0, CY + (y || 0), 0.02 + (layer++) * 0.0008)]); }
+        function oval(r, sq, roll) { var g = new T.CircleGeometry(r, 10); g.scale(1, sq, 1); g.rotateZ(roll); return g; }
+        daub('--spt-deep', new T.CircleGeometry(RW, 44));
+        for (var fg = 0; fg < 46; fg++) {
+          var fa = hash(fg, 95, 1) * Math.PI * 2, fr = Math.sqrt(hash(fg, 95, 2)) * (RW - 0.03);
+          daub(fg % 5 === 4 ? '--spt-mid' : '--spt-far', oval(0.008 + hash(fg, 95, 3) * 0.012, 0.35 + hash(fg, 95, 4) * 0.5, hash(fg, 95, 5) * 3.1), Math.cos(fa) * fr, Math.sin(fa) * fr);
+        }
+        [[-0.17, 0.13, 0.07, 0.5], [0.2, -0.12, 0.055, -0.7], [0.1, 0.22, 0.04, 1.2]].forEach(function (g) {
+          daub('--spt-near', oval(g[2], 0.42, g[3]), g[0], g[1]);
+          daub('--spt-ink', oval(g[2] * 0.3, 0.6, g[3]), g[0], g[1]);
+        });
+        for (var cg = 0; cg < 5; cg++) daub('--spt-ink', oval(0.012, 0.7, cg), -0.02 + (hash(cg, 96, 1) - 0.5) * 0.07, -0.05 + (hash(cg, 96, 2) - 0.5) * 0.06);
+        for (var ag = 0; ag < 5; ag++) {
+          var arc = new T.RingGeometry(0.085 + ag * 0.022, 0.091 + ag * 0.022, 14, 1, hash(ag, 97, 1) * 6.2, 0.5 + hash(ag, 97, 2) * 0.5);
+          daub('--spt-far', arc, -0.02, -0.05);
+        }
+        daub('--spt-ink', new T.PlaneGeometry(0.11, 0.006), -0.24, -0.16);
+        daub('--spt-ink', new T.PlaneGeometry(0.006, 0.11), -0.24, -0.16);
+        daub('--spt-ink', new T.CircleGeometry(0.012, 10), -0.24, -0.16);
+        Object.keys(paint).forEach(function (ink) { kit.flat(merged(paint[ink]), sv, ink); });
+        kit.piece(new T.TorusGeometry(RW + 0.045, 0.05, 10, 44), M(sv, at(0, CY, 0.05)), '--timber', 0.012);
+        kit.piece(new T.TorusGeometry(RW, 0.014, 6, 44), M(sv, at(0, CY, 0.1)), '--spt-mid', false);
+        box(1.0, 0.06, 0.36, M(sv, at(0, 0.03, 0.18)), '--timber', 0.01);
+        box(0.8, 0.5, 0.05, M(sv, at(0, 0.3, 0.03)), '--timber', false);
+      })();
+      stop(SPACE, 'at the round window of old light, the way through to Space Time', 'space-time.html', 'Space Time');
+
       // EVERY WAY THROUGH, DRESSED AS A PORTAL (see portal(), above): the
       // bookcase, the phonograph, the curtain, the looking-glass, the
       // Alchemist's Arch (which has its own candle already), the round door
@@ -1315,6 +1354,7 @@
       portal(108 * DEG, 1.3, 1.95, { opening: true });
       portal(GLASS, 1.0, 1.95, { opening: false, ink: '--moonstone-2', lit: true });
       portal(RIVEN, 1.3, 2.0, { opening: false });
+      portal(SPACE, 0.9, 1.72, { opening: false });
       portal(ARCH, 1.3, 1.9, { opening: true });
       portal(DOOR, 1.5, 1.65, { opening: true });
       portal(-22 * DEG, 1.1, 1.0, { opening: false });
@@ -1504,6 +1544,7 @@
       sign(round(108 * DEG, R - 0.5, 2.02), ['The Cinema'], 0.9);
       sign(round(GLASS, R - 0.5, 2.03), ['Looking-Glass House'], 1.15);
       sign(round(RIVEN, R - 0.5, 2.16), ['The Road to Rivendell'], 1.2);
+      sign(round(SPACE, R - 0.5, 1.94), ['Space Time'], 0.7);
       sign(round(ARCH, R - 0.5, 2.03), ['Myths & Legends'], 1.05);
       sign(round(DOOR, R - 0.5, 1.9), ['The Play Pod'], 0.9);
       // The mushroom's sign stands on a little stake beside it.

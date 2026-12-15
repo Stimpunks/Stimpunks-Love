@@ -1,6 +1,7 @@
 {
   "_source": "Helen Edgar's ask, 2026-11-11: \"A map of your yurt and its rooms ... with a 'you are here'\". Every way through and every place is where it stands in the yurt on Cel Street (cel-in-faery-yurt.js), measured round from the far wall the way a clock's hand goes, seen from above; tools/make-yurt-map.py checks every way's angle against that file, so the map and the room cannot disagree. Degrees: 0 is the far wall, 90 the right-hand side as you come in, 180 the door, -90 (270) the left-hand side.",
   "ways": [
+    { "room": "Space Time", "page": "space-time.html", "by": "the round window of old light", "angle": 19 },
     { "room": "The Reading Room", "page": "faery-reading-room.html", "by": "the bookcase", "angle": 35 },
     { "room": "The Road to Rivendell", "page": "the-road-to-rivendell.html", "by": "the stone arch", "angle": 52 },
     { "room": "The Music Room", "page": "faery-music-room.html", "by": "the phonograph", "angle": 70 },
@@ -23,7 +24,6 @@
     { "name": "the hammock", "short": "hammock", "angle": -133, "r": 0.62 },
     { "name": "Midwinter in the Yurt, in its box by the door", "short": "Midwinter", "angle": -130, "r": 0.88, "page": "midwinter-in-the-yurt.html" },
     { "name": "The Star Window, up through the crown", "short": "The Star Window", "angle": 172, "r": 0.32, "page": "the-star-window.html" },
-    { "name": "The Kaleidoscope, on the low table", "short": "The Kaleidoscope", "angle": -75, "r": 0.36, "page": "the-kaleidoscope.html" },
-    { "name": "Space Time, where the old light comes in", "short": "Space Time", "angle": -103, "r": 0.9, "page": "space-time.html" }
+    { "name": "The Kaleidoscope, on the low table", "short": "The Kaleidoscope", "angle": -75, "r": 0.36, "page": "the-kaleidoscope.html" }
   ]
 }
