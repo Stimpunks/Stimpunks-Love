@@ -152,16 +152,6 @@
  ],
  "log": [
   {
-   "id": "Yt4vKpQbVdk",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "The Worst Product We’ve Tested This Year? | Gear Heads",
-   "published": "2026-11-14T16:59:54Z",
-   "state": "screen",
-   "runs": 723,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "bFq44G_aOSo",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -292,26 +282,6 @@
    "channel": "America's Test Kitchen"
   },
   {
-   "id": "nv5g1Oeu7VM",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "Why You Should Never Use Glass or Metal Cutting Boards",
-   "published": "2026-11-14T17:29:46Z",
-   "state": "screen",
-   "runs": 53,
-   "channel": "America's Test Kitchen"
-  },
-  {
-   "id": "fUVZj32xyEk",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "Showing the \"Leapfrog\" Onion Dicing Method to WICKED Cast Members",
-   "published": "2026-11-14T18:59:55Z",
-   "state": "screen",
-   "runs": 81,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "noZGZth1i20",
    "source": "americas-test-kitchen",
    "form": "short",
@@ -410,16 +380,6 @@
    "state": "screen",
    "runs": 67,
    "channel": "America's Test Kitchen"
-  },
-  {
-   "id": "LFYTDmT-y74",
-   "source": "alton-brown",
-   "form": "long",
-   "title": "Alton Brown Cooks Food | Episode 45: Mac To Basics",
-   "published": "2026-11-14T14:00:24Z",
-   "state": "screen",
-   "runs": 1863,
-   "channel": "Alton Brown"
   },
   {
    "id": "ZgnSZPrByQY",
@@ -585,7 +545,7 @@
    "id": "yy-TVLC_dEM",
    "source": "nyt-cooking",
    "form": "long",
-   "title": "Blood Orange Shortbread | Melissa Clark | Cookie Week | NYT Cooking",
+   "title": "Effortlessly Chic and Citrusy Shortbreads | Melissa Clark | Cookie Week | NYT Cooking",
    "published": "2026-12-04T15:00:20Z",
    "state": "screen",
    "runs": 401,
@@ -619,36 +579,6 @@
    "published": "2026-12-09T21:00:01Z",
    "state": "screen",
    "runs": 1064,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "yi10mgS12-E",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Natasha Pickowicz’s Caramel Apple Phyllo Spiral is on NYT Cooking! #thanksgiving #dessert #apple",
-   "published": "2026-11-14T14:00:11Z",
-   "state": "screen",
-   "runs": 49,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "QnzXTunK_Qk",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Carolina Gelen celebrates Thanksgiving with a pecan pie twist on this traditional Romanian dessert",
-   "published": "2026-11-14T20:30:35Z",
-   "state": "screen",
-   "runs": 44,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "fG5BiIjKRXw",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "This Sweet Potato and Cranberry Layer Cake is a dreamy, high-drama alternative to sweet potato pie",
-   "published": "2026-11-15T12:30:01Z",
-   "state": "screen",
-   "runs": 33,
    "channel": "NYT Cooking"
   },
   {
@@ -809,6 +739,46 @@
    "published": "2026-12-07T00:15:13Z",
    "state": "screen",
    "runs": 20,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "_sbYHuGNo4w",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Anthony Mackie and Simu Liu are here to dispel the superhero diet rumors #pizzainterview #avengers",
+   "published": "2026-12-14T13:35:08Z",
+   "state": "screen",
+   "runs": 40,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "yglUKhiOdz0",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Just 44 seconds of pure chaos with Anthony Mackie and Simu Liu #avengers #doomsday #pizzainterview",
+   "published": "2026-12-14T14:00:26Z",
+   "state": "screen",
+   "runs": 44,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "CkfV7WXOYn0",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Expert lip readers … this is your time. #avengers #doomsday #pizzainterview #sourdough",
+   "published": "2026-12-14T14:15:10Z",
+   "state": "screen",
+   "runs": 31,
+   "channel": "NYT Cooking"
+  },
+  {
+   "id": "JSnD-GVJzF4",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Anthony Mackie and Simu Liu take on the Pizza Interview. #avengers #avengersdoomsday #marvel #pizza",
+   "published": "2026-12-14T15:00:38Z",
+   "state": "screen",
+   "runs": 35,
    "channel": "NYT Cooking"
   },
   {
@@ -1112,14 +1082,14 @@
    "channel": "Andy Cooks"
   },
   {
-   "id": "tG5vGVXVi54",
-   "source": "back-of-house",
-   "form": "long",
-   "title": "The 10 Minute Pasta Recipe",
-   "published": "2026-11-15T06:00:27Z",
+   "id": "fH88DDYDet4",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Roast carrots with freekeh, mint and yogurt",
+   "published": "2026-12-15T07:58:56Z",
    "state": "screen",
-   "runs": 585,
-   "channel": "Back of House"
+   "runs": 41,
+   "channel": "Andy Cooks"
   },
   {
    "id": "Y8xpPcPGlPg",
@@ -1332,24 +1302,34 @@
    "channel": "The Pasta Queen"
   },
   {
-   "id": "7F2BlkDcDDE",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "At 42, He Quit His Office Job to Start a New Life Running a Japanese Street Food Stall",
-   "published": "2026-11-14T22:00:24Z",
+   "id": "ZreX1wpHDVo",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "The Secret to Feeling Energetic and Beautiful: Be Kind",
+   "published": "2026-12-14T17:00:12Z",
    "state": "screen",
-   "runs": 1785,
-   "channel": "Japanese Food Noodles"
+   "runs": 72,
+   "channel": "The Pasta Queen"
   },
   {
-   "id": "ZrDsF83FGXo",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "$0.6 Only!? Why This Ramen Shop Upgrade to Large Noodles for Almost Free?",
-   "published": "2026-11-15T02:00:14Z",
+   "id": "M1K7sjLfOiA",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Italian Holiday Appetizers ✨",
+   "published": "2026-12-14T19:33:40Z",
    "state": "screen",
-   "runs": 2026,
-   "channel": "Japanese Food Noodles"
+   "runs": 89,
+   "channel": "The Pasta Queen"
+  },
+  {
+   "id": "WdxL7GX0250",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Why Kindness Feels Lighter Than Anger",
+   "published": "2026-12-14T23:00:02Z",
+   "state": "screen",
+   "runs": 83,
+   "channel": "The Pasta Queen"
   },
   {
    "id": "dj17hxfJwmE",
@@ -1772,6 +1752,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "BOh4CyqNvFE",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "12m HOT Griddle! Hungry Workers Rush to Japan’s HOT Pancake!",
+   "published": "2026-12-14T22:00:39Z",
+   "state": "screen",
+   "runs": 1925,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "OC8JSpRTDA0",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Non-Sleep Chef Cooks Japan’s New Year’s Food at Midnight.",
+   "published": "2026-12-15T02:00:08Z",
+   "state": "screen",
+   "runs": 9129,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1830,16 +1830,6 @@
    "state": "screen",
    "runs": 1107,
    "channel": "FOOD☆STAR フードスター"
-  },
-  {
-   "id": "3j6C8GyNJ2E",
-   "source": "japanese-food-craftsman",
-   "form": "long",
-   "title": "Daijobu? So Many Spices!!! And His Wife Is 9 Months Pregnant!",
-   "published": "2026-11-15T09:50:14Z",
-   "state": "screen",
-   "runs": 1701,
-   "channel": "Japanese Food Craftsman"
   },
   {
    "id": "twD3Hk0fbE8",
@@ -2522,6 +2512,16 @@
    "channel": "Bon Appétit"
   },
   {
+   "id": "MWKEJrcOhx8",
+   "source": "bon-appetit",
+   "form": "short",
+   "title": "This Is Miami's Most Indulgent Dessert",
+   "published": "2026-12-14T17:00:11Z",
+   "state": "screen",
+   "runs": 97,
+   "channel": "Bon Appétit"
+  },
+  {
    "id": "7v9TuvkOX9U",
    "source": "insider-food",
    "form": "long",
@@ -2932,6 +2932,16 @@
    "channel": "Eater"
   },
   {
+   "id": "krmBzF-Nhiw",
+   "source": "eater",
+   "form": "long",
+   "title": "How NYC’s Coolest Seafood Restaurant Is Breaking All the Rules — Mise En Place",
+   "published": "2026-12-14T15:00:37Z",
+   "state": "screen",
+   "runs": 1159,
+   "channel": "Eater"
+  },
+  {
    "id": "-Ov-_6L5Kq4",
    "source": "eater",
    "form": "short",
@@ -3162,16 +3172,6 @@
    "channel": "Joshua Weissman"
   },
   {
-   "id": "hBdFFCMs-Ro",
-   "source": "strictly-dumpling",
-   "form": "long",
-   "title": "I Spent 20 DAYS on an ALL YOU CAN EAT \"Food Cruise | Was it Worth it?",
-   "published": "2026-11-15T00:18:16Z",
-   "state": "screen",
-   "runs": 21069,
-   "channel": "Strictly Dumpling"
-  },
-  {
    "id": "nwxzayXhTbI",
    "source": "strictly-dumpling",
    "form": "long",
@@ -3230,16 +3230,6 @@
    "state": "screen",
    "runs": 177,
    "channel": "Strictly Dumpling"
-  },
-  {
-   "id": "MjzLFh-ogwE",
-   "source": "jolly",
-   "form": "long",
-   "title": "We Took our Most British Friend to the Most American Places.",
-   "published": "2026-11-14T20:38:20Z",
-   "state": "screen",
-   "runs": 2092,
-   "channel": "JOLLY"
   },
   {
    "id": "9vITRarNDWA",
@@ -3309,16 +3299,6 @@
    "published": "2026-12-13T12:00:31Z",
    "state": "screen",
    "runs": 2329,
-   "channel": "JOLLY"
-  },
-  {
-   "id": "VS5w9itF76E",
-   "source": "jolly",
-   "form": "short",
-   "title": "Our new series is with...",
-   "published": "2026-11-14T20:37:15Z",
-   "state": "screen",
-   "runs": 16,
    "channel": "JOLLY"
   },
   {
@@ -3507,13 +3487,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3521,13 +3501,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3535,13 +3515,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3549,13 +3529,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3563,13 +3543,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3577,13 +3557,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3591,13 +3571,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3605,13 +3585,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3619,13 +3599,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3637,13 +3617,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3651,13 +3631,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3665,13 +3645,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3679,13 +3659,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3693,7 +3673,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
@@ -3703,7 +3683,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3711,13 +3691,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3725,13 +3705,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3739,13 +3719,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3753,13 +3733,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3767,13 +3747,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3781,13 +3761,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3795,13 +3775,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3809,13 +3789,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3823,13 +3803,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   },
@@ -3837,16 +3817,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-14T12:59:33Z"
+     "2026-12-15T12:35:37Z"
     ]
    ]
   }
  },
- "set": "2026-12-14T12:59Z"
+ "set": "2026-12-15T12:35Z"
 }
