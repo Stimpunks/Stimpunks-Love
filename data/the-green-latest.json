@@ -68,8 +68,40 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-14T13:01Z",
+ "set": "2026-12-15T12:37Z",
  "latest": [
+  {
+   "id": "9gvfWCMK0kA",
+   "title": "Cyberpunk or Solarpunk? The Fight Over A.I. Data Centers",
+   "channel": "Josh Allan Dykstra",
+   "published": "2026-12-15T12:00:10Z",
+   "runs": 1001,
+   "search": "solarpunk"
+  },
+  {
+   "id": "ey_QeDUHZ7I",
+   "title": "Solarpunk Episode 2 | I Traded a Wall for the Sky",
+   "channel": "Demy Moonchild",
+   "published": "2026-12-15T00:23:31Z",
+   "runs": 871,
+   "search": "solarpunk"
+  },
+  {
+   "id": "ojHAcIHWQg4",
+   "title": "Arborist Intelligence vs. Artificial Intelligence: Arborists Address the Future of Urban Forestry",
+   "channel": "Urban and Community Forestry Society",
+   "published": "2026-12-14T17:38:44Z",
+   "runs": 3396,
+   "search": "urban-forests"
+  },
+  {
+   "id": "x2jRF7ZOmso",
+   "title": "WCESG26US: Bryce Gerritsen - U.S. Green Building Council",
+   "channel": "World Class Business Leaders",
+   "published": "2026-12-14T17:29:06Z",
+   "runs": 1088,
+   "search": "green-building"
+  },
   {
    "id": "8o-KDU2kJ4s",
    "title": "Sinkronisasi Pengaturan Green Bond - Instrumen Pembiayaan Green Building - Transisi Green Economy",
@@ -143,14 +175,6 @@
    "search": "solarpunk"
   },
   {
-   "id": "ntpTCyFRZ0g",
-   "title": "5-Acre Modern Urban Forest Established in Karachi | Sindh Govt’s Green Initiative | Dunya News",
-   "channel": "Dunya News",
-   "published": "2026-12-11T16:38:45Z",
-   "runs": 106,
-   "search": "urban-forests"
-  },
-  {
    "id": "1yBD1rToYoI",
    "title": "Urban Farming in Kuala Lumpur: Turn Any Rooftop Into a Vegetable Farm",
    "channel": "Dorod Group Berhad",
@@ -172,14 +196,6 @@
    "channel": "Property Point",
    "published": "2026-12-10T19:10:28Z",
    "runs": 78,
-   "search": "green-building"
-  },
-  {
-   "id": "HjIFO2sxojw",
-   "title": "Building a Sustainable Bharat: Beyond Green Buildings | Dr. Niranjan Hiranandani",
-   "channel": "Dr. Niranjan Hiranandani",
-   "published": "2026-12-10T09:21:09Z",
-   "runs": 496,
    "search": "green-building"
   },
   {
@@ -213,53 +229,10 @@
    "published": "2026-12-09T09:44:15Z",
    "runs": 4007,
    "search": "green-spaces"
-  },
-  {
-   "id": "Pb6lE2ynFlU",
-   "title": "Solarpunk = fantasy novels = better future",
-   "channel": "AMALINA",
-   "published": "2026-12-09T09:33:45Z",
-   "runs": 180,
-   "search": "solarpunk"
-  },
-  {
-   "id": "PPbT2TwgP24",
-   "title": "What is Solarpunk? Part 2 of 2",
-   "channel": "Applied Solarpunk",
-   "published": "2026-12-09T03:33:07Z",
-   "runs": 1270,
-   "search": "solarpunk"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "O7VC1Z7MTY0",
-   "search": "green-spaces",
-   "title": "River Usk - Green spaces & managing flood risk",
-   "channel": "WWFCymru",
-   "published": "2026-12-07T15:39:25Z",
-   "runs": 367,
-   "state": "screen"
-  },
-  {
-   "id": "xlHnm_RtA5M",
-   "search": "green-spaces",
-   "title": "WHAT GREEN SPACE IS FOR: Use and Dysfunction of Designated Parks in, Santiago de Surco, Peru",
-   "channel": "Angela Garibay Guevara",
-   "published": "2026-12-08T04:59:38Z",
-   "runs": 206,
-   "state": "screen"
-  },
-  {
-   "id": "LSnC5KWhHUE",
-   "search": "green-spaces",
-   "title": "The Hidden Power of Urban Green Spaces: Why Concrete Cities Need This Now MP4",
-   "channel": "Mekonene Nigussu",
-   "published": "2026-12-08T09:59:00Z",
-   "runs": 7192,
-   "state": "screen"
-  },
   {
    "id": "tDLpJdbIv_0",
    "search": "green-spaces",
@@ -304,15 +277,6 @@
    "channel": "Aussies on dream travel",
    "published": "2026-12-10T08:00:27Z",
    "runs": 733,
-   "state": "screen"
-  },
-  {
-   "id": "QnDm04Wl8Io",
-   "search": "green-building",
-   "title": "Are Green Buildings Really Smart?",
-   "channel": "Sara S.",
-   "published": "2026-12-07T23:40:51Z",
-   "runs": 334,
    "state": "screen"
   },
   {
@@ -361,30 +325,13 @@
    "state": "screen"
   },
   {
-   "id": "tJ9b-3hprHI",
-   "search": "urban-forests",
-   "title": "Urban Forestry Commission: December 15, 2026",
-   "state": "pending",
-   "why": "live, or not out yet"
-  },
-  {
-   "id": "XaAjsL0_WWQ",
-   "search": "urban-forests",
-   "title": "Urban forest in the Krabi town",
-   "channel": "To travel or to die.",
-   "published": "2026-12-07T15:12:47Z",
-   "runs": 158,
+   "id": "x2jRF7ZOmso",
+   "search": "green-building",
+   "title": "WCESG26US: Bryce Gerritsen - U.S. Green Building Council",
+   "channel": "World Class Business Leaders",
+   "published": "2026-12-14T17:29:06Z",
+   "runs": 1088,
    "state": "screen"
-  },
-  {
-   "id": "wa4gz8F38Mk",
-   "search": "urban-forests",
-   "title": "Urban Forest Echo",
-   "channel": "Pas73 - Topic",
-   "published": "2026-12-07T17:04:04Z",
-   "runs": 239,
-   "state": "left",
-   "why": "filed under Music"
   },
   {
    "id": "IRalOrSRW9M",
@@ -514,12 +461,21 @@
    "state": "screen"
   },
   {
-   "id": "EgYAbohMcYs",
+   "id": "ojHAcIHWQg4",
+   "search": "urban-forests",
+   "title": "Arborist Intelligence vs. Artificial Intelligence: Arborists Address the Future of Urban Forestry",
+   "channel": "Urban and Community Forestry Society",
+   "published": "2026-12-14T17:38:44Z",
+   "runs": 3396,
+   "state": "screen"
+  },
+  {
+   "id": "Qq9ndz_DVLA",
    "search": "urban-farms",
-   "title": "Holiday Markets at MAP’s Urban Farm",
-   "channel": "WGRZ-TV",
-   "published": "2026-12-07T22:36:26Z",
-   "runs": 301,
+   "title": "Urban Farm Fertilizers – Liquid Nutrients for  Growth",
+   "channel": "Urban Farm Fertilizers",
+   "published": "2026-12-08T18:13:28Z",
+   "runs": 61,
    "state": "screen"
   },
   {
@@ -538,6 +494,15 @@
    "channel": "CTV News",
    "published": "2026-12-09T16:22:36Z",
    "runs": 436,
+   "state": "screen"
+  },
+  {
+   "id": "BFe1flnQrDc",
+   "search": "urban-farms",
+   "title": "IMPLEMENTING URBAN FARMING IN THE SCHOOL ENVIRONMENT GROUP 7 (XI TAV 2) SMKN 5 JAKARTA",
+   "channel": "anggraaaa",
+   "published": "2026-12-10T00:52:13Z",
+   "runs": 133,
    "state": "screen"
   },
   {
@@ -595,51 +560,11 @@
    "state": "screen"
   },
   {
-   "id": "6q-y8-z63Zo",
+   "id": "9WsRTnJxEVI",
    "search": "solarpunk",
-   "title": "Solving the future-solarpunk lab #ai #science #scifi #solarpunk",
-   "channel": "Lianira8",
-   "published": "2026-12-07T13:27:06Z",
-   "runs": 16,
-   "state": "screen"
-  },
-  {
-   "id": "tmKnbWmoGjc",
-   "search": "solarpunk",
-   "title": "How We Afford a Solarpunk Life Without Rent",
-   "channel": "Building Solartime",
-   "published": "2026-12-07T13:30:10Z",
-   "runs": 796,
-   "state": "screen"
-  },
-  {
-   "id": "X1PIbCyrWr0",
-   "search": "solarpunk",
-   "title": "This Cozy Survival Game Just Keeps Getting BETTER! | Solarpunk",
-   "channel": "SuperMcGregs",
-   "published": "2026-12-07T17:15:37Z",
-   "runs": 3122,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "O2IZIEngZW4",
-   "search": "solarpunk",
-   "title": "My Wife and Friends Told Me What to Build | Minecraft Solarpunk",
-   "channel": "frikkster",
-   "published": "2026-12-07T21:20:46Z",
-   "runs": 921,
-   "state": "screen"
-  },
-  {
-   "id": "_fMuxJwKnIM",
-   "search": "solarpunk",
-   "title": "Where Nature Feels at Home | A Solarpunk Future in 4K 60 FPS",
-   "channel": "Alternative Realities",
-   "published": "2026-12-08T11:30:11Z",
-   "runs": 198,
-   "state": "left",
-   "why": "filed under Music"
+   "title": "Solarpunk Ambient LIVESTREAM",
+   "state": "pending",
+   "why": "live, or not out yet"
   },
   {
    "id": "PPbT2TwgP24",
@@ -847,6 +772,84 @@
    "runs": 3240,
    "state": "left",
    "why": "filed under Gaming"
+  },
+  {
+   "id": "G4y_DAi87jg",
+   "search": "solarpunk",
+   "title": "Solarpunk Cloudsail Update Notes v1.4.0",
+   "channel": "Magic Flyin Potato",
+   "published": "2026-12-14T16:00:26Z",
+   "runs": 490,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "kDy9uznAPvM",
+   "search": "solarpunk",
+   "title": "Solarpunk building Off Island",
+   "channel": "Skyoak",
+   "published": "2026-12-14T19:44:48Z",
+   "runs": 237,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "sgrlevgZ_JE",
+   "search": "solarpunk",
+   "title": "Solarpunk How To Dispose Of Leaf",
+   "channel": "Skyoak",
+   "published": "2026-12-14T19:55:06Z",
+   "runs": 93,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "WQr6u_vre1c",
+   "search": "solarpunk",
+   "title": "Building a Solarpunk Paradise | No Man's Sky Base Walkthrough",
+   "channel": "Toskvision",
+   "published": "2026-12-14T20:55:29Z",
+   "runs": 555,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "HlUJCoK2IDI",
+   "search": "solarpunk",
+   "title": "Going back to Solarpunk Part 1 || VOD",
+   "channel": "GrannyTato",
+   "published": "2026-12-14T23:30:00Z",
+   "runs": 9046,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "3zd0rCtEXAU",
+   "search": "solarpunk",
+   "title": "Growing Our Cozy Farm Above the Clouds! | Solarpunk Cloudsail Update",
+   "channel": "ThatFoolishGrrl",
+   "published": "2026-12-15T00:00:13Z",
+   "runs": 2543,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "ey_QeDUHZ7I",
+   "search": "solarpunk",
+   "title": "Solarpunk Episode 2 | I Traded a Wall for the Sky",
+   "channel": "Demy Moonchild",
+   "published": "2026-12-15T00:23:31Z",
+   "runs": 871,
+   "state": "screen"
+  },
+  {
+   "id": "9gvfWCMK0kA",
+   "search": "solarpunk",
+   "title": "Cyberpunk or Solarpunk? The Fight Over A.I. Data Centers",
+   "channel": "Josh Allan Dykstra",
+   "published": "2026-12-15T12:00:10Z",
+   "runs": 1001,
+   "state": "screen"
   },
   {
    "id": "BDyNpmjBaS4",
