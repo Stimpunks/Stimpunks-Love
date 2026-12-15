@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-14T12:54Z",
+  "set": "2026-12-15T12:30Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "love",
@@ -438,6 +438,36 @@
       "feed": "https://github.com/Stimpunks/Stimpunks-Love/commits/main.atom",
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
+        {
+          "title": "The sitemap catches up with today's changes",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/87017ed1034cc222ca6fa5d2e87bb262e29c0de1",
+          "date": "2026-12-15T08:10:33Z",
+          "sha": "87017ed",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
+          "title": "Notes for Space Time: its rules and what is still open",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/0e8bd2f49e5b1e0378e89623fa5f1764d9684da6",
+          "date": "2026-12-15T08:10:20Z",
+          "sha": "0e8bd2f",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
+          "title": "Space Time, a room of old light off the Faery Yurt",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f9c0fe43db62395a44b1898b0a06fad4205514ba",
+          "date": "2026-12-15T08:05:39Z",
+          "sha": "f9c0fe4",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
         {
           "title": "Daily refills catch up with GitHub by fast-forward before writing",
           "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e094daa88fee669df6109608ba51cfd39ab54954",
@@ -449,7 +479,7 @@
           ]
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     },
     {
       "id": "garden",
@@ -518,7 +548,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-14T12:54Z"
+      "read": "2026-12-15T12:30Z"
     }
   ]
 }
