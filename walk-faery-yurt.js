@@ -167,6 +167,28 @@
     return s;
   }
 
+  // The round window of old light, the way through to Space Time: a round
+  // pane in a timber ring with the deep field in it, far galaxies ember red
+  // and near ones blue-white (that room's own inks, as the stone arch shows
+  // the valley in its), and a timber board under it for her words.
+  function oldLight(w, h) {
+    var s = svg(w, h), cx = w / 2, cy = 236, R = w / 2 - 34;
+    s.appendChild(el('circle', { cx: cx, cy: cy, r: R + 30, fill: 'var(--spt-near)', 'fill-opacity': '0.07' }));
+    s.appendChild(el('circle', { cx: cx, cy: cy, r: R, fill: 'var(--spt-deep)', stroke: 'var(--timber)', 'stroke-width': 26 }));
+    for (var i = 0; i < 34; i++) {
+      var a = i * 2.39996, d = Math.sqrt((i + 0.5) / 34) * (R - 26);
+      s.appendChild(el('ellipse', { cx: cx + Math.cos(a) * d, cy: cy + Math.sin(a) * d, rx: 3 + i % 5, ry: 2 + i % 3,
+        fill: i % 9 === 0 ? 'var(--spt-near)' : i % 5 === 0 ? 'var(--spt-mid)' : 'var(--spt-far)' }));
+    }
+    s.appendChild(el('circle', { cx: cx - R * 0.3, cy: cy - R * 0.28, r: 16, fill: 'var(--spt-near)', 'fill-opacity': '0.35' }));
+    s.appendChild(el('circle', { cx: cx - R * 0.3, cy: cy - R * 0.28, r: 6, fill: 'var(--spt-ink)' }));
+    s.appendChild(el('circle', { cx: cx, cy: cy, r: R - 13, fill: 'none', stroke: 'var(--candle)', 'stroke-width': 3 }));
+    s.appendChild(el('rect', { x: 6, y: 446, width: w - 12, height: 170, rx: 10, fill: 'var(--timber)' }));
+    s.appendChild(el('rect', { x: 16, y: 456, width: w - 32, height: 150, rx: 6, fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 2 }));
+    s.appendChild(el('rect', { x: cx - 12, y: 616, width: 24, height: h - 616, fill: 'var(--timber)' }));
+    return s;
+  }
+
   // The phonograph on its little table, the way through to the Music Room:
   // a box and its record, the horn flared out to the room, and its board hung
   // on the table's front.
@@ -284,9 +306,11 @@
 
       way('the-road-to-rivendell.html', stoneArch(560, 900), { phi: Math.PI * 0.17, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-riven', most: F * 1.2,
         name: 'Through the stone arch', no: 'The Road to Rivendell', stop: 'at the stone arch, the valley at dusk through it, the way through to The Road to Rivendell' });
-      way('faery-cinema-room.html', curtain(560, 900), { phi: Math.PI * 0.37, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-curtain', most: F * 1.2,
+      way('faery-cinema-room.html', curtain(560, 900), { phi: Math.PI * 0.35, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-curtain', most: F * 1.2,
         name: 'Through to the Cinema', stop: 'at the curtain drawn back from a doorway, the way through to the Cinema' });
-      way('faery-music-room.html', phonograph(460, 760), { phi: Math.PI * 0.58, r: R - 120, w: 460, h: 760, cls: 'yurt-walk-phono', most: F * 1.2,
+      way('space-time.html', oldLight(330, 860), { phi: Math.PI * 0.478, r: R - 40, w: 330, h: 860, cls: 'yurt-walk-light', most: F * 1.5,
+        name: 'Through the round window', no: 'Space Time', stop: 'at the round window of old light, far galaxies red in its glass, the way through to Space Time' });
+      way('faery-music-room.html', phonograph(460, 760), { phi: Math.PI * 0.6, r: R - 120, w: 460, h: 760, cls: 'yurt-walk-phono', most: F * 1.2,
         name: 'Through to the Music Room', stop: 'at the phonograph on its little table, the way through to the Music Room' });
       way('faery-reading-room.html', bookcase(560, 900), { phi: Math.PI * 0.79, r: R - 60, w: 560, h: 900, cls: 'yurt-walk-books', most: F * 1.2,
         name: 'Through to the Reading Room', stop: 'at her bookcase, the way through to the Reading Room' });

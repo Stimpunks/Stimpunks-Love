@@ -9198,6 +9198,11 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
 .yurt-walk-riven .ps-way { --ps-way: var(--rvd-fall); top: 560px; height: 200px; padding: 0 130px; }
 .yurt-walk-riven .ps-way__no { color: var(--rvd-star); }
 .yurt-walk-riven .ps-walkin { top: 770px; }
+/* The round window of old light, the way through to Space Time: narrow, in
+   the gap between the curtain and the phonograph, her words on the timber
+   board under the pane. */
+.yurt-walk-light .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 26px; }
+.yurt-walk-light .ps-walkin { top: 626px; }
 /* "You can walk in" sits on each way rather than under the floor. */
 .yurt-walk-books .ps-walkin { top: 470px; }
 .yurt-walk-phono .ps-walkin { top: 570px; }
@@ -35423,6 +35428,16 @@ html[data-intensity="max"] .spt-art__star--3 { animation-duration: 8s; animation
 .spt-pretend ul { margin: 0; padding-left: 22px; }
 .spt-pretend li { margin-bottom: 8px; max-width: 70ch; }
 .spt-dialbox { margin: 30px 0; }
+/* Walked into on Paper Street (walk-space-time.js): a round deck in the deep field, her page at its far
+   side in a rim of near light, and the music, the films, the pictures and the research lifted off her
+   page onto four boards. A lifted board wears the page's body class on a div, so the body's ink and face
+   are said again here, and a long board scrolls in a frame of its own. */
+.spt-walk { --ps-frame: var(--spt-line); --ps-back: var(--spt-deep); --ps-backcloth: none; }
+.spt-walk-page { --ps-takes: auto; overflow: hidden; background: var(--spt-deep); border-radius: 6px; box-shadow: 0 0 0 4px var(--spt-near), 0 0 0 12px var(--spt-line); }
+.spt-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--spt-deep); }
+.spt-walk-board { --ps-takes: auto; max-height: 860px; overflow-y: auto; border-radius: 8px; box-shadow: 0 0 0 3px var(--spt-line); background: var(--spt-panel); color: var(--spt-ink); font-family: 'Figtree', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.spt-walk-board .spt-card { margin: 0; border: 0; }
+.spt-walk-board h2 { margin: 0 0 12px; font-family: 'Josefin Sans', 'Figtree', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.15; letter-spacing: .04em; color: var(--spt-ink); }
 @media (max-width: 520px) { .spt-card { padding: 18px 16px; } .spt-screens, .spt-screens--picks, .spt-fars { grid-template-columns: 1fr; } }
 
 /* §161 ── Small screens───────────────────────────────────────────────────────
