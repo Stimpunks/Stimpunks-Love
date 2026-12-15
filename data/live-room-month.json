@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "6PoiZgFvye8",
-   "source": "acl",
-   "form": "long",
-   "title": "Sebastián Yatra - Full Episode | Live on Austin City Limits TV",
-   "published": "2026-11-15T02:00:06Z",
-   "state": "screen",
-   "runs": 3200,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "s1rrkIIAmNs",
    "source": "acl",
    "form": "long",
@@ -150,26 +140,6 @@
    "published": "2026-12-08T17:39:58Z",
    "state": "screen",
    "runs": 239,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "e3g0zYUgbuo",
-   "source": "acl",
-   "form": "short",
-   "title": "Sebastián Yatra - Season 52 Episode | Live on Austin City Limits TV",
-   "published": "2026-11-14T20:52:21Z",
-   "state": "screen",
-   "runs": 30,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "RdTtxur5ESo",
-   "source": "acl",
-   "form": "short",
-   "title": "Sebastián Yatra - Pareja Del Ańo | Live on Austin City Limits TV",
-   "published": "2026-11-15T02:39:30Z",
-   "state": "screen",
-   "runs": 57,
    "channel": "Austin City Limits"
   },
   {
@@ -1043,6 +1013,66 @@
    "channel": "KEXP"
   },
   {
+   "id": "SaYjIbLD5Fo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Fruit Bats - A Lingering Love (Live on KEXP)",
+   "published": "2026-12-14T14:00:39Z",
+   "state": "screen",
+   "runs": 221,
+   "channel": "KEXP"
+  },
+  {
+   "id": "uWdjhz7oIZs",
+   "source": "kexp",
+   "form": "long",
+   "title": "Fruit Bats - Full Performance (Live on KEXP)",
+   "published": "2026-12-14T16:00:30Z",
+   "state": "screen",
+   "runs": 1601,
+   "channel": "KEXP"
+  },
+  {
+   "id": "LvMOxdOpAjg",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kelsey Lu - Cutting Off The Head Of A Ghost (Live on KEXP)",
+   "published": "2026-12-15T12:00:00Z",
+   "state": "screen",
+   "runs": 230,
+   "channel": "KEXP"
+  },
+  {
+   "id": "Hz5XfhBeaNo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kelsey Lu - Only The Lonely (Live on KEXP)",
+   "published": "2026-12-15T12:00:08Z",
+   "state": "screen",
+   "runs": 271,
+   "channel": "KEXP"
+  },
+  {
+   "id": "3087sosf8Ac",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kelsey Lu - Running To Pain (Live on KEXP)",
+   "published": "2026-12-15T12:00:16Z",
+   "state": "screen",
+   "runs": 251,
+   "channel": "KEXP"
+  },
+  {
+   "id": "42rXjzzDsBQ",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kelsey Lu - What Can I Do (Live on KEXP)",
+   "published": "2026-12-15T12:00:28Z",
+   "state": "screen",
+   "runs": 187,
+   "channel": "KEXP"
+  },
+  {
    "id": "5dQM7Mk6v70",
    "source": "kexp",
    "form": "short",
@@ -1183,6 +1213,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "O6JZxN1ic5c",
+   "source": "kexp",
+   "form": "short",
+   "title": "Fruit Bats performs \"Lingering Love\" & more Live on KEXP",
+   "published": "2026-12-14T18:09:15Z",
+   "state": "screen",
+   "runs": 56,
+   "channel": "KEXP"
+  },
+  {
    "id": "h_DUGB7D_OQ",
    "source": "kcrw",
    "form": "long",
@@ -1271,6 +1311,16 @@
    "state": "screen",
    "runs": 1065,
    "channel": "KCRW"
+  },
+  {
+   "id": "MKCPZQXHFMk",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Longform Listening | 10 Hour Mix",
+   "published": "2026-12-14T16:00:29Z",
+   "state": "screen",
+   "runs": 36181,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1278,13 +1328,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ]
   },
@@ -1292,13 +1342,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ]
   },
@@ -1306,16 +1356,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-14T13:06:52Z"
+     "2026-12-15T12:43:17Z"
     ]
    ]
   }
  },
- "set": "2026-12-14T13:06Z"
+ "set": "2026-12-15T12:43Z"
 }
