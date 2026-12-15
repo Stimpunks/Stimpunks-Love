@@ -72,7 +72,11 @@
    ],
    "ask": {
     "question": "Paper Street says a paper street is a road drawn on a map that was never what? One word.",
-    "accept": ["built", "never built", "built on the ground"],
+    "accept": [
+     "built",
+     "never built",
+     "built on the ground"
+    ],
     "answer": "Built",
     "why": "A paper street is a road that exists on a map and was never built on the ground. Paper Street is the other way round: a street that is really here, walked as paper.",
     "hints": [
@@ -100,7 +104,11 @@
    ],
    "ask": {
     "question": "Cel Street says the light on an animation cel comes in how many steps? One word or a number.",
-    "accept": ["two", "2", "two steps"],
+    "accept": [
+     "two",
+     "2",
+     "two steps"
+    ],
     "answer": "Two",
     "why": "On a cel a thing is lit or it is in shadow, with nothing in between: two flat steps of light inside an inked line. Cel Street is built that way.",
     "hints": [
@@ -1066,6 +1074,23 @@
     "At the very bottom of The Kaleidoscope, under whose it all is."
    ],
    "learned": "The Kaleidoscope is Helen Edgar's, off her yurt: a round glass to paint a mandala in, where every stroke is drawn again all the way round and mirrored, with a pointer or the keyboard, or to look through at a real photograph. It turns only when you ask it to, slowly, and never at Gentle, and what you make is yours to save."
+  },
+  {
+   "id": "spt-light",
+   "page": "space-time.html",
+   "room": "Space Time",
+   "title": "A very old photon",
+   "posted": "A speck of light that has been travelling for a very long time has finally landed in Space Time, off the Faery Yurt. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, or thirteen billion years",
+   "target": "a small speck of old light lying on the floor",
+   "code": "OLDLIGHT",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and into the yurt at pitch 01.",
+    "In the yurt, look at the map by the door for Space Time.",
+    "At the very bottom of Space Time, under whose it all is."
+   ],
+   "learned": "Space Time is Helen Edgar's, off her yurt: a room of old light, with real telescope pictures and how long ago their light set out, music that moves from ear to ear, slow films of deep space, and an honest account of what research says about ADHD, time and 8D sound."
   },
   {
    "id": "meadow-firefly",
@@ -3590,7 +3615,10 @@
    ],
    "ask": {
     "question": "The floor of the yard, and the bed of every pen in it, is made of one thing, so that nothing on it can catch. What is it?",
-    "accept": ["sand", "the sand"],
+    "accept": [
+     "sand",
+     "the sand"
+    ],
     "answer": "Sand",
     "why": "The floor of the yard is sand, and so is the bed of every pen. A dragon having a bad day has it on something that cannot catch.",
     "hints": [
@@ -4747,218 +4775,233 @@
     ]
    }
   },
- {
-  "id": "lwv-towel",
-  "page": "loo-with-a-view.html",
-  "room": "Loo With a View",
-  "title": "A word for getting in the way",
-  "posted": "At the top of a mountain road there is a public restroom with the midnight sun straight out through its glass wall. It is built for everybody, and it quotes a word a young Stimpunk made up for interfering with someone going to the bathroom of their choosing. Go and find out what the word is.",
-  "rank": 1,
-  "takes": "about as long as it takes to wash your hands",
-  "target": "a paper towel, folded once and dropped on the concrete floor under the basins",
-  "code": "MIDNIGHTSUN",
-  "learned": "A young Stimpunk, a baseball fan, coined stallbatting: interfering with someone going to the bathroom of their choosing. Our Bathroom Access page says bathroom bills hurt disabled and neurodivergent people as well as their primary targets, and that everyone uses the bathroom.",
-  "hints": [
-   "On the street itself, in the row of shopfronts, between The Feed and the Zibaldone: the one whose awning is a low sun over water.",
-   "It is under the heading about why the restroom is built like this, in the first quotation.",
-   "Right at the foot of the room, on the floor, where somebody dropped a paper towel."
-  ],
-  "ask": {
-   "question": "A young Stimpunk, a baseball fan, made up a word for interfering with someone going to the bathroom of their choosing. What is it?",
-   "accept": [
-    "stallbatting",
-    "stallbat",
-    "stallbatter"
+  {
+   "id": "lwv-towel",
+   "page": "loo-with-a-view.html",
+   "room": "Loo With a View",
+   "title": "A word for getting in the way",
+   "posted": "At the top of a mountain road there is a public restroom with the midnight sun straight out through its glass wall. It is built for everybody, and it quotes a word a young Stimpunk made up for interfering with someone going to the bathroom of their choosing. Go and find out what the word is.",
+   "rank": 1,
+   "takes": "about as long as it takes to wash your hands",
+   "target": "a paper towel, folded once and dropped on the concrete floor under the basins",
+   "code": "MIDNIGHTSUN",
+   "learned": "A young Stimpunk, a baseball fan, coined stallbatting: interfering with someone going to the bathroom of their choosing. Our Bathroom Access page says bathroom bills hurt disabled and neurodivergent people as well as their primary targets, and that everyone uses the bathroom.",
+   "hints": [
+    "On the street itself, in the row of shopfronts, between The Feed and the Zibaldone: the one whose awning is a low sun over water.",
+    "It is under the heading about why the restroom is built like this, in the first quotation.",
+    "Right at the foot of the room, on the floor, where somebody dropped a paper towel."
    ],
-   "answer": "Stallbatting",
-   "why": "Our Bathroom Access page says a young Stimpunk, a baseball fan, coined it: stallbatting is interfering with someone going to the bathroom of their choosing. Every restroom on the street is built so nobody can.",
+   "ask": {
+    "question": "A young Stimpunk, a baseball fan, made up a word for interfering with someone going to the bathroom of their choosing. What is it?",
+    "accept": [
+     "stallbatting",
+     "stallbat",
+     "stallbatter"
+    ],
+    "answer": "Stallbatting",
+    "why": "Our Bathroom Access page says a young Stimpunk, a baseball fan, coined it: stallbatting is interfering with someone going to the bathroom of their choosing. Every restroom on the street is built so nobody can.",
+    "hints": [
+     "It is in the first quotation under the heading about why the restroom is built like this.",
+     "It is a word from baseball pushed into a word for a toilet stall.",
+     "Stallbatting."
+    ]
+   }
+  },
+  {
+   "id": "aar-ribbon",
+   "page": "the-aerial-arbour.html",
+   "room": "The Aerial Arbour",
+   "title": "What holds up the circus tent?",
+   "posted": "There is a round circus tent pitched beside a tree on the Campgrounds, with silks and a hoop hanging inside it. Go in, and come back with what holds the canvas up.",
+   "rank": 3,
+   "takes": "two minutes, and a swing in the hammock if you want one",
+   "target": "a scrap of dark pink silk, tied in a loop and dropped on the rug",
+   "code": "ARBOUR",
+   "learned": "A silver birch holds it up. The tent was pitched round the tree, so the tree is its pole: every seam of the canvas runs down from its top, and everything inside hangs off its branches.",
    "hints": [
-    "It is in the first quotation under the heading about why the restroom is built like this.",
-    "It is a word from baseball pushed into a word for a toilet stall.",
-    "Stallbatting."
-   ]
-  }
- },
- {
-  "id": "aar-ribbon",
-  "page": "the-aerial-arbour.html",
-  "room": "The Aerial Arbour",
-  "title": "What holds up the circus tent?",
-  "posted": "There is a round circus tent pitched beside a tree on the Campgrounds, with silks and a hoop hanging inside it. Go in, and come back with what holds the canvas up.",
-  "rank": 3,
-  "takes": "two minutes, and a swing in the hammock if you want one",
-  "target": "a scrap of dark pink silk, tied in a loop and dropped on the rug",
-  "code": "ARBOUR",
-  "learned": "A silver birch holds it up. The tent was pitched round the tree, so the tree is its pole: every seam of the canvas runs down from its top, and everything inside hangs off its branches.",
-  "hints": [
-   "It is not on the street. Go out past the treeline to the campgrounds first.",
-   "Pitch 06 on the board, the circus tent beside a tree.",
-   "On the floor of the room, before the sign-off."
-  ],
-  "ask": {
-   "question": "What holds up the Aerial Arbour?",
-   "accept": [
-    "tree",
-    "the tree",
-    "a tree",
-    "birch",
-    "a birch",
-    "the birch",
-    "silver birch",
-    "a silver birch",
-    "the silver birch",
-    "birch tree",
-    "a birch tree",
-    "the birch tree"
+    "It is not on the street. Go out past the treeline to the campgrounds first.",
+    "Pitch 06 on the board, the circus tent beside a tree.",
+    "On the floor of the room, before the sign-off."
    ],
-   "answer": "A silver birch",
-   "why": "A silver birch: the tent was pitched round it, so every seam of the canvas runs down from the top of the tree, and everything inside hangs off its branches.",
+   "ask": {
+    "question": "What holds up the Aerial Arbour?",
+    "accept": [
+     "tree",
+     "the tree",
+     "a tree",
+     "birch",
+     "a birch",
+     "the birch",
+     "silver birch",
+     "a silver birch",
+     "the silver birch",
+     "birch tree",
+     "a birch tree",
+     "the birch tree"
+    ],
+    "answer": "A silver birch",
+    "why": "A silver birch: the tent was pitched round it, so every seam of the canvas runs down from the top of the tree, and everything inside hangs off its branches.",
+    "hints": [
+     "It is in the first paragraph under the drawing.",
+     "Look at what stands in the middle of the tent.",
+     "Everything inside hangs off it."
+    ]
+   }
+  },
+  {
+   "id": "lbw-button",
+   "page": "luis-burrow.html",
+   "room": "Luis’s Burrow",
+   "title": "What lets the light into the burrow?",
+   "posted": "There is a cave dug in under the roots of an old tree at the edge of the Campgrounds, heaped with cushions and blankets. Go in, sink into something, and come back with where its only light comes from.",
+   "rank": 3,
+   "takes": "two minutes, and a Frasier clip if you want one",
+   "target": "a button come off one of the cushions, with a bit of its thread still through it",
+   "code": "BURROW",
+   "learned": "The round mouth lets the light in. There is no lamp in the burrow: the only light is the wood, bright green through the mouth, lying across the floor.",
    "hints": [
-    "It is in the first paragraph under the drawing.",
-    "Look at what stands in the middle of the tent.",
-    "Everything inside hangs off it."
-   ]
-  }
- },
- {
-  "id": "lbw-button",
-  "page": "luis-burrow.html",
-  "room": "Luis’s Burrow",
-  "title": "What lets the light into the burrow?",
-  "posted": "There is a cave dug in under the roots of an old tree at the edge of the Campgrounds, heaped with cushions and blankets. Go in, sink into something, and come back with where its only light comes from.",
-  "rank": 3,
-  "takes": "two minutes, and a Frasier clip if you want one",
-  "target": "a button come off one of the cushions, with a bit of its thread still through it",
-  "code": "BURROW",
-  "learned": "The round mouth lets the light in. There is no lamp in the burrow: the only light is the wood, bright green through the mouth, lying across the floor.",
-  "hints": [
-   "It is not on the street. Go out past the treeline to the campgrounds first.",
-   "Pitch 07 on the board, the cave in the wood.",
-   "On the floor of the room, before the sign-off."
-  ],
-  "ask": {
-   "question": "What lets the only light into Luis’s Burrow?",
-   "accept": [
-    "mouth",
-    "the mouth",
-    "its mouth",
-    "a mouth",
-    "round mouth",
-    "the round mouth",
-    "the cave mouth",
-    "cave mouth",
-    "entrance",
-    "the entrance",
-    "opening",
-    "the opening",
-    "the wood",
-    "wood",
-    "the woods",
-    "woods"
+    "It is not on the street. Go out past the treeline to the campgrounds first.",
+    "Pitch 07 on the board, the cave in the wood.",
+    "On the floor of the room, before the sign-off."
    ],
-   "answer": "The round mouth",
-   "why": "The round mouth: there is no lamp in the burrow, so the only light is the wood outside, coming in through the mouth and lying across the floor.",
+   "ask": {
+    "question": "What lets the only light into Luis’s Burrow?",
+    "accept": [
+     "mouth",
+     "the mouth",
+     "its mouth",
+     "a mouth",
+     "round mouth",
+     "the round mouth",
+     "the cave mouth",
+     "cave mouth",
+     "entrance",
+     "the entrance",
+     "opening",
+     "the opening",
+     "the wood",
+     "wood",
+     "the woods",
+     "woods"
+    ],
+    "answer": "The round mouth",
+    "why": "The round mouth: there is no lamp in the burrow, so the only light is the wood outside, coming in through the mouth and lying across the floor.",
+    "hints": [
+     "It is in the first paragraph under the drawing.",
+     "There is no lamp in here.",
+     "Look at what the drawing looks out through."
+    ]
+   }
+  },
+  {
+   "id": "bkh-screw",
+   "page": "new-partington-power.html",
+   "room": "New Partington Power’s House",
+   "title": "What is the maker space’s bench made of?",
+   "posted": "There is a brick house at the edge of town, on Nature’s Contribution by the farm, with a glazed porch and a little maker space at the end of it. Sit out on the porch, have a look at what everything on it was before it was put to use, and come back with what the bench is.",
+   "rank": 3,
+   "takes": "two minutes, sitting down",
+   "target": "a screw dropped out of the coffee can on the bench, lying on the porch boards",
+   "code": "PORCH",
+   "learned": "An old door: the bench is an old door laid across two sawhorses, its knob still sticking out of one end, which is how a maker space at home usually starts.",
    "hints": [
-    "It is in the first paragraph under the drawing.",
-    "There is no lamp in here.",
-    "Look at what the drawing looks out through."
-   ]
-  }
- },
- {
-  "id": "bkh-screw",
-  "page": "new-partington-power.html",
-  "room": "New Partington Power’s House",
-  "title": "What is the maker space’s bench made of?",
-  "posted": "There is a brick house at the edge of town, on Nature’s Contribution by the farm, with a glazed porch and a little maker space at the end of it. Sit out on the porch, have a look at what everything on it was before it was put to use, and come back with what the bench is.",
-  "rank": 3,
-  "takes": "two minutes, sitting down",
-  "target": "a screw dropped out of the coffee can on the bench, lying on the porch boards",
-  "code": "PORCH",
-  "learned": "An old door: the bench is an old door laid across two sawhorses, its knob still sticking out of one end, which is how a maker space at home usually starts.",
-  "hints": [
-   "It is not on the street. Go out past the campgrounds, through the wood and over the stile.",
-   "South-east on the fingerpost, the house where the last street runs out.",
-   "On the floor of the room, before the sign-off."
-  ],
-  "ask": {
-   "question": "What is the bench in New Partington Power’s maker space made of?",
-   "accept": ["door","a door","an old door","old door","the door","the old door","a front door","an old front door","door on sawhorses","a door on sawhorses","an old door on sawhorses","a door across two sawhorses","an old door across two sawhorses","a door on two sawhorses"],
-   "answer": "An old door",
-   "why": "An old door, laid across two sawhorses, with its knob still sticking out of one end: whatever was to hand, put to use.",
-   "hints": [
-    "It is in the list under The maker space.",
-    "It still has a knob on one end.",
-    "You usually walk through one."
-   ]
-  }
- },
- {
-  "id": "exc-fold",
-  "page": "excursions.html",
-  "room": "Excursions",
-  "title": "What is in a brochure?",
-  "posted": "Past Cavendish Coworking there is a visitor centre after closing, with a rack of brochures beside a backlit map. Its sign says what every brochure in the rack is made of. Go and read it.",
-  "rank": 1,
-  "takes": "about as long as it takes to read a sign by the door",
-  "target": "a brochure fallen out of the rack onto the floor",
-  "code": "BROCHURE",
-  "learned": "An excursion is part room, part announcement and part run of show: somewhere to go for one gathering, the when and where and what to bring, and the way round on the night. Every one is its maker's page, and after the night it stays on the rack so anybody can take the same walk round on their own.",
-  "hints": [
-   "On the street itself, in the row of shopfronts, just past Cavendish Coworking: the front with a glowing map on its awning.",
-   "In the section headed What an excursion is.",
-   "Right at the foot of the room, on the floor, where a brochure has slipped out of the rack."
-  ],
-  "ask": {
-   "question": "An excursion is part room, part announcement and part what?",
-   "accept": [
-    "run of show",
-    "a run of show",
-    "the run of show",
-    "runofshow"
+    "It is not on the street. Go out past the campgrounds, through the wood and over the stile.",
+    "South-east on the fingerpost, the house where the last street runs out.",
+    "On the floor of the room, before the sign-off."
    ],
-   "answer": "Run of show",
-   "why": "An excursion carries the way round on the night: the questions in order and the way out of every one of them. That is its run of show.",
+   "ask": {
+    "question": "What is the bench in New Partington Power’s maker space made of?",
+    "accept": [
+     "door",
+     "a door",
+     "an old door",
+     "old door",
+     "the door",
+     "the old door",
+     "a front door",
+     "an old front door",
+     "door on sawhorses",
+     "a door on sawhorses",
+     "an old door on sawhorses",
+     "a door across two sawhorses",
+     "an old door across two sawhorses",
+     "a door on two sawhorses"
+    ],
+    "answer": "An old door",
+    "why": "An old door, laid across two sawhorses, with its knob still sticking out of one end: whatever was to hand, put to use.",
+    "hints": [
+     "It is in the list under The maker space.",
+     "It still has a knob on one end.",
+     "You usually walk through one."
+    ]
+   }
+  },
+  {
+   "id": "exc-fold",
+   "page": "excursions.html",
+   "room": "Excursions",
+   "title": "What is in a brochure?",
+   "posted": "Past Cavendish Coworking there is a visitor centre after closing, with a rack of brochures beside a backlit map. Its sign says what every brochure in the rack is made of. Go and read it.",
+   "rank": 1,
+   "takes": "about as long as it takes to read a sign by the door",
+   "target": "a brochure fallen out of the rack onto the floor",
+   "code": "BROCHURE",
+   "learned": "An excursion is part room, part announcement and part run of show: somewhere to go for one gathering, the when and where and what to bring, and the way round on the night. Every one is its maker's page, and after the night it stays on the rack so anybody can take the same walk round on their own.",
    "hints": [
-    "It is in the section headed What an excursion is.",
-    "It is the order a show runs in.",
-    "Run of s..."
-   ]
-  }
- },
- {
-  "id": "rth-receipt",
-  "page": "retail-therapy.html",
-  "room": "Retail Therapy",
-  "title": "How does checkout work?",
-  "posted": "On the rack in Excursions there is a brochure for a shop that sells nothing, open late for one sensory-friendly night. Its checkout works like something else. Go and find out what.",
-  "rank": 1,
-  "takes": "about as long as a wander round a quiet shop",
-  "target": "a blank price tag come off a shelf",
-  "code": "LAYAWAY",
-  "learned": "In Retail Therapy nothing is sealed and nothing has a price tag. Picking something up, squishing it and stimming with it is shopping too, so checkout works like a lending library: take what you need, keep it as long as you need it, and there are no late fees and no questions at the register.",
-  "hints": [
-   "Behind Excursions, on the street past Cavendish Coworking: take the brochure off the rack.",
-   "In the section headed Checkout works like a lending library.",
-   "Right at the foot of the shop, on the floor, where a price tag has come off a shelf."
-  ],
-  "ask": {
-   "question": "In Retail Therapy, checkout works like what?",
-   "accept": [
-    "a lending library",
-    "lending library",
-    "library",
-    "a library"
+    "On the street itself, in the row of shopfronts, just past Cavendish Coworking: the front with a glowing map on its awning.",
+    "In the section headed What an excursion is.",
+    "Right at the foot of the room, on the floor, where a brochure has slipped out of the rack."
    ],
-   "answer": "A lending library",
-   "why": "Nothing in the shop is sealed or priced: take what you need, bring it back when you are done or don't, with no late fees and no questions at the register.",
+   "ask": {
+    "question": "An excursion is part room, part announcement and part what?",
+    "accept": [
+     "run of show",
+     "a run of show",
+     "the run of show",
+     "runofshow"
+    ],
+    "answer": "Run of show",
+    "why": "An excursion carries the way round on the night: the questions in order and the way out of every one of them. That is its run of show.",
+    "hints": [
+     "It is in the section headed What an excursion is.",
+     "It is the order a show runs in.",
+     "Run of s..."
+    ]
+   }
+  },
+  {
+   "id": "rth-receipt",
+   "page": "retail-therapy.html",
+   "room": "Retail Therapy",
+   "title": "How does checkout work?",
+   "posted": "On the rack in Excursions there is a brochure for a shop that sells nothing, open late for one sensory-friendly night. Its checkout works like something else. Go and find out what.",
+   "rank": 1,
+   "takes": "about as long as a wander round a quiet shop",
+   "target": "a blank price tag come off a shelf",
+   "code": "LAYAWAY",
+   "learned": "In Retail Therapy nothing is sealed and nothing has a price tag. Picking something up, squishing it and stimming with it is shopping too, so checkout works like a lending library: take what you need, keep it as long as you need it, and there are no late fees and no questions at the register.",
    "hints": [
-    "It is in a heading near the top of the shop.",
-    "Somewhere you borrow books.",
-    "A lending l..."
-   ]
-  }
- },
+    "Behind Excursions, on the street past Cavendish Coworking: take the brochure off the rack.",
+    "In the section headed Checkout works like a lending library.",
+    "Right at the foot of the shop, on the floor, where a price tag has come off a shelf."
+   ],
+   "ask": {
+    "question": "In Retail Therapy, checkout works like what?",
+    "accept": [
+     "a lending library",
+     "lending library",
+     "library",
+     "a library"
+    ],
+    "answer": "A lending library",
+    "why": "Nothing in the shop is sealed or priced: take what you need, bring it back when you are done or don't, with no late fees and no questions at the register.",
+    "hints": [
+     "It is in a heading near the top of the shop.",
+     "Somewhere you borrow books.",
+     "A lending l..."
+    ]
+   }
+  },
   {
    "id": "bkb-mic",
    "page": "breaker-breaker.html",
@@ -4992,120 +5035,120 @@
     ]
    }
   },
- {
-  "id": "ss-bottlecap",
-  "page": "spaceholder-saloon.html",
-  "room": "Spaceholder Saloon",
-  "rank": 1,
-  "title": "Nothing written down",
-  "posted": "Norah has opened a saloon for spaceholding, venting and solidarity, lit by the oil lamps on the mantle. Pull up a seat and find out what the place keeps none of.",
-  "target": "a bottle cap, off a sarsaparilla",
-  "takes": "a few minutes of reading",
-  "code": "BOTTLECAP",
-  "hints": [
-   "Walk into Spaceholder Saloon from the street: Norah's saloon by the fire.",
-   "Read the part about the row of hooks by the swinging doors.",
-   "The bottle cap is on the floor of the room, before the sign-off."
-  ],
-  "ask": {
-   "question": "What does the Spaceholder Saloon keep none of?",
-   "answer": "A ledger",
-   "accept": [
-    "ledger",
-    "a ledger",
-    "ledgers",
-    "no ledger",
-    "the ledger"
-   ],
+  {
+   "id": "ss-bottlecap",
+   "page": "spaceholder-saloon.html",
+   "room": "Spaceholder Saloon",
+   "rank": 1,
+   "title": "Nothing written down",
+   "posted": "Norah has opened a saloon for spaceholding, venting and solidarity, lit by the oil lamps on the mantle. Pull up a seat and find out what the place keeps none of.",
+   "target": "a bottle cap, off a sarsaparilla",
+   "takes": "a few minutes of reading",
+   "code": "BOTTLECAP",
    "hints": [
-    "It is under Leave it here, beside the hooks.",
-    "A book a shop or a saloon writes its accounts in.",
-    "Where a bartender would write down your tab."
+    "Walk into Spaceholder Saloon from the street: Norah's saloon by the fire.",
+    "Read the part about the row of hooks by the swinging doors.",
+    "The bottle cap is on the floor of the room, before the sign-off."
    ],
-   "why": "A ledger: there is nothing to fill in, and nothing anybody brings to the saloon is written down or sent anywhere."
+   "ask": {
+    "question": "What does the Spaceholder Saloon keep none of?",
+    "answer": "A ledger",
+    "accept": [
+     "ledger",
+     "a ledger",
+     "ledgers",
+     "no ledger",
+     "the ledger"
+    ],
+    "hints": [
+     "It is under Leave it here, beside the hooks.",
+     "A book a shop or a saloon writes its accounts in.",
+     "Where a bartender would write down your tab."
+    ],
+    "why": "A ledger: there is nothing to fill in, and nothing anybody brings to the saloon is written down or sent anywhere."
+   },
+   "learned": "Some things are easier to set down in a place that keeps no record of them."
   },
-  "learned": "Some things are easier to set down in a place that keeps no record of them."
- },
- {
-  "id": "cpc-pencil",
-  "page": "cavendish-primary-classroom.html",
-  "room": "Cavendish Primary Classroom",
-  "title": "What the cave is never",
-  "posted": "There is a primary classroom on the street, set up as an example for people training to teach, with a sensory cave in the far corner. Go in, find out what anybody may do in there, and come back with the one thing the cave is never.",
-  "rank": 1,
-  "takes": "about as long as it takes to read one sheet on the wall",
-  "target": "a pencil dropped on the classroom floor",
-  "code": "RETREAT",
-  "learned": "The sensory cave is never a time-out. Anybody can go in at any time and come out when they are ready; nobody is sent there and nobody is fetched out, and going in early is the point. Cavendish Space puts it in five words: a retreat, never a time-out.",
-  "hints": [
-   "On the street itself, in the row of shopfronts, near the end: the front with five coloured tabs along its awning.",
-   "Under the heading The sensory cave, the one dark sheet in the room.",
-   "On the floor of the room, before the sign-off, where somebody has dropped a pencil."
-  ],
-  "ask": {
-   "question": "In the Cavendish Primary Classroom, what is the sensory cave never?",
-   "accept": [
-    "a time-out",
-    "time-out",
-    "a time out",
-    "time out",
-    "a timeout",
-    "timeout",
-    "a punishment",
-    "punishment",
-    "a consequence",
-    "consequence"
-   ],
-   "answer": "A time-out",
-   "why": "The cave is never a time-out, never a consequence and never a place to put a child who is upset: a retreat, never a time-out.",
+  {
+   "id": "cpc-pencil",
+   "page": "cavendish-primary-classroom.html",
+   "room": "Cavendish Primary Classroom",
+   "title": "What the cave is never",
+   "posted": "There is a primary classroom on the street, set up as an example for people training to teach, with a sensory cave in the far corner. Go in, find out what anybody may do in there, and come back with the one thing the cave is never.",
+   "rank": 1,
+   "takes": "about as long as it takes to read one sheet on the wall",
+   "target": "a pencil dropped on the classroom floor",
+   "code": "RETREAT",
+   "learned": "The sensory cave is never a time-out. Anybody can go in at any time and come out when they are ready; nobody is sent there and nobody is fetched out, and going in early is the point. Cavendish Space puts it in five words: a retreat, never a time-out.",
    "hints": [
-    "It is the first thing in the list on the dark sheet.",
-    "Some classrooms send a child to sit somewhere apart as a consequence.",
-    "Two words, joined by a hyphen."
-   ]
+    "On the street itself, in the row of shopfronts, near the end: the front with five coloured tabs along its awning.",
+    "Under the heading The sensory cave, the one dark sheet in the room.",
+    "On the floor of the room, before the sign-off, where somebody has dropped a pencil."
+   ],
+   "ask": {
+    "question": "In the Cavendish Primary Classroom, what is the sensory cave never?",
+    "accept": [
+     "a time-out",
+     "time-out",
+     "a time out",
+     "time out",
+     "a timeout",
+     "timeout",
+     "a punishment",
+     "punishment",
+     "a consequence",
+     "consequence"
+    ],
+    "answer": "A time-out",
+    "why": "The cave is never a time-out, never a consequence and never a place to put a child who is upset: a retreat, never a time-out.",
+    "hints": [
+     "It is the first thing in the list on the dark sheet.",
+     "Some classrooms send a child to sit somewhere apart as a consequence.",
+     "Two words, joined by a hyphen."
+    ]
+   }
+  },
+  {
+   "id": "sfb-drop",
+   "page": "scalable-feast-ballroom.html",
+   "room": "Scalable Feast Ballroom",
+   "rank": 1,
+   "title": "Somewhere to go under",
+   "posted": "There is a ballroom on the street so high that the page takes a long time to get from its ceiling to its floor. Go down to the floor, by the long way or the short one, and come back with what stands at each end of it.",
+   "target": "a crystal drop come off a chandelier, lying on the parquet",
+   "takes": "as long as the way down takes, or no time at all by the short way",
+   "code": "CHANDELIER",
+   "hints": [
+    "On the street itself, in the row of shopfronts: the front with every colour of cloth on its awning, near the end of the row.",
+    "There is a link straight down to the floor under How big it is.",
+    "On the parquet, at the very foot of the room, where a drop has come off a chandelier."
+   ],
+   "ask": {
+    "question": "What stands at each end of the ballroom for somewhere to go under?",
+    "answer": "Canopies",
+    "accept": [
+     "canopies",
+     "canopy",
+     "a canopy",
+     "the canopies",
+     "tents",
+     "tent",
+     "the tents",
+     "cabanas",
+     "cabana",
+     "canopies and tents",
+     "tents and canopies",
+     "canopies, tents and cabanas"
+    ],
+    "hints": [
+     "It is in the line under the name.",
+     "They are made of cloth, and the hall's light comes through them.",
+     "Under one of these is a refuge, with something over your head."
+    ],
+    "why": "Canopies, tents and cabanas: at each end of the ballroom, each one a living room with a sofa, a rug and something soft, and the hall's light coming through its cloth."
+   },
+   "learned": "A big room is easier to be in when there is a smaller one inside it. The grandeur stays, and you choose how much of it to have."
   }
- },
- {
-  "id": "sfb-drop",
-  "page": "scalable-feast-ballroom.html",
-  "room": "Scalable Feast Ballroom",
-  "rank": 1,
-  "title": "Somewhere to go under",
-  "posted": "There is a ballroom on the street so high that the page takes a long time to get from its ceiling to its floor. Go down to the floor, by the long way or the short one, and come back with what stands at each end of it.",
-  "target": "a crystal drop come off a chandelier, lying on the parquet",
-  "takes": "as long as the way down takes, or no time at all by the short way",
-  "code": "CHANDELIER",
-  "hints": [
-   "On the street itself, in the row of shopfronts: the front with every colour of cloth on its awning, near the end of the row.",
-   "There is a link straight down to the floor under How big it is.",
-   "On the parquet, at the very foot of the room, where a drop has come off a chandelier."
-  ],
-  "ask": {
-   "question": "What stands at each end of the ballroom for somewhere to go under?",
-   "answer": "Canopies",
-   "accept": [
-    "canopies",
-    "canopy",
-    "a canopy",
-    "the canopies",
-    "tents",
-    "tent",
-    "the tents",
-    "cabanas",
-    "cabana",
-    "canopies and tents",
-    "tents and canopies",
-    "canopies, tents and cabanas"
-   ],
-   "hints": [
-    "It is in the line under the name.",
-    "They are made of cloth, and the hall's light comes through them.",
-    "Under one of these is a refuge, with something over your head."
-   ],
-   "why": "Canopies, tents and cabanas: at each end of the ballroom, each one a living room with a sofa, a rug and something soft, and the hall's light coming through its cloth."
-  },
-  "learned": "A big room is easier to be in when there is a smaller one inside it. The grandeur stays, and you choose how much of it to have."
- }
  ],
  "_where": "EVERY MARKER IS ON THE FLOOR OF ITS ROOM, which on a web page means the bottom of it, and the guild says so out loud. Scattering them at a different depth in every room would have been more like a hunt and would have made finding one a test of eyesight and of a mouse -- on a Disabled people's site, where the hunt is meant to be the walk between rooms rather than the search within one. So the hints name the ROOM, the class says how far the walk is, and the last hint says where on the floor. What is never the same twice is the marker itself: one drawing per room, in that room's own colours, refused by make-guild.py if a room has none.",
  "_badges": "A BADGE IS A SET OF THINGS DONE THAT GO TOGETHER: JOBS, MOSTLY. Ryan's call, 2026-10-14, after people asked for badges like Scouting America's merit badges, Open Badges and video game achievements; he did not want to gamify or credentialise too much, and this reverses the part of _no_score that refused a badge on this board. So a badge is WORKED OUT from the jobs somebody has handed in, every time, and kept nowhere of its own. It is never counted, never ranked, never rare and never secret; it certifies nothing, because every code is printed in its room and every question gives its answer away; and it cannot be lost except by forgetting the jobs. `needs` is `all` (every job listed) or `any` (any one of them, and with no jobs listed, any job on the board). A BADGE'S LIST NEVER GROWS ONCE IT IS POSTED, because a badge somebody already has would stop being theirs, which is a badge expiring: make-guild.py compares the list against the committed file and refuses a job added to a posted badge, so a new room in an area goes into a new badge or into none. A `for` names its rooms rather than saying every one of something, for the same reason. NO BADGE SENDS ANYBODY TO A ROOM FOR RESTING IN, because rest on this street is owed rather than earned and a badge is earned; make-guild.py names those rooms. Every badge has its own drawing in make-guild.py, made of paths only, so the radio's Profile can draw it from guild-jobs.json without any markup. TWO BADGES ARE NOT JOBS, Ryan's call later the same day: `from: rescues` (Rescue Ranger, rescuing any animal) and `from: pets` (Pet Parent, adopting one). Each is worked out from what already exists and adds no record. NOTHING ON THE STREET KNOWS WHO RESCUED AN ANIMAL, which the shelters promise, so Rescue Ranger is worked out from love-rescues in the rescuer's own browser and is shown on the board and in their own Profile and nowhere else; making it public would need the server to record rescuers. Pet Parent is worked out from the pets in a Profile, and somebody else sees it only when those pets are shown. The shelters' own pages never mention a badge: make-rescue.py refuses the word there.",

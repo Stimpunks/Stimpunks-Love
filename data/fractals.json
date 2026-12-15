@@ -2570,6 +2570,20 @@
         "--stw-ink"
       ]
     },
+    "space-time.html": {
+      "kind": "julia",
+      "c": [-0.7269, 0.1889],
+      "orbit": 0.012,
+      "spin": 0.05,
+      "ground": "--spt-deep",
+      "inks": [
+        "--spt-panel",
+        "--spt-line",
+        "--spt-far",
+        "--spt-mid",
+        "--spt-near"
+      ]
+    },
     "the-kaleidoscope.html": {
       "kind": "julia",
       "c": [-0.4, 0.6],

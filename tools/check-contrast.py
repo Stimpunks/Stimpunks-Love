@@ -1198,6 +1198,13 @@ MDW_DRIFT = "#1A2947"
 MDW_SNOW = "#F2F5FA"
 MDW_INK2 = "#BCC8DC"
 MDW_LANTERN = "#F4C873"
+SPT_DEEP = "#1B0A10"
+SPT_PANEL = "#2A1119"
+SPT_INK = "#F7ECE6"
+SPT_INK2 = "#D9BFC0"
+SPT_NEAR = "#9FD8FF"
+SPT_MID = "#F2CF7A"
+SPT_FAR = "#FF9A78"
 STW_SKY = "#080B14"
 STW_PANEL = "#121A2C"
 STW_INK = "#E9EEFB"
@@ -1743,6 +1750,13 @@ PAIRS = [
     (MDW_SNOW,    MDW_DRIFT, False, "midwinter in the yurt: headings, paragraphs, quotations and a button's words on a drift"),
     (MDW_INK2,    MDW_DRIFT, False, "midwinter in the yurt: a quotation's source and a picture's credit on a drift"),
     (MDW_LANTERN, MDW_DRIFT, False, "midwinter in the yurt: a link and a pressed button on a drift"),
+    (SPT_INK,     SPT_DEEP,  False, "space time: body text, the room's name, a quotation and a play button's words on the ground"),
+    (SPT_INK2,    SPT_DEEP,  False, "space time: the eyebrow, a quotation's source, a playlist's fine print and the sign-off"),
+    (SPT_NEAR,    SPT_DEEP,  False, "space time: links on the ground and in a sound bar, and the old photon on the guild's board"),
+    (SPT_INK,     SPT_PANEL, False, "space time: paragraphs, headings and a bar's button on a card"),
+    (SPT_INK2,    SPT_PANEL, False, "space time: a picture's credit, who found a line of research, and fine print on a card"),
+    (SPT_NEAR,    SPT_PANEL, False, "space time: a link on a card"),
+    (SPT_MID,     SPT_PANEL, False, "space time: the small headings on a card"),
     (STW_INK,     STW_SKY,   False, "the star window: body text, the room's name and the stars on the sky"),
     (STW_INK2,    STW_SKY,   False, "the star window: the eyebrow, the time, the hints, a star's name on the chart and the sign-off"),
     (STW_GOLD,    STW_SKY,   False, "the star window: links, a picked constellation's name on the chart, and the fallen star on the guild's board"),
@@ -4739,6 +4753,8 @@ VIA_COMPOSITE = {
 
 ORNAMENT = {
     "#7fa6c9": "midwinter in the yurt: --mdw-frost, the edge of every card, picture and button, 6.77 on --mdw-night and 5.65 on --mdw-drift. It carries no word.",
+    "#7a3a45": "space time: --spt-line, the edge of every card, picture and button, 2.29 on --spt-deep and 2.11 on --spt-panel. It carries no word; a hovered button's edge is the near blue.",
+    "#ff9a78": "space time: --spt-far, the far galaxies in the drawing and the rule over the farthest picture, 9.24 on --spt-deep. It carries no word.",
     "#5e6f9e": "the star window: --stw-line, the lines that join the constellations and the edge of every panel and button, 3.97 on --stw-sky and 3.51 on --stw-panel. It carries no word; a picked constellation is drawn in the gold.",
     "#8a5fa8": "the kaleidoscope: --kld-tube, the rim of the glass and the edge of every button and picture, 3.67 on --kld-velvet and 3.27 on --kld-panel. It carries no word.",
     "#3f5b34": "the secret garden: --sgd-ivy, the ivy over the wall and the rule beside a quotation, 1.43 on --sgd-brick and 4.95 on --sgd-door. It carries no word.",

@@ -217,6 +217,11 @@
    "room": "The Kaleidoscope"
   },
   {
+   "id": "spt-light",
+   "title": "A very old photon",
+   "room": "Space Time"
+  },
+  {
    "id": "meadow-firefly",
    "title": "The book this room lends",
    "room": "Swaying Sweetgrass"

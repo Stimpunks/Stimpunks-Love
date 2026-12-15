@@ -3271,6 +3271,10 @@
   --stw-gold: #EFD58B;  --stw-line: #5E6F9E;
   --kld-velvet: #1D1226;  --kld-panel: #2A1B36;  --kld-ink: #F6EEF8;  --kld-ink-2: #CDBAD5;
   --kld-brass: #EFC56B;  --kld-tube: #8A5FA8;
+  /* Space Time (§160): a room of old light off the Faery Yurt. The ground is the oldest, reddest light, and
+     a light's colour says how far it has come: near blue-white, topaz between, ember red far away. */
+  --spt-deep: #1B0A10; --spt-panel: #2A1119; --spt-ink: #F7ECE6; --spt-ink-2: #D9BFC0;
+  --spt-near: #9FD8FF; --spt-mid: #F2CF7A; --spt-far: #FF9A78; --spt-line: #7A3A45;
 
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
@@ -20125,7 +20129,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §161
+   class on it is `bb-`, its sizes are in points and millimetres, and §162
    prints it and nothing else. */
 
 .room-broadside {
@@ -20186,7 +20190,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §161 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §162 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -35330,7 +35334,98 @@ body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); f
 .kld-card { margin: 34px 0; padding: 24px 28px; background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 8px; }
 .kld-card > p { max-width: 64ch; }
 
-/* §160 ── Small screens───────────────────────────────────────────────────────
+/* §160 ── SUBROOM: Space Time (off the Faery Yurt)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's, asked for on 2026-12-15: 8D and bilateral music, films of deep space, real telescope
+   pictures, and what research says. Written by tools/make-space-time.py out of data/space-time.json.
+
+   THE WORLD IS OLD LIGHT. Light takes time to arrive, so far is long ago, and far light arrives stretched
+   red. So the ground is the oldest, reddest light there is, a deep ember, and a light's COLOUR SAYS HOW
+   FAR IT HAS COME: near things blue-white (--spt-near), topaz between (--spt-mid), ember red far away
+   (--spt-far). Every picture carries a rule along its top in the colour of its distance. Nothing here is
+   lit by a lamp.
+
+   What it must not become: THE STAR WINDOW is the other sky off her yurt, near black and blue with gold,
+   one round window looking straight up at tonight; this is deep red, looks outward and backward, and has
+   no window. LEARNING LARGE is the one to watch: red and blue lamps landing together as magenta; here
+   there is no lamp, blue and red never mix, and a colour is an age. THE KALEIDOSCOPE is plum velvet. THE
+   LIGHTBULB PICTURE HOUSE and LAUGHINGSTOCK are lit reds, velvet and brick. If this ember ever goes
+   plum, or a blue and a red are laid over each other, it is this room that moves.
+
+   Nothing moves by itself but the drawing's bright stars, which twinkle at MAX GLITTER only. No
+   photograph is filtered or covered. */
+body.room-space-time { background: var(--spt-deep); color: var(--spt-ink); font-family: 'Figtree', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.spt-page { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-space-time a { color: var(--spt-near); }
+.room-space-time :focus-visible { outline: 3px solid var(--spt-near); outline-offset: 3px; }
+.spt-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.spt-top__note, .spt-eyebrow { margin: 0; color: var(--spt-ink-2); letter-spacing: .06em; }
+.spt-head { margin: 32px 0 18px; }
+.spt-page h1 { margin: 6px 0 12px; font-family: 'Josefin Sans', 'Figtree', sans-serif; font-weight: 600; font-size: clamp(46px, 9vw, 96px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: var(--spt-ink); }
+.spt-lede { max-width: 64ch; margin: 0 0 18px; font-size: 21px; }
+.spt-page h2 { margin: 0 0 12px; font-family: 'Josefin Sans', 'Figtree', sans-serif; font-weight: 600; font-size: clamp(27px, 4.4vw, 38px); line-height: 1.15; letter-spacing: .04em; color: var(--spt-ink); }
+.spt-sub { margin: 30px 0 10px; font-family: 'Josefin Sans', 'Figtree', sans-serif; font-weight: 600; font-size: 23px; letter-spacing: .05em; color: var(--spt-mid); }
+.spt-art { display: block; width: 100%; height: auto; border: 1px solid var(--spt-line); border-radius: 8px; background: var(--spt-deep); }
+.spt-art__far { fill: var(--spt-far); }
+.spt-art__arc { fill: none; stroke: var(--spt-far); stroke-width: 2; stroke-linecap: round; }
+.spt-art__mid { fill: var(--spt-mid); }
+.spt-art__near { fill: var(--spt-near); }
+.spt-art__core { fill: var(--spt-ink); }
+.spt-art__star path { stroke: var(--spt-ink); stroke-width: 1.6; stroke-linecap: round; }
+.spt-art__star circle { fill: var(--spt-ink); }
+html[data-intensity="max"] .spt-art__star { animation: spt-twinkle 5.5s ease-in-out infinite; }
+html[data-intensity="max"] .spt-art__star--1 { animation-duration: 7s; animation-delay: -2s; }
+html[data-intensity="max"] .spt-art__star--2 { animation-duration: 6.2s; animation-delay: -4s; }
+html[data-intensity="max"] .spt-art__star--3 { animation-duration: 8s; animation-delay: -1s; }
+@keyframes spt-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.spt-card { margin: 34px 0; padding: 24px 28px; background: var(--spt-panel); border: 1px solid var(--spt-line); border-radius: 8px; }
+.spt-card > p { max-width: 66ch; }
+.spt-quote { margin: 34px auto; max-width: 620px; padding: 0 12px; border-left: 3px solid var(--spt-mid); }
+.spt-quote blockquote { margin: 0; padding: 0 0 0 16px; font-size: 21px; font-style: italic; }
+.spt-quote blockquote p { margin: 0 0 10px; }
+.spt-quote figcaption { padding-left: 16px; font-size: 15.5px; color: var(--spt-ink-2); }
+.spt-near { margin: 14px 0 22px; padding-left: 22px; }
+.spt-near li { margin-bottom: 8px; }
+.spt-fars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: start; }
+.spt-far { padding-top: 12px; border-top: 4px solid var(--spt-near); }
+.spt-far--mid { border-top-color: var(--spt-mid); }
+.spt-far--far { border-top-color: var(--spt-far); grid-column: 1 / -1; }
+.spt-far__name { margin: 0 0 10px; font-family: 'Josefin Sans', 'Figtree', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: .04em; color: var(--spt-ink); }
+.spt-far__says { margin: 8px 0 0; font-size: 18px; }
+.spt-pic { margin: 0; }
+.spt-img { display: block; width: 100%; height: auto; border: 1px solid var(--spt-line); border-radius: 4px; }
+.spt-far--far .spt-img { max-width: 640px; }
+.spt-credit { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--spt-ink-2); }
+.spt-fine, .spt-own, .spt-bar__opens, .spt-screen__by { font-size: 16.5px; color: var(--spt-ink-2); }
+.spt-before { margin: 12px 0 22px; padding: 14px 18px 14px 38px; border: 1px dashed var(--spt-line); border-radius: 8px; font-size: 18px; }
+.spt-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: start; }
+.spt-screens--picks { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.spt-screen__name, .spt-bar__name { margin: 0 0 8px; font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 18.5px; line-height: 1.3; color: var(--spt-ink); }
+.spt-screen__by, .spt-screen__says { margin: 6px 0 0; }
+.spt-screen__says { font-size: 17.5px; }
+.room-space-time .facade { border: 2px solid var(--spt-line); border-radius: 8px; background: var(--spt-deep); color: var(--spt-ink); font-family: 'Figtree', sans-serif; font-size: 18px; }
+.room-space-time button.facade { display: flex; align-items: flex-end; }
+.room-space-time button.facade:hover { background: var(--spt-deep); border-color: var(--spt-near); }
+.room-space-time .facade iframe { border-radius: 6px; }
+.spt-screen__long { color: var(--spt-ink-2); margin-left: 6px; }
+.spt-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.spt-bar { padding: 16px 18px; border: 1px solid var(--spt-line); border-radius: 8px; background: var(--spt-deep); }
+.spt-screens + .spt-bars { margin-top: 26px; }
+.spt-bar__by { margin: 0 0 10px; font-size: 17.5px; }
+.spt-bar__play { max-width: 720px; }
+.spt-bar__play button.facade { aspect-ratio: auto; min-height: 64px; align-items: center; background: var(--spt-panel); }
+.spt-bar__play button.facade:hover { background: var(--spt-panel); }
+.spt-bar__opens { margin: 8px 0 0; }
+.spt-facts { margin: 10px 0 18px; padding-left: 22px; }
+.spt-facts li { margin-bottom: 12px; max-width: 70ch; }
+.spt-fact__who { display: block; font-size: 16px; color: var(--spt-ink-2); }
+.spt-so { padding: 14px 18px; border-left: 4px solid var(--spt-mid); font-size: 20px; }
+.spt-pretend ul { margin: 0; padding-left: 22px; }
+.spt-pretend li { margin-bottom: 8px; max-width: 70ch; }
+.spt-dialbox { margin: 30px 0; }
+@media (max-width: 520px) { .spt-card { padding: 18px 16px; } .spt-screens, .spt-screens--picks, .spt-fars { grid-template-columns: 1fr; } }
+
+/* §161 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -35434,7 +35529,7 @@ body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); f
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §160 says every
+   shipped with no rule here at all — which on a street whose §161 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -35558,7 +35653,7 @@ body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); f
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §161 ── Print ───────────────────────────────────────────────────────────────
+/* §162 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

@@ -2128,6 +2128,11 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--stw .stw-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--stw h1 {{ font-size: 84px; margin: 0 !important; }}
 .og--stw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--spt {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; display: flex; flex-direction: column; gap: 20px; }}
+.og--spt .spt-art {{ width: 100%; height: 230px; }}
+.og--spt .spt-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--spt h1 {{ font-size: 84px; margin: 0 !important; }}
+.og--spt .og-lede {{ font-size: 23px; line-height: 1.4; margin: 0; }}
 .og--kld {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; }}
 .og--kld .og-head {{ display: flex; align-items: center; gap: 48px; }}
 .og--kld .og-kaleid {{ flex: 0 0 440px; width: 440px; height: 440px; margin: 0; }}
@@ -3349,6 +3354,21 @@ def card_stw(p):
         f"hundreds of small stars, a few of them gold, and thin lines joining some into shapes. Beside "
         f"it, small pale words reading off the faery yurt, up through the crown, then "
         f"\u201c{p['h1text']}\u201d in large thin pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_spt(p):
+    return (
+        "",
+        '<div class="spt-page og og--spt" data-fit="card">'
+        + p["sptart"].replace('viewBox="0 0 1200 400"', 'viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice"') +
+        f'<p class="spt-eyebrow">off the faery yurt &middot; everything you can see is long ago</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div>',
+        f"A dark ember-red card with a deep field drawn across the top: small red galaxies, larger pale "
+        f"blue ones and a few spiked stars. Under it, small words reading off the faery yurt, everything "
+        f"you can see is long ago, then \u201c{p['h1text']}\u201d in large pale lettering. Under that: {p['desc_plain']}",
     )
 
 
@@ -7001,6 +7021,7 @@ CARDS = {
     "room-midwinter": card_mdw,
     "room-star-window": card_stw,
     "room-kaleidoscope": card_kld,
+    "room-space-time": card_spt,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
     "hermitage":    card_herm,
@@ -7117,6 +7138,7 @@ def main():
         ("rvdvale", "the-road-to-rivendell.html", r'(<svg class="rvd-vale".*?</svg>)'),
         ("sgdstage", "the-secret-garden.html", r'(<div class="sgd-stage".*?</svg>\s*</div>)'),
         ("mdwstage", "midwinter-in-the-yurt.html", r'(<div class="mdw__stage".*?</svg>\s*</div>)'),
+        ("sptart", "space-time.html", r'(<svg class="spt-art".*?</svg>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),

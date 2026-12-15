@@ -347,6 +347,10 @@ LISTS = [
     # soundtrack albums on his own. An album played as a list fails if the track
     # at the top of it has died, so every track is checked, the cabin's reason.
     ("the road to rivendell", "data/road-to-rivendell.json", "the-road-to-rivendell.html"),
+    # Space Time, off the Faery Yurt: Helen's own picks, and the films of deep
+    # space, each a single video with its runtime. Its playlists are not one
+    # video and are not asked after here. Added in the commit that opened the room.
+    ("space time", "data/space-time.json", "space-time.html"),
     # The bodymind break's forest, on Relaxation Film's channel: in no room, on
     # the calm screen any page opens from its dial or its CB, and so the one
     # facade here somebody presses when they are least able to find out why it
@@ -397,6 +401,9 @@ def tracks_in(data):
     # song on every record is a facade, and so is Convoy.
     # THE ROAD TO RIVENDELL keeps its trailers and records beside its map and
     # its letters, and is keyed on 'trailers' because no other file has it.
+    # SPACE TIME is keyed on 'films', which no other file has beside 'music'.
+    if "films" in data and "music" in data and "picks" in data["music"]:
+        return [dict(v, artist=v["channel"]) for v in data["music"]["picks"] + data["films"]["drifts"] + data["films"]["flights"]]
     if "trailers" in data:
         return ([dict(t, artist=t["channel"]) for t in data["trailers"]]
                 + [dict(t) for a in data["albums"] for t in a["tracks"]])

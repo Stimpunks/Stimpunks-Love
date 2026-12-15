@@ -1,0 +1,539 @@
+{
+ "_what": "Space Time, a room off Helen Edgar's Faery Yurt. Her asks, 2026-12-15: 'Add a new room called space time. Add in best playlists for 8D bilateral music and videos of deep space and galaxies to relax to', then 'some facts and research about space time adhd and 8d bilateral music on the page', and two videos of her own choosing to embed. Written into space-time.html by tools/make-space-time.py.",
+ "_checked": "Every video and playlist id was read off YouTube's own search and playlist pages on 2026-12-15 and each video's watch page was asked for its playabilityStatus, playableInEmbed, lengthSeconds, title and channel; each playlist's embed page answered OK with stimpunks.world as the referrer, and the video at the top of each playlist answered OK and embeddable too. Titles and channel names are as YouTube gave them. Nobody watched or listened to every minute, and the room says so. One long Webb film (0_0HJbNzGb8, Arctic Audio) plays and has embedding off, so it was left out. Playlists of 8D remixes of chart songs were left out: they are other people's records reworked by third parties, and the makers here publish their own music.",
+ "_facts": "Every distance was read on the page it links, 2026-12-15: ESA/Hubble heic0601a (Orion Nebula, 1,500 light-years), ESA/Webb weic2216b (Pillars of Creation, 6,500), ESA/Webb weic2205a (Cosmic Cliffs, roughly 7,600), NASA Science's Messier 31 page (Andromeda, 2.5 million), ESA/Hubble opo0328a (Sombrero, 30 million), ESA/Webb weic2209 (the cluster as it appeared 4.6 billion years ago; light from one galaxy that travelled 13.1 billion years). NASA's Moon facts page gives 384,400 km and its Sun facts page 150 million km and Proxima Centauri at 4.24 light-years; the light times for the Moon and the Sun are those distances divided by the speed of light.",
+ "_research": "The papers were found through PubMed on 2026-12-15 and read in their abstracts there (Karuppiah and colleagues in full, in PubMed Central). A search for \"8D audio\" found one paper; a search for 8D, music and ADHD together found none. The physics lines were read on Wikipedia's articles the same day. Every line is in our words, not the papers'.",
+ "room": {
+  "eyebrow": "off the Faery Yurt · everything you can see is long ago",
+  "note": "headphones for the music · nothing plays until you press",
+  "back": "back to the yurt and its map",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the bright stars in the drawing at the top twinkle slowly. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
+  "credits": "Space Time is Helen Edgar’s, asked for on 15 December 2026, and the first films under Music that moves round you are her own picks. The other music, the films and the pictures were chosen for her by Claude and checked with YouTube and Wikimedia Commons that day; they are hers to swap. Every film and playlist belongs to the channel named beside it and plays from YouTube. The research was found and read through PubMed, and every line of it links the paper it came from."
+ },
+ "intro": "Light takes time to get anywhere, so the further away you look, the longer ago you are seeing. This is a room for that: real pictures from telescopes, each with how old its light is; music that moves from ear to ear; and long, slow films of deep space to drift in. And because far light arrives stretched red, the room is lit that way too: near things blue and white, the farthest ones ember red.",
+ "light": {
+  "intro": "Nothing you see is now. Start close and go out.",
+  "near": [
+   {
+    "what": "The Moon",
+    "says": "is about 384,400 kilometres away, so its light is a little over one second old when it reaches you.",
+    "source": "https://science.nasa.gov/moon/facts/",
+    "source_name": "NASA Science"
+   },
+   {
+    "what": "The Sun",
+    "says": "is about 150 million kilometres away. Sunlight is eight minutes and twenty seconds old.",
+    "source": "https://science.nasa.gov/sun/facts/",
+    "source_name": "NASA Science"
+   },
+   {
+    "what": "Proxima Centauri",
+    "says": "the nearest star after the Sun, is 4.24 light-years away.",
+    "years": 4.24,
+    "source": "https://science.nasa.gov/sun/facts/",
+    "source_name": "NASA Science"
+   }
+  ],
+  "far": [
+   {
+    "picture": "orion",
+    "name": "The Orion Nebula",
+    "age": "near",
+    "years": 1500,
+    "says": "Its light is about 1,500 years old. It is the nearest place to us where stars are being made.",
+    "source": "https://esahubble.org/images/heic0601a/",
+    "source_name": "ESA/Hubble"
+   },
+   {
+    "picture": "trouvelot",
+    "name": "The same nebula, drawn by hand",
+    "age": "near",
+    "says": "Étienne Léopold Trouvelot drew the same cloud at the eyepiece in 1875 and 1876, in pastel. The light he drew set out about 150 years before the light in the photograph beside it.",
+    "source": "https://en.wikipedia.org/wiki/%C3%89tienne_L%C3%A9opold_Trouvelot",
+    "source_name": "Wikipedia"
+   },
+   {
+    "picture": "pillars",
+    "name": "The Pillars of Creation",
+    "age": "near",
+    "years": 6500,
+    "says": "Columns of gas and dust in the Eagle Nebula, where new stars are forming. Their light is about 6,500 years old.",
+    "source": "https://esawebb.org/images/weic2216b/",
+    "source_name": "ESA/Webb"
+   },
+   {
+    "picture": "cliffs",
+    "name": "The Cosmic Cliffs",
+    "age": "near",
+    "years": 7600,
+    "says": "The edge of a great hollow in the Carina Nebula, roughly 7,600 light-years away.",
+    "source": "https://esawebb.org/images/weic2205a/",
+    "source_name": "ESA/Webb"
+   },
+   {
+    "picture": "andromeda",
+    "name": "The Andromeda Galaxy",
+    "age": "mid",
+    "years": 2500000,
+    "says": "The nearest big galaxy to ours. Its light left 2.5 million years ago, and on a dark night you can see it with nothing but your eyes.",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/",
+    "source_name": "NASA Science"
+   },
+   {
+    "picture": "sombrero",
+    "name": "The Sombrero Galaxy",
+    "age": "mid",
+    "years": 30000000,
+    "says": "A galaxy seen almost edge on, with a dark lane of dust round its rim. Its light has been travelling for 30 million years.",
+    "source": "https://esahubble.org/images/opo0328a/",
+    "source_name": "ESA/Hubble"
+   },
+   {
+    "picture": "deepfield",
+    "name": "Webb’s first deep field",
+    "age": "far",
+    "years": 4600000000,
+    "says": "A cluster of galaxies as it was 4.6 billion years ago, about when the Sun was forming. The red arcs are galaxies far behind it, bent and stretched by the cluster’s gravity, and the light of one of them travelled for 13.1 billion years.",
+    "source": "https://esawebb.org/news/weic2209/",
+    "source_name": "ESA/Webb"
+   }
+  ],
+  "fine": "Distances this big are astronomers’ best measures, rounded."
+ },
+ "music": {
+  "intro": "8D and bilateral music is made to move: the sound swings from one ear to the other, or seems to circle your head. It needs headphones to work. Helen’s own picks come first, as films you can watch as well as hear.",
+  "before": [
+   "Sound that moves like this is lovely for some people and too much for others. It can make you dizzy or queasy. Stop whenever you like.",
+   "The titles are their makers’ words, and several of them promise things. This room promises nothing but the music.",
+   "Nobody here has listened to every minute or watched every frame."
+  ],
+  "picks": [
+   {
+    "id": "N8V-UUriLQM",
+    "title": "8D 8H Bilateral EMDR | Theta Dreamscape 6.4hz | Reality Shifting",
+    "channel": "Sound Energy Alchemist",
+    "runtime": "8:01:09",
+    "says": "Helen’s pick. Eight hours of slow sound moving from side to side."
+   },
+   {
+    "id": "NychXM6Ir_Q",
+    "title": "8D Immersive Brainscape | Parasympathetic Mode - EMDR (Nervous System Reset)",
+    "channel": "Sound Energy Alchemist",
+    "runtime": "1:00:18",
+    "says": "Helen’s pick. An hour, from the same maker."
+   },
+   {
+    "id": "k39oVsZqyDQ",
+    "title": "Flow State Music [8D AUDIO] Binaural Theta Waves - Improve Concentration",
+    "channel": "SleepTube - Hypnotic Relaxation",
+    "runtime": "1:29:59",
+    "says": "Helen’s pick."
+   }
+  ],
+  "lists": [
+   {
+    "list": "PL7QPIC3wTiOFxgayEWQzuBfUaDYWCexHH",
+    "title": "8D Audio Brain Massage - Stress Relief 8D Music",
+    "channel": "Oleksandr Chukhlib - Relaxing Music",
+    "opens": "Lonely Angel (8D AUDIO)",
+    "says": "A composer’s own short, gentle pieces, each mixed to drift round your head."
+   },
+   {
+    "list": "PLsMuX9vh6Sn4FjGFCFYsGsgyTA9OkQ8w2",
+    "title": "8D Audio Ambient Music  - Use headphones 8D Audio",
+    "channel": "SENSES LINK - Relax Music",
+    "opens": "Forest on the Other bank [8D Audio]",
+    "says": "Soft ambient pieces a few minutes long."
+   },
+   {
+    "list": "PLCuw6vKAEeMFvC-N6Z85JimvibJd_yU8m",
+    "title": "Upbeat Bilateral Music",
+    "channel": "Destined Dynamics",
+    "opens": "Bilateral Stimulation Music & EMDR Visual 🎧 Confidence | Release Anxiety & Stress  | 1 Hour Session",
+    "says": "Hour-long pieces with a beat, the sound swapping from ear to ear. Some have a shape that moves across the screen."
+   },
+   {
+    "list": "PLCuw6vKAEeMFY0nPOQ6owOV3dsxgeZJby",
+    "title": "10+ Hour Bilateral Stimulation Music",
+    "channel": "Destined Dynamics",
+    "opens": "10 HR* Bilateral Music Therapy - Relieve Stress, Anxiety, PTSD, Nervousness - Relax, Sleep, Meditate",
+    "says": "The same maker’s very long ones, ten hours and more each, for leaving on."
+   },
+   {
+    "list": "PLXjGDEgpXqOrqcaUo1WVTrSxJ12ahD_L2",
+    "title": "Bilateral Beats for Study & Focus | EMDR-Inspired Music to Read, Write, & Flow",
+    "channel": "Maggie Kelly LPC | EMDR Music",
+    "opens": "EMDR Bilateral Music to Calm Fight-or-Flight | Ease Panic, PTSD & Stress (60 BPM, Wear Headphones)",
+    "says": "Steady, quiet pieces of about an hour, made by a counsellor who writes her own."
+   }
+  ],
+  "own": {
+   "says": "Helen has a playlist of her own for this room’s other half, songs about stars and space. It is in her Music Book:",
+   "name": "Star Stuff",
+   "href": "faery-music-room.html#music-book-star-stuff"
+  }
+ },
+ "films": {
+  "intro": "Films of deep space. The long ones are for drifting; the short ones each fly you somewhere. Every button says how long it runs before you press it.",
+  "drifts": [
+   {
+    "id": "lFiOZqyymUY",
+    "title": "Journeying through stunning cosmic views with James Webb Space Telescope",
+    "channel": "European Space Agency, ESA",
+    "runtime": "43:26",
+    "says": "The Webb telescope’s pictures, one slowly after another, from the agency itself."
+   },
+   {
+    "id": "yDiD8F9ItX0",
+    "title": "Deep Field: The Impossible Magnitude of our Universe",
+    "channel": "Eric Whitacre",
+    "runtime": "29:47",
+    "says": "Eric Whitacre’s music for orchestra and choir, set to Hubble’s deep field, on the composer’s own channel."
+   },
+   {
+    "id": "y_rXj2u6UKI",
+    "title": "NASA Hubble Space Images - Galaxies, Nebula, and Planets with Relaxing Music",
+    "channel": "112RelaxingNature",
+    "runtime": "4:38:00",
+    "says": "Hubble’s pictures with quiet music, for hours."
+   },
+   {
+    "id": "B5unCXpegAw",
+    "title": "8 HOURS of STARSCAPES (4K) Stunning AstroLapse Scenes + Relaxing Music for Deep Sleep & Relaxation",
+    "channel": "Nature Relaxation Films",
+    "runtime": "8:00:00",
+    "says": "The night sky turning over deserts and mountains, filmed from the ground."
+   }
+  ],
+  "flights": [
+   {
+    "id": "fkWrjrdT3Zg",
+    "title": "Flight Through Orion Nebula in Visible and Infrared Light",
+    "channel": "NASA",
+    "runtime": "3:04",
+    "says": "Into the nebula in the first picture above."
+   },
+   {
+    "id": "9ZooCy59rV0",
+    "title": "Pillars of Creation Star in New Visualization from NASA’s Hubble and Webb Telescopes",
+    "channel": "NASA Goddard",
+    "runtime": "2:29",
+    "says": "Round and between the pillars."
+   },
+   {
+    "id": "fCOUIa3GKr8",
+    "title": "Star Formation from the Carina Nebula to the Cosmic Cliffs",
+    "channel": "Space Telescope Science Institute",
+    "runtime": "4:25",
+    "says": "From the whole Carina Nebula down to the cliffs."
+   },
+   {
+    "id": "Da_Wc_G9ms4",
+    "title": "Zooming in on the heart of the Milky Way",
+    "channel": "European Southern Observatory (ESO)",
+    "runtime": "2:00",
+    "says": "From the whole sky to the middle of our own galaxy."
+   },
+   {
+    "id": "TijClV4uHIk",
+    "title": "Zooming in on the Andromeda Galaxy",
+    "channel": "HubbleWebbESA",
+    "runtime": "0:56",
+    "says": "Closer and closer, until the haze turns into stars."
+   },
+   {
+    "id": "J2NwqfJZ1qc",
+    "title": "Zoom video: Sombrero Galaxy",
+    "channel": "HubbleWebbESA",
+    "runtime": "1:30",
+    "says": "From the sky in Virgo to the galaxy’s rim."
+   },
+   {
+    "id": "2sUrauA0iq4",
+    "title": "Hubble's UItra Deep Field in 3D is an amazing journey through space and time",
+    "channel": "VideoFromSpace",
+    "runtime": "6:03",
+    "says": "Through a deep field, galaxy after galaxy, further back all the way."
+   },
+   {
+    "id": "99uWHUQ-dC0",
+    "title": "Hubble Legacy Field Zoom-Out",
+    "channel": "NASA Video",
+    "runtime": "0:50",
+    "says": "Out from one small patch of sky to a field full of galaxies."
+   },
+   {
+    "id": "wySmu7mOA3k",
+    "title": "Tour Stunning Hubble Nebulae Images",
+    "channel": "NASA Goddard",
+    "runtime": "5:02",
+    "says": "A walk round several nebulae, with somebody telling you what you are looking at."
+   },
+   {
+    "id": "VXcnG06GmcY",
+    "title": "Hubble's Field Guide to Galaxies",
+    "channel": "NASA Goddard",
+    "runtime": "3:53",
+    "says": "The shapes galaxies come in, explained out loud."
+   }
+  ],
+  "list": {
+   "list": "PL3E861DC9F9A8F2E9",
+   "title": "Hubble Space Telescope",
+   "channel": "NASA Goddard",
+   "opens": "Hubble and Roman: A Partnership 36 Years in the Making",
+   "says": "Everything NASA Goddard has put up about Hubble, newest first. These are short and most have somebody talking."
+  }
+ },
+ "research": {
+  "intro": "What is known, and how well. Every line links where it was read.",
+  "space": [
+   {
+    "says": "Space and time are one thing. Physics treats the three directions of space and the one direction of time as a single four-dimensional whole, called spacetime. Hermann Minkowski set the idea out in a lecture called Space and Time in September 1908.",
+    "source": "https://en.wikipedia.org/wiki/Spacetime",
+    "source_name": "Wikipedia: Spacetime"
+   },
+   {
+    "says": "Light has one speed in empty space: exactly 299,792,458 metres every second. Nothing carries news faster, which is why looking far is looking back.",
+    "source": "https://en.wikipedia.org/wiki/Speed_of_light",
+    "source_name": "Wikipedia: Speed of light"
+   },
+   {
+    "says": "Clocks do not all agree. A clock that is moving fast, or sitting deeper in gravity, runs a little slow. After six months on the International Space Station an astronaut has aged about five thousandths of a second less than the people on the ground.",
+    "source": "https://en.wikipedia.org/wiki/Time_dilation",
+    "source_name": "Wikipedia: Time dilation"
+   },
+   {
+    "says": "Spacetime can ripple. On 14 September 2015 two detectors felt a wave pass through spacetime itself, made by two black holes spiralling into each other.",
+    "source": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+    "source_name": "Wikipedia: First observation of gravitational waves"
+   }
+  ],
+  "adhd_intro": "Many ADHDers say time does not come in even slices: an hour vanishes, or five minutes will not end. Researchers have tried to measure that. Their papers use the word deficit; we would say the clock and the person keep different time.",
+  "adhd": [
+   {
+    "says": "Pooling 27 studies of 1,620 children and teenagers with ADHD and 1,249 without, the ADHD group judged stretches of time less accurately and less steadily, and tended to feel them as longer than they were.",
+    "who": "Zheng, Wang, Chiu and Shum, Journal of Attention Disorders, 2022",
+    "kind": "a meta-analysis",
+    "source": "https://doi.org/10.1177/1087054720978557"
+   },
+   {
+    "says": "For adults the picture is much less settled. A review of ten years of work found very few studies, and they did not agree: some found a difference in estimating and reproducing time and some found none, and they measured it in different ways.",
+    "who": "Mette, International Journal of Environmental Research and Public Health, 2023",
+    "kind": "a review",
+    "source": "https://doi.org/10.3390/ijerph20043098"
+   },
+   {
+    "says": "Another review describes what people with ADHD report: a feeling that time is passing by without the things in it getting done. Its authors argue that time deserves far more attention in ADHD research than it gets.",
+    "who": "Ptacek and colleagues, Medical Science Monitor, 2019",
+    "kind": "a review",
+    "source": "https://doi.org/10.12659/MSM.914225"
+   }
+  ],
+  "sound_intro": "This is where the research is thinnest, so here is exactly how thin.",
+  "sound": [
+   {
+    "says": "8D is a name, not eight dimensions. It is an ordinary stereo recording with echo added and the sound moved about, so that over headphones it seems to circle your head.",
+    "who": "as described by Karuppiah and colleagues, International Journal of Clinical Pediatric Dentistry, 2024",
+    "kind": "a description",
+    "source": "https://doi.org/10.5005/jp-journals-10005-2960"
+   },
+   {
+    "says": "On 15 December 2026 a search of PubMed, the index of medical research, for 8D audio found a single study, and it is not about ADHD. At a dental clinic in India, 120 children aged four to ten did better on scales of pain and worry with 8D songs in earphones, or with a virtual reality headset, than with neither. The groups were not the same age, and the authors note that 8D can make some children dizzy or queasy. A search for 8D music and ADHD together found nothing.",
+    "who": "Karuppiah and colleagues, 2024",
+    "kind": "one small trial",
+    "source": "https://doi.org/10.5005/jp-journals-10005-2960"
+   },
+   {
+    "says": "Bilateral music is sound that swaps from one ear to the other. The idea is borrowed from EMDR, a talking therapy for trauma devised by Francine Shapiro in 1987, in which a person recalls a memory while following something from side to side with their eyes. Some practitioners use tones that alternate between the ears instead.",
+    "who": "Wikipedia: Eye movement desensitization and reprocessing",
+    "kind": "background",
+    "source": "https://en.wikipedia.org/wiki/Eye_movement_desensitization_and_reprocessing"
+   },
+   {
+    "says": "Whether the side-to-side part does anything is argued over. In a study of 12 people, eye movements did more than alternating tones, and it stayed unclear whether the tones added anything to simply recalling the memory.",
+    "who": "van den Hout and colleagues, Behaviour Research and Therapy, 2012",
+    "kind": "one small study, inside therapy sessions",
+    "source": "https://doi.org/10.1016/j.brat.2012.02.001"
+   },
+   {
+    "says": "In a pilot study of 21 people, every kind of tone and tap brought distress down, and the alternating kind may have done it a little faster. Like the one above, it was done in sessions with a trained therapist. Neither tested listening to music on your own.",
+    "who": "Servan-Schreiber and colleagues, Psychotherapy and Psychosomatics, 2006",
+    "kind": "one small pilot study, inside therapy sessions",
+    "source": "https://doi.org/10.1159/000093950"
+   },
+   {
+    "says": "Steady noise has been studied more. Across 13 small trials with 335 children and young adults, white or pink noise gave a small lift on attention tasks to those with ADHD or many ADHD traits, and made things slightly worse for those without.",
+    "who": "Nigg and colleagues, Journal of the American Academy of Child and Adolescent Psychiatry, 2024",
+    "kind": "a meta-analysis",
+    "source": "https://doi.org/10.1016/j.jaac.2023.12.014"
+   },
+   {
+    "says": "And ADHDers do seem to reach for sound. In a survey of 434 people aged 17 to 30, those who screened as likely ADHD said they had music on more while studying and during everyday tasks, and more often chose music that stirs you up over music that settles you.",
+    "who": "Lachance, Pelland-Goulet and Gosselin, Frontiers in Psychology, 2025",
+    "kind": "a survey",
+    "source": "https://doi.org/10.3389/fpsyg.2024.1508181"
+   }
+  ],
+  "so": "So there is real research on ADHD and time, on noise, and on how ADHDers use music. There is none yet showing that 8D or bilateral music changes anything in an ADHD brain. Liking how it feels is reason enough to listen."
+ },
+ "pretend": [
+  "This room is not therapy, and nothing in it is a treatment. EMDR is done with a trained therapist. Music with EMDR in its title is music.",
+  "The makers’ titles say what they like about stress, sleep and trauma. Those are their words and not this room’s.",
+  "Sound that moves can make some people dizzy, queasy or overwhelmed. Stopping is always fine, and the pictures and films need no headphones.",
+  "Nobody here has watched or listened to every minute, so we cannot promise what is on screen in all of it.",
+  "A sense of time that does not match the clock is not a fault in a person."
+ ],
+ "quotes": {
+  "shakespeare": {
+   "lines": [
+    "How sweet the moonlight sleeps upon this bank!",
+    "Here will we sit and let the sounds of music",
+    "Creep in our ears; soft stillness and the night",
+    "Become the touches of sweet harmony.",
+    "Sit, Jessica. Look how the floor of heaven",
+    "Is thick inlaid with patens of bright gold.",
+    "There’s not the smallest orb which thou behold’st",
+    "But in his motion like an angel sings,"
+   ],
+   "by": "William Shakespeare",
+   "work": "The Merchant of Venice",
+   "where": "Lorenzo to Jessica, in Act 5, Scene 1",
+   "year": "about 1597",
+   "source": "https://www.gutenberg.org/ebooks/1515",
+   "text": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+   "source_name": "Project Gutenberg’s text of The Merchant of Venice"
+  },
+  "whitman": {
+   "lines": [
+    "When I heard the learn’d astronomer,",
+    "When the proofs, the figures, were ranged in columns before me,",
+    "When I was shown the charts and diagrams, to add, divide, and measure them,",
+    "When I sitting heard the astronomer where he lectured with much applause in the lecture-room,",
+    "How soon unaccountable I became tired and sick,",
+    "Till rising and gliding out I wander’d off by myself,",
+    "In the mystical moist night-air, and from time to time,",
+    "Look’d up in perfect silence at the stars."
+   ],
+   "by": "Walt Whitman",
+   "work": "When I Heard the Learn’d Astronomer",
+   "where": "the whole poem, from Leaves of Grass",
+   "year": "1865",
+   "source": "https://www.gutenberg.org/ebooks/1322",
+   "text": "https://www.gutenberg.org/cache/epub/1322/pg1322.txt",
+   "source_name": "Project Gutenberg’s text of Leaves of Grass"
+  },
+  "teasdale": {
+   "lines": [
+    "Alone in the night",
+    "On a dark hill",
+    "With pines around me",
+    "Spicy and still,",
+    "",
+    "And a heaven full of stars",
+    "Over my head,",
+    "White and topaz",
+    "And misty red;",
+    "",
+    "Myriads with beating",
+    "Hearts of fire",
+    "That aeons",
+    "Cannot vex or tire;",
+    "",
+    "Up the dome of heaven",
+    "Like a great hill,",
+    "I watch them marching",
+    "Stately and still,",
+    "",
+    "And I know that I",
+    "Am honored to be",
+    "Witness",
+    "Of so much majesty."
+   ],
+   "by": "Sara Teasdale",
+   "work": "Stars",
+   "where": "the whole poem, from Flame and Shadow",
+   "year": "1920",
+   "source": "https://www.gutenberg.org/ebooks/591",
+   "text": "https://www.gutenberg.org/cache/epub/591/pg591.txt",
+   "source_name": "Project Gutenberg’s text of Flame and Shadow"
+  }
+ },
+ "pictures": {
+  "orion": {
+   "file": "space-time/orion.jpg",
+   "kind": "photograph",
+   "shows": "A huge cloud of glowing gas in pinks, reds and soft greys, brightest near the middle where a few very bright stars sit in a hollow, with darker dust curling round the edges and small stars scattered across it.",
+   "by": "NASA, ESA, M. Robberto (Space Telescope Science Institute and ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+   "date": "2006",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg",
+   "real": "A mosaic of exposures taken by the Hubble Space Telescope, released by NASA and ESA in January 2006."
+  },
+  "trouvelot": {
+   "file": "space-time/trouvelot.jpg",
+   "kind": "painting",
+   "shows": "An old print on cream paper of a black square of sky with a pale, soft cloud of light in it, shaped like an open fan, with a small dark notch and a few bright points near its middle. Under it, in capitals: The Great Nebula in Orion.",
+   "by": "Étienne Léopold Trouvelot",
+   "title": "The Great Nebula in Orion",
+   "date": "drawn in 1875 and 1876, printed in 1881",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Trouvelot-_The_great_nebula_in_Orion_-_1875.jpg",
+   "real": "Plate XV of The Trouvelot Astronomical Drawings, a chromolithograph after his pastel, made at the telescope. Trouvelot died in 1895."
+  },
+  "pillars": {
+   "file": "space-time/pillars.jpg",
+   "kind": "photograph",
+   "shows": "Tall columns of brown and gold dust rising like fingers from the bottom of the picture into a deep blue sky crowded with stars, each star with fine spikes of light, and small red glows at the tips of the columns.",
+   "by": "NASA, ESA, CSA and STScI; image processing by Joseph DePasquale, Anton M. Koekemoer and Alyssa Pagan (STScI)",
+   "date": "2022",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Pillars_of_Creation_(NIRCam_Image).jpg",
+   "real": "Taken in near-infrared light by the James Webb Space Telescope’s NIRCam and released in October 2022. The colours stand for kinds of light the eye cannot see.",
+   "tall": true
+  },
+  "cliffs": {
+   "file": "space-time/cliffs.jpg",
+   "kind": "photograph",
+   "shows": "What looks like a range of craggy orange and brown mountains along the bottom, under a deep blue sky full of spiked stars, with pale blue mist rising off the peaks.",
+   "by": "NASA, ESA, CSA and STScI",
+   "date": "2022",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
+   "real": "One of the first pictures from the James Webb Space Telescope, released in July 2022: the edge of the star-forming region NGC 3324, in infrared light.",
+   "big": true
+  },
+  "andromeda": {
+   "file": "space-time/andromeda.jpg",
+   "kind": "photograph",
+   "shows": "A great tilted oval of stars with a bright yellow-white middle and bluish outer rings laced with dark dust and small pink knots, on a black sky thick with stars; two small fuzzy companion galaxies sit beside it.",
+   "by": "Adam Evans",
+   "date": "2010",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg",
+   "real": "Photographed from the ground through a small telescope by the astrophotographer Adam Evans, and a featured picture on Wikimedia Commons."
+  },
+  "sombrero": {
+   "file": "space-time/sombrero.jpg",
+   "kind": "photograph",
+   "shows": "A galaxy seen from the side: a wide, glowing white disc like the brim of a hat, a bright bulge at its middle, and a thin dark band of dust running the whole way along its edge.",
+   "by": "NASA and The Hubble Heritage Team (STScI/AURA)",
+   "date": "2003",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:The_Majestic_Sombrero_Galaxy_(M104).jpg",
+   "real": "A mosaic taken with the Hubble Space Telescope’s Advanced Camera for Surveys in 2003. It carries the release’s own small credit line in one corner."
+  },
+  "deepfield": {
+   "file": "space-time/deepfield.jpg",
+   "kind": "photograph",
+   "shows": "A black sky crowded with hundreds of galaxies of every size: white ones near the middle, small orange and red ones everywhere, several drawn out into thin red arcs as if smeared round a circle, and a few bright stars with long blue-white spikes.",
+   "by": "NASA, ESA, CSA and STScI",
+   "date": "2022",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg",
+   "real": "The first full-colour picture from the James Webb Space Telescope, of the galaxy cluster SMACS 0723, released on 11 July 2022.",
+   "big": true
+  }
+ }
+}
