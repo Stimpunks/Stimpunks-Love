@@ -110,6 +110,18 @@ if "screen(" not in code or "iframe" not in code:
 # page goes up through Paper Street's screen(), so every room's page arrives the
 # same honest way), it draws only in colours love.css declares, by name, and its
 # classes are styled in its own room's section and nowhere else.
+# ONE PLAYER AT A TIME, KEPT IN THE LIFT (Helen, 2026-12-15: "Yes, one at a time"). A page that
+# says data-embed-one on its <body> plays one thing at a time; a copy lifted off it stands in
+# this street's page, whose <body> says nothing, so the lift writes the attribute on the copy
+# with its page's address, and love-embed.js reads it there (oneScope).
+if "dress.setAttribute('data-embed-one', d.location.pathname)" not in js:
+    refuse("paper-street.js's lift no longer writes data-embed-one on a copy lifted off a page that asks for it, so two films of "
+           "one room could play over each other here while the room's own page plays one at a time.")
+_embed = (ROOT / "love-embed.js").read_text()
+if "function oneScope(" not in _embed or "closest('[data-embed-one]')" not in _embed:
+    refuse("love-embed.js no longer reads data-embed-one off the copy a player stands in (oneScope), so a room's "
+           "lifted parts would play over each other on the 3D streets.")
+
 CSS_SRC = CSS.read_text()
 SECTIONS = [(m.start(), m.group(0)) for m in re.finditer(r"/\* §\d+ ── [^\n]*", CSS_SRC)]
 ROOT_DECL = set(re.findall(r"(--[\w-]+)\s*:", re.sub(r"/\*.*?\*/", " ",

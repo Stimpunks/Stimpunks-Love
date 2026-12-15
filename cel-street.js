@@ -2117,6 +2117,9 @@ function start() {
           var dress = document.createElement('div');
           dress.className = d.body.className;
           dress.style.minHeight = '0'; dress.style.background = 'transparent'; dress.style.padding = '0';
+          // A page that plays one thing at a time (data-embed-one on its body) keeps
+          // that here: the copy says whose page it came off, and love-embed.js reads it.
+          if (d.body.hasAttribute('data-embed-one')) dress.setAttribute('data-embed-one', d.location.pathname);
           // A room that sets its words' colour and face on its own body (body.room-x)
           // never reaches a copy in a div wearing that class, so they come along.
           var bodyStyle = d.defaultView.getComputedStyle(d.body);

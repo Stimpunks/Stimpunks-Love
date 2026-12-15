@@ -945,6 +945,9 @@
           var dress = document.createElement('div');
           dress.className = d.body.className;
           dress.style.minHeight = '0';
+          // A page that plays one thing at a time (data-embed-one on its body) keeps
+          // that here: the copy says whose page it came off, and love-embed.js reads it.
+          if (d.body.hasAttribute('data-embed-one')) dress.setAttribute('data-embed-one', d.location.pathname);
           var copy = document.importNode(node, true);
           // Parts that only another of the room's own scripts can work, which is
           // not here, are left out rather than left dead (o.drop).

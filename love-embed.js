@@ -186,13 +186,10 @@
         // play on another one as they all over lap"). Whichever player starts, by its
         // own play button or any press on the page, pauses every other one playing.
         // Opt-in, so a room where two things are meant to play together is left alone.
-        if (p.state === 1 && was !== 1 && document.body && document.body.hasAttribute('data-embed-one')) {
-          players.forEach(function (q) {
-            if (q !== p && q.el.isConnected && (q.state === 1 || q.state === 3)) {
-              q.el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [], id: 1, channel: 'widget' }), YT);
-            }
-          });
-        }
+        // The parts of such a page lifted onto Cel Street or Paper Street keep it
+        // (Helen, 2026-12-15: "Yes, one at a time"): see oneScope() below.
+        var scope = p.state === 1 && was !== 1 ? oneScope(p.el) : null;
+        if (scope !== null) { one(scope, p); oneAcross(scope); }
         // 1 playing, 2 paused, 3 buffering: somebody has started this one.
         if (p.state === 1 || p.state === 2 || p.state === 3) p.started = true;
         if (p.state === 1) p.lastPlayed = Date.now();
@@ -311,6 +308,37 @@
      ones too: playing() says whether any is, and quiet() pauses each one, and
      only when somebody pressed Pause it on the break. Nothing here plays any
      of them again; whoever wants one back presses play on it. */
+  /* WHOSE ONE-AT-A-TIME A PLAYER IS UNDER. On its own page that is the page,
+     which says data-embed-one on <body>. On Cel Street and Paper Street a
+     room's parts are copies standing in another page, whose <body> says
+     nothing, so each street's lift writes the attribute on the copy with the
+     address of the page it came off, when that page asks for it. Either way
+     the answer is that page's name, so a copy and its page are one scope, and
+     a room whose page never asked is left alone, on its page and lifted. */
+  function oneScope(el) {
+    var s = el && el.closest ? el.closest('[data-embed-one]') : null;
+    if (!s) return null;
+    return (s.getAttribute('data-embed-one') || location.pathname).replace(/^\/+/, '').replace(/\.html$/, '');
+  }
+  // Pause every player of that page's playing in this document, but one.
+  function one(scope, but) {
+    players.forEach(function (q) {
+      if (q !== but && q.el.isConnected && (q.state === 1 || q.state === 3) && oneScope(q.el) === scope) {
+        q.el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [], id: 1, channel: 'widget' }), YT);
+      }
+    });
+  }
+  // A room's page stands in its 3D room in a frame, beside the copies lifted off
+  // it, and each document has a love-embed of its own: so a start in either one
+  // is told to the other. Another site's frame (a player) refuses the look,
+  // which is caught. This only pauses; it never plays anything.
+  function oneAcross(scope) {
+    Array.prototype.forEach.call(document.querySelectorAll('iframe'), function (f) {
+      try { var w = f.contentWindow; if (w && w !== window && w.loveEmbed && w.loveEmbed.one) w.loveEmbed.one(scope); } catch (x) {}
+    });
+    try { var up = window.parent; if (up && up !== window && up.loveEmbed && up.loveEmbed.one) up.loveEmbed.one(scope); } catch (x) {}
+  }
+
   function busy() {
     players = players.filter(function (q) { return q.el.isConnected; });
     return players.filter(function (q) { return q.state === 1 || q.state === 3; });
@@ -494,7 +522,7 @@
     return null;
   }
 
-  window.loveEmbed = { frame: frame, frameUrl: frameUrl, audio: audio, where: where, seek: seek, play: play, pause: pause, toEntry: toEntry, withStart: withStart, playing: playing, quiet: quiet, offers: offers, offerFor: offerFor, press: function (btn) { swap(btn); } };
+  window.loveEmbed = { frame: frame, frameUrl: frameUrl, audio: audio, where: where, seek: seek, play: play, pause: pause, toEntry: toEntry, withStart: withStart, playing: playing, quiet: quiet, one: one, offers: offers, offerFor: offerFor, press: function (btn) { swap(btn); } };
 
   function swap(btn) {
     /* Named player, not `frame`: `var frame` here would be hoisted over the
