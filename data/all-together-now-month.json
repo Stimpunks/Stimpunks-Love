@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-14T13:03Z",
+ "set": "2026-12-15T12:39Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-14T13:03:19Z"
+     "2026-12-15T12:39:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-14T13:03:19Z"
+     "2026-12-15T12:39:31Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "nrZi_Ld4qQk",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "More Horse Meat Conspiracies",
-   "published": "2026-11-15T02:53:02Z",
-   "state": "screen",
-   "runs": 228,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "jZSe6yBOEu0",
    "source": "farming-while-beige",
@@ -125,16 +115,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "GZ_SxWuzaCI",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Men need to teach other men how to handle rejection and how to move like grownups.",
-   "published": "2026-11-14T15:31:18Z",
-   "state": "screen",
-   "runs": 179,
    "channel": "Farming While Beige"
   },
   {
@@ -555,6 +535,26 @@
    "published": "2026-12-13T15:20:15Z",
    "state": "screen",
    "runs": 110,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "exVjRUEKhYQ",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "I keep forgetting to tell people about the whole 🍑 business I run 😂",
+   "published": "2026-12-14T15:25:02Z",
+   "state": "screen",
+   "runs": 92,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "mdzBxaBlBQk",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Where the Native American food?",
+   "published": "2026-12-14T22:55:49Z",
+   "state": "screen",
+   "runs": 176,
    "channel": "Farming While Beige"
   }
  ]
