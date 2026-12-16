@@ -2584,6 +2584,20 @@
         "--cla-sun"
       ]
     },
+    "the-left-hand-of-darkness.html": {
+      "kind": "julia",
+      "c": [-0.391, -0.587],
+      "orbit": 0.01,
+      "bands": 0.045,
+      "ground": "--lhd-night",
+      "inks": [
+        "--lhd-night-2",
+        "--lhd-line",
+        "--lhd-shade",
+        "--lhd-snow",
+        "--lhd-stove"
+      ]
+    },
     "space-time.html": {
       "kind": "julia",
       "c": [-0.7269, 0.1889],

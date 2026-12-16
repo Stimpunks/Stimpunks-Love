@@ -2133,6 +2133,11 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--cla .cla-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--cla h1 {{ font-size: 78px; margin: 0 !important; }}
 .og--cla .og-lede {{ font-size: 21px; line-height: 1.35; margin: 0; }}
+.og--lhd {{ width: 100%; max-width: none; margin: 0; padding: 34px 60px; display: flex; flex-direction: column; gap: 13px; background: var(--lhd-night); color: var(--lhd-snow); }}
+.og--lhd .lhd-art {{ width: 100%; height: 322px; }}
+.og--lhd .lhd-eyebrow {{ margin: 0; font-size: 17px; color: var(--lhd-frost); }}
+.og--lhd h1 {{ font-size: 76px; margin: 0 !important; color: var(--lhd-snow); }}
+.og--lhd .og-lede {{ font-size: 21px; line-height: 1.35; margin: 0; }}
 .og--spt {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; display: flex; flex-direction: column; gap: 20px; }}
 .og--spt .spt-art {{ width: 100%; height: 230px; }}
 .og--spt .spt-eyebrow {{ margin: 0; font-size: 17px; }}
@@ -3375,6 +3380,23 @@ def card_cla(p):
         f"white cloud stepped up the sky with a dotted gold path between them, and a cabin with one lit "
         f"window on a snowy peak at the right. Under it, small words reading off the faery yurt, on the way "
         f"up to David\u2019s cabin, then \u201c{p['h1text']}\u201d in large pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_lhd(p):
+    return (
+        "",
+        '<div class="lhd-page og og--lhd" data-fit="card">'
+        + p["lhdart"].replace('viewBox="0 0 1200 400"', 'viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice"') +
+        f'<p class="lhd-eyebrow">ursula k. le guin &middot; between the solarpunk hermitage and the faery yurt</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div>',
+        f"A near-black card with a drawing across the top: a sky that is pale daylight on the left and night with "
+        f"stars and a moon on the right, parted by one curved line, over a sheet of white ice with a cabin on "
+        f"wheels at one end, a round tent with a lit doorway at the other, and a small tent, a sledge and two "
+        f"sets of tracks between them. Under it, small words reading Ursula K. Le Guin, between the solarpunk "
+        f"hermitage and the faery yurt, then \u201c{p['h1text']}\u201d in large pale lettering. Under that: {p['desc_plain']}",
     )
 
 
@@ -7044,6 +7066,7 @@ CARDS = {
     "room-kaleidoscope": card_kld,
     "room-space-time": card_spt,
     "room-cloud-atlas": card_cla,
+    "room-left-hand": card_lhd,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
     "hermitage":    card_herm,
@@ -7162,6 +7185,7 @@ def main():
         ("mdwstage", "midwinter-in-the-yurt.html", r'(<div class="mdw__stage".*?</svg>\s*</div>)'),
         ("sptart", "space-time.html", r'(<svg class="spt-art".*?</svg>)'),
         ("claart", "cloud-atlas.html", r'(<svg class="cla-art".*?</svg>)'),
+        ("lhdart", "the-left-hand-of-darkness.html", r'(<svg class="lhd-art".*?</svg>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),

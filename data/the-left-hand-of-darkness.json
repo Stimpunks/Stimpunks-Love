@@ -1,0 +1,141 @@
+{
+ "_what": "The Left Hand of Darkness, a room about Ursula K. Le Guin and her novel, between Ryan Boren's Solarpunk Hermitage and Helen Edgar's Faery Yurt. Helen's asks, 2026-12-16: 'Create a new room ABOUT URSULA LE GUIN AND LEFT HAND DARKNESS' and 'CONNECT FROM RYANS ROOM TO MY FAERY YURT'. Written into the-left-hand-of-darkness.html by tools/make-left-hand.py.",
+ "_checked": "2026-12-16. Every fact about the novel was read that day in Wikipedia's article on it, and every fact about Le Guin in Wikipedia's article on her, each in the article's own source text. NO LINE OF THE NOVEL IS IN THIS FILE: it is Ursula K. Le Guin's and in copyright, and that includes the line its title comes from, which Wikipedia quotes and this room does not. The room does not say how the book ends. Every film was asked of YouTube's watch page that day (status OK, playable in a frame, not live, its length in seconds): the Ursula K. Le Guin Foundation's own channel, the National Book Foundation's and PBS's. Nobody here has watched them through. Both quotations were found word for word in James Legge's translation of the Tao Teh King on Project Gutenberg (ebook 216); Legge died in 1897.",
+ "_favourite": "Helen Edgar, 2026-12-16: 'make a note to say this is ryans favourite book'. It is her word about Ryan, said at the top and at his end of the crossing; his to correct.",
+ "_pictures": "None yet. A room of Helen's usually has real photographs from Wikimedia Commons; none was downloaded for this one without asking her first.",
+ "room": {
+  "eyebrow": "Ursula K. Le Guin · between the Solarpunk Hermitage and the Faery Yurt",
+  "note": "nothing plays until you press",
+  "favourite": "This is Ryan Boren’s favourite book, which is why the crossing sets out from his door.",
+  "back": "back to Ryan’s Solarpunk Hermitage, the daylit end",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the stars over the dark half of the drawing at the top come and go slowly. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
+  "credits": "This room is Helen Edgar’s, asked for on 16 December 2026, to run between Ryan Boren’s Solarpunk Hermitage and her Faery Yurt. The Left Hand of Darkness is Ursula K. Le Guin’s novel, first published in 1969, and it is hers: no line of it is printed here, nobody from it is drawn, and every sentence about it is ours, from what Wikipedia’s articles on the novel and on Le Guin say, each linked where it is used. Stimpunks is not connected with the Ursula K. Le Guin Foundation, her estate or her publishers. The words from the Tao Teh King are in James Legge’s translation of 1891. The crossing at the top is drawn by code of ours in the room’s own colours."
+ },
+ "intro": "A crossing, from a cabin in full daylight to a tent lit by candles, and a room about a novel that is one: two people who do not understand each other, hauling one sledge over the ice for eighty days. The page starts in the light and ends in the dark, and each half keeps a little of the other.",
+ "author": {
+  "intro": "Ursula K. Le Guin wrote it. Here is who she was, with where each thing was read.",
+  "source": "https://en.wikipedia.org/wiki/Ursula_K._Le_Guin",
+  "facts": [
+   "She was born in Berkeley, California, on 21 October 1929, and died at home in Portland, Oregon, on 22 January 2018, aged 88.",
+   "Her father, Alfred Kroeber, was an anthropologist, and her mother, Theodora Kroeber, was a writer and anthropologist. Cultural anthropology shaped her work, along with Taoism, feminism and the writings of Carl Jung.",
+   "She began writing full time in the late 1950s. A Wizard of Earthsea came out in 1968 and The Left Hand of Darkness in 1969.",
+   "For The Left Hand of Darkness she won both the Hugo and the Nebula award for best novel, and was the first woman to win both.",
+   "She said Taoism gave her a way of looking at life when she was in her teens, and in 1997 she published her own version of the Tao Te Ching.",
+   "Her 1986 essay The Carrier Bag Theory of Fiction argues with the old idea of the hero in storytelling.",
+   "The Library of Congress named her a Living Legend in 2000, and in 2014 she was given the National Book Foundation Medal for Distinguished Contribution to American Letters."
+  ]
+ },
+ "book": {
+  "intro": "The Left Hand of Darkness is a science fiction novel. Here is what it is, with where each thing was read.",
+  "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness",
+  "facts": [
+   "It was published in 1969 by Ace Books, and is one of the novels of her Hainish Cycle.",
+   "It is set on a planet called Gethen, which its visitors call Winter. Genly Ai, a man from Earth, is sent there alone by the Ekumen, a loose confederation of planets, to persuade Gethen’s nations to join.",
+   "The people of Gethen have no fixed sex. For most of each month they are neither male nor female; for a few days, in what they call kemmer, they become one or the other, with no leaning towards either.",
+   "Le Guin drew Gethen as a society that has never had a war.",
+   "The book is framed as the envoy’s report home. He tells ten chapters himself; the rest are pages from another person’s diary, the notes of an earlier observer, and Gethen’s own myths and legends.",
+   "It won the Hugo and the Nebula awards for best novel in 1970, and by 2014 it had sold more than a million copies in English.",
+   "BBC Radio 4 broadcast it as a play in two parts in April 2015, in a month of programmes for Le Guin’s eighty-fifth birthday."
+  ]
+ },
+ "crossing": {
+  "intro": "This is the dark spot in the light half: the hardest part of the book, and the part people remember.",
+  "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness",
+  "facts": [
+   "Gethen has two great nations, Karhide and Orgoreyn. Estraven is Karhide’s prime minister and one of the few people who believe the envoy, and is exiled early in the book.",
+   "Life in Karhide runs on shifgrethor, an intricate set of unspoken social rules and formal courtesy. The envoy does not understand it, and so he cannot read what Estraven is doing for him, and comes to doubt Estraven’s loyalty.",
+   "In Orgoreyn the envoy is arrested and sent to a work camp. It is Estraven, the person he did not trust, who gets him out.",
+   "The only way back to Karhide is over the northern ice sheet, and the crossing takes the pair of them eighty days. Somewhere on it the envoy learns to understand Estraven, and to love them."
+  ],
+  "fine": "Wikipedia’s article, like the novel, calls Estraven he. Why this room does not is in the next part, on the dark side of the page."
+ },
+ "he": {
+  "intro": "Everybody in the book is called he. People argued about that from the day it came out, and so, in the end, did its author.",
+  "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness",
+  "facts": [
+   "All through the novel the people of Gethen are called he, whatever their part in kemmer.",
+   "When it was published in 1969 it was at the centre of a feminist argument. Alexei Panshin objected to its masculine pronouns for people who are neither men nor women, and other feminists said the book did not go far enough.",
+   "In her 1976 essay Is Gender Necessary? Le Guin answered that gender came second in the book to loyalty and betrayal. She went back to that essay in 1988 and said gender was central after all, and that she had written the first time out of defensiveness about the pronouns.",
+   "She thought about inventing new pronouns for the novel and decided against it. Later, when her short story Winter’s King, also set on Gethen, was reprinted, she changed its masculine pronouns to feminine ones."
+  ]
+ },
+ "hands": {
+  "intro": "This is the light spot in the dark half: where the title comes from.",
+  "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness",
+  "facts": [
+   "The title comes from the first line of a traditional poem of Gethen, which Le Guin wrote for the book. The line is hers, so it is not printed here; it says that light and darkness are a pair of hands.",
+   "Douglas Barbour wrote that her Hainish stories keep coming back to a balance between light and darkness, which is at the middle of Taoism.",
+   "The older of Gethen’s two religions, the Handdara, is close kin to Taoism and Buddhism.",
+   "Suzanne Reid wrote that this way of seeing light and dark runs against a western habit of setting opposites hard against each other."
+  ],
+  "fine": "That is why this page is built in two halves that each hold a spot of the other, and why it runs between the street’s brightest room and one of its darkest."
+ },
+ "ours": {
+  "intro": "This part is ours: a reading from where we stand, as a Disabled people’s organisation, and nobody else’s claim about the book.",
+  "points": [
+   "It is a whole novel about unwritten rules. The envoy arrives in a place where everybody else grew up knowing how to speak, when to stay silent and what a courtesy means, and where nobody will say any of it out loud. A great many autistic people have lived in that country all their lives. The book stays with the visitor without ever deciding that the people around him are fools.",
+   "The misunderstanding runs both ways. Each of the two travellers takes the other’s way of talking for coldness or for a trick, and each is wrong. Damian Milton calls that the double empathy problem: when two kinds of people cannot read each other, the gap belongs to both of them, and neither one is the broken half.",
+   "On Gethen the stranger is the one with a single fixed sex. Le Guin took a thing our world takes for the ground under everything, moved it, and then watched what was left of a society: who raises children, who holds power, what people are afraid of. For queer, trans and non-binary readers that has been a door for more than fifty years, even with every one of its people called he.",
+   "She changed her mind where everybody could see. She defended the pronouns, thought again, said so in print, and changed them where she could. This street keeps its own corrections on its pages for the same reason: being wrong in public and mending it in public is how anybody comes to be trusted.",
+   "Nobody crosses the ice alone. Two people who began by misreading each other pull one sledge, share one tent, and get across because each carries what the other cannot. That is interdependence, and it is how this organisation works too."
+  ]
+ },
+ "voice": {
+  "intro": "Le Guin in her own voice, from her foundation’s channel and from the people who filmed her. Each button says how long it runs before you press it, and only one thing plays at a time in this room.",
+  "before": [
+   "Nobody here has watched these through, so what each one holds is said only as far as its own title says it.",
+   "The titles are their makers’ words and are written as they wrote them."
+  ],
+  "interviews_intro": "The Ursula K. Le Guin Foundation has put up short pieces of her talking about this book.",
+  "interviews": [
+   { "id": "uhmC-XoL1xs", "title": "The Left Hand of Darkness Interviews: People Alone Don't Function Right (Episode 1)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:05", "says": "The first of the foundation’s short pieces about the book." },
+   { "id": "MCXEsgXUtO4", "title": "The Left Hand of Darkness Interviews: Myth Is An Explanation (Episode 2)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:45", "says": "The second." },
+   { "id": "bVSL7ERb7TY", "title": "The Left Hand of Darkness Interviews: Every Book Has Its Own Rhythm (Episode 3)", "channel": "Ursula K. Le Guin Foundation", "runtime": "2:10", "says": "The third." },
+   { "id": "x6VYjWdqDQU", "title": "The Left Hand of Darkness Interviews: That's Where We Were in 1967 (Episode 6)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:39", "says": "The sixth." },
+   { "id": "7Mn4i7mUv-g", "title": "The Left Hand of Darkness Interviews: Really Good Work (Episode 7)", "channel": "Ursula K. Le Guin Foundation", "runtime": "2:02", "says": "The seventh." }
+  ],
+  "films_intro": "And three longer things: the speech she gave at the National Book Awards in 2014, and a film about her life and its trailer.",
+  "films": [
+   { "id": "Et9Nf-rsALk", "title": "Ursula Le Guin", "channel": "National Book", "runtime": "6:08", "says": "Her speech at the National Book Awards in 2014, on the National Book Foundation’s own channel." },
+   { "id": "gynLfdNVVHs", "title": "Official Trailer | Worlds of Ursula K. Le Guin | American Masters | PBS", "channel": "PBS", "runtime": "2:17", "says": "The trailer for Worlds of Ursula K. Le Guin, a film about her life and work." },
+   { "id": "3ZWXqAkGEs4", "title": "Worlds of Ursula K. Le Guin | Full Documentary | Director's Cut | American Masters | PBS", "channel": "American Masters PBS", "runtime": "1:05:49", "says": "The whole film, more than an hour long." }
+  ]
+ },
+ "pretend": [
+  { "says": "No line of the novel is printed in this room, not even the one its title comes from. It is Ursula K. Le Guin’s, it is still in copyright, and the best place to meet her sentences is her book." },
+  { "says": "Nobody is drawn: not Le Guin, not the envoy, not Estraven, nobody from Gethen. The drawing is a sledge, a tent and two sets of tracks, and whoever made the tracks is yours to imagine." },
+  { "says": "This room does not say how the book ends." },
+  { "says": "Nobody in the book is given a diagnosis here, and its people are not offered as a picture of any of us. The people of Gethen are Le Guin’s invention. They are not a portrait of trans, non-binary or intersex people, who are real and can speak for themselves." },
+  { "says": "The book calls everybody he, and its author came to think again about that. This room says they for Estraven, which is our choice and not the book’s.", "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness" },
+  { "says": "Stimpunks is not connected with the Ursula K. Le Guin Foundation, her estate or her publishers." }
+ ],
+ "ends": {
+  "intro": "The crossing has two ends, and both of them are somebody’s home on the campgrounds.",
+  "light": { "href": "solarpunk-hermitage.html", "link": "Ryan’s Solarpunk Hermitage", "says": "The light end: a cabin on wheels in full morning sun, with panels on its roof, sunflowers at the door, and a cave of books inside. The Left Hand of Darkness is Ryan’s favourite book." },
+  "dark": { "href": "faery-yurt.html#yurt-map-h", "link": "Helen’s Faery Yurt and its map", "says": "The dark end: a round tent lit by candles and fairy lights, with a great many ways out of it." }
+ },
+ "quotes": {
+  "white": {
+   "lines": ["Who knows how white attracts,", "Yet always keeps himself within black's shade,"],
+   "by": "Lao Tzu, translated by James Legge",
+   "work": "The Tao Teh King",
+   "where": "from chapter 28",
+   "year": "1891",
+   "source": "https://www.gutenberg.org/ebooks/216",
+   "text": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "source_name": "The Tao Teh King, or the Tao and its Characteristics, Project Gutenberg",
+   "gloss": "Legge wrote himself, as his century did; the book it comes from is far older, and means anybody."
+  },
+  "pairs": {
+   "lines": ["So it is that existence and non-existence give birth the one to (the idea of) the other; that difficulty and ease produce the one (the idea of) the other; that length and shortness fashion out the one the figure of the other; that (the ideas of) height and lowness arise from the contrast of the one with the other; that the musical notes and tones become harmonious through the relation of one with another; and that being before and behind give the idea of one following another."],
+   "prose": true,
+   "by": "Lao Tzu, translated by James Legge",
+   "work": "The Tao Teh King",
+   "where": "from chapter 2",
+   "year": "1891",
+   "source": "https://www.gutenberg.org/ebooks/216",
+   "text": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "source_name": "The Tao Teh King, or the Tao and its Characteristics, Project Gutenberg"
+  }
+ }
+}

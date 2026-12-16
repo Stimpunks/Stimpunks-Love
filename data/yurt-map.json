@@ -25,6 +25,7 @@
     { "name": "Midwinter in the Yurt, in its box by the door", "short": "Midwinter", "angle": -130, "r": 0.88, "page": "midwinter-in-the-yurt.html" },
     { "name": "The Star Window, up through the crown", "short": "The Star Window", "angle": 172, "r": 0.32, "page": "the-star-window.html" },
     { "name": "The Kaleidoscope, on the low table", "short": "The Kaleidoscope", "angle": -75, "r": 0.36, "page": "the-kaleidoscope.html" },
-    { "name": "Cloud Atlas, the way up through the clouds to David\u2019s cabin", "short": "Cloud Atlas", "angle": -105, "r": 0.66, "page": "cloud-atlas.html" }
+    { "name": "Cloud Atlas, the way up through the clouds to David\u2019s cabin", "short": "Cloud Atlas", "angle": -105, "r": 0.66, "page": "cloud-atlas.html" },
+    { "name": "The Left Hand of Darkness, the way over the ice to Ryan\u2019s hermitage", "short": "The Left Hand of Darkness", "angle": 160, "r": 0.9, "page": "the-left-hand-of-darkness.html" }
   ]
 }

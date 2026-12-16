@@ -352,6 +352,7 @@ LISTS = [
     # video and are not asked after here. Added in the commit that opened the room.
     ("space time", "data/space-time.json", "space-time.html"),
     ("cloud atlas", "data/cloud-atlas.json", "cloud-atlas.html"),
+    ("the left hand of darkness", "data/the-left-hand-of-darkness.json", "the-left-hand-of-darkness.html"),
     # The bodymind break's forest, on Relaxation Film's channel: in no room, on
     # the calm screen any page opens from its dial or its CB, and so the one
     # facade here somebody presses when they are least able to find out why it
@@ -406,6 +407,10 @@ def tracks_in(data):
     # its 'layers', which are words; no other file has the two together.
     if "film" in data and "layers" in data:
         return [dict(v, artist=v["channel"]) for v in data["film"]["trailers"] + data["film"]["music"]]
+    # THE LEFT HAND OF DARKNESS keeps Le Guin's interviews and films under
+    # 'voice', which no other file has.
+    if "voice" in data and "interviews" in data["voice"]:
+        return [dict(v, artist=v["channel"]) for v in data["voice"]["interviews"] + data["voice"]["films"]]
     # SPACE TIME is keyed on 'films', which no other file has beside 'music'.
     if "films" in data and "music" in data and "picks" in data["music"]:
         return [dict(v, artist=v["channel"]) for v in data["music"]["picks"] + data["films"]["drifts"] + data["films"]["flights"]]

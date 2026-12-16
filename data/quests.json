@@ -1110,6 +1110,23 @@
    "learned": "Cloud Atlas is Helen Edgar's, off her yurt and on the way up to David Gray-Hammond's cabin: a room about David Mitchell's novel, its nested stories told as layers of cloud, with photographs of real skies, the film's trailers and its music, and not one line of the book printed."
   },
   {
+   "id": "lhd-sledge",
+   "page": "the-left-hand-of-darkness.html",
+   "room": "The Left Hand of Darkness",
+   "title": "A sledge left at the dark end",
+   "posted": "Somebody hauled a small sledge the whole way across The Left Hand of Darkness, between the Solarpunk Hermitage and the Faery Yurt, and left it where the ice stops. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, or eighty days",
+   "target": "a small sledge with a lit lamp over it, left on the floor",
+   "code": "SLEDGE",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds.",
+    "Start from the Solarpunk Hermitage at pitch 03, or from the map by the door in the Faery Yurt at pitch 01.",
+    "At the very bottom of The Left Hand of Darkness, on the dark side, under whose it all is."
+   ],
+   "learned": "The Left Hand of Darkness is Helen Edgar's, between Ryan Boren's Solarpunk Hermitage and her yurt: a room about Ursula K. Le Guin and her novel, built in a light half and a dark half that each hold a spot of the other, with Le Guin in her own voice on film and not one line of the book printed."
+  },
+  {
    "id": "meadow-firefly",
    "page": "swaying-sweetgrass.html",
    "room": "Swaying Sweetgrass",

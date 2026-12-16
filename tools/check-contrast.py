@@ -1214,6 +1214,16 @@ CLA_LINK = "#1B4BA6"
 CLA_PALE = "#EAF0FC"
 CLA_PALE2 = "#B9C7E8"
 CLA_SUN = "#FFD78A"
+LHD_NIGHT = "#12131C"
+LHD_NIGHT2 = "#1D1F2E"
+LHD_SNOW = "#EEF2F4"
+LHD_FROST = "#B5C0CC"
+LHD_STOVE = "#F3A75C"
+LHD_ICE = "#E9EFF2"
+LHD_DRIFT = "#FFFFFF"
+LHD_INK = "#14202B"
+LHD_INK2 = "#43535F"
+LHD_DEEP = "#0F4C6E"
 STW_SKY = "#080B14"
 STW_PANEL = "#121A2C"
 STW_INK = "#E9EEFB"
@@ -1775,6 +1785,18 @@ PAIRS = [
     (CLA_INK2,    CLA_CLOUD, False, "cloud atlas: a picture's credit, who a film is from, and fine print on a cloud"),
     (CLA_LINK,    CLA_CLOUD, False, "cloud atlas: a link on a cloud, and the focus ring there"),
     (CLA_CLOUD,   CLA_SKY,   False, "cloud atlas: the small cloud on the guild's board and on the room's floor, held as text is"),
+    (LHD_INK,     LHD_ICE,   False, "the left hand of darkness: the room's name, the lede and a quotation on the ice, and every word on the light spot in the dark half"),
+    (LHD_INK2,    LHD_ICE,   False, "the left hand of darkness: the eyebrow, a quotation's source and fine print on the ice and on the light spot"),
+    (LHD_DEEP,    LHD_ICE,   False, "the left hand of darkness: a link on the ice and on the light spot, and the focus ring there"),
+    (LHD_INK,     LHD_DRIFT, False, "the left hand of darkness: paragraphs and headings on a card in the light half"),
+    (LHD_INK2,    LHD_DRIFT, False, "the left hand of darkness: fine print on a card in the light half"),
+    (LHD_DEEP,    LHD_DRIFT, False, "the left hand of darkness: a link on a card in the light half"),
+    (LHD_SNOW,    LHD_NIGHT, False, "the left hand of darkness: every word on the night, on the dark spot in the light half and on a play button, and the sledge on the guild's board and the room's floor"),
+    (LHD_FROST,   LHD_NIGHT, False, "the left hand of darkness: a quotation's source and fine print on the night and the dark spot, and a runtime in words on a play button"),
+    (LHD_STOVE,   LHD_NIGHT, False, "the left hand of darkness: links on the night and the dark spot, the sign-off's and the job marker's among them, and the lamp over the sledge"),
+    (LHD_SNOW,    LHD_NIGHT2, False, "the left hand of darkness: paragraphs and headings on a card in the dark half"),
+    (LHD_FROST,   LHD_NIGHT2, False, "the left hand of darkness: who a film is from, and fine print on a card in the dark half"),
+    (LHD_STOVE,   LHD_NIGHT2, False, "the left hand of darkness: a link on a card in the dark half"),
     (STW_INK,     STW_SKY,   False, "the star window: body text, the room's name and the stars on the sky"),
     (STW_INK2,    STW_SKY,   False, "the star window: the eyebrow, the time, the hints, a star's name on the chart and the sign-off"),
     (STW_GOLD,    STW_SKY,   False, "the star window: links, a picked constellation's name on the chart, and the fallen star on the guild's board"),
@@ -4775,6 +4797,9 @@ ORNAMENT = {
     "#aebbd3": "cloud atlas: --cla-under, the shade along the foot of every cloud, in the drawing and under every card, 1.79 on --cla-cloud and 7.79 on --cla-sky. It carries no word.",
     "#2b3a5e": "cloud atlas: --cla-rock, the mountain and the ground in the drawing, 1.34 on --cla-sky and 1.58 on --cla-sky-2. It carries no word; the snow and the lit window are what pick the peak out.",
     "#6f82ac": "cloud atlas: --cla-rule, the edge of the drawing and of a play button and the dashed box round the notes before the films, 3.92 on --cla-sky and 3.55 on --cla-cloud. It carries no word.",
+    "#9fb4c2": "the left hand of darkness: --lhd-shade, the shade down the right edge of a card in the light half, the edge of the drawing, its far hills and the cracks in its ice, 1.85 on --lhd-ice and 2.15 on --lhd-drift. It carries no word.",
+    "#4a5068": "the left hand of darkness: --lhd-line, the edge of a card in the dark half and of the far hills at night, 2.32 on --lhd-night and 2.05 on --lhd-night-2. It carries no word.",
+    "#cfdde6": "the left hand of darkness: --lhd-sky, the daylit half of the sky in the drawing, 1.2 on --lhd-ice. It carries no word; the dark disc and the cabin's ink are what stand on it.",
     "#ff9a78": "space time: --spt-far, the far galaxies in the drawing and the rule over the farthest picture, 9.24 on --spt-deep. It carries no word.",
     "#5e6f9e": "the star window: --stw-line, the lines that join the constellations and the edge of every panel and button, 3.97 on --stw-sky and 3.51 on --stw-panel. It carries no word; a picked constellation is drawn in the gold.",
     "#8a5fa8": "the kaleidoscope: --kld-tube, the rim of the glass and the edge of every button and picture, 3.67 on --kld-velvet and 3.27 on --kld-panel. It carries no word.",
