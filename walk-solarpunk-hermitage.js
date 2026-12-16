@@ -81,6 +81,16 @@
     return s;
   }
 
+  // A waymark at the edge of the pitch: a pale board on a cedar post, for the
+  // way over the ice to The Left Hand of Darkness (Helen Edgar's ask,
+  // 2026-12-16). Ours, in this room's own inks, and Ryan's to keep or send back.
+  function waymark(w, h) {
+    var s = svg(w, h);
+    s.appendChild(el('rect', { x: w / 2 - 12, y: 180, width: 24, height: h - 180, fill: 'var(--cedar)' }));
+    s.appendChild(el('rect', { x: 6, y: 6, width: w - 12, height: 190, rx: 12, fill: 'var(--noon)', stroke: 'var(--furrow)', 'stroke-width': 6 }));
+    return s;
+  }
+
   window.lovePaperRooms = window.lovePaperRooms || {};
   window.lovePaperRooms['solarpunk-hermitage.html'] = {
     prefix: 'hermit-walk',
@@ -100,11 +110,16 @@
       });
       decor.push(kit.item(butt(160, 260), { x: sw / 2 + 480, z: END - 60, w: 160, h: 260 }));
 
+      // The way over the ice, made before the page so the keyboard meets it first.
+      var ice = kit.door('the-left-hand-of-darkness.html', { art: waymark(440, 560), name: 'Over the ice', no: 'The Left Hand of Darkness', label: 'hermit-walk-way', cls: 'hermit-walk-ice',
+                                                             x: sw / 2 + 260, z: 900, w: 440, h: 560, turn: -0.5 });
+      decor.push(ice);
       var page = kit.screen(kit.page, 'The Solarpunk Hermitage’s own page, in the cabin’s big window');
       var win = kit.item(page, { x: 0, z: END, w: sw, h: sh, y: SILL, cls: 'hermit-walk-window' });
 
       var stops = [
         kit.stop({ name: 'at the edge of the pitch, in full morning sun', spot: { x: 0, z: 0 } }),
+        kit.stop({ name: 'at a waymark on the turf, the way over the ice to The Left Hand of Darkness, which comes in at Helen’s Faery Yurt', spot: kit.front(ice, F * 1.3), link: ice.link }, ice),
         kit.stop({ name: 'by the sunflowers at the cabin’s door, their faces to the sun', spot: kit.front(flowers[1], 1200) }, flowers[1]),
         kit.stop({ name: 'at the cabin’s big window, with the room’s own page in it', spot: { x: 0, z: END - F }, link: page }, win)
       ];

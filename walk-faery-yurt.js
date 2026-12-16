@@ -212,6 +212,30 @@
     return s;
   }
 
+  // The window of ice, the way over the ice to The Left Hand of Darkness: a
+  // narrow pane in a timber frame, that room's own two halves in its glass,
+  // night above with a pale moon and day below with a dark disc, one curved
+  // line between them, white ice and two sets of tracks at its foot, and her
+  // words on the timber board under it.
+  function iceWindow(w, h) {
+    var s = svg(w, h), cx = w / 2, i;
+    s.appendChild(el('rect', { x: 34, y: 24, width: w - 68, height: 410, fill: 'var(--lhd-sky)' }));
+    s.appendChild(el('path', { fill: 'var(--lhd-night)', d: 'M34 24 H' + (w - 34) + ' V190 C' + (w - 110) + ' 150 ' + (cx + 20) + ' 250 ' + cx + ' 215 C' + (cx - 40) + ' 150 90 250 34 215 Z' }));
+    for (i = 0; i < 12; i++) s.appendChild(el('circle', { cx: 50 + (i * 71) % (w - 100), cy: 40 + (i * 37) % 110, r: 2 + i % 3, fill: 'var(--lhd-frost)' }));
+    s.appendChild(el('circle', { cx: cx + 60, cy: 96, r: 24, fill: 'var(--lhd-snow)' }));
+    s.appendChild(el('circle', { cx: cx - 60, cy: 290, r: 24, fill: 'var(--lhd-night)' }));
+    s.appendChild(el('rect', { x: 34, y: 350, width: w - 68, height: 84, fill: 'var(--lhd-drift)' }));
+    for (i = 0; i < 4; i++) {
+      s.appendChild(el('rect', { x: cx - 16 + i * 3, y: 414 - i * 18, width: 4, height: 10, fill: 'var(--lhd-ink-2)' }));
+      s.appendChild(el('rect', { x: cx + 12 - i * 3, y: 414 - i * 18, width: 4, height: 10, fill: 'var(--lhd-ink-2)' }));
+    }
+    s.appendChild(el('rect', { x: 34, y: 24, width: w - 68, height: 410, rx: 14, fill: 'none', stroke: 'var(--timber)', 'stroke-width': 22 }));
+    s.appendChild(el('rect', { x: 6, y: 446, width: w - 12, height: 170, rx: 10, fill: 'var(--timber)' }));
+    s.appendChild(el('rect', { x: 16, y: 456, width: w - 32, height: 150, rx: 6, fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 2 }));
+    s.appendChild(el('rect', { x: cx - 12, y: 616, width: 24, height: h - 616, fill: 'var(--timber)' }));
+    return s;
+  }
+
   // The phonograph on its little table, the way through to the Music Room:
   // a box and its record, the horn flared out to the room, and its board hung
   // on the table's front.
@@ -329,6 +353,8 @@
       way('glow-wild-hollow.html', glimmer(600, 900), { phi: -Math.PI * 0.79, r: R - 50, w: 600, h: 900, cls: 'yurt-walk-shroom', most: F * 1.2,
         name: 'Down and into the rhizome', no: 'Glow Wild Hollow', stop: 'by the glowing mushroom under the Glimmer Window, the way down into Glow Wild Hollow' });
 
+      way('the-left-hand-of-darkness.html', iceWindow(330, 860), { phi: Math.PI * 0.07, r: R - 40, w: 330, h: 860, cls: 'yurt-walk-ice', most: F * 1.5,
+        name: 'Over the ice', no: 'The Left Hand of Darkness', stop: 'at the window of ice just inside the door, night in the top of its glass and day in the foot, the way over the ice to The Left Hand of Darkness' });
       way('the-road-to-rivendell.html', stoneArch(560, 900), { phi: Math.PI * 0.17, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-riven', most: F * 1.2,
         name: 'Through the stone arch', no: 'The Road to Rivendell', stop: 'at the stone arch, the valley at dusk through it, the way through to The Road to Rivendell' });
       way('faery-cinema-room.html', curtain(560, 900), { phi: Math.PI * 0.35, r: R - 40, w: 560, h: 900, cls: 'yurt-walk-curtain', most: F * 1.2,

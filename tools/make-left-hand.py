@@ -37,6 +37,10 @@ WHAT IT HOLDS, each a refusal:
   * THE DRAWING'S STARS COME AND GO ONLY AT MAX GLITTER, and the page has no
     script of its own: it keeps nothing and sends nothing.
   * ONLY ONE PLAYER PLAYS AT A TIME (data-embed-one on the body).
+  * IT IS WALKED INTO ON BOTH 3D STREETS (cel-in- and walk-the-left-hand-of-
+    darkness.js): both keep the way on to Ryan's hermitage, neither carries a
+    line of the novel, and the yurt's and the hermitage's own 3D files each
+    keep a way into it.
 
 Never hand-edit between the markers.
 """
@@ -204,7 +208,7 @@ def ice():
         plates.append(f'<li class="lhd-plate{wide}"><h3 class="lhd-plate__name">{esc(p["name"])}</h3>{room.picture(p["picture"])}<p class="lhd-plate__says">{esc(p["says"])}</p></li>')
     nl = "\n      "
     return f"""
-  <section class="lhd-card lhd-ice" aria-labelledby="the-ice">
+  <section class="lhd-card lhd-card--day lhd-ice" aria-labelledby="the-ice">
     <h2 id="the-ice">The ice</h2>
     <p>{esc(I['intro'])}</p>
     <ul class="lhd-plates">
@@ -219,7 +223,7 @@ def sky():
     S = DATA["sky"]
     own("the night sky", [S["name"], S["says"]])
     return f"""
-  <section class="lhd-card lhd-sky" aria-labelledby="the-dark-end">
+  <section class="lhd-card lhd-card--night lhd-sky" aria-labelledby="the-dark-end">
     <h2 id="the-dark-end">{esc(S['name'])}</h2>
     {room.picture(S['picture'])}
     <p class="lhd-plate__says">{esc(S['says'])}</p>
@@ -275,16 +279,16 @@ def body():
     {art()}
   </header>
   {room.quote('white')}
-{card("lhd-author", "ursula-k-le-guin", "Ursula K. Le Guin", DATA["author"], "Le Guin")}
-{card("lhd-book", "the-book", "The book", DATA["book"], "the book")}
+{card("lhd-card--day lhd-author", "ursula-k-le-guin", "Ursula K. Le Guin", DATA["author"], "Le Guin")}
+{card("lhd-card--day lhd-book", "the-book", "The book", DATA["book"], "the book")}
 {ice()}
-{card("lhd-spot lhd-spot--dark", "the-crossing", "The crossing", DATA["crossing"], "the crossing")}
+{card("lhd-card--night lhd-spot lhd-spot--dark", "the-crossing", "The crossing", DATA["crossing"], "the crossing")}
   </div>
 
   <div class="lhd-night">
-{card("lhd-he", "everybody-was-called-he", "Everybody was called he", DATA["he"], "the pronouns")}
+{card("lhd-card--night lhd-he", "everybody-was-called-he", "Everybody was called he", DATA["he"], "the pronouns")}
 
-  <section class="lhd-card lhd-reading" aria-labelledby="why-it-belongs">
+  <section class="lhd-card lhd-card--night lhd-reading" aria-labelledby="why-it-belongs">
     <h2 id="why-it-belongs">Why it belongs on this street</h2>
     <p>{esc(O['intro'])}</p>
     <ul class="lhd-ours">
@@ -292,11 +296,11 @@ def body():
     </ul>
     <p class="lhd-fine">The double empathy problem and interdependence are both in <a href="https://stimpunks.org/glossary/double-empathy-problem/">our</a> <a href="https://stimpunks.org/glossary/interdependence/">glossary</a>.</p>
   </section>
-{card("lhd-spot lhd-spot--light", "two-hands", "Two hands", DATA["hands"], "the title")}
+{card("lhd-card--day lhd-spot lhd-spot--light", "two-hands", "Two hands", DATA["hands"], "the title")}
   {room.quote('pairs')}
 {sky()}
 
-  <section class="lhd-card lhd-voice" aria-labelledby="in-her-own-voice">
+  <section class="lhd-card lhd-card--night lhd-voice" aria-labelledby="in-her-own-voice">
     <h2 id="in-her-own-voice">In her own voice</h2>
     <p>{esc(V['intro'])}</p>
     <ul class="lhd-before">
@@ -313,14 +317,14 @@ def body():
     </ul>
   </section>
 
-  <section class="lhd-card lhd-pretend" aria-labelledby="will-not-pretend">
+  <section class="lhd-card lhd-card--night lhd-pretend" aria-labelledby="will-not-pretend">
     <h2 id="will-not-pretend">What this room will not pretend</h2>
     <ul>
       {nl.join(pretend)}
     </ul>
   </section>
 
-  <section class="lhd-card lhd-ends" aria-labelledby="the-two-ends">
+  <section class="lhd-card lhd-card--night lhd-ends" aria-labelledby="the-two-ends">
     <h2 id="the-two-ends">The two ends</h2>
     <p>{esc(E['intro'])}</p>
     <ul class="lhd-endlist">
@@ -329,7 +333,7 @@ def body():
     </ul>
   </section>
 {dial(r['dial'])}
-  <section class="lhd-card lhd-credits" aria-labelledby="lhd-credits">
+  <section class="lhd-card lhd-card--night lhd-credits" aria-labelledby="lhd-credits">
     <h2 id="lhd-credits">Whose all this is</h2>
     <p>{esc(r['credits'])} It is all in <a href="liner-notes.html#the-left-hand-of-darkness">the liner notes</a> too.</p>
   </section>
@@ -372,6 +376,19 @@ def main():
     for page, why in (("faery-yurt.html", "its map does that"), ("solarpunk-hermitage.html", "one line near its neighbours does that")):
         if 'href="the-left-hand-of-darkness.html"' not in (ROOT / page).read_text():
             room.refuse(f"{page} does not link to the-left-hand-of-darkness.html; {why}.")
+    for f in ("cel-in-the-left-hand-of-darkness.js", "walk-the-left-hand-of-darkness.js"):
+        if not (ROOT / f).is_file():
+            room.refuse(f"{f} is missing: the room is walked into on both 3D streets.")
+            continue
+        js = (ROOT / f).read_text()
+        if "solarpunk-hermitage.html" not in js:
+            room.refuse(f"{f} no longer has the way on to Ryan's hermitage at the light end.")
+        m = HERS.search(js)
+        if m:
+            room.refuse(f"{f}: {m.group(0)!r} is a line of the novel. No line of it goes into the 3D room either.")
+    for f in ("cel-in-faery-yurt.js", "walk-faery-yurt.js", "cel-in-solarpunk-hermitage.js", "walk-solarpunk-hermitage.js"):
+        if "the-left-hand-of-darkness.html" not in (ROOT / f).read_text():
+            room.refuse(f"{f} has lost its way into The Left Hand of Darkness.")
     room.unused()
     room.check_css(CSS, moving=("lhd-art__star",))
     for sel, body_ in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):

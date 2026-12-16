@@ -176,8 +176,14 @@ for p in DATA["places"]:
         out.append(f'<text class="yurt-map__placename" x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{esc(p["short"])}</text>')
 for w in DATA["ways"]:
     x, y = xy(w["angle"], R)
-    lx, ly = xy(w["angle"], R + 26)
-    s = math.sin(math.radians(w["angle"]))
+    # A way's name is lettered straight out from its mark, unless the way says
+    # `name_angle`: a mark beside the door has its name a little further round,
+    # clear of the door's own words and of YOU ARE HERE. The mark never moves.
+    na = w.get("name_angle", w["angle"])
+    if abs(na - w["angle"]) > 16:
+        refuse(f"the map's way to {w['room']} letters its name {abs(na - w['angle'])} degrees from its mark; keep a name within 16 of its way.")
+    lx, ly = xy(na, R + 26)
+    s = math.sin(math.radians(na))
     anchor = "middle" if abs(s) < 0.3 else ("start" if s > 0 else "end")
     out.append(f'<circle class="yurt-map__way" cx="{x:.1f}" cy="{y:.1f}" r="11"/>')
     out.append(f'<circle class="yurt-map__wayin" cx="{x:.1f}" cy="{y:.1f}" r="4"/>')

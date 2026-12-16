@@ -691,6 +691,9 @@
           { name: 'on the path, out of the dusk and into the morning', x: 2.6, z: 1.5, yaw: 0 },
           { name: 'at the big window, with the room’s own page in it', x: wx0, z: ZF + 2.9, yaw: 0, page: kit.page, frame: frame },
           { name: 'at the door, between the sunflowers', x: 2.6, z: ZF + 2.6, yaw: 0 },
+          // Helen Edgar's ask, 2026-12-16: the way over the ice, which comes in at her
+          // yurt. Ours, and Ryan's to keep or send back.
+          { name: 'on the path, where two sets of tracks lead off over the ice: the way to The Left Hand of Darkness, which comes in at Helen’s Faery Yurt', room: 'The Left Hand of Darkness', page: 'the-left-hand-of-darkness.html', x: 2.6, z: 0.4, yaw: Math.PI / 2, pitch: -0.05 },
           { name: 'at the campfire, with the chairs all pointed at the television', x: 0, z: -14.0, yaw: 0, frame: tv.el },
           { name: 'at the coffee table, with the remote', x: 0, z: -15.1, yaw: 0, pitch: -0.5, frame: remote.el },
           { name: 'at the channel listing beside the television', x: 2.9, z: -18.6, yaw: 0, frame: guide.el },

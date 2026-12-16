@@ -683,7 +683,7 @@
       // in this file; never hand-edit between the markers. Lettered in her
       // Cormorant Garamond in her own inks; YOU ARE HERE is the door.
       /* yurt-map:begin */
-      var YURT_MAP = {"ways": [{"room": "Space Time", "angle": 19, "by": "the round window of old light"}, {"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Road to Rivendell", "angle": 52, "by": "the stone arch"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Cloud Atlas", "angle": -86, "by": "the rope ladder"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "The Secret Garden", "angle": 42, "r": 0.62}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "A Midsummer Night’s Dream", "angle": 60, "r": 0.55}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "Avalon", "angle": -100, "r": 0.74}, {"short": "hammock", "angle": -133, "r": 0.62}, {"short": "Midwinter", "angle": -130, "r": 0.88}, {"short": "The Star Window", "angle": 172, "r": 0.32}, {"short": "The Kaleidoscope", "angle": -75, "r": 0.36}, {"short": "The Left Hand of Darkness", "angle": 162, "r": 0.74}]};
+      var YURT_MAP = {"ways": [{"room": "Space Time", "angle": 19, "by": "the round window of old light"}, {"room": "The Reading Room", "angle": 35, "by": "the bookcase"}, {"room": "The Road to Rivendell", "angle": 52, "by": "the stone arch"}, {"room": "The Music Room", "angle": 70, "by": "the phonograph"}, {"room": "The Cinema", "angle": 108, "by": "the curtain"}, {"room": "Looking-Glass House", "angle": 126, "by": "the gilt looking-glass"}, {"room": "The Play Pod", "angle": -154, "by": "the round door"}, {"room": "Myths & Legends", "angle": -112, "by": "the Alchemist’s Arch"}, {"room": "Cloud Atlas", "angle": -86, "by": "the rope ladder"}, {"room": "The Left Hand of Darkness", "angle": 159, "by": "the window of ice"}, {"room": "Glow Wild Hollow", "angle": -22, "by": "the glowing mushroom"}], "places": [{"short": "the way in", "angle": 180, "r": 1.0}, {"short": "The Secret Garden", "angle": 42, "r": 0.62}, {"short": "the nook", "angle": 145, "r": 0.62}, {"short": "beanbags", "angle": 95, "r": 0.62}, {"short": "A Midsummer Night’s Dream", "angle": 60, "r": 0.55}, {"short": "her page", "angle": 0, "r": 0.85}, {"short": "the Glimmer Window", "angle": -38, "r": 0.82}, {"short": "the stove", "angle": -72, "r": 0.66}, {"short": "Avalon", "angle": -100, "r": 0.74}, {"short": "hammock", "angle": -133, "r": 0.62}, {"short": "Midwinter", "angle": -130, "r": 0.88}, {"short": "The Star Window", "angle": 172, "r": 0.32}, {"short": "The Kaleidoscope", "angle": -75, "r": 0.36}]};
       
 /* yurt-map:end */
       (function () {
@@ -1386,6 +1386,39 @@
       })();
       stop(CLOUD, 'at the rope ladder going up into a small cloud, the way up to Cloud Atlas', 'cloud-atlas.html', 'Cloud Atlas');
 
+      // THE WAY OVER THE ICE, TO THE LEFT HAND OF DARKNESS (Helen's ask,
+      // 2026-12-16, "build it in 3D"): a tall narrow window of ice in a
+      // timber frame on the lattice between the regulation nook and the
+      // pebble bowl by the door. Its glass is that room's own two halves, the
+      // night above with a pale moon in it and the day below with a dark
+      // disc in it, parted by one curved line, over a strip of white ice with
+      // two sets of tracks going away. The glass is that room's own declared
+      // colours (--lhd-*), by name, as unlit paint, so the yurt keeps under
+      // ten point lights; the frame is the yurt's own. Ours, and hers to keep
+      // or send back.
+      var ICE = 159 * DEG;
+      (function () {
+        var iv = round(ICE, R - 0.15, 0), paint = {}, layer = 0, W2 = 0.36, TOP = 1.7;
+        function daub(ink, geo, x, y) { (paint[ink] = paint[ink] || []).push([geo, at(x || 0, y || 0, 0.02 + (layer++) * 0.0008)]); }
+        daub('--lhd-sky', new T.PlaneGeometry(W2 * 2, TOP - 0.1), 0, (TOP + 0.1) / 2);
+        daub('--lhd-night', new T.PlaneGeometry(W2 * 2, 0.62), 0, TOP - 0.31);
+        daub('--lhd-night', new T.CircleGeometry(0.2, 24), -0.16, TOP - 0.62);
+        daub('--lhd-sky', new T.CircleGeometry(0.2, 24), 0.16, TOP - 0.62);
+        for (var sg = 0; sg < 12; sg++) daub('--lhd-frost', new T.CircleGeometry(0.005 + hash(sg, 99, 1) * 0.006, 6), (hash(sg, 99, 2) - 0.5) * W2 * 1.8, TOP - 0.06 - hash(sg, 99, 3) * 0.4);
+        daub('--lhd-snow', new T.CircleGeometry(0.06, 20), 0.18, TOP - 0.24);
+        daub('--lhd-night', new T.CircleGeometry(0.06, 20), -0.18, TOP - 0.92);
+        daub('--lhd-drift', new T.PlaneGeometry(W2 * 2, 0.42), 0, 0.31);
+        [-0.05, 0.05].forEach(function (tx) {
+          for (var q = 0; q < 6; q++) daub('--lhd-ink-2', new T.PlaneGeometry(0.012, 0.04), tx * (1 - q * 0.1), 0.14 + q * 0.06);
+        });
+        Object.keys(paint).forEach(function (ink) { kit.flat(merged(paint[ink]), iv, ink); });
+        box(0.06, TOP, 0.06, M(iv, at(-W2 - 0.03, TOP / 2 + 0.03, 0.04)), '--timber', 0.008);
+        box(0.06, TOP, 0.06, M(iv, at(W2 + 0.03, TOP / 2 + 0.03, 0.04)), '--timber', 0.008);
+        box(W2 * 2 + 0.12, 0.06, 0.06, M(iv, at(0, TOP + 0.06, 0.04)), '--timber', 0.008);
+        box(1.0, 0.06, 0.36, M(iv, at(0, 0.03, 0.18)), '--timber', 0.01);
+      })();
+      stop(ICE, 'at the window of ice, night in the top of its glass and day in the foot, the way over the ice to The Left Hand of Darkness', 'the-left-hand-of-darkness.html', 'The Left Hand of Darkness');
+
       // EVERY WAY THROUGH, DRESSED AS A PORTAL (see portal(), above): the
       // bookcase, the phonograph, the curtain, the looking-glass, the
       // Alchemist's Arch (which has its own candle already), the round door
@@ -1397,6 +1430,7 @@
       portal(RIVEN, 1.3, 2.0, { opening: false });
       portal(SPACE, 0.9, 1.72, { opening: false });
       portal(CLOUD, 0.9, 1.75, { opening: false });
+      portal(ICE, 0.9, 1.75, { opening: false });
       portal(ARCH, 1.3, 1.9, { opening: true });
       portal(DOOR, 1.5, 1.65, { opening: true });
       portal(-22 * DEG, 1.1, 1.0, { opening: false });
@@ -1588,6 +1622,7 @@
       sign(round(RIVEN, R - 0.5, 2.16), ['The Road to Rivendell'], 1.2);
       sign(round(SPACE, R - 0.5, 1.94), ['Space Time'], 0.7);
       sign(round(CLOUD, R - 0.5, 2.12), ['Cloud Atlas'], 0.75);
+      sign(round(ICE, R - 0.5, 2.12), ['The Left Hand of Darkness'], 1.1);
       sign(round(ARCH, R - 0.5, 2.03), ['Myths & Legends'], 1.05);
       sign(round(DOOR, R - 0.5, 1.9), ['The Play Pod'], 0.9);
       // The mushroom's sign stands on a little stake beside it.

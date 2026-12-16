@@ -9215,6 +9215,10 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
    board under the pane. */
 .yurt-walk-light .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 26px; }
 .yurt-walk-light .ps-walkin { top: 626px; }
+/* The window of ice, the way over the ice to The Left Hand of Darkness: narrow, just inside the door, her
+   words on the timber board under its glass. */
+.yurt-walk-ice .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 24px; }
+.yurt-walk-ice .ps-walkin { top: 626px; }
 /* The rope ladder up to Cloud Atlas: narrow, between the stove and the
    glowing mushroom, her words on the timber board under its strip of sky. */
 .yurt-walk-ladder .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 26px; }
@@ -11203,6 +11207,12 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
   box-shadow: 0 0 0 8px var(--bakelite);
 }
 .hermit-walk-window iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--noon); }
+/* The waymark for the way over the ice (The Left Hand of Darkness, Helen Edgar's ask, 2026-12-16): its words
+   in this room's own ink on its own pale board. */
+.hermit-walk-way { --ps-way: var(--furrow); height: 150px; justify-content: center; padding: 10px 26px; font-family: 'Sora', ui-sans-serif, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.1; }
+.hermit-walk-way .ps-way__no { color: var(--furrow); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
+.hermit-walk-ice .ps-way { top: 24px; }
+.hermit-walk-ice .ps-walkin { top: 210px; }
 
 /* §20 ── ROOM: Club Chronic ──────────────────────────────────────────────────
    A BLACK WALL WITH PAPER STUCK TO IT. Every other room on this street is a
@@ -35641,20 +35651,21 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 @keyframes lhd-star { from { opacity: 1; } to { opacity: .35; } }
 .lhd-card { margin: 34px 0; padding: 26px 30px 24px; border-radius: 18px; }
 .lhd-card > p { max-width: 66ch; }
-.lhd-day .lhd-card { background: var(--lhd-drift); color: var(--lhd-ink); border: 1px solid var(--lhd-shade); border-right: 12px solid var(--lhd-shade); }
-.lhd-night .lhd-card { background: var(--lhd-night-2); color: var(--lhd-snow); border: 1px solid var(--lhd-line); }
-.lhd-day .lhd-spot--dark { background: var(--lhd-night); color: var(--lhd-snow); border: 0; border-radius: 56px; padding: 34px 40px 30px; }
-.lhd-night .lhd-spot--light { background: var(--lhd-ice); color: var(--lhd-ink); border: 0; border-radius: 56px; padding: 34px 40px 30px; }
-.lhd-day .lhd-spot--dark a { color: var(--lhd-stove); }
-.lhd-day .lhd-spot--dark :focus-visible { outline-color: var(--lhd-stove); }
-.lhd-night .lhd-spot--light a { color: var(--lhd-deep); }
-.lhd-night .lhd-spot--light :focus-visible { outline-color: var(--lhd-deep); }
+/* A card carries its own half's ground and inks (--day, --night), so one lifted off the page onto a 3D street keeps them. */
+.lhd-card--day { background: var(--lhd-drift); color: var(--lhd-ink); border: 1px solid var(--lhd-shade); border-right: 12px solid var(--lhd-shade); }
+.lhd-card--day a { color: var(--lhd-deep); }
+.lhd-card--day :focus-visible { outline-color: var(--lhd-deep); }
+.lhd-card--night a { color: var(--lhd-stove); }
+.lhd-card--night :focus-visible { outline-color: var(--lhd-stove); }
+.lhd-card--night { background: var(--lhd-night-2); color: var(--lhd-snow); border: 1px solid var(--lhd-line); }
+.lhd-spot--dark { background: var(--lhd-night); color: var(--lhd-snow); border: 0; border-radius: 56px; padding: 34px 40px 30px; }
+.lhd-spot--light { background: var(--lhd-ice); color: var(--lhd-ink); border: 0; border-radius: 56px; padding: 34px 40px 30px; }
 .lhd-quote { margin: 38px auto; max-width: 660px; padding: 0 12px; border-left: 3px solid currentColor; }
 .lhd-quote blockquote { margin: 0; padding: 0 0 0 16px; font-family: 'Forum', Georgia, serif; font-size: 25px; line-height: 1.42; }
 .lhd-quote blockquote p { margin: 0 0 10px; }
 .lhd-quote figcaption { padding-left: 16px; font-size: 15.5px; }
-.lhd-day .lhd-quote figcaption, .lhd-day .lhd-fine, .lhd-night .lhd-spot--light .lhd-fine { color: var(--lhd-ink-2); }
-.lhd-night .lhd-quote figcaption, .lhd-night .lhd-fine, .lhd-day .lhd-spot--dark .lhd-fine { color: var(--lhd-frost); }
+.lhd-day .lhd-quote figcaption, .lhd-card--day .lhd-fine, .lhd-card--day .lhd-credit { color: var(--lhd-ink-2); }
+.lhd-night .lhd-quote figcaption, .lhd-card--night .lhd-fine, .lhd-card--night .lhd-credit { color: var(--lhd-frost); }
 .lhd-facts, .lhd-ours { margin: 10px 0 6px; padding-left: 22px; }
 .lhd-facts li, .lhd-ours li { margin-bottom: 11px; max-width: 70ch; }
 .lhd-read { margin: 8px 0 0; font-size: 16.5px; }
@@ -35666,8 +35677,6 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-pic { margin: 0; }
 .lhd-img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .lhd-credit { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; }
-.lhd-day .lhd-credit { color: var(--lhd-ink-2); }
-.lhd-night .lhd-credit { color: var(--lhd-frost); }
 .lhd-before { margin: 12px 0 22px; padding: 14px 18px 14px 38px; border: 1px dashed var(--lhd-frost); border-radius: 14px; font-size: 18px; }
 .lhd-sub { margin: 30px 0 10px; font-family: 'Forum', Georgia, serif; font-weight: 400; font-size: 27px; color: inherit; }
 .lhd-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: start; }
@@ -35687,7 +35696,22 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-end__go { margin: 10px 0 4px; font-size: 20px; font-weight: 700; }
 .lhd-end__says { margin: 0; font-size: 17.5px; }
 .lhd-dialbox { margin: 30px 0; }
-@media (max-width: 620px) { .lhd-card { padding: 20px 18px 18px; } .lhd-day .lhd-spot--dark, .lhd-night .lhd-spot--light { border-radius: 34px; padding: 26px 22px 22px; } .lhd-day .lhd-card { border-right-width: 8px; } .lhd-screens, .lhd-endlist, .lhd-plates { grid-template-columns: 1fr; } }
+/* Walked into on Paper Street (walk-the-left-hand-of-darkness.js): a sheet of ice from the night at the yurt's
+   door to the day at the cabin, her page on the ice at the light end, and seven parts of her page lifted
+   onto boards beside the tracks. A lifted board wears the page's body class on a div, so the body's face is
+   said again here; each card brings its own half's ground and ink. A long board scrolls in a frame of its
+   own. The cabin's board is lettered in the room's display face, pale on the night's ground. */
+.lhd-walk { --ps-frame: var(--lhd-shade); --ps-back: var(--lhd-night); --ps-backcloth: none; }
+.lhd-walk-page { --ps-takes: auto; overflow: hidden; background: var(--lhd-night); border-radius: 14px; box-shadow: 0 0 0 4px var(--lhd-drift), 0 0 0 12px var(--lhd-shade); }
+.lhd-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--lhd-night); }
+.lhd-walk-board { --ps-takes: auto; max-height: 860px; overflow-y: auto; border-radius: 18px; background: var(--lhd-night-2); color: var(--lhd-snow); font-family: 'Golos Text', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.lhd-walk-board .lhd-card { margin: 0; }
+.lhd-walk-board h2 { margin: 0 0 12px; font-family: 'Forum', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.15; }
+.lhd-walk-way { --ps-way: var(--lhd-snow); justify-content: center; font-family: 'Forum', Georgia, serif; font-size: 30px; line-height: 1.1; }
+.lhd-walk-way .ps-way__no { color: var(--lhd-stove); font-family: 'Golos Text', sans-serif; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.lhd-walk-cabin .ps-way { top: 276px; height: 130px; padding: 0 86px; }
+.lhd-walk-cabin .ps-walkin { top: 420px; }
+@media (max-width: 620px) { .lhd-card { padding: 20px 18px 18px; } .lhd-spot--dark, .lhd-spot--light { border-radius: 34px; padding: 26px 22px 22px; } .lhd-card--day { border-right-width: 8px; } .lhd-screens, .lhd-endlist, .lhd-plates { grid-template-columns: 1fr; } }
 
 /* §163 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
