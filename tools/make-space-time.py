@@ -18,6 +18,9 @@ WHAT IT HOLDS, each a refusal:
   * EVERY ID IS YOUTUBE'S SHAPE, because love-embed.js returns quietly on one
     that is not, and the button never becomes a player.
   * HELEN'S PICKS ARE SCREENS AND THE OTHER MUSIC IS BARS, her call.
+  * A TRACK ON SPOTIFY IS A BAR THAT SAYS ITS LENGTH (her ask, 2026-12-16), and
+    its note says a signed-out listener gets a preview and that it takes a
+    second press inside Spotify's own player.
   * A LINE OF RESEARCH NAMES WHO FOUND IT, WHAT KIND OF STUDY IT WAS AND WHERE
     IT WAS READ, and never says more than its study did: the tool refuses the
     vocabulary of proof and of what sound does for a brain in those lines.
@@ -47,6 +50,7 @@ CSS = (ROOT / "love.css").read_text()
 room = yurt_rooms.Room("Space Time", "spt-", DATA)
 YT = re.compile(r"^[A-Za-z0-9_-]{11}$")
 PL = re.compile(r"^PL[A-Za-z0-9_-]{10,40}$")
+SPOTIFY = re.compile(r"^[A-Za-z0-9]{22}$")
 RUNS = re.compile(r"^(\d{1,2}:)?\d{1,2}:\d{2}$")
 # What a line of research may not say in our voice: more than its study did.
 PROOF = re.compile(r"\b(proves?|proven|scientifically|clinically|guaranteed|rewires?|cures?|heals?|boosts? (your|the)|"
@@ -130,6 +134,25 @@ def bar(l, where):
             f'<p class="spt-bar__opens">It opens on <cite>{esc(l["opens"])}</cite>. <a href="https://www.youtube.com/playlist?list={esc(l["list"])}">See the whole list on YouTube</a></p></li>')
 
 
+def spot(t, where):
+    """One track on Spotify: a bar that says how long before the press. A
+    track has a length, as a film does, so it must say it."""
+    if not SPOTIFY.match(t.get("id", "")):
+        room.refuse(f"{where}: {t.get('id')!r} is not a Spotify track id, and the button would never become a player.")
+    if not RUNS.match(t.get("runtime", "")):
+        room.refuse(f"{where}: {t.get('title', '')[:50]!r} has no runtime. Every track says how long before the press.")
+        return ""
+    for k in ("title", "artist", "says"):
+        if not t.get(k):
+            room.refuse(f"{where}: a Spotify track with no {k}.")
+    room.words(where, [t.get("says", "")])
+    src = f'https://open.spotify.com/embed/track/{t["id"]}'
+    return (f'<li class="spt-bar spt-spot"><h3 class="spt-bar__name">{esc(t["title"])}</h3>'
+            f'<p class="spt-bar__by">By {esc(t["artist"])}, on Spotify. {esc(t["says"])}</p>'
+            f'<div class="spt-bar__play spt-spot__play"><button type="button" class="facade" data-embed-src="{src}" data-embed-title="{esc(t["title"])}, by {esc(t["artist"])}, on Spotify">Play on Spotify &mdash; {esc(t["runtime"])} <span class="spt-screen__long">(about {spoken(t["runtime"])})</span></button></div>'
+            f'<p class="spt-bar__opens"><a href="https://open.spotify.com/track/{esc(t["id"])}">Open it on Spotify</a></p></li>')
+
+
 def facts(lines, where):
     out = []
     for f in lines:
@@ -197,6 +220,14 @@ def body():
     if not (ROOT / own["href"].split("#")[0]).is_file() or f'id="{own["href"].split("#")[1]}"' not in (ROOT / own["href"].split("#")[0]).read_text():
         room.refuse(f"Helen's own playlist is no longer at {own['href']}.")
     nl = "\n      "
+    S = M.get("spotify") or {}
+    spotify = ""
+    if S.get("tracks"):
+        if "preview" not in S.get("note", "") or "second press" not in S.get("note", ""):
+            room.refuse("the Spotify note no longer says a signed-out listener gets a preview, or that it takes a second press.")
+        room.words("the Spotify note", [S["note"]])
+        spotify = (f'    <h3 class="spt-sub" id="from-spotify">From Spotify</h3>\n    <p class="spt-fine">{esc(S["note"])}</p>\n'
+                   f'    <ul class="spt-bars">\n      {nl.join(spot(x, "the Spotify tracks") for x in S["tracks"])}\n    </ul>\n')
     return f"""
   <div class="spt-top">
     <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; {esc(r['back'])}</a>
@@ -236,7 +267,7 @@ def body():
     <ul class="spt-bars">
       {nl.join(bar(l, "the sound bars") for l in M['lists'])}
     </ul>
-    <p class="spt-own">{esc(own['says'])} <a href="{esc(own['href'])}">{esc(own['name'])}</a>.</p>
+{spotify}    <p class="spt-own">{esc(own['says'])} <a href="{esc(own['href'])}">{esc(own['name'])}</a>.</p>
   </section>
 
   <section class="spt-card spt-films" aria-labelledby="deep-space">
@@ -296,7 +327,7 @@ def main():
     src = PAGE.read_text()
     out = swap(room, src, "space-time", body(), "space-time.html")
     M, F = DATA["music"], DATA["films"]
-    want = len(M["picks"]) + len(M["lists"]) + len(F["drifts"]) + len(F["flights"]) + 1
+    want = len(M["picks"]) + len(M["lists"]) + len(F["drifts"]) + len(F["flights"]) + 1 + len((M.get("spotify") or {}).get("tracks", []))
     got = len(re.findall(r'<button type="button" class="facade"', out))
     if got != want:
         room.refuse(f"space-time.html has {got} play buttons and the data has {want} films and playlists.")

@@ -1815,7 +1815,7 @@ adhd and 8d bilateral music on the page", three films of her own to embed "so ca
 `tools/make-space-time.py` writes `space-time.html` between `space-time` markers out of `data/space-time.json`, through `tools/yurt_rooms.py`'s rules
 for a picture and a quotation. **The world is redshift**: the ground is the oldest, reddest light (deep ember), near things are blue-white
 (`--spt-near`), topaz between, ember red far away, and every picture has a rule along its top in the colour of its distance; Learning Large (red and
-blue lamps landing as magenta) is the one to watch, and here blue and red never mix. **Her picks are screens and the other music is bars**, her call;
+blue lamps landing as magenta) is the one to watch, and here blue and red never mix. **Her picks are screens and the other music is bars**, her call; **a track from Spotify is a bar too** (`music.spotify` in the data, her ask of 2026-12-16, `spot()` in the tool): it says its length, read off Spotify's own embed page, and its note must say that a signed-out listener gets a preview and that it takes a second press, and it says Spotify's player does not pause the room's others, because `data-embed-one` only hears YouTube's players;
 every film says its runtime and a playlist never does (make-club.py's pair); `data-embed-one` on the body. **Every distance links the ESA or NASA page
 it was read on**, and **every line of research names who found it, what kind of study it was and its DOI**, found and read through PubMed, in our words;
 the tool refuses the vocabulary of proof in those lines, and refuses the page without its notes saying it is not therapy and that moving sound can make

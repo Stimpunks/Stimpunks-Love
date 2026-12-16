@@ -1,6 +1,6 @@
 {
  "_what": "Space Time, a room off Helen Edgar's Faery Yurt. Her asks, 2026-12-15: 'Add a new room called space time. Add in best playlists for 8D bilateral music and videos of deep space and galaxies to relax to', then 'some facts and research about space time adhd and 8d bilateral music on the page', and two videos of her own choosing to embed. Written into space-time.html by tools/make-space-time.py.",
- "_checked": "Every video and playlist id was read off YouTube's own search and playlist pages on 2026-12-15 and each video's watch page was asked for its playabilityStatus, playableInEmbed, lengthSeconds, title and channel; each playlist's embed page answered OK with stimpunks.world as the referrer, and the video at the top of each playlist answered OK and embeddable too. Titles and channel names are as YouTube gave them. Nobody watched or listened to every minute, and the room says so. One long Webb film (0_0HJbNzGb8, Arctic Audio) plays and has embedding off, so it was left out. Playlists of 8D remixes of chart songs were left out: they are other people's records reworked by third parties, and the makers here publish their own music.",
+ "_checked": "Every video and playlist id was read off YouTube's own search and playlist pages on 2026-12-15 and each video's watch page was asked for its playabilityStatus, playableInEmbed, lengthSeconds, title and channel; each playlist's embed page answered OK with stimpunks.world as the referrer, and the video at the top of each playlist answered OK and embeddable too. Titles and channel names are as YouTube gave them. Nobody watched or listened to every minute, and the room says so. One long Webb film (0_0HJbNzGb8, Arctic Audio) plays and has embedding off, so it was left out. Playlists of 8D remixes of chart songs were left out: they are other people's records reworked by third parties, and the makers here publish their own music. The Spotify track was read off Spotify’s own embed page on 2026-12-16 (its title, its artist and its length, 269.4 seconds); nobody here has listened to it.",
  "_facts": "Every distance was read on the page it links, 2026-12-15: ESA/Hubble heic0601a (Orion Nebula, 1,500 light-years), ESA/Webb weic2216b (Pillars of Creation, 6,500), ESA/Webb weic2205a (Cosmic Cliffs, roughly 7,600), NASA Science's Messier 31 page (Andromeda, 2.5 million), ESA/Hubble opo0328a (Sombrero, 30 million), ESA/Webb weic2209 (the cluster as it appeared 4.6 billion years ago; light from one galaxy that travelled 13.1 billion years). NASA's Moon facts page gives 384,400 km and its Sun facts page 150 million km and Proxima Centauri at 4.24 light-years; the light times for the Moon and the Sun are those distances divided by the speed of light.",
  "_research": "The papers were found through PubMed on 2026-12-15 and read in their abstracts there (Karuppiah and colleagues in full, in PubMed Central). A search for \"8D audio\" found one paper; a search for 8D, music and ADHD together found none. The physics lines were read on Wikipedia's articles the same day. Every line is in our words, not the papers'.",
  "room": {
@@ -171,6 +171,18 @@
    "says": "Helen has a playlist of her own for this room’s other half, songs about stars and space. It is in her Music Book:",
    "name": "Star Stuff",
    "href": "faery-music-room.html#music-book-star-stuff"
+  },
+  "spotify": {
+   "note": "Signed in to Spotify you hear the whole track; signed out, Spotify plays a short preview. It takes a second press inside Spotify’s own player, and that player does not pause the others in this room, so stop anything else that is playing first.",
+   "tracks": [
+    {
+     "id": "7KutCQbK1op8UzA5lsB3YT",
+     "title": "Heal - Extended Version",
+     "artist": "Thomas James White",
+     "runtime": "4:29",
+     "says": "Helen’s pick, added on 16 December 2026."
+    }
+   ]
   }
  },
  "films": {

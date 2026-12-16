@@ -35437,6 +35437,10 @@ html[data-intensity="max"] .spt-art__star--3 { animation-duration: 8s; animation
 .spt-bar__play button.facade { aspect-ratio: auto; min-height: 64px; align-items: center; background: var(--spt-panel); }
 .spt-bar__play button.facade:hover { background: var(--spt-panel); }
 .spt-bar__opens { margin: 8px 0 0; }
+/* A track on Spotify: its player is Spotify's own strip, 152px tall, so the shell gives up 16:9. Styled from
+   the container, because a pressed facade keeps none of its button's classes. */
+.spt-spot__play .facade { aspect-ratio: auto; }
+.spt-spot__play .facade iframe { position: static; display: block; width: 100%; height: 152px; border-radius: 12px; }
 .spt-facts { margin: 10px 0 18px; padding-left: 22px; }
 .spt-facts li { margin-bottom: 12px; max-width: 70ch; }
 .spt-fact__who { display: block; font-size: 16px; color: var(--spt-ink-2); }
