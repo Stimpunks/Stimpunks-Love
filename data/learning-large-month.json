@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-15T12:34Z",
+ "set": "2026-12-16T12:21Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -273,6 +273,16 @@
    "channel": "AI LABS"
   },
   {
+   "id": "ruE12tnSDI8",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "How To Make Insane 3D Websites With Claude Code (GitHub's #1 Tool)",
+   "published": "2026-12-15T16:10:31Z",
+   "state": "screen",
+   "runs": 806,
+   "channel": "AI LABS"
+  },
+  {
    "id": "JVHkb8PTMvc",
    "source": "matt-wolfe",
    "form": "long",
@@ -340,16 +350,6 @@
    "published": "2026-12-15T00:08:48Z",
    "state": "screen",
    "runs": 1508,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "ETw45WHQ6Z4",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "3D Printing Entire Buildings is So Wild To Me",
-   "published": "2026-11-16T05:35:39Z",
-   "state": "screen",
-   "runs": 66,
    "channel": "Matt Wolfe"
   },
   {
@@ -553,14 +553,14 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "JlHqTyW8rtA",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Why Your Company Doesn't Need the Most Expensive AI Model",
-   "published": "2026-11-15T17:00:21Z",
+   "id": "arDChGn9LJI",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "New AI model made for your PHONE (no WiFi needed!)",
+   "published": "2026-12-15T16:20:02Z",
    "state": "screen",
-   "runs": 1224,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 39,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "1aXBg-qQzgA",
@@ -713,13 +713,13 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "dzsSYHob9a0",
+   "id": "oFqTwZolwws",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "What are they hiding about Alice Huang? #shorts #conspiracy",
-   "published": "2026-11-16T04:00:10Z",
+   "form": "long",
+   "title": "Why The AI Your Company Gave You Feels So Bad.",
+   "published": "2026-12-15T15:00:03Z",
    "state": "screen",
-   "runs": 95,
+   "runs": 1441,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -863,26 +863,6 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "GIz76M47590",
-   "source": "less-bitter",
-   "form": "long",
-   "title": "The ground stop is so much worse than they’re telling you",
-   "published": "2026-11-15T21:25:53Z",
-   "state": "screen",
-   "runs": 433,
-   "channel": "Less Bitter"
-  },
-  {
-   "id": "TWoS5Nmyoc8",
-   "source": "theo",
-   "form": "long",
-   "title": "Stop Searching For the Perfect Model",
-   "published": "2026-11-16T00:09:03Z",
-   "state": "screen",
-   "runs": 1677,
-   "channel": "Theo - t3․gg"
-  },
-  {
    "id": "9KvI-zg4mfo",
    "source": "theo",
    "form": "long",
@@ -983,6 +963,16 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "UJMrCTgJi0I",
+   "source": "theo",
+   "form": "long",
+   "title": "This Might Change Computers Forever",
+   "published": "2026-12-15T13:00:20Z",
+   "state": "screen",
+   "runs": 1509,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "l1PlTcVGqok",
    "source": "theo",
    "form": "short",
@@ -1000,6 +990,16 @@
    "published": "2026-11-24T20:00:10Z",
    "state": "screen",
    "runs": 22,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "F-gYdGez1_M",
+   "source": "theo",
+   "form": "short",
+   "title": "Talking To Models Shouldn't Suck",
+   "published": "2026-12-15T13:00:38Z",
+   "state": "screen",
+   "runs": 27,
    "channel": "Theo - t3․gg"
   },
   {
@@ -1180,6 +1180,16 @@
    "published": "2026-12-14T19:39:32Z",
    "state": "screen",
    "runs": 857,
+   "channel": "Paul J Lipsky"
+  },
+  {
+   "id": "LWGo6K3vrM0",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "ChatGPT Skydive Is Truly Insane (How I’m Using It)",
+   "published": "2026-12-15T19:58:26Z",
+   "state": "screen",
+   "runs": 1032,
    "channel": "Paul J Lipsky"
   },
   {
@@ -1823,6 +1833,16 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
+   "id": "eDxivJuAP6k",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "I Tested ChatGPT's Skydive. What You Need to Know.",
+   "published": "2026-12-15T15:57:46Z",
+   "state": "screen",
+   "runs": 1358,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
    "id": "lJXEzzYaktY",
    "source": "nate-herk",
    "form": "short",
@@ -2343,6 +2363,16 @@
    "channel": "Chase AI"
   },
   {
+   "id": "rhnN-UX8SOc",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "Claude Just Gave Everyone Their Own Jarvis (Master It In 7 Minutes)",
+   "published": "2026-12-16T01:31:35Z",
+   "state": "screen",
+   "runs": 441,
+   "channel": "Chase AI"
+  },
+  {
    "id": "BWxWumlw9mI",
    "source": "chase-ai",
    "form": "short",
@@ -2590,6 +2620,16 @@
    "published": "2026-12-14T18:30:27Z",
    "state": "screen",
    "runs": 4216,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "7H-_TUMqiQA",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "ChatGPT's Skydive Just Changed How I'll Use My Computer",
+   "published": "2026-12-16T01:00:13Z",
+   "state": "screen",
+   "runs": 1080,
    "channel": "Greg Isenberg"
   },
   {
@@ -2933,6 +2973,26 @@
    "channel": "Two Minute Papers"
   },
   {
+   "id": "OvlxQGTuwow",
+   "source": "two-minute-papers",
+   "form": "long",
+   "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
+   "published": "2026-12-15T12:39:27Z",
+   "state": "screen",
+   "runs": 373,
+   "channel": "Two Minute Papers"
+  },
+  {
+   "id": "WsdgTvE8N4A",
+   "source": "two-minute-papers",
+   "form": "long",
+   "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+   "published": "2026-12-16T10:26:22Z",
+   "state": "screen",
+   "runs": 453,
+   "channel": "Two Minute Papers"
+  },
+  {
    "id": "Qf0EzOEall8",
    "source": "robonuggets",
    "form": "long",
@@ -3020,6 +3080,16 @@
    "published": "2026-12-14T23:28:35Z",
    "state": "screen",
    "runs": 652,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "r__vQFNsJz4",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "10 GPT-Astra Projects You Need to See to Believe (with prompts)",
+   "published": "2026-12-16T06:48:41Z",
+   "state": "screen",
+   "runs": 735,
    "channel": "Jay E | RoboNuggets"
   },
   {
@@ -3208,13 +3278,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3222,13 +3292,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3236,13 +3306,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3250,13 +3320,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3264,13 +3334,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3278,13 +3348,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3292,13 +3362,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3306,13 +3376,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3320,13 +3390,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3334,13 +3404,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3348,13 +3418,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3362,13 +3432,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3376,13 +3446,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   },
@@ -3390,13 +3460,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-15T12:34:32Z"
+     "2026-12-16T12:21:31Z"
     ]
    ]
   }
