@@ -17,7 +17,10 @@
    yurt's light very small below. A dotted gold way runs up the middle.
 
    EACH LAYER IS ONE OF THE BOOK'S SIX STORIES, in the book's own order, named
-   on a small sign: its title and what kind of writing it is. The names are
+   on a small sign: its title and what kind of writing it is. Beside each sign
+   stands a small model of a thing out of that story, the same six the page
+   draws (a ship, six music stands, a power station, a gate standing open, the
+   orison, an observatory), each with one gold light. The names are
    written here by tools/make-cloud-atlas.py out of the room's own data, never
    by hand. NO LINE OF THE NOVEL IS ANYWHERE IN THIS ROOM, and nobody from it
    is drawn: it is David Mitchell's and in copyright.
@@ -180,6 +183,70 @@
       var cloudsShade = kit.flat(mergedPos(farShade), ID, '--cla-under'); cloudsShade.material.side = T.DoubleSide;
       var cloudsWhite = kit.flat(mergedPos(farWhite), ID, '--cla-cloud'); cloudsWhite.material.side = T.DoubleSide;
 
+      // EACH LAYER'S OWN WORLD, as a small model beside its sign: a thing out
+      // of its story and never a person, in the room's own inks, standing on
+      // a puff of cloud. The same six things the page draws beside each story:
+      // a ship, six music stands, a power station on a shore, a gate standing
+      // open, the orison, and an observatory on a mountain top. Each has one
+      // gold light, as the page's drawings have.
+      function model(n, x, z, yaw) {
+        var Y = 0.22, mm = at(x, Y, z, yaw), k;
+        puffs(x, Y, z, 0.85, 5, 90 + n, 0.5);
+        cyl(0.62, 0.55, 0.06, at(x, Y - 0.03, z), '--cla-cloud', false, 24);
+        function dot(dx, dy, dz, r) { kit.flat(new T.SphereGeometry(r || 0.03, 10, 8), M(mm, at(dx, dy, dz)), '--cla-sun'); }
+        if (n === 0) {
+          box(0.84, 0.13, 0.24, M(mm, at(0, 0.12, 0)), '--cla-rock', false);
+          box(0.2, 0.09, 0.2, M(mm, at(0.48, 0.14, 0, 0, 0, 0.5)), '--cla-rock', false);
+          [[-0.2, 0.78], [0.14, 0.9]].forEach(function (m2) {
+            cyl(0.012, 0.014, m2[1], M(mm, at(m2[0], 0.18 + m2[1] / 2, 0)), '--cla-rule', false, 6);
+            box(0.02, m2[1] * 0.36, 0.34, M(mm, at(m2[0] + 0.03, 0.18 + m2[1] * 0.72, 0)), '--cla-cloud', false);
+            box(0.02, m2[1] * 0.3, 0.4, M(mm, at(m2[0] + 0.03, 0.18 + m2[1] * 0.34, 0)), '--cla-cloud', false);
+          });
+          dot(0.14, 1.12, 0);
+        } else if (n === 1) {
+          for (k = 0; k < 6; k++) {
+            var sa = -0.75 + k * 0.3, sx = Math.sin(sa) * 0.5, sz = -Math.cos(sa) * 0.26 + 0.1;
+            cyl(0.01, 0.012, 0.62, M(mm, at(sx, 0.31, sz)), '--cla-rule', false, 5);
+            box(0.2, 0.15, 0.012, M(mm, at(sx, 0.68, sz, -sa, -0.45)), '--cla-cloud', false);
+            box(0.16, 0.008, 0.014, M(mm, at(sx, 0.69, sz + 0.004, -sa, -0.45)), '--cla-rule', false);
+          }
+          dot(0, 0.92, -0.1, 0.035);
+        } else if (n === 2) {
+          box(0.95, 0.08, 0.5, M(mm, at(0, 0.04, 0)), '--cla-under', false);
+          [-0.24, 0.1].forEach(function (dx) {
+            cyl(0.15, 0.15, 0.16, M(mm, at(dx, 0.16, 0)), '--cla-cloud', false, 18);
+            kit.piece(ball(0.15, 1, 1, 1, 16), M(mm, at(dx, 0.24, 0)), '--cla-cloud', false);
+          });
+          cyl(0.012, 0.02, 0.62, M(mm, at(0.38, 0.39, 0.06)), '--cla-rule', false, 5);
+          box(0.2, 0.012, 0.012, M(mm, at(0.38, 0.6, 0.06)), '--cla-rule', false);
+          box(0.14, 0.012, 0.012, M(mm, at(0.38, 0.5, 0.06)), '--cla-rule', false);
+          dot(0.38, 0.72, 0.06);
+        } else if (n === 3) {
+          [-0.42, 0.42].forEach(function (dx) { box(0.07, 0.86, 0.07, M(mm, at(dx, 0.43, 0)), '--cla-rule', false); });
+          var gm = M(mm, at(-0.42, 0, 0, 1.05));
+          [0.14, 0.4, 0.66].forEach(function (gy) { box(0.74, 0.03, 0.02, M(gm, at(0.4, gy, 0)), '--cla-pale-2', false); });
+          for (k = 0; k < 5; k++) box(0.02, 0.56, 0.02, M(gm, at(0.1 + k * 0.16, 0.4, 0)), '--cla-pale-2', false);
+          box(0.34, 0.1, 0.17, M(mm, at(0.1, 0.1, 0.42, 0.5)), '--cla-under', false);
+          box(0.17, 0.09, 0.15, M(mm, at(0.08, 0.19, 0.41, 0.5)), '--cla-cloud', false);
+          dot(0.27, 0.11, 0.5, 0.022);
+        } else if (n === 4) {
+          cyl(0.15, 0.2, 0.5, M(mm, at(0, 0.25, 0)), '--cla-rock', false, 16);
+          kit.piece(ball(0.12, 1, 1.42, 1, 18), M(mm, at(0, 0.7, 0)), '--cla-pale', false);
+          kit.flat(new T.TorusGeometry(0.28, 0.008, 6, 44), M(mm, at(0, 0.7, 0, 0, E * 0.86)), '--cla-sun');
+          kit.flat(new T.TorusGeometry(0.4, 0.006, 6, 52), M(mm, at(0, 0.7, 0, 0.4, E * 1.12)), '--cla-sun');
+          var halo = kit.flat(new T.SphereGeometry(0.34, 16, 12), M(mm, at(0, 0.7, 0)), '--cla-sun');
+          halo.material.transparent = true; halo.material.opacity = 0.1; halo.material.depthWrite = false;
+          var egg = new T.PointLight(kit.col('--cla-sun'), 3, 4.5, 1.5);
+          egg.position.set(x, Y + 0.9, z); kit.scene.add(egg);
+        } else {
+          cyl(0.34, 0.62, 0.3, M(mm, at(0, 0.15, 0)), '--cla-rock', false, 9);
+          cyl(0.22, 0.24, 0.22, M(mm, at(0, 0.41, 0)), '--cla-cloud', false, 20);
+          kit.piece(ball(0.22, 1, 1, 1, 18), M(mm, at(0, 0.52, 0)), '--cla-cloud', false);
+          box(0.07, 0.2, 0.3, M(mm, at(0, 0.64, 0.06, 0, -0.5)), '--cla-sky-2', false);
+          dot(0.34, 1.05, -0.1, 0.03);
+        }
+      }
+
       // ── THE SIX LAYERS YOU WALK, AND THE GOLD WAY UP THE MIDDLE ─────────
       var DECKS = [];
       for (s = 0; s < 6; s++) DECKS.push({ x: s % 2 ? 0.9 : -0.9, z: 9 - s * 4 });
@@ -194,6 +261,7 @@
         kit.flat(new T.CircleGeometry(0.07, 18), M(at(px, 1.52, pz, yaw), at(0, 0, 0.03)), '--cla-sun');
         var L = LAYERS[n] || ['', ''];
         sign(at(px, 1.14, pz, yaw, -0.12), [L[0], L[1]], 1.45);
+        model(n, d.x + side * 2.25, d.z + 0.95, -side * 0.6);
       });
       // The summit: a snowy shoulder of the mountain, the rock under it going
       // down into the cloud, and the peak rising behind.

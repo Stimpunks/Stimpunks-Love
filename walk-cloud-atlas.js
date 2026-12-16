@@ -217,6 +217,10 @@
       decor.push(kit.item(peak(2800, sh + 1500), { x: 0, z: END + 240, w: 2800, h: sh + 1500 }));
       decor.push(kit.item(wayBack(520, 760), { x: 0, z: -320, w: 520, h: 760, turn: Math.PI }));
 
+      // Her page: asked for first, because the small drawings and the boards
+      // are lifted off it.
+      var page = kit.screen(kit.page, 'Helen’s Cloud Atlas’s own page, on the summit under the peak');
+
       // Each layer's sign, on the side away from the boards, and small clouds
       // to sink into on the first layer and the last.
       DECKS.forEach(function (d, n) {
@@ -227,8 +231,7 @@
         decor.push(kit.item(seat(360, 190, r), { x: b[0], z: b[1], w: 360, h: 190, turn: b[2] }));
       });
 
-      // Her page, and the four boards lifted off it.
-      var page = kit.screen(kit.page, 'Helen’s Cloud Atlas’s own page, on the summit under the peak');
+      // The four boards lifted off her page.
       var BW = 780;
       var board = function (sel, x, z, turn) {
         return kit.lift(page, sel, { x: x, y: 110, z: z, w: BW, turn: turn, cls: 'cla-walk-board' });

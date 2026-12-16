@@ -1,11 +1,11 @@
 {
  "_what": "Cloud Atlas, a room off Helen Edgar's Faery Yurt on the way up to David Gray-Hammond's mountain cabin. Helen's ask, 2026-12-16: 'create a room about David Mitchells Cloud Atlas linked from helen's yurt to David's mountain cabin in the sky'. Written into cloud-atlas.html by tools/make-cloud-atlas.py.",
- "_checked": "2026-12-16. The novel's facts (its six parts' titles as Wikipedia gives them, when and where each is set, who reads whom, its awards, where its title comes from) were read on Wikipedia's article on the novel that day; the film's and the music's on Wikipedia's articles on the film and its soundtrack; the International Cloud Atlas's on its article. NO LINE OF THE NOVEL IS IN THIS FILE: it is in copyright and nothing here could check one. Every film and piece of music was asked of YouTube's watch page that day (status OK, playable in a frame, its length in seconds). Every picture's licence, maker and date were read off its Commons record; each was looked at whole: no people in any. Shelley's and Donne's lines were found word for word in their Project Gutenberg texts.",
+ "_checked": "2026-12-16. The novel's facts (its six parts' titles as Wikipedia gives them, when and where each is set, who reads whom, its awards, where its title comes from) were read on Wikipedia's article on the novel that day; the film's and the music's on Wikipedia's articles on the film and its soundtrack; the International Cloud Atlas's on its article. NO LINE OF THE NOVEL IS IN THIS FILE: it is in copyright and nothing here could check one. Every film and piece of music was asked of YouTube's watch page that day (status OK, playable in a frame, its length in seconds). Every picture's licence, maker and date were read off its Commons record; each was looked at whole: no people in any. Shelley's and Donne's lines were found word for word in their Project Gutenberg texts. On 2026-12-16, for Helen's ask to make the room more real and closer to the book: what each story hands on and how it closes were read in the plot summary of Wikipedia's article on the novel, Mitchell's Russian doll in its article on the film, and seven more photographs' licences, makers and dates off their Commons records; each was looked at whole, and one of the San Onofre plant with people on a beach was left out for another by the same photographer with nobody in it.",
  "room": {
   "eyebrow": "off the Faery Yurt · on the way up to David’s cabin",
   "note": "nothing plays until you press",
   "back": "back down to the yurt and its map",
-  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side and its stars twinkle. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
   "credits": "This room is Helen Edgar’s, asked for on 16 December 2026, on the way from her yurt up to David Gray-Hammond’s cabin. Cloud Atlas is David Mitchell’s novel, first published in 2004, and it is his: no line of it is printed here, and every sentence about it is ours. Stimpunks is not connected with David Mitchell, his publishers or the makers of the film. The drawing, the pictures, the quotations, the films and the music were chosen for Helen by Claude and checked that day; they are hers to swap.",
   "favourite": "This is David Gray-Hammond’s favourite novel, Helen says, which is why the climb through it comes out at his cabin."
  },
@@ -30,7 +30,7 @@
     "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
    },
    {
-    "says": "David Mitchell has said that all but one of its main people are one soul in different bodies, known by a birthmark, and that he means this as a sign of how alike people are. The small gold mark beside each layer below is ours, for that; we have not drawn the book’s.",
+    "says": "David Mitchell has said that all but one of its main people are one soul in different bodies, known by a birthmark, and that he means this as a sign of how alike people are. The one gold light in each story’s small drawing below is ours, for that; we have not drawn the book’s mark.",
     "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
    },
    {
@@ -40,47 +40,81 @@
   ]
  },
  "layers": {
-  "intro": "Going up, you pass them in this order. Coming back down you would meet them the other way round, which is how the book ends: the newest story closes first and the oldest last.",
-  "fine": "The titles are as Wikipedia’s article on the novel gives them, and so are the times and places. What each layer is made of is said in our words, not the book’s.",
+  "intro": "Going up, you pass them in this order. Each has a small drawing of its world, a photograph of the real place it is set in, and what it hands on to the story above it.",
+  "fine": "The titles are as Wikipedia’s article on the novel gives them, and so are the times, the places and what happens. All of it is said in our words, not the book’s. The small drawings are ours.",
   "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)",
   "list": [
    {
     "title": "The Pacific Journal of Adam Ewing",
     "when": "the middle of the nineteenth century · the Chatham Islands and a ship on the Pacific",
     "form": "a journal",
-    "says": "An American lawyer keeps a journal while his ship is mended and then crosses the ocean. He sees an enslaved Moriori man flogged, and later finds the same man hidden in his cabin, asking for help."
+    "says": "An American lawyer keeps a journal while his ship is mended and then crosses the ocean. He sees an enslaved Moriori man flogged, and later finds the same man hidden in his cabin, asking for help.",
+    "emblem": "ship",
+    "place": "chatham",
+    "place_says": "Waitangi Bay in the Chatham Islands, the real islands where the first story begins.",
+    "hands": "Half of the journal turns up, a lifetime later, among an old composer’s books.",
+    "closes": "His ship puts in at the island of Raiatea, and he falls more ill. The doctor who has been treating him is poisoning him for his belongings. Autua, the man he hid, saves his life, and he resolves to join the fight against slavery.",
+    "closes_place": "raiatea",
+    "closes_place_says": "Raiatea from orbit, sharing the larger lagoon with its neighbour Tahaa; the small island is Bora Bora."
    },
    {
     "title": "Letters from Zedelghem",
     "when": "1931 · near Bruges, in Belgium",
     "form": "letters",
-    "says": "A young English musician with no money writes to the man he loves, from the house of an old composer he is working for. He begins a piece of his own, for six instruments that overlap, and he finds the first half of an old journal from the Pacific."
+    "says": "A young English musician with no money writes to the man he loves, from the house of an old composer he is working for. He begins a piece of his own, for six instruments that overlap, and he finds the first half of an old journal from the Pacific.",
+    "emblem": "sextet",
+    "place": "loppem",
+    "place_says": "A château at Loppem in Zedelgem, near Bruges. The book spells the place Zedelghem, and the composer’s house in it is the book’s own.",
+    "hands": "The letters are kept for more than forty years by the man they were written to.",
+    "closes_warn": "it ends in a suicide",
+    "closes": "The old composer starts passing the young man’s music off as his own and threatens him if he objects. He leaves, finishes the Cloud Atlas Sextet alone in a hotel room, and takes his own life. His last letter goes to the man he loves, with the Sextet and the journal."
    },
    {
     "title": "Half-Lives: The First Luisa Rey Mystery",
     "when": "1975 · California",
     "form": "a thriller",
-    "says": "A journalist meets an old scientist in a stuck lift and learns that a nuclear power station is not safe, and that people will kill to keep that quiet. The scientist is the man the letters were written to, and she reads them."
+    "says": "A journalist meets an old scientist in a stuck lift and learns that a nuclear power station is not safe, and that people will kill to keep that quiet. The scientist is the man the letters were written to, and she reads them.",
+    "emblem": "plant",
+    "place": "san-onofre",
+    "place_says": "The San Onofre nuclear power station on the coast of California, now retired, seen from the sea. The plant in the book has another name and is the book’s own; this is a real one on the same coast.",
+    "hands": "Her story is written down as a mystery, and it reaches a publisher, who reads the first half.",
+    "closes": "She gets out of the sinking car, loses the report and finds another copy aboard the scientist’s yacht. The people who ran the plant are exposed, and the scientist’s niece sends her the last of the letters."
    },
    {
     "title": "The Ghastly Ordeal of Timothy Cavendish",
     "when": "the early twenty-first century · London, and a nursing home",
     "form": "a comic memoir",
-    "says": "A publisher on the run is tricked by his own brother into a nursing home that will not let him leave, and plots an escape with the other residents. He has with him a manuscript about a journalist called Luisa Rey."
+    "says": "A publisher on the run is tricked by his own brother into a nursing home that will not let him leave, and plots an escape with the other residents. He has with him a manuscript about a journalist called Luisa Rey.",
+    "emblem": "gate",
+    "hands": "His ordeal is made into a film.",
+    "closes": "He and three other residents get away in a car that is not theirs, and a pub full of drinkers sees off the staff who come after them. Home again, he reads the rest of the mystery and means to publish it."
    },
    {
     "title": "An Orison of Sonmi-451",
     "when": "the twenty-second century · Nea So Copros, a Korean state run by corporations",
     "form": "a recorded testimony",
-    "says": "A clone grown to wait on tables, one of many made as cheap labour, tells an archivist how she came to know herself and what it cost. Her words are kept on a recording device called an orison, and along the way she watches a film of Timothy Cavendish’s ordeal."
+    "says": "A clone grown to wait on tables, one of many made as cheap labour, tells an archivist how she came to know herself and what it cost. Her words are kept on a recording device called an orison, and along the way she watches a film of Timothy Cavendish’s ordeal.",
+    "emblem": "orison",
+    "place": "seoul",
+    "place_says": "Seoul at night from Namsan mountain, in 2019. The fifth story is set in a Korea of the twenty-second century that the book calls Nea So Copros.",
+    "hands": "Far in the future her account is held sacred, and the device it was recorded on is still about.",
+    "closes": "She learns that clones who finish their years of service are killed, not set free. She writes declarations calling for their freedom and is arrested. She tells the archivist she thinks her whole escape was staged to make people afraid of her kind, and her last wish is to finish watching the film."
    },
    {
     "title": "Sloosha’s Crossin’ an’ Evrythin’ After",
     "when": "a far future · the Big Island of Hawaii, after a collapse",
     "form": "a story told aloud",
-    "says": "The top of the climb and the middle of the book, and it has a climb of its own in it: a young man of the Valley Folk, who hold Sonmi’s account sacred, is asked to guide a visitor up a mountain to the ruined observatories at its top. It is the one story told without a break."
+    "says": "The top of the climb and the middle of the book, and it has a climb of its own in it: a young man of the Valley Folk, who hold Sonmi’s account sacred, is asked to guide a visitor up a mountain to the ruined observatories at its top. It is the one story told without a break.",
+    "emblem": "observatory",
+    "place": "mauna-kea",
+    "place_says": "Telescopes near the summit of Mauna Kea on the Big Island of Hawaii. In the last story a young man guides a visitor up this mountain to what is left of them.",
+    "place2": "waipio",
+    "place2_says": "Waipio Valley on the Big Island. The story’s people are called the Valley Folk; the book does not say this is their valley, and neither do we.",
+    "hands": "At the ruined observatories the visitor shows him what the orison holds, and who Sonmi was. Years later his son has it still."
    }
-  ]
+  ],
+  "down_intro": "After the sixth story the book turns round and comes back down, finishing each of the others in turn, newest first and oldest last. How each one closes is folded away under its story, because it gives the ending away.",
+  "handed": "Handed on"
  },
  "ours": {
   "intro": "This part is ours: a reading from where we stand, as a Disabled people’s organisation, and nobody else’s claim about the book.",
@@ -320,6 +354,109 @@
    "commons": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_from_Les_Arcs_1950.jpg",
    "real": "A photograph of Mont Blanc taken from Les Arcs 1950, France, on 6 January 2017, with its camera record on Commons.",
    "big": true
+  },
+  "chatham": {
+   "file": "cloud-atlas/chatham.jpg",
+   "kind": "photograph",
+   "by": "Kristina D.C. Hoeppner",
+   "date": "2023",
+   "shows": "A wide, empty beach of pale wet sand at low tide under a soft grey and blue sky, with a low green headland along the far side of the bay.",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Waitangi_Bay_Beach_(52784875791).jpg",
+   "real": "A photograph taken at Waitangi Bay in the Chatham Islands on 24 February 2023 and published by its photographer on Flickr, with its camera record on Commons."
+  },
+  "raiatea": {
+   "file": "cloud-atlas/raiatea.jpg",
+   "kind": "photograph",
+   "by": "NASA",
+   "date": "2013",
+   "shows": "Deep blue sea from high above, with two green islands joined inside one ring of pale turquoise reef, a smaller island in its own ring below them, and small white clouds scattered over the water.",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:ISS-37_Bora_Bora,_Tahaa_and_Raiatea_in_French_Polynesia.jpg",
+   "real": "A photograph of Bora Bora, Tahaa and Raiatea in French Polynesia taken from the International Space Station on 28 October 2013, released by NASA."
+  },
+  "loppem": {
+   "file": "cloud-atlas/loppem.jpg",
+   "kind": "photograph",
+   "by": "Dietmar Rabich",
+   "date": "2018",
+   "shows": "A tall château of red brick with stepped gables, dark slate roofs and a small tower, standing among trees at the edge of a still green pond that holds its reflection, with reeds in the foreground.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Zedelgem_(B),_Schloss_Loppem_--_2018_--_8536.jpg",
+   "real": "A photograph of the château at Loppem in Zedelgem, Belgium, taken on 8 August 2018, with its camera record on Commons."
+  },
+  "san-onofre": {
+   "file": "cloud-atlas/san-onofre.jpg",
+   "kind": "photograph",
+   "by": "Don Ramey Logan",
+   "date": "2020",
+   "shows": "Blue sea in the foreground and, on a low cliff at the shore, a power station with two pale round domes among pipes and gantries, with dry brown hills and pylons behind it under a clear sky.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:San_Onofre_power_station_by_Don_Ramey_Logan.jpg",
+   "real": "A photograph of the retired San Onofre power station in California, taken from the sea on 15 April 2020 by the person who uploaded it."
+  },
+  "seoul": {
+   "file": "cloud-atlas/seoul.jpg",
+   "kind": "photograph",
+   "by": "Matt Kieffer",
+   "date": "2019",
+   "shows": "A city at night seen from a hillside through bare spring branches: thousands of small lights and lit windows filling a wide valley under a dark sky.",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Seoul_city_skyline_at_night_from_Namsan_Mountain_(49174548523).jpg",
+   "real": "A photograph of Seoul taken from Namsan mountain on the evening of 12 April 2019 and published by its photographer on Flickr, with its camera record on Commons."
+  },
+  "mauna-kea": {
+   "file": "cloud-atlas/mauna-kea.jpg",
+   "kind": "photograph",
+   "by": "Generic1139",
+   "date": "2012",
+   "shows": "Four white and silver observatory domes standing along a bare brown ridge streaked with snow, under a deep blue sky.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Mauna_Kea_Eastern_Telescopes.jpg",
+   "real": "A photograph of telescopes near the summit of Mauna Kea, Hawaii, taken on 10 January 2012 by the person who uploaded it, with its camera record on Commons."
+  },
+  "waipio": {
+   "file": "cloud-atlas/waipio.jpg",
+   "kind": "photograph",
+   "by": "navin75",
+   "date": "2012",
+   "shows": "A deep green valley with steep forested sides going back into low cloud, and one wide spreading tree standing in a meadow on the valley floor.",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:WaipioValley.jpg",
+   "real": "A photograph of Waipio Valley on the Big Island of Hawaii taken on 14 January 2012 and published by its photographer on Flickr."
   }
- }
+ },
+ "shape": {
+  "intro": "The book is built like the climb. Here is how, with where each thing was read.",
+  "facts": [
+   {
+    "says": "David Mitchell has called its shape a Russian doll: each story sits inside the next.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(film)"
+   },
+   {
+    "says": "He took the idea of broken-off stories from Italo Calvino’s novel If on a winter’s night a traveler, and added a mirror in the middle so that each story could be finished on the way back.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "The old composer and the young musician were suggested by the English composer Frederick Delius and Eric Fenby, who wrote his music down for him.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "The last story owes something to Russell Hoban’s novel Riddley Walker, Mitchell has said.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "The Cloud Atlas Sextet is written for six different instruments, soloists whose parts overlap. The book is six overlapping voices too.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   }
+  ],
+  "caption": "The book’s shape: up through six stories and back down through five."
+ },
+ "holds": "Before you read on: the book holds hard things. A man is enslaved and flogged, people are grown to be used and then killed, an old man is shut away against his will, and one story ends in a suicide. This room says so plainly and shows none of it."
 }

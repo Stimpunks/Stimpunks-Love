@@ -28,6 +28,13 @@ WHAT IT HOLDS, each a refusal:
     and at the summit.
   * EVERY FILM AND PIECE OF MUSIC SAYS HOW LONG IT RUNS BEFORE THE PRESS, and
     every id is YouTube's shape.
+  * EVERY STORY HAS ITS OWN SMALL DRAWING, WHAT IT HANDS ON, AND HOW IT CLOSES
+    FOLDED AWAY (Helen's ask, 2026-12-16: "more real and magical and more
+    inline with their original texts"): the closings give endings away, so
+    each is a <details> that says so, and the one that ends in a suicide
+    says that before it is opened. The sixth story has none, because the
+    book tells it whole. The room says plainly, before the stories, what
+    hard things the book holds.
   * THE DRAWING'S CLOUDS DRIFT ONLY AT MAX GLITTER, and the page has no script
     of its own: it keeps nothing and sends nothing.
   * ONLY ONE PLAYER PLAYS AT A TIME (data-embed-one on the body).
@@ -109,6 +116,9 @@ def art():
            f'<rect class="cla-art__sky" width="{W}" height="{H}"/>']
     for _ in range(90):
         out.append(f'<circle class="cla-art__star" cx="{r.uniform(0, W):.0f}" cy="{r.uniform(6, 250):.0f}" r="{r.uniform(.7, 2):.1f}" opacity="{r.uniform(.35, .9):.2f}"/>')
+    for i in range(9):
+        x, y, sz = r.uniform(40, W - 40), r.uniform(14, 200), r.uniform(5, 9)
+        out.append(f'<path class="cla-art__twinkle cla-art__twinkle--{i % 3}" d="M{x:.0f} {y - sz:.0f} L{x + sz * .22:.1f} {y - sz * .22:.1f} L{x + sz:.0f} {y:.0f} L{x + sz * .22:.1f} {y + sz * .22:.1f} L{x:.0f} {y + sz:.0f} L{x - sz * .22:.1f} {y + sz * .22:.1f} L{x - sz:.0f} {y:.0f} L{x - sz * .22:.1f} {y - sz * .22:.1f} Z"/>')
     # the low sun, behind the far hills
     out.append('<circle class="cla-art__glow" cx="250" cy="372" r="120" opacity=".07"/><circle class="cla-art__glow" cx="250" cy="372" r="74" opacity=".12"/><circle class="cla-art__glow" cx="250" cy="372" r="38"/>')
     out.append('<path class="cla-art__far" d="M0 372 V338 Q70 316 150 342 T330 336 T520 350 T700 334 T860 348 V372 Z"/>')
@@ -132,9 +142,50 @@ def art():
     return "".join(out)
 
 
-def mark():
-    return ('<svg class="cla-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">'
-            '<circle cx="12" cy="20" r="6.5"/><path d="M19 15 Q25 9 31 6 M21 20 Q27 17 32 16"/></svg>')
+# Each story's small drawing: a thing from its world, never a person. Lines in
+# the pale ink, one gold light in each. Keyed by the name the data gives.
+EMBLEMS = {
+    "ship": ("a sailing ship on the sea",
+             '<path class="cla-emb__line" d="M14 50 H82 L74 62 H22 Z"/><path class="cla-emb__line" d="M36 50 V12 M60 50 V18"/>'
+             '<path class="cla-emb__fill" d="M38 14 Q54 22 38 34 Z M38 36 Q52 40 38 48 Z M62 20 Q76 28 62 38 Z"/>'
+             '<path class="cla-emb__line" d="M6 68 Q16 62 26 68 T46 68 T66 68 T90 68"/><circle class="cla-emb__sun" cx="80" cy="14" r="4"/>'),
+    "sextet": ("six lines of music crossing over each other",
+               '<path class="cla-emb__line" d="M8 20 Q30 6 48 22 T88 18 M8 30 Q28 44 48 30 T88 34 M8 40 Q30 26 48 42 T88 38 M8 50 Q28 64 48 50 T88 54 M8 58 Q30 46 48 60 T88 58 M8 14 Q28 28 48 14 T88 26"/>'
+               '<circle class="cla-emb__sun" cx="48" cy="22" r="4"/><circle class="cla-emb__fill" cx="26" cy="38" r="3"/><circle class="cla-emb__fill" cx="68" cy="46" r="3"/>'),
+    "plant": ("a power station with two domes on a shore",
+              '<path class="cla-emb__line" d="M6 56 H90"/><path class="cla-emb__line" d="M22 56 V40 A12 12 0 0 1 46 40 V56 M50 56 V40 A12 12 0 0 1 74 40 V56"/>'
+              '<path class="cla-emb__line" d="M82 56 V24 M76 30 H88 M78 38 H86"/><path class="cla-emb__line" d="M6 66 Q16 60 26 66 T46 66 T66 66 T90 66"/><circle class="cla-emb__sun" cx="34" cy="24" r="4"/>'),
+    "gate": ("a gate standing open and the road going out through it",
+             '<path class="cla-emb__line" d="M14 64 V20 M70 64 V20"/><path class="cla-emb__line" d="M14 26 L44 18 V58 L14 64 M24 23 V62 M34 21 V60"/>'
+             '<path class="cla-emb__line" d="M52 66 Q60 50 86 44 M40 66 Q52 44 86 34"/><circle class="cla-emb__sun" cx="84" cy="16" r="4"/>'),
+    "orison": ("a small egg-shaped device with rings of light round it",
+               '<ellipse class="cla-emb__fill" cx="48" cy="42" rx="12" ry="17"/><ellipse class="cla-emb__line" cx="48" cy="42" rx="26" ry="9"/>'
+               '<ellipse class="cla-emb__line" cx="48" cy="42" rx="38" ry="14"/><path class="cla-emb__line" d="M30 66 H66"/><circle class="cla-emb__sun" cx="48" cy="14" r="4"/>'),
+    "observatory": ("an observatory dome on a mountain top",
+                    '<path class="cla-emb__line" d="M4 68 L34 44 H62 L92 68"/><path class="cla-emb__line" d="M36 44 V34 A12 12 0 0 1 60 34 V44"/>'
+                    '<path class="cla-emb__fill" d="M46 23 H51 V36 H46 Z"/><circle class="cla-emb__sun" cx="74" cy="14" r="4"/><circle class="cla-emb__fill" cx="20" cy="20" r="2"/><circle class="cla-emb__fill" cx="56" cy="10" r="1.6"/>'),
+}
+
+
+def emblem(key, n):
+    words, art_ = EMBLEMS[key]
+    return (f'<span class="cla-emb cla-emb--{n + 1}"><svg viewBox="0 0 96 76" role="img" aria-label="A small drawing: {words}.">{art_}</svg></span>')
+
+
+def shape_art():
+    """The book's shape: eleven small clouds going up to a peak and down again,
+    numbered by which story each is, so the same story is at the same height on
+    both sides."""
+    out = ['<svg class="cla-shape" viewBox="0 0 660 230" role="img" aria-label="A drawing of the book’s shape: eleven small clouds in an arch, numbered one to six going up on the left and five back to one coming down on the right, each story at the same height on both sides.">',
+           '<rect class="cla-shape__sky" width="660" height="230" rx="18"/>']
+    for i in range(11):
+        n = i + 1 if i < 6 else 11 - i
+        x, y = 40 + i * 58, 200 - (n - 1) * 32
+        cls = "cla-shape__top" if n == 6 else "cla-shape__c"
+        out.append(f'<ellipse class="cla-shape__u" cx="{x}" cy="{y + 6}" rx="27" ry="13"/><ellipse class="{cls}" cx="{x}" cy="{y}" rx="26" ry="13"/>'
+                   f'<text class="cla-shape__n" x="{x}" y="{y + 6}" text-anchor="middle">{n}</text>')
+    out.append("</svg>")
+    return "".join(out)
 
 
 def summit_art():
@@ -200,13 +251,41 @@ def body():
     if [x.get("title") for x in L["list"]] != ORDER:
         room.refuse("the six stories are not in the book's own order, by the titles Wikipedia gives them.")
     layers = []
-    for x in L["list"]:
-        for k in ("title", "when", "form", "says"):
+    if not {"intro", "facts", "caption"} <= set(DATA.get("shape", {})):
+        room.refuse("the room has lost how the book is built (shape).")
+    if not all(w in DATA.get("holds", "") for w in ("enslaved", "suicide")):
+        room.refuse("the room no longer says plainly, before the stories, what hard things the book holds.")
+    room.words("the room", [DATA["holds"], L["down_intro"], DATA["shape"]["intro"], DATA["shape"]["caption"]])
+    used = set()
+    for n, x in enumerate(L["list"]):
+        for k in ("title", "when", "form", "says", "emblem", "hands"):
             if not x.get(k):
                 room.refuse(f"{x.get('title')}: a layer with no {k}.")
-        room.words(x["title"], [x["says"], x["when"], x["form"]])
-        layers.append(f'<li class="cla-layer">{mark()}<h3 class="cla-layer__title">{esc(x["title"])}</h3>'
-                      f'<p class="cla-layer__when">{esc(x["form"])} · {esc(x["when"])}</p><p class="cla-layer__says">{esc(x["says"])}</p></li>')
+        if x.get("emblem") not in EMBLEMS or x["emblem"] in used:
+            room.refuse(f"{x.get('title')}: its small drawing {x.get('emblem')!r} is not one this tool draws, or another story has it.")
+            continue
+        used.add(x["emblem"])
+        room.words(x["title"], [x["says"], x["when"], x["form"], x["hands"], x.get("closes", ""), x.get("place_says", ""), x.get("place2_says", ""), x.get("closes_place_says", "")])
+        if n < 5 and not x.get("closes"):
+            room.refuse(f"{x['title']}: it does not say how it closes. Only the sixth story is told without a break.")
+        if n == 5 and x.get("closes"):
+            room.refuse("the sixth story is told whole in the book; it has no second half to fold away.")
+        place = ""
+        if x.get("place"):
+            place += f'<div class="cla-layer__place">{room.picture(x["place"])}<p class="cla-layer__real">{esc(x["place_says"])}</p></div>'
+        if x.get("place2"):
+            place += f'<div class="cla-layer__place">{room.picture(x["place2"])}<p class="cla-layer__real">{esc(x["place2_says"])}</p></div>'
+        closes = ""
+        if x.get("closes"):
+            warn = f', and {esc(x["closes_warn"])}' if x.get("closes_warn") else ""
+            more = ""
+            if x.get("closes_place"):
+                more = f'<div class="cla-layer__place">{room.picture(x["closes_place"])}<p class="cla-layer__real">{esc(x["closes_place_says"])}</p></div>'
+            closes = (f'<details class="cla-closes"><summary>How it closes, on the way back down <span class="cla-closes__warn">(this gives the ending away{warn})</span></summary>'
+                      f'<p>{esc(x["closes"])}</p>{more}</details>')
+        layers.append(f'<li class="cla-layer">{emblem(x["emblem"], n)}<h3 class="cla-layer__title">{esc(x["title"])}</h3>'
+                      f'<p class="cla-layer__when">{esc(x["form"])} · {esc(x["when"])}</p><p class="cla-layer__says">{esc(x["says"])}</p>'
+                      f'<p class="cla-layer__hands"><b>{esc(L["handed"])}:</b> {esc(x["hands"])}</p>{place}{closes}</li>')
     plates = []
     for p in A["plates"]:
         room.words(p["name"], [p["says"]])
@@ -249,10 +328,21 @@ def body():
   <section class="cla-card cla-stories" aria-labelledby="six-layers">
     <h2 id="six-layers">Six layers, going up</h2>
     <p>{esc(L['intro'])}</p>
+    <p class="cla-holds">{esc(DATA['holds'])}</p>
     <ol class="cla-layers">
       {nl.join(layers)}
     </ol>
+    <p class="cla-down">{esc(L['down_intro'])}</p>
     <p class="cla-fine">{esc(L['fine'])}{src(L['source'], "the six layers")}</p>
+  </section>
+
+  <section class="cla-card cla-built" aria-labelledby="how-it-is-built">
+    <h2 id="how-it-is-built">How the book is built</h2>
+    <p>{esc(DATA['shape']['intro'])}</p>
+    <figure class="cla-shapefig">{shape_art()}<figcaption class="cla-fine">{esc(DATA['shape']['caption'])}</figcaption></figure>
+    <ul class="cla-facts">
+      {facts(DATA['shape']['facts'], "how the book is built")}
+    </ul>
   </section>
 
   <section class="cla-card cla-reading" aria-labelledby="why-we-love-it">
@@ -366,7 +456,7 @@ def main():
     if 'href="cloud-atlas.html"' not in (ROOT / "the-mountain-cabin.html").read_text():
         room.refuse("the-mountain-cabin.html does not link back down to cloud-atlas.html (Helen's call, 2026-12-16).")
     room.unused()
-    room.check_css(CSS, moving=("cla-art__drift",))
+    room.check_css(CSS, moving=("cla-art__drift", "cla-art__twinkle"))
     for sel, body_ in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
         if "cla-art__drift" in sel and re.search(r"\banimation(-name)?\s*:", body_) and 'data-intensity="max"' not in sel:
             room.refuse(f"love.css drifts the drawing's clouds outside MAX GLITTER ({sel.strip()!r}).")
