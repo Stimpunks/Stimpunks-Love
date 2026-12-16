@@ -48,7 +48,7 @@
   "png": "63e5ebd8cba9c14f574f08c439dc1f3875d720f23908f2127ca88442065e309e"
  },
  "bodymind-booth": {
-  "made_from": "942fddd4d03f0ca21ccc8f3dbb4cd589f457f488fcd008b6e099499e4f02a805",
+  "made_from": "64833533a6c4e17c5df84d41bc6ba436cb9981f2e6eb4438e6af0a24c61d6f32",
   "png": "af9491e7c5f398bec24686b4ef99444ca9763871c0918633cafc626fc6ec4513"
  },
  "brass-tacks-board": {
@@ -64,7 +64,7 @@
   "png": "41f47e598fa00cc3ebdd7194d7a70feb5e481351c22fcbcb0630ed989d79fe6f"
  },
  "brighter-days": {
-  "made_from": "ff9b603f77b64e49fab15b655b3c93b42395bbc284d5f757f24e15f0dfc1b2b2",
+  "made_from": "1a48cd288ac2cd0f7a69a54c41adeaac0f6ea052c170b38ea94385a4b2dc91d5",
   "png": "c366a32534d8a72414d8e0732c566f267b6850a7804e3e150fc4b76c297990aa"
  },
  "broadsheet-broadside": {
@@ -136,8 +136,8 @@
   "png": "55dbbbfc43bad56131cea76067aa5ae67ea5cc888b84e51bff9353d6342ee2ba"
  },
  "cloud-atlas": {
-  "made_from": "c003e4583dc6a063d7f089be9f499f39b0cae63df230df04c0d17f8a816ab425",
-  "png": "f8aee65e2ea7bdb0c5e693b9fe00d900bb49acea3bd03ad13ab43ba0ad7ea406"
+  "made_from": "79af532f43e56856a96f9be0f293b917f675220e836ca99f81adf2659997037d",
+  "png": "fe8311ce9fb4edd785c27e01d1503092d551f8fc8331b550b6b4dc9538a1ff06"
  },
  "club-chronic": {
   "made_from": "2163e0ac02447b23cc9154cb7ca5963d90bf1f5118cc7f8bdba108bd54b39730",
@@ -184,7 +184,7 @@
   "png": "c42cb684238528cf8f52d44971255d79cd78fb672e95841bc86cb0399ed2b683"
  },
  "danny-the-street": {
-  "made_from": "21911a3f000d4bf0525ff66355960b94b2ca7145bd0ed67b7370154ce77e29a4",
+  "made_from": "a7fe53bcd00efec511ed1f1852afeafdb665cd591b195aa29ffbbf2a11a60b66",
   "png": "f3467df0faefa7c257cc531b0463dceb4be7396fba61894787196c0bbaacc9ed"
  },
  "dead-tired-society": {
@@ -200,11 +200,11 @@
   "png": "bbb93c4b48a2e4fb12dc86278205ea0e4197368f427ccd5241a55011e5f9ac9b"
  },
  "dopamine-dress-up-den": {
-  "made_from": "c3c76c1c5bc19d569aaa9e61cae9f568221d06cb314f90d363beffe2e337e64d",
+  "made_from": "de71dfd658bc4734da459c16aca4e3894d03d00ec67883b534de584393432902",
   "png": "da38c21c5223fce250651254720067fc099dbcb800d9c5cf2da1c97ad69c7722"
  },
  "enids-room": {
-  "made_from": "055888d211ef69ebb3a5326a26698b8515e402f4d74ef9923747083d114690ca",
+  "made_from": "f39ead52f8f72aa827208a814c52f55c36bbf7a41f3fe89c8cdfb4cd379f8bd6",
   "png": "04bab6d689a299c9fce0bbae26938efc2f7c9142b5fcd99512316c8e462d157d"
  },
  "excursions": {
@@ -228,7 +228,7 @@
   "png": "e415d13490fca5115427ceb94e2bee8c4cd6d4a9790ce151761401a5d60c4c40"
  },
  "faery-yurt": {
-  "made_from": "b9283e79c77fbabe2d519ea66f16f2fe5b556c6fb1e5c0bd2e7570aaae1f6002",
+  "made_from": "f98bf9be055c18599821fcb32885605f5818f7aa5b19eca38fbe388fa1d34d9f",
   "png": "9de9bbddaa0c96084b48407acecfe75980291192c0bc8758befdb9eeb9bba85a"
  },
  "fantasy-fancy-dress": {
@@ -272,7 +272,7 @@
   "png": "38c28d0cb7a7d4482f044ca0574094993d31b3be2d6dde8001609a86ecf9d2cf"
  },
  "hear-queer-here": {
-  "made_from": "791397dcfd788e34d9e29ce644d9e48155efe65cad7ddac17bcc382a71d4c40d",
+  "made_from": "6665ec61b975a3f2451ae7d665dbbc246e13899135e96e94b1371f307f80554e",
   "png": "c84e88db520f053cf1ff54a10293eb9ea958fc61e71d9d61d3f17ec3f9dee137"
  },
  "hey-good-cookin": {
@@ -284,7 +284,7 @@
   "png": "ec9259f9211601b85037647994561b840b886927712af54069da3f120a68abbd"
  },
  "index": {
-  "made_from": "55403489256cbf577b93db13491135846a23f0d27c198c4abab262be8acbb791",
+  "made_from": "9107424ca4c1bc513ca7cd747aa0eab4824e236fae92bcc403bac3d2472581ad",
   "png": "5cba415d9d45ecf08a528540970552f86caf1c0e21eab9f87a199b1f93c9155c"
  },
  "join": {
@@ -292,7 +292,7 @@
   "png": "66797fdb0884a1cf7855e12cc9530b22e8c4e5a5edafa2a0776d083613e71c6c"
  },
  "jungle-room": {
-  "made_from": "cca82ca0ac86141d8d09e4257046302d727260c7ecaadd905b16ba52d245b931",
+  "made_from": "9dc28159257b26f1cb26eb94392840fa153800e2fb979e801ae042baf277c186",
   "png": "cee9f4bc1cb3e5893b7b401d3318d8997657e91ad3091082a0aea700191471fa"
  },
  "l-space": {
@@ -344,7 +344,7 @@
   "png": "3747eee3313e9dc3af328ef7cb63206231ce8b6ea70e65a0f3588b8297d35fd5"
  },
  "map": {
-  "made_from": "e510d0cf923d0bcf9defc386a5c8681df7778bf9e71746e3958f2d88d2f68b9c",
+  "made_from": "35f517d88c2b301b12077e22fa49bd798a5bc36da8d3ff5327bb1cb6c60291ef",
   "png": "ef7a0fc1bab5da76e2ec5905aee3d67a32c5bf11fd7f83f219002bad99af7f47"
  },
  "midwinter-in-the-yurt": {
@@ -392,7 +392,7 @@
   "png": "ce26b8736196780728e559f9b92aa9d43044ca3c9e874bcb690c7f4c2e4d4532"
  },
  "otterly-adorbs": {
-  "made_from": "8085152d6bfe7b4056e3f7708b813e23507f1cb23ce1ecc811fe0deb7e90a6c1",
+  "made_from": "8f508c4a683fbaaa3e5b71f0f4793a3aad5451fdb25fac485830378b8827afbf",
   "png": "60df18932799ae101c93299d2835553ba10b2f1c887e027cf19b2b4b9a5f5aaf"
  },
  "pando-calrissian": {
@@ -404,7 +404,7 @@
   "png": "718453e48b296f19db79bf1a6ec65d4a16366a6c794c54b55591818ec7733aaa"
  },
  "pebble-board": {
-  "made_from": "6155ede1fa2949632f14cdd5933890d3c7155075cd95ef62efe7fc0926f18e7f",
+  "made_from": "84d5556e191950d86118854999f6f78c5a7f7598cee9cc511588207d42e9b62a",
   "png": "935fc010a7f90c413f1ad770283c8409744db1a36e787e651049251ba072fae7"
  },
  "pekoe-and-purrs": {
@@ -412,7 +412,7 @@
   "png": "ed127ad2839e2d10a0c602a08bfeee55d2357d1bac2ab414c1772780cf4870d0"
  },
  "penguin-pebbling": {
-  "made_from": "700ab33fc0cf7c29ff2646d71f7dce599963f61e74e9a50385fce0a6a1b17459",
+  "made_from": "e94923b271c71b0290a0ec1e26186466c9048dbf7196c22175066570338765a5",
   "png": "e630517a07bb487dfacd4dc64684d31e4e9a360b7675db1a7473390fa695a5c1"
  },
  "pets": {
@@ -536,7 +536,7 @@
   "png": "fe115582b6c54342e80e841d4b46502af8014b7d948f8ca0ed34b25903ae934f"
  },
  "swaying-sweetgrass": {
-  "made_from": "84f5dda2200bc2a18e380e19f8694b16fbf32d7af593fa7f1f84db8842ab0f19",
+  "made_from": "fdc242cc2ff63427ac67c510d69d0fc10996cb812e5cf692919138b7061132f5",
   "png": "667cc9ce36568cd76058ce185899ed69840af13ccb6dcdff08c80ff73aeebf7e"
  },
  "tasks": {
@@ -552,15 +552,15 @@
   "png": "0ace225297f43b66963a3b57c67f7580cfefda89295380855214329d12596490"
  },
  "the-chappell": {
-  "made_from": "e3e4dbe0ec7fb9eef842eabf6767fdadb42a7e5a365d6e703d44f9f86508a4ab",
+  "made_from": "19b159c05ad6445dfba3211cb365ff78f4a982a812dae777b04a18514e664827",
   "png": "8c6e4b4d3734ea912ff6ea44d81374fa00caae03eb225f14219d3a7fdffa4761"
  },
  "the-dairy": {
-  "made_from": "7d0d51599cf4c03beca2df52b4164cddd40ce6ed533463b6850af39960707671",
+  "made_from": "ecb27d71a70ab9ec8e77336d8c028c77b336d1b78ed15d5e8176896e04ac107b",
   "png": "8107740e3b8bb4c5075e998e7ab6974899174b080d84bfd80a8499aa6d15e5b2"
  },
  "the-den": {
-  "made_from": "ed23931a479895ad7695a3621a0294ab93fc6800dc485205f51da0c425221daf",
+  "made_from": "5cfbfffa4ee48f899273c51e6a93ece66d8b4d066e626b57612d3badf4114b39",
   "png": "6185d02ccc400945fdb6519148cbac5b45909bfaface91311814d9130e41e00a"
  },
  "the-doom-scoop": {
@@ -572,11 +572,11 @@
   "png": "39615b2900a452f40a9927960675cba3f7c4834d5e0cf99b4c1324babbc44f36"
  },
  "the-feed": {
-  "made_from": "190a7e1c36167393ac5101216cd0d82f87c9e0e7c6501b25e39a44a1883d7e75",
+  "made_from": "9eb1117abd044efe748dbbce22f4029241110e0f37ff4bfcc00538e3f01bfdfa",
   "png": "fa2e736aeb1879d6776e59b83eebfb349a13f5dd15530dd062b945d562e98d36"
  },
  "the-garden": {
-  "made_from": "38a5d9a7df70d25ac0b20c643cb7c563b379f8a2818d813356c3fe37e1dc99b0",
+  "made_from": "95ff2dc74de1611e6b6236f41e625855f9c9ea13ab957d6fb2ced9d61ba2a5e2",
   "png": "536e3d718c1b5602156b3f24fe8e41bac467b8ba49e600cfd3f488a8074423c6"
  },
  "the-green": {
@@ -596,7 +596,7 @@
   "png": "6b68ad6e5eddb65c667aed6a4f4f8d6020c5b8a750bd88c32131b6a514a04525"
  },
  "the-mopery": {
-  "made_from": "ee179b4c394cdef1800001620dfbb1f7260107f8b913d6346595800f5644c37b",
+  "made_from": "a24452873b7dccbf412f298b48b0594d310d327a062ad434a9bb1441c083d347",
   "png": "cb4d1ffd36500ad635fbc124683955b819465fd7583cb60d7b84c025c45593d4"
  },
  "the-mountain-cabin": {
@@ -708,15 +708,15 @@
   "png": "f4abc77b8b031bbc38163b1018478dfa965011c3b7862ab983dad37c81e5d70a"
  },
  "zibaldone": {
-  "made_from": "34627a65f658f4e106a6f0cf8de2bb80bf9fae3ca57692521bbf1183fc299b42",
+  "made_from": "34fc60a40e9a89760b6e582fa31812ca065457de91fce3821176747966613b6b",
   "png": "74881776e437da90ccb61fa726fb1972fe64803a3c6a4818c78b650991aacf39"
  },
  "zine-issue-2": {
-  "made_from": "77e41a8c69bd9d9ca963a85eb9caebedfb71656651e3df8635ed47282c9089d9",
+  "made_from": "28731fd7ba7db103d358239086e0a064d8c46e5a7b7812744e56d04bfdbc87f8",
   "png": "b2e0fcbb28eed4ac9b9e6271c69507a46405213598ba7e465521c1604d96ee8d"
  },
  "zine-table": {
-  "made_from": "3cb49ed75ea5ef357861db5c8d9202c5664be8be5a2fb5717115518282566846",
-  "png": "b3bbc759c389e3ae445c6645abdd67233d933e588cab4fc4770280d00b4ae550"
+  "made_from": "37273b19da15613e23ebc8323c2216fc69bccfc203ddcb7e2a63a09046829662",
+  "png": "41960102bf87d927b2312761b39deeeddd4d9441bb685b269699d96d8be308d4"
  }
 }

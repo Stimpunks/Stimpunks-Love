@@ -1,0 +1,37 @@
+/* forum-print.css: a forum topic as forum-export.js lays it out to be printed,
+   or saved as a PDF from the print dialog (2026-12-16). Paper is white and
+   ink is black, whatever theme the reader has on the radio, because a copy
+   sent to somebody else is read on paper or in a PDF viewer, not on the CB. */
+@page { margin: 18mm 16mm; }
+html { color-scheme: light; }
+body { margin: 0; color: #111; background: #fff; font: 11pt/1.5 "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 46em; margin: 0 auto; }
+h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 6pt; }
+h2, h3, h4, h5, h6 { line-height: 1.25; margin: 14pt 0 4pt; break-after: avoid; page-break-after: avoid; }
+h2.fx-post { font-size: 13pt; border-top: 1px solid #999; padding-top: 10pt; margin-top: 18pt; }
+h3 { font-size: 12pt; } h4, h5, h6 { font-size: 11pt; }
+.fx-meta { margin: 0 0 2pt; color: #444; font-size: 9.5pt; }
+.fx-note { color: #444; font-style: italic; }
+p { margin: 0 0 7pt; }
+a { color: #0645ad; }
+.fx-host, .fx-link .fx-host { color: #555; font-size: 9pt; word-break: break-all; }
+blockquote { margin: 0 0 8pt; padding: 2pt 0 2pt 10pt; border-left: 3px solid #bbb; color: #333; }
+.fx-cb__head { font-weight: 700; margin-bottom: 2pt; }
+pre { white-space: pre-wrap; word-wrap: break-word; background: #f3f3f3; border: 1px solid #ddd; padding: 6pt; font-size: 9.5pt; }
+code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.92em; }
+table { border-collapse: collapse; margin: 0 0 8pt; font-size: 10pt; }
+th, td { border: 1px solid #999; padding: 3pt 6pt; vertical-align: top; }
+th { background: #eee; }
+tr, img, figure, pre, blockquote { break-inside: avoid; page-break-inside: avoid; }
+ul, ol { margin: 0 0 7pt; padding-left: 1.6em; }
+li > p { margin: 0 0 2pt; }
+.fx-box { list-style: none; }
+.fx-box input { margin: 0 0.4em 0 -1.3em; }
+img.fx-pic { display: block; max-width: 100%; max-height: 22cm; height: auto; margin: 4pt 0; }
+img.fx-pic--in { display: inline-block; vertical-align: top; }
+figure { margin: 0 0 8pt; }
+figcaption { color: #444; font-size: 9.5pt; font-style: italic; }
+hr { border: 0; border-top: 1px solid #999; }
+/* A spoiler is shown in a copy: its button, which hides it on the page, is not printed. */
+[data-spoiler] > button { display: none; }
+[data-spoiler-words]::after { content: " (spoiler)"; font-style: italic; color: #555; }

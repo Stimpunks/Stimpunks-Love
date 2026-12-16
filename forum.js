@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=0a12096108', '/forum.css?v=68c01497f4'].forEach(function (href) {
+  ['/cb.css?v=0a12096108', '/forum.css?v=5de823f8bd'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -2308,6 +2308,7 @@
     var tl = tagLine(t);
     if (tl) view.appendChild(tl);
     view.appendChild(quiet(goesWords(t)));
+    view.appendChild(exportRow(t));
     // A poll stands under the post that opens the topic, or alone when that has been taken down.
     t.posts.forEach(function (p, i) { view.appendChild(postOf(t, p, i)); if (i === 0 && t.poll) view.appendChild(pollOf(t)); });
     if (!t.posts.length && t.poll) view.appendChild(pollOf(t));
@@ -2354,6 +2355,63 @@
       if (a) { a.tabIndex = -1; a.focus(); return null; }
     }
     return h;
+  }
+
+  /* SAVE A COPY (Ryan's ask, 2026-12-16, to send a topic to our accountants):
+     Markdown, Word, or the browser's print dialog for a PDF, each made in this
+     browser by forum-export.js from what this page already drew, with the
+     pictures fetched again with the pass as the page fetches them. Nothing is
+     sent anywhere to be converted, and a post from somebody hidden stays the
+     one line it is here. */
+  function exportRow(t) {
+    var row = el('div', 'fm-export');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-labelledby', 'fm-export-lab');
+    var lab = el('span', 'fm-export__lab', 'Save a copy of this topic:');
+    lab.id = 'fm-export-lab';
+    row.appendChild(lab);
+    var hint = el('p', 'cb-quiet fm-hint fm-export__hint', 'Made in your browser from what you can read here. PDF opens your browser’s print dialog: choose Save as PDF there. Files attached to a post are named in the copy and saved with their own buttons.');
+    hint.id = 'fm-export-hint';
+    var opts = function () {
+      return {
+        label: label(catOf(t.cat.slug) || t.cat),
+        room: function (tag) { var r = roomByTag(tag); return r ? r.name : null; },
+        hush: hushOf,
+        hushSays: hushSays,
+        pic: function (tt, p, f) { return fileCall(fileQuery(tt, f)).then(function (r) { return r.ok ? r.blob() : null; }, function () { return null; }); },
+      };
+    };
+    var buttons = [];
+    function busy(on) { buttons.forEach(function (b) { b.disabled = on; }); }
+    [['md', 'Markdown'], ['docx', 'Word'], ['pdf', 'PDF']].forEach(function (k) {
+      var b = el('button', 'cb-btn fm-small', k[1]);
+      b.type = 'button';
+      b.setAttribute('aria-describedby', 'fm-export-hint');
+      b.addEventListener('click', function () {
+        var ex = window.loveForumExport;
+        if (!ex) { say('Saving a copy could not start on this page. Reload it and try again.'); return; }
+        var name = ex.fileName(t.title, k[0]);
+        busy(true);
+        var done;
+        if (k[0] === 'md') {
+          window.loveAttach.saveAs([new TextEncoder().encode(ex.markdown(t, opts()))], name, box);
+          done = Promise.resolve('Saving ' + name + '.');
+        } else if (k[0] === 'docx') {
+          say('Making the Word document…');
+          done = ex.docx(t, opts()).then(function (blob) { window.loveAttach.saveAs([blob], name, box); return 'Saving ' + name + '.'; });
+        } else {
+          say('Getting the page ready to print…');
+          done = ex.print(t, opts()).then(function () { return 'The print dialog opened. Save as PDF there keeps the topic as a file.'; });
+        }
+        done.then(function (words) { busy(false); say(words); }, function () { busy(false); say('That copy could not be made just now. Nothing was sent anywhere.'); });
+      });
+      buttons.push(b);
+      row.appendChild(b);
+    });
+    var wrap = el('div', 'fm-export-wrap');
+    wrap.appendChild(row);
+    wrap.appendChild(hint);
+    return wrap;
   }
 
   function topicTools(t) {

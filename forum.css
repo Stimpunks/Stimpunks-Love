@@ -328,3 +328,9 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
 .fm-fmtlink__note { font-size: 14px; }
 .fm-fmtlink__wrong:empty { display: none; }
 .fm-fmtlink__wrong { font-weight: 700; }
+
+/* Save a copy of a topic (forum-export.js, 2026-12-16): a row of small buttons under its meta. */
+.fm-export-wrap { margin: 6px 0 12px; }
+.fm-export { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.fm-export__lab { font-weight: 700; }
+.fm-export__hint { margin: 4px 0 0; }

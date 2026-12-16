@@ -139,6 +139,13 @@ noticing (netlify/cb/lib.test.mjs tests what the code does):
   · privacy.html without the forums' section and love-forum, and the page
     without its link to them.
 
+  · A COPY OF A TOPIC MADE ANYWHERE BUT THE READER'S BROWSER (2026-12-16,
+    check_export): forum-export.js makes Markdown, a Word document and a page
+    to print from what forum.js already drew, asks nothing of any server but
+    the pictures, through the function forum.js hands it, stores nothing, and
+    builds no markup from a string. The friendly edits are a conversion
+    service "for a better PDF" and a copy that skips the hidden posts.
+
 IF THIS REFUSES: fix the cause. Do not widen a list to make it quiet.
 """
 import datetime
@@ -784,6 +791,32 @@ def check_tab():
             problems.append(f"forum.js: tabTitle({arg}) puts a name or a search's words in the tab without placeTitle's staff rule.")
 
 
+def check_export():
+    ex = ROOT / "forum-export.js"
+    if not ex.exists() or not (ROOT / "forum-print.css").exists():
+        problems.append("forum-export.js or forum-print.css: missing. A topic is saved as a copy by them.")
+        return
+    code = code_of(ex)
+    for bad in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write(", "DOMParser", "createContextualFragment",
+                "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "localStorage", "sessionStorage", "indexedDB"):
+        if bad in code:
+            problems.append(f"{ex.name}: {bad}. A copy is made in the browser from what the page drew, sends and keeps nothing, and builds no markup from a string.")
+    if "o.pic(" not in code or "window.loveMarkdown.blocks" not in code:
+        problems.append(f"{ex.name}: pictures come only through the function forum.js hands it, and the printed page is built by markdown.js.")
+    if not re.search(r"o\.hush\(p\.handle\)", code):
+        problems.append(f"{ex.name}: a post from somebody the reader ignores or blocked must stay the one line it is on the page.")
+    js = code_of(JS)
+    row = (re.search(r"\n  function exportRow\(.*?\n  \}", js, re.S) or [""])[0]
+    if "window.loveForumExport" not in row or "window.loveAttach.saveAs(" not in row or "hush: hushOf" not in row:
+        problems.append(f"{JS.name}: exportRow saves a copy through forum-export.js and attach.js's saveAs, and hands it hushOf.")
+    page = PAGE.read_text()
+    a, b = page.find('<script src="forum-export.js" defer></script>'), page.find('<script src="forum.js" defer></script>')
+    if a < 0 or a > b:
+        problems.append(f"{PAGE.name}: it must load forum-export.js before forum.js.")
+    if 'id="forum-export"' not in PRIVACY.read_text():
+        problems.append(f"{PRIVACY.name}: it must say what saving a copy of a topic does (id=\"forum-export\").")
+
+
 def main():
     data = json.loads(DATA.read_text())
     lib = LIB.read_text()
@@ -806,6 +839,7 @@ def main():
     check_sealed(lib)
     check_bot(lib)
     check_tab()
+    check_export()
     if problems:
         print("REFUSING:\n  " + "\n  ".join(problems))
         return 1
