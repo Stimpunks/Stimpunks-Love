@@ -174,7 +174,7 @@
    "channel_id": "UChl5ao9UL_LwHngOMSpkkmg"
   }
  ],
- "set": "2026-12-15T12:32Z",
+ "set": "2026-12-16T12:19Z",
  "log": [
   {
    "id": "r4TBuFuLdC8",
@@ -257,6 +257,16 @@
    "channel": "Novie by the Sea"
   },
   {
+   "id": "wCE3jqm5fIk",
+   "source": "novie-by-the-sea",
+   "form": "long",
+   "title": "Switching Methods Is My Actual ADHD Productivity System",
+   "published": "2026-12-15T18:00:17Z",
+   "state": "screen",
+   "runs": 333,
+   "channel": "Novie by the Sea"
+  },
+  {
    "id": "U6FnoKqBP-0",
    "source": "novie-by-the-sea",
    "form": "short",
@@ -314,6 +324,16 @@
    "published": "2026-12-12T07:00:22Z",
    "state": "screen",
    "runs": 898,
+   "channel": "Martina Calvi"
+  },
+  {
+   "id": "myOKnjKjVtU",
+   "source": "martinas-world",
+   "form": "long",
+   "title": "I love my tiny tin wallet🌷🌷🌷!! #tinytrinkettin #altoidwallet #diywallet",
+   "published": "2026-12-15T13:22:02Z",
+   "state": "screen",
+   "runs": 5,
    "channel": "Martina Calvi"
   },
   {
@@ -484,6 +504,26 @@
    "published": "2026-12-15T08:14:32Z",
    "state": "screen",
    "runs": 30,
+   "channel": "Martina Calvi"
+  },
+  {
+   "id": "V_TWkyuKdIM",
+   "source": "martinas-world",
+   "form": "short",
+   "title": "Tea for two! 💌☕️ one of the projects from TAOSM #theartofsnailmail #martinacalvi #snailmail #crafty",
+   "published": "2026-12-15T16:31:22Z",
+   "state": "screen",
+   "runs": 7,
+   "channel": "Martina Calvi"
+  },
+  {
+   "id": "s3q5uAOLdT0",
+   "source": "martinas-world",
+   "form": "short",
+   "title": "Bring back physical photo albums ❤️ Preserving memories from our honeymoon using my instax mini Link",
+   "published": "2026-12-16T08:13:41Z",
+   "state": "screen",
+   "runs": 26,
    "channel": "Martina Calvi"
   },
   {
@@ -677,16 +717,6 @@
    "channel": "kerry ♡ journaling gal"
   },
   {
-   "id": "LJsw4kXKYGA",
-   "source": "coffee-monsterz",
-   "form": "long",
-   "title": "Weekly Plan With Me: A Gloomy Stroll 🌧 Hobonichi Cousin",
-   "published": "2026-11-15T15:00:06Z",
-   "state": "screen",
-   "runs": 632,
-   "channel": "TheCoffeeMonsterzCO"
-  },
-  {
    "id": "HRoXshl1k8k",
    "source": "coffee-monsterz",
    "form": "long",
@@ -765,16 +795,6 @@
    "state": "screen",
    "runs": 44,
    "channel": "Amanda Close"
-  },
-  {
-   "id": "cwt26YpBlJI",
-   "source": "rachelle-in-theory",
-   "form": "long",
-   "title": "How to put your brain on paper in 2027",
-   "published": "2026-11-15T16:00:04Z",
-   "state": "screen",
-   "runs": 995,
-   "channel": "Rachelle in theory"
   },
   {
    "id": "SwyyZ0dUMjM",
@@ -887,6 +907,16 @@
    "channel": "Rachelle in theory"
   },
   {
+   "id": "EbgpuelJIsQ",
+   "source": "rachelle-in-theory",
+   "form": "short",
+   "title": "How often you should actually change your system",
+   "published": "2026-12-15T17:00:36Z",
+   "state": "screen",
+   "runs": 51,
+   "channel": "Rachelle in theory"
+  },
+  {
    "id": "TZ2ng5kSN4w",
    "source": "parknotes",
    "form": "long",
@@ -905,16 +935,6 @@
    "state": "screen",
    "runs": 984,
    "channel": "ParkNotes"
-  },
-  {
-   "id": "VBojd6stUtU",
-   "source": "seaweed-kisses",
-   "form": "long",
-   "title": "I ALMOST bought another journal... but made this instead!",
-   "published": "2026-11-15T22:51:09Z",
-   "state": "screen",
-   "runs": 1949,
-   "channel": "Seaweed Kisses"
   },
   {
    "id": "-orYOhgKpd0",
@@ -1004,6 +1024,16 @@
    "published": "2026-12-14T16:00:06Z",
    "state": "screen",
    "runs": 828,
+   "channel": "julia here."
+  },
+  {
+   "id": "8dwF-exYYoQ",
+   "source": "julia-here",
+   "form": "long",
+   "title": "Don’t Gift Another Fountain Pen or Ink.. Try THIS Instead!",
+   "published": "2026-12-15T16:00:37Z",
+   "state": "screen",
+   "runs": 994,
    "channel": "julia here."
   },
   {
@@ -1277,6 +1307,26 @@
    "channel": "Bookish Artist | Mandy"
   },
   {
+   "id": "1nV1LtGmGBE",
+   "source": "bookish-mandy",
+   "form": "long",
+   "title": "My Leuchtturm Ink Journal Tour December 2026 and Setting up my new one with Paper Cutting Craft",
+   "published": "2026-12-16T02:50:39Z",
+   "state": "screen",
+   "runs": 4657,
+   "channel": "Bookish Artist | Mandy"
+  },
+  {
+   "id": "LyXMUGnHsE0",
+   "source": "bookish-mandy",
+   "form": "long",
+   "title": "Inkmas 2026 Day Sixteen | Diamine Inkvent and Colorverse Colorvent with a Solo Journal RPG",
+   "published": "2026-12-16T06:00:31Z",
+   "state": "screen",
+   "runs": 1225,
+   "channel": "Bookish Artist | Mandy"
+  },
+  {
    "id": "srZZhfJdwCI",
    "source": "bookish-mandy",
    "form": "short",
@@ -1404,6 +1454,16 @@
    "published": "2026-12-11T15:30:10Z",
    "state": "screen",
    "runs": 1603,
+   "channel": "Jenna Hong"
+  },
+  {
+   "id": "xY-pK013rYo",
+   "source": "jenna-hong",
+   "form": "long",
+   "title": "watch this video if you want to have a good year in 2027 🥀",
+   "published": "2026-12-15T15:00:07Z",
+   "state": "screen",
+   "runs": 2079,
    "channel": "Jenna Hong"
   },
   {
@@ -1547,6 +1607,16 @@
    "channel": "Jenna Hong"
   },
   {
+   "id": "It9F-sv9QJA",
+   "source": "jenna-hong",
+   "form": "short",
+   "title": "Mundane Tuesday for Utah vlogmas day 15 but I mean it was Tuesday #slcutah #9to5life",
+   "published": "2026-12-16T04:50:06Z",
+   "state": "screen",
+   "runs": 165,
+   "channel": "Jenna Hong"
+  },
+  {
    "id": "SH7y25n_JSg",
    "source": "jam-and-butter",
    "form": "long",
@@ -1644,6 +1714,16 @@
    "published": "2026-12-11T14:00:25Z",
    "state": "screen",
    "runs": 730,
+   "channel": "Darrell Fitch"
+  },
+  {
+   "id": "CkxmCVY_IJs",
+   "source": "darrell-fitch",
+   "form": "long",
+   "title": "What I Do When I Miss a Day of Journaling (Side Notes)",
+   "published": "2026-12-15T14:00:05Z",
+   "state": "screen",
+   "runs": 253,
    "channel": "Darrell Fitch"
   },
   {
@@ -1844,6 +1924,16 @@
    "published": "2026-12-14T06:48:57Z",
    "state": "screen",
    "runs": 1669,
+   "channel": "Job's Journal"
+  },
+  {
+   "id": "DpvVE9ce9yk",
+   "source": "jobs-journal",
+   "form": "long",
+   "title": "Flying Back to Vancouver + Q & A ✈️ Vlogmas Day 13 and 14",
+   "published": "2026-12-16T00:19:39Z",
+   "state": "screen",
+   "runs": 2377,
    "channel": "Job's Journal"
   },
   {
@@ -2097,6 +2187,16 @@
    "channel": "Yoseka Stationery"
   },
   {
+   "id": "5o9MrJ-x1Wo",
+   "source": "yoseka",
+   "form": "long",
+   "title": "Swatching 2026 Diamine Inkvent Day 15!",
+   "published": "2026-12-15T20:00:24Z",
+   "state": "screen",
+   "runs": 79,
+   "channel": "Yoseka Stationery"
+  },
+  {
    "id": "kMIKTQCzyaM",
    "source": "yoseka",
    "form": "short",
@@ -2267,6 +2367,16 @@
    "channel": "JetPens"
   },
   {
+   "id": "Jch5noyTyBY",
+   "source": "jetpens",
+   "form": "short",
+   "title": "The Weirdest Notebooks You’ll Ever See 🤯📒",
+   "published": "2026-12-15T17:00:36Z",
+   "state": "screen",
+   "runs": 37,
+   "channel": "JetPens"
+  },
+  {
    "id": "z-1bL4Zt28M",
    "source": "lori-ann-tata",
    "form": "long",
@@ -2385,16 +2495,6 @@
    "state": "screen",
    "runs": 57,
    "channel": "Mark Your Pages"
-  },
-  {
-   "id": "qM2qsL4ntng",
-   "source": "desk-standard",
-   "form": "long",
-   "title": "8 Scandinavian Stationery Legends Hiding on Amazon (All Under $30)",
-   "published": "2026-11-15T19:31:13Z",
-   "state": "screen",
-   "runs": 1377,
-   "channel": "The Desk Standard"
   },
   {
    "id": "XaVWLqz-L24",
@@ -2687,6 +2787,16 @@
    "channel": "The Desk Standard"
   },
   {
+   "id": "ERpiiVtXTS4",
+   "source": "desk-standard",
+   "form": "long",
+   "title": "10 Pens You Only Need to Buy Once (They Last Forever)",
+   "published": "2026-12-15T18:42:07Z",
+   "state": "screen",
+   "runs": 1254,
+   "channel": "The Desk Standard"
+  },
+  {
    "id": "CSKXP2zs6LM",
    "source": "goulet-pens",
    "form": "long",
@@ -2764,16 +2874,6 @@
    "published": "2026-12-10T19:21:10Z",
    "state": "screen",
    "runs": 1173,
-   "channel": "Doodlewithrachel"
-  },
-  {
-   "id": "Ce0wlN01SPg",
-   "source": "doodle-with-rachel",
-   "form": "short",
-   "title": "shiny shimmering seashells 🐚🤗 #doodleart #doodleideas",
-   "published": "2026-11-15T12:40:06Z",
-   "state": "screen",
-   "runs": 126,
    "channel": "Doodlewithrachel"
   },
   {
@@ -3055,6 +3155,16 @@
    "state": "screen",
    "runs": 100,
    "channel": "Doodlewithrachel"
+  },
+  {
+   "id": "9FZSjMaqlj4",
+   "source": "doodle-with-rachel",
+   "form": "short",
+   "title": "Day 3/7 of a week of 1 pen doodles. today: bunny hops 🤣",
+   "published": "2026-12-15T13:31:20Z",
+   "state": "screen",
+   "runs": 97,
+   "channel": "Doodlewithrachel"
   }
  ],
  "covered": {
@@ -3062,13 +3172,13 @@
    "long": [
     [
      "2026-02-25T12:01:38Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-05-23T13:01:11Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3076,13 +3186,13 @@
    "long": [
     [
      "2026-03-31T18:00:00Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-11-26T18:00:24Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3090,13 +3200,13 @@
    "long": [
     [
      "2025-04-23T20:59:59Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-07-03T06:56:16Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3104,13 +3214,13 @@
    "long": [
     [
      "2026-05-09T13:15:14Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-08-11T18:31:31Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3118,13 +3228,13 @@
    "long": [
     [
      "2025-12-23T01:30:17Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-07-06T18:30:31Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3132,13 +3242,13 @@
    "long": [
     [
      "2026-06-21T15:00:05Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T19:21:15Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3146,13 +3256,13 @@
    "long": [
     [
      "2026-01-13T17:46:02Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-07-05T01:57:47Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3160,13 +3270,13 @@
    "long": [
     [
      "2026-05-13T15:00:36Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-05-23T15:01:39Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3174,13 +3284,13 @@
    "long": [
     [
      "2025-12-16T18:34:18Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-12-28T22:47:07Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3188,13 +3298,13 @@
    "long": [
     [
      "2026-05-23T23:39:19Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-07-08T13:11:24Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3202,13 +3312,13 @@
    "long": [
     [
      "2026-06-26T15:00:10Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-06-03T14:46:05Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3220,13 +3330,13 @@
     ],
     [
      "2026-12-02T01:52:23Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-07-13T04:01:07Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3234,13 +3344,13 @@
    "long": [
     [
      "2026-05-30T11:30:33Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T19:21:15Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3248,13 +3358,13 @@
    "long": [
     [
      "2026-08-10T13:30:06Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-08-19T14:37:02Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3262,13 +3372,13 @@
    "long": [
     [
      "2026-03-30T13:14:26Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2023-12-04T02:58:57Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3276,13 +3386,13 @@
    "long": [
     [
      "2026-01-22T17:31:11Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-07-21T17:45:47Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3290,13 +3400,13 @@
    "long": [
     [
      "2026-02-19T00:28:45Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T19:21:15Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3304,13 +3414,13 @@
    "long": [
     [
      "2025-06-06T18:38:57Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2024-09-07T00:14:00Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3318,13 +3428,13 @@
    "long": [
     [
      "2025-08-02T00:06:33Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T19:21:15Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3332,13 +3442,13 @@
    "long": [
     [
      "2026-07-15T03:00:21Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T19:21:15Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3346,13 +3456,13 @@
    "long": [
     [
      "2026-03-03T07:32:57Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-04-30T04:08:40Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3360,13 +3470,13 @@
    "long": [
     [
      "2026-08-12T19:29:13Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T14:30:53Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3374,13 +3484,13 @@
    "long": [
     [
      "2026-06-04T23:00:22Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T15:00:22Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3388,13 +3498,13 @@
    "long": [
     [
      "2026-06-19T13:16:14Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T22:28:36Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3402,13 +3512,13 @@
    "long": [
     [
      "2026-07-03T14:00:00Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-07-21T22:16:43Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3416,13 +3526,13 @@
    "long": [
     [
      "2026-10-11T18:17:54Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-09-26T09:56:33Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3430,13 +3540,13 @@
    "long": [
     [
      "2026-08-26T19:13:05Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2025-10-29T12:41:34Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   },
@@ -3444,13 +3554,13 @@
    "long": [
     [
      "2025-02-09T13:41:25Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ],
    "short": [
     [
      "2026-10-12T10:07:54Z",
-     "2026-12-15T12:32:43Z"
+     "2026-12-16T12:19:42Z"
     ]
    ]
   }
