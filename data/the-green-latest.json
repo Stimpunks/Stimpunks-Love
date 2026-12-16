@@ -68,8 +68,24 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-15T12:37Z",
+ "set": "2026-12-16T12:24Z",
  "latest": [
+  {
+   "id": "tJ9b-3hprHI",
+   "title": "Urban Forestry Commission: December 15, 2026",
+   "channel": "City of Asheville",
+   "published": "2026-12-16T03:58:53Z",
+   "runs": 6661,
+   "search": "urban-forests"
+  },
+  {
+   "id": "Z0nWvU-dNH0",
+   "title": "Grow & Give Away Food in Tokyo - Urban Farming Insider Chat with Jon Walsh",
+   "channel": "Seek Sustainable Japan | JJWalsh",
+   "published": "2026-12-15T18:50:19Z",
+   "runs": 3489,
+   "search": "urban-farms"
+  },
   {
    "id": "9gvfWCMK0kA",
    "title": "Cyberpunk or Solarpunk? The Fight Over A.I. Data Centers",
@@ -159,14 +175,6 @@
    "search": "renewable-energy"
   },
   {
-   "id": "lE1aWr73do8",
-   "title": "Whittier Urban Forest Management Plan | Public Scoping Meeting | December 3, 2026",
-   "channel": "City of Whittier",
-   "published": "2026-12-11T21:39:48Z",
-   "runs": 4648,
-   "search": "urban-forests"
-  },
-  {
    "id": "uMyqPqt8Eb8",
    "title": "Level Up! The Skills You Need to Build the SolarPunk Future",
    "channel": "SolarPunkPro",
@@ -175,19 +183,19 @@
    "search": "solarpunk"
   },
   {
+   "id": "LDzr8YFjRrE",
+   "title": "Sunpura at enerGaïa 2026: Connecting with France’s Renewable Energy Community",
+   "channel": "Sunpura Enegry",
+   "published": "2026-12-11T14:30:01Z",
+   "runs": 16,
+   "search": "renewable-energy"
+  },
+  {
    "id": "1yBD1rToYoI",
    "title": "Urban Farming in Kuala Lumpur: Turn Any Rooftop Into a Vegetable Farm",
    "channel": "Dorod Group Berhad",
    "published": "2026-12-11T08:38:23Z",
    "runs": 198,
-   "search": "urban-farms"
-  },
-  {
-   "id": "b1934AfhhfA",
-   "title": "The Power of Urban Agriculture",
-   "channel": "Rowan University",
-   "published": "2026-12-10T19:17:43Z",
-   "runs": 132,
    "search": "urban-farms"
   },
   {
@@ -199,6 +207,14 @@
    "search": "green-building"
   },
   {
+   "id": "ifAqiSE2EjI",
+   "title": "Unlocking Financing Opportunities for Green Building Upgrades",
+   "channel": "GreenStreet Global",
+   "published": "2026-12-10T13:36:02Z",
+   "runs": 1689,
+   "search": "green-building"
+  },
+  {
    "id": "1Ll2GAbYd0o",
    "title": "Shanghai Greenhouse Garden and Expo Center, beautiful green space in the heart of Shanghai. 4k Walk",
    "channel": "Aussies on dream travel",
@@ -207,60 +223,16 @@
    "search": "green-spaces"
   },
   {
-   "id": "Rsbhjvp5bn0",
-   "title": "Community Engagement for Renewable Energy Advances",
-   "channel": "Climate Hive - What Do You Solve? Show",
-   "published": "2026-12-10T07:59:50Z",
-   "runs": 2950,
-   "search": "renewable-energy"
-  },
-  {
    "id": "ITNQg6aU0Qg",
    "title": "Airport Road Trees Cleared: What Happens to Accra's Urban Green Spaces?",
    "channel": "ChannelOne TV",
    "published": "2026-12-09T13:38:38Z",
    "runs": 278,
    "search": "green-spaces"
-  },
-  {
-   "id": "IJYG6zR6xIo",
-   "title": "Everyday green spaces",
-   "channel": "Nature Towns and Cities",
-   "published": "2026-12-09T09:44:15Z",
-   "runs": 4007,
-   "search": "green-spaces"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "tDLpJdbIv_0",
-   "search": "green-spaces",
-   "title": "Amazing Outdoor Green Space Designs",
-   "channel": "Garden Bliss 26",
-   "published": "2026-12-08T18:42:17Z",
-   "runs": 468,
-   "state": "screen"
-  },
-  {
-   "id": "IJYG6zR6xIo",
-   "search": "green-spaces",
-   "title": "Everyday green spaces",
-   "channel": "Nature Towns and Cities",
-   "published": "2026-12-09T09:44:15Z",
-   "runs": 4007,
-   "state": "screen"
-  },
-  {
-   "id": "4Krwk8Q9fpE",
-   "search": "green-spaces",
-   "title": "A Restful Green Space",
-   "channel": "Release - Topic",
-   "published": "2026-12-09T11:48:58Z",
-   "runs": 160,
-   "state": "left",
-   "why": "filed under Music"
-  },
   {
    "id": "ITNQg6aU0Qg",
    "search": "green-spaces",
@@ -307,6 +279,15 @@
    "state": "screen"
   },
   {
+   "id": "ifAqiSE2EjI",
+   "search": "green-building",
+   "title": "Unlocking Financing Opportunities for Green Building Upgrades",
+   "channel": "GreenStreet Global",
+   "published": "2026-12-10T13:36:02Z",
+   "runs": 1689,
+   "state": "screen"
+  },
+  {
    "id": "IL-kIpthCKQ",
    "search": "green-building",
    "title": "Property Point at the Green Building Convention 2026 | Empowering SMMEs in the Built Environment",
@@ -331,15 +312,6 @@
    "channel": "World Class Business Leaders",
    "published": "2026-12-14T17:29:06Z",
    "runs": 1088,
-   "state": "screen"
-  },
-  {
-   "id": "IRalOrSRW9M",
-   "search": "urban-forests",
-   "title": "কংক্রিটের নগরে প্রকৃতির নতুন ঠিকানা বনানীর আরবান ফরেস্ট | Banani Urban Forest",
-   "channel": "The Daily Star",
-   "published": "2026-12-08T15:12:07Z",
-   "runs": 337,
    "state": "screen"
   },
   {
@@ -470,12 +442,12 @@
    "state": "screen"
   },
   {
-   "id": "Qq9ndz_DVLA",
-   "search": "urban-farms",
-   "title": "Urban Farm Fertilizers – Liquid Nutrients for  Growth",
-   "channel": "Urban Farm Fertilizers",
-   "published": "2026-12-08T18:13:28Z",
-   "runs": 61,
+   "id": "tJ9b-3hprHI",
+   "search": "urban-forests",
+   "title": "Urban Forestry Commission: December 15, 2026",
+   "channel": "City of Asheville",
+   "published": "2026-12-16T03:58:53Z",
+   "runs": 6661,
    "state": "screen"
   },
   {
@@ -542,6 +514,15 @@
    "state": "screen"
   },
   {
+   "id": "Z0nWvU-dNH0",
+   "search": "urban-farms",
+   "title": "Grow & Give Away Food in Tokyo - Urban Farming Insider Chat with Jon Walsh",
+   "channel": "Seek Sustainable Japan | JJWalsh",
+   "published": "2026-12-15T18:50:19Z",
+   "runs": 3489,
+   "state": "screen"
+  },
+  {
    "id": "m4zZ9o1eVNg",
    "search": "edibles",
    "title": "Early Summer Walkaround, Fully Edible Garden With Rare Fruit Trees Zone 9B",
@@ -560,29 +541,11 @@
    "state": "screen"
   },
   {
-   "id": "9WsRTnJxEVI",
+   "id": "kpF_llTFLmY",
    "search": "solarpunk",
-   "title": "Solarpunk Ambient LIVESTREAM",
+   "title": "Solarpunk Future Ambient LIVESTREAM",
    "state": "pending",
    "why": "live, or not out yet"
-  },
-  {
-   "id": "PPbT2TwgP24",
-   "search": "solarpunk",
-   "title": "What is Solarpunk? Part 2 of 2",
-   "channel": "Applied Solarpunk",
-   "published": "2026-12-09T03:33:07Z",
-   "runs": 1270,
-   "state": "screen"
-  },
-  {
-   "id": "Pb6lE2ynFlU",
-   "search": "solarpunk",
-   "title": "Solarpunk = fantasy novels = better future",
-   "channel": "AMALINA",
-   "published": "2026-12-09T09:33:45Z",
-   "runs": 180,
-   "state": "screen"
   },
   {
    "id": "4Hm6f1oX8rA",
@@ -852,6 +815,16 @@
    "state": "screen"
   },
   {
+   "id": "sTalgspUb6I",
+   "search": "solarpunk",
+   "title": "Solarpunk",
+   "channel": "Kronic J Gaming",
+   "published": "2026-12-16T10:10:55Z",
+   "runs": 1108,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "BDyNpmjBaS4",
    "search": "renewable-energy",
    "title": "How to invest in community solar with the Big Solar Co-op",
@@ -876,6 +849,15 @@
    "channel": "Climate Hive - What Do You Solve? Show",
    "published": "2026-12-10T07:59:50Z",
    "runs": 2950,
+   "state": "screen"
+  },
+  {
+   "id": "LDzr8YFjRrE",
+   "search": "renewable-energy",
+   "title": "Sunpura at enerGaïa 2026: Connecting with France’s Renewable Energy Community",
+   "channel": "Sunpura Enegry",
+   "published": "2026-12-11T14:30:01Z",
+   "runs": 16,
    "state": "screen"
   },
   {
