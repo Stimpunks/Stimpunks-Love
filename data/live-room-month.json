@@ -203,46 +203,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "4zW-yEp3mUA",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - Wasteland (Live on KEXP)",
-   "published": "2026-11-16T12:00:06Z",
-   "state": "screen",
-   "runs": 228,
-   "channel": "KEXP"
-  },
-  {
-   "id": "KzXDJELwhTM",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - Where Devils Weep (Live on KEXP)",
-   "published": "2026-11-16T12:00:07Z",
-   "state": "screen",
-   "runs": 221,
-   "channel": "KEXP"
-  },
-  {
-   "id": "g1wKae4Snvk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - …And The Pillars Tremble (Live on KEXP)",
-   "published": "2026-11-16T12:00:17Z",
-   "state": "screen",
-   "runs": 196,
-   "channel": "KEXP"
-  },
-  {
-   "id": "Et_coGZFGKk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - Chrysalis Of Night (Live on KEXP)",
-   "published": "2026-11-16T12:00:32Z",
-   "state": "screen",
-   "runs": 121,
-   "channel": "KEXP"
-  },
-  {
    "id": "QoR0gzAjLW8",
    "source": "kexp",
    "form": "long",
@@ -1073,6 +1033,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "yvr52_QhBeQ",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kelsey Lu - Full Performance (Live on KEXP)",
+   "published": "2026-12-15T16:00:29Z",
+   "state": "screen",
+   "runs": 1628,
+   "channel": "KEXP"
+  },
+  {
    "id": "5dQM7Mk6v70",
    "source": "kexp",
    "form": "short",
@@ -1223,6 +1193,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "SFOOAWaWnH0",
+   "source": "kexp",
+   "form": "short",
+   "title": "Kelsey Lu performs \"Running To Pain\" & more Live on KEXP",
+   "published": "2026-12-15T18:36:57Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "KEXP"
+  },
+  {
    "id": "h_DUGB7D_OQ",
    "source": "kcrw",
    "form": "long",
@@ -1321,6 +1301,16 @@
    "state": "screen",
    "runs": 36181,
    "channel": "KCRW"
+  },
+  {
+   "id": "zGSGWWhJFL0",
+   "source": "kcrw",
+   "form": "long",
+   "title": "My New Band Believe's Must-Listen Albums",
+   "published": "2026-12-15T15:00:09Z",
+   "state": "screen",
+   "runs": 691,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1328,13 +1318,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ]
   },
@@ -1342,13 +1332,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ]
   },
@@ -1356,16 +1346,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-15T12:43:17Z"
+     "2026-12-16T12:55:10Z"
     ]
    ]
   }
  },
- "set": "2026-12-15T12:43Z"
+ "set": "2026-12-16T12:55Z"
 }
