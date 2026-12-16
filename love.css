@@ -35655,6 +35655,15 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-facts li, .lhd-ours li { margin-bottom: 11px; max-width: 70ch; }
 .lhd-read { margin: 8px 0 0; font-size: 16.5px; }
 .lhd-fine { margin: 10px 0 0; font-size: 16.5px; }
+.lhd-plates { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; }
+.lhd-plate--wide { grid-column: 1 / -1; }
+.lhd-plate__name { margin: 0 0 8px; font-family: 'Forum', Georgia, serif; font-weight: 400; font-size: 24px; color: inherit; }
+.lhd-plate__says { margin: 8px 0 0; font-size: 18px; }
+.lhd-pic { margin: 0; }
+.lhd-img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.lhd-credit { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; }
+.lhd-day .lhd-credit { color: var(--lhd-ink-2); }
+.lhd-night .lhd-credit { color: var(--lhd-frost); }
 .lhd-before { margin: 12px 0 22px; padding: 14px 18px 14px 38px; border: 1px dashed var(--lhd-frost); border-radius: 14px; font-size: 18px; }
 .lhd-sub { margin: 30px 0 10px; font-family: 'Forum', Georgia, serif; font-weight: 400; font-size: 27px; color: inherit; }
 .lhd-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: start; }
@@ -35674,7 +35683,7 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-end__go { margin: 10px 0 4px; font-size: 20px; font-weight: 700; }
 .lhd-end__says { margin: 0; font-size: 17.5px; }
 .lhd-dialbox { margin: 30px 0; }
-@media (max-width: 620px) { .lhd-card { padding: 20px 18px 18px; } .lhd-day .lhd-spot--dark, .lhd-night .lhd-spot--light { border-radius: 34px; padding: 26px 22px 22px; } .lhd-day .lhd-card { border-right-width: 8px; } .lhd-screens, .lhd-endlist { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .lhd-card { padding: 20px 18px 18px; } .lhd-day .lhd-spot--dark, .lhd-night .lhd-spot--light { border-radius: 34px; padding: 26px 22px 22px; } .lhd-day .lhd-card { border-right-width: 8px; } .lhd-screens, .lhd-endlist, .lhd-plates { grid-template-columns: 1fr; } }
 
 /* §163 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */

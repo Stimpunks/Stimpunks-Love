@@ -29,6 +29,9 @@ WHAT IT HOLDS, each a refusal:
   * IT SAYS THE NOVEL IS RYAN BOREN'S FAVOURITE BOOK, Helen's word and her ask
     the same day ("make a note to say this is ryans favourite book"), at the
     top and at his end of the crossing.
+  * EVERY PHOTOGRAPH IS A REAL ONE FROM WIKIMEDIA COMMONS, credited under
+    itself, with nobody in it (tools/yurt_rooms.py's rules), and none is a
+    picture of the book.
   * EVERY FILM SAYS HOW LONG IT RUNS BEFORE THE PRESS, and every id is
     YouTube's shape.
   * THE DRAWING'S STARS COME AND GO ONLY AT MAX GLITTER, and the page has no
@@ -190,6 +193,39 @@ def card(cls, hid, title, part, where, extra=""):
   </section>"""
 
 
+def ice():
+    """The real ice, in the light half: photographs, each credited under itself."""
+    I = DATA["ice"]
+    own("the ice", [I["intro"], I["fine"]])
+    plates = []
+    for p in I["plates"]:
+        own(p["name"], [p["name"], p["says"]])
+        wide = " lhd-plate--wide" if DATA["pictures"].get(p["picture"], {}).get("big") else ""
+        plates.append(f'<li class="lhd-plate{wide}"><h3 class="lhd-plate__name">{esc(p["name"])}</h3>{room.picture(p["picture"])}<p class="lhd-plate__says">{esc(p["says"])}</p></li>')
+    nl = "\n      "
+    return f"""
+  <section class="lhd-card lhd-ice" aria-labelledby="the-ice">
+    <h2 id="the-ice">The ice</h2>
+    <p>{esc(I['intro'])}</p>
+    <ul class="lhd-plates">
+      {nl.join(plates)}
+    </ul>
+    <p class="lhd-fine">{esc(I['fine'])}</p>
+  </section>"""
+
+
+def sky():
+    """One photograph of the night, in the dark half."""
+    S = DATA["sky"]
+    own("the night sky", [S["name"], S["says"]])
+    return f"""
+  <section class="lhd-card lhd-sky" aria-labelledby="the-dark-end">
+    <h2 id="the-dark-end">{esc(S['name'])}</h2>
+    {room.picture(S['picture'])}
+    <p class="lhd-plate__says">{esc(S['says'])}</p>
+  </section>"""
+
+
 def dial(words):
     return f"""
   <section class="lhd-dialbox">
@@ -241,6 +277,7 @@ def body():
   {room.quote('white')}
 {card("lhd-author", "ursula-k-le-guin", "Ursula K. Le Guin", DATA["author"], "Le Guin")}
 {card("lhd-book", "the-book", "The book", DATA["book"], "the book")}
+{ice()}
 {card("lhd-spot lhd-spot--dark", "the-crossing", "The crossing", DATA["crossing"], "the crossing")}
   </div>
 
@@ -257,6 +294,7 @@ def body():
   </section>
 {card("lhd-spot lhd-spot--light", "two-hands", "Two hands", DATA["hands"], "the title")}
   {room.quote('pairs')}
+{sky()}
 
   <section class="lhd-card lhd-voice" aria-labelledby="in-her-own-voice">
     <h2 id="in-her-own-voice">In her own voice</h2>
@@ -329,7 +367,7 @@ def main():
         room.refuse("the page does not load love-embed.js, so no button would ever play.")
     if re.search(r'<script src="(?!love\.js|love-embed\.js|quest\.js)', out):
         room.refuse("the page loads a script of its own. The room keeps nothing and sends nothing.")
-    if "<img" in out[out.index("<main"):]:
+    if len(re.findall(r"<img\b", out[out.index("<main"):])) != len(DATA["pictures"]):
         room.refuse("the page has a picture that did not come through the room's pictures, with a credit and a licence.")
     for page, why in (("faery-yurt.html", "its map does that"), ("solarpunk-hermitage.html", "one line near its neighbours does that")):
         if 'href="the-left-hand-of-darkness.html"' not in (ROOT / page).read_text():

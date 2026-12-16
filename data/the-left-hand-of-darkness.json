@@ -2,7 +2,7 @@
  "_what": "The Left Hand of Darkness, a room about Ursula K. Le Guin and her novel, between Ryan Boren's Solarpunk Hermitage and Helen Edgar's Faery Yurt. Helen's asks, 2026-12-16: 'Create a new room ABOUT URSULA LE GUIN AND LEFT HAND DARKNESS' and 'CONNECT FROM RYANS ROOM TO MY FAERY YURT'. Written into the-left-hand-of-darkness.html by tools/make-left-hand.py.",
  "_checked": "2026-12-16. Every fact about the novel was read that day in Wikipedia's article on it, and every fact about Le Guin in Wikipedia's article on her, each in the article's own source text. NO LINE OF THE NOVEL IS IN THIS FILE: it is Ursula K. Le Guin's and in copyright, and that includes the line its title comes from, which Wikipedia quotes and this room does not. The room does not say how the book ends. Every film was asked of YouTube's watch page that day (status OK, playable in a frame, not live, its length in seconds): the Ursula K. Le Guin Foundation's own channel, the National Book Foundation's and PBS's. Nobody here has watched them through. Both quotations were found word for word in James Legge's translation of the Tao Teh King on Project Gutenberg (ebook 216); Legge died in 1897.",
  "_favourite": "Helen Edgar, 2026-12-16: 'make a note to say this is ryans favourite book'. It is her word about Ryan, said at the top and at his end of the crossing; his to correct.",
- "_pictures": "None yet. A room of Helen's usually has real photographs from Wikimedia Commons; none was downloaded for this one without asking her first.",
+ "_pictures": "Helen said yes to real photographs on 2026-12-16 ('Add the photographs'). Each is from Wikimedia Commons, its licence, maker and date read off its Commons record that day, resized and saved with no camera data, and looked at whole: nobody is in any of them. Two more were looked at and left out, one with a person beside a tent on the pack ice and one with a small dark figure among pressure ridges that could be a person.",
  "room": {
   "eyebrow": "Ursula K. Le Guin · between the Solarpunk Hermitage and the Faery Yurt",
   "note": "nothing plays until you press",
@@ -88,35 +88,107 @@
   ],
   "interviews_intro": "The Ursula K. Le Guin Foundation has put up short pieces of her talking about this book.",
   "interviews": [
-   { "id": "uhmC-XoL1xs", "title": "The Left Hand of Darkness Interviews: People Alone Don't Function Right (Episode 1)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:05", "says": "The first of the foundation’s short pieces about the book." },
-   { "id": "MCXEsgXUtO4", "title": "The Left Hand of Darkness Interviews: Myth Is An Explanation (Episode 2)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:45", "says": "The second." },
-   { "id": "bVSL7ERb7TY", "title": "The Left Hand of Darkness Interviews: Every Book Has Its Own Rhythm (Episode 3)", "channel": "Ursula K. Le Guin Foundation", "runtime": "2:10", "says": "The third." },
-   { "id": "x6VYjWdqDQU", "title": "The Left Hand of Darkness Interviews: That's Where We Were in 1967 (Episode 6)", "channel": "Ursula K. Le Guin Foundation", "runtime": "1:39", "says": "The sixth." },
-   { "id": "7Mn4i7mUv-g", "title": "The Left Hand of Darkness Interviews: Really Good Work (Episode 7)", "channel": "Ursula K. Le Guin Foundation", "runtime": "2:02", "says": "The seventh." }
+   {
+    "id": "uhmC-XoL1xs",
+    "title": "The Left Hand of Darkness Interviews: People Alone Don't Function Right (Episode 1)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "1:05",
+    "says": "The first of the foundation’s short pieces about the book."
+   },
+   {
+    "id": "MCXEsgXUtO4",
+    "title": "The Left Hand of Darkness Interviews: Myth Is An Explanation (Episode 2)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "1:45",
+    "says": "The second."
+   },
+   {
+    "id": "bVSL7ERb7TY",
+    "title": "The Left Hand of Darkness Interviews: Every Book Has Its Own Rhythm (Episode 3)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "2:10",
+    "says": "The third."
+   },
+   {
+    "id": "x6VYjWdqDQU",
+    "title": "The Left Hand of Darkness Interviews: That's Where We Were in 1967 (Episode 6)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "1:39",
+    "says": "The sixth."
+   },
+   {
+    "id": "7Mn4i7mUv-g",
+    "title": "The Left Hand of Darkness Interviews: Really Good Work (Episode 7)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "2:02",
+    "says": "The seventh."
+   }
   ],
   "films_intro": "And three longer things: the speech she gave at the National Book Awards in 2014, and a film about her life and its trailer.",
   "films": [
-   { "id": "Et9Nf-rsALk", "title": "Ursula Le Guin", "channel": "National Book", "runtime": "6:08", "says": "Her speech at the National Book Awards in 2014, on the National Book Foundation’s own channel." },
-   { "id": "gynLfdNVVHs", "title": "Official Trailer | Worlds of Ursula K. Le Guin | American Masters | PBS", "channel": "PBS", "runtime": "2:17", "says": "The trailer for Worlds of Ursula K. Le Guin, a film about her life and work." },
-   { "id": "3ZWXqAkGEs4", "title": "Worlds of Ursula K. Le Guin | Full Documentary | Director's Cut | American Masters | PBS", "channel": "American Masters PBS", "runtime": "1:05:49", "says": "The whole film, more than an hour long." }
+   {
+    "id": "Et9Nf-rsALk",
+    "title": "Ursula Le Guin",
+    "channel": "National Book",
+    "runtime": "6:08",
+    "says": "Her speech at the National Book Awards in 2014, on the National Book Foundation’s own channel."
+   },
+   {
+    "id": "gynLfdNVVHs",
+    "title": "Official Trailer | Worlds of Ursula K. Le Guin | American Masters | PBS",
+    "channel": "PBS",
+    "runtime": "2:17",
+    "says": "The trailer for Worlds of Ursula K. Le Guin, a film about her life and work."
+   },
+   {
+    "id": "3ZWXqAkGEs4",
+    "title": "Worlds of Ursula K. Le Guin | Full Documentary | Director's Cut | American Masters | PBS",
+    "channel": "American Masters PBS",
+    "runtime": "1:05:49",
+    "says": "The whole film, more than an hour long."
+   }
   ]
  },
  "pretend": [
-  { "says": "No line of the novel is printed in this room, not even the one its title comes from. It is Ursula K. Le Guin’s, it is still in copyright, and the best place to meet her sentences is her book." },
-  { "says": "Nobody is drawn: not Le Guin, not the envoy, not Estraven, nobody from Gethen. The drawing is a sledge, a tent and two sets of tracks, and whoever made the tracks is yours to imagine." },
-  { "says": "This room does not say how the book ends." },
-  { "says": "Nobody in the book is given a diagnosis here, and its people are not offered as a picture of any of us. The people of Gethen are Le Guin’s invention. They are not a portrait of trans, non-binary or intersex people, who are real and can speak for themselves." },
-  { "says": "The book calls everybody he, and its author came to think again about that. This room says they for Estraven, which is our choice and not the book’s.", "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness" },
-  { "says": "Stimpunks is not connected with the Ursula K. Le Guin Foundation, her estate or her publishers." }
+  {
+   "says": "No line of the novel is printed in this room, not even the one its title comes from. It is Ursula K. Le Guin’s, it is still in copyright, and the best place to meet her sentences is her book."
+  },
+  {
+   "says": "Nobody is drawn: not Le Guin, not the envoy, not Estraven, nobody from Gethen. The drawing is a sledge, a tent and two sets of tracks, and whoever made the tracks is yours to imagine."
+  },
+  {
+   "says": "This room does not say how the book ends."
+  },
+  {
+   "says": "Nobody in the book is given a diagnosis here, and its people are not offered as a picture of any of us. The people of Gethen are Le Guin’s invention. They are not a portrait of trans, non-binary or intersex people, who are real and can speak for themselves."
+  },
+  {
+   "says": "The book calls everybody he, and its author came to think again about that. This room says they for Estraven, which is our choice and not the book’s.",
+   "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness"
+  },
+  {
+   "says": "Stimpunks is not connected with the Ursula K. Le Guin Foundation, her estate or her publishers."
+  }
  ],
  "ends": {
   "intro": "The crossing has two ends, and both of them are somebody’s home on the campgrounds.",
-  "light": { "href": "solarpunk-hermitage.html", "link": "Ryan’s Solarpunk Hermitage", "says": "The light end: a cabin on wheels in full morning sun, with panels on its roof, sunflowers at the door, and a cave of books inside. The Left Hand of Darkness is Ryan’s favourite book." },
-  "dark": { "href": "faery-yurt.html#yurt-map-h", "link": "Helen’s Faery Yurt and its map", "says": "The dark end: a round tent lit by candles and fairy lights, with a great many ways out of it." }
+  "light": {
+   "href": "solarpunk-hermitage.html",
+   "link": "Ryan’s Solarpunk Hermitage",
+   "says": "The light end: a cabin on wheels in full morning sun, with panels on its roof, sunflowers at the door, and a cave of books inside. The Left Hand of Darkness is Ryan’s favourite book."
+  },
+  "dark": {
+   "href": "faery-yurt.html#yurt-map-h",
+   "link": "Helen’s Faery Yurt and its map",
+   "says": "The dark end: a round tent lit by candles and fairy lights, with a great many ways out of it."
+  }
  },
  "quotes": {
   "white": {
-   "lines": ["Who knows how white attracts,", "Yet always keeps himself within black's shade,"],
+   "lines": [
+    "Who knows how white attracts,",
+    "Yet always keeps himself within black's shade,"
+   ],
    "by": "Lao Tzu, translated by James Legge",
    "work": "The Tao Teh King",
    "where": "from chapter 28",
@@ -127,7 +199,9 @@
    "gloss": "Legge wrote himself, as his century did; the book it comes from is far older, and means anybody."
   },
   "pairs": {
-   "lines": ["So it is that existence and non-existence give birth the one to (the idea of) the other; that difficulty and ease produce the one (the idea of) the other; that length and shortness fashion out the one the figure of the other; that (the ideas of) height and lowness arise from the contrast of the one with the other; that the musical notes and tones become harmonious through the relation of one with another; and that being before and behind give the idea of one following another."],
+   "lines": [
+    "So it is that existence and non-existence give birth the one to (the idea of) the other; that difficulty and ease produce the one (the idea of) the other; that length and shortness fashion out the one the figure of the other; that (the ideas of) height and lowness arise from the contrast of the one with the other; that the musical notes and tones become harmonious through the relation of one with another; and that being before and behind give the idea of one following another."
+   ],
    "prose": true,
    "by": "Lao Tzu, translated by James Legge",
    "work": "The Tao Teh King",
@@ -136,6 +210,95 @@
    "source": "https://www.gutenberg.org/ebooks/216",
    "text": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
    "source_name": "The Tao Teh King, or the Tao and its Characteristics, Project Gutenberg"
+  }
+ },
+ "ice": {
+  "intro": "Real ice, photographed by people who stood on it or flew over it. Each picture’s maker and licence is under it.",
+  "plates": [
+   {
+    "picture": "ice-sheet",
+    "name": "An ice sheet, from the air",
+    "says": "The top of the Greenland ice sheet under a layer of cloud: no rock, no tree, no edge, only ice as far as the sky."
+   },
+   {
+    "picture": "sastrugi",
+    "name": "What the wind makes of snow",
+    "says": "Sastrugi: ridges the wind carves into hard snow. A sledge has to be hauled over every one of them."
+   },
+   {
+    "picture": "crevasse",
+    "name": "A crack under the snow",
+    "says": "A narrow crevasse in a glacier in the north of Greenland, part filled with snow, with an ice axe stood beside it and somebody’s footprints going past."
+   },
+   {
+    "picture": "sastrugi-dawn",
+    "name": "The same snow in the half dark",
+    "says": "Sastrugi at the South Pole after a winter with no sun, in the blue hour before it came back. The two poles with flags are markers, so nobody loses the way."
+   }
+  ],
+  "fine": "These are places on Earth. Gethen is not one of them, and none of these is a picture of the book."
+ },
+ "sky": {
+  "picture": "aurora",
+  "name": "The dark end",
+  "says": "The northern lights over snow-covered mountains in Norway, with the lamps of a small place at the water’s edge. A winter night is not empty."
+ },
+ "pictures": {
+  "ice-sheet": {
+   "file": "the-left-hand-of-darkness/ice-sheet.jpg",
+   "kind": "photograph",
+   "by": "Jeremy Harbeck (NASA)",
+   "date": "2024",
+   "shows": "A vast flat field of ice seen from the air, grey-blue and streaked with paler bands, running to a level horizon under a low ceiling of grey cloud with a strip of pale gold light between them.",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:The_surface_of_the_Greenland_Ice_Sheet.jpg",
+   "real": "A photograph of the surface of the Greenland ice sheet credited on Commons to Jeremy Harbeck of NASA, by way of AntarcticGlaciers.org.",
+   "big": true
+  },
+  "sastrugi": {
+   "file": "the-left-hand-of-darkness/sastrugi.jpg",
+   "kind": "photograph",
+   "by": "Bjørn Christian Tørrissen",
+   "date": "2023",
+   "shows": "Hard white snow carved by wind into hundreds of sharp, overlapping ridges like frozen waves, casting blue shadows, with snowy mountains far off under a clear blue sky.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Svalbard-Sastrugi-Snow.jpg",
+   "real": "A photograph taken on the plateau on top of Sukkertoppen, by Longyearbyen on Spitsbergen, on 4 April 2023, with its camera record on Commons."
+  },
+  "crevasse": {
+   "file": "the-left-hand-of-darkness/crevasse.jpg",
+   "kind": "photograph",
+   "by": "Finn-j",
+   "date": "1978",
+   "shows": "A smooth white snowfield with a long, narrow, snow-filled crack running across it, its edges squeezed up into low crumpled banks. An ice axe stands upright in the snow beside it, and a line of footprints passes in front, under a dark sky.",
+   "licence": "CC0",
+   "commons": "https://commons.wikimedia.org/wiki/File:Compressed_crevasse-North_Greenland-1978.jpg",
+   "real": "A photograph taken on a glacier north-east of Qaanaaq in North Greenland on 20 August 1978, by the person who uploaded it."
+  },
+  "sastrugi-dawn": {
+   "file": "the-left-hand-of-darkness/sastrugi-dawn.jpg",
+   "kind": "photograph",
+   "by": "John Hardin",
+   "date": "2020",
+   "shows": "Wind-carved drifts of snow in deep blue half-light, smooth and curved like dunes, with two thin poles carrying small flags standing far off against a paler blue sky.",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Sastrugi_at_Dawn.jpg",
+   "real": "A photograph of sastrugi that formed over winter at the South Pole, taken in September 2020 by the person who uploaded it, with its camera record on Commons."
+  },
+  "aurora": {
+   "file": "the-left-hand-of-darkness/aurora.jpg",
+   "kind": "photograph",
+   "by": "Eric Kilby",
+   "date": "2023",
+   "shows": "A night sky full of stars with wide curtains and one bright band of green northern lights, above dark snow-covered mountains and still water, with a line of warm orange lamps at the foot of the mountains reflected in the water.",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Aurora_in_Norway1.jpg",
+   "real": "A photograph taken in Norway on 20 February 2023 and published by its photographer on Flickr, with its camera record on Commons.",
+   "big": true
   }
  }
 }
