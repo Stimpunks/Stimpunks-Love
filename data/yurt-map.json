@@ -26,6 +26,7 @@
     { "name": "the hammock", "short": "hammock", "angle": -133, "r": 0.62 },
     { "name": "Midwinter in the Yurt, in its box by the door", "short": "Midwinter", "angle": -130, "r": 0.88, "page": "midwinter-in-the-yurt.html" },
     { "name": "The Star Window, up through the crown", "short": "The Star Window", "angle": 172, "r": 0.32, "page": "the-star-window.html" },
-    { "name": "The Kaleidoscope, on the low table", "short": "The Kaleidoscope", "angle": -75, "r": 0.36, "page": "the-kaleidoscope.html" }
+    { "name": "The Kaleidoscope, on the low table", "short": "The Kaleidoscope", "angle": -75, "r": 0.36, "page": "the-kaleidoscope.html" },
+    { "name": "a poster for Horizons Cafe, up the mountain at David’s cabin", "short": "Horizons Cafe", "angle": 107, "r": 0.86, "page": "horizons-cafe.html" }
   ]
 }

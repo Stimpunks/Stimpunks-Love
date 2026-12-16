@@ -1235,6 +1235,15 @@ KLD_INK = "#F6EEF8"
 KLD_INK2 = "#CDBAD5"
 KLD_BRASS = "#EFC56B"
 
+# Horizons Cafe (§163), the annexe off David's cabin: a bright room at the summit in the morning.
+HZC_SNOW = "#F3F6F4"
+HZC_PAPER = "#FFFDF8"
+HZC_INK = "#1D2A26"
+HZC_INK2 = "#4B5A54"
+HZC_PINE = "#1C5A43"
+HZC_BOARD = "#2C4A3E"
+HZC_CREMA = "#F3C969"
+HZC_COFFEE = "#5A3825"
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
     # colour and its name is set on it in the ink picked for that fill, light
@@ -1797,6 +1806,22 @@ PAIRS = [
     (LHD_SNOW,    LHD_NIGHT2, False, "the left hand of darkness: paragraphs and headings on a card in the dark half"),
     (LHD_FROST,   LHD_NIGHT2, False, "the left hand of darkness: who a film is from, and fine print on a card in the dark half"),
     (LHD_STOVE,   LHD_NIGHT2, False, "the left hand of darkness: a link on a card in the dark half"),
+    (HZC_INK,     HZC_SNOW,  False, "horizons cafe: body text on the snow, a table's words and the sign-off"),
+    (HZC_INK2,    HZC_SNOW,  False, "horizons cafe: the eyebrow, the note at the top, and a picture's credit on a table"),
+    (HZC_PINE,    HZC_SNOW,  False, "horizons cafe: links on the snow, the sign-off's and the job marker's among them, and the focus ring"),
+    (HZC_COFFEE,  HZC_SNOW,  False, "horizons cafe: the room's name on the snow, and the cup on the guild's board"),
+    (HZC_INK,     HZC_PAPER, False, "horizons cafe: paragraphs on a card and a leaflet"),
+    (HZC_INK2,    HZC_PAPER, False, "horizons cafe: a picture's credit, a leaflet's second line and a way out's second line on a card"),
+    (HZC_PINE,    HZC_PAPER, False, "horizons cafe: a link on a card and a leaflet"),
+    (HZC_COFFEE,  HZC_PAPER, False, "horizons cafe: headings and a window's name on a card"),
+    (HZC_PAPER,   HZC_PINE,  False, "horizons cafe: a poster printed in pine, its name and its words"),
+    (HZC_CREMA,   HZC_PINE,  False, "horizons cafe: the kind of thing a pine poster is for"),
+    (HZC_PAPER,   HZC_COFFEE, False, "horizons cafe: a poster printed in coffee"),
+    (HZC_CREMA,   HZC_COFFEE, False, "horizons cafe: the kind of thing a coffee poster is for"),
+    (HZC_SNOW,    HZC_COFFEE, False, "horizons cafe: a table's name on its cloth"),
+    (HZC_PAPER,   HZC_BOARD, False, "horizons cafe: a poster printed in felt green"),
+    (HZC_SNOW,    HZC_BOARD, False, "horizons cafe: a display board's name and its lines on the felt"),
+    (HZC_CREMA,   HZC_BOARD, False, "horizons cafe: a link on a display board, and the kind of thing a felt poster is for"),
     (STW_INK,     STW_SKY,   False, "the star window: body text, the room's name and the stars on the sky"),
     (STW_INK2,    STW_SKY,   False, "the star window: the eyebrow, the time, the hints, a star's name on the chart and the sign-off"),
     (STW_GOLD,    STW_SKY,   False, "the star window: links, a picked constellation's name on the chart, and the fallen star on the guild's board"),
@@ -4792,6 +4817,14 @@ VIA_COMPOSITE = {
 }
 
 ORNAMENT = {
+    "#c8a274": "horizons cafe: --hzc-wood, the timber frame round every photograph and display board, the front edge of a table and the floor in the drawing, 2.17 on --hzc-snow and 2.33 on --hzc-paper. It carries no word.",
+    "#b4583a": "horizons cafe: --hzc-terra, the terracotta pots and one armchair in the drawing, 4.39 on --hzc-snow. It carries no word.",
+    "#3f8a5b": "horizons cafe: --hzc-leaf, every leaf in the drawing, 3.86 on --hzc-snow. It carries no word.",
+    "#bcd8ea": "horizons cafe: --hzc-sky, the sky in the drawn windows, 1.46 on --hzc-paper. It carries no word; the rock under it is what draws the peaks.",
+    "#7f8fa0": "horizons cafe: --hzc-rock, the rock of the drawn peaks and the steam off a cup, 3.26 on --hzc-paper. It carries no word.",
+    "#b9c6bf": "horizons cafe: --hzc-line, the edge of every card, leaflet and table, 1.62 on --hzc-snow and 1.74 on --hzc-paper. It carries no word; nothing in the room is told apart by this line alone.",
+    "#3b6b7a": "horizons cafe: --hzc-chair, two armchairs in the drawing, 5.41 on --hzc-snow. It carries no word.",
+    "#e3a857": "horizons cafe: --hzc-cushion, the cushion on every armchair in the drawing, 1.93 on --hzc-snow; it sits on the chair, not the ground. It carries no word.",
     "#7fa6c9": "midwinter in the yurt: --mdw-frost, the edge of every card, picture and button, 6.77 on --mdw-night and 5.65 on --mdw-drift. It carries no word.",
     "#7a3a45": "space time: --spt-line, the edge of every card, picture and button, 2.29 on --spt-deep and 2.11 on --spt-panel. It carries no word; a hovered button's edge is the near blue.",
     "#aebbd3": "cloud atlas: --cla-under, the shade along the foot of every cloud, in the drawing and under every card, 1.79 on --cla-cloud and 7.79 on --cla-sky. It carries no word.",

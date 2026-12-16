@@ -3288,6 +3288,15 @@
   --lhd-stove: #F3A75C; --lhd-ice: #E9EFF2; --lhd-drift: #FFFFFF; --lhd-ink: #14202B;
   --lhd-ink-2: #43535F; --lhd-deep: #0F4C6E; --lhd-shade: #9FB4C2; --lhd-line: #4A5068; --lhd-sky: #CFDDE6;
 
+  /* Horizons Cafe (§163): the annexe off David's cabin at the summit, in daylight. The ground is light off
+     snow (--hzc-snow) and every card is paper; the display boards are green felt (--hzc-board) in a timber
+     frame, a table wears a coffee-brown cloth, and the pots are terracotta. Pine, coffee and felt are the
+     three inks a poster is printed in. */
+  --hzc-snow: #F3F6F4; --hzc-paper: #FFFDF8; --hzc-ink: #1D2A26; --hzc-ink-2: #4B5A54;
+  --hzc-pine: #1C5A43; --hzc-board: #2C4A3E; --hzc-crema: #F3C969; --hzc-coffee: #5A3825;
+  --hzc-wood: #C8A274; --hzc-terra: #B4583A; --hzc-leaf: #3F8A5B; --hzc-sky: #BCD8EA;
+  --hzc-rock: #7F8FA0; --hzc-line: #B9C6BF; --hzc-chair: #3B6B7A; --hzc-cushion: #E3A857;
+
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
      a smart home at night, blue-charcoal and never brown, and the ground the
@@ -20160,7 +20169,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §164
+   class on it is `bb-`, its sizes are in points and millimetres, and §165
    prints it and nothing else. */
 
 .room-broadside {
@@ -20221,7 +20230,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §164 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §165 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -29498,6 +29507,12 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
   border-radius: 6px; box-shadow: 0 0 0 14px var(--efw-iron), 0 10px 0 14px var(--efw-led-1);
 }
 .efw-walk-screen iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--efw-night); }
+/* The door into Horizons Cafe, the annexe (§163), a little way in on the left: its name on a board in
+   the cabin's own night, over a doorway full of the cafe's daylight. */
+.efw-walk-way { --ps-way: var(--efw-text); justify-content: center; font-family: 'Staatliches', var(--sans), sans-serif; letter-spacing: .04em; font-size: 32px; line-height: 1.1; background: var(--efw-night); }
+.efw-walk-way .ps-way__no { color: var(--efw-link); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.efw-walk-cafe .ps-way { top: 130px; height: 140px; padding: 0 40px; }
+.efw-walk-cafe .ps-walkin { top: 282px; }
 
 /* §119 ── ROOM: World (past the Garden, on the garden spider's web) ─────────────
    Ryan's brief and calls, 2026-10-18: a list of every room on the street, who
@@ -35746,7 +35761,131 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-walk-cabin .ps-walkin { top: 420px; }
 @media (max-width: 620px) { .lhd-card { padding: 20px 18px 18px; } .lhd-spot--dark, .lhd-spot--light { border-radius: 34px; padding: 26px 22px 22px; } .lhd-card--day { border-right-width: 8px; } .lhd-screens, .lhd-endlist, .lhd-plates { grid-template-columns: 1fr; } }
 
-/* §163 ── Small screens───────────────────────────────────────────────────────
+/* §163 ── SUBROOM: Horizons Cafe (an annexe off the mountain cabin, at the summit)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's ask, 2026-12-16, for David Gray-Hammond: a cafe built onto his cabin, to share everything
+   on NeuroHub Horizons. Written by tools/make-horizons-cafe.py out of data/horizons-cafe.json.
+
+   THE WORLD IS A BRIGHT ROOM AT ALTITUDE IN THE MORNING. The cabin it opens off is blue-charcoal at night
+   and lit by strips of a chosen colour; this is its daylight half. The ground is light off snow, every
+   card is a sheet of paper, and the three things that make it a stall at an event each have their own
+   surface: A POSTER is a sheet printed in one of three inks (pine, coffee, felt) with a brass pin at its
+   top; A DISPLAY BOARD is green felt in a timber frame, pale words and brass links; A TABLE wears a
+   coffee-brown cloth over its front edge and its leaflets lie on paper. The photographs are the windows.
+
+   What it must not become: THE MOUNTAIN CABIN is night, charcoal and LED; if this room goes dark it is
+   the cabin again. THE COMMUNITY LIBRARY and CAVENDISH are rooms of shelves and desks; this one is walls
+   and tables. BREW AND STEW and A QUIET PINT are places to eat and drink, warm and brown: here the brown
+   is only the cloth and the coffee, and the ground stays snow.
+
+   Nothing moves at any setting, and the page has no script of its own. No photograph is filtered or
+   covered. Young Serif sets the names; Atkinson Hyperlegible Next, one of the faces Horizons itself
+   offers its readers, sets everything read, at one weight. */
+body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.6; }
+.hzc-page { max-width: 1060px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-horizons-cafe a { color: var(--hzc-pine); }
+.room-horizons-cafe :focus-visible { outline: 3px solid var(--hzc-pine); outline-offset: 3px; }
+.hzc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.hzc-top__note, .hzc-eyebrow { margin: 0; color: var(--hzc-ink-2); letter-spacing: .04em; }
+.hzc-head { margin: 30px 0 18px; }
+.hzc-page h1 { margin: 6px 0 12px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 9.5vw, 104px); line-height: 1; color: var(--hzc-coffee); }
+.hzc-lede { max-width: 66ch; margin: 0 0 20px; font-size: 21px; }
+.hzc-page h2 { margin: 0 0 12px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.15; color: var(--hzc-coffee); }
+.hzc-page h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; }
+.hzc-art { display: block; width: 100%; height: auto; border: 1px solid var(--hzc-line); border-radius: 14px; background: var(--hzc-paper); }
+.hzc-art__wall { fill: var(--hzc-paper); }
+.hzc-art__floor, .hzc-art__top, .hzc-art__sill { fill: var(--hzc-wood); }
+.hzc-art__board, .hzc-art__plank { fill: none; stroke: var(--hzc-coffee); stroke-width: 2; }
+.hzc-art__plank { stroke-width: 1; }
+.hzc-art__sky { fill: var(--hzc-sky); }
+.hzc-art__rock { fill: var(--hzc-rock); }
+.hzc-art__snow { fill: var(--hzc-snow); }
+.hzc-art__pine, .hzc-art__poster--pine { fill: var(--hzc-pine); }
+.hzc-art__frame { fill: none; stroke: var(--hzc-wood); stroke-width: 8; }
+.hzc-art__poster--coffee, .hzc-art__cloth, .hzc-art__leg, .hzc-art__book { fill: var(--hzc-coffee); }
+.hzc-art__poster--board, .hzc-art__counter, .hzc-art__book--2 { fill: var(--hzc-board); }
+.hzc-art__type { fill: none; stroke: var(--hzc-paper); stroke-width: 2.4; stroke-linecap: round; }
+.hzc-art__pot { fill: var(--hzc-terra); }
+.hzc-art__leaf { fill: var(--hzc-leaf); }
+.hzc-art__stalk { fill: none; stroke: var(--hzc-leaf); stroke-width: 2; stroke-linecap: round; }
+.hzc-art__chair--a { fill: var(--hzc-chair); }
+.hzc-art__chair--b { fill: var(--hzc-terra); }
+.hzc-art__seat { fill: var(--hzc-ink); fill-opacity: .16; }
+.hzc-art__cushion { fill: var(--hzc-cushion); }
+.hzc-art__machine { fill: var(--hzc-ink); }
+.hzc-art__cup { fill: var(--hzc-snow); stroke: var(--hzc-ink-2); stroke-width: 1.4; }
+.hzc-art__handle { fill: none; stroke: var(--hzc-ink-2); stroke-width: 2; stroke-linecap: round; }
+.hzc-art__steam { fill: none; stroke: var(--hzc-rock); stroke-width: 1.6; stroke-linecap: round; }
+.hzc-card { margin: 30px 0; padding: 26px 30px 26px; background: var(--hzc-paper); border: 1px solid var(--hzc-line); border-radius: 18px; }
+.hzc-card > p { max-width: 68ch; }
+.hzc-facts, .hzc-points, .hzc-pretend ul { margin: 10px 0 6px; padding-left: 22px; }
+.hzc-facts li, .hzc-points li, .hzc-pretend li { margin-bottom: 10px; max-width: 70ch; }
+.hzc-src { font-size: 16px; white-space: nowrap; }
+/* The poster wall: sheets in three inks, each pinned at its top. */
+.hzc-posters { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 20px; }
+.hzc-poster { position: relative; border-radius: 4px; box-shadow: 0 3px 0 0 var(--hzc-line); }
+.hzc-poster--pine { background: var(--hzc-pine); }
+.hzc-poster--coffee { background: var(--hzc-coffee); }
+.hzc-poster--board { background: var(--hzc-board); }
+.hzc-poster::before { content: ""; position: absolute; left: 50%; top: 8px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--hzc-crema); }
+.room-horizons-cafe .hzc-poster__go { display: flex; flex-direction: column; gap: 8px; min-height: 250px; padding: 34px 18px 20px; color: var(--hzc-paper); text-decoration: none; }
+.room-horizons-cafe .hzc-poster__go:focus-visible { outline-color: var(--hzc-crema); outline-offset: -6px; }
+.hzc-poster__kind { font-size: 14.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--hzc-crema); }
+.hzc-poster__name { font-family: 'Young Serif', Georgia, serif; font-size: 25px; line-height: 1.14; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hzc-poster__says { font-size: 17px; line-height: 1.45; }
+/* The windows: the photographs, each in a timber frame. */
+.hzc-plates { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; align-items: start; }
+.hzc-plate { list-style: none; }
+.hzc-plate--wide { grid-column: 1 / -1; }
+.hzc-plate__name { margin: 0 0 8px; font-size: 22px; color: var(--hzc-coffee); }
+.hzc-plate__says { margin: 8px 0 0; font-size: 18px; }
+.hzc-pic, .hzc-own { margin: 0; }
+.hzc-img { display: block; width: 100%; height: auto; border: 8px solid var(--hzc-wood); border-radius: 4px; box-sizing: border-box; }
+.hzc-ownimg { display: block; width: 100%; height: auto; border: 1px solid var(--hzc-line); border-radius: 6px; }
+.hzc-credit { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--hzc-ink-2); }
+.hzc-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 18px; align-items: start; }
+/* The display boards: green felt in a timber frame. */
+.hzc-boards { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 26px; align-items: start; }
+.hzc-board { padding: 22px 24px 18px; background: var(--hzc-board); color: var(--hzc-snow); border: 10px solid var(--hzc-wood); border-radius: 6px; }
+.hzc-board__name { margin: 0 0 12px; font-size: 27px; line-height: 1.15; color: var(--hzc-snow); }
+.hzc-board__lines { margin: 0; padding-left: 20px; }
+.hzc-board__lines li { margin-bottom: 12px; font-size: 18px; }
+.room-horizons-cafe .hzc-board a { color: var(--hzc-crema); }
+.hzc-board :focus-visible { outline-color: var(--hzc-crema); }
+.hzc-board__go { margin: 14px 0 0; font-size: 19px; }
+/* The tables: a cloth over the front edge, and what lies on the table on paper. */
+.hzc-tables { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 30px; }
+.hzc-table { border-radius: 10px; border: 1px solid var(--hzc-line); border-bottom: 14px solid var(--hzc-wood); overflow: hidden; }
+.hzc-table__name { margin: 0; padding: 14px 24px; background: var(--hzc-coffee); color: var(--hzc-snow); font-size: 26px; line-height: 1.15; }
+.hzc-table__top { padding: 18px 24px 22px; background: var(--hzc-snow); }
+.hzc-table__says { margin: 0 0 14px; max-width: 66ch; }
+.hzc-table__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; max-width: 880px; }
+.hzc-leaflets { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.hzc-leaflet { padding: 12px 14px; background: var(--hzc-paper); border: 1px solid var(--hzc-line); border-left: 6px solid var(--hzc-pine); border-radius: 4px; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
+.hzc-leaflet__says { display: block; margin-top: 4px; font-size: 16px; color: var(--hzc-ink-2); }
+.hzc-waylist { list-style: none; margin: 0; padding: 0; }
+.hzc-waylist li { margin-bottom: 12px; font-size: 21px; }
+.hzc-way__says { display: block; font-size: 17px; color: var(--hzc-ink-2); }
+.hzc-dialbox { margin: 30px 0; }
+/* Walked into on Paper Street (walk-horizons-cafe.js): a long bright room, windows of drawn peaks down
+   both sides, the page at the far end, and the poster wall, the boards, the tables and the real views
+   lifted off the page onto boards between armchairs and plants. A lifted board wears the page's body
+   class on a div, so the body's ink and face are said again here, and a long board scrolls in a frame
+   of its own. */
+.hzc-walk { --ps-frame: var(--hzc-wood); --ps-back: var(--hzc-snow); --ps-backcloth: none; }
+.hzc-walk-page { --ps-takes: auto; overflow: hidden; background: var(--hzc-snow); border-radius: 6px; box-shadow: 0 0 0 12px var(--hzc-wood); }
+.hzc-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--hzc-snow); }
+.hzc-walk-board { --ps-takes: auto; max-height: 860px; overflow-y: auto; border-radius: 6px; box-shadow: 0 0 0 12px var(--hzc-wood); background: var(--hzc-paper); color: var(--hzc-ink); font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.6; }
+.hzc-walk-board .hzc-card { margin: 0; border: 0; border-radius: 0; }
+.hzc-walk-board h2 { margin: 0 0 12px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15; color: var(--hzc-coffee); }
+/* Lifted onto a wall on Cel Street (cel-in-horizons-cafe.js): a window is one photograph off the page
+   with its name and its credit, on paper. */
+.hzc-cel-lift { background: var(--hzc-paper); color: var(--hzc-ink); border-radius: 6px; }
+.hzc-cel-lift .hzc-card { margin: 0; border: 0; }
+.hzc-cel-lift .hzc-plate { padding: 10px 14px 12px; }
+@media (max-width: 620px) { .hzc-card { padding: 20px 16px; } .hzc-boards, .hzc-plates, .hzc-table__pics { grid-template-columns: 1fr; } .hzc-board { padding: 18px 16px 14px; } .hzc-table__top { padding: 16px; } }
+
+/* §164 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -35850,7 +35989,7 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §163 says every
+   shipped with no rule here at all — which on a street whose §164 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -35974,7 +36113,7 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §164 ── Print ───────────────────────────────────────────────────────────────
+/* §165 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 

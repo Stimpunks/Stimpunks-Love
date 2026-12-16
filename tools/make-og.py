@@ -2128,6 +2128,11 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--stw .stw-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--stw h1 {{ font-size: 84px; margin: 0 !important; }}
 .og--stw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--hzc {{ width: 100%; max-width: none; margin: 0; padding: 30px 60px; display: flex; flex-direction: column; gap: 12px; }}
+.og--hzc .hzc-art {{ width: 100%; height: 330px; }}
+.og--hzc .hzc-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--hzc h1 {{ font-size: 80px; margin: 0 !important; }}
+.og--hzc .og-lede {{ font-size: 21px; line-height: 1.35; margin: 0; }}
 .og--cla {{ width: 100%; max-width: none; margin: 0; padding: 34px 60px; display: flex; flex-direction: column; gap: 13px; }}
 .og--cla .cla-art {{ width: 100%; height: 322px; }}
 .og--cla .cla-eyebrow {{ margin: 0; font-size: 17px; }}
@@ -3364,6 +3369,23 @@ def card_stw(p):
         f"hundreds of small stars, a few of them gold, and thin lines joining some into shapes. Beside "
         f"it, small pale words reading off the faery yurt, up through the crown, then "
         f"\u201c{p['h1text']}\u201d in large thin pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_hzc(p):
+    return (
+        "",
+        '<div class="hzc-page og og--hzc" data-fit="card">'
+        + p["hzcart"].replace('viewBox="0 0 1200 400"', 'viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice"') +
+        f'<p class="hzc-eyebrow">an annexe off david&rsquo;s cabin &middot; at the summit</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div>',
+        f"A pale card, the colour of light off snow, with a drawing across the top: a bright cafe with three big "
+        f"windows full of snowy peaks, posters between them, a counter with a coffee machine, armchairs round a "
+        f"low table, a long table with leaflets and books on it, and plants everywhere. Under it, small words "
+        f"reading an annexe off David\u2019s cabin, at the summit, then \u201c{p['h1text']}\u201d in large "
+        f"coffee-brown lettering. Under that: {p['desc_plain']}",
     )
 
 
@@ -7066,6 +7088,7 @@ CARDS = {
     "room-kaleidoscope": card_kld,
     "room-space-time": card_spt,
     "room-cloud-atlas": card_cla,
+    "room-horizons-cafe": card_hzc,
     "room-left-hand": card_lhd,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
@@ -7185,6 +7208,7 @@ def main():
         ("mdwstage", "midwinter-in-the-yurt.html", r'(<div class="mdw__stage".*?</svg>\s*</div>)'),
         ("sptart", "space-time.html", r'(<svg class="spt-art".*?</svg>)'),
         ("claart", "cloud-atlas.html", r'(<svg class="cla-art".*?</svg>)'),
+        ("hzcart", "horizons-cafe.html", r'(<svg class="hzc-art".*?</svg>)'),
         ("lhdart", "the-left-hand-of-darkness.html", r'(<svg class="lhd-art".*?</svg>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),

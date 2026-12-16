@@ -1093,6 +1093,23 @@
    "learned": "Space Time is Helen Edgar's, off her yurt: a room of old light, with real telescope pictures and how long ago their light set out, music that moves from ear to ear, slow films of deep space, and an honest account of what research says about ADHD, time and 8D sound."
   },
   {
+   "id": "hzc-cup",
+   "page": "horizons-cafe.html",
+   "room": "Horizons Cafe",
+   "title": "Whose cup is this?",
+   "posted": "Somebody has left a coffee cup on the floor of the new cafe built onto the cabin at the top of the mountain. Go up, find the cup, and read what is written on it.",
+   "rank": 3,
+   "takes": "two minutes, or as long as a coffee",
+   "target": "a white cup with a heart in its foam, left on the floor",
+   "code": "CREMA",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and take the cable car up to the cabin.",
+    "In the cabin, by the cable car and the way down, there is a line about a new door.",
+    "At the very bottom of Horizons Cafe, under whose it all is."
+   ],
+   "learned": "Horizons Cafe is an annexe off David Gray-Hammond's cabin, asked for by Helen Edgar: posters, display boards and tables for everything on NeuroHub Horizons, with real photographs of the Dolomites in the windows, and nothing for sale in the room itself."
+  },
+  {
    "id": "cla-cloud",
    "page": "cloud-atlas.html",
    "room": "Cloud Atlas",

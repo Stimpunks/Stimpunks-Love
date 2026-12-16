@@ -134,6 +134,20 @@
     return s;
   }
 
+  // The door into Horizons Cafe: a timber frame, daylight, a snowy peak far
+  // off through it and a plant on the sill, in the cafe's own colours.
+  function cafeDoor(w, h) {
+    var s = svg(w, h);
+    s.appendChild(el('rect', { x: 0, y: 290, width: w, height: h - 290, fill: 'var(--hzc-wood)' }));
+    s.appendChild(el('rect', { x: 34, y: 324, width: w - 68, height: h - 324, fill: 'var(--hzc-snow)' }));
+    s.appendChild(el('rect', { x: 34, y: 324, width: w - 68, height: 190, fill: 'var(--hzc-sky)' }));
+    s.appendChild(el('path', { d: 'M34 514 L150 400 L230 470 L320 372 L' + (w - 34) + ' 500 V514 Z', fill: 'var(--hzc-rock)' }));
+    s.appendChild(el('path', { d: 'M320 372 L356 420 L330 410 L316 432 L296 404 Z', fill: 'var(--hzc-snow)' }));
+    s.appendChild(el('path', { d: 'M' + (w - 150) + ' ' + (h - 96) + ' h80 l-14 96 h-52 Z', fill: 'var(--hzc-terra)' }));
+    [-30, 0, 30].forEach(function (dx) { s.appendChild(el('circle', { cx: w - 110 + dx, cy: h - 150 - Math.abs(dx), r: 30, fill: 'var(--hzc-leaf)' })); });
+    return s;
+  }
+
   window.lovePaperRooms = window.lovePaperRooms || {};
   window.lovePaperRooms['the-mountain-cabin.html'] = {
     prefix: 'efw-walk',
@@ -161,10 +175,18 @@
       var page = kit.screen(kit.page, 'The cabin’s own page, on the big screen in front of the window');
       var screen = kit.item(page, { x: 0, z: END, w: sw, h: sh, y: 40, cls: 'efw-walk-screen' });
 
+      // The door into Horizons Cafe, the annexe (Helen Edgar's ask, 2026-12-16,
+      // David's to keep or send back): daylight in a timber frame, on the left
+      // a little way in, made before the page so the keyboard meets it first.
+      var cafe = kit.door('horizons-cafe.html', { art: cafeDoor(480, 760), name: 'Horizons Cafe', no: 'the annexe', label: 'efw-walk-way', cls: 'efw-walk-cafe',
+                                                  x: -WIDE + 330, z: 760, w: 480, h: 760, turn: 0.75 });
+      decor.push(cafe);
+
       var stops = [
         kit.stop({ name: 'inside the cabin door, the window wall ahead and the moon in it', spot: { x: 0, z: 0 } }),
         kit.stop({ name: 'by the stove, its fire behind the glass, and the one wolf asleep on the rug', spot: kit.front(fire, 900) }, fire),
         kit.stop({ name: 'at the high-back sofa along the wall', spot: kit.front(lounge, 1100) }, lounge),
+        kit.stop({ name: 'at the door into Horizons Cafe, the annexe, daylight and plants in it', spot: kit.front(cafe, F * 1.2), link: cafe.link }, cafe),
         kit.stop({ name: 'at the big screen in front of the window, with the room’s own page on it', spot: { x: 0, z: END - F }, link: page }, screen)
       ];
 

@@ -135,7 +135,18 @@
       }
       logWall(at(L, 0, -D / 2, LEFT), D, []);
       logWall(at(R, 0, -D / 2, RIGHT), D, []);
-      logWall(at(0, 0, 0, Math.PI), W, [[2.4, 3.6, 0, 2.2]]);       // the door, on the left as you face in
+      // Two doors in the front wall: the way in, on the left as you face in,
+      // and (Helen Edgar's ask, 2026-12-16, David's to keep or send back) the
+      // door into Horizons Cafe, the annexe, on the right, with daylight in it.
+      logWall(at(0, 0, 0, Math.PI), W, [[2.4, 3.6, 0, 2.2], [-3.1, -1.9, 0, 2.2]]);
+      kit.flat(new kit.THREE.PlaneGeometry(1.2, 2.2), at(2.5, 1.1, 0.1, Math.PI), '--hzc-snow');
+      box(1.4, 0.12, 0.16, at(2.5, 2.26, 0), '--hzc-wood', false);
+      [1.84, 3.16].forEach(function (x) { box(0.12, 2.2, 0.16, at(x, 1.1, 0), '--hzc-wood', false); });
+      // A plant either side of it, in terracotta, out of the cafe.
+      [1.45, 3.55].forEach(function (x) {
+        kit.cyl(0.16, 0.11, 0.26, at(x, 0.13, -0.35), '--hzc-terra', false, 12);
+        for (var lf = 0; lf < 6; lf++) kit.piece(new kit.THREE.ConeGeometry(0.05, 0.7 + (lf % 3) * 0.2, 5), at(x + Math.sin(lf) * 0.06, 0.6 + (lf % 3) * 0.1, -0.35 + Math.cos(lf) * 0.06, lf, 0.14), '--hzc-leaf', false);
+      });
       // Below and above the window, the back wall is logs too.
       logWall(at(0, 0, BACK), W, [[-W / 2, W / 2, WIN.y0, WIN.y1]]);
       // Knots in the logs, an oval of the dark wherever a branch was, on the
@@ -558,6 +569,7 @@
           { name: 'at the low table, with the crisps, the sweets and the cups', x: 2.5, z: -2.2, yaw: 0.05, pitch: -0.42, acts: [pour] },
           { name: 'at the big screen, with David’s playlist on it', x: R - 3.0, z: -4.0, yaw: RIGHT, frame: screen.el },
           { name: 'at the songs on the big screen, one press each', x: R - 2.4, z: -1.3, yaw: RIGHT, frame: songs.el },
+          { name: 'at the other door in the front wall, daylight and plants in it: Horizons Cafe, the annexe', room: 'Horizons Cafe', page: 'horizons-cafe.html', x: 2.5, z: -1.7, yaw: Math.PI },
           { name: 'at the window, the lake under the full moon and the pack outside', x: -3.0, z: BACK + 1.9, yaw: 0, frame: go.el, acts: [cable] },
           { name: 'at the window, where the pack can be heard howling', x: -2.4, z: BACK + 1.9, yaw: 0.15, frame: howl.el, acts: [cable] }
         ]

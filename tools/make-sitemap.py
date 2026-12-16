@@ -134,6 +134,8 @@ ORDER = ["index.html",
          # The summit: David's log cabin, up the cable car from the field, off
          # the main campsite and still the campgrounds'.
          "the-mountain-cabin.html",
+         # An annexe off the cabin: Horizons Cafe, asked for by Helen for David.
+         "horizons-cafe.html",
          # Past the campgrounds and through its wood, the land the street
          # lives on: Nature's Contribution, then its places as they open, in
          # the order its fingerpost's arms run.

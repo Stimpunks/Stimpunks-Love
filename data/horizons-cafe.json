@@ -1,0 +1,251 @@
+{
+  "_what": "Horizons Cafe, an annexe off David Gray-Hammond's mountain cabin. Helen Edgar's ask, 2026-12-16: 'create an annexe to david's mountain cabin with a cafe space and coffee shop for him to share everything on here https://horizons.neurohubcommunity.org/ ... Have posters up about everything on offer, tables and cosy arm chairs for people to sit around and have coffee, lots of plants around and mountain views of snowy mountains. - not ai real wiki commons photos. have tables like an event with resources and posters and images of books and resources on and wall display boards about all products. share on cel street and paper street. link from helens' faery yurt too. Call it horizons Cafe'. Written into horizons-cafe.html by tools/make-horizons-cafe.py.",
+  "_checked": "2026-12-16. Every offer was read that day on horizons.neurohubcommunity.org: its front page and /courses/, /courses/which-course/, /webinars/, /platform/, /self-publishing/, /fidget/, /about/, /professionals/, /work/, /glossary/, /join/ and /recommends/philiasense/. Where a link leaves Horizons it is the address Horizons itself gives. NO PRICE IS IN THIS FILE: Horizons' front page and its courses page disagreed about the launch prices that day, and prices change, so the room sends people to Horizons for them. The nine photographs' licences were read through the Commons API the same day. The three pictures in `own` are NeuroHub Horizons' own, downloaded from its site that day and hung at Helen's ask; she co-created Re-Storying Autism and Horizons is made in partnership with her Autistic Realms.",
+  "room": {
+    "eyebrow": "an annexe off David’s cabin · at the summit",
+    "note": "nothing here is for sale on this page · every poster goes to Horizons",
+    "back": "back through the door into David’s cabin",
+    "dial": "Nothing in this room moves at any setting, so the dial changes only the rest of the street for you.",
+    "credits": "This annexe was asked for by Helen Edgar on 16 December 2026, for David Gray-Hammond, whose cabin it opens off. It is his to keep, change or send back. Everything on the posters, the boards and the tables is NeuroHub Horizons’, the work of NeuroHub Connect CIC, made in partnership with Helen’s Autistic Realms. The words about each thing are ours, from what Horizons’ own pages said on the day they were read."
+  },
+  "intro": "A bright room built onto the side of David’s cabin, with the mountains in every window. There are posters on the walls, display boards, tables laid out like a stall at an event, armchairs to sink into, a lot of plants, and coffee. Everything on show is from NeuroHub Horizons, where David and Helen keep their courses, tools and writing.",
+  "about": {
+    "intro": "Horizons is one place for a lot of work. Here is what it is, with where each thing was read.",
+    "facts": [
+      { "says": "NeuroHub Horizons is where NeuroHub Connect CIC brings together its Autistic-led courses, webinars and tools, made in partnership with Autistic Realms.", "source": "https://horizons.neurohubcommunity.org/about/" },
+      { "says": "David Gray-Hammond is the Founder and CEO of NeuroHub Connect, and an Autistic author and researcher.", "source": "https://horizons.neurohubcommunity.org/about/" },
+      { "says": "Helen Edgar founded Autistic Realms and More Realms, and made Re-Storying Autism with David.", "source": "https://horizons.neurohubcommunity.org/about/" },
+      { "says": "Horizons says of its own approach that it is made by Autistic people, checked by people, and never about fixing anyone.", "source": "https://horizons.neurohubcommunity.org/about/" },
+      { "says": "It starts from the idea that difficulty often comes from the world around a person and not only from inside them, and it says that what it offers is education and peer support, not medical advice.", "source": "https://horizons.neurohubcommunity.org/" }
+    ]
+  },
+  "windows": {
+    "intro": "The cabin is a drawing, so the view has to be borrowed. These are real photographs of real snow, taken in the Dolomites in northern Italy and shared on Wikimedia Commons, each credited under itself. None was made by a machine.",
+    "plates": [
+      { "picture": "marmolada", "name": "The long window", "says": "The whole range at once, with a valley far below." },
+      { "picture": "rodella", "name": "The window by the counter", "says": "A cable car station on a ridge, like the one that comes up to the cabin." },
+      { "picture": "tre-cime", "name": "The window by the armchairs", "says": "Three peaks side by side under a clear sky." },
+      { "picture": "falzarego", "name": "The window by the tables", "says": "A small chapel in deep snow under a sharp peak." },
+      { "picture": "langkofel", "name": "The tall window at the end", "says": "Rock towers standing straight up out of the snow." }
+    ]
+  },
+  "posters": {
+    "intro": "One poster for each thing Horizons offers. Press a poster to go to it. Prices are not printed here, because they change; Horizons has them.",
+    "list": [
+      { "id": "identity", "kind": "course", "ink": "pine", "name": "Building a Positive Autistic Identity", "says": "A self-paced course for Autistic people, built like a game, based on David’s book.", "href": "https://www.autistic-identity.online/" },
+      { "id": "restorying", "kind": "course", "ink": "coffee", "name": "Re-Storying Autism", "says": "An Autistic-led video course by Helen and David, with a course book and a Companion Workbook.", "href": "https://restoryingautism.co.uk/" },
+      { "id": "both", "kind": "courses", "ink": "board", "name": "Both courses together", "says": "One plan that holds both courses, by the year or by the month.", "href": "https://horizons.neurohubcommunity.org/courses/#plans" },
+      { "id": "which", "kind": "a guide", "ink": "pine", "name": "Which course is right for me?", "says": "A short page that helps you choose where to start.", "href": "https://horizons.neurohubcommunity.org/courses/which-course/" },
+      { "id": "licence", "kind": "for practitioners", "ink": "coffee", "name": "The Professional Licence", "says": "Re-Storying Autism for one practitioner, with places for the people they work with.", "href": "https://restoryingautism.co.uk/professional-licence/" },
+      { "id": "webinar", "kind": "webinar", "ink": "board", "name": "Working With Neurodivergent Co-Workers", "says": "A pre-recorded webinar on autism and ADHD at work, to watch whenever you like.", "href": "https://horizons.neurohubcommunity.org/webinars/working-with-neurodivergent-co-workers/" },
+      { "id": "compass", "kind": "app", "ink": "pine", "name": "NeuroHub Compass", "says": "A daily check-in across six areas of your life. Compass Lite is free.", "href": "https://wellbeing.neurohubcommunity.org/" },
+      { "id": "phoenix", "kind": "free", "ink": "coffee", "name": "Phoenix", "says": "Horizons’ free AI companion, for questions, planning a day or thinking something through.", "href": "https://phoenix.neurohubcommunity.org/" },
+      { "id": "platform", "kind": "for practitioners", "ink": "board", "name": "The NeuroHub Platform", "says": "A client portal under your own name and colours, for people who run a practice.", "href": "https://horizons.neurohubcommunity.org/platform/" },
+      { "id": "publishing", "kind": "for authors", "ink": "pine", "name": "NeuroHub Publishing", "says": "Self-publishing for neurodivergent authors. You keep the copyright.", "href": "https://horizons.neurohubcommunity.org/self-publishing/" },
+      { "id": "fidget", "kind": "free", "ink": "coffee", "name": "The Fidget Drawer", "says": "Free toys for a browser: a kaleidoscope, constellations to join up and a mycelium to grow.", "href": "https://horizons.neurohubcommunity.org/fidget/" },
+      { "id": "meditations", "kind": "free", "ink": "board", "name": "Guided meditations", "says": "David’s guided meditations, free on Insight Timer.", "href": "https://insighttimer.com/NeuroHubDavid" },
+      { "id": "wider", "kind": "free", "ink": "pine", "name": "The Wider Existence", "says": "Free writing by David and Helen.", "href": "https://www.thewiderexistence.co.uk/" },
+      { "id": "zine", "kind": "free", "ink": "coffee", "name": "The NeuroHub Zine", "says": "The Library of Neurodivergent Alexandria: a community library of writing, talks and news.", "href": "https://zine.neurohubcommunity.org/" },
+      { "id": "glossary", "kind": "free", "ink": "board", "name": "The glossary", "says": "Short, neurodiversity-affirming meanings for the words the courses use.", "href": "https://horizons.neurohubcommunity.org/glossary/" },
+      { "id": "community", "kind": "free", "ink": "pine", "name": "The community", "says": "NeuroHub’s own community, free to join.", "href": "https://connect.neurohubcommunity.org/p/join" }
+    ]
+  },
+  "boards": {
+    "intro": "The boards say more about each thing than a poster can. Each line links the page on Horizons it was read on.",
+    "list": [
+      {
+        "id": "courses", "name": "The courses",
+        "lines": [
+          { "says": "Building a Positive Autistic Identity is for Autistic people who want to understand themselves better. It is set out as worlds to travel through, each made of short lessons, with check-ins on wellbeing and identity along the way, a Growth Journal to keep, and Phoenix built in.", "source": "https://horizons.neurohubcommunity.org/courses/" },
+          { "says": "Re-Storying Autism is for Autistic people, parents, carers, family and the people who support them. It has 7 modules and a welcome video, about four and a half hours of video you can pause, a course book and a Companion Workbook, an infographic for every lesson and a certificate.", "source": "https://horizons.neurohubcommunity.org/courses/" },
+          { "says": "The Ultimate Course Bundle adds a glossary e-book and a deck of cards to Re-Storying Autism.", "source": "https://horizons.neurohubcommunity.org/courses/" },
+          { "says": "Both courses are Autistic-led and go at your own pace, and one plan holds the two together.", "source": "https://horizons.neurohubcommunity.org/courses/which-course/" },
+          { "says": "The Professional Licence gives one practitioner the whole bundle and lets them add the people they work with, each with their own access and a private space for notes.", "source": "https://horizons.neurohubcommunity.org/professionals/" }
+        ],
+        "go": { "href": "https://horizons.neurohubcommunity.org/courses/", "label": "See the courses on Horizons" }
+      },
+      {
+        "id": "tools", "name": "The tools",
+        "lines": [
+          { "says": "NeuroHub Compass is a daily check-in across six areas. It shows how things are going over time, so a hard stretch can be seen coming, and it makes reports you can share. Compass Lite is free, and Compass Full adds a daily idea, a Toolkit, Documents and Phoenix.", "source": "https://horizons.neurohubcommunity.org/" },
+          { "says": "Phoenix is a free AI companion for questions, planning and support. It can also be put on a website or an app of your own.", "source": "https://horizons.neurohubcommunity.org/" },
+          { "says": "The NeuroHub Platform is a client portal for practitioners, in their own name and colours: onboarding, chat, files, a six-area check-in, bookings, video sessions with notes, client records and an audit log. It comes in sizes for one practitioner, a practice or an organisation, and it has a free trial.", "source": "https://horizons.neurohubcommunity.org/platform/" }
+        ],
+        "go": { "href": "https://horizons.neurohubcommunity.org/", "label": "See the tools on Horizons" }
+      },
+      {
+        "id": "publishing", "name": "Publishing",
+        "lines": [
+          { "says": "NeuroHub Publishing is self-publishing for neurodivergent authors, led by David. Nobody needs a diagnosis to use it.", "source": "https://horizons.neurohubcommunity.org/self-publishing/" },
+          { "says": "You can write with the guided Book Builder, or bring a manuscript that is already finished.", "source": "https://horizons.neurohubcommunity.org/self-publishing/" },
+          { "says": "NeuroHub formats the book, designs its cover and publishes it on Amazon KDP, Kobo or BookVault, and the author keeps the copyright.", "source": "https://horizons.neurohubcommunity.org/self-publishing/" }
+        ],
+        "go": { "href": "https://horizons.neurohubcommunity.org/self-publishing/", "label": "See publishing on Horizons" }
+      },
+      {
+        "id": "watch", "name": "To watch and to listen to",
+        "lines": [
+          { "says": "Working With Neurodivergent Co-Workers is presented by David, supported by Helen, and runs about an hour and forty minutes. It covers masking, burnout, monotropism, the double empathy problem and how to make work more open to everybody.", "source": "https://horizons.neurohubcommunity.org/webinars/" },
+          { "says": "David’s guided meditations are free on Insight Timer.", "source": "https://horizons.neurohubcommunity.org/" },
+          { "says": "Horizons also recommends PhiliaSense, which is somebody else’s product for sleep and stress, and says plainly that its link to it is an affiliate one.", "source": "https://horizons.neurohubcommunity.org/recommends/philiasense/" }
+        ],
+        "go": { "href": "https://horizons.neurohubcommunity.org/webinars/", "label": "See the webinars on Horizons" }
+      }
+    ]
+  },
+  "tables": {
+    "intro": "Four tables, laid out the way a stall is at an event. Pick up whatever you like; every leaflet is a link.",
+    "list": [
+      {
+        "id": "course-table", "name": "The course table", "says": "The two courses, side by side.",
+        "own": ["identity", "restorying"],
+        "leaflets": [
+          { "name": "Building a Positive Autistic Identity", "says": "the course’s own site", "href": "https://www.autistic-identity.online/" },
+          { "name": "Re-Storying Autism", "says": "the course’s own site", "href": "https://restoryingautism.co.uk/" },
+          { "name": "Which course is right for me?", "says": "on Horizons", "href": "https://horizons.neurohubcommunity.org/courses/which-course/" },
+          { "name": "The glossary", "says": "the words the courses use", "href": "https://horizons.neurohubcommunity.org/glossary/" }
+        ]
+      },
+      {
+        "id": "book-table", "name": "The book table", "says": "Books, research and writing by David and by Helen.",
+        "pictures": ["window-seat"],
+        "leaflets": [
+          { "name": "David Gray-Hammond’s books", "says": "his whole catalogue", "href": "https://mybook.to/dgh-full-catalogue" },
+          { "name": "Improving Substance-Use Services for Autistic Adults", "says": "research with Katie Munday, Chris Papadopoulos and Tanya Adkin, Autism in Adulthood, 2025", "href": "https://doi.org/10.1089/aut.2024.0213" },
+          { "name": "Predictors of Depression and Anxiety Among Self-Medicating Autistic Adults", "says": "research with the same three people, Neurodiversity, 2025", "href": "https://doi.org/10.1177/27546330251344453" },
+          { "name": "Helen Edgar’s publications", "says": "on More Realms", "href": "https://morerealms.com/publications/" },
+          { "name": "Helen’s research and theory", "says": "on More Realms", "href": "https://morerealms.com/research-and-theory/" },
+          { "name": "Helen’s essays", "says": "on More Realms", "href": "https://morerealms.com/words/" },
+          { "name": "Helen’s talks", "says": "on More Realms", "href": "https://morerealms.com/talks/" },
+          { "name": "Autistic Realms e-books", "says": "on Autistic Realms", "href": "https://autisticrealms.com/e-books-2/" },
+          { "name": "The Wider Existence", "says": "free writing by both of them", "href": "https://www.thewiderexistence.co.uk/" }
+        ]
+      },
+      {
+        "id": "work-table", "name": "The table for work", "says": "For neurodivergent people at work, and for the colleagues, managers and professionals who want to get it right.",
+        "own": ["webinar"],
+        "leaflets": [
+          { "name": "Working With Neurodivergent Co-Workers", "says": "the webinar", "href": "https://horizons.neurohubcommunity.org/webinars/working-with-neurodivergent-co-workers/" },
+          { "name": "Autism and ADHD at work", "says": "on Horizons", "href": "https://horizons.neurohubcommunity.org/work/" },
+          { "name": "For professionals", "says": "on Horizons", "href": "https://horizons.neurohubcommunity.org/professionals/" },
+          { "name": "The Professional Licence", "says": "Re-Storying Autism with the people you work with", "href": "https://restoryingautism.co.uk/professional-licence/" },
+          { "name": "The NeuroHub Platform", "says": "a client portal for a practice", "href": "https://horizons.neurohubcommunity.org/platform/" },
+          { "name": "Training with Helen", "says": "on Autistic Realms", "href": "https://autisticrealms.com/professional/" },
+          { "name": "Write to NeuroHub about a team or an organisation", "says": "enquiries@neurohubcommunity.org", "href": "mailto:enquiries@neurohubcommunity.org" }
+        ]
+      },
+      {
+        "id": "free-table", "name": "The free table", "says": "Everything on this table is free to take.",
+        "pictures": ["latte"],
+        "leaflets": [
+          { "name": "Kaleidoscope Drawing", "says": "draw one line and watch it become a mandala", "href": "https://horizons.neurohubcommunity.org/fidget/kaleidoscope/" },
+          { "name": "Constellation Join", "says": "join the stars up", "href": "https://horizons.neurohubcommunity.org/fidget/constellations/" },
+          { "name": "Grow the Mycelium", "says": "plant a spore and watch it spread", "href": "https://horizons.neurohubcommunity.org/fidget/mycelium/" },
+          { "name": "Guided meditations", "says": "on Insight Timer", "href": "https://insighttimer.com/NeuroHubDavid" },
+          { "name": "Compass Lite", "says": "the free check-in", "href": "https://wellbeing.neurohubcommunity.org/" },
+          { "name": "Phoenix", "says": "the free AI companion", "href": "https://phoenix.neurohubcommunity.org/" },
+          { "name": "The NeuroHub Zine", "says": "the Library of Neurodivergent Alexandria", "href": "https://zine.neurohubcommunity.org/" },
+          { "name": "The community", "says": "free to join", "href": "https://connect.neurohubcommunity.org/p/join" },
+          { "name": "The mailing list", "says": "hear about new things first", "href": "https://horizons.neurohubcommunity.org/join/" },
+          { "name": "The tip jar", "says": "NeuroHub’s, on Ko-fi, for anybody who wants to leave something", "href": "https://ko-fi.com/neurohubcommunity" }
+        ]
+      }
+    ]
+  },
+  "sit": {
+    "name": "Sit down a while",
+    "intro": "Nobody has to look at anything. The armchairs are deep, there is a table beside each one for a cup, and the plants have been left to get as big as they like.",
+    "points": [
+      "The coffee is drawn, and so it is free and there is always more of it.",
+      "The armchairs face the windows, not each other, so sitting near somebody does not have to mean talking to them.",
+      "The plants in the photographs here are Chinese money plants, one of them with its young coming up round it."
+    ],
+    "pictures": ["pilea", "pilea-leaves"]
+  },
+  "pretend": [
+    { "says": "Nothing is sold on this page and no price is printed on it. Horizons’ own pages have the prices, and those are the ones to trust." },
+    { "says": "Horizons says that what it offers is education and peer support and is not medical advice. This room says the same." },
+    { "says": "Phoenix is an AI companion that Horizons makes, and Horizons has a page of its own on how it uses AI.", "source": "https://horizons.neurohubcommunity.org/ai-policy/" },
+    { "says": "The mountains in the windows are the Dolomites, photographed by real people. The cabin and this annexe are drawings, and there is no real building to visit." },
+    { "says": "Stimpunks does not run Horizons. Horizons is NeuroHub Connect CIC’s, made with Helen’s Autistic Realms." },
+    { "says": "David has not seen this room yet. It was built for him at Helen’s ask, and it is his to keep, change or send back." }
+  ],
+  "ways": {
+    "name": "The ways out",
+    "list": [
+      { "href": "https://horizons.neurohubcommunity.org/", "label": "Go to NeuroHub Horizons", "says": "the real thing, with everything on it" },
+      { "href": "the-mountain-cabin.html", "label": "Back through the door into David’s cabin", "says": "the fire, the big screen and the wolf on the rug" },
+      { "href": "faery-yurt.html#yurt-map-h", "label": "Down the mountain to Helen’s Faery Yurt", "says": "and the map by her door" }
+    ]
+  },
+  "own": {
+    "identity": { "file": "horizons-cafe/poster-identity.jpg", "shows": "A dark purple banner from NeuroHub Connect reading Building a Positive Autistic Identity in bright green and purple letters, with the words A gamified, self-paced course for Autistic people under it, and a drawing of a phoenix in orange, yellow, pink and purple with an infinity sign on its chest.", "of": "this course" },
+    "restorying": { "file": "horizons-cafe/poster-restorying.jpg", "shows": "Two cream book covers side by side, each reading Re-Storying Autism, A Framework For Autistic People, Carers and Supporting Practitioners, by David Gray-Hammond and Helen Edgar, over a painting of ferns growing out of an open book with roots under it. The second cover is marked Companion Workbook.", "of": "the course book and its Companion Workbook" },
+    "webinar": { "file": "horizons-cafe/poster-webinar.jpg", "shows": "A dark blue card reading Webinar, watch any time, then Working With Neurodivergent Co-Workers, Autism and ADHD in the workplace, David Gray-Hammond with Helen Edgar, Autistic Realms, beside overlapping circles in pink, peach, green and blue.", "of": "this webinar" }
+  },
+  "pictures": {
+    "marmolada": {
+      "file": "horizons-cafe/marmolada.jpg", "kind": "photograph", "by": "Wolfgang Moroder", "date": "2019", "big": true,
+      "shows": "A very wide view of snow-covered mountains under a pale streaked sky: a broad white massif in the middle, sharp ridges running away on both sides, dark forest on the lower slopes and a small village far down in the valley.",
+      "licence": "CC BY-SA 3.0", "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Val_di_Fassa_Dolomites_Belvedere_Marmolada_Ciampac_Col_Rodella.jpg",
+      "real": "A photograph of the Marmolada and the Val di Fassa in the Dolomites, taken from the Col Rodella on 16 March 2019 by the person who uploaded it, with its camera record on Commons."
+    },
+    "rodella": {
+      "file": "horizons-cafe/rodella.jpg", "kind": "photograph", "by": "Wolfgang Moroder", "date": "2019",
+      "shows": "A snowy ridge with a small pale hut on it and, above the hut, the tall grey top station of a cable car, with range after range of snow-covered mountains behind under a pale sky.",
+      "licence": "CC BY-SA 3.0", "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Col_Rodella_Val_di_Fassa.jpg",
+      "real": "A photograph of the Col Rodella and its cable car top station in the Dolomites, taken on 16 March 2019 by the person who uploaded it, with its camera record on Commons."
+    },
+    "tre-cime": {
+      "file": "horizons-cafe/tre-cime.jpg", "kind": "photograph", "by": "Paul Colin Hennig", "date": "2023",
+      "shows": "Three tall grey rock peaks standing side by side against a clear, deep blue sky, with snow lying on the scree below them and dark rock and a few trees framing the view on either side.",
+      "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Tre_Cime_di_Lavaredo_in_winter_(2023).jpg",
+      "real": "A photograph of the Tre Cime di Lavaredo in the Sexten Dolomites, taken on 12 February 2023 by the person who uploaded it, with its camera record on Commons."
+    },
+    "falzarego": {
+      "file": "horizons-cafe/falzarego.jpg", "kind": "photograph", "by": "Wolfgang Moroder", "date": "2019",
+      "shows": "A small white chapel with a steep snow-covered roof standing in deep snow, under a sharp, leaning rock peak, with white clouds in a bright blue sky and more snowy mountains far off to the left.",
+      "licence": "CC BY-SA 3.0", "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Cappella_Passo_Falzarego_Sass_Stria.jpg",
+      "real": "A photograph of the chapel on the Falzarego Pass with the Sass de Stria behind it, taken on 22 February 2019 by the person who uploaded it, with its camera record on Commons."
+    },
+    "langkofel": {
+      "file": "horizons-cafe/langkofel.jpg", "kind": "photograph", "by": "Wolfgang Moroder", "date": "2019",
+      "shows": "A great block of pale rock towers rising straight up into a deep blue sky, with snow on every ledge, and below it a wide bowl of snow and brown grass with one small wooden hut in it.",
+      "licence": "CC BY-SA 3.0", "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Langkofel_group_from_Sellajoch_Col_Rodella_Fassa.jpg",
+      "real": "A photograph of the Langkofel group from the Sella Pass in the Dolomites, taken on 16 March 2019 by the person who uploaded it, with its camera record on Commons."
+    },
+    "window-seat": {
+      "file": "horizons-cafe/window-seat.jpg", "kind": "photograph", "by": "Juja Han", "date": "2017",
+      "shows": "A small wooden table at a window seat with checked cushions: a white cup of milky coffee on a saucer, a book with a phone lying on it, a magazine, and a tin pot of purple flowers.",
+      "licence": "CC0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Coffee,_flowers_and_books_(Unsplash).jpg",
+      "real": "A photograph dated 19 February 2017, given to the public domain by its photographer on Unsplash and kept on Commons."
+    },
+    "latte": {
+      "file": "horizons-cafe/latte.jpg", "kind": "photograph", "by": "Freddie Marriage", "date": "2016",
+      "shows": "A white cup and saucer on a table of weathered wooden planks, the coffee in it topped with a heart drawn in milk foam, and a spoon resting on the saucer.",
+      "licence": "CC0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Cup_saucer_and_coffee_art_(Unsplash).jpg",
+      "real": "A photograph dated 28 November 2016, given to the public domain by its photographer on Unsplash and kept on Commons."
+    },
+    "pilea": {
+      "file": "horizons-cafe/pilea.jpg", "kind": "photograph", "by": "PilotChicago", "date": "2020",
+      "shows": "A plant with round green leaves on long stalks growing in a dark terracotta pot on a sunny white windowsill, with small young plants coming up round its stem and the leaves’ shadows on the sill.",
+      "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Pilea_peperomia_and_pups.jpg",
+      "real": "A photograph of a Chinese money plant and its young, dated 28 June 2020, by the person who uploaded it."
+    },
+    "pilea-leaves": {
+      "file": "horizons-cafe/pilea-leaves.jpg", "kind": "photograph", "by": "James Steakley", "date": "2011",
+      "shows": "Many round, glossy green leaves like small shields, each on its own stalk, crowding out from the middle of one plant.",
+      "licence": "CC BY-SA 3.0", "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commons": "https://commons.wikimedia.org/wiki/File:Pilea_peperomioides_2011-01-17.jpg",
+      "real": "A photograph of a Chinese money plant in the Botanical Garden in Berlin, taken on 17 January 2011 by the person who uploaded it."
+    }
+  }
+}
