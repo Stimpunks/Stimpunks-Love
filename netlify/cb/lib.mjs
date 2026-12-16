@@ -5137,11 +5137,21 @@ const READS = 'reads/';
 const LATEST = 'channel-latest';
 export const READS_ROOMS = 400;                // channels one record keeps a time for at most
 
-function readsDoc(d, now = Date.now()) {
+/* `dmLife` is how long direct messages are kept now (0 for good): a
+   conversation's read time stays as long as its newest message can, never
+   only LIFE. Until 2026-12-16 every read time went at LIFE, so a
+   conversation whose newest message was older than two weeks (the desk keeps
+   direct messages longer) forgot it had been read on the next look, and its
+   mark came back minutes after it was cleared (Ryan found it). A channel's
+   time in LATEST still goes at LIFE, so its read time can too. */
+function readsDoc(d, now = Date.now(), dmLife = LIFE) {
   d = plain(d);
-  const keep = (m, ok) => Object.fromEntries(Object.entries(plain(m))
-    .filter(([k, t]) => ok(k) && typeof t === 'number' && now - t < LIFE));
-  return { ch: keep(d.ch, (k) => !!roomTag(k)), dm: keep(d.dm, (k) => /^[A-Za-z0-9_-]{32}$/.test(k)) };
+  const keep = (m, ok, life) => Object.fromEntries(Object.entries(plain(m))
+    .filter(([k, t]) => ok(k) && typeof t === 'number' && (life === 0 || now - t < life)));
+  return {
+    ch: keep(d.ch, (k) => !!roomTag(k), LIFE),
+    dm: keep(d.dm, (k) => /^[A-Za-z0-9_-]{32}$/.test(k), dmLife),
+  };
 }
 
 /* A channel has had a new message: its time in LATEST, which never goes
@@ -5192,9 +5202,10 @@ export async function readDayCounts(s = store()) {
 export async function newFor(who, s = store(), now = Date.now()) {
   if (!forumReader(who)) return { error: 'claim' };
   const me = dmKey(who.handle, who.since);
-  const r = readsDoc(await s.get(READS + me, { type: 'json' }), now);
-  const map = plain((await s.get(LATEST, { type: 'json' }) || {}).latest);
   const rules = await loadRules(s, now);
+  const dmRule = ruleFrom(rules, RULE_DM);
+  const r = readsDoc(await s.get(READS + me, { type: 'json' }), now, dmRule.life);
+  const map = plain((await s.get(LATEST, { type: 'json' }) || {}).latest);
   const latest = {};
   for (const [tag, t] of Object.entries(map)) {
     if (typeof t !== 'number' || now - t >= LIFE || !roomTag(tag) || quietRoom(tag)) continue;
@@ -5210,7 +5221,7 @@ export async function newFor(who, s = store(), now = Date.now()) {
   let asking = false;
   for (const b of (await s.list({ prefix })).blobs || []) {
     const them = b.key.slice(prefix.length);
-    const c = convDoc(await getDm(pairBlob(me, them), s), now, await ruleOf(RULE_DM, s));
+    const c = convDoc(await getDm(pairBlob(me, them), s), now, dmRule);
     const handle = c.people[them];
     // Somebody you ignore never marks their conversation new (above).
     if (!c.messages.length || typeof handle !== 'string' || hushes(set, handle)) continue;
@@ -5242,7 +5253,8 @@ export async function markRead(who, what, t, s = store(), now = Date.now()) {
     field = 'dm'; key = p.them;
   } else return { error: 'which' };
   const me = dmKey(who.handle, who.since);
-  const out = await updateDm(READS + me, (d) => readsDoc(d, now), (was) => {
+  const dmLife = (await ruleOf(RULE_DM, s)).life;
+  const out = await updateDm(READS + me, (d) => readsDoc(d, now, dmLife), (was) => {
     if ((was[field][key] || 0) >= at) return null;
     if (field === 'ch' && !(key in was.ch) && Object.keys(was.ch).length >= READS_ROOMS) return { error: 'full' };
     return { ...was, [field]: { ...was[field], [key]: at } };

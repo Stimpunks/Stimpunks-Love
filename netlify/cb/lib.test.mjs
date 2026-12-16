@@ -5351,6 +5351,21 @@ test('what is new to a claimed username is a mark worked out from what it read, 
   assert.deepEqual((await newFor(ada, s, now)).read, {}, 'Forget me left what was read');
 }));
 
+test('a conversation read long ago stays read while the desk keeps its messages longer than two weeks', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex] = await twoPeople(s);
+  const now = Date.now(), day = 24 * 60 * 60 * 1000;
+  // Direct messages kept for good, as the desk can set them.
+  await s.setJSON('channel-rules', { rooms: { dm: { keep: 100, days: 0 } } }, { onlyIfNew: true });
+  await setDmOpen(bex, true, s);
+  await sendDm(ada, 'Bex', 'hello', s, now - 40 * day);
+  await sendDm(bex, 'Ada', 'hi back', s, now - 35 * day);
+  assert.deepEqual((await newFor(ada, s, now)).dms, ['Bex']);
+  await markRead(ada, { dm: 'Bex' }, now - 35 * day, s, now);
+  assert.deepEqual((await newFor(ada, s, now)).dms, [], 'a conversation read a month after its newest message came back as new');
+  assert.deepEqual((await newFor(ada, s, now + 2 * LIFE)).dms, [], 'the read time was forgotten while its message was still kept');
+}));
+
 test('a channel gone quiet by its own keep is not new, though LATEST still remembers it', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
   const [ada] = await twoPeople(s);
