@@ -23,6 +23,9 @@ WHAT IT HOLDS, each a refusal:
     printed, the criticism of the film's make-up, that nobody is drawn, and
     that the two Davids are different people.
   * IT LINKS DOWN TO THE YURT AND UP TO THE CABIN, and the cabin links back.
+  * IT SAYS THE NOVEL IS DAVID GRAY-HAMMOND'S FAVOURITE, Helen's word and her
+    ask the same day ("add a note this is David favourite novel"), at the top
+    and at the summit.
   * EVERY FILM AND PIECE OF MUSIC SAYS HOW LONG IT RUNS BEFORE THE PRESS, and
     every id is YouTube's shape.
   * THE DRAWING'S CLOUDS DRIFT ONLY AT MAX GLITTER, and the page has no script
@@ -183,7 +186,9 @@ def dial(words):
 
 def body():
     r, B, L, O, A, F, S = DATA["room"], DATA["book"], DATA["layers"], DATA["ours"], DATA["atlas"], DATA["film"], DATA["summit"]
-    room.words("the room", [DATA["intro"], r["note"], r["eyebrow"], r["back"], r["dial"], r["credits"], B["intro"], L["intro"], L["fine"],
+    if "favourite novel" not in r.get("favourite", "") or "favourite novel" not in S["says"]:
+        room.refuse("the room no longer says Cloud Atlas is David Gray-Hammond's favourite novel (Helen's word, 2026-12-16).")
+    room.words("the room", [DATA["intro"], r["favourite"], r["note"], r["eyebrow"], r["back"], r["dial"], r["credits"], B["intro"], L["intro"], L["fine"],
                             O["intro"], A["intro"], F["intro"], F["music_intro"], S["says"], S["link"], S["down"]] + O["points"] + F["before"])
     if [x.get("title") for x in L["list"]] != ORDER:
         room.refuse("the six stories are not in the book's own order, by the titles Wikipedia gives them.")
@@ -221,6 +226,7 @@ def body():
     <p class="cla-eyebrow">{esc(r['eyebrow'])}</p>
     <h1>Cloud Atlas</h1>
     <p class="cla-lede">{esc(DATA['intro'])}</p>
+    <p class="cla-fav">{esc(r['favourite'])}</p>
     {art()}
   </header>
   {room.quote('shelley')}

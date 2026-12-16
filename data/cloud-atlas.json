@@ -6,7 +6,8 @@
   "note": "nothing plays until you press",
   "back": "back down to the yurt and its map",
   "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
-  "credits": "This room is Helen Edgar’s, asked for on 16 December 2026, on the way from her yurt up to David Gray-Hammond’s cabin. Cloud Atlas is David Mitchell’s novel, first published in 2004, and it is his: no line of it is printed here, and every sentence about it is ours. Stimpunks is not connected with David Mitchell, his publishers or the makers of the film. The drawing, the pictures, the quotations, the films and the music were chosen for Helen by Claude and checked that day; they are hers to swap."
+  "credits": "This room is Helen Edgar’s, asked for on 16 December 2026, on the way from her yurt up to David Gray-Hammond’s cabin. Cloud Atlas is David Mitchell’s novel, first published in 2004, and it is his: no line of it is printed here, and every sentence about it is ours. Stimpunks is not connected with David Mitchell, his publishers or the makers of the film. The drawing, the pictures, the quotations, the films and the music were chosen for Helen by Claude and checked that day; they are hers to swap.",
+  "favourite": "This is David Gray-Hammond’s favourite novel, Helen says, which is why the climb through it comes out at his cabin."
  },
  "intro": "A climb through the clouds, from the yurt on the ground to a cabin at the top of the mountain, and a room about a novel built the same way: six stories stacked like layers of cloud, each one holding the one before it.",
  "book": {
@@ -207,7 +208,7 @@
   }
  ],
  "summit": {
-  "says": "Above the last layer the cloud stops, and there is a log cabin on the snow with a lake through its window. That is David Gray-Hammond’s, and it is where this climb comes out.",
+  "says": "Above the last layer the cloud stops, and there is a log cabin on the snow with a lake through its window. That is David Gray-Hammond’s. Cloud Atlas is his favourite novel, so his cabin is where this climb comes out.",
   "href": "the-mountain-cabin.html",
   "link": "Go on up to David’s cabin at the summit",
   "down": "Or go back down to the yurt and its map"

@@ -1768,7 +1768,7 @@ PAIRS = [
     (SPT_MID,     SPT_PANEL, False, "space time: the small headings on a card"),
     (CLA_PALE,    CLA_SKY,   False, "cloud atlas: the room's name, the lede, a quotation and a story's words on the bare sky and on a layer"),
     (CLA_PALE2,   CLA_SKY,   False, "cloud atlas: the eyebrow, a quotation's source, when a story is set, and a runtime in words on a play button"),
-    (CLA_SUN,     CLA_SKY,   False, "cloud atlas: links on the sky, the sign-off's and the job marker's among them"),
+    (CLA_SUN,     CLA_SKY,   False, "cloud atlas: links on the sky, the sign-off's and the job marker's among them, and the line saying whose favourite novel it is"),
     (CLA_PALE,    CLA_SKY2,  False, "cloud atlas: a play button's words when it is hovered"),
     (CLA_PALE2,   CLA_SKY2,  False, "cloud atlas: a hovered play button's runtime in words"),
     (CLA_INK,     CLA_CLOUD, False, "cloud atlas: paragraphs and headings on a cloud"),

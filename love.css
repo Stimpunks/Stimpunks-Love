@@ -35478,6 +35478,7 @@ body.room-cloud-atlas { background: var(--cla-sky); color: var(--cla-pale); font
 .cla-head { margin: 32px 0 18px; }
 .cla-page h1 { margin: 6px 0 12px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(50px, 10vw, 108px); line-height: 1; letter-spacing: .02em; color: var(--cla-pale); }
 .cla-lede { max-width: 64ch; margin: 0 0 18px; font-size: 21px; }
+.cla-fav { max-width: 64ch; margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--cla-sun); font-size: 20px; color: var(--cla-sun); }
 .cla-page h2 { margin: 0 0 12px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(29px, 4.6vw, 40px); line-height: 1.15; }
 .cla-art { display: block; width: 100%; height: auto; border: 1px solid var(--cla-rule); border-radius: 14px; background: var(--cla-sky-2); }
 .cla-art__sky { fill: var(--cla-sky-2); }
