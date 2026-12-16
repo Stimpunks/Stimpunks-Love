@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-15T12:30Z",
+  "set": "2026-12-16T12:17Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "love",
@@ -439,47 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "The sitemap catches up with today's changes",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/87017ed1034cc222ca6fa5d2e87bb262e29c0de1",
-          "date": "2026-12-15T08:10:33Z",
-          "sha": "87017ed",
+          "title": "Cloud Atlas, closer to the book: each story's world, real places, and…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/efdb40ff3b7db3e9b287fcdc8c8d3daceabd715e",
+          "date": "2026-12-16T09:18:58Z",
+          "sha": "efdb40f",
           "by": [
             "AutisticRealms",
             "Claude Fable 5.2"
           ]
         },
         {
-          "title": "Notes for Space Time: its rules and what is still open",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/0e8bd2f49e5b1e0378e89623fa5f1764d9684da6",
-          "date": "2026-12-15T08:10:20Z",
-          "sha": "0e8bd2f",
+          "title": "The Left Hand of Darkness on Cel Street and Paper Street, through a w…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/85d0adf660a81fe05f97b36b707cb60a68470669",
+          "date": "2026-12-16T08:27:25Z",
+          "sha": "85d0adf",
           "by": [
             "AutisticRealms",
             "Claude Fable 5.2"
           ]
         },
         {
-          "title": "Space Time, a room of old light off the Faery Yurt",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f9c0fe43db62395a44b1898b0a06fad4205514ba",
-          "date": "2026-12-15T08:05:39Z",
-          "sha": "f9c0fe4",
+          "title": "Space Time: a track from Spotify, Helen's pick",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/84775663f3bd14310a790baf28794cdc29d7c9dd",
+          "date": "2026-12-16T08:10:20Z",
+          "sha": "8477566",
           "by": [
             "AutisticRealms",
             "Claude Fable 5.2"
           ]
         },
         {
-          "title": "Daily refills catch up with GitHub by fast-forward before writing",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e094daa88fee669df6109608ba51cfd39ab54954",
-          "date": "2026-12-13T15:37:32Z",
-          "sha": "e094daa",
+          "title": "The Left Hand of Darkness: real photographs of ice, and Ryan's favour…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/b25183e59ad16e534e7f886ca771513c066d5409",
+          "date": "2026-12-16T07:58:41Z",
+          "sha": "b25183e",
           "by": [
-            "ryanboren",
-            "Claude Opus 5.5"
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
+          "title": "Cloud Atlas on Cel Street and Paper Street, up a rope ladder from the…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/2a30bb92a6a1bfc09cdfd849a53ce76b30738649",
+          "date": "2026-12-16T07:40:12Z",
+          "sha": "2a30bb9",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
+          ]
+        },
+        {
+          "title": "The Left Hand of Darkness: a crossing from the Solarpunk Hermitage to…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/5afb4d6204001ef8069fd5f6e0fcda96db6e9b03",
+          "date": "2026-12-16T07:23:29Z",
+          "sha": "5afb4d6",
+          "by": [
+            "AutisticRealms",
+            "Claude Fable 5.2"
           ]
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     },
     {
       "id": "garden",
@@ -548,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-15T12:30Z"
+      "read": "2026-12-16T12:17Z"
     }
   ]
 }
