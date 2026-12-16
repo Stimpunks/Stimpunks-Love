@@ -189,6 +189,29 @@
     return s;
   }
 
+  // The rope ladder up to Cloud Atlas: a narrow strip of that room's own sky
+  // in a timber frame, cloud stepped up it, the ladder going up into the
+  // topmost one, and her words on the timber board under it.
+  function ladder(w, h) {
+    var s = svg(w, h), cx = w / 2, i;
+    s.appendChild(el('rect', { x: 34, y: 24, width: w - 68, height: 410, rx: 14, fill: 'var(--cla-sky-2)', stroke: 'var(--timber)', 'stroke-width': 22 }));
+    for (i = 0; i < 5; i++) {
+      var y = 392 - i * 76, x = cx + (i % 2 ? 44 : -44);
+      s.appendChild(el('ellipse', { cx: x, cy: y + 9, rx: 62, ry: 18, fill: 'var(--cla-under)' }));
+      s.appendChild(el('ellipse', { cx: x, cy: y, rx: 60, ry: 17, fill: 'var(--cla-cloud)' }));
+      s.appendChild(el('circle', { cx: x - 16, cy: y - 12, r: 20, fill: 'var(--cla-cloud)' }));
+      s.appendChild(el('circle', { cx: x + 18, cy: y - 9, r: 15, fill: 'var(--cla-cloud)' }));
+    }
+    s.appendChild(el('rect', { x: cx + 44, y: 50, width: 16, height: 16, fill: 'var(--cla-sun)' }));
+    s.appendChild(el('rect', { x: 6, y: 446, width: w - 12, height: 170, rx: 10, fill: 'var(--timber)' }));
+    s.appendChild(el('rect', { x: 16, y: 456, width: w - 32, height: 150, rx: 6, fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 2 }));
+    s.appendChild(el('path', { fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 9, 'stroke-linecap': 'round',
+      d: 'M' + (cx - 52) + ' 100 V440 M' + (cx + 52) + ' 100 V440 M' + (cx - 52) + ' 622 V' + h + ' M' + (cx + 52) + ' 622 V' + h }));
+    for (i = 0; i < 4; i++) s.appendChild(el('path', { fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 10, 'stroke-linecap': 'round', d: 'M' + (cx - 56) + ' ' + (150 + i * 84) + ' H' + (cx + 56) }));
+    for (i = 0; i < 3; i++) s.appendChild(el('path', { fill: 'none', stroke: 'var(--tallow-2)', 'stroke-width': 10, 'stroke-linecap': 'round', d: 'M' + (cx - 56) + ' ' + (682 + i * 70) + ' H' + (cx + 56) }));
+    return s;
+  }
+
   // The phonograph on its little table, the way through to the Music Room:
   // a box and its record, the horn flared out to the room, and its board hung
   // on the table's front.
@@ -301,6 +324,8 @@
       var fire = kit.item(stove(420, 620), { x: st.x, z: st.z, w: 420, h: 620, turn: st.turn });
       decor.push(fire);
       stops.push(kit.stop({ name: 'by her stove, the fly agarics round its feet', spot: kit.front(fire, F * 1.1) }, fire));
+      way('cloud-atlas.html', ladder(330, 860), { phi: -Math.PI * 0.67, r: R - 40, w: 330, h: 860, cls: 'yurt-walk-ladder', most: F * 1.5,
+        name: 'Up the rope ladder', no: 'Cloud Atlas', stop: 'at the rope ladder going up through layers of cloud, the way up to Cloud Atlas' });
       way('glow-wild-hollow.html', glimmer(600, 900), { phi: -Math.PI * 0.79, r: R - 50, w: 600, h: 900, cls: 'yurt-walk-shroom', most: F * 1.2,
         name: 'Down and into the rhizome', no: 'Glow Wild Hollow', stop: 'by the glowing mushroom under the Glimmer Window, the way down into Glow Wild Hollow' });
 

@@ -31,9 +31,13 @@ WHAT IT HOLDS, each a refusal:
   * THE DRAWING'S CLOUDS DRIFT ONLY AT MAX GLITTER, and the page has no script
     of its own: it keeps nothing and sends nothing.
   * ONLY ONE PLAYER PLAYS AT A TIME (data-embed-one on the body).
+  * THE SIX STORIES' NAMES IN THE ROOM'S TWO 3D FILES ARE WRITTEN FROM THE
+    DATA (cel-in-cloud-atlas.js and walk-cloud-atlas.js, between their
+    cla:layers markers), and both files keep the way on to David's cabin.
 
 Never hand-edit between the markers.
 """
+import json
 import math
 import random
 import re
@@ -49,6 +53,9 @@ PAGE = ROOT / "cloud-atlas.html"
 CSS = (ROOT / "love.css").read_text()
 room = yurt_rooms.Room("Cloud Atlas", "cla-", DATA)
 YT = re.compile(r"^[A-Za-z0-9_-]{11}$")
+# The room as it is walked into on Cel Street and on Paper Street.
+WALKED = (ROOT / "cel-in-cloud-atlas.js", ROOT / "walk-cloud-atlas.js")
+LAYERS_JS = re.compile(r"(/\* cla:layers:begin \*/\n).*?(\n[ \t]*/\* cla:layers:end \*/)", re.S)
 RUNS = re.compile(r"^(\d{1,2}:)?\d{1,2}:\d{2}$")
 # The book's own order, as Wikipedia's article on the novel titles its parts.
 ORDER = ["The Pacific Journal of Adam Ewing", "Letters from Zedelghem", "Half-Lives: The First Luisa Rey Mystery",
@@ -308,9 +315,32 @@ def body():
   """
 
 
+def walked():
+    """The six stories' names, written into the room's two 3D files between
+    their cla:layers markers, so a name there is never typed by hand: each
+    one's title, and what kind of writing it is and when it is set."""
+    rows = [[x["title"], f'{x["form"]} · {x["when"].split(" · ")[0]}'] for x in DATA["layers"]["list"]]
+    line = "  var LAYERS = " + json.dumps(rows, ensure_ascii=False) + ";"
+    out = []
+    for f in WALKED:
+        if not f.is_file():
+            room.refuse(f"{f.name} is missing: the room is walked into on both 3D streets.")
+            continue
+        js = f.read_text()
+        m = LAYERS_JS.search(js)
+        if not m:
+            room.refuse(f"{f.name} has lost its cla:layers markers.")
+            continue
+        if "the-mountain-cabin.html" not in js:
+            room.refuse(f"{f.name} no longer has the way on to David's cabin.")
+        out.append((f, js, js[:m.start()] + m.group(1) + line + m.group(2) + js[m.end():]))
+    return out
+
+
 def main():
     if "--verify" in sys.argv:
         sys.exit(0 if room.verify() else 1)
+    rooms_3d = walked()
     src_ = PAGE.read_text()
     out = swap(room, src_, "cloud-atlas", body(), "cloud-atlas.html")
     F = DATA["film"]
@@ -344,6 +374,10 @@ def main():
     room.done("Cloud Atlas: its room written, every fact linked to where it was read, every picture credited, both quotations sourced, and no line of the novel on the page.")
     if ok and out != src_:
         PAGE.write_text(out)
+    if ok:
+        for f, was, now in rooms_3d:
+            if now != was:
+                f.write_text(now)
 
 
 if __name__ == "__main__":

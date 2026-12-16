@@ -9215,6 +9215,10 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
    board under the pane. */
 .yurt-walk-light .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 26px; }
 .yurt-walk-light .ps-walkin { top: 626px; }
+/* The rope ladder up to Cloud Atlas: narrow, between the stove and the
+   glowing mushroom, her words on the timber board under its strip of sky. */
+.yurt-walk-ladder .ps-way { top: 456px; height: 150px; padding: 0 20px; font-size: 26px; }
+.yurt-walk-ladder .ps-walkin { top: 626px; }
 /* "You can walk in" sits on each way rather than under the floor. */
 .yurt-walk-books .ps-walkin { top: 470px; }
 .yurt-walk-phono .ps-walkin { top: 570px; }
@@ -35551,6 +35555,21 @@ html[data-intensity="max"] .cla-art__drift--1 { animation-duration: 58s; animati
 .cla-summit__go { margin: 12px 0 4px; font-size: 21px; font-weight: 700; }
 .cla-summit__down { margin: 0; font-size: 17px; }
 .cla-dialbox { margin: 30px 0; }
+/* Walked into on Paper Street (walk-cloud-atlas.js): six layers of cloud going up to a snowy summit, her
+   page under the peak in a rim of cloud, and the stories, the reading, the atlas and the film lifted off
+   her page onto four boards, each a cloud with its shade along its foot. A lifted board wears the page's
+   body class on a div, so the body's ink and face are said again here, and a long board scrolls in a
+   frame of its own. The cabin's board is lettered in the room's display face, pale on its dark sky. */
+.cla-walk { --ps-frame: var(--cla-rule); --ps-back: var(--cla-sky-2); --ps-backcloth: none; }
+.cla-walk-page { --ps-takes: auto; overflow: hidden; background: var(--cla-sky); border-radius: 14px; box-shadow: 0 0 0 4px var(--cla-cloud), 0 0 0 12px var(--cla-under); }
+.cla-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--cla-sky); }
+.cla-walk-board { --ps-takes: auto; max-height: 860px; overflow-y: auto; border-radius: 30px; box-shadow: 0 12px 0 0 var(--cla-under); background: var(--cla-cloud); color: var(--cla-ink); font-family: 'Albert Sans', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
+.cla-walk-board .cla-card { margin: 0; border-bottom: 0; }
+.cla-walk-board h2 { margin: 0 0 12px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15; }
+.cla-walk-way { --ps-way: var(--cla-pale); justify-content: center; font-family: 'Gilda Display', Georgia, serif; font-size: 30px; line-height: 1.1; }
+.cla-walk-way .ps-way__no { color: var(--cla-sun); font-family: 'Albert Sans', sans-serif; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.cla-walk-cabin .ps-way { top: 310px; height: 130px; padding: 0 86px; }
+.cla-walk-cabin .ps-walkin { top: 452px; }
 @media (max-width: 620px) { .cla-card { padding: 20px 18px 18px; border-radius: 22px; } .cla-layer { padding-left: 58px; } .cla-screens, .cla-plates, .cla-summit { grid-template-columns: 1fr; } .cla-summit__art { max-width: 220px; } }
 
 /* §162 ── SUBROOM: The Left Hand of Darkness (between the Solarpunk Hermitage and the Faery Yurt)
