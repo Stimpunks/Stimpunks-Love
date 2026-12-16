@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Cloud Atlas, a room off Helen Edgar's Faery Yurt, on the way up to David
+Gray-Hammond's mountain cabin.
+
+Helen's ask, 2026-12-16: "create a room about David Mitchells Cloud Atlas linked
+from helen's yurt to David's mountain cabin in the sky". Its data is
+data/cloud-atlas.json; the pictures' and quotations' rules are
+tools/yurt_rooms.py's.
+
+It writes cloud-atlas.html between its cloud-atlas markers.
+
+WHAT IT HOLDS, each a refusal:
+
+  * NO LINE OF THE NOVEL IS ON THE PAGE. Cloud Atlas is David Mitchell's and in
+    copyright, and nothing here could check a line of it, so the only
+    quotations are the two in `quotes`, each found word for word in its Project
+    Gutenberg text (--verify looks again). A blockquote that is not one of
+    those is refused, and so is a quotation mark in the room's own words.
+  * EVERY FACT ABOUT THE BOOK, THE FILM AND THE REAL ATLAS LINKS WHERE IT WAS
+    READ, and the six stories are in the book's own order, by the titles
+    Wikipedia gives them.
+  * THE ROOM SAYS WHAT IT WILL NOT PRETEND: that no line of the novel is
+    printed, the criticism of the film's make-up, that nobody is drawn, and
+    that the two Davids are different people.
+  * IT LINKS DOWN TO THE YURT AND UP TO THE CABIN, and the cabin links back.
+  * EVERY FILM AND PIECE OF MUSIC SAYS HOW LONG IT RUNS BEFORE THE PRESS, and
+    every id is YouTube's shape.
+  * THE DRAWING'S CLOUDS DRIFT ONLY AT MAX GLITTER, and the page has no script
+    of its own: it keeps nothing and sends nothing.
+  * ONLY ONE PLAYER PLAYS AT A TIME (data-embed-one on the body).
+
+Never hand-edit between the markers.
+"""
+import math
+import random
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import yurt_rooms  # noqa: E402
+from yurt_rooms import ROOT, esc, swap  # noqa: E402
+
+DATA = yurt_rooms.load("cloud-atlas.json")
+PAGE = ROOT / "cloud-atlas.html"
+CSS = (ROOT / "love.css").read_text()
+room = yurt_rooms.Room("Cloud Atlas", "cla-", DATA)
+YT = re.compile(r"^[A-Za-z0-9_-]{11}$")
+RUNS = re.compile(r"^(\d{1,2}:)?\d{1,2}:\d{2}$")
+# The book's own order, as Wikipedia's article on the novel titles its parts.
+ORDER = ["The Pacific Journal of Adam Ewing", "Letters from Zedelghem", "Half-Lives: The First Luisa Rey Mystery",
+         "The Ghastly Ordeal of Timothy Cavendish", "An Orison of Sonmi-451", "Sloosha’s Crossin’ an’ Evrythin’ After"]
+SOURCES = {"https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)": "Wikipedia (the novel)",
+           "https://en.wikipedia.org/wiki/Cloud_Atlas_(film)": "Wikipedia (the film)",
+           "https://en.wikipedia.org/wiki/Cloud_Atlas_(soundtrack)": "Wikipedia (the soundtrack)",
+           "https://en.wikipedia.org/wiki/International_Cloud_Atlas": "Wikipedia (the International Cloud Atlas)"}
+
+
+def spoken(runtime):
+    p = [int(x) for x in runtime.split(":")]
+    s = sum(v * 60 ** i for i, v in enumerate(reversed(p)))
+    h, m = s // 3600, round((s % 3600) / 60)
+    if h:
+        return f"{h} hr {m} min" if m else f"{h} hr"
+    return f"{m} min" if m else "under a minute"
+
+
+def src(url, where):
+    if url not in SOURCES:
+        room.refuse(f"{where}: {url!r} is not one of the pages this room's facts were read on.")
+        return ""
+    return f' <a class="cla-src" href="{esc(url)}">Read on {esc(SOURCES[url])}</a>'
+
+
+def cloud(r, cx, cy, w):
+    """One cloud seen from the side: a flat base, heaped highest in the middle,
+    drawn twice, its shade a little lower so the shade shows along its foot."""
+    n = max(4, int(w / 34))
+    bumps = []
+    for i in range(n):
+        t = (i + .5) / n
+        rad = (9 + 25 * math.sin(math.pi * t) ** .8) * r.uniform(.82, 1.12)
+        bumps.append((cx - w / 2 + w * t + r.uniform(-5, 5), rad))
+
+    def shape(cls, dy):
+        s = f'<rect class="{cls}" x="{cx - w / 2 + 4:.0f}" y="{cy - 12 + dy:.0f}" width="{w - 8:.0f}" height="16" rx="8"/>'
+        return s + "".join(f'<circle class="{cls}" cx="{x:.0f}" cy="{cy - 4 - rad * .55 + dy:.0f}" r="{rad:.0f}"/>' for x, rad in bumps)
+    return shape("cla-art__shade", 6) + shape("cla-art__cloud", 0)
+
+
+def art():
+    """The climb, drawn from a fixed seed in the room's declared inks, by class:
+    the yurt on the ground at the left, six layers of cloud stepped up the sky,
+    a dotted way up between them, and a cabin with one lit window on the summit.
+    No word in it, and nobody."""
+    r = random.Random(1612)
+    W, H = 1200, 400
+    out = [f'<svg class="cla-art" viewBox="0 0 {W} {H}" role="img" aria-label="A drawing of a climb through cloud: a small round yurt with a lit doorway on the ground at the bottom left, the sun low behind far hills, six layers of white cloud stepped up a deep blue sky, each with grey-blue shade along its foot, a dotted gold path winding up between them, and at the top right a snowy mountain peak with a small cabin and one lit window.">',
+           f'<rect class="cla-art__sky" width="{W}" height="{H}"/>']
+    for _ in range(90):
+        out.append(f'<circle class="cla-art__star" cx="{r.uniform(0, W):.0f}" cy="{r.uniform(6, 250):.0f}" r="{r.uniform(.7, 2):.1f}" opacity="{r.uniform(.35, .9):.2f}"/>')
+    # the low sun, behind the far hills
+    out.append('<circle class="cla-art__glow" cx="250" cy="372" r="120" opacity=".07"/><circle class="cla-art__glow" cx="250" cy="372" r="74" opacity=".12"/><circle class="cla-art__glow" cx="250" cy="372" r="38"/>')
+    out.append('<path class="cla-art__far" d="M0 372 V338 Q70 316 150 342 T330 336 T520 350 T700 334 T860 348 V372 Z"/>')
+    # the mountain, its snow, and the cabin on its summit
+    out.append('<path class="cla-art__far" d="M700 400 L850 250 L905 300 L960 228 L1010 400 Z"/>')
+    out.append('<path class="cla-art__rock" d="M800 400 L915 232 L952 262 L1024 96 L1070 96 L1128 204 L1156 184 L1200 250 V400 Z"/>')
+    out.append('<path class="cla-art__snow" d="M1024 96 H1070 L1098 148 L1078 138 L1060 162 L1044 136 L1022 160 L1004 142 Z"/>')
+    out.append('<path class="cla-art__snow" d="M915 232 L934 247 L922 250 L908 264 L902 252 Z"/>')
+    out.append('<path class="cla-art__cabin" d="M1026 96 V72 L1047 54 L1068 72 V96 Z"/><path class="cla-art__cabin" d="M1058 62 V50 H1064 V68"/><rect class="cla-art__window" x="1041" y="74" width="12" height="12"/>')
+    # the ground and the yurt
+    out.append(f'<rect class="cla-art__rock" y="372" width="{W}" height="28"/>')
+    out.append('<path class="cla-art__yurt" d="M52 372 V344 Q98 300 144 344 V372 Z"/><path class="cla-art__yurt" d="M52 344 H144"/><path class="cla-art__window" d="M88 372 V350 Q98 338 108 350 V372 Z"/>')
+    # six layers, stepped left and right going up
+    layers = [(430, 312, 440), (650, 272, 380), (400, 232, 420), (640, 190, 360), (430, 150, 380), (690, 108, 320)]
+    for i, (cx, cy, w) in enumerate(layers):
+        parts = "".join(cloud(r, cx + dx, cy + r.uniform(-5, 5), ww) for dx, ww in ((-w * .27, w * .46), (w * .22, w * .56)))
+        out.append(f'<g class="cla-art__drift cla-art__drift--{i % 2}">{parts}</g>')
+    # the way up, round the end of each layer
+    out.append('<path class="cla-art__path" d="M124 346 C150 318 170 300 196 292 S700 304 880 292 S470 262 440 252 S160 250 170 212 S760 226 850 208 S500 176 430 170 S200 168 210 130 S760 146 880 126 S960 96 1022 92"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def mark():
+    return ('<svg class="cla-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">'
+            '<circle cx="12" cy="20" r="6.5"/><path d="M19 15 Q25 9 31 6 M21 20 Q27 17 32 16"/></svg>')
+
+
+def summit_art():
+    return ('<svg class="cla-summit__art" viewBox="0 0 220 160" aria-hidden="true" focusable="false">'
+            '<rect class="cla-art__sky" width="220" height="160"/>'
+            '<path class="cla-art__rock" d="M20 160 L110 44 L200 160 Z"/>'
+            '<path class="cla-art__snow" d="M110 44 L136 78 L122 72 L110 86 L98 72 L84 78 Z"/>'
+            '<path class="cla-art__cabin" d="M92 46 V26 L110 12 L128 26 V46 Z"/><rect class="cla-art__window" x="105" y="28" width="10" height="10"/>'
+            '<rect class="cla-art__shade" x="18" y="128" width="184" height="22" rx="11"/><circle class="cla-art__shade" cx="62" cy="130" r="20"/><circle class="cla-art__shade" cx="112" cy="126" r="26"/><circle class="cla-art__shade" cx="160" cy="130" r="19"/>'
+            '<rect class="cla-art__cloud" x="18" y="121" width="184" height="22" rx="11"/><circle class="cla-art__cloud" cx="62" cy="123" r="20"/><circle class="cla-art__cloud" cx="112" cy="119" r="26"/><circle class="cla-art__cloud" cx="160" cy="123" r="19"/>'
+            '</svg>')
+
+
+def screen(v, where):
+    """One film or piece of music: a 16:9 plate that says how long before the press."""
+    if not YT.match(v.get("id", "")):
+        room.refuse(f"{where}: {v.get('id')!r} is not a YouTube id, and the button would never become a player.")
+    if not RUNS.match(v.get("runtime", "")):
+        room.refuse(f"{where}: {v.get('title', '')[:50]!r} has no runtime. Every button says how long before the press.")
+        return ""
+    for k in ("title", "channel", "says"):
+        if not v.get(k):
+            room.refuse(f"{where}: a film with no {k}.")
+    room.words(where, [v.get("says", "")])
+    return (f'<li class="cla-screen"><h3 class="cla-screen__name">{esc(v["title"])}</h3>'
+            f'<button type="button" class="facade" data-embed-id="{esc(v["id"])}" data-embed-title="{esc(v["title"])}, from {esc(v["channel"])}">Play &mdash; {esc(v["runtime"])} <span class="cla-screen__long">(about {spoken(v["runtime"])})</span></button>'
+            f'<p class="cla-screen__by">From {esc(v["channel"])}.</p><p class="cla-screen__says">{esc(v["says"])}</p></li>')
+
+
+def facts(lines, where):
+    out = []
+    for f in lines:
+        if not f.get("says"):
+            room.refuse(f"{where}: a fact with no words.")
+            continue
+        room.words(where, [f["says"]])
+        out.append(f'<li>{esc(f["says"])}{src(f.get("source", ""), where)}</li>')
+    return "\n      ".join(out)
+
+
+def dial(words):
+    return f"""
+  <section class="cla-dialbox">
+    <div class="dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">{esc(words)}</p>
+    </div>
+  </section>"""
+
+
+def body():
+    r, B, L, O, A, F, S = DATA["room"], DATA["book"], DATA["layers"], DATA["ours"], DATA["atlas"], DATA["film"], DATA["summit"]
+    room.words("the room", [DATA["intro"], r["note"], r["eyebrow"], r["back"], r["dial"], r["credits"], B["intro"], L["intro"], L["fine"],
+                            O["intro"], A["intro"], F["intro"], F["music_intro"], S["says"], S["link"], S["down"]] + O["points"] + F["before"])
+    if [x.get("title") for x in L["list"]] != ORDER:
+        room.refuse("the six stories are not in the book's own order, by the titles Wikipedia gives them.")
+    layers = []
+    for x in L["list"]:
+        for k in ("title", "when", "form", "says"):
+            if not x.get(k):
+                room.refuse(f"{x.get('title')}: a layer with no {k}.")
+        room.words(x["title"], [x["says"], x["when"], x["form"]])
+        layers.append(f'<li class="cla-layer">{mark()}<h3 class="cla-layer__title">{esc(x["title"])}</h3>'
+                      f'<p class="cla-layer__when">{esc(x["form"])} · {esc(x["when"])}</p><p class="cla-layer__says">{esc(x["says"])}</p></li>')
+    plates = []
+    for p in A["plates"]:
+        room.words(p["name"], [p["says"]])
+        wide = " cla-plate--wide" if DATA["pictures"].get(p["picture"], {}).get("big") else ""
+        plates.append(f'<li class="cla-plate{wide}"><h3 class="cla-plate__name">{esc(p["name"])}</h3>{room.picture(p["picture"])}<p class="cla-plate__says">{esc(p["says"])}</p></li>')
+    pretend = []
+    for p in DATA["pretend"]:
+        room.words("what the room will not pretend", [p["says"]])
+        pretend.append(f'<li>{esc(p["says"])}{src(p["source"], "what the room will not pretend") if p.get("source") else ""}</li>')
+    said = " ".join(p["says"] for p in DATA["pretend"])
+    for need, why in (("No line of the novel", "that no line of the novel is printed"), ("criticised", "the criticism of the film's make-up"),
+                      ("Nobody is drawn", "that nobody is drawn"), ("two Davids", "that the two Davids are different people")):
+        if need not in said:
+            room.refuse(f"the room no longer says {why}.")
+    if S["href"] != "the-mountain-cabin.html" or not (ROOT / S["href"]).is_file():
+        room.refuse("the way up no longer goes to the-mountain-cabin.html.")
+    nl = "\n      "
+    return f"""
+  <div class="cla-top">
+    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; {esc(r['back'])}</a>
+    <p class="cla-top__note">{esc(r['note'])}</p>
+  </div>
+  <header class="cla-head">
+    <p class="cla-eyebrow">{esc(r['eyebrow'])}</p>
+    <h1>Cloud Atlas</h1>
+    <p class="cla-lede">{esc(DATA['intro'])}</p>
+    {art()}
+  </header>
+  {room.quote('shelley')}
+
+  <section class="cla-card cla-book" aria-labelledby="the-book">
+    <h2 id="the-book">The book</h2>
+    <p>{esc(B['intro'])}</p>
+    <ul class="cla-facts">
+      {facts(B['facts'], "the book")}
+    </ul>
+  </section>
+
+  <section class="cla-card cla-stories" aria-labelledby="six-layers">
+    <h2 id="six-layers">Six layers, going up</h2>
+    <p>{esc(L['intro'])}</p>
+    <ol class="cla-layers">
+      {nl.join(layers)}
+    </ol>
+    <p class="cla-fine">{esc(L['fine'])}{src(L['source'], "the six layers")}</p>
+  </section>
+
+  <section class="cla-card cla-reading" aria-labelledby="why-we-love-it">
+    <h2 id="why-we-love-it">Why it belongs on this street</h2>
+    <p>{esc(O['intro'])}</p>
+    <ul class="cla-ours">
+      {nl.join(f"<li>{esc(t)}</li>" for t in O['points'])}
+    </ul>
+  </section>
+  {room.quote('donne')}
+
+  <section class="cla-card cla-atlas" aria-labelledby="an-atlas-of-clouds">
+    <h2 id="an-atlas-of-clouds">An atlas of clouds</h2>
+    <p>{esc(A['intro'])}</p>
+    <ul class="cla-facts">
+      {facts(A['facts'], "the real atlas")}
+    </ul>
+    <ul class="cla-plates">
+      {nl.join(plates)}
+    </ul>
+  </section>
+
+  <section class="cla-card cla-film" aria-labelledby="the-film-and-its-music">
+    <h2 id="the-film-and-its-music">The film and its music</h2>
+    <p>{esc(F['intro'])}{src("https://en.wikipedia.org/wiki/Cloud_Atlas_(film)", "the film")}</p>
+    <ul class="cla-before">
+      {nl.join(f"<li>{esc(t)}</li>" for t in F['before'])}
+    </ul>
+    <ul class="cla-screens">
+      {nl.join(screen(v, "the trailers") for v in F['trailers'])}
+    </ul>
+    <h3 class="cla-sub" id="the-sextet">The Sextet, and the rest of the music</h3>
+    <p>{esc(F['music_intro'])}{src(F['music_source'], "the music")}</p>
+    <ul class="cla-screens">
+      {nl.join(screen(v, "the music") for v in F['music'])}
+    </ul>
+  </section>
+
+  <section class="cla-card cla-pretend" aria-labelledby="will-not-pretend">
+    <h2 id="will-not-pretend">What this room will not pretend</h2>
+    <ul>
+      {nl.join(pretend)}
+    </ul>
+  </section>
+
+  <section class="cla-card cla-summit" aria-labelledby="the-way-up">
+    <h2 id="the-way-up">The way up</h2>
+    {summit_art()}
+    <div>
+      <p>{esc(S['says'])}</p>
+      <p class="cla-summit__go"><a href="{esc(S['href'])}">{esc(S['link'])} &rarr;</a></p>
+      <p class="cla-summit__down"><a href="faery-yurt.html#yurt-map-h">&larr; {esc(S['down'])}</a></p>
+    </div>
+  </section>
+{dial(r['dial'])}
+  <section class="cla-card cla-credits" aria-labelledby="cla-credits">
+    <h2 id="cla-credits">Whose all this is</h2>
+    <p>{esc(r['credits'])} Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#cloud-atlas">the liner notes</a>.</p>
+  </section>
+  """
+
+
+def main():
+    if "--verify" in sys.argv:
+        sys.exit(0 if room.verify() else 1)
+    src_ = PAGE.read_text()
+    out = swap(room, src_, "cloud-atlas", body(), "cloud-atlas.html")
+    F = DATA["film"]
+    want = len(F["trailers"]) + len(F["music"])
+    got = len(re.findall(r'<button type="button" class="facade"', out))
+    if got != want:
+        room.refuse(f"cloud-atlas.html has {got} play buttons and the data has {want} films and pieces of music.")
+    if len(re.findall(r"<blockquote", out)) != len(DATA["quotes"]):
+        room.refuse("cloud-atlas.html has a quotation that is not one of the checked ones in `quotes`. No line of the novel goes on the page.")
+    head = out[:out.index("<main")]
+    if "data-embed-one" not in head:
+        room.refuse("the page's <body> does not say data-embed-one, so a trailer and the music could play over each other.")
+    if 'data-start="max"' not in head:
+        room.refuse("cloud-atlas.html does not start at MAX GLITTER, Helen's standing call for her rooms.")
+    if '<script src="love-embed.js" defer></script>' not in out:
+        room.refuse("cloud-atlas.html does not load love-embed.js, so no button would ever play.")
+    if re.search(r'<script src="(?!love\.js|love-embed\.js|quest\.js)', out):
+        room.refuse("cloud-atlas.html loads a script of its own. The room keeps nothing and sends nothing.")
+    if 'class="backlink" href="faery-yurt.html' not in out:
+        room.refuse("cloud-atlas.html has no way back down to the yurt.")
+    if 'href="cloud-atlas.html"' not in (ROOT / "faery-yurt.html").read_text():
+        room.refuse("faery-yurt.html does not link to cloud-atlas.html; its map does that.")
+    if 'href="cloud-atlas.html"' not in (ROOT / "the-mountain-cabin.html").read_text():
+        room.refuse("the-mountain-cabin.html does not link back down to cloud-atlas.html (Helen's call, 2026-12-16).")
+    room.unused()
+    room.check_css(CSS, moving=("cla-art__drift",))
+    for sel, body_ in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
+        if "cla-art__drift" in sel and re.search(r"\banimation(-name)?\s*:", body_) and 'data-intensity="max"' not in sel:
+            room.refuse(f"love.css drifts the drawing's clouds outside MAX GLITTER ({sel.strip()!r}).")
+    ok = not room.fail
+    room.done("Cloud Atlas: its room written, every fact linked to where it was read, every picture credited, both quotations sourced, and no line of the novel on the page.")
+    if ok and out != src_:
+        PAGE.write_text(out)
+
+
+if __name__ == "__main__":
+    main()

@@ -351,6 +351,7 @@ LISTS = [
     # space, each a single video with its runtime. Its playlists are not one
     # video and are not asked after here. Added in the commit that opened the room.
     ("space time", "data/space-time.json", "space-time.html"),
+    ("cloud atlas", "data/cloud-atlas.json", "cloud-atlas.html"),
     # The bodymind break's forest, on Relaxation Film's channel: in no room, on
     # the calm screen any page opens from its dial or its CB, and so the one
     # facade here somebody presses when they are least able to find out why it
@@ -401,6 +402,10 @@ def tracks_in(data):
     # song on every record is a facade, and so is Convoy.
     # THE ROAD TO RIVENDELL keeps its trailers and records beside its map and
     # its letters, and is keyed on 'trailers' because no other file has it.
+    # CLOUD ATLAS keeps its trailers and the film's music under 'film', beside
+    # its 'layers', which are words; no other file has the two together.
+    if "film" in data and "layers" in data:
+        return [dict(v, artist=v["channel"]) for v in data["film"]["trailers"] + data["film"]["music"]]
     # SPACE TIME is keyed on 'films', which no other file has beside 'music'.
     if "films" in data and "music" in data and "picks" in data["music"]:
         return [dict(v, artist=v["channel"]) for v in data["music"]["picks"] + data["films"]["drifts"] + data["films"]["flights"]]

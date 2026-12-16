@@ -2128,6 +2128,11 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--stw .stw-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--stw h1 {{ font-size: 84px; margin: 0 !important; }}
 .og--stw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--cla {{ width: 100%; max-width: none; margin: 0; padding: 34px 60px; display: flex; flex-direction: column; gap: 13px; }}
+.og--cla .cla-art {{ width: 100%; height: 322px; }}
+.og--cla .cla-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--cla h1 {{ font-size: 78px; margin: 0 !important; }}
+.og--cla .og-lede {{ font-size: 21px; line-height: 1.35; margin: 0; }}
 .og--spt {{ width: 100%; max-width: none; margin: 0; padding: 40px 60px; display: flex; flex-direction: column; gap: 20px; }}
 .og--spt .spt-art {{ width: 100%; height: 230px; }}
 .og--spt .spt-eyebrow {{ margin: 0; font-size: 17px; }}
@@ -3354,6 +3359,22 @@ def card_stw(p):
         f"hundreds of small stars, a few of them gold, and thin lines joining some into shapes. Beside "
         f"it, small pale words reading off the faery yurt, up through the crown, then "
         f"\u201c{p['h1text']}\u201d in large thin pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_cla(p):
+    return (
+        "",
+        '<div class="cla-page og og--cla" data-fit="card">'
+        + p["claart"].replace('viewBox="0 0 1200 400"', 'viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice"') +
+        f'<p class="cla-eyebrow">off the faery yurt &middot; on the way up to david&rsquo;s cabin</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div>',
+        f"A deep blue card with a drawing across the top: a small yurt on the ground at the left, layers of "
+        f"white cloud stepped up the sky with a dotted gold path between them, and a cabin with one lit "
+        f"window on a snowy peak at the right. Under it, small words reading off the faery yurt, on the way "
+        f"up to David\u2019s cabin, then \u201c{p['h1text']}\u201d in large pale lettering. Under that: {p['desc_plain']}",
     )
 
 
@@ -7022,6 +7043,7 @@ CARDS = {
     "room-star-window": card_stw,
     "room-kaleidoscope": card_kld,
     "room-space-time": card_spt,
+    "room-cloud-atlas": card_cla,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
     "hermitage":    card_herm,
@@ -7139,6 +7161,7 @@ def main():
         ("sgdstage", "the-secret-garden.html", r'(<div class="sgd-stage".*?</svg>\s*</div>)'),
         ("mdwstage", "midwinter-in-the-yurt.html", r'(<div class="mdw__stage".*?</svg>\s*</div>)'),
         ("sptart", "space-time.html", r'(<svg class="spt-art".*?</svg>)'),
+        ("claart", "cloud-atlas.html", r'(<svg class="cla-art".*?</svg>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),
         ("crown",    "faery-yurt.html",   r'(<div class="crown".*?</svg>\s*</div>)'),

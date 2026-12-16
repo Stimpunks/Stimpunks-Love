@@ -2570,6 +2570,20 @@
         "--stw-ink"
       ]
     },
+    "cloud-atlas.html": {
+      "kind": "julia",
+      "c": [0.355, 0.355],
+      "orbit": 0.012,
+      "bands": 0.05,
+      "ground": "--cla-sky-2",
+      "inks": [
+        "--cla-rock",
+        "--cla-rule",
+        "--cla-under",
+        "--cla-cloud",
+        "--cla-sun"
+      ]
+    },
     "space-time.html": {
       "kind": "julia",
       "c": [-0.7269, 0.1889],

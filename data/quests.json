@@ -1093,6 +1093,23 @@
    "learned": "Space Time is Helen Edgar's, off her yurt: a room of old light, with real telescope pictures and how long ago their light set out, music that moves from ear to ear, slow films of deep space, and an honest account of what research says about ADHD, time and 8D sound."
   },
   {
+   "id": "cla-cloud",
+   "page": "cloud-atlas.html",
+   "room": "Cloud Atlas",
+   "title": "A small cloud that came indoors",
+   "posted": "One small cloud has drifted down out of the climb in Cloud Atlas, off the Faery Yurt, and settled low. Find it and read what it says.",
+   "rank": 3,
+   "takes": "two minutes, or one long climb",
+   "target": "a small cloud with a gold mark, settled on the floor",
+   "code": "NIMBUS",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the campgrounds, and into the yurt at pitch 01.",
+    "In the yurt, look at the map by the door for Cloud Atlas.",
+    "At the very bottom of Cloud Atlas, under whose it all is."
+   ],
+   "learned": "Cloud Atlas is Helen Edgar's, off her yurt and on the way up to David Gray-Hammond's cabin: a room about David Mitchell's novel, its nested stories told as layers of cloud, with photographs of real skies, the film's trailers and its music, and not one line of the book printed."
+  },
+  {
    "id": "meadow-firefly",
    "page": "swaying-sweetgrass.html",
    "room": "Swaying Sweetgrass",

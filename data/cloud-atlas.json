@@ -1,0 +1,324 @@
+{
+ "_what": "Cloud Atlas, a room off Helen Edgar's Faery Yurt on the way up to David Gray-Hammond's mountain cabin. Helen's ask, 2026-12-16: 'create a room about David Mitchells Cloud Atlas linked from helen's yurt to David's mountain cabin in the sky'. Written into cloud-atlas.html by tools/make-cloud-atlas.py.",
+ "_checked": "2026-12-16. The novel's facts (its six parts' titles as Wikipedia gives them, when and where each is set, who reads whom, its awards, where its title comes from) were read on Wikipedia's article on the novel that day; the film's and the music's on Wikipedia's articles on the film and its soundtrack; the International Cloud Atlas's on its article. NO LINE OF THE NOVEL IS IN THIS FILE: it is in copyright and nothing here could check one. Every film and piece of music was asked of YouTube's watch page that day (status OK, playable in a frame, its length in seconds). Every picture's licence, maker and date were read off its Commons record; each was looked at whole: no people in any. Shelley's and Donne's lines were found word for word in their Project Gutenberg texts.",
+ "room": {
+  "eyebrow": "off the Faery Yurt · on the way up to David’s cabin",
+  "note": "nothing plays until you press",
+  "back": "back down to the yurt and its map",
+  "dial": "Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.",
+  "credits": "This room is Helen Edgar’s, asked for on 16 December 2026, on the way from her yurt up to David Gray-Hammond’s cabin. Cloud Atlas is David Mitchell’s novel, first published in 2004, and it is his: no line of it is printed here, and every sentence about it is ours. Stimpunks is not connected with David Mitchell, his publishers or the makers of the film. The drawing, the pictures, the quotations, the films and the music were chosen for Helen by Claude and checked that day; they are hers to swap."
+ },
+ "intro": "A climb through the clouds, from the yurt on the ground to a cabin at the top of the mountain, and a room about a novel built the same way: six stories stacked like layers of cloud, each one holding the one before it.",
+ "book": {
+  "intro": "Cloud Atlas is a novel by David Mitchell. Here is what it is, with where each thing was read.",
+  "facts": [
+   {
+    "says": "It was published in 2004 and is David Mitchell’s third novel.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "It is six stories nested inside each other, each in a different way of writing, running from the South Pacific in the nineteenth century to Hawaii in a far future after a collapse.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "Each story is read or watched by the main person in the next one. The first five each break off partway; after the sixth, they are finished one by one, going back the way they came.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "Its title comes from a piece of music by the composer Toshi Ichiyanagi. David Mitchell has said the cloud is what keeps changing and the atlas is what stays the same.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "David Mitchell has said that all but one of its main people are one soul in different bodies, known by a birthmark, and that he means this as a sign of how alike people are. The small gold mark beside each layer below is ours, for that; we have not drawn the book’s.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   },
+   {
+    "says": "It won the British Book Awards prize for literary fiction and was shortlisted for the Booker Prize, the Nebula Award and the Arthur C. Clarke Award.",
+    "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)"
+   }
+  ]
+ },
+ "layers": {
+  "intro": "Going up, you pass them in this order. Coming back down you would meet them the other way round, which is how the book ends: the newest story closes first and the oldest last.",
+  "fine": "The titles are as Wikipedia’s article on the novel gives them, and so are the times and places. What each layer is made of is said in our words, not the book’s.",
+  "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(novel)",
+  "list": [
+   {
+    "title": "The Pacific Journal of Adam Ewing",
+    "when": "the middle of the nineteenth century · the Chatham Islands and a ship on the Pacific",
+    "form": "a journal",
+    "says": "An American lawyer keeps a journal while his ship is mended and then crosses the ocean. He sees an enslaved Moriori man flogged, and later finds the same man hidden in his cabin, asking for help."
+   },
+   {
+    "title": "Letters from Zedelghem",
+    "when": "1931 · near Bruges, in Belgium",
+    "form": "letters",
+    "says": "A young English musician with no money writes to the man he loves, from the house of an old composer he is working for. He begins a piece of his own, for six instruments that overlap, and he finds the first half of an old journal from the Pacific."
+   },
+   {
+    "title": "Half-Lives: The First Luisa Rey Mystery",
+    "when": "1975 · California",
+    "form": "a thriller",
+    "says": "A journalist meets an old scientist in a stuck lift and learns that a nuclear power station is not safe, and that people will kill to keep that quiet. The scientist is the man the letters were written to, and she reads them."
+   },
+   {
+    "title": "The Ghastly Ordeal of Timothy Cavendish",
+    "when": "the early twenty-first century · London, and a nursing home",
+    "form": "a comic memoir",
+    "says": "A publisher on the run is tricked by his own brother into a nursing home that will not let him leave, and plots an escape with the other residents. He has with him a manuscript about a journalist called Luisa Rey."
+   },
+   {
+    "title": "An Orison of Sonmi-451",
+    "when": "the twenty-second century · Nea So Copros, a Korean state run by corporations",
+    "form": "a recorded testimony",
+    "says": "A clone grown to wait on tables, one of many made as cheap labour, tells an archivist how she came to know herself and what it cost. Her words are kept on a recording device called an orison, and along the way she watches a film of Timothy Cavendish’s ordeal."
+   },
+   {
+    "title": "Sloosha’s Crossin’ an’ Evrythin’ After",
+    "when": "a far future · the Big Island of Hawaii, after a collapse",
+    "form": "a story told aloud",
+    "says": "The top of the climb and the middle of the book, and it has a climb of its own in it: a young man of the Valley Folk, who hold Sonmi’s account sacred, is asked to guide a visitor up a mountain to the ruined observatories at its top. It is the one story told without a break."
+   }
+  ]
+ },
+ "ours": {
+  "intro": "This part is ours: a reading from where we stand, as a Disabled people’s organisation, and nobody else’s claim about the book.",
+  "points": [
+   "It keeps asking who gets counted as a person. An enslaved man on an island, a clone grown to wait on tables, an old man shut in a home against his will: each time somebody has decided that another person is there to be used, and each time somebody refuses to go along with it.",
+   "The fourth and fifth layers are close to home for us. Being put away for your own good, and being told you were made to serve, are not far-fetched to Disabled people. They are Tuesday.",
+   "Nothing in it survives alone. Every story reaches the next because somebody kept it: half a journal, a bundle of letters, a manuscript, a film, a recording. That is how knowledge has always travelled between us, hand to hand, and it is why we keep a garden of it.",
+   "And no story is finished without the others. You have to go all the way up, and all the way back, to know how any of them ends."
+  ]
+ },
+ "atlas": {
+  "intro": "There is a real cloud atlas too. Here are a painter’s study and photographs of real skies, each credited under itself.",
+  "facts": [
+   {
+    "says": "The International Cloud Atlas was first published in 1896 and has been in print ever since. It was made so that people watching the sky in different countries would use the same words for the same clouds.",
+    "source": "https://en.wikipedia.org/wiki/International_Cloud_Atlas"
+   },
+   {
+    "says": "Its first edition was prompted in part by the observation that clouds are of the same general kinds everywhere in the world.",
+    "source": "https://en.wikipedia.org/wiki/International_Cloud_Atlas"
+   }
+  ],
+  "plates": [
+   {
+    "picture": "constable",
+    "name": "A cloud study, in oils",
+    "says": "A painter looking straight up and writing down the sky in paint, two hundred years ago."
+   },
+   {
+    "picture": "cirrus",
+    "name": "Cirrus",
+    "says": "High and thin, combed out by the wind into the shape of a feather."
+   },
+   {
+    "picture": "cumulus",
+    "name": "Cumulus",
+    "says": "Fair-weather heaps with flat bases, all floating at one height over a paddock."
+   },
+   {
+    "picture": "altocumulus",
+    "name": "Altocumulus",
+    "says": "A middle layer breaking into tufts and ripples over a town’s rooftops."
+   },
+   {
+    "picture": "storm",
+    "name": "Cumulonimbus, from above",
+    "says": "A storm cloud seen from orbit, its top spread flat like a table."
+   },
+   {
+    "picture": "mammatus",
+    "name": "Mammatus",
+    "says": "The underside of a cloud bank hanging in pouches, lit orange by a low sun."
+   },
+   {
+    "picture": "mont-blanc",
+    "name": "Clouds over a mountain",
+    "says": "Smooth clouds stacked like lenses above Mont Blanc at dusk, with a lit chalet in the corner. The photographer’s page names the mountain and not the cloud, so we have not named it either."
+   }
+  ]
+ },
+ "film": {
+  "intro": "The novel was made into a film in 2012, written and directed by the Wachowskis and Tom Tykwer, with the same actors playing different people in each of its six times. These are its makers’ own trailers, and each button says how long it runs before you press it.",
+  "before": [
+   "The film was made for adults, and nobody here has checked the trailers frame by frame.",
+   "Only one thing plays at a time in this room: starting another pauses the one before."
+  ],
+  "trailers": [
+   {
+    "id": "ByehYal_cCs",
+    "title": "Cloud Atlas - Official Trailer [HD]",
+    "channel": "Warner Bros.",
+    "runtime": "2:33",
+    "says": "The film’s trailer, from the studio’s own channel."
+   },
+   {
+    "id": "UmJVFOKaGUY",
+    "title": "Cloud Atlas - Extended First Look [HD]",
+    "channel": "Warner Bros.",
+    "runtime": "5:42",
+    "says": "The longer first look, from the same channel."
+   }
+  ],
+  "music_intro": "The film’s music was composed by Tom Tykwer, Johnny Klimek and Reinhold Heil, and recorded in Leipzig with the MDR Leipzig Radio Symphony Orchestra. In the novel, the Cloud Atlas Sextet is the piece the young musician writes; in the film it is music you can hear.",
+  "music_source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(soundtrack)",
+  "music": [
+   {
+    "id": "TH8UKrYuvoY",
+    "title": "The Cloud Atlas Sextet for Orchestra",
+    "channel": "Tom Tykwer - Topic",
+    "runtime": "4:57",
+    "says": "The Sextet, set for a whole orchestra."
+   },
+   {
+    "id": "s-0cf7rIxAQ",
+    "title": "Cloud Atlas End Title",
+    "channel": "Tom Tykwer - Topic",
+    "runtime": "7:56",
+    "says": "The music under the closing credits, the longest of these."
+   },
+   {
+    "id": "Pn3EUWFU3xk",
+    "title": "Cloud Atlas Finale",
+    "channel": "Tom Tykwer - Topic",
+    "runtime": "4:18",
+    "says": "The last piece before the credits."
+   }
+  ]
+ },
+ "pretend": [
+  {
+   "says": "No line of the novel is printed in this room. It is David Mitchell’s, it is still in copyright, and the best place to meet his sentences is his book."
+  },
+  {
+   "says": "The film put white actors in make-up to play East Asian people in its future Seoul, and the Media Action Network for Asian Americans and others criticised it for that. This room plays the trailers and does not pretend that away.",
+   "source": "https://en.wikipedia.org/wiki/Cloud_Atlas_(film)"
+  },
+  {
+   "says": "That one soul comes back in body after body is the book’s story. It is not something this room asks anybody to believe."
+  },
+  {
+   "says": "Nobody is drawn here: no character from the book and no actor from the film."
+  },
+  {
+   "says": "There are two Davids. David Mitchell wrote the novel. The cabin at the top of this climb is David Gray-Hammond’s, and it is a different David’s home."
+  }
+ ],
+ "summit": {
+  "says": "Above the last layer the cloud stops, and there is a log cabin on the snow with a lake through its window. That is David Gray-Hammond’s, and it is where this climb comes out.",
+  "href": "the-mountain-cabin.html",
+  "link": "Go on up to David’s cabin at the summit",
+  "down": "Or go back down to the yurt and its map"
+ },
+ "quotes": {
+  "shelley": {
+   "lines": [
+    "I am the daughter of Earth and Water,",
+    "And the nursling of the Sky;",
+    "I pass through the pores of the ocean and shores;",
+    "I change, but I cannot die."
+   ],
+   "by": "Percy Bysshe Shelley",
+   "work": "The Cloud",
+   "where": "from the last verse",
+   "year": "1820",
+   "source": "https://www.gutenberg.org/ebooks/4800",
+   "text": "https://www.gutenberg.org/cache/epub/4800/pg4800.txt",
+   "source_name": "The Complete Poetical Works of Percy Bysshe Shelley, Project Gutenberg"
+  },
+  "donne": {
+   "lines": [
+    "No man is an island, entire of itself; every man is a piece of the continent, a part of the main."
+   ],
+   "prose": true,
+   "by": "John Donne",
+   "work": "Devotions upon Emergent Occasions",
+   "where": "Meditation XVII",
+   "year": "1624",
+   "source": "https://www.gutenberg.org/ebooks/23772",
+   "text": "https://www.gutenberg.org/cache/epub/23772/pg23772.txt",
+   "source_name": "Devotions upon Emergent Occasions; together with Death’s Duel, Project Gutenberg",
+   "gloss": "Donne wrote man, as his century did; he meant everybody."
+  }
+ },
+ "pictures": {
+  "constable": {
+   "file": "cloud-atlas/constable.jpg",
+   "kind": "painting",
+   "title": "Cloud Study",
+   "date": "1821",
+   "by": "John Constable",
+   "shows": "An oil sketch of nothing but sky: soft grey and cream clouds brushed loosely across the whole picture, with small gaps of pale blue showing through near the top.",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Cloud_Study_-_Google_Art_Project_(2442698).jpg",
+   "real": "An oil sketch by John Constable, who died in 1837, photographed for the Google Art Project.",
+   "big": true
+  },
+  "cirrus": {
+   "file": "cloud-atlas/cirrus.jpg",
+   "kind": "photograph",
+   "by": "W.carter",
+   "date": "2016",
+   "shows": "A long white cloud shaped like a quill feather, slanting up across a clear blue sky, with darker cloud along the bottom edge.",
+   "licence": "CC0",
+   "commons": "https://commons.wikimedia.org/wiki/File:Quill-shaped_cirrus_cloud.jpg",
+   "real": "A photograph taken over Gåseberg in Sweden on 28 September 2016, with its camera record on Commons."
+  },
+  "cumulus": {
+   "file": "cloud-atlas/cumulus.jpg",
+   "kind": "photograph",
+   "by": "Toby Hudson",
+   "date": "2009",
+   "shows": "Many small white heaped clouds with flat bases in a deep blue sky, over a dry, flat paddock with a line of fence posts and a few distant trees.",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Cumulus_humilis_clouds.jpg",
+   "real": "A photograph taken in the Southern Tablelands of New South Wales, Australia, in December 2009, with its camera record on Commons."
+  },
+  "altocumulus": {
+   "file": "cloud-atlas/altocumulus.jpg",
+   "kind": "photograph",
+   "by": "GerritR",
+   "date": "2019",
+   "shows": "White tufted and rippled clouds spreading up a blue sky, above the dark rooftops of a town and a flag on a pole.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Altocumulus_floccus_und_Altocumulus_stratiformis_südwestlich_von_Limburg_II.jpg",
+   "real": "A photograph taken south-west of Limburg, Germany, on 5 June 2019, with its camera record on Commons."
+  },
+  "storm": {
+   "file": "cloud-atlas/storm.jpg",
+   "kind": "photograph",
+   "by": "NASA",
+   "date": "2008",
+   "shows": "A storm cloud seen from high above: a wide, flat white top like a table, standing over a floor of smaller heaped clouds, under a dark sky.",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_cloud_over_Africa.jpg",
+   "real": "A photograph of a cumulonimbus cloud over Africa taken from the International Space Station on 5 February 2008, released by NASA."
+  },
+  "mammatus": {
+   "file": "cloud-atlas/mammatus.jpg",
+   "kind": "photograph",
+   "by": "Cbaile19",
+   "date": "2022",
+   "shows": "The underside of a cloud bank hanging down in soft round pouches, glowing orange and brown in low evening light.",
+   "licence": "CC0",
+   "commons": "https://commons.wikimedia.org/wiki/File:Mammatus_clouds,_Pittsburgh,_2022-06-16,_02.jpg",
+   "real": "A photograph taken over Pittsburgh at sunset on 16 June 2022, with its camera record on Commons."
+  },
+  "mont-blanc": {
+   "file": "cloud-atlas/mont-blanc.jpg",
+   "kind": "photograph",
+   "by": "Dmitry A. Mottl",
+   "date": "2017",
+   "shows": "A snowy mountain at dusk under a deep blue sky, with two smooth, pale clouds stacked like lenses above its summit, dark forested slopes on the left and a wooden chalet with one lit window on the right.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_from_Les_Arcs_1950.jpg",
+   "real": "A photograph of Mont Blanc taken from Les Arcs 1950, France, on 6 January 2017, with its camera record on Commons.",
+   "big": true
+  }
+ }
+}

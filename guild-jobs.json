@@ -222,6 +222,11 @@
    "room": "Space Time"
   },
   {
+   "id": "cla-cloud",
+   "title": "A small cloud that came indoors",
+   "room": "Cloud Atlas"
+  },
+  {
    "id": "meadow-firefly",
    "title": "The book this room lends",
    "room": "Swaying Sweetgrass"

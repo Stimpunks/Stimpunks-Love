@@ -1205,6 +1205,15 @@ SPT_INK2 = "#D9BFC0"
 SPT_NEAR = "#9FD8FF"
 SPT_MID = "#F2CF7A"
 SPT_FAR = "#FF9A78"
+CLA_SKY = "#14254A"
+CLA_SKY2 = "#0C1730"
+CLA_CLOUD = "#F3F6FB"
+CLA_INK = "#18223E"
+CLA_INK2 = "#3A486B"
+CLA_LINK = "#1B4BA6"
+CLA_PALE = "#EAF0FC"
+CLA_PALE2 = "#B9C7E8"
+CLA_SUN = "#FFD78A"
 STW_SKY = "#080B14"
 STW_PANEL = "#121A2C"
 STW_INK = "#E9EEFB"
@@ -1757,6 +1766,15 @@ PAIRS = [
     (SPT_INK2,    SPT_PANEL, False, "space time: a picture's credit, who found a line of research, and fine print on a card"),
     (SPT_NEAR,    SPT_PANEL, False, "space time: a link on a card"),
     (SPT_MID,     SPT_PANEL, False, "space time: the small headings on a card"),
+    (CLA_PALE,    CLA_SKY,   False, "cloud atlas: the room's name, the lede, a quotation and a story's words on the bare sky and on a layer"),
+    (CLA_PALE2,   CLA_SKY,   False, "cloud atlas: the eyebrow, a quotation's source, when a story is set, and a runtime in words on a play button"),
+    (CLA_SUN,     CLA_SKY,   False, "cloud atlas: links on the sky, the sign-off's and the job marker's among them"),
+    (CLA_PALE,    CLA_SKY2,  False, "cloud atlas: a play button's words when it is hovered"),
+    (CLA_PALE2,   CLA_SKY2,  False, "cloud atlas: a hovered play button's runtime in words"),
+    (CLA_INK,     CLA_CLOUD, False, "cloud atlas: paragraphs and headings on a cloud"),
+    (CLA_INK2,    CLA_CLOUD, False, "cloud atlas: a picture's credit, who a film is from, and fine print on a cloud"),
+    (CLA_LINK,    CLA_CLOUD, False, "cloud atlas: a link on a cloud, and the focus ring there"),
+    (CLA_CLOUD,   CLA_SKY,   False, "cloud atlas: the small cloud on the guild's board and on the room's floor, held as text is"),
     (STW_INK,     STW_SKY,   False, "the star window: body text, the room's name and the stars on the sky"),
     (STW_INK2,    STW_SKY,   False, "the star window: the eyebrow, the time, the hints, a star's name on the chart and the sign-off"),
     (STW_GOLD,    STW_SKY,   False, "the star window: links, a picked constellation's name on the chart, and the fallen star on the guild's board"),
@@ -4754,6 +4772,9 @@ VIA_COMPOSITE = {
 ORNAMENT = {
     "#7fa6c9": "midwinter in the yurt: --mdw-frost, the edge of every card, picture and button, 6.77 on --mdw-night and 5.65 on --mdw-drift. It carries no word.",
     "#7a3a45": "space time: --spt-line, the edge of every card, picture and button, 2.29 on --spt-deep and 2.11 on --spt-panel. It carries no word; a hovered button's edge is the near blue.",
+    "#aebbd3": "cloud atlas: --cla-under, the shade along the foot of every cloud, in the drawing and under every card, 1.79 on --cla-cloud and 7.79 on --cla-sky. It carries no word.",
+    "#2b3a5e": "cloud atlas: --cla-rock, the mountain and the ground in the drawing, 1.34 on --cla-sky and 1.58 on --cla-sky-2. It carries no word; the snow and the lit window are what pick the peak out.",
+    "#6f82ac": "cloud atlas: --cla-rule, the edge of the drawing and of a play button and the dashed box round the notes before the films, 3.92 on --cla-sky and 3.55 on --cla-cloud. It carries no word.",
     "#ff9a78": "space time: --spt-far, the far galaxies in the drawing and the rule over the farthest picture, 9.24 on --spt-deep. It carries no word.",
     "#5e6f9e": "the star window: --stw-line, the lines that join the constellations and the edge of every panel and button, 3.97 on --stw-sky and 3.51 on --stw-panel. It carries no word; a picked constellation is drawn in the gold.",
     "#8a5fa8": "the kaleidoscope: --kld-tube, the rim of the glass and the edge of every button and picture, 3.67 on --kld-velvet and 3.27 on --kld-panel. It carries no word.",
