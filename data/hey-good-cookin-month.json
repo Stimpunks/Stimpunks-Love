@@ -462,6 +462,16 @@
    "channel": "Epicurious"
   },
   {
+   "id": "TsAxqfCNjTQ",
+   "source": "epicurious",
+   "form": "long",
+   "title": "21 Cheese Hacks Every Home Cook Should Know | Epicurious 101",
+   "published": "2026-12-15T17:00:13Z",
+   "state": "screen",
+   "runs": 786,
+   "channel": "Epicurious"
+  },
+  {
    "id": "8bPQEi-dxeE",
    "source": "nyt-cooking",
    "form": "long",
@@ -579,16 +589,6 @@
    "published": "2026-12-09T21:00:01Z",
    "state": "screen",
    "runs": 1064,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "eR7dKHwfz94",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "How cute are Kristina Cho’s Mini Persimmon and Hazelnut Upside Down Cakes?! #thanksgiving #dessert",
-   "published": "2026-11-15T21:45:20Z",
-   "state": "screen",
-   "runs": 31,
    "channel": "NYT Cooking"
   },
   {
@@ -872,16 +872,6 @@
    "channel": "Andy Cooks"
   },
   {
-   "id": "qQWhA9wBasE",
-   "source": "andy-cooks",
-   "form": "short",
-   "title": "Every way to cook salmon (almost) ￼",
-   "published": "2026-11-16T10:04:11Z",
-   "state": "screen",
-   "runs": 178,
-   "channel": "Andy Cooks"
-  },
-  {
    "id": "gHEZatJGzEw",
    "source": "andy-cooks",
    "form": "short",
@@ -1089,6 +1079,16 @@
    "published": "2026-12-15T07:58:56Z",
    "state": "screen",
    "runs": 41,
+   "channel": "Andy Cooks"
+  },
+  {
+   "id": "QkpUwIUWql8",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Salt and vinegar hasselback potato",
+   "published": "2026-12-16T10:00:22Z",
+   "state": "screen",
+   "runs": 51,
    "channel": "Andy Cooks"
   },
   {
@@ -1332,34 +1332,44 @@
    "channel": "The Pasta Queen"
   },
   {
-   "id": "dj17hxfJwmE",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Only 9 Seats! 140 Customers a Day Pack This Ramen Shop for 3,000 Handmade Wontons a Week",
-   "published": "2026-11-16T00:00:13Z",
+   "id": "Mii1V2t2awA",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Which Panettone Should Become Tiramisu? Vote: Traditional, Mocha, or Chocolate",
+   "published": "2026-12-15T17:00:30Z",
    "state": "screen",
-   "runs": 1408,
-   "channel": "Japanese Food Noodles"
+   "runs": 83,
+   "channel": "The Pasta Queen"
   },
   {
-   "id": "5EhXtK_MZMw",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Giant Meat Plates & Premium Niigata Rice! Inside a Diner Run by a Family of Five",
-   "published": "2026-11-16T00:00:14Z",
+   "id": "ZAzpjW2XbFQ",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Stuffed Tiramisu Panettone: The Italian Hosting Touch Guests Love",
+   "published": "2026-12-15T20:00:19Z",
    "state": "screen",
-   "runs": 2012,
-   "channel": "Japanese Food Noodles"
+   "runs": 60,
+   "channel": "The Pasta Queen"
   },
   {
-   "id": "7Ytj2d013Gw",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Osaka’s Biggest 2.2-lb Hamburger Steak! Workers Pack This Budget-Friendly Diner",
-   "published": "2026-11-16T00:00:34Z",
+   "id": "HXlNs5AhFvU",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "The Pope’s Pasta",
+   "published": "2026-12-15T20:11:02Z",
    "state": "screen",
-   "runs": 1678,
-   "channel": "Japanese Food Noodles"
+   "runs": 90,
+   "channel": "The Pasta Queen"
+  },
+  {
+   "id": "ZkrYRr-8gq8",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "Tiramisu Eggs: How to Pasteurize Yolks Safely",
+   "published": "2026-12-15T23:00:24Z",
+   "state": "screen",
+   "runs": 77,
+   "channel": "The Pasta Queen"
   },
   {
    "id": "WtUIb07DKBQ",
@@ -1772,6 +1782,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "GwDfOZWLQgA",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Late-Night Ramen for Truckers! Inside a 24-Hour Diner in Japan",
+   "published": "2026-12-15T22:00:16Z",
+   "state": "screen",
+   "runs": 1555,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "PBhtMUplAps",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Triple the Meat! Pork Bowls and Towering Fried Rice at a Japanese Roadside Diner",
+   "published": "2026-12-15T22:00:25Z",
+   "state": "screen",
+   "runs": 1878,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1929,6 +1959,16 @@
    "published": "2026-12-13T09:50:19Z",
    "state": "screen",
    "runs": 918,
+   "channel": "Japanese Food Craftsman"
+  },
+  {
+   "id": "0QwKBMSCV5k",
+   "source": "japanese-food-craftsman",
+   "form": "long",
+   "title": "SPICY Japanese Christmas Street Food Challenge! TOO HOT!",
+   "published": "2026-12-16T09:50:09Z",
+   "state": "screen",
+   "runs": 983,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2522,6 +2562,16 @@
    "channel": "Bon Appétit"
   },
   {
+   "id": "MIChbXb8ke0",
+   "source": "bon-appetit",
+   "form": "short",
+   "title": "This NYC Restaurant Fully Recreated a 2000s All-You-Can-Eat Buffet",
+   "published": "2026-12-15T17:00:07Z",
+   "state": "screen",
+   "runs": 39,
+   "channel": "Bon Appétit"
+  },
+  {
    "id": "7v9TuvkOX9U",
    "source": "insider-food",
    "form": "long",
@@ -2812,16 +2862,6 @@
    "channel": "Guga"
   },
   {
-   "id": "z2TKZJkaSmY",
-   "source": "mrnigelng",
-   "form": "long",
-   "title": "Can Uncle Roger Survive One Shift At His Own Restaurant?",
-   "published": "2026-11-15T15:00:00Z",
-   "state": "screen",
-   "runs": 1207,
-   "channel": "mrnigelng"
-  },
-  {
    "id": "AA3hsGX5z9o",
    "source": "mrnigelng",
    "form": "long",
@@ -2942,16 +2982,6 @@
    "channel": "Eater"
   },
   {
-   "id": "-Ov-_6L5Kq4",
-   "source": "eater",
-   "form": "short",
-   "title": "Butter chicken, three ways #chef #shorts",
-   "published": "2026-11-15T14:00:07Z",
-   "state": "screen",
-   "runs": 93,
-   "channel": "Eater"
-  },
-  {
    "id": "vT3lCY3bUb8",
    "source": "eater",
    "form": "short",
@@ -3062,6 +3092,26 @@
    "channel": "Eater"
   },
   {
+   "id": "dOuD9HX0-DU",
+   "source": "eater",
+   "form": "short",
+   "title": "Smoked bluefish & buckwheat: A flavor pairing you won't forget #restaurant #cooking #shorts",
+   "published": "2026-12-15T15:02:15Z",
+   "state": "screen",
+   "runs": 107,
+   "channel": "Eater"
+  },
+  {
+   "id": "BQfrCWFdJwQ",
+   "source": "eater",
+   "form": "short",
+   "title": "rare seafood delicacy prep: geoduck (giant clam) #shorts",
+   "published": "2026-12-15T17:00:42Z",
+   "state": "screen",
+   "runs": 111,
+   "channel": "Eater"
+  },
+  {
    "id": "bfh7cWGVcmc",
    "source": "munchies",
    "form": "long",
@@ -3112,14 +3162,14 @@
    "channel": "Munchies"
   },
   {
-   "id": "ARJjqOtW2Ic",
-   "source": "joshua-weissman",
+   "id": "TuaIJuBPh94",
+   "source": "munchies",
    "form": "long",
-   "title": "I Investigated Dying Restaurants",
-   "published": "2026-11-15T15:30:17Z",
+   "title": "The Family Behind Portland's Best Birria Tacos | Street Food Icons",
+   "published": "2026-12-15T16:00:10Z",
    "state": "screen",
-   "runs": 1795,
-   "channel": "Joshua Weissman"
+   "runs": 553,
+   "channel": "Munchies"
   },
   {
    "id": "Ph5b40m7nO4",
@@ -3222,6 +3272,16 @@
    "channel": "Strictly Dumpling"
   },
   {
+   "id": "qO48gpPipwc",
+   "source": "strictly-dumpling",
+   "form": "long",
+   "title": "Filipino SIZZLING STEAK BUFFET! This is the BEST All You Can Eat STEAK BUFFET in Manila 🥩",
+   "published": "2026-12-15T18:58:42Z",
+   "state": "screen",
+   "runs": 1671,
+   "channel": "Strictly Dumpling"
+  },
+  {
    "id": "etFCFYdoWiw",
    "source": "strictly-dumpling",
    "form": "short",
@@ -3295,20 +3355,10 @@
    "id": "ZBp0TBEG7Z8",
    "source": "jolly",
    "form": "long",
-   "title": "We took our Most British friend to Buc-ee’s and Whataburger!",
+   "title": "We took our Most British friend to Buc-ee's!",
    "published": "2026-12-13T12:00:31Z",
    "state": "screen",
    "runs": 2329,
-   "channel": "JOLLY"
-  },
-  {
-   "id": "_JHyFPNhxbQ",
-   "source": "jolly",
-   "form": "short",
-   "title": "British Highschoolers try Costco Chicken Bake for the first time!",
-   "published": "2026-11-15T23:30:12Z",
-   "state": "screen",
-   "runs": 60,
    "channel": "JOLLY"
   },
   {
@@ -3480,6 +3530,16 @@
    "state": "screen",
    "runs": 61,
    "channel": "JOLLY"
+  },
+  {
+   "id": "LwAhEyhzZY0",
+   "source": "jolly",
+   "form": "short",
+   "title": "We rode eBikes in Texas!",
+   "published": "2026-12-15T20:05:30Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "JOLLY"
   }
  ],
  "covered": {
@@ -3487,13 +3547,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3501,13 +3561,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3515,13 +3575,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3529,13 +3589,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3543,13 +3603,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3557,13 +3617,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3571,13 +3631,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3585,13 +3645,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3599,13 +3659,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3617,13 +3677,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3631,13 +3691,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3645,13 +3705,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3659,13 +3719,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3673,7 +3733,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
@@ -3683,7 +3743,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3691,13 +3751,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3705,13 +3765,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3719,13 +3779,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3733,13 +3793,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3747,13 +3807,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3761,13 +3821,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3775,13 +3835,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3789,13 +3849,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3803,13 +3863,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   },
@@ -3817,16 +3877,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-15T12:35:37Z"
+     "2026-12-16T12:22:35Z"
     ]
    ]
   }
  },
- "set": "2026-12-15T12:35Z"
+ "set": "2026-12-16T12:22Z"
 }
