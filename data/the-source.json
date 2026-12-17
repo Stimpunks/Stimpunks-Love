@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-16T12:17Z",
+  "set": "2026-12-17T12:12Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "love",
@@ -439,67 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "Cloud Atlas, closer to the book: each story's world, real places, and…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/efdb40ff3b7db3e9b287fcdc8c8d3daceabd715e",
-          "date": "2026-12-16T09:18:58Z",
-          "sha": "efdb40f",
+          "title": "Viv Dawes Autistic Advocate on the Community Showground",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f63b5e172b0f2a7d943e75826dc5337d44d52d59",
+          "date": "2026-12-17T09:03:11Z",
+          "sha": "f63b5e1",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         },
         {
-          "title": "The Left Hand of Darkness on Cel Street and Paper Street, through a w…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/85d0adf660a81fe05f97b36b707cb60a68470669",
-          "date": "2026-12-16T08:27:25Z",
-          "sha": "85d0adf",
+          "title": "Cloud Atlas and The Left Hand of Darkness, whole in a headset",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/df0f1d6bad2aa863c9bd1907d7606a6c0bdf8c0b",
+          "date": "2026-12-17T08:59:41Z",
+          "sha": "df0f1d6",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         },
         {
-          "title": "Space Time: a track from Spotify, Helen's pick",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/84775663f3bd14310a790baf28794cdc29d7c9dd",
-          "date": "2026-12-16T08:10:20Z",
-          "sha": "8477566",
+          "title": "Luis's Burrow on Cel Street and Paper Street",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/6518cba8419ef64ecf4e0992c6f74c4236b7b66b",
+          "date": "2026-12-17T08:49:23Z",
+          "sha": "6518cba",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         },
         {
-          "title": "The Left Hand of Darkness: real photographs of ice, and Ryan's favour…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/b25183e59ad16e534e7f886ca771513c066d5409",
-          "date": "2026-12-16T07:58:41Z",
-          "sha": "b25183e",
+          "title": "A way back to the showground from the yurt, the Bough House and the H…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/da87c3a1793236d42a56b911b2f270d7e5ca2dbf",
+          "date": "2026-12-17T08:29:47Z",
+          "sha": "da87c3a",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         },
         {
-          "title": "Cloud Atlas on Cel Street and Paper Street, up a rope ladder from the…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/2a30bb92a6a1bfc09cdfd849a53ce76b30738649",
-          "date": "2026-12-16T07:40:12Z",
-          "sha": "2a30bb9",
+          "title": "Signposts from the 3D showground to its stands' homes",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ca02a6573abade54530f1acad712cf133aed9b9f",
+          "date": "2026-12-17T07:49:23Z",
+          "sha": "ca02a65",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         },
         {
-          "title": "The Left Hand of Darkness: a crossing from the Solarpunk Hermitage to…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/5afb4d6204001ef8069fd5f6e0fcda96db6e9b03",
-          "date": "2026-12-16T07:23:29Z",
-          "sha": "5afb4d6",
+          "title": "Four showground stands lead to their homes on the campgrounds, and back",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/3ccdfc1647fc1ff90fab79d70e51b32cf3644818",
+          "date": "2026-12-17T07:27:55Z",
+          "sha": "3ccdfc1",
           "by": [
             "AutisticRealms",
-            "Claude Fable 5.2"
+            "Claude Opus 5.5"
           ]
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     },
     {
       "id": "garden",
@@ -568,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-16T12:17Z"
+      "read": "2026-12-17T12:12Z"
     }
   ]
 }
