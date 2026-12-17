@@ -223,7 +223,12 @@
           ]
         }
       ],
-      "seen": "This stand is Helen’s own, and hers to change. The site has no retreat to book: Retreat is this marquee’s name, for somewhere to sit down with a guide."
+      "seen": "This stand is Helen’s own, and hers to change. The site has no retreat to book: Retreat is this marquee’s name, for somewhere to sit down with a guide.",
+      "room": {
+        "href": "faery-yurt.html",
+        "label": "Walk over to the Faery Yurt",
+        "says": "Helen’s own home on the campgrounds"
+      }
     },
     {
       "id": "grove-gathering",
@@ -370,7 +375,12 @@
           ]
         }
       ],
-      "seen": "GROVE has not seen this stand yet. It is Jess Garner’s and GROVE’s to keep, change or send back. GROVE’s mentoring and groups are for young people and are booked through GROVE, where the fees and the waiting lists are; nothing on this field is a GROVE session. Gathering is this marquee’s name."
+      "seen": "GROVE has not seen this stand yet. It is Jess Garner’s and GROVE’s to keep, change or send back. GROVE’s mentoring and groups are for young people and are booked through GROVE, where the fees and the waiting lists are; nothing on this field is a GROVE session. Gathering is this marquee’s name.",
+      "room": {
+        "href": "the-bough-house.html",
+        "label": "Walk over to the Bough House",
+        "says": "Jess’s tree house on the campgrounds"
+      }
     },
     {
       "id": "stimpunks-offerings",
@@ -584,7 +594,12 @@
           ]
         }
       ],
-      "seen": "Ryan Boren has not seen this stand yet. It is his and Stimpunks’ to keep, change or send back. An aid or grant request is made on stimpunks.org and never on this field."
+      "seen": "Ryan Boren has not seen this stand yet. It is his and Stimpunks’ to keep, change or send back. An aid or grant request is made on stimpunks.org and never on this field.",
+      "room": {
+        "href": "solarpunk-hermitage.html",
+        "label": "Walk over to the Solarpunk Hermitage",
+        "says": "Ryan’s cabin on the campgrounds"
+      }
     },
     {
       "id": "aut-collab-cafe",
@@ -1085,7 +1100,12 @@
           ]
         }
       ],
-      "seen": "AMASE has not seen this stand yet. It is its members’ to keep, change or send back. Joining AMASE is done on amase.org.uk and never on this field. Atrium is this marquee’s name."
+      "seen": "AMASE has not seen this stand yet. It is its members’ to keep, change or send back. Joining AMASE is done on amase.org.uk and never on this field. Atrium is this marquee’s name.",
+      "room": {
+        "href": "luis-burrow.html",
+        "label": "Walk over to Luis’s Burrow",
+        "says": "Luis’s home on the campgrounds"
+      }
     },
     {
       "id": "writing-the-dawn",
