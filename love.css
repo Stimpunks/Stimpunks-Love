@@ -3298,13 +3298,14 @@
   --hzc-rock: #7F8FA0; --hzc-line: #B9C6BF; --hzc-chair: #3B6B7A; --hzc-cushion: #E3A857;
 
   /* The Community Showground (§164): a mown field past the Campgrounds on show day. The ground is tent
-     canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each of the seven stands has an
+     canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each stand has an
      ink of its own, the colour of its marquee's roof, its posters and its awning: fir for Horizons Cafe,
-     rose pink for Autistic Realms Retreat (Helen's own pick), moss for Grove Gathering, flag red for Stimpunks Offerings, sea for
-     Aut Collab Cafe, tea for Thriving Autistic Tea House and heather for AMASE Atrium. --csg-gold is the small print on an ink. */
+     rose pink for Autistic Realms Retreat (Helen's own pick), moss for Grove Gathering, flag red for Stimpunks Offerings, tea for
+     Aut Collab Cafe, sea for Thriving Autistic Tea House, heather for AMASE Atrium, and dawn for Writing the Dawn, jade for Jade Farrington, chameleon for Courtney Chameleon, bex for Bex Milgate, melanie for Melanie Gruben Therapy, laura for Laura Hellfeld, aurora for Aurora Autistic Consulting, tigger for Tigger Pritchard, sensory for The Sensory Projects. --csg-gold is the small print on an ink. */
   --csg-canvas: #F6EFDC; --csg-paper: #FFFCF1; --csg-ink: #24211C; --csg-ink-2: #575043;
   --csg-grass: #25592F; --csg-pole: #5F4023; --csg-gold: #F4D06A;
   --csg-fir: #1F5C46; --csg-rose: #BE4478; --csg-moss: #3D5A1E; --csg-flag: #9E1F36; --csg-sea: #1D4F7A; --csg-tea: #7A4110; --csg-heather: #4A3F8C;
+  --csg-dawn: #B4472E; --csg-jade: #16775F; --csg-chameleon: #5E6E12; --csg-bex: #4A5866; --csg-melanie: #8E2A6E; --csg-laura: #1D6B92; --csg-aurora: #6E3FAE; --csg-tigger: #9A5700; --csg-sensory: #0E6F7A;
   --csg-line: #CDBF9C; --csg-turf: #7FB05C; --csg-mown: #93BF6C; --csg-sky: #C6E3EE; --csg-hedge: #4E7F45;
   --csg-rope: #B59A63; --csg-shade: #E4D8B8;
 
@@ -35949,6 +35950,15 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-art__roof--sea, .csg-art__flag--sea { fill: var(--csg-sea); }
 .csg-art__roof--tea, .csg-art__flag--tea { fill: var(--csg-tea); }
 .csg-art__roof--heather, .csg-art__flag--heather { fill: var(--csg-heather); }
+.csg-art__roof--dawn, .csg-art__flag--dawn { fill: var(--csg-dawn); }
+.csg-art__roof--jade, .csg-art__flag--jade { fill: var(--csg-jade); }
+.csg-art__roof--chameleon, .csg-art__flag--chameleon { fill: var(--csg-chameleon); }
+.csg-art__roof--bex, .csg-art__flag--bex { fill: var(--csg-bex); }
+.csg-art__roof--melanie, .csg-art__flag--melanie { fill: var(--csg-melanie); }
+.csg-art__roof--laura, .csg-art__flag--laura { fill: var(--csg-laura); }
+.csg-art__roof--aurora, .csg-art__flag--aurora { fill: var(--csg-aurora); }
+.csg-art__roof--tigger, .csg-art__flag--tigger { fill: var(--csg-tigger); }
+.csg-art__roof--sensory, .csg-art__flag--sensory { fill: var(--csg-sensory); }
 .csg-art__pole { fill: var(--csg-pole); stroke: var(--csg-pole); stroke-width: 4; stroke-linecap: round; }
 .csg-art__arm, .csg-art__table { fill: var(--csg-pole); }
 .csg-art__rope, .csg-art__string { fill: none; stroke: var(--csg-rope); stroke-width: 2; stroke-linecap: round; }
@@ -35965,12 +35975,21 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-stand--rose, .csg-pitch--rose { --csg-stand: var(--csg-rose); }
 /* Helen's rose pink for her own stand (her ask, 2026-12-17). The gold small print measures 3.28 on it, so on this
    stand alone the small print is the paper, 4.77. */
-.csg-stand--rose { --csg-small: var(--csg-paper); }
+.csg-stand--rose, .csg-stand--dawn, .csg-stand--jade, .csg-stand--chameleon, .csg-stand--laura, .csg-stand--tigger, .csg-stand--sensory { --csg-small: var(--csg-paper); }
 .csg-stand--moss, .csg-pitch--moss { --csg-stand: var(--csg-moss); }
 .csg-stand--flag, .csg-pitch--flag { --csg-stand: var(--csg-flag); }
 .csg-stand--sea, .csg-pitch--sea { --csg-stand: var(--csg-sea); }
 .csg-stand--tea, .csg-pitch--tea { --csg-stand: var(--csg-tea); }
 .csg-stand--heather, .csg-pitch--heather { --csg-stand: var(--csg-heather); }
+.csg-stand--dawn, .csg-pitch--dawn { --csg-stand: var(--csg-dawn); }
+.csg-stand--jade, .csg-pitch--jade { --csg-stand: var(--csg-jade); }
+.csg-stand--chameleon, .csg-pitch--chameleon { --csg-stand: var(--csg-chameleon); }
+.csg-stand--bex, .csg-pitch--bex { --csg-stand: var(--csg-bex); }
+.csg-stand--melanie, .csg-pitch--melanie { --csg-stand: var(--csg-melanie); }
+.csg-stand--laura, .csg-pitch--laura { --csg-stand: var(--csg-laura); }
+.csg-stand--aurora, .csg-pitch--aurora { --csg-stand: var(--csg-aurora); }
+.csg-stand--tigger, .csg-pitch--tigger { --csg-stand: var(--csg-tigger); }
+.csg-stand--sensory, .csg-pitch--sensory { --csg-stand: var(--csg-sensory); }
 /* A stand: the awning in its ink, a scalloped edge under it, then canvas. */
 .csg-stand { margin: 44px 0; background: var(--csg-paper); border: 1px solid var(--csg-line); border-radius: 18px; overflow: hidden; scroll-margin-top: 16px; }
 .csg-awning { position: relative; padding: 22px 30px 30px; background: var(--csg-stand); color: var(--csg-paper); }

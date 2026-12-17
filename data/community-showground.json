@@ -1,6 +1,6 @@
 {
   "_what": "The Community Showground, a field past the Campgrounds with a stand for each of the places Helen Edgar makes, works for or stands alongside. Helen Edgar's asks, 2026-12-17: 'Create a community showground in stimpunks world', then 'add david's Horizons cafe and then also create in a similar style: Autistic Realms Retreat https://autisticrealms.com Grove Gathering https://gr0ve.org/ Stimpunks Offerings https://stimpunks.org', then 'also add https://autcollab.org Aut collab cafe and add Thriving Autistic Tea House https://thrivingautistic.org/ and also link to https://neurodivergentpractitioners.org/', then 'also add https://amase.org.uk/ AMASE Atrium'. Written into community-showground.html by tools/make-community-showground.py.",
-  "_checked": "2026-12-17. Every stand's posters, board lines and leaflets were read that day on the stand's own site, and each board line links the page it was read on. autisticrealms.com: its front page and /about/, /guides/, /shop/, /training/, /blog/, /community/, /contact/, /professional/ and /family/. gr0ve.org: its front page and /meet-the-team/, /vision-foundations/, /blog-resources/, /work-with-grove/, the three service pages, /referrals/, /mentoring-course/ and its policy pages. stimpunks.org: its front page and /about/, /aid/, /creators/, /space/overview/, /library/, /community/, /give/, /glossary/, /fieldguide/, /events/, /courses/ and /volunteer/. autcollab.org: its front page and /about/, /projects/, /projects/peer-support/, /projects/courses/, /projects/research/, /community/events/, /resources/, /books/ and /join/. thrivingautistic.org: its front page and /about-us/, /team/, /training/, /events-and-meetups/ and /join-us/. neurodivergentpractitioners.org: its front page and /about/, /membership/, /listings/, /language-guide/ and /commitments-to-neuroaffirming-practice/. amase.org.uk: its front page and /join/, /about/, /about/aims-and-objectives/, /about/history/, /about/constitution/, /workshops/, /resources/, /statements/ and /contact/. NO PRICE IS IN THIS FILE: prices change, and each site has its own. LEFT OUT ON PURPOSE: how many practitioners the directory lists (its own pages gave five different figures that day), whose trading name Neurodivergent Practitioners is (the two sites said different things), and anything a site's menu named that was not read. A poster or leaflet whose own page was not opened that day says only what the page that links to it said.",
+  "_checked": "2026-12-17. Every stand's posters, board lines and leaflets were read that day on the stand's own site, and each board line links the page it was read on. autisticrealms.com: its front page and /about/, /guides/, /shop/, /training/, /blog/, /community/, /contact/, /professional/ and /family/. gr0ve.org: its front page and /meet-the-team/, /vision-foundations/, /blog-resources/, /work-with-grove/, the three service pages, /referrals/, /mentoring-course/ and its policy pages. stimpunks.org: its front page and /about/, /aid/, /creators/, /space/overview/, /library/, /community/, /give/, /glossary/, /fieldguide/, /events/, /courses/ and /volunteer/. autcollab.org: its front page and /about/, /projects/, /projects/peer-support/, /projects/courses/, /projects/research/, /community/events/, /resources/, /books/ and /join/. thrivingautistic.org: its front page and /about-us/, /team/, /training/, /events-and-meetups/ and /join-us/. neurodivergentpractitioners.org: its front page and /about/, /membership/, /listings/, /language-guide/ and /commitments-to-neuroaffirming-practice/. amase.org.uk: its front page and /join/, /about/, /about/aims-and-objectives/, /about/history/, /about/constitution/, /workshops/, /resources/, /statements/ and /contact/. NO PRICE IS IN THIS FILE: prices change, and each site has its own. LEFT OUT ON PURPOSE: how many practitioners the directory lists (its own pages gave five different figures that day), whose trading name Neurodivergent Practitioners is (the two sites said different things), and anything a site's menu named that was not read. A poster or leaflet whose own page was not opened that day says only what the page that links to it said. writingthedawn.com: its front page and /about, /coaching and /workshops/autistic-burnout. jadefarrington.com: its front page and /about/ and /working-with-me/. chameleoncoaching.co.uk: its front page and /about, /coachingprogrammes and /thefierceheart. bexmilgatetherapy.com: its front page and /about, /therapy, /psychoeducation and /resources. melaniegrubentherapy.com: its front page and /neurodivergent-therapist-about/ and /lgbtqia-therapy-faq/. laurahellfeld.co.uk: its front page and /about/, /services/ and /projects-and-resources/. auroraconsulting.scot: its front page and /about, /what-we-do, /knowledge-centre and /publications. tiggerpritchard.com: its front page and /home, /services, /resources, /consultation and /pda. thesensoryprojects.co.uk: its front page and /online-college, /projects, /books, /conferences-training and /resources. LEFT OFF FROM THOSE: where Tigger Pritchard is based (three pages give three places), which of Laura Hellfeld's books are out (two pages disagree), and every pronoun, because none of those pages was read for one.",
   "room": {
     "eyebrow": "a field past the Campgrounds · show day, every day",
     "note": "nothing is sold or judged here · every poster goes to the stand’s own site",
@@ -588,7 +588,7 @@
     },
     {
       "id": "aut-collab-cafe",
-      "ink": "sea",
+      "ink": "tea",
       "name": "Aut Collab Cafe",
       "whose": "the Autistic Collaboration Trust’s",
       "site": "https://autcollab.org/",
@@ -741,7 +741,7 @@
     },
     {
       "id": "thriving-autistic-tea-house",
-      "ink": "tea",
+      "ink": "sea",
       "name": "Thriving Autistic Tea House",
       "whose": "Thriving Autistic’s",
       "site": "https://thrivingautistic.org/",
@@ -751,8 +751,8 @@
         "discover.thrivingautistic.org",
         "neurodivergentpractitioners.org"
       ],
-      "short": "Thriving Autistic, and the Neurodivergent Practitioners directory next to it.",
-      "intro": "A small round marquee with low tables, a kettle that is always just off the boil and a second, smaller table by the door. Thriving Autistic is a neurodivergent-led non-profit in Ireland for Autistic adults and the practitioners who support them. The smaller table is for Neurodivergent Practitioners, the directory it calls its sister organisation.",
+      "short": "Thriving Autistic, a global organisation based in Ireland, and the Neurodivergent Practitioners directory next to it.",
+      "intro": "A small round marquee with low tables, a kettle that is always just off the boil and a second, smaller table by the door. Thriving Autistic is a global organisation based in Ireland: a neurodivergent-led Irish non-profit, working for the human rights of Autistic and neurodivergent people around the world, with Autistic adults and the practitioners who support them. The smaller table is for Neurodivergent Practitioners, the directory it calls its sister organisation.",
       "posters": [
         {
           "kind": "free",
@@ -803,7 +803,7 @@
           "read_on": "Thriving Autistic",
           "lines": [
             {
-              "says": "Thriving Autistic is a non-profit in Ireland that works for the human rights of Autistic and neurodivergent people everywhere.",
+              "says": "Thriving Autistic is an Irish non-profit, based in Ireland, advancing the human rights of Autistic and neurodivergent people globally.",
               "source": "https://thrivingautistic.org/about-us/"
             },
             {
@@ -1086,6 +1086,958 @@
         }
       ],
       "seen": "AMASE has not seen this stand yet. It is its members’ to keep, change or send back. Joining AMASE is done on amase.org.uk and never on this field. Atrium is this marquee’s name."
+    },
+    {
+      "id": "writing-the-dawn",
+      "ink": "dawn",
+      "name": "Writing the Dawn",
+      "whose": "Writing the Dawn’s, with Barb",
+      "site": "https://www.writingthedawn.com/",
+      "site_name": "Writing the Dawn",
+      "hosts": [
+        "www.writingthedawn.com",
+        "writingthedawn.substack.com",
+        "neurodivergentpractitioners.org"
+      ],
+      "short": "Writing the Dawn: neuro-affirming writing workshops, coaching and mentoring, online from Scotland.",
+      "intro": "A marquee with its flaps tied back to the east, a long table with paper and pens on it, and a quiet corner for writing in company. Writing the Dawn sets out to shine a light on the natural world through writing workshops, coaching and mentoring, and it is neurodivergent-led.",
+      "posters": [
+        {
+          "kind": "a writing workshop",
+          "name": "Autistic Burnout: Wintering and Reclaiming Rest",
+          "says": "An online creative writing workshop for Autistic people, diagnosed or self-identified, on Saturday 23 January 2027. No writing experience is needed.",
+          "href": "https://www.writingthedawn.com/workshops/autistic-burnout"
+        },
+        {
+          "kind": "every Tuesday",
+          "name": "Body Doubling (online)",
+          "says": "Gather & Write: a weekly online session of quiet company, for writing or making something alongside other people.",
+          "href": "https://www.writingthedawn.com/"
+        },
+        {
+          "kind": "one to one",
+          "name": "Coaching and Mentoring",
+          "says": "Coaching and mentoring with Barb, for creative nonfiction writing and neuro-affirming coaching on things like burnout, masking and executive functioning.",
+          "href": "https://www.writingthedawn.com/coaching"
+        },
+        {
+          "kind": "made to order",
+          "name": "Bespoke workshops",
+          "says": "Workshops, coaching, mentoring and consultancy made for a partner. Writing the Dawn says it has developed bespoke workshops with academic partners.",
+          "href": "https://www.writingthedawn.com/about"
+        },
+        {
+          "kind": "to read",
+          "name": "Writing the Dawn on Substack",
+          "says": "Writing the Dawn’s own writing, linked from its front page.",
+          "href": "https://writingthedawn.substack.com/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Writing the Dawn is",
+          "read_on": "Writing the Dawn",
+          "lines": [
+            {
+              "says": "Writing the Dawn is based in Scotland, and everything it runs is online.",
+              "source": "https://www.writingthedawn.com/about"
+            },
+            {
+              "says": "It calls itself a neuro-affirming writers’ retreat, and says its practice is neuro-affirming and neurodivergent-led.",
+              "source": "https://www.writingthedawn.com/about"
+            },
+            {
+              "says": "Barb, its workshop leader and coach, is a Scottish writer, disability educator and linguist.",
+              "source": "https://www.writingthedawn.com/about"
+            },
+            {
+              "says": "It began as part of the NatureAware Project, delivered by SWAN Autism with Earthself.",
+              "source": "https://www.writingthedawn.com/about"
+            },
+            {
+              "says": "Helen Edgar is its Creative Community Lead, and tutors the workshop on autistic burnout.",
+              "source": "https://www.writingthedawn.com/workshops/autistic-burnout"
+            }
+          ],
+          "go": {
+            "href": "https://www.writingthedawn.com/",
+            "label": "Go to Writing the Dawn"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The writing table",
+          "says": "Pages to take away, by the names Writing the Dawn gives them.",
+          "leaflets": [
+            {
+              "name": "About Writing the Dawn",
+              "says": "who runs it and how it began",
+              "href": "https://www.writingthedawn.com/about"
+            },
+            {
+              "name": "Autistic Burnout: Wintering and Reclaiming Rest",
+              "says": "the workshop, and how to book it",
+              "href": "https://www.writingthedawn.com/workshops/autistic-burnout"
+            },
+            {
+              "name": "Coaching and Mentoring",
+              "says": "working one to one with Barb",
+              "href": "https://www.writingthedawn.com/coaching"
+            },
+            {
+              "name": "Barb’s coaching profile",
+              "says": "in the Neurodivergent Practitioners directory, linked from Writing the Dawn",
+              "href": "https://neurodivergentpractitioners.org/listing/barbara-m-advocacy-coach-and-mentor/"
+            }
+          ]
+        }
+      ],
+      "seen": "Writing the Dawn has not seen this stand yet. It is Barb’s and Writing the Dawn’s to keep, change or send back. Its workshops and coaching are booked on its own site, where the fees are; nothing on this field is a Writing the Dawn session."
+    },
+    {
+      "id": "jade-farrington",
+      "ink": "jade",
+      "name": "Jade Farrington",
+      "whose": "Jade Farrington’s own",
+      "site": "https://jadefarrington.com/",
+      "site_name": "Jade Farrington",
+      "hosts": [
+        "jadefarrington.com",
+        "jadefarrington.substack.com"
+      ],
+      "short": "Jade Farrington: a neurodivergent counsellor and writer, working online from Cornwall.",
+      "intro": "A small, quiet marquee with two chairs inside and a shelf of reading by the door. Jade Farrington is a counsellor, rewind trauma therapist and writer, Autistic and ADHD, working online with adults from Jade’s base in Cornwall.",
+      "posters": [
+        {
+          "kind": "for adults",
+          "name": "Counselling",
+          "says": "Online counselling for adults aged 18 and over, with no fixed number of sessions.",
+          "href": "https://jadefarrington.com/working-with-me/"
+        },
+        {
+          "kind": "a kind of therapy",
+          "name": "Rewind Trauma Therapy",
+          "says": "Online trauma therapy using the Rewind Technique, which Jade says does not need you to talk about what happened.",
+          "href": "https://jadefarrington.com/"
+        },
+        {
+          "kind": "for professionals",
+          "name": "Clinical supervision & consultation",
+          "says": "Supervision and consultation for other practitioners.",
+          "href": "https://jadefarrington.com/clinical-supervision/"
+        },
+        {
+          "kind": "free newsletter",
+          "name": "Jade’s Neurodiversity Newsletter",
+          "says": "A free newsletter with information and links to a great many resources.",
+          "href": "https://jadefarrington.substack.com"
+        },
+        {
+          "kind": "free to read",
+          "name": "Neurodiversity affirming resources",
+          "says": "Jade’s list of neurodiversity-affirming resources, linked from Jade’s site.",
+          "href": "https://jadefarrington.com/neurodiversity-affirming-resources/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Jade offers",
+          "read_on": "Jade Farrington’s site",
+          "lines": [
+            {
+              "says": "Jade describes herself as Disabled and multiply neurodivergent, diagnosed Autistic and ADHD.",
+              "source": "https://jadefarrington.com/about/"
+            },
+            {
+              "says": "Jade works with adults aged 18 and over, online over Google Meet, across the UK and abroad.",
+              "source": "https://jadefarrington.com/about/"
+            },
+            {
+              "says": "Jade says the practice is neurodivergent-affirming and works in a home education and LGBTQIA+ positive way.",
+              "source": "https://jadefarrington.com/"
+            },
+            {
+              "says": "There is a free 15-minute online call first, to see whether it is the right fit.",
+              "source": "https://jadefarrington.com/"
+            },
+            {
+              "says": "Jade is an accredited registrant of the NCPS, and holds a Level 4 Diploma in Therapeutic Counselling, a Certificate in Rewind Trauma Therapy and an MSc in Psychology.",
+              "source": "https://jadefarrington.com/about/"
+            }
+          ],
+          "go": {
+            "href": "https://jadefarrington.com/",
+            "label": "Go to Jade Farrington’s site"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The shelf by the door",
+          "says": "Pages to take away, by the names Jade gives them.",
+          "leaflets": [
+            {
+              "name": "About me",
+              "says": "who Jade is",
+              "href": "https://jadefarrington.com/about/"
+            },
+            {
+              "name": "Working with me",
+              "says": "how counselling with Jade works",
+              "href": "https://jadefarrington.com/working-with-me/"
+            },
+            {
+              "name": "Neurodiversity affirming resources",
+              "says": "Jade’s list",
+              "href": "https://jadefarrington.com/neurodiversity-affirming-resources/"
+            },
+            {
+              "name": "Contact me",
+              "says": "to ask about the free call",
+              "href": "https://jadefarrington.com/contact/"
+            }
+          ]
+        }
+      ],
+      "seen": "Jade Farrington has not seen this stand yet. It is Jade’s to keep, change or send back. Counselling and therapy are arranged with Jade on Jade’s own site, where the fees are; nothing on this field is a session, and no stand here says what a therapy will do for anybody."
+    },
+    {
+      "id": "courtney-chameleon",
+      "ink": "chameleon",
+      "name": "Courtney Chameleon",
+      "whose": "Courtney’s, at Chameleon Coaching",
+      "site": "https://www.chameleoncoaching.co.uk/",
+      "site_name": "Chameleon Coaching",
+      "hosts": [
+        "www.chameleoncoaching.co.uk"
+      ],
+      "short": "Chameleon Coaching: Courtney’s neuro-affirming somatic coaching, gatherings and a small community.",
+      "intro": "A marquee with soft rugs and floor cushions, and its walls left plain so it takes on whatever the light is doing. Courtney describes herself as a sensitive, queer, neurodivergent somatic coach, speaker and facilitator, working one to one and with groups, in person and online.",
+      "posters": [
+        {
+          "kind": "one to one",
+          "name": "Somatic Coaching",
+          "says": "Neuroaffirming, body-centred coaching for sensitive and neurodivergent adults, parents and carers.",
+          "href": "https://www.chameleoncoaching.co.uk/coachingprogrammes"
+        },
+        {
+          "kind": "in person and online",
+          "name": "Gatherings, Workshops & Retreats",
+          "says": "Restore & Reset gatherings, workshops and special events, in Hampshire, Wiltshire and the Cotswolds as well as online.",
+          "href": "https://www.chameleoncoaching.co.uk/about"
+        },
+        {
+          "kind": "for organisations",
+          "name": "Speaking & Bespoke Experiences",
+          "says": "Talks, workshops, training and facilitated experiences for organisations, schools, charities, community groups and private gatherings.",
+          "href": "https://www.chameleoncoaching.co.uk/about"
+        },
+        {
+          "kind": "a small community",
+          "name": "The Fierce Heart",
+          "says": "A small, co-created community with a monthly online gathering, a monthly connection circle and a private group chat. Courtney says its founding circle is closed and plans to open again in early 2027.",
+          "href": "https://www.chameleoncoaching.co.uk/thefierceheart"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Chameleon Coaching is",
+          "read_on": "Chameleon Coaching",
+          "lines": [
+            {
+              "says": "Courtney offers one-to-one coaching and group events, in person and online.",
+              "source": "https://www.chameleoncoaching.co.uk/about"
+            },
+            {
+              "says": "The Fierce Heart says it is for sensitive, queer, neurodivergent, disabled and gender-marginalised people, and calls itself explicitly neuroaffirming.",
+              "source": "https://www.chameleoncoaching.co.uk/thefierceheart"
+            },
+            {
+              "says": "Its live spaces are on Google Meet, with closed captions.",
+              "source": "https://www.chameleoncoaching.co.uk/thefierceheart"
+            },
+            {
+              "says": "Courtney lists a Mindfulness Coaching Diploma, a Trauma Informed Certificate for Coaches and an Integrated Somatic Trauma Therapy Certificate among Courtney’s training.",
+              "source": "https://www.chameleoncoaching.co.uk/about"
+            }
+          ],
+          "go": {
+            "href": "https://www.chameleoncoaching.co.uk/",
+            "label": "Go to Chameleon Coaching"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The cushion table",
+          "says": "Pages to take away, by the names Chameleon Coaching gives them.",
+          "leaflets": [
+            {
+              "name": "About",
+              "says": "who Courtney is",
+              "href": "https://www.chameleoncoaching.co.uk/about"
+            },
+            {
+              "name": "Coaching",
+              "says": "how one-to-one coaching works",
+              "href": "https://www.chameleoncoaching.co.uk/coachingprogrammes"
+            },
+            {
+              "name": "The Fierce Heart Community",
+              "says": "the community, and when it opens",
+              "href": "https://www.chameleoncoaching.co.uk/thefierceheart"
+            },
+            {
+              "name": "Events",
+              "says": "what is coming up",
+              "href": "https://www.chameleoncoaching.co.uk/events"
+            }
+          ]
+        }
+      ],
+      "seen": "Courtney has not seen this stand yet. It is Courtney’s to keep, change or send back. Coaching, events and The Fierce Heart are booked on Chameleon Coaching’s own site, where the fees are; nothing on this field is a session. Courtney Chameleon is this marquee’s name."
+    },
+    {
+      "id": "bex-milgate",
+      "ink": "bex",
+      "name": "Bex Milgate",
+      "whose": "Bex Milgate’s own",
+      "site": "https://www.bexmilgatetherapy.com/",
+      "site_name": "Bex Milgate Therapy",
+      "hosts": [
+        "www.bexmilgatetherapy.com",
+        "www.autisticparentsuk.org"
+      ],
+      "short": "Bex Milgate: a neurodivergent psychotherapist, working online with adults and with families.",
+      "intro": "A marquee with a couple of armchairs, a low table with a jug of water on it, and a wall of book recommendations. Bex Milgate is a neurodivergent psychotherapist and neuroaffirming advocate who works online, with adults in therapy and with families in psychoeducation.",
+      "posters": [
+        {
+          "kind": "for adults",
+          "name": "Therapy",
+          "says": "Online therapy for adults aged 18 and over, usually an hour at a time, with half-hour and hour-and-a-half sessions too.",
+          "href": "https://www.bexmilgatetherapy.com/therapy"
+        },
+        {
+          "kind": "for families",
+          "name": "Psychoeducation Sessions",
+          "says": "Online sessions, one to one or with up to two parents or carers, for understanding neurodivergence.",
+          "href": "https://www.bexmilgatetherapy.com/psychoeducation"
+        },
+        {
+          "kind": "paperwork",
+          "name": "Add ons",
+          "says": "Help writing supporting documents for EHCPs, EOTAS, disability benefits and support at work.",
+          "href": "https://www.bexmilgatetherapy.com/psychoeducation"
+        },
+        {
+          "kind": "free to read",
+          "name": "Resources",
+          "says": "A free list of websites, blogs, books, podcasts and practitioners Bex trusts.",
+          "href": "https://www.bexmilgatetherapy.com/resources"
+        },
+        {
+          "kind": "for practitioners",
+          "name": "Training",
+          "says": "Lectures, webinars and training for trainee therapists, charities, universities and health professionals, when there is room for it.",
+          "href": "https://www.bexmilgatetherapy.com/about"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Bex offers",
+          "read_on": "Bex Milgate Therapy",
+          "lines": [
+            {
+              "says": "Bex works online only, over Google Meet, with a chat option.",
+              "source": "https://www.bexmilgatetherapy.com/therapy"
+            },
+            {
+              "says": "Therapy is for people aged 18 and over; parents and carers can come to psychoeducation for their child.",
+              "source": "https://www.bexmilgatetherapy.com/therapy"
+            },
+            {
+              "says": "There is a free first meeting of about half an hour.",
+              "source": "https://www.bexmilgatetherapy.com/therapy"
+            },
+            {
+              "says": "Bex’s psychoeducation sets out to move beyond stereotypes and deficit-based narratives.",
+              "source": "https://www.bexmilgatetherapy.com/psychoeducation"
+            },
+            {
+              "says": "Bex is an accredited member of the BACP, and heads the counselling service of Autistic Parents UK, which Bex created.",
+              "source": "https://www.bexmilgatetherapy.com/about"
+            }
+          ],
+          "go": {
+            "href": "https://www.bexmilgatetherapy.com/",
+            "label": "Go to Bex Milgate Therapy"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The low table",
+          "says": "Pages to take away, by the names Bex gives them.",
+          "leaflets": [
+            {
+              "name": "About",
+              "says": "who Bex is",
+              "href": "https://www.bexmilgatetherapy.com/about"
+            },
+            {
+              "name": "Therapy",
+              "says": "how therapy with Bex works",
+              "href": "https://www.bexmilgatetherapy.com/therapy"
+            },
+            {
+              "name": "Psychoeducation",
+              "says": "for adults and families",
+              "href": "https://www.bexmilgatetherapy.com/psychoeducation"
+            },
+            {
+              "name": "Resources",
+              "says": "Bex’s list of what to read and listen to",
+              "href": "https://www.bexmilgatetherapy.com/resources"
+            },
+            {
+              "name": "Autistic Parents UK",
+              "says": "whose counselling service Bex heads",
+              "href": "https://www.autisticparentsuk.org"
+            }
+          ]
+        }
+      ],
+      "seen": "Bex Milgate has not seen this stand yet. It is Bex’s to keep, change or send back. Therapy and psychoeducation are arranged on Bex’s own site, where the fees are; nothing on this field is a session, and no stand here says what a therapy will do for anybody."
+    },
+    {
+      "id": "melanie-gruben-therapy",
+      "ink": "melanie",
+      "name": "Melanie Gruben Therapy",
+      "whose": "Melanie Gruben’s own",
+      "site": "https://melaniegrubentherapy.com/",
+      "site_name": "Melanie Gruben Therapy",
+      "hosts": [
+        "melaniegrubentherapy.com"
+      ],
+      "short": "Melanie Gruben Therapy: queer-affirming neurodivergent therapy, online.",
+      "intro": "A marquee with a sofa, a rug and a pride flag on its pole. Melanie Gruben is a therapist working online with neurodivergent adults and young people, and with queer, trans and disabled people.",
+      "posters": [
+        {
+          "kind": "one to one",
+          "name": "Neuroaffirming Therapy",
+          "says": "Therapy for neurodivergent adults, with a focus on autism and ADHD.",
+          "href": "https://melaniegrubentherapy.com/"
+        },
+        {
+          "kind": "one to one",
+          "name": "LGBTQIA+ Therapy",
+          "says": "Queer and trans-affirming therapy.",
+          "href": "https://melaniegrubentherapy.com/"
+        },
+        {
+          "kind": "one to one",
+          "name": "Political Therapy",
+          "says": "Therapy that takes in the wider world a person lives in. Melanie says it is free of generative AI.",
+          "href": "https://melaniegrubentherapy.com/"
+        },
+        {
+          "kind": "for young people",
+          "name": "Youth/Family Support",
+          "says": "Online therapy for young people, and support for their families.",
+          "href": "https://melaniegrubentherapy.com/neurodivergent-therapist-about/"
+        },
+        {
+          "kind": "for organisations",
+          "name": "Neurodiversity Training",
+          "says": "Training on neurodiversity, named on Melanie’s front page.",
+          "href": "https://melaniegrubentherapy.com/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Melanie offers",
+          "read_on": "Melanie Gruben Therapy",
+          "lines": [
+            {
+              "says": "Melanie works with neurodivergent adults and young people, and with queer, trans and disabled people.",
+              "source": "https://melaniegrubentherapy.com/neurodivergent-therapist-about/"
+            },
+            {
+              "says": "Sessions are by video call, and captions are there on request.",
+              "source": "https://melaniegrubentherapy.com/lgbtqia-therapy-faq/"
+            },
+            {
+              "says": "Melanie’s approach is mainly person-centred.",
+              "source": "https://melaniegrubentherapy.com/lgbtqia-therapy-faq/"
+            },
+            {
+              "says": "Melanie is registered with the Psychological Society of Ireland, and says Melanie does not diagnose.",
+              "source": "https://melaniegrubentherapy.com/lgbtqia-therapy-faq/"
+            },
+            {
+              "says": "Melanie does not use generative AI in Melanie’s practice.",
+              "source": "https://melaniegrubentherapy.com/"
+            }
+          ],
+          "go": {
+            "href": "https://melaniegrubentherapy.com/",
+            "label": "Go to Melanie Gruben Therapy"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The side table",
+          "says": "Pages to take away, by the names Melanie gives them.",
+          "leaflets": [
+            {
+              "name": "About",
+              "says": "who Melanie is",
+              "href": "https://melaniegrubentherapy.com/neurodivergent-therapist-about/"
+            },
+            {
+              "name": "Fees + FAQ",
+              "says": "how sessions work, and what they cost",
+              "href": "https://melaniegrubentherapy.com/lgbtqia-therapy-faq/"
+            }
+          ]
+        }
+      ],
+      "seen": "Melanie Gruben has not seen this stand yet. It is Melanie’s to keep, change or send back. Therapy is arranged on Melanie’s own site, where the fees are; nothing on this field is a session, and no stand here says what a therapy will do for anybody."
+    },
+    {
+      "id": "laura-hellfeld",
+      "ink": "laura",
+      "name": "Laura Hellfeld",
+      "whose": "Laura Hellfeld’s, as Laura the Neurodivergent Nurse Consulting",
+      "site": "https://laurahellfeld.co.uk/",
+      "site_name": "Laura Hellfeld",
+      "hosts": [
+        "laurahellfeld.co.uk",
+        "laurahellfeld.substack.com"
+      ],
+      "short": "Laura Hellfeld: a neurodivergent nurse, author and consultant in Yorkshire.",
+      "intro": "A marquee with a long trestle table of books and handouts, and chairs set out for a drop-in. Laura Hellfeld is a nurse, author and consultant in Yorkshire, who writes, speaks and teaches about supporting neurodivergent and disabled people at home, in school, in healthcare and out in the world.",
+      "posters": [
+        {
+          "kind": "talks and sessions",
+          "name": "Workshops and Webinars",
+          "says": "Education sessions made for the people asking, on things like food and eating, sleep, PDA and toileting, with resources to take away.",
+          "href": "https://laurahellfeld.co.uk/services/"
+        },
+        {
+          "kind": "for schools",
+          "name": "School and Education Consults",
+          "says": "Working with a school on one pupil, on training its staff, or on how it does things.",
+          "href": "https://laurahellfeld.co.uk/services/"
+        },
+        {
+          "kind": "for families",
+          "name": "Family and Cross-Setting Support",
+          "says": "Helping a family put together a document about their young person to share with other services.",
+          "href": "https://laurahellfeld.co.uk/services/"
+        },
+        {
+          "kind": "for organisations",
+          "name": "Organisation and Charity Consults",
+          "says": "Looking over an organisation’s accessibility, language and materials.",
+          "href": "https://laurahellfeld.co.uk/services/"
+        },
+        {
+          "kind": "in a group",
+          "name": "Drop Ins",
+          "says": "Group sessions on Zoom, to bring questions and ideas.",
+          "href": "https://laurahellfeld.co.uk/services/"
+        },
+        {
+          "kind": "books and projects",
+          "name": "Projects and Resources",
+          "says": "Laura’s books, research and projects, among them a book on toileting and a paper on autistic people and same foods.",
+          "href": "https://laurahellfeld.co.uk/projects-and-resources/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Laura offers",
+          "read_on": "Laura Hellfeld’s site",
+          "lines": [
+            {
+              "says": "Laura works with people looking for support, with families and carers, and with professionals at charities and organisations.",
+              "source": "https://laurahellfeld.co.uk/about/"
+            },
+            {
+              "says": "Laura says Laura’s approach is neuro-affirming and grounded in dignity, autonomy and presuming capability.",
+              "source": "https://laurahellfeld.co.uk/about/"
+            },
+            {
+              "says": "Drop Ins are on Zoom; talks can be in person, online or recorded.",
+              "source": "https://laurahellfeld.co.uk/services/"
+            },
+            {
+              "says": "Laura is a Registered Nurse and Public Health Nurse, with a master’s degree in nursing and a sleep consultant’s certificate.",
+              "source": "https://laurahellfeld.co.uk/about/"
+            }
+          ],
+          "go": {
+            "href": "https://laurahellfeld.co.uk/",
+            "label": "Go to Laura Hellfeld’s site"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The trestle table",
+          "says": "Pages to take away, by the names Laura gives them.",
+          "leaflets": [
+            {
+              "name": "About",
+              "says": "who Laura is",
+              "href": "https://laurahellfeld.co.uk/about/"
+            },
+            {
+              "name": "Services",
+              "says": "everything Laura offers, and what is open now",
+              "href": "https://laurahellfeld.co.uk/services/"
+            },
+            {
+              "name": "Projects and Resources",
+              "says": "books, research and projects",
+              "href": "https://laurahellfeld.co.uk/projects-and-resources/"
+            },
+            {
+              "name": "Same Food as Self Care",
+              "says": "a paper on autistic people and their same foods",
+              "href": "https://laurahellfeld.co.uk/journal-publication-same-food-as-self-care-a-community-perspective-on-autistic-peoples-relationships-with-same-foods/"
+            },
+            {
+              "name": "Laura’s newsletter",
+              "says": "on Substack",
+              "href": "https://laurahellfeld.substack.com/"
+            }
+          ]
+        }
+      ],
+      "seen": "Laura Hellfeld has not seen this stand yet. It is Laura’s to keep, change or send back. Laura’s consults, workshops and drop-ins are arranged on Laura’s own site; nothing on this field is a session."
+    },
+    {
+      "id": "aurora-autistic-consulting",
+      "ink": "aurora",
+      "name": "Aurora Autistic Consulting",
+      "whose": "Aurora’s, founded by Marion McLaughlin",
+      "site": "https://www.auroraconsulting.scot/",
+      "site_name": "Aurora Autistic Consulting",
+      "hosts": [
+        "www.auroraconsulting.scot"
+      ],
+      "short": "Aurora Autistic Consulting: an Autistic-led consultancy for training and advice.",
+      "intro": "A marquee with a shelf of picture books and a wall of topic cards to take. Aurora Autistic Consulting is an Autistic-led consultancy, founded by Marion McLaughlin, that offers training, consultation and advice to people, businesses and institutions across the UK.",
+      "posters": [
+        {
+          "kind": "training",
+          "name": "Training",
+          "says": "Training on autism, communication, sensory needs and adjustments, for businesses, schools and colleges and charities.",
+          "href": "https://www.auroraconsulting.scot/what-we-do"
+        },
+        {
+          "kind": "for organisations",
+          "name": "Consultation & Advisory",
+          "says": "Advice to organisations on their practices and policies around autism.",
+          "href": "https://www.auroraconsulting.scot/what-we-do"
+        },
+        {
+          "kind": "made to measure",
+          "name": "Tailored Support",
+          "says": "Support shaped round what one organisation needs.",
+          "href": "https://www.auroraconsulting.scot/what-we-do"
+        },
+        {
+          "kind": "a picture book",
+          "name": "Morven’s First Autistic Pride",
+          "says": "A picture book about being Autistic, written by Marion McLaughlin and illustrated by Connor Polley.",
+          "href": "https://www.auroraconsulting.scot/publications"
+        },
+        {
+          "kind": "free to read",
+          "name": "Knowledge Centre",
+          "says": "Pages on communication, sensory processing, rights and reasonable adjustments, work, wellbeing and what it means to be Autistic.",
+          "href": "https://www.auroraconsulting.scot/knowledge-centre"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Aurora is",
+          "read_on": "Aurora Autistic Consulting",
+          "lines": [
+            {
+              "says": "Aurora calls itself an Autistic-led consultancy.",
+              "source": "https://www.auroraconsulting.scot/about"
+            },
+            {
+              "says": "It works with schools, local authorities, businesses, youth and community groups, GP surgeries, universities and colleges.",
+              "source": "https://www.auroraconsulting.scot/about"
+            },
+            {
+              "says": "It says it speaks plainly and directly, and works alongside other Autistic-led organisations.",
+              "source": "https://www.auroraconsulting.scot/about"
+            },
+            {
+              "says": "Marion McLaughlin, its founder, is a qualified teacher.",
+              "source": "https://www.auroraconsulting.scot/about"
+            }
+          ],
+          "go": {
+            "href": "https://www.auroraconsulting.scot/",
+            "label": "Go to Aurora Autistic Consulting"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The card wall",
+          "says": "Pages to take away, by the names Aurora gives them.",
+          "leaflets": [
+            {
+              "name": "About",
+              "says": "who Aurora is",
+              "href": "https://www.auroraconsulting.scot/about"
+            },
+            {
+              "name": "What We Do",
+              "says": "training, advice and support",
+              "href": "https://www.auroraconsulting.scot/what-we-do"
+            },
+            {
+              "name": "Knowledge Centre",
+              "says": "free pages to read",
+              "href": "https://www.auroraconsulting.scot/knowledge-centre"
+            },
+            {
+              "name": "Publications",
+              "says": "Marion’s books",
+              "href": "https://www.auroraconsulting.scot/publications"
+            }
+          ]
+        }
+      ],
+      "seen": "Aurora Autistic Consulting has not seen this stand yet. It is Marion McLaughlin’s and Aurora’s to keep, change or send back. Its training and advice are arranged on its own site; nothing on this field is a session."
+    },
+    {
+      "id": "tigger-pritchard",
+      "ink": "tigger",
+      "name": "Tigger Pritchard",
+      "whose": "Tigger Pritchard’s own",
+      "site": "https://www.tiggerpritchard.com/",
+      "site_name": "Tigger Pritchard",
+      "hosts": [
+        "www.tiggerpritchard.com",
+        "www.pdasociety.org.uk"
+      ],
+      "short": "Tigger Pritchard: a neuroaffirming advocate, consultant, trainer and Makaton tutor.",
+      "intro": "A marquee with a speaker’s chair at the front and a big board of links at the back. Tigger Pritchard is a neuroaffirming advocate, consultant and trainer who helps organisations and communities become neuroaffirming, and offers consultancy and mentoring to individuals and families.",
+      "posters": [
+        {
+          "kind": "a talk",
+          "name": "Supporting Neurodivergent individuals at work",
+          "says": "A training talk for workplaces.",
+          "href": "https://www.tiggerpritchard.com/services"
+        },
+        {
+          "kind": "a talk",
+          "name": "Reframing behaviour and introduction to the Low Arousal Approach",
+          "says": "A training talk on looking again at behaviour.",
+          "href": "https://www.tiggerpritchard.com/services"
+        },
+        {
+          "kind": "a series",
+          "name": "PDA Training",
+          "says": "Talks on PDA, among them an introduction and PDA in education.",
+          "href": "https://www.tiggerpritchard.com/services"
+        },
+        {
+          "kind": "one to one",
+          "name": "Consultancy and Mentorship",
+          "says": "Consultancy for individuals, families and organisations. Tigger says it is not counselling or therapy.",
+          "href": "https://www.tiggerpritchard.com/consultation"
+        },
+        {
+          "kind": "to talk things through",
+          "name": "Pre-post-diagnostic and self-identification support",
+          "says": "A calm space to talk things through, with mentoring and signposting.",
+          "href": "https://www.tiggerpritchard.com/consultation"
+        },
+        {
+          "kind": "free to read",
+          "name": "Free Resources",
+          "says": "Pages and pages of links and resources on Autistic experience, ADHD, PDA and more.",
+          "href": "https://www.tiggerpritchard.com/resources"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Tigger offers",
+          "read_on": "Tigger Pritchard’s site",
+          "lines": [
+            {
+              "says": "Tigger works with organisations, schools, workplaces, care providers and community groups, and with Autistic, PDA and ADHD people and their families.",
+              "source": "https://www.tiggerpritchard.com/"
+            },
+            {
+              "says": "Training and consultancy are in person and online.",
+              "source": "https://www.tiggerpritchard.com/home"
+            },
+            {
+              "says": "Tigger’s approach is supporting people to be themselves rather than forcing them into a neurotypical box.",
+              "source": "https://www.tiggerpritchard.com/home"
+            },
+            {
+              "says": "Tigger has held a Makaton tutor’s licence since 1991.",
+              "source": "https://www.tiggerpritchard.com/home"
+            },
+            {
+              "says": "Tigger’s own words: not a counsellor or a therapist.",
+              "source": "https://www.tiggerpritchard.com/consultation"
+            }
+          ],
+          "go": {
+            "href": "https://www.tiggerpritchard.com/",
+            "label": "Go to Tigger Pritchard’s site"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The link board",
+          "says": "Pages to take away, by the names Tigger gives them.",
+          "leaflets": [
+            {
+              "name": "Free Resources",
+              "says": "Tigger’s pages of links",
+              "href": "https://www.tiggerpritchard.com/resources"
+            },
+            {
+              "name": "Services",
+              "says": "the training talks",
+              "href": "https://www.tiggerpritchard.com/services"
+            },
+            {
+              "name": "Consultancy",
+              "says": "consultancy and mentoring",
+              "href": "https://www.tiggerpritchard.com/consultation"
+            },
+            {
+              "name": "PDA Society",
+              "says": "linked from Tigger’s pages on PDA",
+              "href": "https://www.pdasociety.org.uk/"
+            }
+          ]
+        }
+      ],
+      "seen": "Tigger Pritchard has not seen this stand yet. It is Tigger’s to keep, change or send back. Talks, training and consultancy are arranged on Tigger’s own site; nothing on this field is a session."
+    },
+    {
+      "id": "the-sensory-projects",
+      "ink": "sensory",
+      "name": "The Sensory Projects",
+      "whose": "Dr Joanna Grace’s",
+      "site": "https://www.thesensoryprojects.co.uk/",
+      "site_name": "The Sensory Projects",
+      "hosts": [
+        "www.thesensoryprojects.co.uk",
+        "youtu.be",
+        "www.youtube.com"
+      ],
+      "short": "The Sensory Projects: sensory stories, courses and everyday things made into sensory tools.",
+      "intro": "A marquee full of baskets of everyday things to touch, smell and hear, and a table of sensory stories. The Sensory Projects, founded by Dr Joanna Grace, shares ways to turn everyday materials into sensory tools for engagement and inclusion.",
+      "posters": [
+        {
+          "kind": "at your own pace",
+          "name": "Online College",
+          "says": "Pre-recorded courses and workshops to study at your own pace.",
+          "href": "https://www.thesensoryprojects.co.uk/online-college"
+        },
+        {
+          "kind": "a course",
+          "name": "Sensory Engagement for Mental Well-being",
+          "says": "A course, or three workshops, on the senses and wellbeing for people with profound disabilities.",
+          "href": "https://www.thesensoryprojects.co.uk/online-college"
+        },
+        {
+          "kind": "free to watch",
+          "name": "Creating Sensory Accessibility",
+          "says": "A workshop that is free to watch, with a workbooklet to download.",
+          "href": "https://www.thesensoryprojects.co.uk/online-college"
+        },
+        {
+          "kind": "a book",
+          "name": "Sensory Stories",
+          "says": "Stories told through the senses as well as words, with five stories of Joanna’s and four by guest authors.",
+          "href": "https://www.thesensoryprojects.co.uk/books"
+        },
+        {
+          "kind": "a project",
+          "name": "The Sensory Story Project",
+          "says": "Five sensory stories made to be put together at home.",
+          "href": "https://www.thesensoryprojects.co.uk/projects"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What The Sensory Projects is",
+          "read_on": "The Sensory Projects",
+          "lines": [
+            {
+              "says": "Its work is with people with profound and multiple learning disabilities and the people and places that support them, and on autistic sensory experience.",
+              "source": "https://www.thesensoryprojects.co.uk/"
+            },
+            {
+              "says": "Its courses are pre-recorded; its training is in person or live online.",
+              "source": "https://www.thesensoryprojects.co.uk/conferences-training"
+            },
+            {
+              "says": "It says there are no one-size-fits-all answers, and sets out to help you ask the right questions.",
+              "source": "https://www.thesensoryprojects.co.uk/online-college"
+            },
+            {
+              "says": "Joanna Grace is co-lead author of the Core and Essential Service Standards for supporting people with profound and multiple learning disabilities.",
+              "source": "https://www.thesensoryprojects.co.uk/"
+            }
+          ],
+          "go": {
+            "href": "https://www.thesensoryprojects.co.uk/",
+            "label": "Go to The Sensory Projects"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The basket table",
+          "says": "Pages to take away, by the names The Sensory Projects gives them.",
+          "leaflets": [
+            {
+              "name": "Online College",
+              "says": "courses and workshops",
+              "href": "https://www.thesensoryprojects.co.uk/online-college"
+            },
+            {
+              "name": "Books",
+              "says": "Joanna’s books",
+              "href": "https://www.thesensoryprojects.co.uk/books"
+            },
+            {
+              "name": "Creating Sensory Accessibility",
+              "says": "the free workshop, on YouTube",
+              "href": "https://youtu.be/Nus0l71Mkvk"
+            },
+            {
+              "name": "The Sensory Projects on YouTube",
+              "says": "its channel",
+              "href": "https://www.youtube.com/@TheSensoryProjects"
+            }
+          ]
+        }
+      ],
+      "seen": "The Sensory Projects has not seen this stand yet. It is Joanna Grace’s to keep, change or send back. Its courses, training and books are on its own site, where the prices are; nothing on this field is for sale."
     }
   ],
   "pretend": [

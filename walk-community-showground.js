@@ -102,17 +102,26 @@
     build: function (kit) {
       var F = kit.F;
       // csg:stands:begin
-      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "sea"}, {"name": "Thriving Autistic Tea House", "ink": "tea"}, {"name": "AMASE Atrium", "ink": "heather"}];
-      function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', sea: '--csg-sea', tea: '--csg-tea', heather: '--csg-heather' }[k]; }
+      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather"}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
+      function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', tea: '--csg-tea', sea: '--csg-sea', heather: '--csg-heather', dawn: '--csg-dawn', jade: '--csg-jade', chameleon: '--csg-chameleon', bex: '--csg-bex', melanie: '--csg-melanie', laura: '--csg-laura', aurora: '--csg-aurora', tigger: '--csg-tigger', sensory: '--csg-sensory' }[k]; }
       function LIFT(from, k, o) {
         switch (k) {
           case 'fir': return kit.lift(from, '.csg-stand.csg-stand--fir', o);
           case 'rose': return kit.lift(from, '.csg-stand.csg-stand--rose', o);
           case 'moss': return kit.lift(from, '.csg-stand.csg-stand--moss', o);
           case 'flag': return kit.lift(from, '.csg-stand.csg-stand--flag', o);
-          case 'sea': return kit.lift(from, '.csg-stand.csg-stand--sea', o);
           case 'tea': return kit.lift(from, '.csg-stand.csg-stand--tea', o);
+          case 'sea': return kit.lift(from, '.csg-stand.csg-stand--sea', o);
           case 'heather': return kit.lift(from, '.csg-stand.csg-stand--heather', o);
+          case 'dawn': return kit.lift(from, '.csg-stand.csg-stand--dawn', o);
+          case 'jade': return kit.lift(from, '.csg-stand.csg-stand--jade', o);
+          case 'chameleon': return kit.lift(from, '.csg-stand.csg-stand--chameleon', o);
+          case 'bex': return kit.lift(from, '.csg-stand.csg-stand--bex', o);
+          case 'melanie': return kit.lift(from, '.csg-stand.csg-stand--melanie', o);
+          case 'laura': return kit.lift(from, '.csg-stand.csg-stand--laura', o);
+          case 'aurora': return kit.lift(from, '.csg-stand.csg-stand--aurora', o);
+          case 'tigger': return kit.lift(from, '.csg-stand.csg-stand--tigger', o);
+          case 'sensory': return kit.lift(from, '.csg-stand.csg-stand--sensory', o);
         }
       }
       // csg:stands:end

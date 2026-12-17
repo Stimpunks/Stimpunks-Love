@@ -47,21 +47,33 @@
       var T = kit.THREE, at = kit.at, box = kit.box, cyl = kit.cyl;
       var M = function (a, b) { return new T.Matrix4().multiplyMatrices(a, b); };
       // csg:stands:begin
-      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "sea"}, {"name": "Thriving Autistic Tea House", "ink": "tea"}, {"name": "AMASE Atrium", "ink": "heather"}];
-      function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', sea: '--csg-sea', tea: '--csg-tea', heather: '--csg-heather' }[k]; }
+      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather"}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
+      function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', tea: '--csg-tea', sea: '--csg-sea', heather: '--csg-heather', dawn: '--csg-dawn', jade: '--csg-jade', chameleon: '--csg-chameleon', bex: '--csg-bex', melanie: '--csg-melanie', laura: '--csg-laura', aurora: '--csg-aurora', tigger: '--csg-tigger', sensory: '--csg-sensory' }[k]; }
       function LIFT(from, k, o) {
         switch (k) {
           case 'fir': return kit.lift(from, '.csg-stand.csg-stand--fir', o);
           case 'rose': return kit.lift(from, '.csg-stand.csg-stand--rose', o);
           case 'moss': return kit.lift(from, '.csg-stand.csg-stand--moss', o);
           case 'flag': return kit.lift(from, '.csg-stand.csg-stand--flag', o);
-          case 'sea': return kit.lift(from, '.csg-stand.csg-stand--sea', o);
           case 'tea': return kit.lift(from, '.csg-stand.csg-stand--tea', o);
+          case 'sea': return kit.lift(from, '.csg-stand.csg-stand--sea', o);
           case 'heather': return kit.lift(from, '.csg-stand.csg-stand--heather', o);
+          case 'dawn': return kit.lift(from, '.csg-stand.csg-stand--dawn', o);
+          case 'jade': return kit.lift(from, '.csg-stand.csg-stand--jade', o);
+          case 'chameleon': return kit.lift(from, '.csg-stand.csg-stand--chameleon', o);
+          case 'bex': return kit.lift(from, '.csg-stand.csg-stand--bex', o);
+          case 'melanie': return kit.lift(from, '.csg-stand.csg-stand--melanie', o);
+          case 'laura': return kit.lift(from, '.csg-stand.csg-stand--laura', o);
+          case 'aurora': return kit.lift(from, '.csg-stand.csg-stand--aurora', o);
+          case 'tigger': return kit.lift(from, '.csg-stand.csg-stand--tigger', o);
+          case 'sensory': return kit.lift(from, '.csg-stand.csg-stand--sensory', o);
         }
       }
       // csg:stands:end
-      var C = { x: 0, z: -21 }, RING = 15, R = 3.2, WALL = 2.5, PEAK = 2.0;
+      // The horseshoe grows with the stands: room for a marquee and a gap round three
+      // quarters of a circle, never smaller than the first field's.
+      var R = 3.2, WALL = 2.5, PEAK = 2.0, RING = Math.max(15, (STANDS.length - 1) * (2 * R + 1.8) / (1.5 * Math.PI));
+      var C = { x: 0, z: -(RING + 6) }, HW = RING + R + 8, FAR = C.z - RING - R - 7;
       var stops = [], k;
 
       // A lettered board: a name, and under it a smaller line, in the
@@ -93,8 +105,8 @@
       sun.position.set(8, 20, 6); kit.scene.add(sun);
 
       // ── THE FIELD: mown in stripes, a hedge all round ───────────────────
-      box(90, 0.1, 90, at(0, -0.05, -24), '--csg-turf', false);
-      for (k = -11; k <= 11; k += 2) box(3.6, 0.012, 64, at(k * 3.6 / 2, 0.006, -22), '--csg-mown', false);
+      box(2 * HW + 60, 0.1, -FAR + 60, at(0, -0.05, FAR / 2), '--csg-turf', false);
+      for (k = -Math.ceil(HW / 3.6); k <= Math.ceil(HW / 3.6); k += 2) box(3.6, 0.012, -FAR, at(k * 3.6 / 2, 0.006, FAR / 2), '--csg-mown', false);
       function hedge(x0, z0, x1, z1) {
         var len = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(x1 - x0, z1 - z0);
         box(1.4, 1.8, len, at((x0 + x1) / 2, 0.9, (z0 + z1) / 2, yaw), '--csg-hedge', false);
@@ -104,12 +116,12 @@
           kit.piece(ball, at(bx, 1.75, bz), '--csg-hedge', false);
         }
       }
-      hedge(-26, 1, -2.2, 1); hedge(2.2, 1, 26, 1);
-      hedge(-26, 1, -26, -44); hedge(26, 1, 26, -44); hedge(-26, -44, 26, -44);
+      hedge(-HW, 1, -2.2, 1); hedge(2.2, 1, HW, 1);
+      hedge(-HW, 1, -HW, FAR); hedge(HW, 1, HW, FAR); hedge(-HW, FAR, HW, FAR);
       // A row of trees beyond the hedge, so the field has a far side.
       for (k = 0; k < 26; k++) {
-        var a = k / 26 * Math.PI * 1.3 - Math.PI * 0.65, d = 34 + hash(k, 1, 1) * 8;
-        var tx = Math.sin(a) * d, tz = -22 - Math.cos(a) * d;
+        var a = k / 26 * Math.PI * 1.3 - Math.PI * 0.65, d = HW + 8 + hash(k, 1, 1) * 8;
+        var tx = Math.sin(a) * d, tz = FAR / 2 - Math.cos(a) * d;
         cyl(0.2, 0.28, 2.2, at(tx, 1.1, tz), '--csg-pole', false, 6);
         var crown = new T.SphereGeometry(2 + hash(k, 1, 2) * 1.4, 10, 8); crown.scale(1, 0.85, 1);
         kit.piece(crown, at(tx, 3.6 + hash(k, 1, 3), tz), '--csg-hedge', false);
@@ -193,9 +205,10 @@
       }
 
       // ── THE FINGERPOST in the middle, an arm for every stand ────────────
-      box(0.22, 3.4, 0.22, at(C.x, 1.7, C.z), '--csg-pole');
+      var STEP = Math.min(0.3, 3.2 / STANDS.length), TOP = 0.9 + STEP * STANDS.length;
+      box(0.22, TOP + 0.35, 0.22, at(C.x, (TOP + 0.35) / 2, C.z), '--csg-pole');
       tents.forEach(function (t, i) {
-        var ay = Math.atan2(t.x - C.x, t.z - C.z), am = at(C.x, 3.05 - i * 0.3, C.z, ay - Math.PI / 2);
+        var ay = Math.atan2(t.x - C.x, t.z - C.z), am = at(C.x, TOP - i * STEP, C.z, ay - Math.PI / 2);
         var map = kit.paper(640, 100, function (c, cw, chh) {
           c.fillStyle = kit.ink(t.ink); c.fillRect(0, 0, cw, chh);
           c.fillStyle = kit.ink('--csg-paper'); c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -219,7 +232,7 @@
 
       return {
         start: { x: 0, z: -1.5, yaw: 0 },
-        bounds: { x: [-23, 23], z: [-41, -0.8] },
+        bounds: { x: [-HW + 3, HW - 3], z: [FAR + 3, -0.8] },
         stops: stops
       };
     }

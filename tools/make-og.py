@@ -3386,7 +3386,7 @@ def card_csg(p):
         f'{p["h1"]}'
         f'<p class="og-lede">{p["desc"]}</p>'
         f'</div>',
-        f"A card the colour of tent canvas, with a drawing across the top: a mown field with seven marquees in a "
+        f"A card the colour of tent canvas, with a drawing across the top: a mown field with a row of marquees in a "
         f"row, each with a striped roof in a colour of its own, a small flag on its pole and a table of leaflets "
         f"inside, with bunting strung between the poles and a fingerpost by the gate. Under it, small words "
         f"reading a field past the campgrounds, show day, every day, then \u201c{p['h1text']}\u201d in large "
