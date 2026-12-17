@@ -62,6 +62,7 @@ room = yurt_rooms.Room("Cloud Atlas", "cla-", DATA)
 YT = re.compile(r"^[A-Za-z0-9_-]{11}$")
 # The room as it is walked into on Cel Street and on Paper Street.
 WALKED = (ROOT / "cel-in-cloud-atlas.js", ROOT / "walk-cloud-atlas.js")
+BOARDS_JS = re.compile(r"(/\* cla:boards:begin \*/\n).*?(\n[ \t]*/\* cla:boards:end \*/)", re.S)
 LAYERS_JS = re.compile(r"(/\* cla:layers:begin \*/\n).*?(\n[ \t]*/\* cla:layers:end \*/)", re.S)
 RUNS = re.compile(r"^(\d{1,2}:)?\d{1,2}:\d{2}$")
 # The book's own order, as Wikipedia's article on the novel titles its parts.
@@ -423,8 +424,31 @@ def walked():
             continue
         if "the-mountain-cabin.html" not in js:
             room.refuse(f"{f.name} no longer has the way on to David's cabin.")
-        out.append((f, js, js[:m.start()] + m.group(1) + line + m.group(2) + js[m.end():]))
+        new = js[:m.start()] + m.group(1) + line + m.group(2) + js[m.end():]
+        if f.name.startswith("cel-in-"):
+            b = BOARDS_JS.search(new)
+            if not b:
+                room.refuse(f"{f.name} has lost its cla:boards markers, which carry the boards' words for a headset.")
+            else:
+                new = new[:b.start()] + b.group(1) + "  var BOARDS = " + json.dumps(boards(), ensure_ascii=False) + ";" + b.group(2) + new[b.end():]
+        out.append((f, js, new))
     return out
+
+
+def boards():
+    """The words of each board lifted off the page, for a headset, which shows
+    no lifted page: cel-in-cloud-atlas.js stands them as a plaque where each
+    board stands, so on a screen the page's own board covers it. Out of the
+    same data the page is built from, never typed into the 3D file."""
+    L, O, A, F = DATA["layers"], DATA["ours"], DATA["atlas"], DATA["film"]
+    stories = [f'{x["title"]}: {x["form"]}, {x["when"]}. {x["says"]}' for x in L["list"]]
+    films = [f'{t["title"]} ({t["runtime"]})' for t in F["trailers"] + F["music"]]
+    return {
+        ".cla-card.cla-stories": yurt_rooms.headset_board("Six layers, going up", [L["intro"]] + stories),
+        ".cla-card.cla-reading": yurt_rooms.headset_board("Why it belongs on this street", [O["intro"]] + O["points"]),
+        ".cla-card.cla-atlas": yurt_rooms.headset_board("An atlas of clouds", [A["intro"]] + [f["says"] for f in A["facts"]]),
+        ".cla-card.cla-film": yurt_rooms.headset_board("The film and its music", [F["intro"], "They play on the page itself, on the summit, which a headset reads to you."] + films),
+    }
 
 
 def main():

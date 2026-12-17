@@ -44,6 +44,7 @@ WHAT IT HOLDS, each a refusal:
 
 Never hand-edit between the markers.
 """
+import json
 import random
 import re
 import sys
@@ -68,6 +69,40 @@ HERS = re.compile(r"light is the left hand|right hand of light|truth is a matter
 # Nobody in the book is handed a diagnosis or one of our identities.
 LABEL = re.compile(r"\b(Ai|Genly|envoy|Estraven|Gethenians?|people of Gethen)\b[^.]{0,40}\b(is|are|was|were|must be|reads? as)\b"
                    r"[^.]{0,20}\b(autistic|neurodivergent|ADHD|non-binary|nonbinary|trans|transgender|intersex|agender)\b", re.I)
+
+
+BOARDS_JS = re.compile(r"(/\* lhd:boards:begin \*/\n).*?(\n[ \t]*/\* lhd:boards:end \*/)", re.S)
+
+
+def boards():
+    """The words of each board lifted off the page, for a headset, which shows
+    no lifted page: cel-in-the-left-hand-of-darkness.js stands them as a
+    plaque where each board stands, so on a screen the page's own board covers
+    it. Out of the same data the page is built from, never typed into the 3D
+    file; `night` says which half's ground and ink the plaque wears."""
+    V, O = DATA["voice"], DATA["ours"]
+    def part(key, title, night):
+        P = DATA[key]
+        b = yurt_rooms.headset_board(title, [P["intro"]] + P["facts"])
+        b["night"] = night
+        return b
+    voice = yurt_rooms.headset_board("In her own voice", [V["intro"], "Every film plays on the page itself, at the light end, which a headset reads to you."]
+                                     + [f'{v["title"]} ({v["runtime"]})' for v in V["interviews"] + V["films"]])
+    voice["night"] = True
+    reading = yurt_rooms.headset_board("Why it belongs on this street", [O["intro"]] + O["points"])
+    reading["night"] = True
+    ice = yurt_rooms.headset_board("The ice", [DATA["ice"]["intro"]] + [f'{p["name"]}: {p["says"]}' for p in DATA["ice"]["plates"]] + [DATA["ice"]["fine"]])
+    ice["night"] = False
+    return {
+        ".lhd-card.lhd-voice": voice,
+        ".lhd-card.lhd-reading": reading,
+        ".lhd-card.lhd-he": part("he", "Everybody was called he", True),
+        ".lhd-card.lhd-spot--dark": part("crossing", "The crossing", True),
+        ".lhd-card.lhd-ice": ice,
+        ".lhd-card.lhd-book": part("book", "The book", False),
+        ".lhd-card.lhd-author": part("author", "Ursula K. Le Guin", False),
+        ".lhd-card.lhd-world": part("world", "Gethen and the worlds round it", False),
+    }
 
 
 def spoken(runtime):
@@ -387,6 +422,17 @@ def main():
     for page, why in (("faery-yurt.html", "its map does that"), ("solarpunk-hermitage.html", "one line near its neighbours does that")):
         if 'href="the-left-hand-of-darkness.html"' not in (ROOT / page).read_text():
             room.refuse(f"{page} does not link to the-left-hand-of-darkness.html; {why}.")
+    cel = ROOT / "cel-in-the-left-hand-of-darkness.js"
+    cel_new = None
+    if cel.is_file():
+        js = cel.read_text()
+        b = BOARDS_JS.search(js)
+        if not b:
+            room.refuse("cel-in-the-left-hand-of-darkness.js has lost its lhd:boards markers, which carry the boards' words for a headset.")
+        else:
+            for s in [x for v in boards().values() for x in [v["title"]] + v["lines"]]:
+                own("the boards in a headset", [s])
+            cel_new = js[:b.start()] + b.group(1) + "  var BOARDS = " + json.dumps(boards(), ensure_ascii=False) + ";" + b.group(2) + js[b.end():]
     for f in ("cel-in-the-left-hand-of-darkness.js", "walk-the-left-hand-of-darkness.js"):
         if not (ROOT / f).is_file():
             room.refuse(f"{f} is missing: the room is walked into on both 3D streets.")
@@ -409,6 +455,8 @@ def main():
     room.done("The Left Hand of Darkness: its room written in two halves, every fact linked to where it was read, both quotations sourced, and no line of the novel on the page.")
     if ok and out != src_:
         PAGE.write_text(out)
+    if ok and cel_new and cel_new != cel.read_text():
+        cel.write_text(cel_new)
 
 
 if __name__ == "__main__":

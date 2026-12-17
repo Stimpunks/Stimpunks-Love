@@ -199,6 +199,25 @@
       });
     } });
 
+  // THE WIND (Cloud Atlas and The Left Hand of Darkness): air moving over a
+  // wide open place with nothing in it to catch on, so no rattle and no
+  // whistle, only a soft rush that rises and falls in long gusts, with a thin
+  // high edge only at the top of a gust. Nothing in it is a howl: the room
+  // says the sky is not unkind.
+  kind('wind', { level: 0.75,
+    bed: function (sr) {
+      return loop(sr, 24, 2, function (out, n) {
+        var lp = 0, lp2 = 0, hi = 0, i;
+        for (i = 0; i < n; i++) {
+          var a = 0.5 + 0.5 * Math.sin(Math.PI * 2 * i / (sr * 12) - 0.6), b = 0.5 + 0.5 * Math.sin(Math.PI * 2 * i / (sr * 6) + 1.3);
+          var g = Math.pow(0.6 * a + 0.4 * b, 1.4), x = white();
+          lp += (x - lp) * (0.02 + 0.08 * g); lp2 += (lp - lp2) * 0.01;
+          hi += (x - hi) * 0.5;
+          out[i] = (lp - lp2) * (0.5 + 1.3 * g) + (x - hi) * 0.035 * g * g;
+        }
+      });
+    } });
+
   // THE BUBBLE TUBE (the Play Pod): the pump's hum under the floor of the
   // tube, and bubbles rising, each a small rising note as a bubble is.
   kind('bubbles', { level: 0.6,

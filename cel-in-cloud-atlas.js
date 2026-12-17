@@ -37,8 +37,10 @@
    WHAT MOVES IS WHAT YOU ASK FOR. Her page's clouds drift a little at MAX;
    here the far clouds go round only once somebody presses Let the far clouds
    drift, very slowly, because a sky that turns unasked can make somebody in a
-   headset feel ill. Nothing flashes, and nothing here makes a sound: the
-   trailers and the music are the room's sound.
+   headset feel ill. Nothing flashes, and the one sound of the room's own is
+   the wind, off until Listen to the wind is pressed; the trailers and the
+   music are the page's. IN A HEADSET, which shows no lifted page, each board's
+   words stand as a plaque in the board's own place, written by the tool.
 
    Every colour is one the room declares (--cla-*), by name, and the hatch
    back is in the yurt's own. It keeps nothing, sends nothing and asks for
@@ -58,6 +60,12 @@
   /* cla:layers:begin */
   var LAYERS = [["The Pacific Journal of Adam Ewing", "a journal · the middle of the nineteenth century"], ["Letters from Zedelghem", "letters · 1931"], ["Half-Lives: The First Luisa Rey Mystery", "a thriller · 1975"], ["The Ghastly Ordeal of Timothy Cavendish", "a comic memoir · the early twenty-first century"], ["An Orison of Sonmi-451", "a recorded testimony · the twenty-second century"], ["Sloosha’s Crossin’ an’ Evrythin’ After", "a story told aloud · a far future"]];
   /* cla:layers:end */
+  // Each board's words for a headset, which shows no lifted page: stood as a
+  // plaque where the board stands, so on a screen the board covers it.
+  // Written by tools/make-cloud-atlas.py; never hand-edit between the markers.
+  /* cla:boards:begin */
+  var BOARDS = {".cla-card.cla-stories": {"title": "Six layers, going up", "lines": ["Going up, you pass them in this order. Each has a small drawing of its world, a photograph of the real place it is set in, and what it hands on to the story above it.", "• The Pacific Journal of Adam Ewing: a journal, the middle of the nineteenth century · the Chatham Islands and a ship on the Pacific. An American lawyer keeps a journal while his ship is mended and then crosses the ocean. He sees an enslaved Moriori man flogged, and later finds the same man hidden in his cabin, asking for help.", "• Letters from Zedelghem: letters, 1931 · near Bruges, in Belgium. A young English musician with no money writes to the man he loves, from the house of an old composer he is working for. He begins a piece of his own, for six instruments that overlap, and he finds the first half of an old journal from the Pacific.", "• Half-Lives: The First Luisa Rey Mystery: a thriller, 1975 · California. A journalist meets an old scientist in a stuck lift and learns that a nuclear power station is not safe, and that people will kill to keep that quiet. The scientist is the man the letters were written to, and she reads them.", "• The Ghastly Ordeal of Timothy Cavendish: a comic memoir, the early twenty-first century · London, and a nursing home. A publisher on the run is tricked by his own brother into a nursing home that will not let him leave, and plots an escape with the other residents. He has with him a manuscript about a journalist called Luisa Rey."], "size": 22}, ".cla-card.cla-reading": {"title": "Why it belongs on this street", "lines": ["This part is ours: a reading from where we stand, as a Disabled people’s organisation, and nobody else’s claim about the book.", "• It keeps asking who gets counted as a person. An enslaved man on an island, a clone grown to wait on tables, an old man shut in a home against his will: each time somebody has decided that another person is there to be used, and each time somebody refuses to go along with it.", "• The fourth and fifth layers are close to home for us. Being put away for your own good, and being told you were made to serve, are not far-fetched to Disabled people. They are Tuesday.", "• Nothing in it survives alone. Every story reaches the next because somebody kept it: half a journal, a bundle of letters, a manuscript, a film, a recording. That is how knowledge has always travelled between us, hand to hand, and it is why we keep a garden of it.", "• And no story is finished without the others. You have to go all the way up, and all the way back, to know how any of them ends."], "size": 27}, ".cla-card.cla-atlas": {"title": "An atlas of clouds", "lines": ["There is a real cloud atlas too. Here are a painter’s study and photographs of real skies, each credited under itself.", "• The International Cloud Atlas was first published in 1896 and has been in print ever since. It was made so that people watching the sky in different countries would use the same words for the same clouds.", "• Its first edition was prompted in part by the observation that clouds are of the same general kinds everywhere in the world."], "size": 38}, ".cla-card.cla-film": {"title": "The film and its music", "lines": ["The novel was made into a film in 2012, written and directed by the Wachowskis and Tom Tykwer, with the same actors playing different people in each of its six times. These are its makers’ own trailers, and each button says how long it runs before you press it.", "• They play on the page itself, on the summit, which a headset reads to you.", "• Cloud Atlas - Official Trailer [HD] (2:33)", "• Cloud Atlas - Extended First Look [HD] (5:42)", "• The Cloud Atlas Sextet for Orchestra (4:57)", "• Cloud Atlas End Title (7:56)", "• Cloud Atlas Finale (4:18)"], "size": 34}};
+  /* cla:boards:end */
 
   window.loveCelRooms = window.loveCelRooms || {};
   window.loveCelRooms['cloud-atlas.html'] = {
@@ -300,6 +308,9 @@
         box(3.3, 0.45, 0.34, M(bm, at(0, 0.225, -0.1)), '--cla-cloud', false);
         puffs(d.x + side * 4.3, 0.2, d.z - 0.3, 1.7, 6, 40 + n, 1.5);
         var lf = kit.lift(frame, sel, { w: 900, ww: 3.0, h: h || 660, m: M(bm, at(0, 0.47, 0)) });
+        var bw = BOARDS[sel];
+        if (bw && bw.lines.length) kit.plaque({ title: bw.title, lines: bw.lines, size: bw.size, face: '"Albert Sans"', ink: '--cla-ink', ground: '--cla-cloud', edge: '--cla-rule',
+          w: 3.0, m: M(bm, at(0, 0.47 + 3.0 * (h || 660) / 900 / 2, -0.03)) });
         sign(M(bm, at(0, 0.47 + 3.0 * (h || 660) / 900 + 0.36, 0.02)), lines, 2.6);
         var st = { name: name, x: d.x + side * 4.1 + Math.sin(yaw) * 2.7, z: d.z - 0.2 + Math.cos(yaw) * 2.7, yaw: yaw, pitch: 0, frame: lf.el };
         stops.push(st);
@@ -362,9 +373,14 @@
       // ── WHAT MOVES, WHEN ASKED ──────────────────────────────────────────
       var driftCtl = kit.turn([cloudsShade, cloudsWhite], ID, { say: 'Let the far clouds drift', period: 1200,
         said: function (on) { return on ? 'The far clouds drift round, very slowly, every layer of them.' : 'The far clouds hold still.'; } });
+      // The wind up among the layers (cel-sounds.js's 'wind'), off until it
+      // is pressed, heard from high over the middle of the climb.
+      var windCtl = kit.sound({ kind: 'wind', caption: 'the wind up among the layers of cloud', pos: [0, 6, -3], say: 'Listen to the wind', stop: 'Let the wind drop',
+        at: [kit.touch(2.6, 1.6, 2.6, at(-2.2, 0.6, 10.2))],
+        said: function (on) { return on ? 'The wind moves up among the layers of cloud, soft and steady, with nothing in it to howl.' : 'The wind drops, and it is quiet up here.'; } });
 
       // ── WHERE TO STAND, in the order you would walk it ──────────────────
-      stops.unshift({ name: 'at the top of the rope ladder, on the first layer of cloud, ' + L0[0] + ', with the layers stepping up ahead to the cabin', x: 0, z: 10.6, yaw: 0, pitch: 0.05, acts: [driftCtl, seats[2]] });
+      stops.unshift({ name: 'at the top of the rope ladder, on the first layer of cloud, ' + L0[0] + ', with the layers stepping up ahead to the cabin', x: 0, z: 10.6, yaw: 0, pitch: 0.05, acts: [windCtl, driftCtl, seats[2]] });
       filmStop.acts = [driftCtl];
       stops.push({ name: 'on the sixth layer, ' + L5[0] + ', the last before the summit, with small clouds to sink into', x: DECKS[5].x - 0.2, z: DECKS[5].z + 0.6, yaw: -0.9, pitch: -0.12, acts: [seats[0], seats[1], driftCtl] });
       stops.push({ name: 'on the summit, at Cloud Atlas’s own page', x: -3.3 + Math.sin(PY) * 3.0, z: SZ - 0.2 + Math.cos(PY) * 3.0, yaw: PY, pitch: 0, page: kit.page, frame: frame });

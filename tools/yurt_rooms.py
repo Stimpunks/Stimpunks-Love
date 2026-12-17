@@ -239,6 +239,30 @@ class Room:
         print(what)
 
 
+def headset_board(title, lines, height_px=751):
+    """The words for a board as a WebGL plaque in a headset (cel-street.js's
+    kit.plaque), which shows no lifted page. The plaque stands where the
+    page's own board stands, so on a screen the board covers it; it has to
+    fit inside the board's height (height_px on the plaque's 1024-wide
+    canvas), so the largest type that fits is chosen, and a line is left
+    off rather than the plaque running past the board."""
+    def rows(size, ls):
+        per = max(1, int((1024 - 96) / (size * 0.52)))
+        return sum(max(1, -(-len(s) // per)) for s in ls)
+    def tall(size, ls):
+        return 96 + int(size * 1.5) + 18 + int(rows(size, ls) * size * 1.3)
+    ls = [s for s in lines if s]
+    # the first line is the board's own opening; every line after it is a
+    # point of its list, and gets the list's bullet so lines do not run on
+    ls = ls[:1] + ["\u2022 " + s for s in ls[1:]]
+    while ls:
+        for size in (38, 34, 30, 27, 24, 22):
+            if tall(size, ls) <= height_px:
+                return {"title": title, "lines": ls, "size": size}
+        ls = ls[:-1]
+    return {"title": title, "lines": [], "size": 38}
+
+
 def swap(room, src, name, body, where="the page", open_="<!-- ", close=" -->"):
     a, b = f"{open_}{name}:begin{close}", f"{open_}{name}:end{close}"
     if src.count(a) != 1 or src.count(b) != 1:
