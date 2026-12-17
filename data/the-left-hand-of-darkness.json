@@ -1,8 +1,8 @@
 {
  "_what": "The Left Hand of Darkness, a room about Ursula K. Le Guin and her novel, between Ryan Boren's Solarpunk Hermitage and Helen Edgar's Faery Yurt. Helen's asks, 2026-12-16: 'Create a new room ABOUT URSULA LE GUIN AND LEFT HAND DARKNESS' and 'CONNECT FROM RYANS ROOM TO MY FAERY YURT'. Written into the-left-hand-of-darkness.html by tools/make-left-hand.py.",
- "_checked": "2026-12-16. Every fact about the novel was read that day in Wikipedia's article on it, and every fact about Le Guin in Wikipedia's article on her, each in the article's own source text. NO LINE OF THE NOVEL IS IN THIS FILE: it is Ursula K. Le Guin's and in copyright, and that includes the line its title comes from, which Wikipedia quotes and this room does not. The room does not say how the book ends. Every film was asked of YouTube's watch page that day (status OK, playable in a frame, not live, its length in seconds): the Ursula K. Le Guin Foundation's own channel, the National Book Foundation's and PBS's. Nobody here has watched them through. Both quotations were found word for word in James Legge's translation of the Tao Teh King on Project Gutenberg (ebook 216); Legge died in 1897.",
+ "_checked": "2026-12-16. Every fact about the novel was read that day in Wikipedia's article on it, and every fact about Le Guin in Wikipedia's article on her, each in the article's own source text. NO LINE OF THE NOVEL IS IN THIS FILE: it is Ursula K. Le Guin's and in copyright, and that includes the line its title comes from, which Wikipedia quotes and this room does not. The room does not say how the book ends. Every film was asked of YouTube's watch page that day (status OK, playable in a frame, not live, its length in seconds): the Ursula K. Le Guin Foundation's own channel, the National Book Foundation's and PBS's. Nobody here has watched them through. Both quotations were found word for word in James Legge's translation of the Tao Teh King on Project Gutenberg (ebook 216); Legge died in 1897. On 2026-12-17, for Helen's ask to make the room more real and closer to the book: the part on the worlds round Gethen was read in the same Wikipedia article; two more photographs' licences, makers and dates were read off their Commons records and each was looked at whole with nobody in it; and five more films, which Helen asked for ('add them all'), were asked of their watch pages that day by the session that built the room (status OK, playable in a frame, their lengths in seconds).",
  "_favourite": "Helen Edgar, 2026-12-16: 'make a note to say this is ryans favourite book'. It is her word about Ryan, said at the top and at his end of the crossing; his to correct.",
- "_pictures": "Helen said yes to real photographs on 2026-12-16 ('Add the photographs'). Each is from Wikimedia Commons, its licence, maker and date read off its Commons record that day, resized and saved with no camera data, and looked at whole: nobody is in any of them. Two more were looked at and left out, one with a person beside a tent on the pack ice and one with a small dark figure among pressure ridges that could be a person.",
+ "_pictures": "Helen said yes to real photographs on 2026-12-16 ('Add the photographs'). Each is from Wikimedia Commons, its licence, maker and date read off its Commons record that day, resized and saved with no camera data, and looked at whole: nobody is in any of them. Two more were looked at and left out, one with a person beside a tent on the pack ice and one with a small dark figure among pressure ridges that could be a person. Two more, on 2026-12-17 under the same yes ('up to three'): sun dogs over Svalbard, in the light half, and a tent lit from inside on a snowy night, in the dark half. No free photograph of a sledge on snow was found.",
  "room": {
   "eyebrow": "Ursula K. Le Guin · between the Solarpunk Hermitage and the Faery Yurt",
   "note": "nothing plays until you press",
@@ -86,7 +86,7 @@
    "Nobody here has watched these through, so what each one holds is said only as far as its own title says it.",
    "The titles are their makers’ words and are written as they wrote them."
   ],
-  "interviews_intro": "The Ursula K. Le Guin Foundation has put up short pieces of her talking about this book.",
+  "interviews_intro": "The Ursula K. Le Guin Foundation has put up short pieces of her talking about this book, cut from an interview Dr Karen Mann recorded with her at Western Illinois University in 1997.",
   "interviews": [
    {
     "id": "uhmC-XoL1xs",
@@ -110,6 +110,20 @@
     "says": "The third."
    },
    {
+    "id": "DtxXhuNYrAU",
+    "title": "The Left Hand of Darkness Interviews: Novels Are About Relationships (Episode 4)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "1:44",
+    "says": "The fourth."
+   },
+   {
+    "id": "ESuokDM1224",
+    "title": "The Left Hand of Darkness Interviews: A Tragic Cast (Episode 5)",
+    "channel": "Ursula K. Le Guin Foundation",
+    "runtime": "1:59",
+    "says": "The fifth."
+   },
+   {
     "id": "x6VYjWdqDQU",
     "title": "The Left Hand of Darkness Interviews: That's Where We Were in 1967 (Episode 6)",
     "channel": "Ursula K. Le Guin Foundation",
@@ -124,7 +138,7 @@
     "says": "The seventh."
    }
   ],
-  "films_intro": "And three longer things: the speech she gave at the National Book Awards in 2014, and a film about her life and its trailer.",
+  "films_intro": "And longer things: the speech she gave at the National Book Awards in 2014, in a short cut and whole, a film about her life and its trailer, a book club hour on the novel, and a short talk about it.",
   "films": [
    {
     "id": "Et9Nf-rsALk",
@@ -132,6 +146,13 @@
     "channel": "National Book",
     "runtime": "6:08",
     "says": "Her speech at the National Book Awards in 2014, on the National Book Foundation’s own channel."
+   },
+   {
+    "id": "s2v7RDyo7os",
+    "title": "Full Speech: Ursula K. Le Guin's Passionate Defense of Art over Profits",
+    "channel": "American Masters PBS",
+    "runtime": "11:40",
+    "says": "The same speech whole, longer than the cut above it, on PBS’s own channel."
    },
    {
     "id": "gynLfdNVVHs",
@@ -146,6 +167,20 @@
     "channel": "American Masters PBS",
     "runtime": "1:05:49",
     "says": "The whole film, more than an hour long."
+   },
+   {
+    "id": "rr0wCnMJdd8",
+    "title": "The Left Hand of Darkness by Ursula K. Le Guin | Hay Festival Book Club OCTOBER 2026",
+    "channel": "Hay Festival",
+    "runtime": "59:06",
+    "says": "An hour of three readers, Anton Hur, Una McCormack and Jemimah Steinfeld, talking the book over at the Hay Festival. A book club hour may well tell how the book ends, which this room does not."
+   },
+   {
+    "id": "WHr4Nc9skXA",
+    "title": "Ursula K. Le Guin - The Left Hand of Darkness - Extra Sci Fi",
+    "channel": "Extra History",
+    "runtime": "6:48",
+    "says": "A short illustrated talk about the book. It opens with an advertisement for another company, and it may tell how the book ends."
    }
   ]
  },
@@ -234,6 +269,11 @@
     "picture": "sastrugi-dawn",
     "name": "The same snow in the half dark",
     "says": "Sastrugi at the South Pole after a winter with no sun, in the blue hour before it came back. The two poles with flags are markers, so nobody loses the way."
+   },
+   {
+    "picture": "sundogs",
+    "name": "Two more suns",
+    "says": "Sun dogs over a fjord in Svalbard: two bright spots either side of the sun, made by tiny ice crystals hanging still in very calm air. On a world called Winter the sky would be full of ice too."
    }
   ],
   "fine": "These are places on Earth. Gethen is not one of them, and none of these is a picture of the book."
@@ -241,7 +281,13 @@
  "sky": {
   "picture": "aurora",
   "name": "The dark end",
-  "says": "The northern lights over snow-covered mountains in Norway, with the lamps of a small place at the water’s edge. A winter night is not empty."
+  "says": "The northern lights over snow-covered mountains in Norway, with the lamps of a small place at the water’s edge. A winter night is not empty.",
+  "more": [
+   {
+    "picture": "tent-night",
+    "says": "A tent lit from inside on a night in the snow in Alaska, under the stars. In the book two people shelter in one tent like this for eighty nights."
+   }
+  ]
  },
  "pictures": {
   "ice-sheet": {
@@ -299,6 +345,41 @@
    "commons": "https://commons.wikimedia.org/wiki/File:Aurora_in_Norway1.jpg",
    "real": "A photograph taken in Norway on 20 February 2023 and published by its photographer on Flickr, with its camera record on Commons.",
    "big": true
+  },
+  "sundogs": {
+   "file": "the-left-hand-of-darkness/sundogs.jpg",
+   "kind": "photograph",
+   "by": "AWeith",
+   "date": "2015",
+   "shows": "A calm fjord in pale morning light, with snow-streaked mountains and a glacier along the far shore, and in the hazy sky above them the sun with a small bright spot of rainbow light on either side of it.",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "commons": "https://commons.wikimedia.org/wiki/File:Parhelia_on_a_sunny_arctic_morning;_Svalbard.jpg",
+   "real": "A photograph of parhelia over the Raudfjord in Svalbard, taken on 2 August 2015 by the person who uploaded it, with its camera record on Commons."
+  },
+  "tent-night": {
+   "file": "the-left-hand-of-darkness/tent-night.jpg",
+   "kind": "photograph",
+   "by": "Lisa Hupp (USFWS)",
+   "date": "2022",
+   "shows": "A domed tent glowing bright yellow from a light inside it, pitched in deep snow among dark spruce trees under a deep blue night sky full of small stars.",
+   "licence": "Public domain",
+   "commons": "https://commons.wikimedia.org/wiki/File:Arctic_camping_in_the_snow_(52828156926).jpg",
+   "real": "A photograph taken at Selawik National Wildlife Refuge in Alaska on 8 April 2022 by Lisa Hupp of the US Fish and Wildlife Service, a work of the United States government."
   }
+ },
+ "world": {
+  "intro": "The book is set among many worlds, and Gethen is the one nobody has visited before. Here is what surrounds it, with where each thing was read.",
+  "source": "https://en.wikipedia.org/wiki/The_Left_Hand_of_Darkness",
+  "facts": [
+   "The Ekumen is a union of 83 planets with some laws in common. In Le Guin’s Hainish books every humanlike people, the envoy’s and Gethen’s included, comes down from one ancient people of a world called Hain.",
+   "The envoy lands on Gethen alone. The starship that brought him waits out in orbit round the sun, with his companions asleep in it, until he sends for them.",
+   "Word goes between the worlds at once by the ansible, a device Le Guin went on to tell the invention of in a later novel, The Dispossessed.",
+   "Envoys of the Ekumen can mindspeak, a kind of speech from one mind to another. The people of Gethen could do it too, and do not know it.",
+   "Gethen has two religions. The older, the Handdara, holds Karhide, and its Foretellers will answer a question about the future. The Yomesh is Orgoreyn’s official religion, begun by Meshe, who was once a Foreteller himself.",
+   "Shifgrethor, Karhide’s web of unspoken courtesy, takes its name from an old word of Gethen’s for shadow: people who matter are said to cast longer shadows.",
+   "Orgoreyn has a secret police, the Sarf, and it is the Sarf that really runs the country."
+  ],
+  "fine": "Gethen, Hain, the Ekumen and every word above that is not English are Le Guin’s inventions, named here only so that the book can be found by them."
  }
 }

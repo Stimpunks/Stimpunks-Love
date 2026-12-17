@@ -11,7 +11,8 @@
    THE WORLD IS THE TWO HANDS. You come out of her yurt into the night, onto a
    sheet of ice, and walk towards the day: overhead the sky is night behind
    you and daylight ahead, and the line between them crosses the ice at a
-   small dark tent with a sledge beside it. A pale moon hangs in the dark half
+   small dark tent with a sledge beside it. Sun dogs ring the dark spot in the
+   day, the northern lights hang still over the night, and a pale moon hangs in the dark half
    and a dark disc in the light half, each half holding a spot of the other,
    as her page does. Two sets of tracks run side by side the whole way, and
    nobody is drawn: whoever made them is yours to imagine. At the far end, in
@@ -139,6 +140,22 @@
       }
       glow('--lhd-snow', new T.CircleGeometry(9, 44), facing(205 * DEG, 30 * DEG, 168));
       glow('--lhd-night', new T.CircleGeometry(9, 44), facing(-25 * DEG, 30 * DEG, 168));
+      // Sun dogs round the dark spot in the day: a ring of ice-light and a
+      // bright point either side, as tiny crystals hanging in still air make.
+      glow('--lhd-drift', new T.RingGeometry(19, 20.4, 72), facing(-25 * DEG, 30 * DEG, 167.4), 0.7);
+      [-1, 1].forEach(function (sd) {
+        var dm = facing(-25 * DEG, 30 * DEG, 167.2);
+        glow('--lhd-drift', new T.CircleGeometry(2.1, 18), M(dm, at(sd * 19.7, 0, 0)), 0.95);
+      });
+      // The northern lights over the night half: soft curtains hung high, in
+      // the night's own pale inks, still, as everything in this room is.
+      for (s = 0; s < 7; s++) {
+        var aa = (150 + s * 11 + hash(s, 6, 1) * 6) * DEG, ae = (24 + hash(s, 6, 2) * 12) * DEG;
+        var cur = new T.PlaneGeometry(16 + hash(s, 6, 3) * 10, 30 + hash(s, 6, 4) * 16, 8, 1);
+        var cp = cur.attributes.position;
+        for (var ci = 0; ci < cp.count; ci++) cp.setZ(ci, Math.sin(cp.getX(ci) * 0.35 + s) * 3);
+        glow(s % 2 ? '--lhd-sky' : '--lhd-frost', cur, facing(aa, ae, 160), 0.13 + (s % 3) * 0.03);
+      }
       // Far hills, each in its own half's ink.
       for (s = 0; s < 9; s++) {
         var ha = (-78 + s * 19.5 + hash(s, 2, 1) * 6) * DEG, hr = 96 + hash(s, 2, 2) * 30, hh = 7 + hash(s, 2, 3) * 8;
@@ -224,6 +241,8 @@
         'in the light half, at what the book is: a planet called Winter, its people with no fixed sex, and an envoy sent alone');
       board(-12.0, 1, '.lhd-card.lhd-author', ['Ursula K. Le Guin', 'who she was'],
         'in the light half, at who Ursula K. Le Guin was');
+      board(-12.0, -1, '.lhd-card.lhd-world', ['Gethen and the worlds round it', 'the Ekumen, the ansible, the Foretellers'],
+        'in the light half, at the worlds round Gethen: the Ekumen, the ship waiting in orbit, the ansible, mindspeech and Gethen’s two religions');
 
       // ── THE CABIN ON WHEELS: the way on to Ryan's ───────────────────────
       var CY = -0.45, cm = at(2.9, 0, ZL - 1.6, CY);

@@ -35704,6 +35704,10 @@ body.room-left-hand { background: var(--lhd-night); color: var(--lhd-snow); font
 .lhd-art__yurt { fill: var(--lhd-night-2); stroke: var(--lhd-frost); stroke-width: 2; stroke-linejoin: round; }
 .lhd-art__tent { fill: var(--lhd-night); stroke: var(--lhd-ink); stroke-width: 1.5; stroke-linejoin: round; }
 .lhd-art__sledge { fill: none; stroke: var(--lhd-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lhd-art__halo { fill: none; stroke: var(--lhd-drift); stroke-width: 3; opacity: .75; }
+.lhd-art__dog { fill: var(--lhd-drift); }
+.lhd-art__aurora { fill: var(--lhd-frost); opacity: .16; }
+.lhd-art__aurora--1 { fill: var(--lhd-sky); opacity: .2; }
 html[data-intensity="max"] .lhd-art__star--0 { animation: lhd-star 7s ease-in-out infinite alternate; }
 html[data-intensity="max"] .lhd-art__star--1 { animation: lhd-star 9s ease-in-out -3s infinite alternate; }
 html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-out -6s infinite alternate; }

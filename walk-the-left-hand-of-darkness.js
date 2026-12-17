@@ -197,6 +197,7 @@
       var ice = board('.lhd-card.lhd-ice', 1, 2560);
       var book = board('.lhd-card.lhd-book', -1, 3020);
       var author = board('.lhd-card.lhd-author', 1, 3480);
+      var world = board('.lhd-card.lhd-world', -1, 3480);
       // The cabin, the way on, made before her page so the keyboard meets it
       // before the page's own links.
       var hut = kit.door('solarpunk-hermitage.html', { art: cabin(600, 760), name: 'On to Ryan’s hermitage', no: 'the light end', label: 'lhd-walk-way', cls: 'lhd-walk-cabin',
@@ -218,6 +219,7 @@
         kit.stop({ name: 'in the light half, at photographs of real ice, each credited under itself', spot: kit.front(ice, F * 1.4), link: onto(ice, 'a') }, ice),
         kit.stop({ name: 'in the light half, at what the book is', spot: kit.front(book, F * 1.4), link: onto(book, 'a') }, book),
         kit.stop({ name: 'in the light half, at who Ursula K. Le Guin was', spot: kit.front(author, F * 1.4), link: onto(author, 'a') }, author),
+        kit.stop({ name: 'in the light half, at the worlds round Gethen: the Ekumen, the ansible and its two religions', spot: kit.front(world, F * 1.4), link: onto(world, 'a') }, world),
         kit.stop({ name: 'at the door of a cabin on wheels in full daylight, sunflowers beside it: the way on to Ryan’s Solarpunk Hermitage', spot: kit.front(hut, F * 1.2), link: hut.link }, hut),
         kit.stop({ name: 'at the light end, at her own page', spot: { x: 0, z: END - F }, link: page }, leaf)
       ];

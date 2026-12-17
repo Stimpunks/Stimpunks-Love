@@ -103,10 +103,12 @@ def art():
     class: day on the left and night on the right, parted by one curved line;
     Ryan's cabin on wheels at the light end and Helen's yurt at the dark end;
     the ice between them, a tent and a sledge at the middle of it, and two sets
-    of tracks side by side the whole way. No word in it, and nobody."""
+    of tracks side by side the whole way; sun dogs round the sun on the light
+    side and the northern lights hanging over the dark. No word in it, and
+    nobody."""
     r = random.Random(1969)
     W, H = 1200, 400
-    out = [f'<svg class="lhd-art" viewBox="0 0 {W} {H}" role="img" aria-label="A drawing of a crossing over ice. The left half of the sky is pale daylight and the right half is night with stars and a round moon, and one curved line parts them like the line through a yin and yang. At the far left a small cabin on wheels with panels on its roof and three sunflowers; at the far right a round tent with a lit doorway. Between them a wide sheet of white ice with long cracks in it, a small dark tent and a sledge at the middle, and two sets of tracks running side by side from one end to the other. Nobody is in it.">',
+    out = [f'<svg class="lhd-art" viewBox="0 0 {W} {H}" role="img" aria-label="A drawing of a crossing over ice. The left half of the sky is pale daylight and the right half is night with stars and a round moon, and one curved line parts them like the line through a yin and yang. At the far left a small cabin on wheels with panels on its roof and three sunflowers; at the far right a round tent with a lit doorway. Between them a wide sheet of white ice with long cracks in it, a small dark tent and a sledge at the middle, and two sets of tracks running side by side from one end to the other. Nobody is in it. A ring of pale light with a bright point on either side circles the sun, and soft curtains of the northern lights hang over the night.">',
            f'<rect class="lhd-art__day" width="{W}" height="{H}"/>',
            # the night half: everything right of an S-curve down the middle
            f'<path class="lhd-art__night" d="M600 0 C700 60 720 130 600 170 C480 210 500 280 600 310 V{H} H{W} V0 Z"/>']
@@ -118,6 +120,13 @@ def art():
     # the light spot in the dark, and the dark spot in the light
     out.append('<circle class="lhd-art__moon" cx="930" cy="92" r="30"/>')
     out.append('<circle class="lhd-art__spot" cx="300" cy="92" r="30"/>')
+    # sun dogs: a ring of ice-light round the spot, and a bright point either side
+    out.append('<circle class="lhd-art__halo" cx="300" cy="92" r="64"/>')
+    for x in (236, 364):
+        out.append(f'<ellipse class="lhd-art__dog" cx="{x}" cy="92" rx="7" ry="11"/>')
+    # aurora: soft curtains hanging over the night half, behind the moon
+    for i, (x0, y0, w, h) in enumerate(((680, 40, 210, 120), (800, 20, 260, 150), (960, 46, 220, 110))):
+        out.append(f'<path class="lhd-art__aurora lhd-art__aurora--{i}" d="M{x0} {y0 + h} C{x0 + w * .25:.0f} {y0 + h * .2:.0f} {x0 + w * .55:.0f} {y0 + h * .9:.0f} {x0 + w} {y0} L{x0 + w} {y0 + 26} C{x0 + w * .6:.0f} {y0 + h + 10:.0f} {x0 + w * .3:.0f} {y0 + h * .45:.0f} {x0} {y0 + h + 30} Z"/>')
     # far hills, each in its own half's ink
     out.append('<path class="lhd-art__far" d="M0 300 Q90 262 180 288 T360 276 T520 292 L600 300 V330 H0 Z"/>')
     out.append(f'<path class="lhd-art__farn" d="M600 300 L690 286 Q780 262 880 284 T1060 272 T{W} 290 V330 H600 Z"/>')
@@ -221,12 +230,13 @@ def ice():
 def sky():
     """One photograph of the night, in the dark half."""
     S = DATA["sky"]
-    own("the night sky", [S["name"], S["says"]])
+    own("the night sky", [S["name"], S["says"]] + [m["says"] for m in S.get("more", [])])
+    more = "".join(f'\n    {room.picture(m["picture"])}\n    <p class="lhd-plate__says">{esc(m["says"])}</p>' for m in S.get("more", []))
     return f"""
   <section class="lhd-card lhd-card--night lhd-sky" aria-labelledby="the-dark-end">
     <h2 id="the-dark-end">{esc(S['name'])}</h2>
     {room.picture(S['picture'])}
-    <p class="lhd-plate__says">{esc(S['says'])}</p>
+    <p class="lhd-plate__says">{esc(S['says'])}</p>{more}
   </section>"""
 
 
@@ -281,6 +291,7 @@ def body():
   {room.quote('white')}
 {card("lhd-card--day lhd-author", "ursula-k-le-guin", "Ursula K. Le Guin", DATA["author"], "Le Guin")}
 {card("lhd-card--day lhd-book", "the-book", "The book", DATA["book"], "the book")}
+{card("lhd-card--day lhd-world", "gethen-and-its-worlds", "Gethen and the worlds round it", DATA["world"], "the worlds")}
 {ice()}
 {card("lhd-card--night lhd-spot lhd-spot--dark", "the-crossing", "The crossing", DATA["crossing"], "the crossing")}
   </div>
