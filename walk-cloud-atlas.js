@@ -227,6 +227,18 @@
         var side2 = n % 2 ? -1 : 1;
         decor.push(kit.item(storySign(330, 420, LAYERS[n] || ['', '']), { x: d.x + side2 * 640, z: d.z + 130, w: 330, h: 420, turn: -side2 * 0.45 }));
       });
+      // Each story's small drawing, lifted off her page and stood on a puff
+      // of cloud between its sign and the way up: a thing out of the story,
+      // never a person, the same six the page draws and Cel Street models (a
+      // ship, six lines of music, a power station, a gate standing open, the
+      // orison, an observatory). Written out one by one, because the tool
+      // finds what a room lifts by its classes as written.
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--1', { x: DECKS[0].x + 500, y: 40, z: DECKS[0].z + 40, w: 240, turn: -0.45, cls: 'cla-walk-emblem' }));
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--2', { x: DECKS[1].x - 500, y: 40, z: DECKS[1].z + 40, w: 240, turn: 0.45, cls: 'cla-walk-emblem' }));
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--3', { x: DECKS[2].x + 500, y: 40, z: DECKS[2].z + 40, w: 240, turn: -0.45, cls: 'cla-walk-emblem' }));
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--4', { x: DECKS[3].x - 500, y: 40, z: DECKS[3].z + 40, w: 240, turn: 0.45, cls: 'cla-walk-emblem' }));
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--5', { x: DECKS[4].x + 500, y: 40, z: DECKS[4].z + 40, w: 240, turn: -0.45, cls: 'cla-walk-emblem' }));
+      decor.push(kit.lift(page, '.cla-emb.cla-emb--6', { x: DECKS[5].x - 500, y: 40, z: DECKS[5].z + 40, w: 240, turn: 0.45, cls: 'cla-walk-emblem' }));
       [[DECKS[0].x - 330, DECKS[0].z - 60, 0.4], [DECKS[5].x + 300, DECKS[5].z - 40, -0.4]].forEach(function (b) {
         decor.push(kit.item(seat(360, 190, r), { x: b[0], z: b[1], w: 360, h: 190, turn: b[2] }));
       });

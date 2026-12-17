@@ -35640,6 +35640,8 @@ html[data-intensity="max"] .cla-art__drift--1 { animation-duration: 58s; animati
 .cla-walk-board { --ps-takes: auto; max-height: 860px; overflow-y: auto; border-radius: 30px; box-shadow: 0 12px 0 0 var(--cla-under); background: var(--cla-cloud); color: var(--cla-ink); font-family: 'Albert Sans', 'Atkinson Hyperlegible', sans-serif; font-size: 19.5px; line-height: 1.62; }
 .cla-walk-board .cla-card { margin: 0; border-bottom: 0; }
 .cla-walk-board h2 { margin: 0 0 12px; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15; }
+.cla-walk-emblem { padding: 14px 16px; background: var(--cla-sky); border-radius: 28px; box-shadow: 0 0 0 5px var(--cla-cloud), 0 12px 0 5px var(--cla-under); }
+.cla-walk-emblem .cla-emb { float: none; display: block; width: 100%; margin: 0; }
 .cla-walk-way { --ps-way: var(--cla-pale); justify-content: center; font-family: 'Gilda Display', Georgia, serif; font-size: 30px; line-height: 1.1; }
 .cla-walk-way .ps-way__no { color: var(--cla-sun); font-family: 'Albert Sans', sans-serif; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
 .cla-walk-cabin .ps-way { top: 310px; height: 130px; padding: 0 86px; }
