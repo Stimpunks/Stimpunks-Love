@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-16T12:51Z",
+ "set": "2026-12-17T12:32Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-16T12:51:33Z"
+     "2026-12-17T12:32:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-16T12:51:33Z"
+     "2026-12-17T12:32:00Z"
     ]
    ]
   }
@@ -115,26 +115,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "vvyx9MfgpCM",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Record breaking farm debt (in context)",
-   "published": "2026-11-16T13:50:41Z",
-   "state": "screen",
-   "runs": 166,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "BFKWqY4fv50",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "The curiously wholesome joy of being rejected by Black women",
-   "published": "2026-11-17T02:20:37Z",
-   "state": "screen",
-   "runs": 141,
    "channel": "Farming While Beige"
   },
   {
@@ -575,6 +555,16 @@
    "published": "2026-12-16T00:27:45Z",
    "state": "screen",
    "runs": 28,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "Ohp8pLLFVfo",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Why your chicken is green and gross",
+   "published": "2026-12-17T00:52:54Z",
+   "state": "screen",
+   "runs": 80,
    "channel": "Farming While Beige"
   }
  ]
