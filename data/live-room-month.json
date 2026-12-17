@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "s1rrkIIAmNs",
-   "source": "acl",
-   "form": "long",
-   "title": "SIENNA SPIRO - Great Expectation | Live on Austin City Limits TV",
-   "published": "2026-11-16T21:00:10Z",
-   "state": "screen",
-   "runs": 182,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "rzLS8pVeDwE",
    "source": "acl",
    "form": "long",
@@ -201,26 +191,6 @@
    "state": "screen",
    "runs": 28,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "QoR0gzAjLW8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - Riverflame (Live on KEXP)",
-   "published": "2026-11-16T14:00:04Z",
-   "state": "screen",
-   "runs": 271,
-   "channel": "KEXP"
-  },
-  {
-   "id": "lhUZYnTaVQk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Jonathan Hultén - Full Performance (Live on KEXP)",
-   "published": "2026-11-16T16:00:01Z",
-   "state": "screen",
-   "runs": 1475,
-   "channel": "KEXP"
   },
   {
    "id": "EnyEhyR5aDs",
@@ -1043,13 +1013,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "5dQM7Mk6v70",
+   "id": "szEJtffgaFc",
    "source": "kexp",
-   "form": "short",
-   "title": "Jonathan Hultén performs \"Where The Devil Weeps\" & more Live on KEXP",
-   "published": "2026-11-16T18:08:19Z",
+   "form": "long",
+   "title": "Blackbraid - The Dying Breath Of A Sacred Stag (Live on KEXP)",
+   "published": "2026-12-17T12:00:16Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 441,
+   "channel": "KEXP"
+  },
+  {
+   "id": "SpgKYkQLYuo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Blackbraid - Barefoot Ghost Dance on Blood Soaked Soil (Live on KEXP)",
+   "published": "2026-12-17T12:00:28Z",
+   "state": "screen",
+   "runs": 433,
+   "channel": "KEXP"
+  },
+  {
+   "id": "WpRFB---lDI",
+   "source": "kexp",
+   "form": "long",
+   "title": "Blackbraid - The River Of Time Flows Through Me (Live on KEXP)",
+   "published": "2026-12-17T12:00:32Z",
+   "state": "screen",
+   "runs": 369,
+   "channel": "KEXP"
+  },
+  {
+   "id": "z_b24HDvEAQ",
+   "source": "kexp",
+   "form": "long",
+   "title": "Blackbraid - Celestial Bloodlust (Live on KEXP)",
+   "published": "2026-12-17T12:00:33Z",
+   "state": "screen",
+   "runs": 279,
    "channel": "KEXP"
   },
   {
@@ -1311,6 +1311,26 @@
    "state": "screen",
    "runs": 691,
    "channel": "KCRW"
+  },
+  {
+   "id": "3jhI9336iGw",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Bonobo | KCRW Interview",
+   "published": "2026-12-16T14:00:33Z",
+   "state": "screen",
+   "runs": 618,
+   "channel": "KCRW"
+  },
+  {
+   "id": "jvlB8qgE_aw",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Bonobo: Live on KCRW",
+   "published": "2026-12-16T15:00:09Z",
+   "state": "screen",
+   "runs": 1269,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1318,13 +1338,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ]
   },
@@ -1332,13 +1352,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ]
   },
@@ -1346,16 +1366,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-16T12:55:10Z"
+     "2026-12-17T12:35:38Z"
     ]
    ]
   }
  },
- "set": "2026-12-16T12:55Z"
+ "set": "2026-12-17T12:35Z"
 }
