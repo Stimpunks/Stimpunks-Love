@@ -328,6 +328,35 @@ def main():
     for sel, body_ in re.findall(r"([^{}]+)\{([^{}]*)\}", CSS):
         if "csg-" in sel and re.search(r"\b(animation|transition)(-name)?\s*:", body_):
             refuse(f"love.css moves something on the Community Showground ({sel.strip()!r}). Nothing on this field moves.")
+    # The field on Cel Street and on Paper Street (Helen's ask, the same day: "Build it in 3D"): a
+    # marquee for every stand, its name and ink written into both files between csg:stands markers,
+    # never by hand, and both rooms open off the Campgrounds, which has a way into them.
+    stands = [{"name": s["name"], "ink": s["ink"]} for s in DATA["stands"]]
+    pad = "\n      "
+    line = ("var STANDS = " + json.dumps(stands, ensure_ascii=False) + ";" + pad
+            + "function INK(k) { return { " + ", ".join(f"{s['ink']}: '--csg-{s['ink']}'" for s in stands) + " }[k]; }" + pad
+            + "function LIFT(from, k, o) {" + pad + "  switch (k) {"
+            + "".join(f"{pad}    case '{s['ink']}': return kit.lift(from, '.csg-stand.csg-stand--{s['ink']}', o);" for s in stands)
+            + pad + "  }" + pad + "}")
+    for f in ("cel-in-community-showground.js", "walk-community-showground.js"):
+        p = ROOT / f
+        if not p.exists():
+            refuse(f"{f} is missing, and the showground is walked on Cel Street and Paper Street.")
+            continue
+        js = p.read_text()
+        if js.count("// csg:stands:begin") != 1 or js.count("// csg:stands:end") != 1:
+            refuse(f"{f} has lost its csg:stands markers.")
+            continue
+        js_new = re.sub(r"(// csg:stands:begin\n)\s*.*?(\n\s*// csg:stands:end)", lambda m: m.group(1) + "      " + line + m.group(2), js, flags=re.S)
+        if "from: 'campgrounds.html'" not in js_new:
+            refuse(f"{f} no longer opens off the Campgrounds.")
+        if re.search(r"rosette|best in show|winner|prize", re.sub(r"/\*.*?\*/|//[^\n]*", "", js_new, flags=re.S), re.I):
+            refuse(f"{f} judges something. Nothing on this field is judged.")
+        if js_new != js:
+            p.write_text(js_new)
+    for f in ("cel-in-campgrounds.js", "walk-campgrounds.js"):
+        if "community-showground.html" not in (ROOT / f).read_text():
+            refuse(f"{f} has no way into the showground.")
     if fail:
         print("REFUSING: the Community Showground.\n  " + "\n  ".join(fail))
         sys.exit(1)

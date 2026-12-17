@@ -3297,7 +3297,7 @@
   --hzc-wood: #C8A274; --hzc-terra: #B4583A; --hzc-leaf: #3F8A5B; --hzc-sky: #BCD8EA;
   --hzc-rock: #7F8FA0; --hzc-line: #B9C6BF; --hzc-chair: #3B6B7A; --hzc-cushion: #E3A857;
 
-  /* The Community Showground (§165): a mown field past the Campgrounds on show day. The ground is tent
+  /* The Community Showground (§164): a mown field past the Campgrounds on show day. The ground is tent
      canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each of the seven stands has an
      ink of its own, the colour of its marquee's roof, its posters and its awning: fir for Horizons Cafe,
      rose pink for Autistic Realms Retreat (Helen's own pick), moss for Grove Gathering, flag red for Stimpunks Offerings, sea for
@@ -36013,6 +36013,15 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-waylist li { margin-bottom: 12px; font-size: 21px; }
 .csg-way__says { display: block; font-size: 17px; color: var(--csg-ink-2); }
 .csg-dialbox { margin: 30px 0; }
+/* Walked into on Cel Street and Paper Street (cel-in- and walk-community-showground.js): every stand is lifted off
+   the page into its marquee's doorway. A lifted stand wears the page's body class on a div, so the body's ink and
+   face are said again here, and a long one scrolls in a frame of its own. */
+.csg-walk { --ps-frame: var(--csg-pole); --ps-back: var(--csg-sky); --ps-backcloth: none; }
+.csg-walk-page { --ps-takes: auto; overflow: hidden; background: var(--csg-canvas); border-radius: 6px; box-shadow: 0 0 0 12px var(--csg-pole); }
+.csg-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--csg-canvas); }
+.csg-walk-board, .csg-cel-lift { background: var(--csg-canvas); color: var(--csg-ink); font-family: 'Andika', sans-serif; font-size: 19px; line-height: 1.6; border-radius: 6px; }
+.csg-walk-board { --ps-takes: auto; max-height: 900px; overflow-y: auto; box-shadow: 0 0 0 12px var(--csg-pole); }
+.csg-walk-board .csg-stand, .csg-cel-lift .csg-stand { margin: 0; }
 @media (max-width: 620px) { .csg-card { padding: 20px 16px; } .csg-awning { padding: 18px 16px 26px; } .csg-stand__in { padding: 18px 16px 22px; } .csg-board { padding: 16px 14px 12px; } .csg-table__top { padding: 14px; } .csg-pitches { grid-template-columns: 1fr; } }
 
 /* §165 ── Small screens───────────────────────────────────────────────────────

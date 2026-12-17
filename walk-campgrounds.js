@@ -120,6 +120,12 @@
       decor.push(track);
       stops.push(kit.stop({ name: 'at the track post by the treeline, where the one way through the wood begins', spot: kit.front(track), link: track.link }, track));
 
+      // The gate to the Community Showground, at the side of the field.
+      var showground = kit.door('community-showground.html', { art: post(PW, PH, false), no: 'THE GATE', name: 'The Community Showground', label: 'camp-walk-sign', cls: 'camp-walk-post',
+                                                               x: 1500, z: 1200, w: PW, h: PH, turn: kit.RIGHT / 3 });
+      decor.push(showground);
+      stops.push(kit.stop({ name: 'at the post by the field gate at the side, standing open onto the Community Showground', spot: kit.front(showground), link: showground.link }, showground));
+
       return {
         cls: 'camp-walk',
         eye: eye,

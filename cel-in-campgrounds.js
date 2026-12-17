@@ -316,6 +316,19 @@
                    room: 'the track through the wood, out to the stile onto Nature’s Contribution',
                    page: 'natures-contribution.html', x: TRACK + 0.4, z: -38.4, yaw: 0.05, pitch: 0.12 });
 
+      // THE GATE TO THE COMMUNITY SHOWGROUND, at the side of the field (Helen's
+      // ask, 2026-12-17): a five-bar gate in the field's own bark, standing
+      // open, and a sign on a post beside it. The showground is behind it.
+      var sg = at(19, 0, -7, -Math.PI / 2);
+      [-1.6, 1.6].forEach(function (dz) { box(0.22, 1.5, 0.22, M(sg, at(dz, 0.75, 0)), '--bark'); });
+      for (k = 0; k < 5; k++) box(1.6, 0.09, 0.06, M(sg, at(-0.2, 0.22 + k * 0.26, -0.55, 0.9)), '--bark', false);
+      box(0.22, 2.3, 0.22, M(sg, at(2.6, 1.15, -0.06)), '--bark');
+      box(1.84, 1.0, 0.12, M(sg, at(2.6, 2.0, 0)), '--bark');
+      kit.sheet(sign({ no: 'THE GATE', name: 'The Community Showground' }), 1.7, 0.9, M(sg, at(2.6, 2.0, 0.065)));
+      stops.push({ name: 'The Community Showground', where: 'at the field gate at the side, standing open',
+                   room: 'the Community Showground, a mown field with a marquee for every stand',
+                   page: 'community-showground.html', x: 15.6, z: -7, yaw: -Math.PI / 2, pitch: 0.1 });
+
       // THE TRAILHEAD BOARD by the gap, with the field's own page on it,
       // under a little roof of bark.
       var bw = 3.2, bh = bw * 800 / 1180, by = 0.7 + bh / 2, bz = -6.5, bx = 5.2;
