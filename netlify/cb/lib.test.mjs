@@ -10221,11 +10221,13 @@ function fakeMeta(o = {}) {
   };
   return { f, sent, containers };
 }
-async function connectBoth(s, net) {
+async function connectBoth(s, net, now = T0) {
+  // A test that posts at Date.now() connects at Date.now() too: a Threads token lasts sixty
+  // days, so connecting at T0 made it fail once T0 was sixty days old (2026-12-17).
   for (const network of ['threads', 'facebook']) {
-    const go = new URL((await metaConnect(TRYAN, network, 'https://stimpunks.world', s, T0)).go);
+    const go = new URL((await metaConnect(TRYAN, network, 'https://stimpunks.world', s, now)).go);
     const params = new URLSearchParams({ state: go.searchParams.get('state'), code: 'the-code' });
-    assert.equal((await metaCallback(network, params, 'https://stimpunks.world', s, T0 + 1000, net.f)).connected, true, network + ' did not connect');
+    assert.equal((await metaCallback(network, params, 'https://stimpunks.world', s, now + 1000, net.f)).connected, true, network + ' did not connect');
   }
 }
 
@@ -10255,7 +10257,7 @@ test('meta: connecting keeps only our own Threads account and our own Page, seal
 test('meta: a connected Threads and Page are posted to by the office, and Threads never twice', () => withOfficeKey(OFFICE_TEST_KEY, () => withMetaKeys(async () => {
   const s = memoryStore({ etagOnRead: true });
   const net = fakeMeta({ publishLost: true });
-  await connectBoth(s, net);
+  await connectBoth(s, net, Date.now());
   const r = await socialPost(TRYAN, { text: 'Hello https://stimpunks.world/social', to: ['threads', 'facebook', 'linkedin'] }, s, Date.now(), net.f, pageGet);
   assert.equal(r.post.to.facebook.state, 'posted');
   assert.equal(r.post.to.facebook.url, 'https://www.facebook.com/222_999');

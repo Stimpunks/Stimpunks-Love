@@ -1558,7 +1558,7 @@
         {
           "kind": "one to one",
           "name": "Political Therapy",
-          "says": "Therapy that takes in the wider world a person lives in. Melanie says it is free of generative AI.",
+          "says": "Therapy that takes in the wider world a person lives in. Melanie does not opt into generative AI use, except for client accessibility.",
           "href": "https://melaniegrubentherapy.com/"
         },
         {
@@ -1596,7 +1596,7 @@
               "source": "https://melaniegrubentherapy.com/lgbtqia-therapy-faq/"
             },
             {
-              "says": "Melanie does not use generative AI in Melanie’s practice.",
+              "says": "Melanie does not opt into generative AI use, except for client accessibility.",
               "source": "https://melaniegrubentherapy.com/"
             }
           ],
@@ -1971,6 +1971,12 @@
       "intro": "A marquee full of baskets of everyday things to touch, smell and hear, and a table of sensory stories. The Sensory Projects, founded by Dr Joanna Grace, shares ways to turn everyday materials into sensory tools for engagement and inclusion.",
       "posters": [
         {
+          "kind": "in person, and then online",
+          "name": "Training with Joanna",
+          "says": "Training days, workshops and talks, in person and then online: research-informed content delivered with humour and humility.",
+          "href": "https://www.thesensoryprojects.co.uk/conferences-training"
+        },
+        {
           "kind": "at your own pace",
           "name": "Online College",
           "says": "Pre-recorded courses and workshops to study at your own pace.",
@@ -1997,7 +2003,7 @@
         {
           "kind": "a project",
           "name": "The Sensory Story Project",
-          "says": "Five sensory stories made to be put together at home.",
+          "says": "It started as five sensory stories, made to be put together at home, and has grown to around 33.",
           "href": "https://www.thesensoryprojects.co.uk/projects"
         }
       ],
@@ -2038,6 +2044,11 @@
               "name": "Online College",
               "says": "courses and workshops",
               "href": "https://www.thesensoryprojects.co.uk/online-college"
+            },
+            {
+              "name": "Conferences & Training",
+              "says": "in person and online",
+              "href": "https://www.thesensoryprojects.co.uk/conferences-training"
             },
             {
               "name": "Books",
@@ -2171,6 +2182,188 @@
         }
       ],
       "seen": "Viv Dawes has not seen this stand yet. It is Viv’s to keep, change or send back. Training, support and books are on Viv’s own site, where the prices are; nothing on this field is a session or for sale."
+    },
+    {
+      "id": "randimals",
+      "ink": "randimals",
+      "name": "Randimals",
+      "whose": "Randimals’ own",
+      "site": "https://randimals.com/",
+      "site_name": "Randimals",
+      "hosts": [
+        "randimals.com"
+      ],
+      "short": "Randimals: mash-up animals as plush toys, figurines and books, about celebrating difference.",
+      "intro": "A marquee with a shelf of soft mash-up animals at the front, each one two animals at once. Randimals are friends of Stimpunks, and the Porkypine is a name Randimals and Stimpunks made together.",
+      "posters": [
+        {
+          "kind": "a story",
+          "name": "About the Randimals",
+          "says": "A story of self-discovery, friendship and adventure, about celebrating difference.",
+          "href": "https://randimals.com/about-the-randimals/"
+        },
+        {
+          "kind": "soft toys",
+          "name": "Plush Randimals",
+          "says": "Soft mash-up animals, among them Hork, Girtle, Huck, Porkypine and Zangaroo.",
+          "href": "https://randimals.com/shop-list/"
+        },
+        {
+          "kind": "to stand on a shelf",
+          "name": "Figurines and Minis",
+          "says": "Hard figurines of the Randimals, and floppy Mini versions.",
+          "href": "https://randimals.com/shop-list/"
+        },
+        {
+          "kind": "books",
+          "name": "Children’s books",
+          "says": "I’m All Randimal and the Randimals Book, two children’s books.",
+          "href": "https://randimals.com/shop-list/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Randimals make",
+          "read_on": "Randimals",
+          "lines": [
+            {
+              "says": "Randimals say their story began with Oliver, a Basset Labrador mix.",
+              "source": "https://randimals.com/about-the-randimals/"
+            },
+            {
+              "says": "Randimals say the heart of their story is celebrating difference.",
+              "source": "https://randimals.com/about-the-randimals/"
+            },
+            {
+              "says": "They make plush toys, hard figurines and floppy Mini versions of their mash-up animals.",
+              "source": "https://randimals.com/shop-list/"
+            },
+            {
+              "says": "Randimals have shops for the United States, the United Kingdom and Germany.",
+              "source": "https://randimals.com/shop-list/"
+            }
+          ],
+          "go": {
+            "href": "https://randimals.com/",
+            "label": "Go to Randimals"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The shelf",
+          "says": "Ways into Randimals, by the names Randimals give them.",
+          "leaflets": [
+            {
+              "name": "About the Randimals",
+              "says": "their story",
+              "href": "https://randimals.com/about-the-randimals/"
+            },
+            {
+              "name": "Shop List",
+              "says": "the whole range",
+              "href": "https://randimals.com/shop-list/"
+            }
+          ]
+        }
+      ],
+      "seen": "Randimals have not seen this stand yet. It is Randimals’ to keep, change or send back. The toys and books are on Randimals’ own site, where the prices are; nothing on this field is for sale."
+    },
+    {
+      "id": "spectrum-space",
+      "ink": "spectrum",
+      "name": "Spectrum Space",
+      "whose": "Clare Truman’s own",
+      "site": "https://www.spectrumspace.co.uk/",
+      "site_name": "Spectrum Space",
+      "hosts": [
+        "www.spectrumspace.co.uk"
+      ],
+      "short": "Spectrum Space: distance learning boxes for PDA learners, and Clare Truman’s book for teachers.",
+      "intro": "A marquee with a stack of learning boxes at the front, every one with its lid off, and a book standing open beside them. Spectrum Space, run by Clare Truman, supports autistic children and young people with a Pathological Demand Avoidance profile, through education, training and consultancy.",
+      "posters": [
+        {
+          "kind": "available nationwide",
+          "name": "Distance learning boxes",
+          "says": "A bespoke box for learners aged 5 to 25, most often one a week in term time, and everything in it is optional.",
+          "href": "https://www.spectrumspace.co.uk/"
+        },
+        {
+          "kind": "a book",
+          "name": "The Teacher’s Introduction to Pathological Demand Avoidance",
+          "says": "Clare’s book of essential strategies for the classroom, published by Jessica Kingsley Publishers in 2021.",
+          "href": "https://www.spectrumspace.co.uk/book"
+        },
+        {
+          "kind": "coming soon",
+          "name": "Training",
+          "says": "Self-paced online training for individuals and organisations, coming soon.",
+          "href": "https://www.spectrumspace.co.uk/training"
+        },
+        {
+          "kind": "who runs it",
+          "name": "Clare",
+          "says": "An education consultant, author, PhD student and big sister to an autistic young man.",
+          "href": "https://www.spectrumspace.co.uk/clare"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Spectrum Space is",
+          "read_on": "Spectrum Space",
+          "lines": [
+            {
+              "says": "Spectrum Space supports autistic children and young people with a Pathological Demand Avoidance profile.",
+              "source": "https://www.spectrumspace.co.uk/"
+            },
+            {
+              "says": "Its learning boxes are designed with PDA learners in mind, and it promises its students that everything in a box is optional.",
+              "source": "https://www.spectrumspace.co.uk/"
+            },
+            {
+              "says": "Progress is tracked against Functional Skills criteria for English, Mathematics and Digital Literacy.",
+              "source": "https://www.spectrumspace.co.uk/"
+            },
+            {
+              "says": "Clare is completing a PhD at UCL London on the educational experiences of PDA children and young people.",
+              "source": "https://www.spectrumspace.co.uk/clare"
+            }
+          ],
+          "go": {
+            "href": "https://www.spectrumspace.co.uk/",
+            "label": "Go to Spectrum Space"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The box table",
+          "says": "Pages to take away, by the names Spectrum Space gives them.",
+          "leaflets": [
+            {
+              "name": "Clare",
+              "says": "who Clare is",
+              "href": "https://www.spectrumspace.co.uk/clare"
+            },
+            {
+              "name": "Book",
+              "says": "Clare’s book",
+              "href": "https://www.spectrumspace.co.uk/book"
+            },
+            {
+              "name": "Training",
+              "says": "coming soon",
+              "href": "https://www.spectrumspace.co.uk/training"
+            },
+            {
+              "name": "Contact",
+              "says": "how to reach Clare",
+              "href": "https://www.spectrumspace.co.uk/contact"
+            }
+          ]
+        }
+      ],
+      "seen": "Clare Truman has not seen this stand yet. It is Clare’s to keep, change or send back. The boxes, training and book are on Clare’s own site; nothing on this field is for sale."
     }
   ],
   "pretend": [

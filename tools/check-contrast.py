@@ -1253,7 +1253,7 @@ CSG_GRASS = "#25592F"
 CSG_POLE = "#5F4023"
 CSG_GOLD = "#F4D06A"
 CSG_SHADE = "#E4D8B8"
-CSG_STANDS = {"fir": "#1F5C46", "rose": "#BE4478", "moss": "#3D5A1E", "flag": "#9E1F36", "sea": "#1D4F7A", "tea": "#7A4110", "heather": "#4A3F8C", "dawn": "#B4472E", "jade": "#16775F", "chameleon": "#5E6E12", "bex": "#4A5866", "melanie": "#8E2A6E", "laura": "#1D6B92", "aurora": "#6E3FAE", "tigger": "#9A5700", "sensory": "#0E6F7A", "viv": "#7B3592"}
+CSG_STANDS = {"fir": "#1F5C46", "rose": "#BE4478", "moss": "#3D5A1E", "flag": "#9E1F36", "sea": "#1D4F7A", "tea": "#7A4110", "heather": "#4A3F8C", "dawn": "#B4472E", "jade": "#16775F", "chameleon": "#5E6E12", "bex": "#4A5866", "melanie": "#8E2A6E", "laura": "#1D6B92", "aurora": "#6E3FAE", "tigger": "#9A5700", "sensory": "#0E6F7A", "viv": "#7B3592", "randimals": "#2A4FB8", "spectrum": "#A23E8C"}
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
     # colour and its name is set on it in the ink picked for that fill, light
@@ -1830,7 +1830,7 @@ PAIRS = [
     pair for ink, hexv in CSG_STANDS.items() for pair in (
         (CSG_PAPER, hexv, False, f"community showground: a stand's name on its awning and a poster's words, printed in {ink}"),
         # Helen's rose pink (her ask, 2026-12-17) and six of the stands that came after it: gold measures under 4.5 on them, so their small print is the paper.
-        (CSG_PAPER if ink in ("rose", "dawn", "jade", "chameleon", "laura", "tigger", "sensory") else CSG_GOLD, hexv, False, f"community showground: whose a stand is on its awning and the kind of thing a poster is for, on {ink}"),
+        (CSG_PAPER if ink in ("rose", "dawn", "jade", "chameleon", "laura", "tigger", "sensory", "spectrum") else CSG_GOLD, hexv, False, f"community showground: whose a stand is on its awning and the kind of thing a poster is for, on {ink}"),
     )
 ] + [
     (HZC_INK,     HZC_SNOW,  False, "horizons cafe: body text on the snow, a table's words and the sign-off"),
