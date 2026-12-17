@@ -3300,11 +3300,11 @@
   /* The Community Showground (§165): a mown field past the Campgrounds on show day. The ground is tent
      canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each of the seven stands has an
      ink of its own, the colour of its marquee's roof, its posters and its awning: fir for Horizons Cafe,
-     plum for Autistic Realms Retreat, moss for Grove Gathering, flag red for Stimpunks Offerings, sea for
+     rose pink for Autistic Realms Retreat (Helen's own pick), moss for Grove Gathering, flag red for Stimpunks Offerings, sea for
      Aut Collab Cafe, tea for Thriving Autistic Tea House and heather for AMASE Atrium. --csg-gold is the small print on an ink. */
   --csg-canvas: #F6EFDC; --csg-paper: #FFFCF1; --csg-ink: #24211C; --csg-ink-2: #575043;
   --csg-grass: #25592F; --csg-pole: #5F4023; --csg-gold: #F4D06A;
-  --csg-fir: #1F5C46; --csg-plum: #6A2C62; --csg-moss: #3D5A1E; --csg-flag: #9E1F36; --csg-sea: #1D4F7A; --csg-tea: #7A4110; --csg-heather: #4A3F8C;
+  --csg-fir: #1F5C46; --csg-rose: #BE4478; --csg-moss: #3D5A1E; --csg-flag: #9E1F36; --csg-sea: #1D4F7A; --csg-tea: #7A4110; --csg-heather: #4A3F8C;
   --csg-line: #CDBF9C; --csg-turf: #7FB05C; --csg-mown: #93BF6C; --csg-sky: #C6E3EE; --csg-hedge: #4E7F45;
   --csg-rope: #B59A63; --csg-shade: #E4D8B8;
 
@@ -35939,7 +35939,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-art__inside { fill: var(--csg-shade); }
 .csg-art__stripe { fill: var(--csg-paper); }
 .csg-art__roof--fir, .csg-art__flag--fir { fill: var(--csg-fir); }
-.csg-art__roof--plum, .csg-art__flag--plum { fill: var(--csg-plum); }
+.csg-art__roof--rose, .csg-art__flag--rose { fill: var(--csg-rose); }
 .csg-art__roof--moss, .csg-art__flag--moss { fill: var(--csg-moss); }
 .csg-art__roof--flag, .csg-art__flag--flag { fill: var(--csg-flag); }
 .csg-art__roof--sea, .csg-art__flag--sea { fill: var(--csg-sea); }
@@ -35958,7 +35958,10 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-pitch__says { display: block; margin-top: 4px; font-family: 'Andika', sans-serif; font-size: 16.5px; line-height: 1.4; color: var(--csg-ink-2); }
 /* A stand's ink, said once and used by its awning, its posters, its board's edge and its peg. */
 .csg-stand--fir, .csg-pitch--fir { --csg-stand: var(--csg-fir); }
-.csg-stand--plum, .csg-pitch--plum { --csg-stand: var(--csg-plum); }
+.csg-stand--rose, .csg-pitch--rose { --csg-stand: var(--csg-rose); }
+/* Helen's rose pink for her own stand (her ask, 2026-12-17). The gold small print measures 3.28 on it, so on this
+   stand alone the small print is the paper, 4.77. */
+.csg-stand--rose { --csg-small: var(--csg-paper); }
 .csg-stand--moss, .csg-pitch--moss { --csg-stand: var(--csg-moss); }
 .csg-stand--flag, .csg-pitch--flag { --csg-stand: var(--csg-flag); }
 .csg-stand--sea, .csg-pitch--sea { --csg-stand: var(--csg-sea); }
@@ -35969,7 +35972,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-awning { position: relative; padding: 22px 30px 30px; background: var(--csg-stand); color: var(--csg-paper); }
 .csg-awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: radial-gradient(circle at 20px 16px, var(--csg-paper) 15px, var(--csg-stand) 16px) 0 0 / 40px 14px repeat-x; }
 .csg-page .csg-awning__name { margin: 0; font-size: clamp(32px, 5.6vw, 54px); line-height: 1.05; color: var(--csg-paper); }
-.csg-awning__whose { margin: 6px 0 0; font-size: 17.5px; letter-spacing: .03em; color: var(--csg-gold); }
+.csg-awning__whose { margin: 6px 0 0; font-size: 17.5px; letter-spacing: .03em; color: var(--csg-small, var(--csg-gold)); }
 .csg-stand__in { padding: 22px 30px 28px; }
 .csg-stand__intro { max-width: 68ch; margin: 0 0 8px; }
 .csg-stand__part { margin: 26px 0 0; font-size: 25px; color: var(--csg-pole); }
@@ -35983,8 +35986,8 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-poster::before { left: 10px; }
 .csg-poster::after { right: 10px; }
 .room-community-showground .csg-poster__go { display: flex; flex-direction: column; gap: 8px; min-height: 232px; padding: 32px 18px 20px; color: var(--csg-paper); text-decoration: none; }
-.room-community-showground .csg-poster__go:focus-visible { outline-color: var(--csg-gold); outline-offset: -6px; }
-.csg-poster__kind { font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--csg-gold); }
+.room-community-showground .csg-poster__go:focus-visible { outline-color: var(--csg-small, var(--csg-gold)); outline-offset: -6px; }
+.csg-poster__kind { font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--csg-small, var(--csg-gold)); }
 .csg-poster__name { font-family: 'Patua One', Georgia, serif; font-size: 25px; line-height: 1.14; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .csg-poster__says { font-size: 16.5px; line-height: 1.45; }
 /* The board: a notice sheet pinned to the tent wall, edged in the stand's ink. */

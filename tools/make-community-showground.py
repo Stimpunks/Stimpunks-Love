@@ -52,7 +52,7 @@ DATA = json.loads((ROOT / "data" / "community-showground.json").read_text())
 PAGE = ROOT / "community-showground.html"
 CSS = (ROOT / "love.css").read_text()
 
-INKS = ("fir", "plum", "moss", "flag", "sea", "tea", "heather")
+INKS = ("fir", "rose", "moss", "flag", "sea", "tea", "heather")
 PRICE = re.compile(r"[£$€]\s*\d|\b\d+(\.\d\d)?\s*(pounds|dollars|euros|a month|a year)\b", re.I)
 BODY = re.compile(r"\b(heals?|healing|cures?|remed(y|ies)|good for (you|your)|boosts?|immune|detox\w*)\b", re.I)
 JUDGE = re.compile(r"\b(rosettes?|best in show|winners?|first prize|runner-up|order of merit)\b", re.I)
@@ -131,7 +131,7 @@ def art():
     its own stand's ink, bunting strung between the poles, and a fingerpost.
     No word in it, and nobody."""
     W, H = 1200, 400
-    o = [f'<svg class="csg-art" viewBox="0 0 {W} {H}" role="img" aria-label="A drawing of a mown field on a bright day: seven marquees in a row, each with a striped roof in a colour of its own (dark green, plum, moss green, red, blue, brown and heather purple), a small flag on its pole and a table of leaflets inside its open front; bunting strung from pole to pole above them; a hedge along the far side; and a wooden fingerpost by the gate at the left. Nobody is in it.">',
+    o = [f'<svg class="csg-art" viewBox="0 0 {W} {H}" role="img" aria-label="A drawing of a mown field on a bright day: seven marquees in a row, each with a striped roof in a colour of its own (dark green, rose pink, moss green, red, blue, brown and heather purple), a small flag on its pole and a table of leaflets inside its open front; bunting strung from pole to pole above them; a hedge along the far side; and a wooden fingerpost by the gate at the left. Nobody is in it.">',
          f'<rect class="csg-art__sky" width="{W}" height="320"/>',
          f'<path class="csg-art__hedge" d="M0 236 Q60 214 120 232 T240 228 T360 234 T480 226 T600 232 T720 226 T840 234 T960 228 T1080 232 T1200 226 V330 H0 Z"/>',
          f'<rect class="csg-art__grass" y="300" width="{W}" height="100"/>']
