@@ -34241,6 +34241,19 @@ html[data-intensity="gentle"] .lgh-pin { transform: none; }
 .lbw-list li { margin: 0 0 8px; }
 .lbw-list li::marker { color: var(--lbw-ink); }
 .lbw-part .neighbours { margin: 14px 0 0; }
+/* Luis's Burrow on the 3D streets (Helen's ask, 2026-12-17): its page in a frame
+   of roots on Paper Street, its parts lifted onto the walls on both streets
+   scrolling in a box of their own, and the board by the mouth to the showground. */
+.lbw-walk { --ps-frame: var(--lbw-root); --ps-back: var(--lbw-wall); --ps-backcloth: none; }
+.lbw-walk-frame { --ps-takes: auto; overflow: hidden; background: var(--lbw-wall); box-shadow: 0 0 0 14px var(--lbw-root), 0 0 0 18px var(--lbw-dim); }
+.lbw-walk-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--lbw-wall); }
+.lbw-walk-board, .lbw-cel-lift { background: var(--lbw-wall); border-radius: 18px; }
+.lbw-walk-board { max-height: 900px; overflow-y: auto; }
+.lbw-walk-board .lbw-part, .lbw-cel-lift .lbw-part, .lbw-walk-board .lbw-tv, .lbw-cel-lift .lbw-tv { margin: 0; }
+.lbw-walk-way { --ps-way: var(--lbw-ink); height: 140px; justify-content: center; padding: 10px 24px; font-size: 28px; line-height: 1.1; }
+.lbw-walk-way .ps-way__no { color: var(--lbw-ink-2); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.lbw-walk-post .ps-way { top: 22px; background: var(--lbw-moss); }
+.lbw-walk-post .ps-walkin { top: 196px; }
 
 /* THE TELLY. It stands on the dim, framed in the moss-green case of the one
    in the drawing, and has nothing of its own on it: it ships hidden and only
