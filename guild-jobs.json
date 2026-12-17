@@ -227,6 +227,11 @@
    "room": "Horizons Cafe"
   },
   {
+   "id": "csg-pennant",
+   "title": "One flag short",
+   "room": "The Community Showground"
+  },
+  {
    "id": "cla-cloud",
    "title": "A small cloud that came indoors",
    "room": "Cloud Atlas"

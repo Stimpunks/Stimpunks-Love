@@ -1110,6 +1110,23 @@
    "learned": "Horizons Cafe is an annexe off David Gray-Hammond's cabin, asked for by Helen Edgar: posters, display boards and tables for everything on NeuroHub Horizons, with real photographs of the Dolomites in the windows, and nothing for sale in the room itself."
   },
   {
+   "id": "csg-pennant",
+   "page": "community-showground.html",
+   "room": "The Community Showground",
+   "title": "One flag short",
+   "posted": "The bunting on the new showground past the Campgrounds is one pennant short. It came off its string and landed somewhere on the field. Go and find it, and read what is written on it.",
+   "rank": 3,
+   "takes": "five minutes, or as long as you like at a stand",
+   "target": "a red pennant off the bunting, lying in the grass",
+   "code": "MARQUEE",
+   "hints": [
+    "It is not on the street. Go out past the treeline to the Campgrounds and read the board that says what the field is.",
+    "The last line on that board is about a gate in the far hedge.",
+    "At the very bottom of the Community Showground, after the last stand and the ways out."
+   ],
+   "learned": "The Community Showground is a field past the Campgrounds, asked for by Helen Edgar, with a marquee for each place she makes, works for or stands alongside: Horizons Cafe, Autistic Realms Retreat, Grove Gathering, Stimpunks Offerings, Aut Collab Cafe, Thriving Autistic Tea House and AMASE Atrium. Nothing is sold on it and nothing is judged."
+  },
+  {
    "id": "cla-cloud",
    "page": "cloud-atlas.html",
    "room": "Cloud Atlas",

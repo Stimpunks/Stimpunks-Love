@@ -1244,6 +1244,16 @@ HZC_PINE = "#1C5A43"
 HZC_BOARD = "#2C4A3E"
 HZC_CREMA = "#F3C969"
 HZC_COFFEE = "#5A3825"
+# The Community Showground (§164), a mown field past the Campgrounds on show day.
+CSG_CANVAS = "#F6EFDC"
+CSG_PAPER = "#FFFCF1"
+CSG_INK = "#24211C"
+CSG_INK2 = "#575043"
+CSG_GRASS = "#25592F"
+CSG_POLE = "#5F4023"
+CSG_GOLD = "#F4D06A"
+CSG_SHADE = "#E4D8B8"
+CSG_STANDS = {"fir": "#1F5C46", "plum": "#6A2C62", "moss": "#3D5A1E", "flag": "#9E1F36", "sea": "#1D4F7A", "tea": "#7A4110", "heather": "#4A3F8C"}
 PAIRS = [
     # TASKS' TAG COLOURS (2026-10-20): a timeline bar is filled with its tag's
     # colour and its name is set on it in the ink picked for that fill, light
@@ -1806,6 +1816,22 @@ PAIRS = [
     (LHD_SNOW,    LHD_NIGHT2, False, "the left hand of darkness: paragraphs and headings on a card in the dark half"),
     (LHD_FROST,   LHD_NIGHT2, False, "the left hand of darkness: who a film is from, and fine print on a card in the dark half"),
     (LHD_STOVE,   LHD_NIGHT2, False, "the left hand of darkness: a link on a card in the dark half"),
+    (CSG_INK,     CSG_CANVAS, False, "community showground: body text on the canvas, a board's lines and a pitch's name"),
+    (CSG_INK2,    CSG_CANVAS, False, "community showground: the eyebrow, the note at the top and a pitch's second line"),
+    (CSG_GRASS,   CSG_CANVAS, False, "community showground: links on the canvas, a board's among them, and the focus ring"),
+    (CSG_POLE,    CSG_CANVAS, False, "community showground: the field's name on the canvas, a board's name, and the pennant on the guild's board"),
+    (CSG_INK,     CSG_PAPER, False, "community showground: paragraphs on a card, in a stand and on a leaflet"),
+    (CSG_INK2,    CSG_PAPER, False, "community showground: a leaflet's second line, a way out's second line and who has seen a stand"),
+    (CSG_GRASS,   CSG_PAPER, False, "community showground: a link on a card, in a stand and on a leaflet"),
+    (CSG_POLE,    CSG_PAPER, False, "community showground: headings on a card and the name of a part of a stand"),
+    (CSG_CANVAS,  CSG_POLE,  False, "community showground: a table's name on its front rail"),
+    (CSG_INK,     CSG_SHADE, False, "community showground: what a table says of itself, on the table's top"),
+] + [
+    pair for ink, hexv in CSG_STANDS.items() for pair in (
+        (CSG_PAPER, hexv, False, f"community showground: a stand's name on its awning and a poster's words, printed in {ink}"),
+        (CSG_GOLD,  hexv, False, f"community showground: whose a stand is on its awning and the kind of thing a poster is for, on {ink}"),
+    )
+] + [
     (HZC_INK,     HZC_SNOW,  False, "horizons cafe: body text on the snow, a table's words and the sign-off"),
     (HZC_INK2,    HZC_SNOW,  False, "horizons cafe: the eyebrow, the note at the top, and a picture's credit on a table"),
     (HZC_PINE,    HZC_SNOW,  False, "horizons cafe: links on the snow, the sign-off's and the job marker's among them, and the focus ring"),
@@ -4817,6 +4843,12 @@ VIA_COMPOSITE = {
 }
 
 ORNAMENT = {
+    "#cdbf9c": "community showground: --csg-line, the edge of every card, stand, board, table and leaflet and the dashes over who has seen a stand, 1.59 on --csg-canvas. It carries no word; nothing on the field is told apart by this line alone.",
+    "#7fb05c": "community showground: --csg-turf, the grass in the drawing. It carries no word.",
+    "#93bf6c": "community showground: --csg-mown, the paler stripes the mower left in the drawing. It carries no word.",
+    "#c6e3ee": "community showground: --csg-sky, the sky in the drawing. It carries no word.",
+    "#4e7f45": "community showground: --csg-hedge, the far hedge in the drawing. It carries no word.",
+    "#b59a63": "community showground: --csg-rope, the guy ropes and the bunting's string in the drawing and the front edge of a table, 2.36 on --csg-canvas. It carries no word.",
     "#c8a274": "horizons cafe: --hzc-wood, the timber frame round every photograph and display board, the front edge of a table and the floor in the drawing, 2.17 on --hzc-snow and 2.33 on --hzc-paper. It carries no word.",
     "#b4583a": "horizons cafe: --hzc-terra, the terracotta pots and one armchair in the drawing, 4.39 on --hzc-snow. It carries no word.",
     "#3f8a5b": "horizons cafe: --hzc-leaf, every leaf in the drawing, 3.86 on --hzc-snow. It carries no word.",

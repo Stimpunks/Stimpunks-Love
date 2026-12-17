@@ -2570,6 +2570,7 @@
         "--stw-ink"
       ]
     },
+    "community-showground.html": {"kind": "julia", "c": [-0.194, 0.6557], "orbit": 0.012, "bands": 0.06, "ground": "--csg-canvas", "inks": ["--csg-fir", "--csg-plum", "--csg-moss", "--csg-flag", "--csg-sea", "--csg-tea"]},
     "horizons-cafe.html": {"kind": "julia", "c": [-0.512, 0.521], "orbit": 0.012, "bands": 0.06, "ground": "--hzc-snow", "inks": ["--hzc-pine", "--hzc-leaf", "--hzc-rock", "--hzc-coffee", "--hzc-terra"]},
     "cloud-atlas.html": {
       "kind": "julia",

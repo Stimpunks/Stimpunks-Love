@@ -2128,6 +2128,11 @@ body {{ display: flex; flex-direction: column; min-height: 0; position: relative
 .og--stw .stw-eyebrow {{ margin: 0; font-size: 17px; }}
 .og--stw h1 {{ font-size: 84px; margin: 0 !important; }}
 .og--stw .og-lede {{ font-size: 23px; line-height: 1.4; }}
+.og--csg {{ width: 100%; max-width: none; margin: 0; padding: 30px 60px; display: flex; flex-direction: column; gap: 12px; }}
+.og--csg .csg-art {{ width: 100%; height: 318px; }}
+.og--csg .csg-eyebrow {{ margin: 0; font-size: 17px; }}
+.og--csg h1 {{ font-size: 76px; margin: 0 !important; }}
+.og--csg .og-lede {{ font-size: 21px; line-height: 1.35; margin: 0; }}
 .og--hzc {{ width: 100%; max-width: none; margin: 0; padding: 30px 60px; display: flex; flex-direction: column; gap: 12px; }}
 .og--hzc .hzc-art {{ width: 100%; height: 330px; }}
 .og--hzc .hzc-eyebrow {{ margin: 0; font-size: 17px; }}
@@ -3369,6 +3374,23 @@ def card_stw(p):
         f"hundreds of small stars, a few of them gold, and thin lines joining some into shapes. Beside "
         f"it, small pale words reading off the faery yurt, up through the crown, then "
         f"\u201c{p['h1text']}\u201d in large thin pale lettering. Under that: {p['desc_plain']}",
+    )
+
+
+def card_csg(p):
+    return (
+        "",
+        '<div class="csg-page og og--csg" data-fit="card">'
+        + p["csgart"].replace('viewBox="0 0 1200 400"', 'viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice"') +
+        f'<p class="csg-eyebrow">a field past the campgrounds &middot; show day, every day</p>'
+        f'{p["h1"]}'
+        f'<p class="og-lede">{p["desc"]}</p>'
+        f'</div>',
+        f"A card the colour of tent canvas, with a drawing across the top: a mown field with seven marquees in a "
+        f"row, each with a striped roof in a colour of its own, a small flag on its pole and a table of leaflets "
+        f"inside, with bunting strung between the poles and a fingerpost by the gate. Under it, small words "
+        f"reading a field past the campgrounds, show day, every day, then \u201c{p['h1text']}\u201d in large "
+        f"brown lettering. Under that: {p['desc_plain']}",
     )
 
 
@@ -7089,6 +7111,7 @@ CARDS = {
     "room-space-time": card_spt,
     "room-cloud-atlas": card_cla,
     "room-horizons-cafe": card_hzc,
+    "room-community-showground": card_csg,
     "room-left-hand": card_lhd,
     "room-midsummer": card_mnd,
     "room-avalon": card_avl,
@@ -7209,6 +7232,7 @@ def main():
         ("sptart", "space-time.html", r'(<svg class="spt-art".*?</svg>)'),
         ("claart", "cloud-atlas.html", r'(<svg class="cla-art".*?</svg>)'),
         ("hzcart", "horizons-cafe.html", r'(<svg class="hzc-art".*?</svg>)'),
+        ("csgart", "community-showground.html", r'(<svg class="csg-art".*?</svg>)'),
         ("lhdart", "the-left-hand-of-darkness.html", r'(<svg class="lhd-art".*?</svg>)'),
         ("mndstage", "a-midsummer-nights-dream.html", r'(<div class="mnd-stage".*?</svg>\s*</div>)'),
         ("avlstage", "avalon.html", r'(<div class="avl-stage".*?</svg>\s*</div>)'),

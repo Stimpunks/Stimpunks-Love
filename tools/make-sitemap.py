@@ -136,6 +136,9 @@ ORDER = ["index.html",
          "the-mountain-cabin.html",
          # An annexe off the cabin: Horizons Cafe, asked for by Helen for David.
          "horizons-cafe.html",
+         # Through the gate in the far hedge: the Community Showground, a
+         # field of stands, asked for by Helen.
+         "community-showground.html",
          # Past the campgrounds and through its wood, the land the street
          # lives on: Nature's Contribution, then its places as they open, in
          # the order its fingerpost's arms run.

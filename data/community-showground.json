@@ -1,0 +1,1136 @@
+{
+  "_what": "The Community Showground, a field past the Campgrounds with a stand for each of the places Helen Edgar makes, works for or stands alongside. Helen Edgar's asks, 2026-12-17: 'Create a community showground in stimpunks world', then 'add david's Horizons cafe and then also create in a similar style: Autistic Realms Retreat https://autisticrealms.com Grove Gathering https://gr0ve.org/ Stimpunks Offerings https://stimpunks.org', then 'also add https://autcollab.org Aut collab cafe and add Thriving Autistic Tea House https://thrivingautistic.org/ and also link to https://neurodivergentpractitioners.org/', then 'also add https://amase.org.uk/ AMASE Atrium'. Written into community-showground.html by tools/make-community-showground.py.",
+  "_checked": "2026-12-17. Every stand's posters, board lines and leaflets were read that day on the stand's own site, and each board line links the page it was read on. autisticrealms.com: its front page and /about/, /guides/, /shop/, /training/, /blog/, /community/, /contact/, /professional/ and /family/. gr0ve.org: its front page and /meet-the-team/, /vision-foundations/, /blog-resources/, /work-with-grove/, the three service pages, /referrals/, /mentoring-course/ and its policy pages. stimpunks.org: its front page and /about/, /aid/, /creators/, /space/overview/, /library/, /community/, /give/, /glossary/, /fieldguide/, /events/, /courses/ and /volunteer/. autcollab.org: its front page and /about/, /projects/, /projects/peer-support/, /projects/courses/, /projects/research/, /community/events/, /resources/, /books/ and /join/. thrivingautistic.org: its front page and /about-us/, /team/, /training/, /events-and-meetups/ and /join-us/. neurodivergentpractitioners.org: its front page and /about/, /membership/, /listings/, /language-guide/ and /commitments-to-neuroaffirming-practice/. amase.org.uk: its front page and /join/, /about/, /about/aims-and-objectives/, /about/history/, /about/constitution/, /workshops/, /resources/, /statements/ and /contact/. NO PRICE IS IN THIS FILE: prices change, and each site has its own. LEFT OUT ON PURPOSE: how many practitioners the directory lists (its own pages gave five different figures that day), whose trading name Neurodivergent Practitioners is (the two sites said different things), and anything a site's menu named that was not read. A poster or leaflet whose own page was not opened that day says only what the page that links to it said.",
+  "room": {
+    "eyebrow": "a field past the Campgrounds · show day, every day",
+    "note": "nothing is sold or judged here · every poster goes to the stand’s own site",
+    "back": "back to the Campgrounds",
+    "dial": "Nothing on this field moves at any setting, so the dial changes only the rest of the street for you.",
+    "credits": "The showground was asked for by Helen Edgar on 17 December 2026. Everything on a stand’s posters, boards and tables belongs to the people whose stand it is. The words about each thing are ours, from what that site’s own pages said on the day they were read."
+  },
+  "intro": "A mown field with a row of marquees on it, bunting between the poles and a stand under each roof. Every stand belongs to a place that Helen Edgar makes, works for or stands alongside, and each one is laid out the way David’s Horizons Cafe is: posters to press, a board that says more, and a table of leaflets. Nobody is judged here and nothing wins a prize.",
+  "plan": {
+    "name": "The plan of the field",
+    "intro": "The stands, in the order you come to them from the gate. Pick one, or walk the whole row."
+  },
+  "stands": [
+    {
+      "id": "horizons-cafe",
+      "ink": "fir",
+      "name": "Horizons Cafe",
+      "whose": "David Gray-Hammond’s, with NeuroHub Horizons",
+      "site": "https://horizons.neurohubcommunity.org/",
+      "site_name": "NeuroHub Horizons",
+      "hosts": [
+        "horizons.neurohubcommunity.org"
+      ],
+      "short": "The cafe’s own marquee, with the way up the mountain to the real one.",
+      "intro": "Horizons Cafe already has a room of its own on this street: an annexe off David’s cabin at the summit, with a poster for each thing NeuroHub Horizons offers, display boards, tables, armchairs and the mountains in every window. Its marquee on the field is a signpost. Everything is up there, so nothing is repeated down here.",
+      "room": {
+        "href": "horizons-cafe.html",
+        "label": "Go up to Horizons Cafe",
+        "says": "the whole room, at the top of the cable car"
+      },
+      "seen": "Horizons Cafe is David Gray-Hammond’s to keep, change or send back, and so is this signpost to it."
+    },
+    {
+      "id": "autistic-realms-retreat",
+      "ink": "plum",
+      "name": "Autistic Realms Retreat",
+      "whose": "Helen Edgar’s",
+      "site": "https://autisticrealms.com/",
+      "site_name": "Autistic Realms",
+      "hosts": [
+        "autisticrealms.com",
+        "morerealms.com",
+        "restoryingautism.co.uk",
+        "monotropicmap.org",
+        "autisticrealms.substack.com"
+      ],
+      "short": "Guides, e-books, training and writing from Autistic Realms.",
+      "intro": "A quiet marquee with cushions round the edge and the guides laid out where you can reach them. Autistic Realms is Helen’s own site: guides and e-books, training, writing and community for Autistic people, families and professionals.",
+      "posters": [
+        {
+          "kind": "guides",
+          "name": "Guides",
+          "says": "Guides on burnout, masking, sleep, school, communication and a great deal more. The site says every guide comes with a free e-book.",
+          "href": "https://autisticrealms.com/guides/"
+        },
+        {
+          "kind": "a guide",
+          "name": "Support and Crisis Lines",
+          "says": "Crisis lines, text and chat support and Autistic-led groups, gathered in one place.",
+          "href": "https://autisticrealms.com/support-and-crisis-lines/"
+        },
+        {
+          "kind": "e-books and packs",
+          "name": "Downloads",
+          "says": "E-books, resource packs, printables and bundles. Some are free, some cost a little and some are by donation.",
+          "href": "https://autisticrealms.com/shop/"
+        },
+        {
+          "kind": "words",
+          "name": "The Neuro-Affirming Glossary",
+          "says": "An A to Z of neuro-affirming words, where each word links to a guide. It is also an e-book and a deck of cards.",
+          "href": "https://autisticrealms.com/guides/glossary/"
+        },
+        {
+          "kind": "training",
+          "name": "Training",
+          "says": "Courses, workshops and free training slides, made by Helen and with the people she works with.",
+          "href": "https://autisticrealms.com/training/"
+        },
+        {
+          "kind": "for families",
+          "name": "For Families",
+          "says": "Workshops and e-books for parents and carers. The workshops are for people living in the UK and Ireland.",
+          "href": "https://autisticrealms.com/family/"
+        },
+        {
+          "kind": "for professionals",
+          "name": "For Professionals",
+          "says": "Training made to fit schools, colleges, health and social care teams and community groups.",
+          "href": "https://autisticrealms.com/professional/"
+        },
+        {
+          "kind": "course",
+          "name": "Re-Storying Autism",
+          "says": "A self-paced video course made with David Gray-Hammond, with a free lesson on monotropism to try first.",
+          "href": "https://restoryingautism.co.uk/"
+        },
+        {
+          "kind": "free training",
+          "name": "Map of Monotropic Experiences",
+          "says": "Helen’s map of Autistic experience, with free training made together with Stimpunks.",
+          "href": "https://monotropicmap.org/"
+        },
+        {
+          "kind": "writing",
+          "name": "Writing",
+          "says": "Helen’s blog, on monotropism, burnout, education, identity and neuro-affirming practice.",
+          "href": "https://autisticrealms.com/blog/"
+        },
+        {
+          "kind": "community",
+          "name": "Community",
+          "says": "The neurodivergent-led organisations Helen works with, in one list. Most of them have a stand on this field.",
+          "href": "https://autisticrealms.com/community/"
+        },
+        {
+          "kind": "newsletter",
+          "name": "The fortnightly round-up",
+          "says": "A gentle round-up every fortnight, on Substack.",
+          "href": "https://autisticrealms.substack.com/"
+        },
+        {
+          "kind": "sibling site",
+          "name": "More Realms",
+          "says": "Helen’s slower, stranger site, for art, literature, poetry and longer writing.",
+          "href": "https://morerealms.com/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Autistic Realms is",
+          "read_on": "Autistic Realms",
+          "lines": [
+            {
+              "says": "Autistic Realms is Helen Edgar’s. She is an Autistic and ADHD advocate, author, trainer and former SEND teacher.",
+              "source": "https://autisticrealms.com/"
+            },
+            {
+              "says": "She taught in special education in the UK for more than twenty years, and she started Autistic Realms in 2022.",
+              "source": "https://autisticrealms.com/about/"
+            },
+            {
+              "says": "Her approach is neurodiversity-affirming and rights-based, and she is against behaviourist approaches.",
+              "source": "https://autisticrealms.com/about/"
+            },
+            {
+              "says": "Helen says she is not a therapist and that her workshops are not therapy: they are places for learning, reflection and peer connection.",
+              "source": "https://autisticrealms.com/about/"
+            },
+            {
+              "says": "The site says that buying a bundle helps cover the cost of keeping its free things free.",
+              "source": "https://autisticrealms.com/"
+            },
+            {
+              "says": "Its work is shared under a Creative Commons licence that asks for credit, no commercial use and no changes.",
+              "source": "https://autisticrealms.com/"
+            }
+          ],
+          "go": {
+            "href": "https://autisticrealms.com/about/",
+            "label": "Read about Helen on Autistic Realms"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The guide table",
+          "says": "A handful of the guides, to pick up one at a time. There are many more on the site.",
+          "leaflets": [
+            {
+              "name": "Burnout",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/burnout/"
+            },
+            {
+              "name": "Masking",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/masking/"
+            },
+            {
+              "name": "Being Autistic and Sleep",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/autistic-sleep/"
+            },
+            {
+              "name": "Autistic Communication",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/autistic-communication/"
+            },
+            {
+              "name": "Double Empathy Problem",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/double-empathy-problem/"
+            },
+            {
+              "name": "Energy Accounting",
+              "says": "cups, spoons and tickets",
+              "href": "https://autisticrealms.com/guides/executive-functioning-energy-accounting/"
+            },
+            {
+              "name": "Glimmers",
+              "says": "small moments of safety and joy, with cards to print",
+              "href": "https://autisticrealms.com/guides/glimmers/"
+            },
+            {
+              "name": "Late-Identified and Thriving",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/late-identified-autistic-adults/"
+            },
+            {
+              "name": "Autistic and LGBTQIA+",
+              "says": "a guide",
+              "href": "https://autisticrealms.com/guides/lgbtqia/"
+            },
+            {
+              "name": "Find Community",
+              "says": "Autistic-led organisations and people to follow",
+              "href": "https://autisticrealms.com/nothing-about-us-without-us-autistic-led-organisations-charities-social-media-to-follow/"
+            }
+          ]
+        }
+      ],
+      "seen": "This stand is Helen’s own, and hers to change. The site has no retreat to book: Retreat is this marquee’s name, for somewhere to sit down with a guide."
+    },
+    {
+      "id": "grove-gathering",
+      "ink": "moss",
+      "name": "Grove Gathering",
+      "whose": "GROVE’s, led by Jess Garner",
+      "site": "https://gr0ve.org/",
+      "site_name": "GROVE",
+      "hosts": [
+        "gr0ve.org"
+      ],
+      "short": "GROVE: Autistic mentors and groups for Autistic young people.",
+      "intro": "A marquee pitched under the trees at the edge of the field. GROVE is an online place for Autistic young people, run by Autistic adults: one-to-one mentoring, a group programme about understanding yourself, and groups that meet round shared interests.",
+      "posters": [
+        {
+          "kind": "for ages 8 to 18",
+          "name": "Mentoring for 1:1 Support",
+          "says": "Online one-to-one mentoring with an Autistic mentor, with no fixed programme to get through.",
+          "href": "https://gr0ve.org/mentoring-autistic-children-young-people/"
+        },
+        {
+          "kind": "a group programme",
+          "name": "BEING ME for Self-Understanding",
+          "says": "Ten weeks online in a small group, about understanding and accepting yourself, with a guide for parents and carers.",
+          "href": "https://gr0ve.org/being-me-autism-understanding-children-young-people/"
+        },
+        {
+          "kind": "interest groups",
+          "name": "Groups for Connection",
+          "says": "Autistic-led online groups round a shared interest: science, Pokémon, mythology, animals, Japan and more.",
+          "href": "https://gr0ve.org/online-interest-groups-autistic-children-young-people/"
+        },
+        {
+          "kind": "for professionals",
+          "name": "Referrals",
+          "says": "How schools, local authorities and other professionals refer a young person to GROVE.",
+          "href": "https://gr0ve.org/referrals/"
+        },
+        {
+          "kind": "professional learning",
+          "name": "Mentoring Course",
+          "says": "Mentoring Neurodivergent Young People, a course for mentors and professionals. GROVE says it launches in spring 2027.",
+          "href": "https://gr0ve.org/mentoring-course/"
+        },
+        {
+          "kind": "free to read",
+          "name": "Blog & Resources",
+          "says": "Free neuro-affirming writing and resources, on telling a child they are Autistic, friendships, school and what mentoring is.",
+          "href": "https://gr0ve.org/blog-resources/"
+        },
+        {
+          "kind": "free e-book",
+          "name": "Being Us",
+          "says": "A free e-book for young people, listed with GROVE’s resources.",
+          "href": "https://gr0ve.org/being-us/"
+        },
+        {
+          "kind": "the people",
+          "name": "Meet the Team",
+          "says": "The mentors and the people who run GROVE. Every mentor is Autistic.",
+          "href": "https://gr0ve.org/meet-the-team/"
+        },
+        {
+          "kind": "what it stands on",
+          "name": "Our Vision & Foundations",
+          "says": "What GROVE believes and what it commits to.",
+          "href": "https://gr0ve.org/vision-foundations/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What GROVE is",
+          "read_on": "GROVE",
+          "lines": [
+            {
+              "says": "GROVE is an Autistic-staffed organisation that works online with Autistic young people aged about 8 to 18. It does not work in person.",
+              "source": "https://gr0ve.org/referrals/"
+            },
+            {
+              "says": "It is led by Jess Garner, its Founder and Director.",
+              "source": "https://gr0ve.org/mentoring-autistic-children-young-people/"
+            },
+            {
+              "says": "All of GROVE’s mentors are Autistic.",
+              "source": "https://gr0ve.org/meet-the-team/"
+            },
+            {
+              "says": "A formal diagnosis is not needed. A young person does need to know that they are, or may be, Autistic.",
+              "source": "https://gr0ve.org/mentoring-autistic-children-young-people/"
+            },
+            {
+              "says": "GROVE says that mentoring is not therapy, counselling or a mental health service, and that it does not take the place of support from a qualified practitioner.",
+              "source": "https://gr0ve.org/mentoring-autistic-children-young-people/"
+            },
+            {
+              "says": "It stands on the neurodiversity paradigm, and commits to being anti-racist, LGBTQIA+ affirming and trauma-informed, to respecting every form of communication and to presuming competence.",
+              "source": "https://gr0ve.org/vision-foundations/"
+            },
+            {
+              "says": "Its picture of itself is a community of trees, each one different, whose connection helps every one of them grow.",
+              "source": "https://gr0ve.org/vision-foundations/"
+            },
+            {
+              "says": "Helen Edgar is on GROVE’s team as its Education, Training & Resource Specialist.",
+              "source": "https://gr0ve.org/meet-the-team/"
+            }
+          ],
+          "go": {
+            "href": "https://gr0ve.org/",
+            "label": "Go to GROVE"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The reading table",
+          "says": "Some of the free things to read on GROVE’s blog, by the names GROVE gives them.",
+          "leaflets": [
+            {
+              "name": "Where GROVE Began",
+              "says": "on the blog",
+              "href": "https://gr0ve.org/blog-resources/"
+            },
+            {
+              "name": "Telling Your Child They Are Autistic",
+              "says": "on the blog",
+              "href": "https://gr0ve.org/blog-resources/"
+            },
+            {
+              "name": "Autistic Young People and Friendships",
+              "says": "on the blog",
+              "href": "https://gr0ve.org/blog-resources/"
+            },
+            {
+              "name": "Autistic Joy - Learning from Young People",
+              "says": "on the blog",
+              "href": "https://gr0ve.org/blog-resources/"
+            },
+            {
+              "name": "GROVE’s policies",
+              "says": "safeguarding, and how people treat one another at GROVE",
+              "href": "https://gr0ve.org/policies/"
+            }
+          ]
+        }
+      ],
+      "seen": "GROVE has not seen this stand yet. It is Jess Garner’s and GROVE’s to keep, change or send back. GROVE’s mentoring and groups are for young people and are booked through GROVE, where the fees and the waiting lists are; nothing on this field is a GROVE session. Gathering is this marquee’s name."
+    },
+    {
+      "id": "stimpunks-offerings",
+      "ink": "flag",
+      "name": "Stimpunks Offerings",
+      "whose": "Stimpunks Foundation’s",
+      "site": "https://stimpunks.org/",
+      "site_name": "Stimpunks",
+      "hosts": [
+        "stimpunks.org",
+        "whysheet.press",
+        "cavendish.space",
+        "penguinpebbling.app",
+        "monotropicmap.org",
+        "starstuff.earth",
+        "queering.earth"
+      ],
+      "short": "Mutual aid, creator grants, free courses, a glossary and a library from Stimpunks.",
+      "intro": "The biggest marquee on the field, with its sides rolled up. Stimpunks Foundation is whose street this is. On its own site it gives mutual aid and creator grants, keeps a glossary, a library, a field guide and free courses, and holds gatherings every week.",
+      "posters": [
+        {
+          "kind": "start here",
+          "name": "Get Help",
+          "says": "Coping resources, access tools and next steps.",
+          "href": "https://stimpunks.org/help/"
+        },
+        {
+          "kind": "mutual aid",
+          "name": "Request Aid",
+          "says": "Mutual aid grants paid straight to neurodivergent and disabled people for living costs. Stimpunks says it funds one a month and that more people ask than it can pay for.",
+          "href": "https://stimpunks.org/aid/"
+        },
+        {
+          "kind": "for creators",
+          "name": "Creator Grants",
+          "says": "Grants for neurodivergent and disabled creators.",
+          "href": "https://stimpunks.org/creators/"
+        },
+        {
+          "kind": "community",
+          "name": "Community",
+          "says": "A gathering place for neurodivergent and disabled people, caregivers, educators and allies, joined by a short form.",
+          "href": "https://stimpunks.org/community/"
+        },
+        {
+          "kind": "every week",
+          "name": "Events",
+          "says": "Peer-run gatherings that come round every week: Solidarity Sesh, Infodumplings, Campfire Learn Together and Watering Hole Hangs.",
+          "href": "https://stimpunks.org/events/"
+        },
+        {
+          "kind": "free training",
+          "name": "Courses",
+          "says": "Free training for educators and anybody else who wants to stop repeating harm.",
+          "href": "https://stimpunks.org/library/courses/"
+        },
+        {
+          "kind": "words",
+          "name": "Glossary",
+          "says": "An A to Z of the words of neurodivergent life and design, each with a page of its own.",
+          "href": "https://stimpunks.org/glossary/"
+        },
+        {
+          "kind": "to borrow and keep",
+          "name": "Library",
+          "says": "Books, zine walls, music, bookmarks, broadsides and e-books. The library says nothing needs a card.",
+          "href": "https://stimpunks.org/library/"
+        },
+        {
+          "kind": "how it is done",
+          "name": "Field Guide",
+          "says": "A living document of how Stimpunks works: communication, operations, design, coping, venues and events.",
+          "href": "https://stimpunks.org/fieldguide/"
+        },
+        {
+          "kind": "learning",
+          "name": "Learning Space",
+          "says": "Passion-based, human-centred learning, with caves, campfires and watering holes.",
+          "href": "https://stimpunks.org/space/overview/"
+        },
+        {
+          "kind": "to hand to a school",
+          "name": "Why Sheets",
+          "says": "Sheets that make the case for practices that families and educators otherwise have to defend alone.",
+          "href": "https://stimpunks.org/why/"
+        },
+        {
+          "kind": "join in",
+          "name": "Volunteer",
+          "says": "Care work, alt text, translation, plain-language versions and more, near Austin or from anywhere.",
+          "href": "https://stimpunks.org/volunteer/"
+        },
+        {
+          "kind": "support",
+          "name": "Donate",
+          "says": "How to give to Stimpunks, on its own page.",
+          "href": "https://stimpunks.org/give/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Stimpunks is",
+          "read_on": "Stimpunks",
+          "lines": [
+            {
+              "says": "Stimpunks Foundation is a 501(c)(3) nonprofit built by and for neurodivergent and disabled people, founded in December 2021.",
+              "source": "https://stimpunks.org/about/"
+            },
+            {
+              "says": "It calls itself a community and a design framework for understanding neurodivergent life and redesigning environments around human diversity.",
+              "source": "https://stimpunks.org/"
+            },
+            {
+              "says": "Ryan Boren is its President and Co-Founder, and he and Helen Edgar are its Co-Creative Directors.",
+              "source": "https://stimpunks.org/about/"
+            },
+            {
+              "says": "It says its words, tools and guides are free.",
+              "source": "https://stimpunks.org/"
+            },
+            {
+              "says": "It says it is not a clinic or a therapy provider.",
+              "source": "https://stimpunks.org/give/"
+            },
+            {
+              "says": "It says it raises money for dignity and never with pity.",
+              "source": "https://stimpunks.org/give/"
+            },
+            {
+              "says": "Its recurring events are for people who have joined its community, and its events page says that if a host is not there, the space is still yours.",
+              "source": "https://stimpunks.org/events/"
+            }
+          ],
+          "go": {
+            "href": "https://stimpunks.org/about/",
+            "label": "Read about Stimpunks"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The course table",
+          "says": "The free courses, by the names Stimpunks gives them.",
+          "leaflets": [
+            {
+              "name": "DIY or Die in the Time of Mass Behaviorism",
+              "says": "a course",
+              "href": "https://stimpunks.org/library/courses/diy-or-die/"
+            },
+            {
+              "name": "DIY at the Edges",
+              "says": "a course",
+              "href": "https://stimpunks.org/library/courses/diy-at-the-edges/"
+            },
+            {
+              "name": "Neurodiversity and Gender",
+              "says": "a course",
+              "href": "https://stimpunks.org/library/courses/neurodiversity-and-gender/"
+            },
+            {
+              "name": "Facilitations",
+              "says": "a course",
+              "href": "https://stimpunks.org/library/courses/facilitations/"
+            },
+            {
+              "name": "Map of Monotropic Experiences",
+              "says": "a course",
+              "href": "https://stimpunks.org/library/courses/map-of-monotropic-experiences/"
+            },
+            {
+              "name": "Neuroqueer Learning Spaces",
+              "says": "free training for reimagining education",
+              "href": "https://stimpunks.org/library/courses/neuroqueer-learning-spaces/"
+            }
+          ]
+        },
+        {
+          "name": "The table of sites",
+          "says": "Stimpunks has sites of their own for some of its projects, made with Helen. This street is one of them.",
+          "leaflets": [
+            {
+              "name": "The Why Sheet Press",
+              "says": "Why Sheets, to print",
+              "href": "https://whysheet.press/"
+            },
+            {
+              "name": "Cavendish Cards",
+              "says": "a deck of picture cards for showing feelings and needs",
+              "href": "https://cavendish.space/"
+            },
+            {
+              "name": "Penguin Pebbling",
+              "says": "a card game about the Five Neurodivergent Love Locutions",
+              "href": "https://penguinpebbling.app/"
+            },
+            {
+              "name": "Map of Monotropic Experiences",
+              "says": "Helen’s map of Autistic experience",
+              "href": "https://monotropicmap.org/"
+            },
+            {
+              "name": "★ stuff",
+              "says": "zines and field guides",
+              "href": "https://starstuff.earth/"
+            },
+            {
+              "name": "Queering.Earth",
+              "says": "close readings",
+              "href": "https://queering.earth/"
+            }
+          ]
+        }
+      ],
+      "seen": "Ryan Boren has not seen this stand yet. It is his and Stimpunks’ to keep, change or send back. An aid or grant request is made on stimpunks.org and never on this field."
+    },
+    {
+      "id": "aut-collab-cafe",
+      "ink": "sea",
+      "name": "Aut Collab Cafe",
+      "whose": "the Autistic Collaboration Trust’s",
+      "site": "https://autcollab.org/",
+      "site_name": "Aut Collab",
+      "hosts": [
+        "autcollab.org"
+      ],
+      "short": "The Autistic Collaboration Trust: peer support, education and research.",
+      "intro": "A long marquee with one big table down the middle and a pot of coffee at each end, for sitting round and working something out together. Aut Collab is the Autistic Collaboration Trust: a hub for mutual support, with peer support, education and research run by Autistic people.",
+      "posters": [
+        {
+          "kind": "who they are",
+          "name": "About",
+          "says": "What the trust is for and who is on its teams.",
+          "href": "https://autcollab.org/about/"
+        },
+        {
+          "kind": "mutual support",
+          "name": "Peer Support",
+          "says": "Autistic peer-support groups and community projects around the world, in one list.",
+          "href": "https://autcollab.org/projects/peer-support/"
+        },
+        {
+          "kind": "everything in one place",
+          "name": "Services and Projects",
+          "says": "The trust’s services, peer support and research, with a form for joining one or suggesting another.",
+          "href": "https://autcollab.org/projects/"
+        },
+        {
+          "kind": "courses",
+          "name": "Education",
+          "says": "Courses in the neurodiversity paradigm, the neurodiversity movement and Autistic culture, for healthcare professionals, educators and employers.",
+          "href": "https://autcollab.org/projects/courses/"
+        },
+        {
+          "kind": "research",
+          "name": "Research",
+          "says": "Research done in partnership with Autistic and neurodivergent researchers, with a form for proposing a project.",
+          "href": "https://autcollab.org/projects/research/"
+        },
+        {
+          "kind": "Open Space",
+          "name": "Events",
+          "says": "Open Space events led by whoever comes, for neurodivergent, indigenous and otherwise marginalised people. The dates on the page were from 2024 and 2025 when we read it.",
+          "href": "https://autcollab.org/community/events/"
+        },
+        {
+          "kind": "to read",
+          "name": "Books",
+          "says": "The Beauty of Collaboration at Human Scale by Jorn Bettin, which the page says some readers can have free by filling in a form, and a list of books by Autistic authors.",
+          "href": "https://autcollab.org/books/"
+        },
+        {
+          "kind": "to read",
+          "name": "Resources",
+          "says": "Pages for Autists, healthcare professionals, educators, parents and employers.",
+          "href": "https://autcollab.org/resources/"
+        },
+        {
+          "kind": "join in",
+          "name": "Join Us",
+          "says": "A form for joining the Aut Collab community, with its Discord server among the choices.",
+          "href": "https://autcollab.org/join/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Aut Collab is",
+          "read_on": "Aut Collab",
+          "lines": [
+            {
+              "says": "Aut Collab is the Autistic Collaboration Trust, a charitable trust incorporated in Aotearoa New Zealand.",
+              "source": "https://autcollab.org/about/"
+            },
+            {
+              "says": "It describes itself as an intersectional community that welcomes everybody who fully appreciates the value of neurodiversity, and as a global hub for mutual support.",
+              "source": "https://autcollab.org/about/"
+            },
+            {
+              "says": "Its trustees are formally committed to never charging Autistic people and their families for any service it delivers.",
+              "source": "https://autcollab.org/about/"
+            },
+            {
+              "says": "Its board of trustees and its advisory board are made up only of people who openly identify as Autistic.",
+              "source": "https://autcollab.org/about/"
+            },
+            {
+              "says": "Its education team is Jorn Bettin, Dr Juanita Fernando, Christyanne Gaspar, Jolene Stockman and Brittney Geary.",
+              "source": "https://autcollab.org/about/"
+            },
+            {
+              "says": "It works against what it calls the pathology paradigm, the habit of describing neurodivergent people by what they are said to lack.",
+              "source": "https://autcollab.org/resources/"
+            },
+            {
+              "says": "It shows Stimpunks and Autistic Realms among its alliances.",
+              "source": "https://autcollab.org/projects/"
+            }
+          ],
+          "go": {
+            "href": "https://autcollab.org/",
+            "label": "Go to Aut Collab"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The big table",
+          "says": "Courses and research projects, by the names Aut Collab gives them.",
+          "leaflets": [
+            {
+              "name": "Discovering intersectionality and the neurodiversity movement",
+              "says": "a course",
+              "href": "https://autcollab.org/projects/courses/discovering-the-neurodiversity-paradigm-and-movement/"
+            },
+            {
+              "name": "Introduction to the ND paradigm & intersectionality",
+              "says": "a course",
+              "href": "https://autcollab.org/projects/courses/introductory-course-the-neurodiversity-paradigm/"
+            },
+            {
+              "name": "Introduction to the neurodiversity movement",
+              "says": "a course",
+              "href": "https://autcollab.org/projects/courses/introduction-to-the-neurodiversity-movement/"
+            },
+            {
+              "name": "Introduction to Autistic culture",
+              "says": "a course",
+              "href": "https://autcollab.org/projects/courses/introduction-to-autistic-culture/"
+            },
+            {
+              "name": "Intersectionality and neurodiversity around the world",
+              "says": "a research project",
+              "href": "https://autcollab.org/projects/research/intersectionality-and-neurodiversity-around-the-world/"
+            },
+            {
+              "name": "Intersectional cultural and psychological safety across all aspects of life",
+              "says": "a research project",
+              "href": "https://autcollab.org/projects/research/intersectional-safety/"
+            },
+            {
+              "name": "Communication in healthcare settings",
+              "says": "a research project",
+              "href": "https://autcollab.org/projects/research/communication-in-healthcare/"
+            }
+          ]
+        }
+      ],
+      "seen": "Aut Collab has not seen this stand yet. It is the trust’s to keep, change or send back. The coffee is drawn; the collaboration is on autcollab.org."
+    },
+    {
+      "id": "thriving-autistic-tea-house",
+      "ink": "tea",
+      "name": "Thriving Autistic Tea House",
+      "whose": "Thriving Autistic’s",
+      "site": "https://thrivingautistic.org/",
+      "site_name": "Thriving Autistic",
+      "hosts": [
+        "thrivingautistic.org",
+        "discover.thrivingautistic.org",
+        "neurodivergentpractitioners.org"
+      ],
+      "short": "Thriving Autistic, and the Neurodivergent Practitioners directory next to it.",
+      "intro": "A small round marquee with low tables, a kettle that is always just off the boil and a second, smaller table by the door. Thriving Autistic is a neurodivergent-led non-profit in Ireland for Autistic adults and the practitioners who support them. The smaller table is for Neurodivergent Practitioners, the directory it calls its sister organisation.",
+      "posters": [
+        {
+          "kind": "free",
+          "name": "Discovery Programme",
+          "says": "A free, open programme in six modules for Autistic adults who have recently found out, made and run by Autistic professionals.",
+          "href": "https://discover.thrivingautistic.org/"
+        },
+        {
+          "kind": "every month",
+          "name": "Events and Meetups",
+          "says": "Peer-led meetups on Zoom for Autistic adults anywhere, free to come to, with a quieter room and no pressure to speak or turn a camera on.",
+          "href": "https://thrivingautistic.org/events-and-meetups/"
+        },
+        {
+          "kind": "membership",
+          "name": "Join Us",
+          "says": "Community membership, which the page says is free or by donation.",
+          "href": "https://thrivingautistic.org/join-us/"
+        },
+        {
+          "kind": "the directory",
+          "name": "Find a Practitioner",
+          "says": "Search the Neurodivergent Practitioners directory for a therapist, coach, counsellor or advocate who is neurodivergent too.",
+          "href": "https://neurodivergentpractitioners.org/listings/"
+        },
+        {
+          "kind": "coming soon",
+          "name": "Professional Training",
+          "says": "Training for practitioners and organisations. The page said Coming soon on the day we read it.",
+          "href": "https://thrivingautistic.org/training/"
+        },
+        {
+          "kind": "who they are",
+          "name": "About Us",
+          "says": "What Thriving Autistic is, what it values and how it is run.",
+          "href": "https://thrivingautistic.org/about-us/"
+        },
+        {
+          "kind": "the people",
+          "name": "Meet The Team",
+          "says": "The directors and the team.",
+          "href": "https://thrivingautistic.org/team/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Thriving Autistic is",
+          "read_on": "Thriving Autistic",
+          "lines": [
+            {
+              "says": "Thriving Autistic is a non-profit in Ireland that works for the human rights of Autistic and neurodivergent people everywhere.",
+              "source": "https://thrivingautistic.org/about-us/"
+            },
+            {
+              "says": "It was founded in 2020 by Tara O’Donnell-Killen.",
+              "source": "https://thrivingautistic.org/about-us/"
+            },
+            {
+              "says": "It is neurodivergent-led and open to all. It treats knowing yourself to be Autistic as just as valid as being told so formally, and asks for no clinical letter.",
+              "source": "https://thrivingautistic.org/about-us/"
+            },
+            {
+              "says": "It keeps its resources open because, it says, understanding your own neurodivergence should never depend on cost, on where you live or on a referral.",
+              "source": "https://thrivingautistic.org/about-us/"
+            },
+            {
+              "says": "Helen Edgar is its Community and Communications Lead.",
+              "source": "https://thrivingautistic.org/team/"
+            },
+            {
+              "says": "It calls the Neurodivergent Practitioner Network its sister organisation.",
+              "source": "https://thrivingautistic.org/"
+            }
+          ],
+          "go": {
+            "href": "https://thrivingautistic.org/",
+            "label": "Go to Thriving Autistic"
+          }
+        },
+        {
+          "name": "What Neurodivergent Practitioners is",
+          "read_on": "Neurodivergent Practitioners",
+          "lines": [
+            {
+              "says": "Neurodivergent Practitioners is an international directory of neurodivergent practitioners, and anybody can search it free.",
+              "source": "https://neurodivergentpractitioners.org/about/"
+            },
+            {
+              "says": "It was created by Tara O’Donnell-Killen, who also founded Thriving Autistic, and it says a share of its profits supports Thriving Autistic.",
+              "source": "https://neurodivergentpractitioners.org/about/"
+            },
+            {
+              "says": "Every practitioner listed agrees to its commitments to neuroaffirming practice, and it does not list ABA or other compliance-based approaches.",
+              "source": "https://neurodivergentpractitioners.org/commitments-to-neuroaffirming-practice/"
+            },
+            {
+              "says": "It says it is a directory and not a regulator, and that a listing or its Verified badge is not an endorsement or a guarantee of anybody’s competence.",
+              "source": "https://neurodivergentpractitioners.org/commitments-to-neuroaffirming-practice/"
+            }
+          ],
+          "go": {
+            "href": "https://neurodivergentpractitioners.org/",
+            "label": "Go to Neurodivergent Practitioners"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The tea table",
+          "says": "Thriving Autistic’s resource pages, by the names on its own menu.",
+          "leaflets": [
+            {
+              "name": "Family Resources",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/family-resources/"
+            },
+            {
+              "name": "Healthcare Resources",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/healthcare-resources/"
+            },
+            {
+              "name": "Therapy Resources",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/therapy-resources/"
+            },
+            {
+              "name": "Workplace Resources",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/workplace-resources/"
+            },
+            {
+              "name": "Animation Videos",
+              "says": "short animated films",
+              "href": "https://thrivingautistic.org/animation-videos/"
+            },
+            {
+              "name": "Videos and Webinars",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/videos-and-webinars/"
+            },
+            {
+              "name": "Books",
+              "says": "on Thriving Autistic",
+              "href": "https://thrivingautistic.org/books/"
+            }
+          ]
+        },
+        {
+          "name": "The table by the door",
+          "says": "Neurodivergent Practitioners, for finding a practitioner and for being one.",
+          "leaflets": [
+            {
+              "name": "Find a Practitioner",
+              "says": "the directory, free to search",
+              "href": "https://neurodivergentpractitioners.org/listings/"
+            },
+            {
+              "name": "A Language Guide for Directory Listings",
+              "says": "the words the directory uses and avoids, and why",
+              "href": "https://neurodivergentpractitioners.org/language-guide/"
+            },
+            {
+              "name": "Commitments to Neuroaffirming Practice",
+              "says": "what every listed practitioner agrees to",
+              "href": "https://neurodivergentpractitioners.org/commitments-to-neuroaffirming-practice/"
+            },
+            {
+              "name": "Join the directory",
+              "says": "for neurodivergent practitioners",
+              "href": "https://neurodivergentpractitioners.org/membership/"
+            },
+            {
+              "name": "About",
+              "says": "who made the directory and how it works",
+              "href": "https://neurodivergentpractitioners.org/about/"
+            }
+          ]
+        }
+      ],
+      "seen": "Thriving Autistic and Neurodivergent Practitioners have not seen this stand yet. It is theirs to keep, change or send back. The tea is drawn, and choosing a practitioner is done on the directory and never on this field."
+    },
+    {
+      "id": "amase-atrium",
+      "ink": "heather",
+      "name": "AMASE Atrium",
+      "whose": "the Autistic Mutual Aid Society Edinburgh’s",
+      "site": "https://amase.org.uk/",
+      "site_name": "AMASE",
+      "hosts": [
+        "amase.org.uk"
+      ],
+      "short": "AMASE: an Autistic People’s Organisation in Edinburgh, run by its members.",
+      "intro": "A marquee with a clear panel in its roof, so the middle of it is full of daylight and there is room to stand about and talk. AMASE is the Autistic Mutual Aid Society Edinburgh: an Autistic People’s Organisation whose full members are all Autistic, with events, workshops, resources and statements of its own.",
+      "posters": [
+        {
+          "kind": "membership",
+          "name": "Join",
+          "says": "Full membership is free, for Autistic adults of 16 and over in Edinburgh, the Lothians and Fife or nearby, with or without a formal diagnosis.",
+          "href": "https://amase.org.uk/join/"
+        },
+        {
+          "kind": "who they are",
+          "name": "About",
+          "says": "What AMASE is, how it began and who is on its committee.",
+          "href": "https://amase.org.uk/about/"
+        },
+        {
+          "kind": "what it is for",
+          "name": "Aims & Objectives",
+          "says": "Supporting the Autistic community, advocacy and education.",
+          "href": "https://amase.org.uk/about/aims-and-objectives/"
+        },
+        {
+          "kind": "training",
+          "name": "Workshops",
+          "says": "Interactive workshops that introduce neurodiversity and Autistic experience from an Autistic point of view, for people and organisations.",
+          "href": "https://amase.org.uk/workshops/"
+        },
+        {
+          "kind": "to read and hear",
+          "name": "Resources",
+          "says": "Guides, reports, a glossary and a research podcast, with places AMASE recommends.",
+          "href": "https://amase.org.uk/resources/"
+        },
+        {
+          "kind": "where it stands",
+          "name": "Statements",
+          "says": "Position statements on policy, research and Autistic life.",
+          "href": "https://amase.org.uk/statements/"
+        },
+        {
+          "kind": "the idea",
+          "name": "On Autistic People’s Organisations",
+          "says": "AMASE’s own page on what an Autistic People’s Organisation is.",
+          "href": "https://amase.org.uk/apos/"
+        },
+        {
+          "kind": "write to them",
+          "name": "Contact",
+          "says": "How to reach AMASE, with a form for researchers who are looking for participants.",
+          "href": "https://amase.org.uk/contact/"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What AMASE is",
+          "read_on": "AMASE",
+          "lines": [
+            {
+              "says": "AMASE is the Autistic Mutual Aid Society Edinburgh, an Autistic People’s Organisation based in Edinburgh. All of its full members are Autistic.",
+              "source": "https://amase.org.uk/"
+            },
+            {
+              "says": "It was founded in 2017, it is run by a committee whose members are all Autistic, and it works on democratic principles.",
+              "source": "https://amase.org.uk/about/"
+            },
+            {
+              "says": "It was constituted as a voluntary association in 2018.",
+              "source": "https://amase.org.uk/about/history/"
+            },
+            {
+              "says": "Anybody who knows themselves to be Autistic can be a full member, with or without a formal diagnosis.",
+              "source": "https://amase.org.uk/join/"
+            },
+            {
+              "says": "Most of its events, though not all, are online. Members hear about them in a newsletter and on a members-only Discord server.",
+              "source": "https://amase.org.uk/"
+            },
+            {
+              "says": "It says it relies on donations to keep going.",
+              "source": "https://amase.org.uk/"
+            },
+            {
+              "says": "Stimpunks is among the places its resources page recommends.",
+              "source": "https://amase.org.uk/resources/"
+            }
+          ],
+          "go": {
+            "href": "https://amase.org.uk/",
+            "label": "Go to AMASE"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The table in the light",
+          "says": "Some of AMASE’s resources and statements, by the names AMASE gives them.",
+          "leaflets": [
+            {
+              "name": "Glossary",
+              "says": "on AMASE",
+              "href": "https://amase.org.uk/glossary/"
+            },
+            {
+              "name": "Mental Health Factsheet",
+              "says": "for friends, family and professionals",
+              "href": "https://amase.org.uk/resources/mhguide/"
+            },
+            {
+              "name": "Autistic People’s Access to Mental Healthcare Report",
+              "says": "a report",
+              "href": "https://amase.org.uk/resources/mhreport/"
+            },
+            {
+              "name": "Autistic Adults’ Experiences of Counselling (summary)",
+              "says": "a report",
+              "href": "https://amase.org.uk/counselling-report/"
+            },
+            {
+              "name": "AMASE Research Podcast",
+              "says": "to listen to",
+              "href": "https://amase.org.uk/podcast/"
+            },
+            {
+              "name": "About Us, With Us",
+              "says": "on AMASE",
+              "href": "https://amase.org.uk/about-us-with-us/"
+            },
+            {
+              "name": "Scottish Autistic People’s Organisations Joint Manifesto 2026",
+              "says": "a statement",
+              "href": "https://amase.org.uk/joint-manifesto-2026/"
+            },
+            {
+              "name": "Statement on Trans Rights and Attacks on Autistic People",
+              "says": "a statement",
+              "href": "https://amase.org.uk/trans-rights/"
+            }
+          ]
+        }
+      ],
+      "seen": "AMASE has not seen this stand yet. It is its members’ to keep, change or send back. Joining AMASE is done on amase.org.uk and never on this field. Atrium is this marquee’s name."
+    }
+  ],
+  "pretend": [
+    {
+      "says": "Nothing is sold on this field and no price is printed on it. Where something costs money, the stand’s own site has the price, and that is the one to trust."
+    },
+    {
+      "says": "Nothing here is judged. There are no rosettes, no best in show and no order of merit: the stands stand in the order they were asked for."
+    },
+    {
+      "says": "No stand is medical advice, and none of these places is a crisis service. Autistic Realms keeps a page of support and crisis lines, and its stand has a poster for it."
+    },
+    {
+      "says": "The marquees, the bunting and the cups are drawings. There is no real field to visit, and nothing on it has a date or a ticket."
+    },
+    {
+      "says": "Stimpunks does not run Autistic Realms, GROVE, Aut Collab, Thriving Autistic, Neurodivergent Practitioners, AMASE or NeuroHub Horizons. Each is its own people’s."
+    },
+    {
+      "says": "Except for Helen, whose own stand is here, nobody whose stand this is had seen it when it was built. Each stand is theirs to keep, change or send back."
+    }
+  ],
+  "ways": {
+    "name": "The ways out",
+    "list": [
+      {
+        "href": "campgrounds.html",
+        "label": "Back to the Campgrounds",
+        "says": "the field of pitches, the pond and the cable car"
+      },
+      {
+        "href": "horizons-cafe.html",
+        "label": "Up the mountain to Horizons Cafe",
+        "says": "the one stand with a room of its own"
+      },
+      {
+        "href": "faery-yurt.html",
+        "label": "Over to Helen’s Faery Yurt",
+        "says": "at pitch 01"
+      },
+      {
+        "href": "community-center.html",
+        "label": "Down to the street, to the Community Center",
+        "says": "where getting started on the street’s own community is explained"
+      }
+    ]
+  }
+}

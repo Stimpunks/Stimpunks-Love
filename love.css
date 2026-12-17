@@ -3297,6 +3297,17 @@
   --hzc-wood: #C8A274; --hzc-terra: #B4583A; --hzc-leaf: #3F8A5B; --hzc-sky: #BCD8EA;
   --hzc-rock: #7F8FA0; --hzc-line: #B9C6BF; --hzc-chair: #3B6B7A; --hzc-cushion: #E3A857;
 
+  /* The Community Showground (§165): a mown field past the Campgrounds on show day. The ground is tent
+     canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each of the seven stands has an
+     ink of its own, the colour of its marquee's roof, its posters and its awning: fir for Horizons Cafe,
+     plum for Autistic Realms Retreat, moss for Grove Gathering, flag red for Stimpunks Offerings, sea for
+     Aut Collab Cafe, tea for Thriving Autistic Tea House and heather for AMASE Atrium. --csg-gold is the small print on an ink. */
+  --csg-canvas: #F6EFDC; --csg-paper: #FFFCF1; --csg-ink: #24211C; --csg-ink-2: #575043;
+  --csg-grass: #25592F; --csg-pole: #5F4023; --csg-gold: #F4D06A;
+  --csg-fir: #1F5C46; --csg-plum: #6A2C62; --csg-moss: #3D5A1E; --csg-flag: #9E1F36; --csg-sea: #1D4F7A; --csg-tea: #7A4110; --csg-heather: #4A3F8C;
+  --csg-line: #CDBF9C; --csg-turf: #7FB05C; --csg-mown: #93BF6C; --csg-sky: #C6E3EE; --csg-hedge: #4E7F45;
+  --csg-rope: #B59A63; --csg-shade: #E4D8B8;
+
   /* The Emergent Future Worlds Meets Mountain Man (§118), David's cabin at the
      summit over the Campgrounds, inside, at night. --efw-night is the dark of
      a smart home at night, blue-charcoal and never brown, and the ground the
@@ -20169,7 +20180,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
    method: the screen is a preview of the artefact and not the artefact. Its
    borders carry the registration bar because a border survives the print
    dialog's "background graphics" setting and a background does not. Every
-   class on it is `bb-`, its sizes are in points and millimetres, and §165
+   class on it is `bb-`, its sizes are in points and millimetres, and §166
    prints it and nothing else. */
 
 .room-broadside {
@@ -20230,7 +20241,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 
 /* ── The sheet ──────────────────────────────────────────────────────────────
    194mm is the column the largest page that fits both A4 and US Letter leaves
-   at whysheet.press's 9 / 7 / 7 mm margins; §165 prints it on that page. The
+   at whysheet.press's 9 / 7 / 7 mm margins; §166 prints it on that page. The
    minimum height is two millimetres short of the page box on purpose: the
    Stimpunks method found a third page appearing out of 0.4mm of rounding. */
 .bb-sheet {
@@ -35885,7 +35896,119 @@ body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); fo
 .hzc-cel-lift .hzc-plate { padding: 10px 14px 12px; }
 @media (max-width: 620px) { .hzc-card { padding: 20px 16px; } .hzc-boards, .hzc-plates, .hzc-table__pics { grid-template-columns: 1fr; } .hzc-board { padding: 18px 16px 14px; } .hzc-table__top { padding: 16px; } }
 
-/* §164 ── Small screens───────────────────────────────────────────────────────
+/* §164 ── AREA: The Community Showground (a field past the Campgrounds, with a stand for each place)
+   ──────────────────────────────────────────────────────────────────────────
+   Helen Edgar's ask, 2026-12-17: a community showground, with David's Horizons Cafe on it and, in a
+   similar style, Autistic Realms Retreat, Grove Gathering, Stimpunks Offerings, Aut Collab Cafe,
+   Thriving Autistic Tea House and AMASE Atrium. Written by tools/make-community-showground.py out of
+   data/community-showground.json.
+
+   THE WORLD IS A MOWN FIELD ON SHOW DAY, AT NOON. The ground is tent canvas and every card is a paler
+   sheet of it. A STAND is a marquee: an awning in its own ink across its top with a scalloped edge, then
+   canvas. Under each awning the three things Horizons Cafe taught the street: A POSTER is a sheet printed
+   in the stand's ink and tied on with string at both top corners; A BOARD is a notice sheet pinned to
+   the tent wall, edged down its left in the stand's ink; A TABLE is a trestle with its name burnt into
+   the front rail and its leaflets lying on canvas. A stand is told apart by its name first and its ink
+   second, never by ink alone.
+
+   What it must not become: HORIZONS CAFE is indoors, snow-light, felt boards and timber; if a stand grows
+   a felt board it is the cafe again. THE CAMPGROUNDS is cold ground, big routed type and one thing at a
+   time; this is warm, small and many. THE GREEN is wet, wooded and walked in a loop; this is dry, open and
+   walked in a row. TRUCKIN' FOOD COURT is chrome, night and neon. Nothing here is judged, so there is no
+   rosette, ribbon, podium or number on anything.
+
+   Nothing moves at any setting, and the page has no script of its own, no photograph and no quotation.
+   Patua One sets the names; Andika, drawn to be read by people learning to, sets everything read. */
+body.room-community-showground { background: var(--csg-canvas); color: var(--csg-ink); font-family: 'Andika', sans-serif; font-size: 19px; line-height: 1.6; font-synthesis: none; }
+.csg-page { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+.room-community-showground a { color: var(--csg-grass); }
+.room-community-showground :focus-visible { outline: 3px solid var(--csg-grass); outline-offset: 3px; }
+.csg-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 16.5px; }
+.csg-top__note, .csg-eyebrow { margin: 0; color: var(--csg-ink-2); letter-spacing: .03em; }
+.csg-head { margin: 30px 0 18px; }
+.csg-page h1 { margin: 6px 0 12px; font-family: 'Patua One', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8.6vw, 96px); line-height: 1; color: var(--csg-pole); }
+.csg-lede { max-width: 68ch; margin: 0 0 20px; font-size: 20.5px; }
+.csg-page h2 { margin: 0 0 12px; font-family: 'Patua One', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.12; color: var(--csg-pole); }
+.csg-page h3 { font-family: 'Patua One', Georgia, serif; font-weight: 400; }
+.csg-art { display: block; width: 100%; height: auto; border: 1px solid var(--csg-line); border-radius: 14px; background: var(--csg-sky); }
+.csg-art__sky { fill: var(--csg-sky); }
+.csg-art__hedge { fill: var(--csg-hedge); }
+.csg-art__grass { fill: var(--csg-turf); }
+.csg-art__mown { fill: var(--csg-mown); }
+.csg-art__wall { fill: var(--csg-paper); stroke: var(--csg-line); stroke-width: 1.5; }
+.csg-art__inside { fill: var(--csg-shade); }
+.csg-art__stripe { fill: var(--csg-paper); }
+.csg-art__roof--fir, .csg-art__flag--fir { fill: var(--csg-fir); }
+.csg-art__roof--plum, .csg-art__flag--plum { fill: var(--csg-plum); }
+.csg-art__roof--moss, .csg-art__flag--moss { fill: var(--csg-moss); }
+.csg-art__roof--flag, .csg-art__flag--flag { fill: var(--csg-flag); }
+.csg-art__roof--sea, .csg-art__flag--sea { fill: var(--csg-sea); }
+.csg-art__roof--tea, .csg-art__flag--tea { fill: var(--csg-tea); }
+.csg-art__roof--heather, .csg-art__flag--heather { fill: var(--csg-heather); }
+.csg-art__pole { fill: var(--csg-pole); stroke: var(--csg-pole); stroke-width: 4; stroke-linecap: round; }
+.csg-art__arm, .csg-art__table { fill: var(--csg-pole); }
+.csg-art__rope, .csg-art__string { fill: none; stroke: var(--csg-rope); stroke-width: 2; stroke-linecap: round; }
+.csg-card { margin: 30px 0; padding: 26px 30px; background: var(--csg-paper); border: 1px solid var(--csg-line); border-radius: 18px; }
+.csg-card > p { max-width: 68ch; }
+.csg-pretend ul { margin: 10px 0 6px; padding-left: 22px; }
+.csg-pretend li { margin-bottom: 10px; max-width: 70ch; }
+/* The plan of the field: the stands in walking order, each with a peg in its own ink. */
+.csg-pitches { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px 22px; }
+.csg-pitch { padding: 10px 14px; border-left: 10px solid var(--csg-stand); background: var(--csg-canvas); border-radius: 4px; font-family: 'Patua One', Georgia, serif; font-size: 22px; line-height: 1.2; }
+.csg-pitch__says { display: block; margin-top: 4px; font-family: 'Andika', sans-serif; font-size: 16.5px; line-height: 1.4; color: var(--csg-ink-2); }
+/* A stand's ink, said once and used by its awning, its posters, its board's edge and its peg. */
+.csg-stand--fir, .csg-pitch--fir { --csg-stand: var(--csg-fir); }
+.csg-stand--plum, .csg-pitch--plum { --csg-stand: var(--csg-plum); }
+.csg-stand--moss, .csg-pitch--moss { --csg-stand: var(--csg-moss); }
+.csg-stand--flag, .csg-pitch--flag { --csg-stand: var(--csg-flag); }
+.csg-stand--sea, .csg-pitch--sea { --csg-stand: var(--csg-sea); }
+.csg-stand--tea, .csg-pitch--tea { --csg-stand: var(--csg-tea); }
+.csg-stand--heather, .csg-pitch--heather { --csg-stand: var(--csg-heather); }
+/* A stand: the awning in its ink, a scalloped edge under it, then canvas. */
+.csg-stand { margin: 44px 0; background: var(--csg-paper); border: 1px solid var(--csg-line); border-radius: 18px; overflow: hidden; scroll-margin-top: 16px; }
+.csg-awning { position: relative; padding: 22px 30px 30px; background: var(--csg-stand); color: var(--csg-paper); }
+.csg-awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: radial-gradient(circle at 20px 16px, var(--csg-paper) 15px, var(--csg-stand) 16px) 0 0 / 40px 14px repeat-x; }
+.csg-page .csg-awning__name { margin: 0; font-size: clamp(32px, 5.6vw, 54px); line-height: 1.05; color: var(--csg-paper); }
+.csg-awning__whose { margin: 6px 0 0; font-size: 17.5px; letter-spacing: .03em; color: var(--csg-gold); }
+.csg-stand__in { padding: 22px 30px 28px; }
+.csg-stand__intro { max-width: 68ch; margin: 0 0 8px; }
+.csg-stand__part { margin: 26px 0 0; font-size: 25px; color: var(--csg-pole); }
+.csg-stand__room { margin: 18px 0 0; font-size: 23px; }
+.csg-stand__seen { max-width: 68ch; margin: 26px 0 0; padding-top: 16px; border-top: 2px dashed var(--csg-line); font-size: 17.5px; color: var(--csg-ink-2); }
+.csg-stand__site { margin: 12px 0 0; font-size: 22px; }
+/* The posters: sheets printed in the stand's ink, tied on at both top corners. */
+.csg-posters { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 20px; }
+.csg-poster { position: relative; background: var(--csg-stand); border-radius: 3px; box-shadow: 0 3px 0 0 var(--csg-line); }
+.csg-poster::before, .csg-poster::after { content: ""; position: absolute; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--csg-canvas); }
+.csg-poster::before { left: 10px; }
+.csg-poster::after { right: 10px; }
+.room-community-showground .csg-poster__go { display: flex; flex-direction: column; gap: 8px; min-height: 232px; padding: 32px 18px 20px; color: var(--csg-paper); text-decoration: none; }
+.room-community-showground .csg-poster__go:focus-visible { outline-color: var(--csg-gold); outline-offset: -6px; }
+.csg-poster__kind { font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--csg-gold); }
+.csg-poster__name { font-family: 'Patua One', Georgia, serif; font-size: 25px; line-height: 1.14; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.csg-poster__says { font-size: 16.5px; line-height: 1.45; }
+/* The board: a notice sheet pinned to the tent wall, edged in the stand's ink. */
+.csg-board { margin: 28px 0 0; padding: 20px 24px 16px; background: var(--csg-canvas); border: 1px solid var(--csg-line); border-left: 12px solid var(--csg-stand); border-radius: 4px; }
+.csg-board__name { margin: 0 0 12px; font-size: 26px; line-height: 1.15; color: var(--csg-pole); }
+.csg-board__lines { margin: 0; padding-left: 20px; }
+.csg-board__lines li { margin-bottom: 11px; max-width: 72ch; font-size: 18px; }
+.csg-src { font-size: 16px; white-space: nowrap; }
+.csg-board__go { margin: 12px 0 0; font-size: 19px; }
+/* The table: a trestle, its name on the front rail, its leaflets on canvas. */
+.csg-table { margin: 28px 0 0; border: 1px solid var(--csg-line); border-bottom: 12px solid var(--csg-rope); border-radius: 8px; overflow: hidden; }
+.csg-table__name { margin: 0; padding: 12px 22px; background: var(--csg-pole); color: var(--csg-canvas); font-size: 24px; line-height: 1.15; }
+.csg-table__top { padding: 16px 22px 20px; background: var(--csg-shade); }
+.csg-table__says { margin: 0 0 12px; max-width: 66ch; }
+.csg-leaflets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.csg-leaflet { padding: 12px 14px; background: var(--csg-paper); border: 1px solid var(--csg-line); border-top: 6px solid var(--csg-stand); border-radius: 3px; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
+.csg-leaflet__says { display: block; margin-top: 4px; font-size: 16px; color: var(--csg-ink-2); }
+.csg-waylist { list-style: none; margin: 0; padding: 0; }
+.csg-waylist li { margin-bottom: 12px; font-size: 21px; }
+.csg-way__says { display: block; font-size: 17px; color: var(--csg-ink-2); }
+.csg-dialbox { margin: 30px 0; }
+@media (max-width: 620px) { .csg-card { padding: 20px 16px; } .csg-awning { padding: 18px 16px 26px; } .csg-stand__in { padding: 18px 16px 22px; } .csg-board { padding: 16px 14px 12px; } .csg-table__top { padding: 14px; } .csg-pitches { grid-template-columns: 1fr; } }
+
+/* §165 ── Small screens───────────────────────────────────────────────────────
    The street stacks; nothing is dropped. Every room reads at 360px. */
 
 @media (max-width: 720px) {
@@ -35989,7 +36112,7 @@ body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); fo
 }
 
 /* The Adventurer's Guild. A FORM STOPS BEING A FORM AT 375px, and this room
-   shipped with no rule here at all — which on a street whose §164 says every
+   shipped with no rule here at all — which on a street whose §165 says every
    room reads at 360px is a room that was never looked at on a phone. The class
    column is 82px of an available 339, so the posting was being squeezed into
    173px: three-line titles and a body reading as a ribbon, with the stamp
@@ -36113,7 +36236,7 @@ body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); fo
   .fo-knob input[type="range"] { width: calc(100% - 58px); }
 }
 
-/* §165 ── Print ───────────────────────────────────────────────────────────────
+/* §166 ── Print ───────────────────────────────────────────────────────────────
    The zine room's own rule, applied site-wide: if it needs colour to make
    sense, it does not go in the zine. Ink on paper, decoration dropped. */
 
