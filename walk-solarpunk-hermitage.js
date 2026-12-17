@@ -114,12 +114,17 @@
       var ice = kit.door('the-left-hand-of-darkness.html', { art: waymark(440, 560), name: 'Over the ice', no: 'The Left Hand of Darkness', label: 'hermit-walk-way', cls: 'hermit-walk-ice',
                                                              x: sw / 2 + 260, z: 900, w: 440, h: 560, turn: -0.5 });
       decor.push(ice);
+      // Helen Edgar's ask, 2026-12-17: the way back to the Community Showground, where Stimpunks has a stand. Ours, and Ryan's to keep or send back.
+      var fair = kit.door('community-showground.html', { art: waymark(440, 560), name: 'To the showground', no: 'The Community Showground', label: 'hermit-walk-way', cls: 'hermit-walk-ice',
+                                                         x: -sw / 2 - 260, z: 900, w: 440, h: 560, turn: 0.5 });
+      decor.push(fair);
       var page = kit.screen(kit.page, 'The Solarpunk Hermitage’s own page, in the cabin’s big window');
       var win = kit.item(page, { x: 0, z: END, w: sw, h: sh, y: SILL, cls: 'hermit-walk-window' });
 
       var stops = [
         kit.stop({ name: 'at the edge of the pitch, in full morning sun', spot: { x: 0, z: 0 } }),
         kit.stop({ name: 'at a waymark on the turf, the way over the ice to The Left Hand of Darkness, which comes in at Helen’s Faery Yurt', spot: kit.front(ice, F * 1.3), link: ice.link }, ice),
+        kit.stop({ name: 'at a waymark on the turf, the way to the Community Showground, where Stimpunks has a stand', spot: kit.front(fair, 620), link: fair.link }, fair),
         kit.stop({ name: 'by the sunflowers at the cabin’s door, their faces to the sun', spot: kit.front(flowers[1], 1200) }, flowers[1]),
         kit.stop({ name: 'at the cabin’s big window, with the room’s own page in it', spot: { x: 0, z: END - F }, link: page }, win)
       ];

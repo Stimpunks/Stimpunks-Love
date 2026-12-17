@@ -9220,6 +9220,8 @@ html[data-intensity="gentle"] .yurt-notebook__sweep.is-turning { animation: none
 .yurt-walk-way { --ps-way: var(--tallow); height: 130px; justify-content: center; padding: 14px 36px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.05; }
 .yurt-walk-way .ps-way__no { color: var(--candle); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; }
 .yurt-walk-arch .ps-way { top: 360px; height: 260px; padding: 0 160px; }
+.yurt-walk-fair .ps-way { top: 20px; }
+.yurt-walk-fair .ps-walkin { top: 180px; }
 .yurt-walk-pod .ps-way { --ps-way: var(--hearth); top: 230px; height: 260px; padding: 0 120px; font-size: 36px; }
 .yurt-walk-shroom .ps-way { --ps-way: var(--hearth); top: 548px; height: 170px; padding: 0 90px; }
 .yurt-walk-pod .ps-way__no, .yurt-walk-shroom .ps-way__no { color: var(--hearth); }
@@ -29303,6 +29305,10 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
    frame of silvered plank, and it is the one thing in the scene that takes a
    pointer. The planks stay grey: weathered timber goes silver. */
 .bgh-walk { --ps-frame: var(--bgh-bark-2); --ps-back: var(--bgh-sky); --ps-backcloth: none; }
+.bgh-walk-way { --ps-way: var(--bgh-bark); height: 140px; justify-content: center; padding: 10px 24px; font-size: 28px; line-height: 1.1; }
+.bgh-walk-way .ps-way__no { color: var(--bgh-bark); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.bgh-walk-post .ps-way { top: 22px; background: var(--bgh-plank); }
+.bgh-walk-post .ps-walkin { top: 196px; }
 .bgh-walk-frame {
   --ps-takes: auto; overflow: hidden; background: var(--bgh-sky);
   box-shadow: 0 0 0 14px var(--bgh-grain), 0 0 0 18px var(--bgh-bark-2);

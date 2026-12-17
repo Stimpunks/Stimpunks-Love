@@ -728,6 +728,8 @@
           c.fillText('the door, out to the campgrounds', d[0], d[1] + 40);
         });
         kit.sheet(map, size, size, top);
+        // Her ask, 2026-12-17: the way back to the Community Showground, where Autistic Realms has a stand.
+        stops.push({ name: 'just inside the door, facing back out: the way over the campgrounds to the Community Showground, where Autistic Realms has a stand', room: 'The Community Showground', page: 'community-showground.html', x: 0, z: R - 1.2, yaw: Math.PI, pitch: 0 });
         stops.push({ name: 'at the map on its lectern, just inside the door', x: lx, z: lz + 0.75, yaw: 0, pitch: -0.62 });
       })();
 

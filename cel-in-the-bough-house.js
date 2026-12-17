@@ -174,6 +174,8 @@
         stops: [
           { name: 'at the top of the ladder, up through the hatch', x: hx, z: hz - 0.9, yaw: 0 },
           { name: 'by the trunk, where the tree comes up through the floor', x: TX - 1.2, z: TZ - 1.2, yaw: -Math.PI * 0.75 },
+          // Helen Edgar's ask, 2026-12-17: the way back to the Community Showground, where GROVE has a stand. Ours, and Jess's to keep or send back.
+          { name: 'at the hatch, the way down the ladder and over the pebble paths to the Community Showground, where GROVE has a stand', room: 'The Community Showground', page: 'community-showground.html', x: hx, z: hz - 0.5, yaw: Math.PI, pitch: -0.3 },
           { name: 'at the west window, where the last sun comes in', x: -X + 1.6, z: -0.35, yaw: Math.PI / 2 },
           { name: 'at the north wall, with the room’s own page on it', x: 2.0, z: -Z + 2.0, yaw: 0, page: kit.page, frame: page },
           { name: 'at the shelf, with the one song on repeat', x: X - 1.55, z: 1.6, yaw: -Math.PI / 2, frame: song.el },

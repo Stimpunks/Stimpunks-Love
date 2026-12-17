@@ -42,6 +42,14 @@
     return el('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, 'aria-hidden': 'true', focusable: 'false' });
   }
 
+  // A small board on a post, the way down to the Community Showground.
+  function waypost(w, h) {
+    var s = svg(w, h);
+    s.appendChild(el('rect', { x: w / 2 - 10, y: 150, width: 20, height: h - 150, fill: 'var(--bgh-bark-2)' }));
+    s.appendChild(el('rect', { x: 6, y: 6, width: w - 12, height: 170, rx: 10, fill: 'var(--bgh-plank)', stroke: 'var(--bgh-bark)', 'stroke-width': 6 }));
+    return s;
+  }
+
   // A wall of silvered planks with a window in it, the grove's turned leaves
   // and the late sky through the glass.
   function wall(r, w, h, win) {
@@ -100,6 +108,10 @@
       var dog = kit.item(ben(220, 120), { x: 560, z: 700, w: 220, h: 120, turn: kit.RIGHT });
       decor.push(dog);
 
+      // Helen Edgar's ask, 2026-12-17: the way back to the Community Showground, where GROVE has a stand. Ours, and Jess's to keep or send back.
+      var fair = kit.door('community-showground.html', { art: waypost(400, 420), name: 'Down to the showground', no: 'The Community Showground', label: 'bgh-walk-way', cls: 'bgh-walk-post',
+                                                         x: -300, z: 820, w: 400, h: 420, turn: 0 });
+      decor.push(fair);
       var page = kit.screen(kit.page, 'The Bough House’s own page, on the north wall');
       var frame = kit.item(page, { x: 0, z: END, w: sw, h: sh, cls: 'bgh-walk-frame' });
 
@@ -107,6 +119,7 @@
         kit.stop({ name: 'up through the hatch in the floor, in the room in the boughs', spot: { x: 0, z: 0 } }),
         kit.stop({ name: 'at the trunk coming up through the middle of the room', spot: kit.front(tree, 700) }, tree),
         kit.stop({ name: 'by Ben, the tiny black dog, asleep on his cushion by the door', spot: kit.front(dog, 600) }, dog),
+        kit.stop({ name: 'at the post by the hatch, the way down to the Community Showground, where GROVE has a stand', spot: kit.front(fair, 620), link: fair.link }, fair),
         kit.stop({ name: 'at the north wall, with the room’s own page on it', spot: { x: 0, z: END - F }, link: page }, frame)
       ];
 

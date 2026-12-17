@@ -340,6 +340,15 @@
         stops.push(kit.stop({ name: o.stop, spot: kit.front(it, o.most), link: it.link }, it));
         return it;
       };
+      // Her ask, 2026-12-17: the way back to the Community Showground, where Autistic Realms has a stand,
+      // a board on a post standing just inside the door.
+      var fp = svg(420, 460);
+      fp.appendChild(el('rect', { x: 200, y: 150, width: 20, height: 310, fill: 'var(--timber)' }));
+      board(fp, 420, 20);
+      var fair = kit.door('community-showground.html', { art: fp, name: 'Out to the showground', no: 'The Community Showground', label: 'yurt-walk-way', cls: 'yurt-walk-fair',
+                                                         x: -330, z: 900, w: 420, h: 460, turn: 0 });
+      decor.push(fair);
+      stops.push(kit.stop({ name: 'by a post just inside the door, the way out to the Community Showground, where Autistic Realms has a stand', spot: kit.front(fair, 620), link: fair.link }, fair));
       way('play-pod.html', roundDoor(520, 620), { phi: -Math.PI * 0.16, r: R - 40, w: 520, h: 620, cls: 'yurt-walk-pod', most: F * 1.2,
         name: 'Into the Play Pod', stop: 'at the round door in the wall, the way into the Play Pod' });
       way('faery-myths-room.html', arch(640, 860), { phi: -Math.PI * 0.36, r: R - 50, w: 640, h: 860, cls: 'yurt-walk-arch', most: F * 1.2,

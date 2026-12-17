@@ -694,6 +694,8 @@
           // Helen Edgar's ask, 2026-12-16: the way over the ice, which comes in at her
           // yurt. Ours, and Ryan's to keep or send back.
           { name: 'on the path, where two sets of tracks lead off over the ice: the way to The Left Hand of Darkness, which comes in at Helen’s Faery Yurt', room: 'The Left Hand of Darkness', page: 'the-left-hand-of-darkness.html', x: 2.6, z: 0.4, yaw: Math.PI / 2, pitch: -0.05 },
+          // Helen Edgar's ask, 2026-12-17: the way back to the Community Showground, where Stimpunks has a stand. Ours, and Ryan's to keep or send back.
+          { name: 'on the path, facing back the way you came: the way to the Community Showground, where Stimpunks has a stand', room: 'The Community Showground', page: 'community-showground.html', x: 2.6, z: 0.9, yaw: Math.PI, pitch: -0.05 },
           { name: 'at the campfire, with the chairs all pointed at the television', x: 0, z: -14.0, yaw: 0, frame: tv.el },
           { name: 'at the coffee table, with the remote', x: 0, z: -15.1, yaw: 0, pitch: -0.5, frame: remote.el },
           { name: 'at the channel listing beside the television', x: 2.9, z: -18.6, yaw: 0, frame: guide.el },
