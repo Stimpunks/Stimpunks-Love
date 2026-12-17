@@ -52,7 +52,7 @@ DATA = json.loads((ROOT / "data" / "community-showground.json").read_text())
 PAGE = ROOT / "community-showground.html"
 CSS = (ROOT / "love.css").read_text()
 
-INKS = ("fir", "rose", "moss", "flag", "sea", "tea", "heather", "dawn", "jade", "chameleon", "bex", "melanie", "laura", "aurora", "tigger", "sensory")
+INKS = ("fir", "rose", "moss", "flag", "sea", "tea", "heather", "dawn", "jade", "chameleon", "bex", "melanie", "laura", "aurora", "tigger", "sensory", "viv")
 PRICE = re.compile(r"[£$€]\s*\d|\b\d+(\.\d\d)?\s*(pounds|dollars|euros|a month|a year)\b", re.I)
 BODY = re.compile(r"\b(heals?|healing|cures?|remed(y|ies)|good for (you|your)|boosts?|immune|detox\w*)\b", re.I)
 JUDGE = re.compile(r"\b(rosettes?|best in show|winners?|first prize|runner-up|order of merit)\b", re.I)

@@ -3301,11 +3301,11 @@
      canvas (--csg-canvas) and every card a paler sheet of it (--csg-paper). Each stand has an
      ink of its own, the colour of its marquee's roof, its posters and its awning: fir for Horizons Cafe,
      rose pink for Autistic Realms Retreat (Helen's own pick), moss for Grove Gathering, flag red for Stimpunks Offerings, tea for
-     Aut Collab Cafe, sea for Thriving Autistic Tea House, heather for AMASE Atrium, and dawn for Writing the Dawn, jade for Jade Farrington, chameleon for Courtney Chameleon, bex for Bex Milgate, melanie for Melanie Gruben Therapy, laura for Laura Hellfeld, aurora for Aurora Autistic Consulting, tigger for Tigger Pritchard, sensory for The Sensory Projects. --csg-gold is the small print on an ink. */
+     Aut Collab Cafe, sea for Thriving Autistic Tea House, heather for AMASE Atrium, and dawn for Writing the Dawn, jade for Jade Farrington, chameleon for Courtney Chameleon, bex for Bex Milgate, melanie for Melanie Gruben Therapy, laura for Laura Hellfeld, aurora for Aurora Autistic Consulting, tigger for Tigger Pritchard, sensory for The Sensory Projects, and viv for Viv Dawes Autistic Advocate. --csg-gold is the small print on an ink. */
   --csg-canvas: #F6EFDC; --csg-paper: #FFFCF1; --csg-ink: #24211C; --csg-ink-2: #575043;
   --csg-grass: #25592F; --csg-pole: #5F4023; --csg-gold: #F4D06A;
   --csg-fir: #1F5C46; --csg-rose: #BE4478; --csg-moss: #3D5A1E; --csg-flag: #9E1F36; --csg-sea: #1D4F7A; --csg-tea: #7A4110; --csg-heather: #4A3F8C;
-  --csg-dawn: #B4472E; --csg-jade: #16775F; --csg-chameleon: #5E6E12; --csg-bex: #4A5866; --csg-melanie: #8E2A6E; --csg-laura: #1D6B92; --csg-aurora: #6E3FAE; --csg-tigger: #9A5700; --csg-sensory: #0E6F7A;
+  --csg-dawn: #B4472E; --csg-jade: #16775F; --csg-chameleon: #5E6E12; --csg-bex: #4A5866; --csg-melanie: #8E2A6E; --csg-laura: #1D6B92; --csg-aurora: #6E3FAE; --csg-tigger: #9A5700; --csg-sensory: #0E6F7A; --csg-viv: #7B3592;
   --csg-line: #CDBF9C; --csg-turf: #7FB05C; --csg-mown: #93BF6C; --csg-sky: #C6E3EE; --csg-hedge: #4E7F45;
   --csg-rope: #B59A63; --csg-shade: #E4D8B8;
 
@@ -35980,6 +35980,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-art__roof--aurora, .csg-art__flag--aurora { fill: var(--csg-aurora); }
 .csg-art__roof--tigger, .csg-art__flag--tigger { fill: var(--csg-tigger); }
 .csg-art__roof--sensory, .csg-art__flag--sensory { fill: var(--csg-sensory); }
+.csg-art__roof--viv, .csg-art__flag--viv { fill: var(--csg-viv); }
 .csg-art__pole { fill: var(--csg-pole); stroke: var(--csg-pole); stroke-width: 4; stroke-linecap: round; }
 .csg-art__arm, .csg-art__table { fill: var(--csg-pole); }
 .csg-art__rope, .csg-art__string { fill: none; stroke: var(--csg-rope); stroke-width: 2; stroke-linecap: round; }
@@ -36011,6 +36012,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-stand--aurora, .csg-pitch--aurora { --csg-stand: var(--csg-aurora); }
 .csg-stand--tigger, .csg-pitch--tigger { --csg-stand: var(--csg-tigger); }
 .csg-stand--sensory, .csg-pitch--sensory { --csg-stand: var(--csg-sensory); }
+.csg-stand--viv, .csg-pitch--viv { --csg-stand: var(--csg-viv); }
 /* A stand: the awning in its ink, a scalloped edge under it, then canvas. */
 .csg-stand { margin: 44px 0; background: var(--csg-paper); border: 1px solid var(--csg-line); border-radius: 18px; overflow: hidden; scroll-margin-top: 16px; }
 .csg-awning { position: relative; padding: 22px 30px 30px; background: var(--csg-stand); color: var(--csg-paper); }

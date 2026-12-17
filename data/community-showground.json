@@ -1,6 +1,6 @@
 {
   "_what": "The Community Showground, a field past the Campgrounds with a stand for each of the places Helen Edgar makes, works for or stands alongside. Helen Edgar's asks, 2026-12-17: 'Create a community showground in stimpunks world', then 'add david's Horizons cafe and then also create in a similar style: Autistic Realms Retreat https://autisticrealms.com Grove Gathering https://gr0ve.org/ Stimpunks Offerings https://stimpunks.org', then 'also add https://autcollab.org Aut collab cafe and add Thriving Autistic Tea House https://thrivingautistic.org/ and also link to https://neurodivergentpractitioners.org/', then 'also add https://amase.org.uk/ AMASE Atrium'. Written into community-showground.html by tools/make-community-showground.py.",
-  "_checked": "2026-12-17. Every stand's posters, board lines and leaflets were read that day on the stand's own site, and each board line links the page it was read on. autisticrealms.com: its front page and /about/, /guides/, /shop/, /training/, /blog/, /community/, /contact/, /professional/ and /family/. gr0ve.org: its front page and /meet-the-team/, /vision-foundations/, /blog-resources/, /work-with-grove/, the three service pages, /referrals/, /mentoring-course/ and its policy pages. stimpunks.org: its front page and /about/, /aid/, /creators/, /space/overview/, /library/, /community/, /give/, /glossary/, /fieldguide/, /events/, /courses/ and /volunteer/. autcollab.org: its front page and /about/, /projects/, /projects/peer-support/, /projects/courses/, /projects/research/, /community/events/, /resources/, /books/ and /join/. thrivingautistic.org: its front page and /about-us/, /team/, /training/, /events-and-meetups/ and /join-us/. neurodivergentpractitioners.org: its front page and /about/, /membership/, /listings/, /language-guide/ and /commitments-to-neuroaffirming-practice/. amase.org.uk: its front page and /join/, /about/, /about/aims-and-objectives/, /about/history/, /about/constitution/, /workshops/, /resources/, /statements/ and /contact/. NO PRICE IS IN THIS FILE: prices change, and each site has its own. LEFT OUT ON PURPOSE: how many practitioners the directory lists (its own pages gave five different figures that day), whose trading name Neurodivergent Practitioners is (the two sites said different things), and anything a site's menu named that was not read. A poster or leaflet whose own page was not opened that day says only what the page that links to it said. writingthedawn.com: its front page and /about, /coaching and /workshops/autistic-burnout. jadefarrington.com: its front page and /about/ and /working-with-me/. chameleoncoaching.co.uk: its front page and /about, /coachingprogrammes and /thefierceheart. bexmilgatetherapy.com: its front page and /about, /therapy, /psychoeducation and /resources. melaniegrubentherapy.com: its front page and /neurodivergent-therapist-about/ and /lgbtqia-therapy-faq/. laurahellfeld.co.uk: its front page and /about/, /services/ and /projects-and-resources/. auroraconsulting.scot: its front page and /about, /what-we-do, /knowledge-centre and /publications. tiggerpritchard.com: its front page and /home, /services, /resources, /consultation and /pda. thesensoryprojects.co.uk: its front page and /online-college, /projects, /books, /conferences-training and /resources. LEFT OFF FROM THOSE: where Tigger Pritchard is based (three pages give three places), which of Laura Hellfeld's books are out (two pages disagree), and every pronoun, because none of those pages was read for one.",
+  "_checked": "2026-12-17. Every stand's posters, board lines and leaflets were read that day on the stand's own site, and each board line links the page it was read on. autisticrealms.com: its front page and /about/, /guides/, /shop/, /training/, /blog/, /community/, /contact/, /professional/ and /family/. gr0ve.org: its front page and /meet-the-team/, /vision-foundations/, /blog-resources/, /work-with-grove/, the three service pages, /referrals/, /mentoring-course/ and its policy pages. stimpunks.org: its front page and /about/, /aid/, /creators/, /space/overview/, /library/, /community/, /give/, /glossary/, /fieldguide/, /events/, /courses/ and /volunteer/. autcollab.org: its front page and /about/, /projects/, /projects/peer-support/, /projects/courses/, /projects/research/, /community/events/, /resources/, /books/ and /join/. thrivingautistic.org: its front page and /about-us/, /team/, /training/, /events-and-meetups/ and /join-us/. neurodivergentpractitioners.org: its front page and /about/, /membership/, /listings/, /language-guide/ and /commitments-to-neuroaffirming-practice/. amase.org.uk: its front page and /join/, /about/, /about/aims-and-objectives/, /about/history/, /about/constitution/, /workshops/, /resources/, /statements/ and /contact/. NO PRICE IS IN THIS FILE: prices change, and each site has its own. LEFT OUT ON PURPOSE: how many practitioners the directory lists (its own pages gave five different figures that day), whose trading name Neurodivergent Practitioners is (the two sites said different things), and anything a site's menu named that was not read. A poster or leaflet whose own page was not opened that day says only what the page that links to it said. writingthedawn.com: its front page and /about, /coaching and /workshops/autistic-burnout. jadefarrington.com: its front page and /about/ and /working-with-me/. chameleoncoaching.co.uk: its front page and /about, /coachingprogrammes and /thefierceheart. bexmilgatetherapy.com: its front page and /about, /therapy, /psychoeducation and /resources. melaniegrubentherapy.com: its front page and /neurodivergent-therapist-about/ and /lgbtqia-therapy-faq/. laurahellfeld.co.uk: its front page and /about/, /services/ and /projects-and-resources/. auroraconsulting.scot: its front page and /about, /what-we-do, /knowledge-centre and /publications. tiggerpritchard.com: its front page and /home, /services, /resources, /consultation and /pda. thesensoryprojects.co.uk: its front page and /online-college, /projects, /books, /conferences-training and /resources. LEFT OFF FROM THOSE: where Tigger Pritchard is based (three pages give three places), which of Laura Hellfeld's books are out (two pages disagree), and every pronoun, because none of those pages was read for one. autisticadvocate.co.uk (Viv Dawes Autistic Advocate): its front page and /about, /free-resources, /trainingforprofessionals and /supportforparents; linked without the tracking part of the address it was sent with.",
   "room": {
     "eyebrow": "a field past the Campgrounds · show day, every day",
     "note": "nothing is sold or judged here · every poster goes to the stand’s own site",
@@ -2058,6 +2058,119 @@
         }
       ],
       "seen": "The Sensory Projects has not seen this stand yet. It is Joanna Grace’s to keep, change or send back. Its courses, training and books are on its own site, where the prices are; nothing on this field is for sale."
+    },
+    {
+      "id": "viv-dawes-autistic-advocate",
+      "ink": "viv",
+      "name": "Viv Dawes Autistic Advocate",
+      "whose": "Viv Dawes’s own",
+      "site": "https://www.autisticadvocate.co.uk/",
+      "site_name": "Viv Dawes Autistic Advocate",
+      "hosts": [
+        "www.autisticadvocate.co.uk"
+      ],
+      "short": "Viv Dawes Autistic Advocate: training, support and books about autistic burnout.",
+      "intro": "A marquee with a table of free leaflets at the front and two books standing open on it. Viv Dawes is an independent advocate, consultant, author and trainer, working with neurodivergent adults, with professionals, and with parents of neurodivergent children and young people.",
+      "posters": [
+        {
+          "kind": "for professionals",
+          "name": "Training for professionals",
+          "says": "Training sessions for people who work with neurodivergent people, online and in person.",
+          "href": "https://www.autisticadvocate.co.uk/trainingforprofessionals"
+        },
+        {
+          "kind": "a course",
+          "name": "Autistic burnout and recovery",
+          "says": "A course of three or four hours on how autistic burnout shows itself in autistic people.",
+          "href": "https://www.autisticadvocate.co.uk/trainingforprofessionals"
+        },
+        {
+          "kind": "a session",
+          "name": "Understanding PDA",
+          "says": "Two hours on the basics of PDA and on supporting a PDA child or young person at school or at home.",
+          "href": "https://www.autisticadvocate.co.uk/trainingforprofessionals"
+        },
+        {
+          "kind": "for parents",
+          "name": "Parents Support",
+          "says": "One-to-one sessions and a monthly group for parents of autistic, PDA and AuDHD children and young people.",
+          "href": "https://www.autisticadvocate.co.uk/supportforparents"
+        },
+        {
+          "kind": "books",
+          "name": "Viv’s books",
+          "says": "Supporting children and young people through autistic burnout, for parents and professionals, and The young person’s guide to autistic burnout, for ages 12 to 17.",
+          "href": "https://www.autisticadvocate.co.uk/about"
+        },
+        {
+          "kind": "free to download",
+          "name": "Free Resources",
+          "says": "Free leaflets to download, on meltdowns, neurodiversity, masking, anxiety and autistic burnout.",
+          "href": "https://www.autisticadvocate.co.uk/free-resources"
+        }
+      ],
+      "boards": [
+        {
+          "name": "What Viv offers",
+          "read_on": "Viv Dawes Autistic Advocate",
+          "lines": [
+            {
+              "says": "Viv works with neurodivergent people aged 18 and over, with professionals, and with parents of neurodivergent children and young people.",
+              "source": "https://www.autisticadvocate.co.uk/about"
+            },
+            {
+              "says": "Viv describes the work as neuro-affirming, LGBTQ affirming, anti-racist and trauma informed.",
+              "source": "https://www.autisticadvocate.co.uk/"
+            },
+            {
+              "says": "Training for professionals runs online and in person, and one-to-one support for parents is over Zoom.",
+              "source": "https://www.autisticadvocate.co.uk/supportforparents"
+            },
+            {
+              "says": "Viv describes over thirty years of experience and training in several talking therapies.",
+              "source": "https://www.autisticadvocate.co.uk/about"
+            }
+          ],
+          "go": {
+            "href": "https://www.autisticadvocate.co.uk/",
+            "label": "Go to Viv Dawes Autistic Advocate"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "The leaflet table",
+          "says": "Free leaflets to take away, by the names Viv gives them.",
+          "leaflets": [
+            {
+              "name": "Autistic burnout",
+              "says": "a free leaflet",
+              "href": "https://www.autisticadvocate.co.uk/_files/ugd/14d85f_4683ef91c93d4d74a86438c47dc14ba4.pdf"
+            },
+            {
+              "name": "Burnout poster",
+              "says": "a free poster",
+              "href": "https://www.autisticadvocate.co.uk/_files/ugd/14d85f_539f27311ffd43578d4b4338ba76c2fa.pdf"
+            },
+            {
+              "name": "Meltdowns",
+              "says": "a free leaflet",
+              "href": "https://www.autisticadvocate.co.uk/_files/ugd/14d85f_ccffacbc9c324d60a69eb86bf347f2bc.pdf"
+            },
+            {
+              "name": "All the free resources",
+              "says": "the whole list",
+              "href": "https://www.autisticadvocate.co.uk/free-resources"
+            },
+            {
+              "name": "About",
+              "says": "who Viv is",
+              "href": "https://www.autisticadvocate.co.uk/about"
+            }
+          ]
+        }
+      ],
+      "seen": "Viv Dawes has not seen this stand yet. It is Viv’s to keep, change or send back. Training, support and books are on Viv’s own site, where the prices are; nothing on this field is a session or for sale."
     }
   ],
   "pretend": [
