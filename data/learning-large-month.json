@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-16T12:21Z",
+ "set": "2026-12-17T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -353,13 +353,13 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "btjS7OaffpM",
+   "id": "LMPo_oh-T1U",
    "source": "matt-wolfe",
-   "form": "short",
-   "title": "This had never been done before!",
-   "published": "2026-11-16T22:27:42Z",
+   "form": "long",
+   "title": "ChatGPT Just Changed How I Use My Computer",
+   "published": "2026-12-16T19:58:28Z",
    "state": "screen",
-   "runs": 77,
+   "runs": 1495,
    "channel": "Matt Wolfe"
   },
   {
@@ -563,16 +563,6 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "1aXBg-qQzgA",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "AI Just Got Cheaper. Here's Why That's a Problem for NVIDIA.",
-   "published": "2026-11-16T16:00:05Z",
-   "state": "screen",
-   "runs": 1233,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
-  },
-  {
    "id": "VkvoUCgHP6Q",
    "source": "nate-b-jones",
    "form": "long",
@@ -720,6 +710,16 @@
    "published": "2026-12-15T15:00:03Z",
    "state": "screen",
    "runs": 1441,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "YJRg0mnzS8k",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "AI Keeps Getting Better At Hacking. Amazon May Have Found A Fix.",
+   "published": "2026-12-16T15:00:10Z",
+   "state": "screen",
+   "runs": 928,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -973,6 +973,16 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "B8VvqTBBnYE",
+   "source": "theo",
+   "form": "long",
+   "title": "The Last Model Tier List of 2026 (I hope)",
+   "published": "2026-12-16T13:00:17Z",
+   "state": "screen",
+   "runs": 1780,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "l1PlTcVGqok",
    "source": "theo",
    "form": "short",
@@ -1003,14 +1013,14 @@
    "channel": "Theo - t3․gg"
   },
   {
-   "id": "oBI5-NabniU",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "The Pocket-Sized AI Voice Controller (Genspark VoicePad)",
-   "published": "2026-11-16T14:00:06Z",
+   "id": "jSa7wTzZ1Pg",
+   "source": "theo",
+   "form": "short",
+   "title": "Neon's Performance Fixes Are Insane",
+   "published": "2026-12-17T03:00:28Z",
    "state": "screen",
-   "runs": 477,
-   "channel": "Paul J Lipsky"
+   "runs": 32,
+   "channel": "Theo - t3․gg"
   },
   {
    "id": "LnNX_ZsTzxw",
@@ -1393,16 +1403,6 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "r7wECrPNz-I",
-   "source": "riley-brown",
-   "form": "short",
-   "title": "The Biggest Marketing Trend of 2027 #ManychatPartner",
-   "published": "2026-11-16T23:48:13Z",
-   "state": "screen",
-   "runs": 62,
-   "channel": "Riley Brown"
-  },
-  {
    "id": "RlXf5gHXj6c",
    "source": "riley-brown",
    "form": "short",
@@ -1491,16 +1491,6 @@
    "state": "screen",
    "runs": 157,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "XSehihyKFqw",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "The SIMPLEST Way To Make Money Online With Claude AI in 2026",
-   "published": "2026-11-16T13:25:09Z",
-   "state": "screen",
-   "runs": 1097,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "8Pg6G5h05hk",
@@ -1843,23 +1833,23 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "lJXEzzYaktY",
+   "id": "COi3px3Y33g",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Jensen's NVIDIA exit could crash the entire economy",
-   "published": "2026-11-16T15:40:26Z",
+   "form": "long",
+   "title": "I Told Claude to “Make No Mistakes” 100 Times (It Started Hiding Them)",
+   "published": "2026-12-16T14:12:24Z",
    "state": "screen",
-   "runs": 47,
+   "runs": 500,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "_qfxa2tCAeI",
+   "id": "Vqa1avJhcUI",
    "source": "nate-herk",
-   "form": "short",
-   "title": "Jensen's NVIDIA exit could make your AI more expensive",
-   "published": "2026-11-16T15:41:19Z",
+   "form": "long",
+   "title": "Claude Can Now Make AI Videos 7x Cheaper Than Seedance",
+   "published": "2026-12-17T04:00:50Z",
    "state": "screen",
-   "runs": 55,
+   "runs": 718,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2173,14 +2163,14 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "rLdgRGJDPx0",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "STOP Using These Claude Code Plugins (You're Nerfing Yourself)",
-   "published": "2026-11-17T06:43:52Z",
+   "id": "zmVtWmWrfFY",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Want To Sell Larger AI Deals? You Need This.",
+   "published": "2026-12-16T17:56:37Z",
    "state": "screen",
-   "runs": 1087,
-   "channel": "Chase AI"
+   "runs": 53,
+   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "9hrWmqvg_tA",
@@ -2373,6 +2363,16 @@
    "channel": "Chase AI"
   },
   {
+   "id": "40fRFV6Yu4A",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "Stop Using One AI at a Time (Do This Instead)",
+   "published": "2026-12-16T17:11:04Z",
+   "state": "screen",
+   "runs": 915,
+   "channel": "Chase AI"
+  },
+  {
    "id": "BWxWumlw9mI",
    "source": "chase-ai",
    "form": "short",
@@ -2533,6 +2533,16 @@
    "channel": "Chase AI"
   },
   {
+   "id": "BVQrYKwfLXA",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Cut AI coding costs with Databricks Unity Gateway",
+   "published": "2026-12-16T22:01:26Z",
+   "state": "screen",
+   "runs": 79,
+   "channel": "Chase AI"
+  },
+  {
    "id": "vKobP6DkC1E",
    "source": "greg-isenberg",
    "form": "long",
@@ -2626,10 +2636,20 @@
    "id": "7H-_TUMqiQA",
    "source": "greg-isenberg",
    "form": "long",
-   "title": "ChatGPT's Skydive Just Changed How I'll Use My Computer",
+   "title": "14 Days of Skydive in 18 Minutes (VERDICT)",
    "published": "2026-12-16T01:00:13Z",
    "state": "screen",
    "runs": 1080,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "14dHmsTnBpk",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Self-Running AI Businesses Are Here with Grok Bot",
+   "published": "2026-12-16T22:00:11Z",
+   "state": "screen",
+   "runs": 1977,
    "channel": "Greg Isenberg"
   },
   {
@@ -3093,6 +3113,16 @@
    "channel": "Jay E | RoboNuggets"
   },
   {
+   "id": "rXAUswb1pyM",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "Watch This Before you Design Anything with Claude (UI Libraries)",
+   "published": "2026-12-17T00:22:01Z",
+   "state": "screen",
+   "runs": 810,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
    "id": "vfZpSJAnhJY",
    "source": "robonuggets",
    "form": "short",
@@ -3278,13 +3308,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3292,13 +3322,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3306,13 +3336,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3320,13 +3350,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3334,13 +3364,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3348,13 +3378,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3362,13 +3392,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3376,13 +3406,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3390,13 +3420,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3404,13 +3434,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3418,13 +3448,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3432,13 +3462,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3446,13 +3476,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   },
@@ -3460,13 +3490,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-16T12:21:31Z"
+     "2026-12-17T12:20:52Z"
     ]
    ]
   }
