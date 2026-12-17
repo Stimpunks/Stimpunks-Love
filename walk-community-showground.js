@@ -57,6 +57,15 @@
     [90, w - 90].forEach(function (cx) { put(s, 'rect', { x: cx - 20, y: eave + 30, width: 40, height: 70, rx: 20, fill: 'var(--csg-canvas)', stroke: 'var(--csg-line)', 'stroke-width': 3 }); });
     return s;
   }
+  // A signpost to a stand's home elsewhere on the street: a post and a board
+  // in the stand's ink. The words are the way's own, laid over it.
+  function signpost(w, h, ink) {
+    var s = svg(w, h), m = w / 2;
+    put(s, 'rect', { x: m - 9, y: 40, width: 18, height: h - 40, fill: 'var(--csg-pole)' });
+    put(s, 'rect', { x: 6, y: 20, width: w - 12, height: 250, rx: 18, fill: 'var(' + ink + ')' });
+    put(s, 'rect', { x: 20, y: 34, width: w - 40, height: 222, rx: 12, fill: 'var(--csg-paper)' });
+    return s;
+  }
   // Bunting: a rope with flags in every stand's ink.
   function bunting(w, inks) {
     var s = svg(w, 160);
@@ -102,7 +111,7 @@
     build: function (kit) {
       var F = kit.F;
       // csg:stands:begin
-      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather"}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
+      var STANDS = [{"name": "Horizons Cafe", "ink": "fir", "room": {"href": "horizons-cafe.html", "label": "Go up to Horizons Cafe", "says": "the whole room, at the top of the cable car"}}, {"name": "Autistic Realms Retreat", "ink": "rose", "room": {"href": "faery-yurt.html", "label": "Walk over to the Faery Yurt", "says": "Helen’s own home on the campgrounds"}}, {"name": "Grove Gathering", "ink": "moss", "room": {"href": "the-bough-house.html", "label": "Walk over to the Bough House", "says": "Jess’s tree house on the campgrounds"}}, {"name": "Stimpunks Offerings", "ink": "flag", "room": {"href": "solarpunk-hermitage.html", "label": "Walk over to the Solarpunk Hermitage", "says": "Ryan’s cabin on the campgrounds"}}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather", "room": {"href": "luis-burrow.html", "label": "Walk over to Luis’s Burrow", "says": "Luis’s home on the campgrounds"}}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
       function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', tea: '--csg-tea', sea: '--csg-sea', heather: '--csg-heather', dawn: '--csg-dawn', jade: '--csg-jade', chameleon: '--csg-chameleon', bex: '--csg-bex', melanie: '--csg-melanie', laura: '--csg-laura', aurora: '--csg-aurora', tigger: '--csg-tigger', sensory: '--csg-sensory' }[k]; }
       function LIFT(from, k, o) {
         switch (k) {
@@ -148,6 +157,12 @@
         var board = LIFT(page, s.ink, { x: x - side * 40, y: 60, z: z, w: 760, turn: turn, cls: 'csg-walk-board' });
         stops.push(kit.stop({ name: 'at the marquee of ' + s.name + ', its stand in the doorway: the posters, the board and the table of leaflets, every one a link',
           spot: kit.front(board, F * 1.3), link: { focus: function (o) { var a = board.el.querySelector('a'); if (a) a.focus(o); } } }, board));
+        if (s.room) {
+          var post = kit.door(s.room.href, { art: signpost(420, 760, ink), name: s.room.label, no: s.room.says, label: 'csg-walk-way', cls: 'csg-walk-post',
+                                             x: side * 520, z: z - 420, w: 420, h: 760, turn: turn });
+          decor.push(post);
+          stops.push(kit.stop({ name: 'beside the marquee of ' + s.name + ', at the signpost: ' + s.room.label, spot: kit.front(post), link: post.link }, post));
+        }
       });
       // Bunting across the way between each pair, and bales to sit on.
       for (var z = FIRST + 300; z < END - 600; z += GAP) {

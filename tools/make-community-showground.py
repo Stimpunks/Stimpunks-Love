@@ -331,7 +331,7 @@ def main():
     # The field on Cel Street and on Paper Street (Helen's ask, the same day: "Build it in 3D"): a
     # marquee for every stand, its name and ink written into both files between csg:stands markers,
     # never by hand, and both rooms open off the Campgrounds, which has a way into them.
-    stands = [{"name": s["name"], "ink": s["ink"]} for s in DATA["stands"]]
+    stands = [dict({"name": s["name"], "ink": s["ink"]}, **({"room": {"href": s["room"]["href"], "label": s["room"]["label"], "says": s["room"]["says"]}} if s.get("room") else {})) for s in DATA["stands"]]
     pad = "\n      "
     line = ("var STANDS = " + json.dumps(stands, ensure_ascii=False) + ";" + pad
             + "function INK(k) { return { " + ", ".join(f"{s['ink']}: '--csg-{s['ink']}'" for s in stands) + " }[k]; }" + pad

@@ -47,7 +47,7 @@
       var T = kit.THREE, at = kit.at, box = kit.box, cyl = kit.cyl;
       var M = function (a, b) { return new T.Matrix4().multiplyMatrices(a, b); };
       // csg:stands:begin
-      var STANDS = [{"name": "Horizons Cafe", "ink": "fir"}, {"name": "Autistic Realms Retreat", "ink": "rose"}, {"name": "Grove Gathering", "ink": "moss"}, {"name": "Stimpunks Offerings", "ink": "flag"}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather"}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
+      var STANDS = [{"name": "Horizons Cafe", "ink": "fir", "room": {"href": "horizons-cafe.html", "label": "Go up to Horizons Cafe", "says": "the whole room, at the top of the cable car"}}, {"name": "Autistic Realms Retreat", "ink": "rose", "room": {"href": "faery-yurt.html", "label": "Walk over to the Faery Yurt", "says": "Helen’s own home on the campgrounds"}}, {"name": "Grove Gathering", "ink": "moss", "room": {"href": "the-bough-house.html", "label": "Walk over to the Bough House", "says": "Jess’s tree house on the campgrounds"}}, {"name": "Stimpunks Offerings", "ink": "flag", "room": {"href": "solarpunk-hermitage.html", "label": "Walk over to the Solarpunk Hermitage", "says": "Ryan’s cabin on the campgrounds"}}, {"name": "Aut Collab Cafe", "ink": "tea"}, {"name": "Thriving Autistic Tea House", "ink": "sea"}, {"name": "AMASE Atrium", "ink": "heather", "room": {"href": "luis-burrow.html", "label": "Walk over to Luis’s Burrow", "says": "Luis’s home on the campgrounds"}}, {"name": "Writing the Dawn", "ink": "dawn"}, {"name": "Jade Farrington", "ink": "jade"}, {"name": "Courtney Chameleon", "ink": "chameleon"}, {"name": "Bex Milgate", "ink": "bex"}, {"name": "Melanie Gruben Therapy", "ink": "melanie"}, {"name": "Laura Hellfeld", "ink": "laura"}, {"name": "Aurora Autistic Consulting", "ink": "aurora"}, {"name": "Tigger Pritchard", "ink": "tigger"}, {"name": "The Sensory Projects", "ink": "sensory"}];
       function INK(k) { return { fir: '--csg-fir', rose: '--csg-rose', moss: '--csg-moss', flag: '--csg-flag', tea: '--csg-tea', sea: '--csg-sea', heather: '--csg-heather', dawn: '--csg-dawn', jade: '--csg-jade', chameleon: '--csg-chameleon', bex: '--csg-bex', melanie: '--csg-melanie', laura: '--csg-laura', aurora: '--csg-aurora', tigger: '--csg-tigger', sensory: '--csg-sensory' }[k]; }
       function LIFT(from, k, o) {
         switch (k) {
@@ -179,6 +179,16 @@
         var fx = px + Math.sin(yaw) * (R + 1.2), fz = pz + Math.cos(yaw) * (R + 1.2);
         stops.push({ name: 'at the marquee of ' + s.name + ', its stand inside it: the posters, the board and the table of leaflets, every one a link',
           x: fx, z: fz, yaw: yaw, pitch: 0.02, frame: stand.el });
+        // A stand whose people have a home on the street has a signpost to it
+        // beside the doorway, and standing at it is the way through.
+        if (s.room) {
+          var sp = M(g, at(R + 0.95, 0, R - 0.1));
+          cyl(0.06, 0.07, 2.1, M(sp, at(0, 1.05, 0)), '--csg-pole', false, 6);
+          sign(M(sp, at(0, 1.75, 0.08)), [s.room.label, s.room.says], 1.6, ink);
+          var sx = px + Math.sin(yaw) * (R + 2.4) + Math.cos(yaw) * (R + 0.95), sz = pz + Math.cos(yaw) * (R + 2.4) - Math.sin(yaw) * (R + 0.95);
+          stops.push({ name: 'beside the marquee of ' + s.name + ', at the signpost: ' + s.room.label, room: s.room.says, page: s.room.href,
+            x: sx, z: sz, yaw: yaw, pitch: 0.06 });
+        }
         return { x: px, z: pz, top: WALL + PEAK + 0.9, yaw: yaw, ink: ink };
       }
       var tents = STANDS.map(function (s, i) { return marquee(s, i, STANDS.length); });
