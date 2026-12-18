@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-17T12:20Z",
+ "set": "2026-12-18T12:21Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -110,16 +110,6 @@
    "published": "2026-12-07T11:47:04Z",
    "state": "screen",
    "runs": 1137,
-   "channel": "Tina Huang"
-  },
-  {
-   "id": "kmnApfAmoj0",
-   "source": "tina-huang",
-   "form": "short",
-   "title": "arduino local AI build",
-   "published": "2026-11-18T12:00:28Z",
-   "state": "screen",
-   "runs": 110,
    "channel": "Tina Huang"
   },
   {
@@ -151,16 +141,6 @@
    "state": "screen",
    "runs": 67,
    "channel": "Tina Huang"
-  },
-  {
-   "id": "JhZB3spnuIY",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Google's New Way Of Using Claude Code Is Insane",
-   "published": "2026-11-17T16:31:22Z",
-   "state": "screen",
-   "runs": 827,
-   "channel": "AI LABS"
   },
   {
    "id": "M2obvRkNHXw",
@@ -283,14 +263,14 @@
    "channel": "AI LABS"
   },
   {
-   "id": "JVHkb8PTMvc",
-   "source": "matt-wolfe",
+   "id": "uGon_IFPOpc",
+   "source": "ai-labs",
    "form": "long",
-   "title": "OpenAI GPT-6.2 Astra is Here - It's Not What You Think",
-   "published": "2026-11-18T01:43:27Z",
+   "title": "This New Release Just Gave Claude Code Its Own Skydive",
+   "published": "2026-12-17T15:25:13Z",
    "state": "screen",
-   "runs": 898,
-   "channel": "Matt Wolfe"
+   "runs": 787,
+   "channel": "AI LABS"
   },
   {
    "id": "-oA6oLxWpJg",
@@ -360,16 +340,6 @@
    "published": "2026-12-16T19:58:28Z",
    "state": "screen",
    "runs": 1495,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "LxKNPrXBuyU",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "ChatGPT 6.2 Astra is \"A Mess\"",
-   "published": "2026-11-17T23:38:50Z",
-   "state": "screen",
-   "runs": 87,
    "channel": "Matt Wolfe"
   },
   {
@@ -563,6 +533,16 @@
    "channel": "Matt Wolfe"
   },
   {
+   "id": "gPHHwIfr_7Y",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "3 ChatGPT \"Skydive\" Tricks You Need to Try!",
+   "published": "2026-12-17T21:39:05Z",
+   "state": "screen",
+   "runs": 62,
+   "channel": "Matt Wolfe"
+  },
+  {
    "id": "VkvoUCgHP6Q",
    "source": "nate-b-jones",
    "form": "long",
@@ -723,26 +703,6 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "KBshUcE-JrI",
-   "source": "nate-b-jones",
-   "form": "short",
-   "title": "Why is everything shutting down at once? #cybersecurity #news #tech",
-   "published": "2026-11-17T14:00:32Z",
-   "state": "screen",
-   "runs": 153,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
-  },
-  {
-   "id": "MgI7YCbLS8c",
-   "source": "nate-b-jones",
-   "form": "short",
-   "title": "It’s not just you: Everything is going down #internet #tech #breaking",
-   "published": "2026-11-18T01:00:22Z",
-   "state": "screen",
-   "runs": 135,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
-  },
-  {
    "id": "lcl9nu98AYI",
    "source": "nate-b-jones",
    "form": "short",
@@ -860,6 +820,16 @@
    "published": "2026-12-14T15:00:26Z",
    "state": "screen",
    "runs": 43,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "OY7OxYSk520",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "What my family was hiding… discovered by AI (GPT Astra 6.3)  🔎 #ai #history #familytree",
+   "published": "2026-12-17T15:00:05Z",
+   "state": "screen",
+   "runs": 81,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -983,6 +953,16 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "oOSVfJ3PUIs",
+   "source": "theo",
+   "form": "long",
+   "title": "My New Favorite Skill Is Effortless",
+   "published": "2026-12-17T13:00:34Z",
+   "state": "screen",
+   "runs": 1331,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "l1PlTcVGqok",
    "source": "theo",
    "form": "short",
@@ -1023,14 +1003,14 @@
    "channel": "Theo - t3․gg"
   },
   {
-   "id": "LnNX_ZsTzxw",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Claude Now Creates Cinematic Animations (Free Skill)",
-   "published": "2026-11-17T14:00:14Z",
+   "id": "eyyFQYk_mvA",
+   "source": "theo",
+   "form": "short",
+   "title": "Neon Changed My Criteria for Frontier Models",
+   "published": "2026-12-18T01:00:31Z",
    "state": "screen",
-   "runs": 923,
-   "channel": "Paul J Lipsky"
+   "runs": 41,
+   "channel": "Theo - t3․gg"
   },
   {
    "id": "AbfheTIO2Ec",
@@ -1201,16 +1181,6 @@
    "state": "screen",
    "runs": 1032,
    "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "ZAe1nZKChfE",
-   "source": "austin-marchese",
-   "form": "long",
-   "title": "Stop Building Claude Projects Nobody Wants. Copy Alexandr Wang Instead",
-   "published": "2026-11-17T16:00:17Z",
-   "state": "screen",
-   "runs": 1106,
-   "channel": "Austin Marchese"
   },
   {
    "id": "UUg5oij7ptw",
@@ -1403,6 +1373,16 @@
    "channel": "Riley Brown"
   },
   {
+   "id": "uKhoC9S5zMs",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "GPT-6.3 Astra FINALLY Solved Video Editing...",
+   "published": "2026-12-17T22:49:05Z",
+   "state": "screen",
+   "runs": 1959,
+   "channel": "Riley Brown"
+  },
+  {
    "id": "RlXf5gHXj6c",
    "source": "riley-brown",
    "form": "short",
@@ -1491,36 +1471,6 @@
    "state": "screen",
    "runs": 157,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "8Pg6G5h05hk",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Anthropic Just Released the New Rules of Claude Code",
-   "published": "2026-11-17T13:26:00Z",
-   "state": "screen",
-   "runs": 580,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "WkVxf22JLHI",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "AI Didn’t Hack the Banks (Here’s What Did)",
-   "published": "2026-11-17T18:59:23Z",
-   "state": "screen",
-   "runs": 266,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "e5b4lgf2jXE",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Tested Astra 6.2 vs. Fable 5.2. What You Need to Know.",
-   "published": "2026-11-18T03:11:31Z",
-   "state": "screen",
-   "runs": 1778,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "BqFimJpU1g8",
@@ -1853,53 +1803,13 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "ddRTZOai7NU",
+   "id": "0GFJIq8QNbY",
    "source": "nate-herk",
-   "form": "short",
-   "title": "GPT-6.2 Astra is HEREEEEE",
-   "published": "2026-11-17T18:28:38Z",
+   "form": "long",
+   "title": "Anthropic's New Rules for Building 24/7 AI Agents",
+   "published": "2026-12-17T14:09:58Z",
    "state": "screen",
-   "runs": 47,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "FwWuO8ZUzV8",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Did AI Hack the Banks?",
-   "published": "2026-11-17T19:50:04Z",
-   "state": "screen",
-   "runs": 58,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "hc34VXRoX7s",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Claude Can Run a GTA 6 Clipping Channel on Autopilot",
-   "published": "2026-11-17T23:30:04Z",
-   "state": "screen",
-   "runs": 51,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "IG7WdwAJpro",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "GPT-6.2 Astra is over 7x cheaper than Fable 5.2",
-   "published": "2026-11-18T04:26:56Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "_76y5N_5KsU",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "AI Models Get Nerfed After Launch (Here's the Proof)",
-   "published": "2026-11-18T12:00:39Z",
-   "state": "screen",
-   "runs": 68,
+   "runs": 740,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2173,16 +2083,6 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "9hrWmqvg_tA",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "I Tested Astra 6.2 vs Fable 5.2 (The Astra Hate Is Real)",
-   "published": "2026-11-18T03:17:54Z",
-   "state": "screen",
-   "runs": 1378,
-   "channel": "Chase AI"
-  },
-  {
    "id": "IyuUR51Mu4I",
    "source": "chase-ai",
    "form": "long",
@@ -2373,13 +2273,13 @@
    "channel": "Chase AI"
   },
   {
-   "id": "BWxWumlw9mI",
+   "id": "bs5dZr_g2NU",
    "source": "chase-ai",
-   "form": "short",
-   "title": "Top 5 Claude Plugins Every New User MUST Install",
-   "published": "2026-11-17T17:00:21Z",
+   "form": "long",
+   "title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users",
+   "published": "2026-12-18T00:57:35Z",
    "state": "screen",
-   "runs": 81,
+   "runs": 684,
    "channel": "Chase AI"
   },
   {
@@ -2540,6 +2440,56 @@
    "published": "2026-12-16T22:01:26Z",
    "state": "screen",
    "runs": 79,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "dz0BZDUH_GQ",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Someone Just Open-Sourced OpenAI's Skydive",
+   "published": "2026-12-17T20:15:14Z",
+   "state": "screen",
+   "runs": 26,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "mA1cJNslMGU",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "This Free Skydive Alternative Runs 100% Offline",
+   "published": "2026-12-17T22:30:03Z",
+   "state": "screen",
+   "runs": 26,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "dC2XuPzVEAg",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Someone Rebuilt OpenAI's Skydive in Rust",
+   "published": "2026-12-18T02:00:22Z",
+   "state": "screen",
+   "runs": 27,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "8NnkxtFzY9g",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Somebody Rebuilt Blender for AI Agents (Sculta)",
+   "published": "2026-12-18T06:00:01Z",
+   "state": "screen",
+   "runs": 42,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "pbovLBYDz5c",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Run Your Own Uncensored AI Model Offline (Free)",
+   "published": "2026-12-18T09:45:16Z",
+   "state": "screen",
+   "runs": 39,
    "channel": "Chase AI"
   },
   {
@@ -2893,14 +2843,44 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "gl2U4fGTr6g",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "OpenAI's New Breakthrough Is... Utter Chaos",
-   "published": "2026-11-17T12:46:24Z",
+   "id": "sQtye43eyTs",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Here's how Grok Bot runs my business",
+   "published": "2026-12-17T17:25:56Z",
    "state": "screen",
-   "runs": 373,
-   "channel": "Two Minute Papers"
+   "runs": 87,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "0uwWzdWdaWg",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Feeling behind on AI? You're probably ahead",
+   "published": "2026-12-17T19:00:00Z",
+   "state": "screen",
+   "runs": 81,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "J5f6LL-drc0",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "My Grok Bot finds me Business Ideas 24/7",
+   "published": "2026-12-18T01:36:32Z",
+   "state": "screen",
+   "runs": 49,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "v4Ze_BUV9xw",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "ChatGPT's Skydive vs Computer Use",
+   "published": "2026-12-18T03:00:01Z",
+   "state": "screen",
+   "runs": 58,
+   "channel": "Greg Isenberg"
   },
   {
    "id": "Cy7Wz6Z4TWU",
@@ -3123,6 +3103,16 @@
    "channel": "Jay E | RoboNuggets"
   },
   {
+   "id": "UYVDOcW9WvE",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "Astra GPT-6.3 & C++ Just Unlocked a New Era for AI Video (No Higgsfield)",
+   "published": "2026-12-18T00:01:14Z",
+   "state": "screen",
+   "runs": 870,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
    "id": "vfZpSJAnhJY",
    "source": "robonuggets",
    "form": "short",
@@ -3308,13 +3298,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3322,13 +3312,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3336,13 +3326,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3350,13 +3340,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3364,13 +3354,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3378,13 +3368,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3392,13 +3382,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3406,13 +3396,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3420,13 +3410,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3434,13 +3424,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3448,13 +3438,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3462,13 +3452,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3476,13 +3466,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   },
@@ -3490,13 +3480,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-17T12:20:52Z"
+     "2026-12-18T12:21:20Z"
     ]
    ]
   }
