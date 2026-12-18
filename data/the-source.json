@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-17T12:12Z",
+  "set": "2026-12-18T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "love",
@@ -438,6 +438,16 @@
       "feed": "https://github.com/Stimpunks/Stimpunks-Love/commits/main.atom",
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
+        {
+          "title": "Randimals and Spectrum Space on the Community Showground, and two sta…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f2865d774a8938e12ab847ae9d3593be9d73dbd4",
+          "date": "2026-12-17T17:11:02Z",
+          "sha": "f2865d7",
+          "by": [
+            "AutisticRealms",
+            "Claude Opus 5.5"
+          ]
+        },
         {
           "title": "Viv Dawes Autistic Advocate on the Community Showground",
           "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f63b5e172b0f2a7d943e75826dc5337d44d52d59",
@@ -487,19 +497,9 @@
             "AutisticRealms",
             "Claude Opus 5.5"
           ]
-        },
-        {
-          "title": "Four showground stands lead to their homes on the campgrounds, and back",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/3ccdfc1647fc1ff90fab79d70e51b32cf3644818",
-          "date": "2026-12-17T07:27:55Z",
-          "sha": "3ccdfc1",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     },
     {
       "id": "garden",
@@ -568,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-17T12:12Z"
+      "read": "2026-12-18T12:16Z"
     }
   ]
 }
