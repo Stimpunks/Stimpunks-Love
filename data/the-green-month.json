@@ -9,19 +9,19 @@
    "channel_id": "UCj0VqueTI8SeTUS4rykh7Pw"
   }
  ],
- "set": "2026-12-16T12:35Z",
+ "set": "2026-12-18T12:25Z",
  "covered": {
   "future-in-bloom": {
    "long": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-16T12:35:15Z"
+     "2026-12-18T12:25:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:14:21Z",
-     "2026-12-16T12:35:15Z"
+     "2026-12-18T12:25:20Z"
     ]
    ]
   }
@@ -35,16 +35,6 @@
    "published": "2026-12-02T13:00:27Z",
    "state": "screen",
    "runs": 2158,
-   "channel": "Future in Bloom with Steph Speirs"
-  },
-  {
-   "id": "f5KruRumTuI",
-   "source": "future-in-bloom",
-   "form": "short",
-   "title": "More Good Climate Updates!",
-   "published": "2026-11-17T13:00:27Z",
-   "state": "screen",
-   "runs": 68,
    "channel": "Future in Bloom with Steph Speirs"
   },
   {
@@ -75,6 +65,16 @@
    "published": "2026-12-08T12:00:02Z",
    "state": "screen",
    "runs": 128,
+   "channel": "Future in Bloom with Steph Speirs"
+  },
+  {
+   "id": "KNn4xbmI0u0",
+   "source": "future-in-bloom",
+   "form": "short",
+   "title": "Good News In Climate Innovation",
+   "published": "2026-12-16T14:45:15Z",
+   "state": "screen",
+   "runs": 66,
    "channel": "Future in Bloom with Steph Speirs"
   }
  ]
