@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "rzLS8pVeDwE",
-   "source": "acl",
-   "form": "long",
-   "title": "Ty Myers - Whiskey River | Willie Nelson Cover on ACLTV",
-   "published": "2026-11-17T22:53:27Z",
-   "state": "screen",
-   "runs": 291,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "nT2jAC47n8c",
    "source": "acl",
    "form": "long",
@@ -191,56 +181,6 @@
    "state": "screen",
    "runs": 28,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "EnyEhyR5aDs",
-   "source": "kexp",
-   "form": "long",
-   "title": "Croz Boyce - Full Performance (Live on KEXP)",
-   "published": "2026-11-17T16:00:14Z",
-   "state": "screen",
-   "runs": 3184,
-   "channel": "KEXP"
-  },
-  {
-   "id": "u62vVY0Bct8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - Guns Out (Live on KEXP)",
-   "published": "2026-11-18T12:00:06Z",
-   "state": "screen",
-   "runs": 194,
-   "channel": "KEXP"
-  },
-  {
-   "id": "L9d0rHMxJa0",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - Swinging At Ghosts (Live on KEXP)",
-   "published": "2026-11-18T12:00:13Z",
-   "state": "screen",
-   "runs": 173,
-   "channel": "KEXP"
-  },
-  {
-   "id": "bU6gHOnNsFY",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - Supreme Leader (Live on KEXP)",
-   "published": "2026-11-18T12:00:24Z",
-   "state": "screen",
-   "runs": 202,
-   "channel": "KEXP"
-  },
-  {
-   "id": "8v6CNzYWfV0",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - I Like It, It's Nice (Live on KEXP)",
-   "published": "2026-11-18T12:00:38Z",
-   "state": "screen",
-   "runs": 242,
-   "channel": "KEXP"
   },
   {
    "id": "VWE0CAIrALU",
@@ -1053,13 +993,53 @@
    "channel": "KEXP"
   },
   {
-   "id": "-p9ozo0qcwo",
+   "id": "i8ESrxjhcIs",
    "source": "kexp",
-   "form": "short",
-   "title": "Croz Boyce performs \"Towson Acid\" & more Live on KEXP",
-   "published": "2026-11-17T18:33:19Z",
+   "form": "long",
+   "title": "Blackbraid - Full Performance (Live on KEXP)",
+   "published": "2026-12-17T16:00:12Z",
    "state": "screen",
-   "runs": 62,
+   "runs": 2056,
+   "channel": "KEXP"
+  },
+  {
+   "id": "nuhHBTvPRfE",
+   "source": "kexp",
+   "form": "long",
+   "title": "Twin Temple - I Am A Witch (Live on KEXP)",
+   "published": "2026-12-18T12:00:00Z",
+   "state": "screen",
+   "runs": 183,
+   "channel": "KEXP"
+  },
+  {
+   "id": "gpif5hxCfEE",
+   "source": "kexp",
+   "form": "long",
+   "title": "Twin Temple - The Devil (Didn’t Make Me Do It) (Live on KEXP)",
+   "published": "2026-12-18T12:00:07Z",
+   "state": "screen",
+   "runs": 379,
+   "channel": "KEXP"
+  },
+  {
+   "id": "oIZiWt9iPiU",
+   "source": "kexp",
+   "form": "long",
+   "title": "Twin Temple - I'm Wicked / In NOX (Live on KEXP)",
+   "published": "2026-12-18T12:00:20Z",
+   "state": "screen",
+   "runs": 586,
+   "channel": "KEXP"
+  },
+  {
+   "id": "P53mApkxAjk",
+   "source": "kexp",
+   "form": "long",
+   "title": "Twin Temple - Haunt Me (Live on KEXP)",
+   "published": "2026-12-18T12:00:38Z",
+   "state": "screen",
+   "runs": 224,
    "channel": "KEXP"
   },
   {
@@ -1203,14 +1183,14 @@
    "channel": "KEXP"
   },
   {
-   "id": "h_DUGB7D_OQ",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Corinne Bailey Rae's Must-Listen Albums",
-   "published": "2026-11-17T15:00:00Z",
+   "id": "fXnpYVqihSI",
+   "source": "kexp",
+   "form": "short",
+   "title": "Blackbraid performs \"The Dying Breath Of A Sacred Stag\" & more Live on KEXP",
+   "published": "2026-12-17T18:03:16Z",
    "state": "screen",
-   "runs": 462,
-   "channel": "KCRW"
+   "runs": 60,
+   "channel": "KEXP"
   },
   {
    "id": "m8hyyEd3qZo",
@@ -1338,13 +1318,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ]
   },
@@ -1352,13 +1332,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ]
   },
@@ -1366,16 +1346,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-17T12:35:38Z"
+     "2026-12-18T12:30:26Z"
     ]
    ]
   }
  },
- "set": "2026-12-17T12:35Z"
+ "set": "2026-12-18T12:30Z"
 }
