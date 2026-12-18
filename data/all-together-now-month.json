@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-17T12:32Z",
+ "set": "2026-12-18T12:26Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-17T12:32:00Z"
+     "2026-12-18T12:26:57Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-17T12:32:00Z"
+     "2026-12-18T12:26:57Z"
     ]
    ]
   }
@@ -115,26 +115,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "Fhto3pox6D0",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "When politicians forget to be specific 😂",
-   "published": "2026-11-17T14:44:23Z",
-   "state": "screen",
-   "runs": 126,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "EjWNJ1cgy3o",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "A rave review of my book!",
-   "published": "2026-11-18T02:24:32Z",
-   "state": "screen",
-   "runs": 106,
    "channel": "Farming While Beige"
   },
   {
@@ -565,6 +545,16 @@
    "published": "2026-12-17T00:52:54Z",
    "state": "screen",
    "runs": 80,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "2EtJe2irFTg",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "My first video that ever went truly viral…",
+   "published": "2026-12-17T13:27:12Z",
+   "state": "screen",
+   "runs": 83,
    "channel": "Farming While Beige"
   }
  ]
