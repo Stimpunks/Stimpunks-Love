@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-18T12:16Z",
+  "set": "2026-12-19T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -12,6 +12,26 @@
       "feed": "https://github.com/Stimpunks/Star-Stuff/commits/main.atom",
       "note": "Every zine, field guide, broadside and working paper on starstuff.earth, and the tools that check each one before it goes up.",
       "items": [
+        {
+          "title": "Regenerate the derived files for edition seventeen, after unshallowin…",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/a0905e8720e8daa7df3d78943ab3819c2554db47",
+          "date": "2026-12-18T13:54:08Z",
+          "sha": "a0905e8",
+          "by": [
+            "Claude Opus 5"
+          ],
+          "anon": true
+        },
+        {
+          "title": "Glimmer Wire, edition seventeen: eight of nine filed papers move a nu…",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/de2e48decd42df48c8d46e94c62929ae182bfc98",
+          "date": "2026-12-18T13:48:32Z",
+          "sha": "de2e48d",
+          "by": [
+            "Claude Opus 5"
+          ],
+          "anon": true
+        },
         {
           "title": "Regenerate the derived files for edition sixteen, after unshallowing …",
           "url": "https://github.com/Stimpunks/Star-Stuff/commit/446c1f1386d8340f6057348ecf7e387b798eff01",
@@ -51,29 +71,9 @@
             "claude",
             "Claude Opus 5"
           ]
-        },
-        {
-          "title": "Regenerate the derived files for edition fourteen, and catch a shallo…",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/db08f3b94b64c8594c22ba30834716f16b44e17c",
-          "date": "2026-11-27T12:44:03Z",
-          "sha": "db08f3b",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
-        },
-        {
-          "title": "Glimmer Wire, edition fourteen: a category drawn across something wit…",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/3200f5b5941702224406ae21f846fc24548cb51c",
-          "date": "2026-11-27T12:39:35Z",
-          "sha": "3200f5b",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "love",
@@ -447,59 +447,9 @@
             "AutisticRealms",
             "Claude Opus 5.5"
           ]
-        },
-        {
-          "title": "Viv Dawes Autistic Advocate on the Community Showground",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f63b5e172b0f2a7d943e75826dc5337d44d52d59",
-          "date": "2026-12-17T09:03:11Z",
-          "sha": "f63b5e1",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
-        },
-        {
-          "title": "Cloud Atlas and The Left Hand of Darkness, whole in a headset",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/df0f1d6bad2aa863c9bd1907d7606a6c0bdf8c0b",
-          "date": "2026-12-17T08:59:41Z",
-          "sha": "df0f1d6",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
-        },
-        {
-          "title": "Luis's Burrow on Cel Street and Paper Street",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/6518cba8419ef64ecf4e0992c6f74c4236b7b66b",
-          "date": "2026-12-17T08:49:23Z",
-          "sha": "6518cba",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
-        },
-        {
-          "title": "A way back to the showground from the yurt, the Bough House and the H…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/da87c3a1793236d42a56b911b2f270d7e5ca2dbf",
-          "date": "2026-12-17T08:29:47Z",
-          "sha": "da87c3a",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
-        },
-        {
-          "title": "Signposts from the 3D showground to its stands' homes",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ca02a6573abade54530f1acad712cf133aed9b9f",
-          "date": "2026-12-17T07:49:23Z",
-          "sha": "ca02a65",
-          "by": [
-            "AutisticRealms",
-            "Claude Opus 5.5"
-          ]
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     },
     {
       "id": "garden",
@@ -568,7 +518,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-18T12:16Z"
+      "read": "2026-12-19T12:16Z"
     }
   ]
 }
