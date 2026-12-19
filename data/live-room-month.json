@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "nT2jAC47n8c",
-   "source": "acl",
-   "form": "long",
-   "title": "The Red Clay Strays - Backstage | Austin City Limits TV",
-   "published": "2026-11-18T18:00:06Z",
-   "state": "screen",
-   "runs": 447,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "N_Yj4CS6baU",
    "source": "acl",
    "form": "long",
@@ -123,16 +113,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "vMXvPr9CeTo",
-   "source": "acl",
-   "form": "short",
-   "title": "Backstage with Olivia Rodrigo | Austin City Limits TV",
-   "published": "2026-11-18T22:49:23Z",
-   "state": "screen",
-   "runs": 94,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "uOCukPHOjEg",
    "source": "acl",
    "form": "short",
@@ -183,64 +163,14 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "VWE0CAIrALU",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - Reckless Running (Live on KEXP)",
-   "published": "2026-11-18T14:00:22Z",
+   "id": "gKkvcwBVM9Y",
+   "source": "acl",
+   "form": "short",
+   "title": "Gary Clark Jr. is Austin's Hometown Hero",
+   "published": "2026-12-18T17:22:27Z",
    "state": "screen",
-   "runs": 120,
-   "channel": "KEXP"
-  },
-  {
-   "id": "nFMFG14gzug",
-   "source": "kexp",
-   "form": "long",
-   "title": "Iguana Death Cult - Full Performance (Live on KEXP)",
-   "published": "2026-11-18T16:00:13Z",
-   "state": "screen",
-   "runs": 1321,
-   "channel": "KEXP"
-  },
-  {
-   "id": "jVknDR10-tA",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - Good Living Is Coming For You (Live on KEXP)",
-   "published": "2026-11-19T12:00:00Z",
-   "state": "screen",
-   "runs": 214,
-   "channel": "KEXP"
-  },
-  {
-   "id": "CSwjqs8kOIk",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - Abduction On Camera (Live on KEXP)",
-   "published": "2026-11-19T12:00:06Z",
-   "state": "screen",
-   "runs": 207,
-   "channel": "KEXP"
-  },
-  {
-   "id": "Mjr8Uq7krKw",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - Rapture, Or... (Live on KEXP)",
-   "published": "2026-11-19T12:00:11Z",
-   "state": "screen",
-   "runs": 212,
-   "channel": "KEXP"
-  },
-  {
-   "id": "JTFpHUjvqIw",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - Hunger For A Way Out (Live on KEXP)",
-   "published": "2026-11-19T12:00:35Z",
-   "state": "screen",
-   "runs": 129,
-   "channel": "KEXP"
+   "runs": 58,
+   "channel": "Austin City Limits"
   },
   {
    "id": "nAlgEexQ2pw",
@@ -1043,13 +973,13 @@
    "channel": "KEXP"
   },
   {
-   "id": "9rNyTBq3zgw",
+   "id": "-CMUH3wIzqE",
    "source": "kexp",
-   "form": "short",
-   "title": "Iguana Death Cult performs \"Guns Out\" & more Live on KEXP",
-   "published": "2026-11-18T18:11:11Z",
+   "form": "long",
+   "title": "Twin Temple - Full Performance (Live on KEXP)",
+   "published": "2026-12-18T16:00:33Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 2281,
    "channel": "KEXP"
   },
   {
@@ -1193,14 +1123,14 @@
    "channel": "KEXP"
   },
   {
-   "id": "m8hyyEd3qZo",
-   "source": "kcrw",
-   "form": "long",
-   "title": "untitled (halo): Live on KCRW",
-   "published": "2026-11-18T15:00:04Z",
+   "id": "Nn7D4kQJT-Y",
+   "source": "kexp",
+   "form": "short",
+   "title": "Twin Temple performs \"I'm Wicked\" & more Live on KEXP",
+   "published": "2026-12-18T18:05:03Z",
    "state": "screen",
-   "runs": 884,
-   "channel": "KCRW"
+   "runs": 60,
+   "channel": "KEXP"
   },
   {
    "id": "5k187WZkaz4",
@@ -1318,13 +1248,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ]
   },
@@ -1332,13 +1262,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ]
   },
@@ -1346,16 +1276,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-18T12:30:26Z"
+     "2026-12-19T12:29:18Z"
     ]
    ]
   }
  },
- "set": "2026-12-18T12:30Z"
+ "set": "2026-12-19T12:29Z"
 }
