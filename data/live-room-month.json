@@ -173,64 +173,14 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "nAlgEexQ2pw",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - My Friend’s An Entomologist (Live on KEXP)",
-   "published": "2026-11-19T14:00:02Z",
+   "id": "CErZxamV27k",
+   "source": "acl",
+   "form": "short",
+   "title": "ACL TV Winter Watchlist",
+   "published": "2026-12-19T16:09:20Z",
    "state": "screen",
-   "runs": 208,
-   "channel": "KEXP"
-  },
-  {
-   "id": "6ivYCIF8lyo",
-   "source": "kexp",
-   "form": "long",
-   "title": "Sweeping Promises - Full Performance (Live on KEXP)",
-   "published": "2026-11-19T16:00:10Z",
-   "state": "screen",
-   "runs": 1601,
-   "channel": "KEXP"
-  },
-  {
-   "id": "j9EBUdJ2mhA",
-   "source": "kexp",
-   "form": "long",
-   "title": "SLIFT - The Village (Live on KEXP)",
-   "published": "2026-11-20T12:00:15Z",
-   "state": "screen",
-   "runs": 352,
-   "channel": "KEXP"
-  },
-  {
-   "id": "AtIgzEhY7GQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "SLIFT - The Day Of Execution (Live on KEXP)",
-   "published": "2026-11-20T12:00:19Z",
-   "state": "screen",
-   "runs": 327,
-   "channel": "KEXP"
-  },
-  {
-   "id": "rEFpUwY6LAo",
-   "source": "kexp",
-   "form": "long",
-   "title": "SLIFT - Fantasia / Corrupted Sky (Live on KEXP)",
-   "published": "2026-11-20T12:00:20Z",
-   "state": "screen",
-   "runs": 964,
-   "channel": "KEXP"
-  },
-  {
-   "id": "v9ff0nrD9Bs",
-   "source": "kexp",
-   "form": "long",
-   "title": "SLIFT - The Story (Live on KEXP)",
-   "published": "2026-11-20T12:00:20Z",
-   "state": "screen",
-   "runs": 443,
-   "channel": "KEXP"
+   "runs": 29,
+   "channel": "Austin City Limits"
   },
   {
    "id": "pjX0K1T3tkk",
@@ -983,16 +933,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "1y_jAEFb4KM",
-   "source": "kexp",
-   "form": "short",
-   "title": "Sweeping Promises performs \"Rapture, Or...\" & more Live on KEXP",
-   "published": "2026-11-19T18:11:28Z",
-   "state": "screen",
-   "runs": 56,
-   "channel": "KEXP"
-  },
-  {
    "id": "onRx-hWEUFQ",
    "source": "kexp",
    "form": "short",
@@ -1248,13 +1188,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ]
   },
@@ -1262,13 +1202,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ]
   },
@@ -1276,16 +1216,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-19T12:29:18Z"
+     "2026-12-20T12:29:15Z"
     ]
    ]
   }
  },
- "set": "2026-12-19T12:29Z"
+ "set": "2026-12-20T12:29Z"
 }
