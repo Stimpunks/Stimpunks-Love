@@ -68,8 +68,32 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-19T12:23Z",
+ "set": "2026-12-20T12:23Z",
  "latest": [
+  {
+   "id": "EdgIv4S9p4g",
+   "title": "From backyards to rooftops, South Africans embrace urban farms to fight hunger and earn money",
+   "channel": "AP Archive",
+   "published": "2026-12-20T10:50:34Z",
+   "runs": 69,
+   "search": "urban-farms"
+  },
+  {
+   "id": "nx4TP2q8kuM",
+   "title": "Valle Verde || Solarpunk",
+   "channel": "Atlas to Elsewhere",
+   "published": "2026-12-20T03:00:34Z",
+   "runs": 36,
+   "search": "solarpunk"
+  },
+  {
+   "id": "fNhvwnwKPyA",
+   "title": "Roots of Resilience: 20 Years of Transforming EAB Challenges into Successful Urban Forest Management",
+   "channel": "Urban and Community Forestry Society",
+   "published": "2026-12-19T17:28:01Z",
+   "runs": 5620,
+   "search": "urban-forests"
+  },
   {
    "id": "cVXjYbxz2z4",
    "title": "কংক্রিটের অরণ্যে এক টুকরো সবুজ শ্বাস: বনানী আরবান ফরেস্ট | Banani Urban Forest | Ekushey TV",
@@ -93,14 +117,6 @@
    "published": "2026-12-18T22:30:25Z",
    "runs": 164,
    "search": "urban-forests"
-  },
-  {
-   "id": "VElA2ts08As",
-   "title": "Sunny Valley || Solarpunk",
-   "channel": "Atlas to Elsewhere",
-   "published": "2026-12-18T21:00:16Z",
-   "runs": 36,
-   "search": "solarpunk"
   },
   {
    "id": "ao2ZIr0xv_k",
@@ -127,14 +143,6 @@
    "search": "edibles"
   },
   {
-   "id": "JaA7YYxRW-U",
-   "title": "Monitoring Hidden Microfungal Biodiversity from Urban Forest to Agricultural Soils",
-   "channel": "OpenGeoHub Foundation Official Channel",
-   "published": "2026-12-18T15:55:34Z",
-   "runs": 509,
-   "search": "urban-forests"
-  },
-  {
    "id": "b-mBte-Xrrk",
    "title": "දකින අය ඔලුවේ අතගහගන්න කොළඹ නිවසක සීට් වහලය  - Rooftop Urban Farming",
    "channel": "Nilame",
@@ -159,12 +167,20 @@
    "search": "solarpunk"
   },
   {
-   "id": "JhBGMLClWFM",
-   "title": "South Africans embrace urban farming to fight hunger",
-   "channel": "TRT World",
-   "published": "2026-12-17T09:00:31Z",
-   "runs": 150,
-   "search": "urban-farms"
+   "id": "wBxZdROwkZg",
+   "title": "Powering Rural Transformation: How Renewable Energy is Changing Lives in Malawi",
+   "channel": "UNDP Malawi",
+   "published": "2026-12-17T17:01:26Z",
+   "runs": 563,
+   "search": "renewable-energy"
+  },
+  {
+   "id": "vlyw07Oy7HI",
+   "title": "Anand, Renewable Energy Advice Officer | Meet The Unpromptables",
+   "channel": "Futerra Solutions Union",
+   "published": "2026-12-17T16:47:26Z",
+   "runs": 54,
+   "search": "renewable-energy"
   },
   {
    "id": "mBjnqi5h5Ts",
@@ -172,6 +188,22 @@
    "channel": "CSCEC EGYPT",
    "published": "2026-12-17T07:41:07Z",
    "runs": 332,
+   "search": "green-building"
+  },
+  {
+   "id": "0e7XRxLhSxY",
+   "title": "Ribbon-cutting opens new park, greenspace in Edwardsville",
+   "channel": "KMOV St. Louis",
+   "published": "2026-12-16T14:32:10Z",
+   "runs": 60,
+   "search": "green-spaces"
+  },
+  {
+   "id": "0DOACGWTprQ",
+   "title": "Ze’Review Teaser | Smarter Material Submittal Reviews for Green Building",
+   "channel": "ZestineTech",
+   "published": "2026-12-16T11:12:07Z",
+   "runs": 79,
    "search": "green-building"
   },
   {
@@ -183,14 +215,6 @@
    "search": "edibles"
   },
   {
-   "id": "YZ8m6idezFk",
-   "title": "BETHEL NY COMMUNITY SOLAR AND THE CASE FOR RENEWABLE ENERGY",
-   "channel": "Glitter Girl",
-   "published": "2026-12-16T00:35:59Z",
-   "runs": 779,
-   "search": "renewable-energy"
-  },
-  {
    "id": "PTjyh-PlZFk",
    "title": "Malta's NEW Hidden Green Space 🇲🇹 | Inside Għaxaq's Ġnien taż-Żebbuġ",
    "channel": "Gordon Travels",
@@ -199,35 +223,11 @@
    "search": "green-spaces"
   },
   {
-   "id": "ViHRBh1-sQc",
-   "title": "Zoe Holliday, CEO, Community Energy Scotland",
-   "channel": "Salix",
-   "published": "2026-12-15T08:35:08Z",
-   "runs": 786,
-   "search": "renewable-energy"
-  },
-  {
-   "id": "x2jRF7ZOmso",
-   "title": "WCESG26US: Bryce Gerritsen - U.S. Green Building Council",
-   "channel": "World Class Business Leaders",
-   "published": "2026-12-14T17:29:06Z",
-   "runs": 1088,
-   "search": "green-building"
-  },
-  {
-   "id": "_cB5VQ2nD6E",
-   "title": "Detroit Turns Into a Winter Wonderland! ❄️ What Happens to Our Green Spaces?",
-   "channel": "Rescue MI Nature NOW",
-   "published": "2026-12-14T16:44:12Z",
-   "runs": 44,
-   "search": "green-spaces"
-  },
-  {
-   "id": "uK0vzp3ZsmQ",
-   "title": "Everyday green spaces",
-   "channel": "Nature Towns and Cities",
-   "published": "2026-12-14T15:26:11Z",
-   "runs": 5542,
+   "id": "QM9BW2LN8Iw",
+   "title": "👏“Let The Earth Breathe!” Buzstop Boys Challenge Ghana's Green Space Development Approach🔥",
+   "channel": "Oldboga Trends",
+   "published": "2026-12-15T15:20:07Z",
+   "runs": 1274,
    "search": "green-spaces"
   }
  ],
@@ -261,12 +261,30 @@
    "state": "screen"
   },
   {
+   "id": "QM9BW2LN8Iw",
+   "search": "green-spaces",
+   "title": "👏“Let The Earth Breathe!” Buzstop Boys Challenge Ghana's Green Space Development Approach🔥",
+   "channel": "Oldboga Trends",
+   "published": "2026-12-15T15:20:07Z",
+   "runs": 1274,
+   "state": "screen"
+  },
+  {
    "id": "PTjyh-PlZFk",
    "search": "green-spaces",
    "title": "Malta's NEW Hidden Green Space 🇲🇹 | Inside Għaxaq's Ġnien taż-Żebbuġ",
    "channel": "Gordon Travels",
    "published": "2026-12-15T18:00:21Z",
    "runs": 1863,
+   "state": "screen"
+  },
+  {
+   "id": "0e7XRxLhSxY",
+   "search": "green-spaces",
+   "title": "Ribbon-cutting opens new park, greenspace in Edwardsville",
+   "channel": "KMOV St. Louis",
+   "published": "2026-12-16T14:32:10Z",
+   "runs": 60,
    "state": "screen"
   },
   {
@@ -298,6 +316,24 @@
    "state": "screen"
   },
   {
+   "id": "FfgYtBNMTLI",
+   "search": "green-building",
+   "title": "LEED v5 Training Intro Session  Green Building & LEED",
+   "channel": "MF Architect Training",
+   "published": "2026-12-16T09:33:17Z",
+   "runs": 371,
+   "state": "screen"
+  },
+  {
+   "id": "0DOACGWTprQ",
+   "search": "green-building",
+   "title": "Ze’Review Teaser | Smarter Material Submittal Reviews for Green Building",
+   "channel": "ZestineTech",
+   "published": "2026-12-16T11:12:07Z",
+   "runs": 79,
+   "state": "screen"
+  },
+  {
    "id": "mBjnqi5h5Ts",
    "search": "green-building",
    "title": "Join Noura El-Shazly as she explores green building technologies at Egypt’s New Capital CBD project.",
@@ -313,15 +349,6 @@
    "channel": "Bhopuwala",
    "published": "2026-12-18T10:31:01Z",
    "runs": 441,
-   "state": "screen"
-  },
-  {
-   "id": "ciaQY0WyPd4",
-   "search": "urban-forests",
-   "title": "From Dumping Ground to Green Sanctuary: Exploring Banani Urban Forest in Dhaka",
-   "channel": "Sanjay Datta",
-   "published": "2026-12-13T02:18:13Z",
-   "runs": 145,
    "state": "screen"
   },
   {
@@ -361,12 +388,30 @@
    "state": "screen"
   },
   {
+   "id": "t4mWCQM5mXQ",
+   "search": "urban-forests",
+   "title": "Winnipeg urban forest likely holds remains of roughly 2,000 children: research",
+   "channel": "Global News",
+   "published": "2026-12-18T14:56:52Z",
+   "runs": 199,
+   "state": "screen"
+  },
+  {
    "id": "JaA7YYxRW-U",
    "search": "urban-forests",
    "title": "Monitoring Hidden Microfungal Biodiversity from Urban Forest to Agricultural Soils",
    "channel": "OpenGeoHub Foundation Official Channel",
    "published": "2026-12-18T15:55:34Z",
    "runs": 509,
+   "state": "screen"
+  },
+  {
+   "id": "IcnxUrpl2Jo",
+   "search": "urban-forests",
+   "title": "Somerville Urban Forestry Committee Meeting 12-17-26",
+   "channel": "Somerville City Boards, Committees and Commissions",
+   "published": "2026-12-18T16:40:47Z",
+   "runs": 6851,
    "state": "screen"
   },
   {
@@ -385,6 +430,15 @@
    "channel": "Ekushey Television - ETV",
    "published": "2026-12-19T08:00:07Z",
    "runs": 256,
+   "state": "screen"
+  },
+  {
+   "id": "fNhvwnwKPyA",
+   "search": "urban-forests",
+   "title": "Roots of Resilience: 20 Years of Transforming EAB Challenges into Successful Urban Forest Management",
+   "channel": "Urban and Community Forestry Society",
+   "published": "2026-12-19T17:28:01Z",
+   "runs": 5620,
    "state": "screen"
   },
   {
@@ -424,6 +478,15 @@
    "state": "screen"
   },
   {
+   "id": "j5-Kx-FA40w",
+   "search": "urban-farms",
+   "title": "Columbia Center for Urban Agriculture- Facilitating change you can see, feel, taste, and touch",
+   "channel": "Columbia Center for Urban Agriculture",
+   "published": "2026-12-16T21:22:41Z",
+   "runs": 149,
+   "state": "screen"
+  },
+  {
    "id": "JhBGMLClWFM",
    "search": "urban-farms",
    "title": "South Africans embrace urban farming to fight hunger",
@@ -451,12 +514,21 @@
    "state": "screen"
   },
   {
-   "id": "m4zZ9o1eVNg",
-   "search": "edibles",
-   "title": "Early Summer Walkaround, Fully Edible Garden With Rare Fruit Trees Zone 9B",
-   "channel": "Urban Bounty",
-   "published": "2026-12-12T20:39:45Z",
-   "runs": 2170,
+   "id": "4b1Oq2eUWsc",
+   "search": "urban-farms",
+   "title": "Urban farming helps South Africans fight hunger, earn extra income",
+   "channel": "AP Archive",
+   "published": "2026-12-20T01:02:33Z",
+   "runs": 451,
+   "state": "screen"
+  },
+  {
+   "id": "EdgIv4S9p4g",
+   "search": "urban-farms",
+   "title": "From backyards to rooftops, South Africans embrace urban farms to fight hunger and earn money",
+   "channel": "AP Archive",
+   "published": "2026-12-20T10:50:34Z",
+   "runs": 69,
    "state": "screen"
   },
   {
@@ -512,36 +584,6 @@
    "published": "2026-12-18T17:30:07Z",
    "runs": 502,
    "state": "screen"
-  },
-  {
-   "id": "cnBZ3wnkwbI",
-   "search": "solarpunk",
-   "title": "The Cloudsail is Here! | Part 87 | Solarpunk",
-   "channel": "True Blue",
-   "published": "2026-12-12T13:00:15Z",
-   "runs": 3642,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "6Tgz5tkpS3E",
-   "search": "solarpunk",
-   "title": "Solarpunk Smart Crafting Table",
-   "channel": "Skyoak",
-   "published": "2026-12-13T02:25:25Z",
-   "runs": 296,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "XBV1TOIwy3Q",
-   "search": "solarpunk",
-   "title": "Solarpunk | Part 7 | Let's Play",
-   "channel": "CHAMPMAN - Simulation and Management Gaming",
-   "published": "2026-12-13T06:00:18Z",
-   "runs": 4158,
-   "state": "left",
-   "why": "filed under Gaming"
   },
   {
    "id": "0BvqYl3uxhU",
@@ -661,6 +703,15 @@
    "state": "screen"
   },
   {
+   "id": "uUbz7VfTKRI",
+   "search": "solarpunk",
+   "title": "Fe2oc: Frutigering solarpunk",
+   "channel": "Thu Giang",
+   "published": "2026-12-16T05:25:07Z",
+   "runs": 118,
+   "state": "screen"
+  },
+  {
    "id": "sTalgspUb6I",
    "search": "solarpunk",
    "title": "Solarpunk",
@@ -757,6 +808,35 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "GxC2V9Up6pg",
+   "search": "solarpunk",
+   "title": "Off To A Cozy Start - Solarpunk - 01",
+   "channel": "Long",
+   "published": "2026-12-20T00:00:10Z",
+   "runs": 3350,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "f9aNa5tbgW0",
+   "search": "solarpunk",
+   "title": "Solarpunk - 7: My First Airship & Copper Island! | Almost Raw Gameplay",
+   "channel": "UNMEI 運命",
+   "published": "2026-12-20T02:31:13Z",
+   "runs": 996,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "nx4TP2q8kuM",
+   "search": "solarpunk",
+   "title": "Valle Verde || Solarpunk",
+   "channel": "Atlas to Elsewhere",
+   "published": "2026-12-20T03:00:34Z",
+   "runs": 36,
+   "state": "screen"
+  },
+  {
    "id": "qa_C0GZjC2U",
    "search": "renewable-energy",
    "title": "POWERING COMMUNITIES: How Renewable Energy Can Transform Lives and Businesses | ANC",
@@ -781,6 +861,24 @@
    "channel": "Glitter Girl",
    "published": "2026-12-16T00:35:59Z",
    "runs": 779,
+   "state": "screen"
+  },
+  {
+   "id": "vlyw07Oy7HI",
+   "search": "renewable-energy",
+   "title": "Anand, Renewable Energy Advice Officer | Meet The Unpromptables",
+   "channel": "Futerra Solutions Union",
+   "published": "2026-12-17T16:47:26Z",
+   "runs": 54,
+   "state": "screen"
+  },
+  {
+   "id": "wBxZdROwkZg",
+   "search": "renewable-energy",
+   "title": "Powering Rural Transformation: How Renewable Energy is Changing Lives in Malawi",
+   "channel": "UNDP Malawi",
+   "published": "2026-12-17T17:01:26Z",
+   "runs": 563,
    "state": "screen"
   }
  ]
