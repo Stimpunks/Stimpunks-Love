@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-19T12:25Z",
+ "set": "2026-12-20T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-19T12:25:38Z"
+     "2026-12-20T12:25:45Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-19T12:25:38Z"
+     "2026-12-20T12:25:45Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "jZSe6yBOEu0",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "Reminder: even the “progressives” have no idea what it means to be part of a human family",
-   "published": "2026-11-20T00:15:50Z",
-   "state": "screen",
-   "runs": 224,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "wCSLimoI-kA",
    "source": "farming-while-beige",
@@ -115,26 +105,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "_sEOcy_38yM",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "The new KFC ad got people shook 😂",
-   "published": "2026-11-19T16:20:01Z",
-   "state": "screen",
-   "runs": 117,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "LzyFJKxWq6k",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "None of my childless friends are like this… because they aren’t children themselves 😂",
-   "published": "2026-11-19T22:05:39Z",
-   "state": "screen",
-   "runs": 168,
    "channel": "Farming While Beige"
   },
   {
@@ -545,6 +515,16 @@
    "published": "2026-12-18T14:03:01Z",
    "state": "screen",
    "runs": 163,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "flVZhUyyTbA",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "Farming the weak",
+   "published": "2026-12-19T16:09:13Z",
+   "state": "screen",
+   "runs": 115,
    "channel": "Farming While Beige"
   }
  ]
