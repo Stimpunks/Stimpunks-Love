@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-19T12:20Z",
+ "set": "2026-12-20T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -141,16 +141,6 @@
    "state": "screen",
    "runs": 67,
    "channel": "Tina Huang"
-  },
-  {
-   "id": "M2obvRkNHXw",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "NVIDIA Just Released Something To Fix Claude Skills",
-   "published": "2026-11-19T17:02:28Z",
-   "state": "screen",
-   "runs": 771,
-   "channel": "AI LABS"
   },
   {
    "id": "eFog2ttK95g",
@@ -273,6 +263,16 @@
    "channel": "AI LABS"
   },
   {
+   "id": "A7DCx2ZTEWg",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "Anthropic Just Released A New Playbook For Using Claude Code",
+   "published": "2026-12-19T15:52:50Z",
+   "state": "screen",
+   "runs": 913,
+   "channel": "AI LABS"
+  },
+  {
    "id": "wqNIzUmNt9M",
    "source": "matt-wolfe",
    "form": "long",
@@ -340,16 +340,6 @@
    "published": "2026-12-18T19:09:21Z",
    "state": "screen",
    "runs": 1667,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "YbZDDCHDSnE",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "This will test if AI truly is a bubble",
-   "published": "2026-11-19T21:14:46Z",
-   "state": "screen",
-   "runs": 69,
    "channel": "Matt Wolfe"
   },
   {
@@ -530,6 +520,16 @@
    "published": "2026-12-17T21:39:05Z",
    "state": "screen",
    "runs": 62,
+   "channel": "Matt Wolfe"
+  },
+  {
+   "id": "xgPeFszRqwY",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "This video actually fooled me…",
+   "published": "2026-12-19T14:00:09Z",
+   "state": "screen",
+   "runs": 72,
    "channel": "Matt Wolfe"
   },
   {
@@ -823,14 +823,14 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "TDoXk7o3rxs",
-   "source": "theo",
-   "form": "long",
-   "title": "I'm gonna miss coding",
-   "published": "2026-11-19T17:59:24Z",
+   "id": "PWNE6PEYvow",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Is this the start of a new biological era? #ai #science #future",
+   "published": "2026-12-19T15:00:35Z",
    "state": "screen",
-   "runs": 1696,
-   "channel": "Theo - t3․gg"
+   "runs": 149,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
    "id": "HQlk9RGx2dk",
@@ -1001,16 +1001,6 @@
    "state": "screen",
    "runs": 41,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "ZTQ_c6Rq85o",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Gemini's New Personal Agent Is Here (Muse Killer?)",
-   "published": "2026-11-19T14:00:15Z",
-   "state": "screen",
-   "runs": 905,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "gxoKLsWRRxs",
@@ -1373,6 +1363,16 @@
    "channel": "Riley Brown"
   },
   {
+   "id": "Uw8L2R6Mrbo",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "AI Is About to Go Insane (6 Predictions for 2027)",
+   "published": "2026-12-19T23:33:12Z",
+   "state": "screen",
+   "runs": 2306,
+   "channel": "Riley Brown"
+  },
+  {
    "id": "RlXf5gHXj6c",
    "source": "riley-brown",
    "form": "short",
@@ -1461,26 +1461,6 @@
    "state": "screen",
    "runs": 157,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "DMdqpLr2DlQ",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "How to Put Claude Code on a VPS in 10 Minutes",
-   "published": "2026-11-19T13:39:42Z",
-   "state": "screen",
-   "runs": 636,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "aaTqimE1J9w",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Instead of Playing GTA 6, Build a Clipping Factory (Full Guide)",
-   "published": "2026-11-19T19:47:17Z",
-   "state": "screen",
-   "runs": 748,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "ypvVi0oITFw",
@@ -1813,13 +1793,13 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "0IPuk63FwU0",
+   "id": "9WxDKVf3DWY",
    "source": "nate-herk",
-   "form": "short",
-   "title": "You Can Make $100/day With a Grok Bot GTA 6 Clipper",
-   "published": "2026-11-20T00:34:27Z",
+   "form": "long",
+   "title": "I'm Begging You To Start Using Claude's New Projects",
+   "published": "2026-12-19T16:06:53Z",
    "state": "screen",
-   "runs": 62,
+   "runs": 771,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2300,26 +2280,6 @@
    "published": "2026-12-18T00:57:35Z",
    "state": "screen",
    "runs": 684,
-   "channel": "Chase AI"
-  },
-  {
-   "id": "ziDQNS3usiA",
-   "source": "chase-ai",
-   "form": "short",
-   "title": "Code Mode Is The Biggest Claude Code Upgrade In a LONG Time",
-   "published": "2026-11-19T16:30:36Z",
-   "state": "screen",
-   "runs": 46,
-   "channel": "Chase AI"
-  },
-  {
-   "id": "R7Pcq-qCInM",
-   "source": "chase-ai",
-   "form": "short",
-   "title": "This Free Skill Turns Claude Code Into a Security Audit Team",
-   "published": "2026-11-19T21:30:08Z",
-   "state": "screen",
-   "runs": 41,
    "channel": "Chase AI"
   },
   {
@@ -3013,16 +2973,6 @@
    "channel": "Two Minute Papers"
   },
   {
-   "id": "Qf0EzOEall8",
-   "source": "robonuggets",
-   "form": "long",
-   "title": "Anthropic Just Shipped Claude's BIGGEST Harness Change Yet (Code Mode)",
-   "published": "2026-11-20T03:10:32Z",
-   "state": "screen",
-   "runs": 679,
-   "channel": "Jay E | RoboNuggets"
-  },
-  {
    "id": "OMfU5iq8Eik",
    "source": "robonuggets",
    "form": "long",
@@ -3328,13 +3278,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3342,13 +3292,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3356,13 +3306,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3370,13 +3320,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3384,13 +3334,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3398,13 +3348,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3412,13 +3362,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3426,13 +3376,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3440,13 +3390,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3454,13 +3404,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3468,13 +3418,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3482,13 +3432,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3496,13 +3446,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   },
@@ -3510,13 +3460,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-19T12:20:25Z"
+     "2026-12-20T12:20:53Z"
     ]
    ]
   }
