@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-20T12:20Z",
+ "set": "2026-12-21T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -110,6 +110,16 @@
    "published": "2026-12-07T11:47:04Z",
    "state": "screen",
    "runs": 1137,
+   "channel": "Tina Huang"
+  },
+  {
+   "id": "vcIk4zXtHKg",
+   "source": "tina-huang",
+   "form": "long",
+   "title": "Future of Jobs 2027",
+   "published": "2026-12-20T14:25:18Z",
+   "state": "screen",
+   "runs": 1305,
    "channel": "Tina Huang"
   },
   {
@@ -273,16 +283,6 @@
    "channel": "AI LABS"
   },
   {
-   "id": "wqNIzUmNt9M",
-   "source": "matt-wolfe",
-   "form": "long",
-   "title": "AI News: This Is The Make or Break Week!!",
-   "published": "2026-11-20T19:00:16Z",
-   "state": "screen",
-   "runs": 1980,
-   "channel": "Matt Wolfe"
-  },
-  {
    "id": "vWbrjkqwXkQ",
    "source": "matt-wolfe",
    "form": "long",
@@ -340,16 +340,6 @@
    "published": "2026-12-18T19:09:21Z",
    "state": "screen",
    "runs": 1667,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "7_pMINxEEPU",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "What else could you use this for?",
-   "published": "2026-11-21T03:42:44Z",
-   "state": "screen",
-   "runs": 69,
    "channel": "Matt Wolfe"
   },
   {
@@ -533,16 +523,6 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "v5I0nOoqAV4",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Anthropic Ran 1,000 AI Agents For 8 Days. Yours Still Needs The Same Thing Explained Again.",
-   "published": "2026-11-20T15:00:03Z",
-   "state": "screen",
-   "runs": 1236,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
-  },
-  {
    "id": "fFeyE4nINqs",
    "source": "nate-b-jones",
    "form": "long",
@@ -693,13 +673,13 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "lcl9nu98AYI",
+   "id": "yRsUZweHg8c",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "When the fix makes the outage worse #microsoft #outage #tech #ai",
-   "published": "2026-11-21T04:00:20Z",
+   "form": "long",
+   "title": "Your AI Agents Should Keep What They Learn When You Swap The Model",
+   "published": "2026-12-20T17:00:09Z",
    "state": "screen",
-   "runs": 23,
+   "runs": 835,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -833,16 +813,6 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "HQlk9RGx2dk",
-   "source": "theo",
-   "form": "long",
-   "title": "Where was Google hiding this?",
-   "published": "2026-11-20T15:40:19Z",
-   "state": "screen",
-   "runs": 1949,
-   "channel": "Theo - t3․gg"
-  },
-  {
    "id": "B2rFx4Fy1us",
    "source": "theo",
    "form": "long",
@@ -953,6 +923,16 @@
    "channel": "Theo - t3․gg"
   },
   {
+   "id": "8m89zd891xo",
+   "source": "theo",
+   "form": "long",
+   "title": "Everything I Hate About T3 Code",
+   "published": "2026-12-20T13:00:27Z",
+   "state": "screen",
+   "runs": 3090,
+   "channel": "Theo - t3․gg"
+  },
+  {
    "id": "l1PlTcVGqok",
    "source": "theo",
    "form": "short",
@@ -1001,16 +981,6 @@
    "state": "screen",
    "runs": 41,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "gxoKLsWRRxs",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Big AI News: OpenAI Fumbled but Google Won The Week (Again)",
-   "published": "2026-11-20T14:00:15Z",
-   "state": "screen",
-   "runs": 1584,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "VJOG2tis9eE",
@@ -1243,16 +1213,6 @@
    "channel": "Austin Marchese"
   },
   {
-   "id": "LNIrmrZ_0gY",
-   "source": "riley-brown",
-   "form": "long",
-   "title": "Google JUST Caught Up To Claude For Half The Price (NEON Tested)",
-   "published": "2026-11-20T21:41:40Z",
-   "state": "screen",
-   "runs": 1530,
-   "channel": "Riley Brown"
-  },
-  {
    "id": "K2UEMxBTu9M",
    "source": "riley-brown",
    "form": "long",
@@ -1373,16 +1333,6 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "RlXf5gHXj6c",
-   "source": "riley-brown",
-   "form": "short",
-   "title": "I Let My AI Agent Buy My Team’s Holiday Gifts",
-   "published": "2026-11-20T21:16:27Z",
-   "state": "screen",
-   "runs": 66,
-   "channel": "Riley Brown"
-  },
-  {
    "id": "yg6KRjokjaE",
    "source": "riley-brown",
    "form": "short",
@@ -1461,16 +1411,6 @@
    "state": "screen",
    "runs": 157,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "ypvVi0oITFw",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "How I’d Become a Forward Deployed Engineer in 2027 (no code)",
-   "published": "2026-11-20T17:34:00Z",
-   "state": "screen",
-   "runs": 835,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "Xt_pAY0Mg4Q",
@@ -1803,13 +1743,13 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "6RDL094JKGo",
+   "id": "xrNpxpGz_os",
    "source": "nate-herk",
-   "form": "short",
-   "title": "The Hottest AI Job of 2027 pays $325k/year",
-   "published": "2026-11-20T17:50:29Z",
+   "form": "long",
+   "title": "I Tested 7 Github Repos the FBI Wishes It Could Ban",
+   "published": "2026-12-20T13:59:37Z",
    "state": "screen",
-   "runs": 39,
+   "runs": 625,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2093,16 +2033,6 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "ycF6TVRgawE",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "Gemini 4 Neon Is Disgustingly Good (And CHEAP)",
-   "published": "2026-11-21T02:51:14Z",
-   "state": "screen",
-   "runs": 1099,
-   "channel": "Chase AI"
-  },
-  {
    "id": "jVTyW6gosOE",
    "source": "chase-ai",
    "form": "long",
@@ -2283,23 +2213,13 @@
    "channel": "Chase AI"
   },
   {
-   "id": "jRJiQIAFp2w",
+   "id": "dvOIp3YK4gQ",
    "source": "chase-ai",
-   "form": "short",
-   "title": "This Open Source Tool Lets You Reverse Engineer Any Video",
-   "published": "2026-11-20T17:00:38Z",
+   "form": "long",
+   "title": "Watch This Before You Use Opus Again (Helium and DeepSeek Are LEGIT)",
+   "published": "2026-12-21T04:28:45Z",
    "state": "screen",
-   "runs": 49,
-   "channel": "Chase AI"
-  },
-  {
-   "id": "CiiyMV4kiRI",
-   "source": "chase-ai",
-   "form": "short",
-   "title": "Meta Just Gave Away Their Entire Design System (for free)",
-   "published": "2026-11-20T20:30:33Z",
-   "state": "screen",
-   "runs": 41,
+   "runs": 1716,
    "channel": "Chase AI"
   },
   {
@@ -2463,14 +2383,14 @@
    "channel": "Chase AI"
   },
   {
-   "id": "tCY7zMknCJQ",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "Gemini 4 Neon: the most underrated model of the year",
-   "published": "2026-11-20T23:45:43Z",
+   "id": "RUkxpXMkdMI",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "My content workflow that has gotten by over 600k followers",
+   "published": "2026-12-20T19:15:31Z",
    "state": "screen",
-   "runs": 966,
-   "channel": "Greg Isenberg"
+   "runs": 67,
+   "channel": "Chase AI"
   },
   {
    "id": "TXzJ4pGW59o",
@@ -3278,13 +3198,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3292,13 +3212,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3306,13 +3226,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3320,13 +3240,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3334,13 +3254,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3348,13 +3268,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3362,13 +3282,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3376,13 +3296,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3390,13 +3310,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3404,13 +3324,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3418,13 +3338,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3432,13 +3352,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3446,13 +3366,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   },
@@ -3460,13 +3380,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-20T12:20:53Z"
+     "2026-12-21T12:20:52Z"
     ]
    ]
   }
