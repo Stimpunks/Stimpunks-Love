@@ -68,8 +68,16 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-20T12:23Z",
+ "set": "2026-12-21T12:23Z",
  "latest": [
+  {
+   "id": "lcAdYm47JEM",
+   "title": "Seeing the forest for the trees: Urban Forest Management with James Williams",
+   "channel": "Cities@Tufts",
+   "published": "2026-12-20T22:48:47Z",
+   "runs": 3340,
+   "search": "urban-forests"
+  },
   {
    "id": "EdgIv4S9p4g",
    "title": "From backyards to rooftops, South Africans embrace urban farms to fight hunger and earn money",
@@ -109,14 +117,6 @@
    "published": "2026-12-18T23:37:05Z",
    "runs": 4160,
    "search": "urban-farms"
-  },
-  {
-   "id": "eX94zSG_MMY",
-   "title": "Urban Forestry Crew partners with Mckenzie River Trust to restore habitat",
-   "channel": "NWYouthCorps",
-   "published": "2026-12-18T22:30:25Z",
-   "runs": 164,
-   "search": "urban-forests"
   },
   {
    "id": "ao2ZIr0xv_k",
@@ -183,6 +183,14 @@
    "search": "renewable-energy"
   },
   {
+   "id": "S19pDhu5kdc",
+   "title": "Cooling Havens Part 10 – Green space alone is not enough: lessons and what comes next",
+   "channel": "InnoK Tudásmenedzsment Intézet",
+   "published": "2026-12-17T07:44:14Z",
+   "runs": 116,
+   "search": "green-spaces"
+  },
+  {
    "id": "mBjnqi5h5Ts",
    "title": "Join Noura El-Shazly as she explores green building technologies at Egypt’s New Capital CBD project.",
    "channel": "CSCEC EGYPT",
@@ -220,14 +228,6 @@
    "channel": "Gordon Travels",
    "published": "2026-12-15T18:00:21Z",
    "runs": 1863,
-   "search": "green-spaces"
-  },
-  {
-   "id": "QM9BW2LN8Iw",
-   "title": "👏“Let The Earth Breathe!” Buzstop Boys Challenge Ghana's Green Space Development Approach🔥",
-   "channel": "Oldboga Trends",
-   "published": "2026-12-15T15:20:07Z",
-   "runs": 1274,
    "search": "green-spaces"
   }
  ],
@@ -270,6 +270,15 @@
    "state": "screen"
   },
   {
+   "id": "Doptmy3kZgo",
+   "search": "green-spaces",
+   "title": "Cleaning Up a Messy Green Space by Hand!  Körfez, Izmir Cleanup🥰🥰",
+   "channel": "MISS SHINE",
+   "published": "2026-12-15T16:22:40Z",
+   "runs": 265,
+   "state": "screen"
+  },
+  {
    "id": "PTjyh-PlZFk",
    "search": "green-spaces",
    "title": "Malta's NEW Hidden Green Space 🇲🇹 | Inside Għaxaq's Ġnien taż-Żebbuġ",
@@ -296,6 +305,15 @@
    "runs": 170,
    "state": "left",
    "why": "filed under Music"
+  },
+  {
+   "id": "S19pDhu5kdc",
+   "search": "green-spaces",
+   "title": "Cooling Havens Part 10 – Green space alone is not enough: lessons and what comes next",
+   "channel": "InnoK Tudásmenedzsment Intézet",
+   "published": "2026-12-17T07:44:14Z",
+   "runs": 116,
+   "state": "screen"
   },
   {
    "id": "8o-KDU2kJ4s",
@@ -442,21 +460,12 @@
    "state": "screen"
   },
   {
-   "id": "r4T8trPlmbI",
-   "search": "urban-farms",
-   "title": "How Groundnuts Grow Underground + 7 Other Crops Thriving on My Urban Farm🏡🥜💚🌽🥦",
-   "channel": "My farm in Kenya",
-   "published": "2026-12-14T08:53:36Z",
-   "runs": 611,
-   "state": "screen"
-  },
-  {
-   "id": "VyLyK31I1To",
-   "search": "urban-farms",
-   "title": "Micro Urban Farm",
-   "channel": "Pamela Seloane",
-   "published": "2026-12-14T09:26:45Z",
-   "runs": 376,
+   "id": "lcAdYm47JEM",
+   "search": "urban-forests",
+   "title": "Seeing the forest for the trees: Urban Forest Management with James Williams",
+   "channel": "Cities@Tufts",
+   "published": "2026-12-20T22:48:47Z",
+   "runs": 3340,
    "state": "screen"
   },
   {
@@ -466,6 +475,15 @@
    "channel": "Seek Sustainable Japan | JJWalsh",
    "published": "2026-12-15T18:50:19Z",
    "runs": 3489,
+   "state": "screen"
+  },
+  {
+   "id": "2q1GVm0Kr1M",
+   "search": "urban-farms",
+   "title": "Urban Farming",
+   "channel": "Sow America",
+   "published": "2026-12-16T16:21:49Z",
+   "runs": 563,
    "state": "screen"
   },
   {
@@ -532,24 +550,6 @@
    "state": "screen"
   },
   {
-   "id": "PjnTzA9ucn0",
-   "search": "edibles",
-   "title": "turning dad's neglected Caribbean homestead into our food forest | before/after",
-   "channel": "Her food forest",
-   "published": "2026-12-13T17:00:33Z",
-   "runs": 466,
-   "state": "screen"
-  },
-  {
-   "id": "3MtqjE5-_a8",
-   "search": "edibles",
-   "title": "What's Fruiting in My Food Forest? | Grow Fruits All Year",
-   "channel": "Dan's Food Forest",
-   "published": "2026-12-14T09:00:36Z",
-   "runs": 658,
-   "state": "screen"
-  },
-  {
    "id": "ZmIVgWRH24Y",
    "search": "edibles",
    "title": "How You Helped Grow This Food Forest (Big Milestone!)",
@@ -584,36 +584,6 @@
    "published": "2026-12-18T17:30:07Z",
    "runs": 502,
    "state": "screen"
-  },
-  {
-   "id": "0BvqYl3uxhU",
-   "search": "solarpunk",
-   "title": "Productive let's play on my solarpunk island!",
-   "channel": "LilBranchesCrossing",
-   "published": "2026-12-13T18:00:08Z",
-   "runs": 3240,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "Dpgh3wDb7fk",
-   "search": "solarpunk",
-   "title": "Solarpunk | Official Cloudsail Update Trailer",
-   "channel": "NexusGamingHQ",
-   "published": "2026-12-13T20:49:37Z",
-   "runs": 97,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "PSswV005Ue4",
-   "search": "solarpunk",
-   "title": "Solarpunk | Part 8 | Let's Play",
-   "channel": "CHAMPMAN - Simulation and Management Gaming",
-   "published": "2026-12-14T06:00:12Z",
-   "runs": 5247,
-   "state": "left",
-   "why": "filed under Gaming"
   },
   {
    "id": "G4y_DAi87jg",
@@ -692,6 +662,16 @@
    "published": "2026-12-15T00:23:31Z",
    "runs": 871,
    "state": "screen"
+  },
+  {
+   "id": "k_TrgSrD8FU",
+   "search": "solarpunk",
+   "title": "SOLARPUNK - [4K 60FPS] - GAMEPLAY PARTE 51",
+   "channel": "[PT]HUN7ER",
+   "published": "2026-12-15T09:00:36Z",
+   "runs": 919,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "9gvfWCMK0kA",
@@ -837,13 +817,24 @@
    "state": "screen"
   },
   {
-   "id": "qa_C0GZjC2U",
-   "search": "renewable-energy",
-   "title": "POWERING COMMUNITIES: How Renewable Energy Can Transform Lives and Businesses | ANC",
-   "channel": "ANC 24/7",
-   "published": "2026-12-14T09:00:11Z",
-   "runs": 3142,
-   "state": "screen"
+   "id": "2eBhKLzYp94",
+   "search": "solarpunk",
+   "title": "SolarPunk - Start Building the Base - S2-E01",
+   "channel": "FurbabyChaos",
+   "published": "2026-12-20T13:00:30Z",
+   "runs": 2810,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "MPWfsRt6M3Y",
+   "search": "solarpunk",
+   "title": "Granola's new SOLARPUNK entrance!",
+   "channel": "LilBranchesCrossing",
+   "published": "2026-12-20T18:00:17Z",
+   "runs": 2811,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "ViHRBh1-sQc",
