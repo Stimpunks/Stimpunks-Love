@@ -302,16 +302,6 @@
    "channel": "America's Test Kitchen"
   },
   {
-   "id": "zQngb7fk_w8",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "The Butter Upgrade for More Flavorful Sides",
-   "published": "2026-11-20T18:59:56Z",
-   "state": "screen",
-   "runs": 37,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "dysQNvqrPjo",
    "source": "americas-test-kitchen",
    "form": "short",
@@ -409,6 +399,16 @@
    "published": "2026-12-19T17:29:55Z",
    "state": "screen",
    "runs": 69,
+   "channel": "America's Test Kitchen"
+  },
+  {
+   "id": "6VVq1y2R9jQ",
+   "source": "americas-test-kitchen",
+   "form": "short",
+   "title": "Make Chocolate More Chocolatey with MSG",
+   "published": "2026-12-20T17:29:52Z",
+   "state": "screen",
+   "runs": 70,
    "channel": "America's Test Kitchen"
   },
   {
@@ -612,16 +612,6 @@
    "channel": "NYT Cooking"
   },
   {
-   "id": "778HQ_BW36E",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "We challenged Andy Baraghani to host a Thanksgiving dinner in NYC on a $100 budget, with a few rules",
-   "published": "2026-11-20T12:39:05Z",
-   "state": "screen",
-   "runs": 33,
-   "channel": "NYT Cooking"
-  },
-  {
    "id": "EeQvg0JPGls",
    "source": "nyt-cooking",
    "form": "short",
@@ -822,16 +812,6 @@
    "channel": "Iron Chef Dad"
   },
   {
-   "id": "w07p3uAVw4c",
-   "source": "iron-chef-dad",
-   "form": "short",
-   "title": "The Most Expensive Bread in the World 🥖",
-   "published": "2026-11-20T18:05:47Z",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Iron Chef Dad"
-  },
-  {
    "id": "eU7foDo1lII",
    "source": "iron-chef-dad",
    "form": "short",
@@ -899,16 +879,6 @@
    "published": "2026-12-17T06:00:12Z",
    "state": "screen",
    "runs": 1381,
-   "channel": "Andy Cooks"
-  },
-  {
-   "id": "vzBOoPBcB3I",
-   "source": "andy-cooks",
-   "form": "short",
-   "title": "Pre-cooked rice Vs day-old rice 🍚 ￼",
-   "published": "2026-11-21T10:18:27Z",
-   "state": "screen",
-   "runs": 79,
    "channel": "Andy Cooks"
   },
   {
@@ -1109,6 +1079,16 @@
    "published": "2026-12-19T10:00:39Z",
    "state": "screen",
    "runs": 62,
+   "channel": "Andy Cooks"
+  },
+  {
+   "id": "Wljfmgn3z8Y",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Christmas Rocky Road 🎅￼",
+   "published": "2026-12-21T10:00:04Z",
+   "state": "screen",
+   "runs": 59,
    "channel": "Andy Cooks"
   },
   {
@@ -1440,16 +1420,6 @@
    "state": "screen",
    "runs": 86,
    "channel": "The Pasta Queen"
-  },
-  {
-   "id": "faoh4FrVgSY",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "200 Chicken & Egg Rice Bowls a Day! A 69-Year-Old 3rd-Generation Chef Runs This 1931 Diner",
-   "published": "2026-11-20T22:00:15Z",
-   "state": "screen",
-   "runs": 1675,
-   "channel": "Japanese Food Noodles"
   },
   {
    "id": "LALEZNe9Qe8",
@@ -1892,6 +1862,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "_pHid76Lu2o",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "70 Years of Tradition! Egg Fried Rice & Wok Skills at a Chinese Diner in Kobe, Japan",
+   "published": "2026-12-20T22:00:12Z",
+   "state": "screen",
+   "runs": 3464,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "6Ro3RpCvKAM",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Why Regulars Have Been Coming Back for 30 Years! Inside a 69-Year-Old Chef’s Ramen Shop",
+   "published": "2026-12-21T00:00:39Z",
+   "state": "screen",
+   "runs": 1627,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1939,6 +1929,16 @@
    "published": "2026-12-19T08:30:08Z",
    "state": "screen",
    "runs": 1015,
+   "channel": "Japanese Kitchen Tour"
+  },
+  {
+   "id": "Rm4M0L53LVM",
+   "source": "japanese-kitchen-tour",
+   "form": "long",
+   "title": "The 83-Year-Old Grandpa Who Makes Japan's Biggest Tonkatsu | Behind the Scenes",
+   "published": "2026-12-21T09:34:03Z",
+   "state": "screen",
+   "runs": 851,
    "channel": "Japanese Kitchen Tour"
   },
   {
@@ -2372,14 +2372,14 @@
    "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "VE374eHDawE",
-   "source": "bon-appetit",
-   "form": "long",
-   "title": "Our Favorite Thanksgiving Recipes | Bon Appétit",
-   "published": "2026-11-20T17:00:04Z",
+   "id": "BfrJnwaP_7c",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "夜は福岡・中洲No.1キャバ嬢、昼は自腹で子ども食堂！",
+   "published": "2026-12-21T10:15:31Z",
    "state": "screen",
-   "runs": 5995,
-   "channel": "Bon Appétit"
+   "runs": 32,
+   "channel": "Japanese Food Craftsman"
   },
   {
    "id": "--XDvCsncuo",
@@ -2469,16 +2469,6 @@
    "published": "2026-12-17T17:00:11Z",
    "state": "screen",
    "runs": 1315,
-   "channel": "Bon Appétit"
-  },
-  {
-   "id": "BSfitqN3J4E",
-   "source": "bon-appetit",
-   "form": "short",
-   "title": "May the Olives Be Ever in Your Favor",
-   "published": "2026-11-20T16:30:03Z",
-   "state": "screen",
-   "runs": 53,
    "channel": "Bon Appétit"
   },
   {
@@ -2792,16 +2782,6 @@
    "channel": "Fallow"
   },
   {
-   "id": "tyQMCsoiM9A",
-   "source": "fallow",
-   "form": "short",
-   "title": "Best Thanksgiving Dessert - Pecan Pie",
-   "published": "2026-11-20T19:03:32Z",
-   "state": "screen",
-   "runs": 117,
-   "channel": "Fallow"
-  },
-  {
    "id": "iWRcIy_Vuwg",
    "source": "fallow",
    "form": "short",
@@ -2922,14 +2902,14 @@
    "channel": "Fallow"
   },
   {
-   "id": "0wp5Z3z4bjM",
-   "source": "guga",
-   "form": "long",
-   "title": "Indian Food Made Me Forget About STEAK!",
-   "published": "2026-11-20T16:15:19Z",
+   "id": "1WhdiJ0EWEc",
+   "source": "fallow",
+   "form": "short",
+   "title": "Secret Essence you can make from any Vegetable",
+   "published": "2026-12-20T17:08:08Z",
    "state": "screen",
-   "runs": 1159,
-   "channel": "Guga"
+   "runs": 40,
+   "channel": "Fallow"
   },
   {
    "id": "nEoqc20PAKw",
@@ -3119,16 +3099,6 @@
    "published": "2026-12-16T15:00:30Z",
    "state": "screen",
    "runs": 499,
-   "channel": "Eater"
-  },
-  {
-   "id": "rNiCEk5zEXQ",
-   "source": "eater",
-   "form": "short",
-   "title": "Is this the ultimate French onion soup? 😲 #pastis #nyc",
-   "published": "2026-11-20T15:00:26Z",
-   "state": "screen",
-   "runs": 72,
    "channel": "Eater"
   },
   {
@@ -3322,16 +3292,6 @@
    "channel": "Joshua Weissman"
   },
   {
-   "id": "hBOMIg-MfKg",
-   "source": "joshua-weissman",
-   "form": "short",
-   "title": "Giant Indian Balloon Bread",
-   "published": "2026-11-20T17:15:21Z",
-   "state": "screen",
-   "runs": 31,
-   "channel": "Joshua Weissman"
-  },
-  {
    "id": "ry0LWGQBylo",
    "source": "joshua-weissman",
    "form": "short",
@@ -3350,16 +3310,6 @@
    "state": "screen",
    "runs": 26,
    "channel": "Joshua Weissman"
-  },
-  {
-   "id": "nwxzayXhTbI",
-   "source": "strictly-dumpling",
-   "form": "long",
-   "title": "What Locals Eat for BREAKFAST in Morocco 🍳",
-   "published": "2026-11-20T23:22:58Z",
-   "state": "screen",
-   "runs": 2745,
-   "channel": "Strictly Dumpling"
   },
   {
    "id": "eDlKxLV1RS0",
@@ -3432,16 +3382,6 @@
    "channel": "Strictly Dumpling"
   },
   {
-   "id": "9vITRarNDWA",
-   "source": "jolly",
-   "form": "long",
-   "title": "Brits get invited to a Texan Thanksgiving Feast!",
-   "published": "2026-11-21T12:00:12Z",
-   "state": "screen",
-   "runs": 1232,
-   "channel": "JOLLY"
-  },
-  {
    "id": "A5RHc0brA6Q",
    "source": "jolly",
    "form": "long",
@@ -3509,16 +3449,6 @@
    "published": "2026-12-19T12:00:01Z",
    "state": "screen",
    "runs": 1063,
-   "channel": "JOLLY"
-  },
-  {
-   "id": "eIeF5-tBu2k",
-   "source": "jolly",
-   "form": "short",
-   "title": "British Headmaster visits In-N-Out for the first time!",
-   "published": "2026-11-20T23:59:44Z",
-   "state": "screen",
-   "runs": 66,
    "channel": "JOLLY"
   },
   {
@@ -3670,6 +3600,16 @@
    "state": "screen",
    "runs": 62,
    "channel": "JOLLY"
+  },
+  {
+   "id": "db4E2cX7lyM",
+   "source": "jolly",
+   "form": "short",
+   "title": "Brits can't believe Brisket Twinkies at the Texas State Fair!",
+   "published": "2026-12-20T23:20:08Z",
+   "state": "screen",
+   "runs": 65,
+   "channel": "JOLLY"
   }
  ],
  "covered": {
@@ -3677,13 +3617,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3691,13 +3631,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3705,13 +3645,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3719,13 +3659,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3733,13 +3673,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3747,13 +3687,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3761,13 +3701,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3775,13 +3715,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3789,13 +3729,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3807,13 +3747,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3821,13 +3761,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3835,13 +3775,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3849,13 +3789,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3863,7 +3803,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
@@ -3873,7 +3813,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3881,13 +3821,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3895,13 +3835,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3909,13 +3849,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3923,13 +3863,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3937,13 +3877,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3951,13 +3891,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3965,13 +3905,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3979,13 +3919,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -3993,13 +3933,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   },
@@ -4007,16 +3947,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-20T12:21:46Z"
+     "2026-12-21T12:21:46Z"
     ]
    ]
   }
  },
- "set": "2026-12-20T12:21Z"
+ "set": "2026-12-21T12:21Z"
 }
