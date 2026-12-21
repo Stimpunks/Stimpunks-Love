@@ -23,36 +23,6 @@
  ],
  "log": [
   {
-   "id": "N_Yj4CS6baU",
-   "source": "acl",
-   "form": "long",
-   "title": "Jesse Welles - Masks Off | Live on Austin City Limits TV",
-   "published": "2026-11-20T16:54:46Z",
-   "state": "screen",
-   "runs": 286,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "dzmbBTPlxt8",
-   "source": "acl",
-   "form": "long",
-   "title": "Jesse Welles - War Pigs | Live on Austin City Limits TV",
-   "published": "2026-11-20T16:55:15Z",
-   "state": "screen",
-   "runs": 257,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "8WE-4-JlkgM",
-   "source": "acl",
-   "form": "long",
-   "title": "Ty Myers - Thought It Was Love | Live on Austin City Limits TV",
-   "published": "2026-11-20T18:00:09Z",
-   "state": "screen",
-   "runs": 311,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "ItKWhObcr6s",
    "source": "acl",
    "form": "long",
@@ -181,16 +151,6 @@
    "state": "screen",
    "runs": 29,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "pjX0K1T3tkk",
-   "source": "kexp",
-   "form": "long",
-   "title": "SLIFT - Full Performance (Live on KEXP)",
-   "published": "2026-11-20T16:00:20Z",
-   "state": "screen",
-   "runs": 2236,
-   "channel": "KEXP"
   },
   {
    "id": "34HJsluhDOQ",
@@ -933,13 +893,43 @@
    "channel": "KEXP"
   },
   {
-   "id": "onRx-hWEUFQ",
+   "id": "fjYS9c08smg",
    "source": "kexp",
-   "form": "short",
-   "title": "SLIFT performs \"Fantasia\" & more Live on KEXP",
-   "published": "2026-11-20T18:06:59Z",
+   "form": "long",
+   "title": "Resavoir - Earth From Above (Live on KEXP)",
+   "published": "2026-12-21T12:00:11Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 242,
+   "channel": "KEXP"
+  },
+  {
+   "id": "7xago9P2aHI",
+   "source": "kexp",
+   "form": "long",
+   "title": "Resavoir - Cirrus (Live on KEXP)",
+   "published": "2026-12-21T12:00:20Z",
+   "state": "screen",
+   "runs": 313,
+   "channel": "KEXP"
+  },
+  {
+   "id": "wXRsnAlwaZo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Resavoir - Froggy Meadow (Live on KEXP)",
+   "published": "2026-12-21T12:00:22Z",
+   "state": "screen",
+   "runs": 401,
+   "channel": "KEXP"
+  },
+  {
+   "id": "cEvPmXgfgnw",
+   "source": "kexp",
+   "form": "long",
+   "title": "Resavoir - Cumulonimbus (Live on KEXP)",
+   "published": "2026-12-21T12:00:36Z",
+   "state": "screen",
+   "runs": 316,
    "channel": "KEXP"
   },
   {
@@ -1188,13 +1178,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ]
   },
@@ -1202,13 +1192,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ]
   },
@@ -1216,16 +1206,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-20T12:29:15Z"
+     "2026-12-21T12:28:58Z"
     ]
    ]
   }
  },
- "set": "2026-12-20T12:29Z"
+ "set": "2026-12-21T12:28Z"
 }
