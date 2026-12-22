@@ -23,36 +23,6 @@
  ],
  "log": [
   {
-   "id": "ItKWhObcr6s",
-   "source": "acl",
-   "form": "long",
-   "title": "Sebastián Yatra - Tacones rojos | Live on Austin City Limits TV",
-   "published": "2026-11-21T17:30:09Z",
-   "state": "screen",
-   "runs": 229,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "SIwLCVpxnag",
-   "source": "acl",
-   "form": "long",
-   "title": "Sebastián Yatra - Pareja Del Año | Live on Austin City Limits TV",
-   "published": "2026-11-21T19:45:10Z",
-   "state": "screen",
-   "runs": 185,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "iCOMBv9hJRY",
-   "source": "acl",
-   "form": "long",
-   "title": "ACL Presents: Americana 25th Annual Honors - Full Episode",
-   "published": "2026-11-22T02:00:07Z",
-   "state": "screen",
-   "runs": 3290,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "seLFaFMPe4Q",
    "source": "acl",
    "form": "long",
@@ -80,16 +50,6 @@
    "published": "2026-12-08T17:39:58Z",
    "state": "screen",
    "runs": 239,
-   "channel": "Austin City Limits"
-  },
-  {
-   "id": "uOCukPHOjEg",
-   "source": "acl",
-   "form": "short",
-   "title": "ACL Presents Americana 25th Annual Honors episode trailer",
-   "published": "2026-11-22T02:21:23Z",
-   "state": "screen",
-   "runs": 30,
    "channel": "Austin City Limits"
   },
   {
@@ -150,6 +110,16 @@
    "published": "2026-12-19T16:09:20Z",
    "state": "screen",
    "runs": 29,
+   "channel": "Austin City Limits"
+  },
+  {
+   "id": "E12Jv9x2TSs",
+   "source": "acl",
+   "form": "short",
+   "title": "Holiday Party Conversation Starters, ACL TV Edition",
+   "published": "2026-12-22T00:26:31Z",
+   "state": "screen",
+   "runs": 77,
    "channel": "Austin City Limits"
   },
   {
@@ -933,6 +903,66 @@
    "channel": "KEXP"
   },
   {
+   "id": "OZ5TcsdxgWw",
+   "source": "kexp",
+   "form": "long",
+   "title": "Resavoir - Full Performance (Live on KEXP)",
+   "published": "2026-12-21T16:00:05Z",
+   "state": "screen",
+   "runs": 1711,
+   "channel": "KEXP"
+  },
+  {
+   "id": "s8QEyHVs6YE",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sunset Rollercoaster - Wind of Tomorrow (Live on KEXP)",
+   "published": "2026-12-22T12:00:04Z",
+   "state": "screen",
+   "runs": 214,
+   "channel": "KEXP"
+  },
+  {
+   "id": "kjxh54g6Uzo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sunset Rollercoaster - My Jinji (Live on KEXP)",
+   "published": "2026-12-22T12:00:14Z",
+   "state": "screen",
+   "runs": 422,
+   "channel": "KEXP"
+  },
+  {
+   "id": "J90N0_X59fI",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sunset Rollercoaster - Teahouse (Live on KEXP)",
+   "published": "2026-12-22T12:00:23Z",
+   "state": "screen",
+   "runs": 197,
+   "channel": "KEXP"
+  },
+  {
+   "id": "-ZEcfCt6bBc",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sunset Rollercoaster - Bluebird (Live on KEXP)",
+   "published": "2026-12-22T12:00:27Z",
+   "state": "screen",
+   "runs": 231,
+   "channel": "KEXP"
+  },
+  {
+   "id": "cSXQfQadL74",
+   "source": "kexp",
+   "form": "long",
+   "title": "Sunset Rollercoaster - Believe U (Live on KEXP)",
+   "published": "2026-12-22T12:00:30Z",
+   "state": "screen",
+   "runs": 235,
+   "channel": "KEXP"
+  },
+  {
    "id": "28SFxr6z3_o",
    "source": "kexp",
    "form": "short",
@@ -1063,6 +1093,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "teLKZFVjdfY",
+   "source": "kexp",
+   "form": "short",
+   "title": "Resavoir performs \"Cirrus\" & more Live on KEXP",
+   "published": "2026-12-21T18:09:08Z",
+   "state": "screen",
+   "runs": 58,
+   "channel": "KEXP"
+  },
+  {
    "id": "5k187WZkaz4",
    "source": "kcrw",
    "form": "long",
@@ -1171,6 +1211,16 @@
    "state": "screen",
    "runs": 1269,
    "channel": "KCRW"
+  },
+  {
+   "id": "0IS8OPhJEZ8",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Nabil Ayers' Must-Listen Albums",
+   "published": "2026-12-22T08:00:31Z",
+   "state": "screen",
+   "runs": 269,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1178,13 +1228,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ]
   },
@@ -1192,13 +1242,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ]
   },
@@ -1206,16 +1256,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-21T12:28:58Z"
+     "2026-12-22T12:28:51Z"
     ]
    ]
   }
  },
- "set": "2026-12-21T12:28Z"
+ "set": "2026-12-22T12:28Z"
 }
