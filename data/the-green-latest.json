@@ -68,8 +68,32 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-21T12:23Z",
+ "set": "2026-12-22T12:22Z",
  "latest": [
+  {
+   "id": "yuLTo-rNaIg",
+   "title": "The Best Urban Forest in East Java. Hutan Kota Trenggalek Walking Tour ASMR",
+   "channel": "JJT Journey",
+   "published": "2026-12-22T12:19:34Z",
+   "runs": 707,
+   "search": "urban-forests"
+  },
+  {
+   "id": "3Pip4shcdZo",
+   "title": "Real Urban Green – Co-Designing Climate-Resilient Urban Green Spaces",
+   "channel": "I BORGHI PIU' BELLI D'ITALIA",
+   "published": "2026-12-21T16:16:04Z",
+   "runs": 65,
+   "search": "green-spaces"
+  },
+  {
+   "id": "0uR2MtdrMX0",
+   "title": "Red Shed Guild, Part 2: Food Forest Design for Growing Food Next to a Shed",
+   "channel": "Onion Grass Food Forest",
+   "published": "2026-12-21T00:56:53Z",
+   "runs": 734,
+   "search": "edibles"
+  },
   {
    "id": "lcAdYm47JEM",
    "title": "Seeing the forest for the trees: Urban Forest Management with James Williams",
@@ -100,14 +124,6 @@
    "channel": "Urban and Community Forestry Society",
    "published": "2026-12-19T17:28:01Z",
    "runs": 5620,
-   "search": "urban-forests"
-  },
-  {
-   "id": "cVXjYbxz2z4",
-   "title": "কংক্রিটের অরণ্যে এক টুকরো সবুজ শ্বাস: বনানী আরবান ফরেস্ট | Banani Urban Forest | Ekushey TV",
-   "channel": "Ekushey Television - ETV",
-   "published": "2026-12-19T08:00:07Z",
-   "runs": 256,
    "search": "urban-forests"
   },
   {
@@ -167,6 +183,14 @@
    "search": "solarpunk"
   },
   {
+   "id": "oPNpKj7nmu4",
+   "title": "CSS 2024 Précis Solved | The Importance of Urban Green Spaces | Précis Lecture 15 | M AKRAM BHUTTO",
+   "channel": "GLORIAM INTERNATIONAL",
+   "published": "2026-12-17T22:04:54Z",
+   "runs": 817,
+   "search": "green-spaces"
+  },
+  {
    "id": "wBxZdROwkZg",
    "title": "Powering Rural Transformation: How Renewable Energy is Changing Lives in Malawi",
    "channel": "UNDP Malawi",
@@ -199,67 +223,16 @@
    "search": "green-building"
   },
   {
-   "id": "0e7XRxLhSxY",
-   "title": "Ribbon-cutting opens new park, greenspace in Edwardsville",
-   "channel": "KMOV St. Louis",
-   "published": "2026-12-16T14:32:10Z",
-   "runs": 60,
-   "search": "green-spaces"
-  },
-  {
    "id": "0DOACGWTprQ",
    "title": "Ze’Review Teaser | Smarter Material Submittal Reviews for Green Building",
    "channel": "ZestineTech",
    "published": "2026-12-16T11:12:07Z",
    "runs": 79,
    "search": "green-building"
-  },
-  {
-   "id": "-xmYw_H4HoA",
-   "title": "I’M TURNING MY BACKYARD INTO A THRIVING FOOD FOREST! 🌱",
-   "channel": "Gardening With Stacey🇯🇲",
-   "published": "2026-12-16T04:45:06Z",
-   "runs": 1421,
-   "search": "edibles"
-  },
-  {
-   "id": "PTjyh-PlZFk",
-   "title": "Malta's NEW Hidden Green Space 🇲🇹 | Inside Għaxaq's Ġnien taż-Żebbuġ",
-   "channel": "Gordon Travels",
-   "published": "2026-12-15T18:00:21Z",
-   "runs": 1863,
-   "search": "green-spaces"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "y85UbwLav9o",
-   "search": "green-spaces",
-   "title": "How Mr. Kothandasamy Turned Scrubland into a Green Space | VETRY",
-   "channel": "Vetry org",
-   "published": "2026-12-14T13:49:40Z",
-   "runs": 99,
-   "state": "screen"
-  },
-  {
-   "id": "uK0vzp3ZsmQ",
-   "search": "green-spaces",
-   "title": "Everyday green spaces",
-   "channel": "Nature Towns and Cities",
-   "published": "2026-12-14T15:26:11Z",
-   "runs": 5542,
-   "state": "screen"
-  },
-  {
-   "id": "_cB5VQ2nD6E",
-   "search": "green-spaces",
-   "title": "Detroit Turns Into a Winter Wonderland! ❄️ What Happens to Our Green Spaces?",
-   "channel": "Rescue MI Nature NOW",
-   "published": "2026-12-14T16:44:12Z",
-   "runs": 44,
-   "state": "screen"
-  },
   {
    "id": "QM9BW2LN8Iw",
    "search": "green-spaces",
@@ -297,6 +270,15 @@
    "state": "screen"
   },
   {
+   "id": "OhiRNgd9gPo",
+   "search": "green-spaces",
+   "title": "Nydalen, Oslo: Sustainable on Paper, Short of Green Space on the Ground | ReHousIn",
+   "channel": "BCNUEJ - Barcelona Lab for Urban Environmental Justice and Sustainability",
+   "published": "2026-12-16T23:00:31Z",
+   "runs": 216,
+   "state": "screen"
+  },
+  {
    "id": "0wueKW-XDP4",
    "search": "green-spaces",
    "title": "Soothing Green Spaces",
@@ -316,21 +298,21 @@
    "state": "screen"
   },
   {
-   "id": "8o-KDU2kJ4s",
-   "search": "green-building",
-   "title": "Sinkronisasi Pengaturan Green Bond - Instrumen Pembiayaan Green Building - Transisi Green Economy",
-   "channel": "UWP NEWS",
-   "published": "2026-12-14T12:36:10Z",
-   "runs": 237,
+   "id": "oPNpKj7nmu4",
+   "search": "green-spaces",
+   "title": "CSS 2024 Précis Solved | The Importance of Urban Green Spaces | Précis Lecture 15 | M AKRAM BHUTTO",
+   "channel": "GLORIAM INTERNATIONAL",
+   "published": "2026-12-17T22:04:54Z",
+   "runs": 817,
    "state": "screen"
   },
   {
-   "id": "x2jRF7ZOmso",
-   "search": "green-building",
-   "title": "WCESG26US: Bryce Gerritsen - U.S. Green Building Council",
-   "channel": "World Class Business Leaders",
-   "published": "2026-12-14T17:29:06Z",
-   "runs": 1088,
+   "id": "3Pip4shcdZo",
+   "search": "green-spaces",
+   "title": "Real Urban Green – Co-Designing Climate-Resilient Urban Green Spaces",
+   "channel": "I BORGHI PIU' BELLI D'ITALIA",
+   "published": "2026-12-21T16:16:04Z",
+   "runs": 65,
    "state": "screen"
   },
   {
@@ -367,15 +349,6 @@
    "channel": "Bhopuwala",
    "published": "2026-12-18T10:31:01Z",
    "runs": 441,
-   "state": "screen"
-  },
-  {
-   "id": "ojHAcIHWQg4",
-   "search": "urban-forests",
-   "title": "Arborist Intelligence vs. Artificial Intelligence: Arborists Address the Future of Urban Forestry",
-   "channel": "Urban and Community Forestry Society",
-   "published": "2026-12-14T17:38:44Z",
-   "runs": 3396,
    "state": "screen"
   },
   {
@@ -466,6 +439,15 @@
    "channel": "Cities@Tufts",
    "published": "2026-12-20T22:48:47Z",
    "runs": 3340,
+   "state": "screen"
+  },
+  {
+   "id": "yuLTo-rNaIg",
+   "search": "urban-forests",
+   "title": "The Best Urban Forest in East Java. Hutan Kota Trenggalek Walking Tour ASMR",
+   "channel": "JJT Journey",
+   "published": "2026-12-22T12:19:34Z",
+   "runs": 707,
    "state": "screen"
   },
   {
@@ -568,6 +550,15 @@
    "state": "screen"
   },
   {
+   "id": "-uVz_l-jLxY",
+   "search": "edibles",
+   "title": "Dundee Food Forests Conference Oct 2026",
+   "channel": "Grow Dundee",
+   "published": "2026-12-18T00:00:19Z",
+   "runs": 357,
+   "state": "screen"
+  },
+  {
    "id": "Iveb_TvQcJo",
    "search": "edibles",
    "title": "A Second Spring in My Florida Food Forest | Food Forest Friday Ep. 08",
@@ -586,100 +577,12 @@
    "state": "screen"
   },
   {
-   "id": "G4y_DAi87jg",
-   "search": "solarpunk",
-   "title": "Solarpunk Cloudsail Update Notes v1.4.0",
-   "channel": "Magic Flyin Potato",
-   "published": "2026-12-14T16:00:26Z",
-   "runs": 490,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "kDy9uznAPvM",
-   "search": "solarpunk",
-   "title": "Solarpunk building Off Island",
-   "channel": "Skyoak",
-   "published": "2026-12-14T19:44:48Z",
-   "runs": 237,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "sgrlevgZ_JE",
-   "search": "solarpunk",
-   "title": "Solarpunk How To Dispose Of Leaf",
-   "channel": "Skyoak",
-   "published": "2026-12-14T19:55:06Z",
-   "runs": 93,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "WQr6u_vre1c",
-   "search": "solarpunk",
-   "title": "Building a Solarpunk Paradise | No Man's Sky Base Walkthrough",
-   "channel": "Toskvision",
-   "published": "2026-12-14T20:55:29Z",
-   "runs": 555,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "HlUJCoK2IDI",
-   "search": "solarpunk",
-   "title": "Going back to Solarpunk Part 1 || VOD",
-   "channel": "GrannyTato",
-   "published": "2026-12-14T23:30:00Z",
-   "runs": 9046,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "3zd0rCtEXAU",
-   "search": "solarpunk",
-   "title": "Growing Our Cozy Farm Above the Clouds! | Solarpunk Cloudsail Update",
-   "channel": "ThatFoolishGrrl",
-   "published": "2026-12-15T00:00:13Z",
-   "runs": 2543,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "6IwOVV4daf0",
-   "search": "solarpunk",
-   "title": "Solarpunk Episode 1: Sand for Windows Before I Even Have a House",
-   "channel": "Demy Moonchild",
-   "published": "2026-12-15T00:23:22Z",
-   "runs": 1230,
-   "state": "screen"
-  },
-  {
-   "id": "ey_QeDUHZ7I",
-   "search": "solarpunk",
-   "title": "Solarpunk Episode 2 | I Traded a Wall for the Sky",
-   "channel": "Demy Moonchild",
-   "published": "2026-12-15T00:23:31Z",
-   "runs": 871,
-   "state": "screen"
-  },
-  {
-   "id": "k_TrgSrD8FU",
-   "search": "solarpunk",
-   "title": "SOLARPUNK - [4K 60FPS] - GAMEPLAY PARTE 51",
-   "channel": "[PT]HUN7ER",
-   "published": "2026-12-15T09:00:36Z",
-   "runs": 919,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "9gvfWCMK0kA",
-   "search": "solarpunk",
-   "title": "Cyberpunk or Solarpunk? The Fight Over A.I. Data Centers",
-   "channel": "Josh Allan Dykstra",
-   "published": "2026-12-15T12:00:10Z",
-   "runs": 1001,
+   "id": "0uR2MtdrMX0",
+   "search": "edibles",
+   "title": "Red Shed Guild, Part 2: Food Forest Design for Growing Food Next to a Shed",
+   "channel": "Onion Grass Food Forest",
+   "published": "2026-12-21T00:56:53Z",
+   "runs": 734,
    "state": "screen"
   },
   {
@@ -712,6 +615,35 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "nVCmlj-7jMU",
+   "search": "solarpunk",
+   "title": "🌍 Past vs. Future: The Ultimate Solarpunk Transformation🧠",
+   "channel": "🧠Science of AI WORLD 🌍",
+   "published": "2026-12-17T05:41:49Z",
+   "runs": 8,
+   "state": "screen"
+  },
+  {
+   "id": "c_RubnravVA",
+   "search": "solarpunk",
+   "title": "Solarpunk",
+   "channel": "Kronic J Gaming",
+   "published": "2026-12-17T09:29:56Z",
+   "runs": 2408,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "O10LfQYPRMQ",
+   "search": "solarpunk",
+   "title": "Solarpunk™ ▸ Cloudsail Update Trailer | 4K",
+   "channel": "Trailer Alert",
+   "published": "2026-12-17T11:46:22Z",
+   "runs": 95,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "uOpYFhLwg6c",
    "search": "solarpunk",
    "title": "Set Goals With Me For 2027 ☆ Anti-Consumption, SolarPunk & Permaculture Projects",
@@ -719,6 +651,25 @@
    "published": "2026-12-17T12:00:05Z",
    "runs": 1208,
    "state": "screen"
+  },
+  {
+   "id": "uMRHUH9i0rI",
+   "search": "solarpunk",
+   "title": "Our Whole New Island | Solarpunk (No Commentary) Pt 1",
+   "channel": "LuminalLeeXP",
+   "published": "2026-12-17T16:00:05Z",
+   "runs": 3882,
+   "state": "screen"
+  },
+  {
+   "id": "KJ2ZoZ7QnCg",
+   "search": "solarpunk",
+   "title": "solarpunk",
+   "channel": "Mary Portilla",
+   "published": "2026-12-17T17:43:48Z",
+   "runs": 2646,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "xZY74lYddkw",
@@ -837,13 +788,34 @@
    "why": "filed under Gaming"
   },
   {
-   "id": "ViHRBh1-sQc",
-   "search": "renewable-energy",
-   "title": "Zoe Holliday, CEO, Community Energy Scotland",
-   "channel": "Salix",
-   "published": "2026-12-15T08:35:08Z",
-   "runs": 786,
-   "state": "screen"
+   "id": "rv-UodY3p34",
+   "search": "solarpunk",
+   "title": "Fixing This Supply Issue | Part 90 | Solarpunk",
+   "channel": "True Blue",
+   "published": "2026-12-21T13:00:14Z",
+   "runs": 3869,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "WzJdmXozi9M",
+   "search": "solarpunk",
+   "title": "Going back to Solarpunk Part 2 || VOD",
+   "channel": "GrannyTato",
+   "published": "2026-12-21T20:00:26Z",
+   "runs": 10275,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "MEQ1ibMNw-8",
+   "search": "solarpunk",
+   "title": "Getting started on this charming floating island! | Solarpunk Gameplay #1",
+   "channel": "313VeeGaming",
+   "published": "2026-12-21T20:00:39Z",
+   "runs": 4013,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "YZ8m6idezFk",
