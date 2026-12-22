@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-21T12:20Z",
+ "set": "2026-12-22T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -150,6 +150,16 @@
    "published": "2026-12-11T17:35:07Z",
    "state": "screen",
    "runs": 67,
+   "channel": "Tina Huang"
+  },
+  {
+   "id": "helapNnGz90",
+   "source": "tina-huang",
+   "form": "short",
+   "title": "Pi Brain",
+   "published": "2026-12-21T16:00:20Z",
+   "state": "screen",
+   "runs": 77,
    "channel": "Tina Huang"
   },
   {
@@ -343,13 +353,13 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "GFxHjrYwoFk",
+   "id": "JZEhiOPv0Fs",
    "source": "matt-wolfe",
-   "form": "short",
-   "title": "They built cyborg cockroaches with built-in AI...",
-   "published": "2026-11-21T21:25:07Z",
+   "form": "long",
+   "title": "I Asked Claude Opus 5.6 to Impress Me...",
+   "published": "2026-12-22T06:20:38Z",
    "state": "screen",
-   "runs": 71,
+   "runs": 1587,
    "channel": "Matt Wolfe"
   },
   {
@@ -520,6 +530,16 @@
    "published": "2026-12-19T14:00:09Z",
    "state": "screen",
    "runs": 72,
+   "channel": "Matt Wolfe"
+  },
+  {
+   "id": "kvvBeUA2fDU",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Robot Bird Flies Right Out of the Water!",
+   "published": "2026-12-21T20:06:30Z",
+   "state": "screen",
+   "runs": 59,
    "channel": "Matt Wolfe"
   },
   {
@@ -813,6 +833,16 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
+   "id": "-MOTA_-Fwe0",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Can ChatGPT see your lies? #chatgpt #artificialintelligence #future",
+   "published": "2026-12-21T15:00:20Z",
+   "state": "screen",
+   "runs": 168,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
    "id": "B2rFx4Fy1us",
    "source": "theo",
    "form": "long",
@@ -930,6 +960,26 @@
    "published": "2026-12-20T13:00:27Z",
    "state": "screen",
    "runs": 3090,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "4I3xRJ5xwtA",
+   "source": "theo",
+   "form": "long",
+   "title": "It finally happened...",
+   "published": "2026-12-21T18:43:19Z",
+   "state": "screen",
+   "runs": 1485,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "ezKv7ToxU60",
+   "source": "theo",
+   "form": "long",
+   "title": "Opus is back on top?",
+   "published": "2026-12-22T06:33:49Z",
+   "state": "screen",
+   "runs": 2506,
    "channel": "Theo - t3․gg"
   },
   {
@@ -1133,14 +1183,14 @@
    "channel": "Paul J Lipsky"
   },
   {
-   "id": "UUg5oij7ptw",
-   "source": "austin-marchese",
+   "id": "nBIWhEUmnzw",
+   "source": "paul-j-lipsky",
    "form": "long",
-   "title": "How To Build Self-Improving AI Agents with Claude (Stanford's Method)",
-   "published": "2026-11-21T14:45:00Z",
+   "title": "Opus 5.6 Is Blowing My Mind (Tested)",
+   "published": "2026-12-22T00:08:55Z",
    "state": "screen",
-   "runs": 1004,
-   "channel": "Austin Marchese"
+   "runs": 838,
+   "channel": "Paul J Lipsky"
   },
   {
    "id": "7697mRwbgk0",
@@ -1206,21 +1256,21 @@
    "id": "uUwJFE2LrXo",
    "source": "austin-marchese",
    "form": "long",
-   "title": "Claude vs Gemini: Which Should You ACTUALLY Use?",
+   "title": "Claude vs Gemini: Which should you ACTUALLY use in 2027?",
    "published": "2026-12-18T22:15:07Z",
    "state": "screen",
    "runs": 1120,
    "channel": "Austin Marchese"
   },
   {
-   "id": "K2UEMxBTu9M",
-   "source": "riley-brown",
+   "id": "yPPsXlVRdKM",
+   "source": "austin-marchese",
    "form": "long",
-   "title": "Open Source AI Is Dangerously Close to Claude (And 30x Cheaper)",
-   "published": "2026-11-21T20:11:03Z",
+   "title": "How Matt Pocock Builds Claude Agent Teams Better Than 99% of People",
+   "published": "2026-12-21T16:00:20Z",
    "state": "screen",
-   "runs": 3649,
-   "channel": "Riley Brown"
+   "runs": 1208,
+   "channel": "Austin Marchese"
   },
   {
    "id": "96dhYm4z89Y",
@@ -1413,24 +1463,14 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "Xt_pAY0Mg4Q",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Anthropic's IPO Clearly Explained in 7 Minutes",
-   "published": "2026-11-21T14:08:25Z",
+   "id": "3EYJ62rmzP8",
+   "source": "riley-brown",
+   "form": "short",
+   "title": "Claude Opus 5.6 Edited This Video",
+   "published": "2026-12-22T00:32:43Z",
    "state": "screen",
-   "runs": 429,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "NLNoZrzXrvU",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Google Is BACK (Gemini 4 Neon Tested)",
-   "published": "2026-11-22T00:06:32Z",
-   "state": "screen",
-   "runs": 554,
-   "channel": "Nate Herk | AI Automation"
+   "runs": 161,
+   "channel": "Riley Brown"
   },
   {
    "id": "0RF9ml43ups",
@@ -1753,6 +1793,26 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
+   "id": "4dgCIiKzS8Q",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "Claude Just Revealed How They ACTUALLY Use Opus 5.6",
+   "published": "2026-12-22T02:51:57Z",
+   "state": "screen",
+   "runs": 729,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "e_7gMyGeM1Q",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "I Tested Opus 5.6. What You Need to Know.",
+   "published": "2026-12-22T04:24:37Z",
+   "state": "screen",
+   "runs": 1232,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
    "id": "QTJIj5Zb-Cc",
    "source": "nate-herk",
    "form": "short",
@@ -2030,6 +2090,16 @@
    "published": "2026-12-19T12:00:05Z",
    "state": "screen",
    "runs": 33,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "yHx0w2YPVzQ",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "This Voice Agent Can Have Natural Conversations (See Why)",
+   "published": "2026-12-21T16:26:06Z",
+   "state": "screen",
+   "runs": 78,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2393,6 +2463,16 @@
    "channel": "Chase AI"
   },
   {
+   "id": "2fBcXePYLlY",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Databricks Unity Gateway | 8 ways to manage your company’s AI",
+   "published": "2026-12-21T21:41:13Z",
+   "state": "screen",
+   "runs": 88,
+   "channel": "Chase AI"
+  },
+  {
    "id": "TXzJ4pGW59o",
    "source": "greg-isenberg",
    "form": "long",
@@ -2490,6 +2570,16 @@
    "published": "2026-12-18T22:35:32Z",
    "state": "screen",
    "runs": 2643,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "JUw0z5xuh14",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+   "published": "2026-12-21T21:21:04Z",
+   "state": "screen",
+   "runs": 2159,
    "channel": "Greg Isenberg"
   },
   {
@@ -2893,16 +2983,6 @@
    "channel": "Two Minute Papers"
   },
   {
-   "id": "OMfU5iq8Eik",
-   "source": "robonuggets",
-   "form": "long",
-   "title": "Anthropic Just Dropped 7 MASSIVE Claude Features (Master them in 15 mins)",
-   "published": "2026-11-22T00:50:09Z",
-   "state": "screen",
-   "runs": 923,
-   "channel": "Jay E | RoboNuggets"
-  },
-  {
    "id": "IMSYKloMFrE",
    "source": "robonuggets",
    "form": "long",
@@ -3010,6 +3090,16 @@
    "published": "2026-12-18T22:41:15Z",
    "state": "screen",
    "runs": 661,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "1zNyVrp4Z1A",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "Anthropic Just Shipped Claude Opus 5.6 (All You Need to Know in 5 Mins)",
+   "published": "2026-12-22T05:26:11Z",
+   "state": "screen",
+   "runs": 335,
    "channel": "Jay E | RoboNuggets"
   },
   {
@@ -3198,13 +3288,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3212,13 +3302,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3226,13 +3316,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3240,13 +3330,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3254,13 +3344,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3268,13 +3358,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3282,13 +3372,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3296,13 +3386,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3310,13 +3400,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3324,13 +3414,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3338,13 +3428,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3352,13 +3442,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3366,13 +3456,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   },
@@ -3380,13 +3470,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-21T12:20:52Z"
+     "2026-12-22T12:20:09Z"
     ]
    ]
   }
