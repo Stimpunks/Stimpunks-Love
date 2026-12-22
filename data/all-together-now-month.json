@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-21T12:25Z",
+ "set": "2026-12-22T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-21T12:25:22Z"
+     "2026-12-22T12:25:17Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-21T12:25:22Z"
+     "2026-12-22T12:25:17Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "wCSLimoI-kA",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "Using SNAP to change the food system?",
-   "published": "2026-11-21T14:53:03Z",
-   "state": "screen",
-   "runs": 407,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "LpspzRc658w",
    "source": "farming-while-beige",
@@ -105,16 +95,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "HpEHS8meZA0",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Short: Using SNAP to move food markets…",
-   "published": "2026-11-21T14:58:25Z",
-   "state": "screen",
-   "runs": 178,
    "channel": "Farming While Beige"
   },
   {
@@ -525,6 +505,16 @@
    "published": "2026-12-20T22:45:49Z",
    "state": "screen",
    "runs": 137,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "vRFvv1OMYuM",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "The (sort of) secret to a happy marriage",
+   "published": "2026-12-22T00:38:56Z",
+   "state": "screen",
+   "runs": 178,
    "channel": "Farming While Beige"
   }
  ]
