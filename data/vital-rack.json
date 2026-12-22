@@ -72,19 +72,19 @@
    "channel_id": "UCle9AaDvd89jq8qWT1QiWkw"
   }
  ],
- "set": "2026-12-21T12:18Z",
+ "set": "2026-12-22T12:17Z",
  "covered": {
   "derek-sarno": {
    "long": [
     [
      "2026-05-13T01:51:37Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2023-12-17T13:50:49Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -92,13 +92,13 @@
    "long": [
     [
      "2026-01-21T17:01:34Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2024-06-25T17:41:47Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -106,13 +106,13 @@
    "long": [
     [
      "2026-06-21T13:12:12Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2023-11-17T18:22:08Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -120,13 +120,13 @@
    "long": [
     [
      "2025-05-17T16:11:03Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-07-29T21:55:18Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -134,13 +134,13 @@
    "long": [
     [
      "2024-05-03T15:53:16Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T17:51:42Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -148,13 +148,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-03-27T16:41:33Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -162,13 +162,13 @@
    "long": [
     [
      "2026-06-10T16:00:02Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2025-03-17T14:24:38Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -176,13 +176,13 @@
    "long": [
     [
      "2026-08-08T14:00:06Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-09-07T13:15:29Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -190,13 +190,13 @@
    "long": [
     [
      "2026-09-01T10:16:40Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-08-28T18:16:47Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -204,13 +204,13 @@
    "long": [
     [
      "2026-03-29T16:00:59Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2026-04-02T16:01:06Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   },
@@ -218,13 +218,13 @@
    "long": [
     [
      "2026-06-17T16:06:03Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ],
    "short": [
     [
      "2025-11-15T01:00:09Z",
-     "2026-12-21T12:18:19Z"
+     "2026-12-22T12:17:43Z"
     ]
    ]
   }
@@ -321,20 +321,10 @@
    "channel": "Andrew Bernard | The Nard Dog Cooks"
   },
   {
-   "id": "Ut_EQZNJiZc",
-   "source": "sarahs-vegan-kitchen",
-   "form": "long",
-   "title": "The Cozy Pot Pie I Make Every Single Fall",
-   "published": "2026-11-21T15:05:41Z",
-   "state": "screen",
-   "runs": 1024,
-   "channel": "Sarah's Vegan Kitchen"
-  },
-  {
    "id": "bSHrLEN5U9Y",
    "source": "sarahs-vegan-kitchen",
    "form": "long",
-   "title": "The Cinnamon Rolls I Make Every Christmas Morning",
+   "title": "These Cinnamon Rolls Are Better Than Cinnabon",
    "published": "2026-12-20T17:06:36Z",
    "state": "screen",
    "runs": 818,
@@ -441,6 +431,16 @@
    "channel": "Ahmad Noori"
   },
   {
+   "id": "0U1SSaUHy3k",
+   "source": "ahmad-noori",
+   "form": "short",
+   "title": "Cheeseburger Wraps With A Clever Tortilla Fold 🌯✨ #vegan #foodie",
+   "published": "2026-12-21T15:00:18Z",
+   "state": "screen",
+   "runs": 16,
+   "channel": "Ahmad Noori"
+  },
+  {
    "id": "_tQmJy0HLH8",
    "source": "so-vegan",
    "form": "short",
@@ -519,16 +519,6 @@
    "state": "screen",
    "runs": 720,
    "channel": "VeganProteins"
-  },
-  {
-   "id": "Z4wEiJzw7ug",
-   "source": "pb-with-j",
-   "form": "long",
-   "title": "The Secret To Plant-Based Success (It’s Not The Food!)",
-   "published": "2026-11-21T15:00:08Z",
-   "state": "screen",
-   "runs": 2257,
-   "channel": "PB with J"
   },
   {
    "id": "blC7RKY2mkI",
@@ -758,16 +748,6 @@
    "published": "2026-12-18T19:33:10Z",
    "state": "screen",
    "runs": 697,
-   "channel": "Merle O'Neal"
-  },
-  {
-   "id": "ZjwcCML22pI",
-   "source": "merle-oneal",
-   "form": "short",
-   "title": "Cozy Butter Beans",
-   "published": "2026-11-21T16:00:20Z",
-   "state": "screen",
-   "runs": 33,
    "channel": "Merle O'Neal"
   },
   {
