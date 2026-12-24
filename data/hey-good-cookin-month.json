@@ -152,16 +152,6 @@
  ],
  "log": [
   {
-   "id": "xccOBICxIPE",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "The Best and Worst Cyber Monday Kitchen Deals For 2026 | America's Test Kitchen",
-   "published": "2026-11-22T16:59:54Z",
-   "state": "screen",
-   "runs": 270,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "3DTLAvLoKV4",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -295,50 +285,20 @@
    "id": "TL9Jo_j4mG0",
    "source": "americas-test-kitchen",
    "form": "long",
-   "title": "For Prime Rib That’s Medium-Rare with a Perfect Crust, Watch This | America’s Test Kitchen",
+   "title": "The Secret to Perfect Prime Rib? Turn Your Oven Off | America’s Test Kitchen",
    "published": "2026-12-21T16:59:55Z",
    "state": "screen",
    "runs": 2783,
    "channel": "America's Test Kitchen"
   },
   {
-   "id": "dysQNvqrPjo",
+   "id": "pZ7Kna0uOFc",
    "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "Avoid These Black Friday Kitchen Tool Deals",
-   "published": "2026-11-22T18:59:54Z",
+   "form": "long",
+   "title": "Before Buying a Japanese Chef’s Knife, Watch This | America’s Test Kitchen",
+   "published": "2026-12-23T16:59:54Z",
    "state": "screen",
-   "runs": 85,
-   "channel": "America's Test Kitchen"
-  },
-  {
-   "id": "ltCHPvQdn24",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "Make Mashed Potatoes in Half the Time",
-   "published": "2026-11-23T18:59:52Z",
-   "state": "screen",
-   "runs": 53,
-   "channel": "America's Test Kitchen"
-  },
-  {
-   "id": "xEklX2AX1Wk",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "The Best Black Friday Kitchen Tool Deals",
-   "published": "2026-11-23T19:29:48Z",
-   "state": "screen",
-   "runs": 78,
-   "channel": "America's Test Kitchen"
-  },
-  {
-   "id": "GPKYI2yXN4g",
-   "source": "americas-test-kitchen",
-   "form": "short",
-   "title": "The Thanksgiving Turkey You Can Make Days Ahead",
-   "published": "2026-11-24T18:59:46Z",
-   "state": "screen",
-   "runs": 90,
+   "runs": 358,
    "channel": "America's Test Kitchen"
   },
   {
@@ -422,6 +382,16 @@
    "channel": "America's Test Kitchen"
   },
   {
+   "id": "FwyZt_RaUnw",
+   "source": "americas-test-kitchen",
+   "form": "short",
+   "title": "Your Cookie Dough Gets Better With Age",
+   "published": "2026-12-23T17:29:48Z",
+   "state": "screen",
+   "runs": 56,
+   "channel": "America's Test Kitchen"
+  },
+  {
    "id": "uDCSlLSfS8o",
    "source": "alton-brown",
    "form": "long",
@@ -490,16 +460,6 @@
    "state": "screen",
    "runs": 786,
    "channel": "Epicurious"
-  },
-  {
-   "id": "jFziB2c-334",
-   "source": "nyt-cooking",
-   "form": "long",
-   "title": "Amy Poehler and Geraldine Viswanathan: The Pizza Interview | NYT Cooking",
-   "published": "2026-11-23T21:00:21Z",
-   "state": "screen",
-   "runs": 1266,
-   "channel": "NYT Cooking"
   },
   {
    "id": "435Z0QFi554",
@@ -599,46 +559,6 @@
    "published": "2026-12-19T15:00:24Z",
    "state": "screen",
    "runs": 660,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "EeQvg0JPGls",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Amy Poehler and Geraldine Viswanathan, stars of the new show “Dig, take on the Pizza Interview",
-   "published": "2026-11-24T14:57:19Z",
-   "state": "screen",
-   "runs": 35,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "uv_G1fuN7LU",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "What dishes do you think Amy Poehler and Geraldine Viswanathan would be? #pizzainterview #nytcooking",
-   "published": "2026-11-24T15:05:24Z",
-   "state": "screen",
-   "runs": 40,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "zpp-Nf56D84",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Can someone please help Amy Poehler’s sourdough starter come back to life? #pizzainterview",
-   "published": "2026-11-24T15:15:19Z",
-   "state": "screen",
-   "runs": 42,
-   "channel": "NYT Cooking"
-  },
-  {
-   "id": "c6aBU_5TFgo",
-   "source": "nyt-cooking",
-   "form": "short",
-   "title": "Amy Poehler and Geraldine Viswanathan stopped by our kitchen studio to make pizza #nytcooking",
-   "published": "2026-11-24T15:21:23Z",
-   "state": "screen",
-   "runs": 33,
    "channel": "NYT Cooking"
   },
   {
@@ -782,6 +702,16 @@
    "channel": "NYT Cooking"
   },
   {
+   "id": "Om5tZxVw3D8",
+   "source": "nyt-cooking",
+   "form": "short",
+   "title": "Three words: Tuna. Smash. Burger. See how it's made in the newest episode of Sandwich City!",
+   "published": "2026-12-23T02:45:46Z",
+   "state": "screen",
+   "runs": 47,
+   "channel": "NYT Cooking"
+  },
+  {
    "id": "fZkf39DFjio",
    "source": "iron-chef-dad",
    "form": "long",
@@ -862,23 +792,13 @@
    "channel": "Andy Cooks"
   },
   {
-   "id": "1dzfCN9eD3Q",
+   "id": "3D-nfgeFhCo",
    "source": "andy-cooks",
-   "form": "short",
-   "title": "Chip sandwich vs hot chip (French fry) sandwich 🥪 🤯",
-   "published": "2026-11-23T10:11:27Z",
+   "form": "long",
+   "title": "The Meal Money Can’t Buy",
+   "published": "2026-12-24T06:00:18Z",
    "state": "screen",
-   "runs": 51,
-   "channel": "Andy Cooks"
-  },
-  {
-   "id": "CCcq55w_TK8",
-   "source": "andy-cooks",
-   "form": "short",
-   "title": "Black pudding and green apples aways takes me back to woodland road ❤️",
-   "published": "2026-11-24T10:00:11Z",
-   "state": "screen",
-   "runs": 29,
+   "runs": 1525,
    "channel": "Andy Cooks"
   },
   {
@@ -1082,6 +1002,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "2DOOr4ZVgEk",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Orange and pumpkin seed pavlova ￼",
+   "published": "2026-12-23T10:00:03Z",
+   "state": "screen",
+   "runs": 100,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "08FgCp97RIs",
    "source": "back-of-house",
    "form": "long",
@@ -1115,7 +1045,7 @@
    "id": "ixwFHd-gBqA",
    "source": "back-of-house",
    "form": "long",
-   "title": "My Crispy Roast Potatoes",
+   "title": "The Ultimate Roast Potato",
    "published": "2026-12-20T06:00:38Z",
    "state": "screen",
    "runs": 864,
@@ -1129,16 +1059,6 @@
    "published": "2026-12-06T17:00:33Z",
    "state": "screen",
    "runs": 822,
-   "channel": "The Pasta Queen"
-  },
-  {
-   "id": "eleOVKFtWW4",
-   "source": "the-pasta-queen",
-   "form": "short",
-   "title": "The Holiday Cake My Kids Are Going to Go Crazy Over",
-   "published": "2026-11-24T20:53:24Z",
-   "state": "screen",
-   "runs": 74,
    "channel": "The Pasta Queen"
   },
   {
@@ -1410,46 +1330,6 @@
    "state": "screen",
    "runs": 89,
    "channel": "The Pasta Queen"
-  },
-  {
-   "id": "Uxj2g2axpnY",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Insane Wok Skills! A Husband-and-Wife Team Handles Kyoto’s Nonstop Fried Rice Rush",
-   "published": "2026-11-22T22:00:03Z",
-   "state": "screen",
-   "runs": 2732,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "Xb037jv-7o8",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Up at 4AM Every Day! Inside the Grueling Life of a Japanese Ramen Shop Couple",
-   "published": "2026-11-23T00:00:18Z",
-   "state": "screen",
-   "runs": 1603,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "VE0zqF9d1RU",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Giant Fried Shrimp & 5-Egg Tamagoyaki! Inside a Family-Run Japanese Bento Shop",
-   "published": "2026-11-23T22:00:12Z",
-   "state": "screen",
-   "runs": 2142,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "crZjZ1AkhHk",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "Just $1 Okonomiyaki! A 30-Year Skewer Master Runs This Japanese Grill Alone",
-   "published": "2026-11-24T22:00:20Z",
-   "state": "screen",
-   "runs": 2014,
-   "channel": "Japanese Food Noodles"
   },
   {
    "id": "llhGcoGqJio",
@@ -1872,6 +1752,46 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "-_oDi0OLNuA",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "132 Years in Business! Katsudon, Rolled Omelets and Ramen at a Japanese Diner",
+   "published": "2026-12-22T22:00:36Z",
+   "state": "screen",
+   "runs": 1676,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "8AvkLs8YFyc",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "Meals Over 1 kg! Giant Pork Cutlet Bowls and Katsu Curry at a Japanese Diner",
+   "published": "2026-12-23T22:00:23Z",
+   "state": "screen",
+   "runs": 1949,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "bPuKny0VVA0",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "A Mountain of Fried Rice, 13-Pound Ramen & 2-Liter Drinks at a Chinese Diner in Japan",
+   "published": "2026-12-24T00:00:36Z",
+   "state": "screen",
+   "runs": 2519,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "JW3x2RUi8T0",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "2 kg of Fried Rice and Massive Katsu Curry at a Japanese Diner",
+   "published": "2026-12-24T22:00:16Z",
+   "state": "screen",
+   "runs": 1634,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1892,14 +1812,14 @@
    "channel": "JapaneseCooking101"
   },
   {
-   "id": "V1jcb9mxVJo",
-   "source": "japanese-kitchen-tour",
-   "form": "long",
-   "title": "2,000 Bowls a Day! Inside Japan's Busiest Udon Kitchen | Behind the Scenes",
-   "published": "2026-11-24T09:01:39Z",
+   "id": "fB6EzIiiWeA",
+   "source": "japanese-cooking-101",
+   "form": "short",
+   "title": "Yakibuta (Japanese Roast Pork) Recipe",
+   "published": "2026-12-23T22:44:08Z",
    "state": "screen",
-   "runs": 1650,
-   "channel": "Japanese Kitchen Tour"
+   "runs": 44,
+   "channel": "JapaneseCooking101"
   },
   {
    "id": "nM43oPwmBvY",
@@ -1925,10 +1845,20 @@
    "id": "Rm4M0L53LVM",
    "source": "japanese-kitchen-tour",
    "form": "long",
-   "title": "The 83-Year-Old Grandpa Who Makes Japan's Biggest Tonkatsu | Behind the Scenes",
+   "title": "Can You Finish It? Inside the Kitchen of Japan's Biggest Pork Cutlet (Nearly 2 lbs)",
    "published": "2026-12-21T09:34:03Z",
    "state": "screen",
    "runs": 851,
+   "channel": "Japanese Kitchen Tour"
+  },
+  {
+   "id": "zrb8W6is9pE",
+   "source": "japanese-kitchen-tour",
+   "form": "long",
+   "title": "Why Japan Is Obsessed With This Spicy Soupless Ramen | The Original Mazesoba",
+   "published": "2026-12-24T08:59:23Z",
+   "state": "screen",
+   "runs": 656,
    "channel": "Japanese Kitchen Tour"
   },
   {
@@ -1955,7 +1885,7 @@
    "id": "U3e6JfH8Ods",
    "source": "food-star",
    "form": "long",
-   "title": "青森美人の立ち飲み寿司！京都の小さな人気店「舞鮨」の1日に密着",
+   "title": "青森美人の立喰い寿司！京都の小さな人気店「舞鮨」の1日に密着",
    "published": "2026-12-22T09:00:37Z",
    "state": "screen",
    "runs": 2150,
@@ -2382,24 +2312,24 @@
    "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "--XDvCsncuo",
-   "source": "bon-appetit",
-   "form": "long",
-   "title": "Pro Chefs Blind Taste Test Every Chicken Pot Pie | The Taste Panel | Bon Appétit",
-   "published": "2026-11-23T17:00:04Z",
+   "id": "_O6Syxg2rXU",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "夜は福岡・中洲No.1キャバ嬢、昼は自腹で子ども食堂！",
+   "published": "2026-12-23T10:15:01Z",
    "state": "screen",
-   "runs": 1613,
-   "channel": "Bon Appétit"
+   "runs": 46,
+   "channel": "Japanese Food Craftsman"
   },
   {
-   "id": "wcyyhN_KIkU",
-   "source": "bon-appetit",
-   "form": "long",
-   "title": "Testing Every Secret Ingredient You Can Add to Scrambled Eggs | Bon Appétit",
-   "published": "2026-11-24T17:00:03Z",
+   "id": "2FXcJgZwTOk",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "夜は福岡・中洲No.1キャバ嬢、昼は自腹で子ども食堂！",
+   "published": "2026-12-24T09:15:06Z",
    "state": "screen",
-   "runs": 1068,
-   "channel": "Bon Appétit"
+   "runs": 47,
+   "channel": "Japanese Food Craftsman"
   },
   {
    "id": "g4ooow5vpYM",
@@ -2482,23 +2412,13 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "YYKpPXoBQlo",
+   "id": "isHce_onJmg",
    "source": "bon-appetit",
-   "form": "short",
-   "title": "Every Kitchen Needs a Mascot",
-   "published": "2026-11-23T16:30:03Z",
+   "form": "long",
+   "title": "Our 7 Favorite High-Protein Breakfasts | Test Kitchen Talks | Bon Appétit",
+   "published": "2026-12-22T17:00:12Z",
    "state": "screen",
-   "runs": 55,
-   "channel": "Bon Appétit"
-  },
-  {
-   "id": "3ko2ODN8QK8",
-   "source": "bon-appetit",
-   "form": "short",
-   "title": "Why This Chef Puts Peaches in a BLT",
-   "published": "2026-11-24T16:30:03Z",
-   "state": "screen",
-   "runs": 64,
+   "runs": 1033,
    "channel": "Bon Appétit"
   },
   {
@@ -2700,16 +2620,6 @@
    "state": "screen",
    "runs": 32,
    "channel": "Bon Appétit"
-  },
-  {
-   "id": "7v9TuvkOX9U",
-   "source": "insider-food",
-   "form": "long",
-   "title": "The NYC Taco Truck Making $10.5 Million A Year | Small Business",
-   "published": "2026-11-22T13:00:14Z",
-   "state": "screen",
-   "runs": 776,
-   "channel": "Insider Food"
   },
   {
    "id": "mvwyg_8i4eg",
@@ -2932,6 +2842,36 @@
    "channel": "Fallow"
   },
   {
+   "id": "Rhz8bsPNmdY",
+   "source": "fallow",
+   "form": "short",
+   "title": "Triple Cooked Roast Potatoes",
+   "published": "2026-12-22T15:00:16Z",
+   "state": "screen",
+   "runs": 55,
+   "channel": "Fallow"
+  },
+  {
+   "id": "GpZlK-fGnUc",
+   "source": "fallow",
+   "form": "short",
+   "title": "How to Make Gravy Without a Stock Cube",
+   "published": "2026-12-23T16:00:21Z",
+   "state": "screen",
+   "runs": 55,
+   "channel": "Fallow"
+  },
+  {
+   "id": "M_cSOF6xOBs",
+   "source": "fallow",
+   "form": "short",
+   "title": "Perfect Yorkshire Puddings Every Time",
+   "published": "2026-12-24T09:00:23Z",
+   "state": "screen",
+   "runs": 41,
+   "channel": "Fallow"
+  },
+  {
    "id": "nEoqc20PAKw",
    "source": "guga",
    "form": "long",
@@ -3052,16 +2992,6 @@
    "channel": "mrnigelng"
   },
   {
-   "id": "wX5KY-9KdcM",
-   "source": "eater",
-   "form": "long",
-   "title": "How Chicago's Hottest New Bakery Makes Its Hot Dog Croissant — The Experts",
-   "published": "2026-11-22T15:00:27Z",
-   "state": "screen",
-   "runs": 991,
-   "channel": "Eater"
-  },
-  {
    "id": "5KwsiQ_T6bk",
    "source": "eater",
    "form": "long",
@@ -3129,16 +3059,6 @@
    "published": "2026-12-21T15:00:01Z",
    "state": "screen",
    "runs": 759,
-   "channel": "Eater"
-  },
-  {
-   "id": "LNtIAUAcXyI",
-   "source": "eater",
-   "form": "short",
-   "title": "William H. Macy’s Thanksgiving stuffing rant is legendary #shorts #thanksgiving",
-   "published": "2026-11-24T15:00:28Z",
-   "state": "screen",
-   "runs": 28,
    "channel": "Eater"
   },
   {
@@ -3252,6 +3172,46 @@
    "channel": "Eater"
   },
   {
+   "id": "KzNYx7mBZQE",
+   "source": "eater",
+   "form": "short",
+   "title": "Who would you want to perform at the Sphere in Las Vegas? #shorts",
+   "published": "2026-12-22T14:00:30Z",
+   "state": "screen",
+   "runs": 37,
+   "channel": "Eater"
+  },
+  {
+   "id": "02nZEMRPWZs",
+   "source": "eater",
+   "form": "short",
+   "title": "The secret ingredient to these apple cider donuts is in the coating #shorts #donuts",
+   "published": "2026-12-23T14:00:09Z",
+   "state": "screen",
+   "runs": 57,
+   "channel": "Eater"
+  },
+  {
+   "id": "Sb6jUlbvtCk",
+   "source": "eater",
+   "form": "short",
+   "title": "Samuel L. Jackson swears by his cousins pound cake #shorts",
+   "published": "2026-12-23T21:00:38Z",
+   "state": "screen",
+   "runs": 162,
+   "channel": "Eater"
+  },
+  {
+   "id": "566JEw65m0s",
+   "source": "eater",
+   "form": "short",
+   "title": "What does Martha Stewart choose - gingerbread, cookies, or fruitcake? #shorts",
+   "published": "2026-12-24T14:00:22Z",
+   "state": "screen",
+   "runs": 85,
+   "channel": "Eater"
+  },
+  {
    "id": "0PhM9wry8zc",
    "source": "munchies",
    "form": "long",
@@ -3340,16 +3300,6 @@
    "state": "screen",
    "runs": 26,
    "channel": "Joshua Weissman"
-  },
-  {
-   "id": "eDlKxLV1RS0",
-   "source": "strictly-dumpling",
-   "form": "long",
-   "title": "Unlimited KING CRAB & LOBSTER at a 3 MICHELIN STAR Chef’s Brunch Buffet in Morocco!",
-   "published": "2026-11-24T16:14:29Z",
-   "state": "screen",
-   "runs": 1437,
-   "channel": "Strictly Dumpling"
   },
   {
    "id": "AYSn9gZS3ys",
@@ -3472,13 +3422,13 @@
    "channel": "JOLLY"
   },
   {
-   "id": "jICG3VJMwic",
+   "id": "-KafV-No2uM",
    "source": "jolly",
-   "form": "short",
-   "title": "British Headmaster tries In-N-Out Burger for the first time!",
-   "published": "2026-11-23T23:55:25Z",
+   "form": "long",
+   "title": "We tried an 1800s British Christmas Dinner!",
+   "published": "2026-12-22T13:44:00Z",
    "state": "screen",
-   "runs": 61,
+   "runs": 1571,
    "channel": "JOLLY"
   },
   {
@@ -3647,13 +3597,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3661,13 +3611,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3675,13 +3625,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3689,13 +3639,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3703,13 +3653,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3717,13 +3667,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3731,13 +3681,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3745,13 +3695,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3759,13 +3709,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3777,13 +3727,13 @@
     ],
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3791,13 +3741,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3805,13 +3755,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3819,13 +3769,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3833,7 +3783,7 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
@@ -3843,7 +3793,7 @@
     ],
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3851,13 +3801,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3865,13 +3815,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3879,13 +3829,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3893,13 +3843,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3907,13 +3857,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3921,13 +3871,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3935,13 +3885,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3949,13 +3899,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3963,13 +3913,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   },
@@ -3977,16 +3927,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-22T12:21:19Z"
+     "2026-12-24T22:53:36Z"
     ]
    ]
   }
  },
- "set": "2026-12-22T12:21Z"
+ "set": "2026-12-24T22:53Z"
 }
