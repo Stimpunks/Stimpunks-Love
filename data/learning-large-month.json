@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-22T12:20Z",
+ "set": "2026-12-24T22:52Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -161,16 +161,6 @@
    "state": "screen",
    "runs": 77,
    "channel": "Tina Huang"
-  },
-  {
-   "id": "eFog2ttK95g",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "How To Build Claude Motion Graphics Better Than 90% Of People",
-   "published": "2026-11-23T16:45:10Z",
-   "state": "screen",
-   "runs": 654,
-   "channel": "AI LABS"
   },
   {
    "id": "1mdFSbyKEB4",
@@ -293,6 +283,26 @@
    "channel": "AI LABS"
   },
   {
+   "id": "ljZqAFnEtDM",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "Meta Just Released Their Ultimate Claude Code System",
+   "published": "2026-12-22T15:54:20Z",
+   "state": "screen",
+   "runs": 920,
+   "channel": "AI LABS"
+  },
+  {
+   "id": "PBkk_NYlM38",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "This GitHub's #1 Trending Tool Just Replaced Every Claude Code Workflow",
+   "published": "2026-12-24T15:03:06Z",
+   "state": "screen",
+   "runs": 795,
+   "channel": "AI LABS"
+  },
+  {
    "id": "vWbrjkqwXkQ",
    "source": "matt-wolfe",
    "form": "long",
@@ -360,36 +370,6 @@
    "published": "2026-12-22T06:20:38Z",
    "state": "screen",
    "runs": 1587,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "8RNSJ6Ud4nY",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Google Cooked With This New Model!",
-   "published": "2026-11-22T20:58:01Z",
-   "state": "screen",
-   "runs": 102,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "u1ozwejEwBo",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "We know who will REALLY be using this (Not AI)",
-   "published": "2026-11-23T21:09:34Z",
-   "state": "screen",
-   "runs": 71,
-   "channel": "Matt Wolfe"
-  },
-  {
-   "id": "PQYURWk9-w0",
-   "source": "matt-wolfe",
-   "form": "short",
-   "title": "Most futuristic helmet ever!",
-   "published": "2026-11-24T20:11:42Z",
-   "state": "screen",
-   "runs": 69,
    "channel": "Matt Wolfe"
   },
   {
@@ -536,31 +516,31 @@
    "id": "kvvBeUA2fDU",
    "source": "matt-wolfe",
    "form": "short",
-   "title": "Robot Bird Flies Right Out of the Water!",
+   "title": "This Robot Bird Launched Itself Out of Water",
    "published": "2026-12-21T20:06:30Z",
    "state": "screen",
    "runs": 59,
    "channel": "Matt Wolfe"
   },
   {
-   "id": "fFeyE4nINqs",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Microsoft, The FAA And Even The NSA Had Outages In One Week. What Is Happening?",
-   "published": "2026-11-22T17:00:15Z",
+   "id": "SIB2b2K161o",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "This 3D-Printed “Arm” Is Freakishly Strong",
+   "published": "2026-12-22T19:35:10Z",
    "state": "screen",
-   "runs": 802,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 47,
+   "channel": "Matt Wolfe"
   },
   {
-   "id": "y0WVOisJ6Js",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "You're Judging the AI Race Wrong. OpenAI, Google and Anthropic aren't Building the Same AI Anymore.",
-   "published": "2026-11-23T15:00:17Z",
+   "id": "q91oImliFYw",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "I Tested An \"AI Travel Agent\" On My Business Trip",
+   "published": "2026-12-23T15:00:26Z",
    "state": "screen",
-   "runs": 1348,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 108,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "76PElJeMJkU",
@@ -703,13 +683,23 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "S1COTnDviGc",
+   "id": "70YpX7Tc2Hk",
    "source": "nate-b-jones",
-   "form": "short",
-   "title": "⚠️ Jensen is back! #investing #stocks #shorts",
-   "published": "2026-11-24T15:00:11Z",
+   "form": "long",
+   "title": "SaaS Isn't Dead: Claude Code And Codex Still Left $10 Billion A Year For Everybody Else",
+   "published": "2026-12-22T15:00:34Z",
    "state": "screen",
-   "runs": 143,
+   "runs": 1124,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "we5kyHc751I",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "3 AI Skills For 2027 That Can Give You An Edge Over Someone Using The Same Model",
+   "published": "2026-12-23T15:00:33Z",
+   "state": "screen",
+   "runs": 1382,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -843,14 +833,34 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
-   "id": "B2rFx4Fy1us",
-   "source": "theo",
-   "form": "long",
-   "title": "If you like Open Models, I'm sorry",
-   "published": "2026-11-22T15:00:39Z",
+   "id": "6CEVQkafDY0",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Why you need to update to iOS 27.3.1 NOW #iphone #ios17 #tech",
+   "published": "2026-12-23T00:14:36Z",
    "state": "screen",
-   "runs": 2419,
-   "channel": "Theo - t3․gg"
+   "runs": 87,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "wDkeDFXHNvE",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "What happens when millions of AI agents go rogue? #ai #futurology #tech",
+   "published": "2026-12-24T15:00:31Z",
+   "state": "screen",
+   "runs": 152,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "2Sf9GEbhIR4",
+   "source": "less-bitter",
+   "form": "long",
+   "title": "F*** you, Anthropic.",
+   "published": "2026-12-23T19:57:54Z",
+   "state": "screen",
+   "runs": 929,
+   "channel": "Less Bitter"
   },
   {
    "id": "jI25v3pp5aY",
@@ -983,23 +993,13 @@
    "channel": "Theo - t3․gg"
   },
   {
-   "id": "l1PlTcVGqok",
+   "id": "vndWIXZtD1A",
    "source": "theo",
-   "form": "short",
-   "title": "Fable 5.2 Is More Capable But Not \"Better\"",
-   "published": "2026-11-23T19:00:15Z",
+   "form": "long",
+   "title": "If you have a Claude sub, watch this",
+   "published": "2026-12-24T16:46:30Z",
    "state": "screen",
-   "runs": 29,
-   "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "7XC1A1TXMok",
-   "source": "theo",
-   "form": "short",
-   "title": "Which One Should You Use: Fable 5.2 or Opus 5.5",
-   "published": "2026-11-24T20:00:10Z",
-   "state": "screen",
-   "runs": 22,
+   "runs": 2321,
    "channel": "Theo - t3․gg"
   },
   {
@@ -1031,26 +1031,6 @@
    "state": "screen",
    "runs": 41,
    "channel": "Theo - t3․gg"
-  },
-  {
-   "id": "VJOG2tis9eE",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Fable 5.2 vs Opus 5.5 with Creative Work (Higgsfield MCP)",
-   "published": "2026-11-23T16:00:20Z",
-   "state": "screen",
-   "runs": 1187,
-   "channel": "Paul J Lipsky"
-  },
-  {
-   "id": "QjbubjsKqYc",
-   "source": "paul-j-lipsky",
-   "form": "long",
-   "title": "Google’s New Antigravity For Knowledge Work",
-   "published": "2026-11-24T14:00:37Z",
-   "state": "screen",
-   "runs": 1362,
-   "channel": "Paul J Lipsky"
   },
   {
    "id": "h7oIQqSuqjc",
@@ -1193,14 +1173,24 @@
    "channel": "Paul J Lipsky"
   },
   {
-   "id": "7697mRwbgk0",
-   "source": "austin-marchese",
+   "id": "KIZbmH_1LY8",
+   "source": "paul-j-lipsky",
    "form": "long",
-   "title": "Claude Duet vs Grok Bot: Which Should You ACTUALLY Use?",
-   "published": "2026-11-23T14:45:32Z",
+   "title": "Claude Duet Finally Clicked When I Learned This",
+   "published": "2026-12-22T14:00:12Z",
    "state": "screen",
-   "runs": 1020,
-   "channel": "Austin Marchese"
+   "runs": 1239,
+   "channel": "Paul J Lipsky"
+  },
+  {
+   "id": "w_tgf08Ci8o",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "ChatGPT’s New Sound Gen Is Here (BIG Upgrades)",
+   "published": "2026-12-24T14:00:22Z",
+   "state": "screen",
+   "runs": 1342,
+   "channel": "Paul J Lipsky"
   },
   {
    "id": "qUApfGl0Xgk",
@@ -1376,30 +1366,10 @@
    "id": "Uw8L2R6Mrbo",
    "source": "riley-brown",
    "form": "long",
-   "title": "AI Is About to Go Insane (6 Predictions for 2027)",
+   "title": "AI Is About to Go Insane (6 HUGE Predictions for 2027)",
    "published": "2026-12-19T23:33:12Z",
    "state": "screen",
    "runs": 2306,
-   "channel": "Riley Brown"
-  },
-  {
-   "id": "yg6KRjokjaE",
-   "source": "riley-brown",
-   "form": "short",
-   "title": "With Claude Code... I edit my videos BEFORE I film them.",
-   "published": "2026-11-23T17:51:25Z",
-   "state": "screen",
-   "runs": 139,
-   "channel": "Riley Brown"
-  },
-  {
-   "id": "NesfimHzTiU",
-   "source": "riley-brown",
-   "form": "short",
-   "title": "The New Grok Bot Is Insane (Out of Beta)",
-   "published": "2026-11-24T17:40:16Z",
-   "state": "screen",
-   "runs": 94,
    "channel": "Riley Brown"
   },
   {
@@ -1471,56 +1441,6 @@
    "state": "screen",
    "runs": 161,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "0RF9ml43ups",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Anthropic Engineer Explains: How to Stop Hitting Claude's Token Limit",
-   "published": "2026-11-22T15:39:28Z",
-   "state": "screen",
-   "runs": 728,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "sVrmhD99BJk",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "30 Grok Bot Use Cases That Feel Like Cheating Life",
-   "published": "2026-11-23T01:52:25Z",
-   "state": "screen",
-   "runs": 834,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "TqsT28sRag8",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Paid Claude $1, $10, $100, and $1,000 to Build a Video Game",
-   "published": "2026-11-23T13:55:10Z",
-   "state": "screen",
-   "runs": 513,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "RFfaZMSWG6w",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Jensen is back",
-   "published": "2026-11-23T20:14:44Z",
-   "state": "screen",
-   "runs": 420,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "80fV5H-Wc_4",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Claude Code Just Silently Released a Cheaper Mode",
-   "published": "2026-11-24T13:48:56Z",
-   "state": "screen",
-   "runs": 424,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "O_-QoxNBDX0",
@@ -1813,23 +1733,33 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "QTJIj5Zb-Cc",
+   "id": "79WJ0YNDY6E",
    "source": "nate-herk",
-   "form": "short",
-   "title": "$1 vs $1,000 Video Game",
-   "published": "2026-11-23T17:41:14Z",
+   "form": "long",
+   "title": "Stop Building Claude Skills. Run Skill Loops Instead.",
+   "published": "2026-12-23T20:58:18Z",
    "state": "screen",
-   "runs": 72,
+   "runs": 696,
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "W7jwa7aD0R0",
+   "id": "vtI-k9Zt_LI",
    "source": "nate-herk",
-   "form": "short",
-   "title": "This AI assistant does the busywork on your Mac and iPhone",
-   "published": "2026-11-24T20:00:09Z",
+   "form": "long",
+   "title": "Claude Code's Creator Just Revealed How He ACTUALLY Uses It",
+   "published": "2026-12-23T21:29:39Z",
    "state": "screen",
-   "runs": 65,
+   "runs": 860,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "tQfzIHSw2ds",
+   "source": "nate-herk",
+   "form": "long",
+   "title": "I Had Opus 5.6 Build Me the Same Game at Every Effort Level",
+   "published": "2026-12-24T19:12:39Z",
+   "state": "screen",
+   "runs": 1037,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2103,6 +2033,36 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
+   "id": "yZc4JE444FM",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Stop Building Claude Skills. Run Skill Loops Instead.",
+   "published": "2026-12-23T21:42:07Z",
+   "state": "screen",
+   "runs": 55,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "-_oJISSTDUU",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "How Claude Code's Creator ACTUALLY Uses It",
+   "published": "2026-12-23T21:45:07Z",
+   "state": "screen",
+   "runs": 138,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "F3jDSASTx6w",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "Opus 5.6 Built Me the Same Game at Every Effort Level",
+   "published": "2026-12-24T19:42:47Z",
+   "state": "screen",
+   "runs": 56,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
    "id": "jVTyW6gosOE",
    "source": "chase-ai",
    "form": "long",
@@ -2293,6 +2253,26 @@
    "channel": "Chase AI"
   },
   {
+   "id": "JAK_xEmRack",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "Opus 5.6 + 3D Builds Just Reinvented Web Design (Full Breakdown)",
+   "published": "2026-12-23T02:55:56Z",
+   "state": "screen",
+   "runs": 1102,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "sJKr_hRTdeg",
+   "source": "chase-ai",
+   "form": "long",
+   "title": "I Blind Tested The World's BEST AI Models",
+   "published": "2026-12-23T17:46:57Z",
+   "state": "screen",
+   "runs": 2327,
+   "channel": "Chase AI"
+  },
+  {
    "id": "roZgSJH44PU",
    "source": "chase-ai",
    "form": "short",
@@ -2473,14 +2453,14 @@
    "channel": "Chase AI"
   },
   {
-   "id": "TXzJ4pGW59o",
-   "source": "greg-isenberg",
-   "form": "long",
-   "title": "Robots are the new apps (and you’re early)",
-   "published": "2026-11-23T18:45:05Z",
+   "id": "8_h3-uCBicQ",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "Building A Claude OS Is Easy (6 Steps)",
+   "published": "2026-12-24T21:30:17Z",
    "state": "screen",
-   "runs": 2947,
-   "channel": "Greg Isenberg"
+   "runs": 96,
+   "channel": "Chase AI"
   },
   {
    "id": "MVUWsJIktdA",
@@ -2576,50 +2556,20 @@
    "id": "JUw0z5xuh14",
    "source": "greg-isenberg",
    "form": "long",
-   "title": "Most Valuable Skill of 2027: Using GitHub + AI Agents",
+   "title": "GitHub: The Free App Store for Your AI Agents",
    "published": "2026-12-21T21:21:04Z",
    "state": "screen",
    "runs": 2159,
    "channel": "Greg Isenberg"
   },
   {
-   "id": "LrJ4RYRQSpk",
+   "id": "UWYktifEeEc",
    "source": "greg-isenberg",
-   "form": "short",
-   "title": "How to design an agent harness",
-   "published": "2026-11-22T18:12:28Z",
+   "form": "long",
+   "title": "Master AI Agents in 2027 (Claude, Codex, Gemini)",
+   "published": "2026-12-23T21:00:07Z",
    "state": "screen",
-   "runs": 36,
-   "channel": "Greg Isenberg"
-  },
-  {
-   "id": "RV9JbYtfCOo",
-   "source": "greg-isenberg",
-   "form": "short",
-   "title": "$1.1B robotics founder: millions of robots will exist in 10 years",
-   "published": "2026-11-24T04:43:29Z",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Greg Isenberg"
-  },
-  {
-   "id": "e_QqhvBXihI",
-   "source": "greg-isenberg",
-   "form": "short",
-   "title": "Robots vs Self Driving",
-   "published": "2026-11-24T15:42:13Z",
-   "state": "screen",
-   "runs": 70,
-   "channel": "Greg Isenberg"
-  },
-  {
-   "id": "dk8vltIu_6k",
-   "source": "greg-isenberg",
-   "form": "short",
-   "title": "5 ways to get the most out of Gemini 4 Neon",
-   "published": "2026-11-24T21:07:36Z",
-   "state": "screen",
-   "runs": 94,
+   "runs": 3197,
    "channel": "Greg Isenberg"
   },
   {
@@ -2883,14 +2833,44 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "1jPdehG3Hms",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "Claude AI Solved The Secret Of Black Holes",
-   "published": "2026-11-23T07:37:52Z",
+   "id": "grV8pLFMx3g",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Open Sourcing is great way to grow your app",
+   "published": "2026-12-22T18:56:18Z",
    "state": "screen",
-   "runs": 375,
-   "channel": "Two Minute Papers"
+   "runs": 46,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "SPEqYSJbp8s",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Want to use a GitHub repo but don't know how? just ask claude",
+   "published": "2026-12-22T21:00:17Z",
+   "state": "screen",
+   "runs": 32,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "FD9kC7JXLj4",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Don't know how publish your project to GitHub just ask Claude to do it",
+   "published": "2026-12-22T23:00:37Z",
+   "state": "screen",
+   "runs": 42,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "AoGPb2Ofdrw",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Do you need to be technical to build an app?",
+   "published": "2026-12-23T01:00:31Z",
+   "state": "screen",
+   "runs": 25,
+   "channel": "Greg Isenberg"
   },
   {
    "id": "hwWlEuI359w",
@@ -2983,14 +2963,34 @@
    "channel": "Two Minute Papers"
   },
   {
-   "id": "IMSYKloMFrE",
-   "source": "robonuggets",
+   "id": "DUvM458rSL4",
+   "source": "two-minute-papers",
    "form": "long",
-   "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
-   "published": "2026-11-23T23:02:47Z",
+   "title": "OpenAI Just Dropped A Million Dollar Math Bombshell",
+   "published": "2026-12-22T17:09:08Z",
    "state": "screen",
-   "runs": 994,
-   "channel": "Jay E | RoboNuggets"
+   "runs": 478,
+   "channel": "Two Minute Papers"
+  },
+  {
+   "id": "sv32lXG0BRQ",
+   "source": "two-minute-papers",
+   "form": "short",
+   "title": "OpenAI's AI Took On A Million Dollar Math Problem",
+   "published": "2026-12-24T16:44:59Z",
+   "state": "screen",
+   "runs": 44,
+   "channel": "Two Minute Papers"
+  },
+  {
+   "id": "0m_ksWy_J9c",
+   "source": "two-minute-papers",
+   "form": "short",
+   "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+   "published": "2026-12-24T19:59:42Z",
+   "state": "screen",
+   "runs": 32,
+   "channel": "Two Minute Papers"
   },
   {
    "id": "nT_oMAIZ3P4",
@@ -3100,6 +3100,16 @@
    "published": "2026-12-22T05:26:11Z",
    "state": "screen",
    "runs": 335,
+   "channel": "Jay E | RoboNuggets"
+  },
+  {
+   "id": "AKFSoNp6CQ4",
+   "source": "robonuggets",
+   "form": "long",
+   "title": "The 10 NEW GrokBot Updates to Get You Ahead of 99% in 2027",
+   "published": "2026-12-23T03:25:26Z",
+   "state": "screen",
+   "runs": 705,
    "channel": "Jay E | RoboNuggets"
   },
   {
@@ -3288,13 +3298,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3302,13 +3312,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3316,13 +3326,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3330,13 +3340,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3344,13 +3354,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3358,13 +3368,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3372,13 +3382,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3386,13 +3396,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3400,13 +3410,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3414,13 +3424,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3428,13 +3438,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3442,13 +3452,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3456,13 +3466,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   },
@@ -3470,13 +3480,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-22T12:20:09Z"
+     "2026-12-24T22:52:00Z"
     ]
    ]
   }
