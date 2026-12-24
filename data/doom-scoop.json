@@ -114,65 +114,61 @@
    ]
   }
  ],
- "set": "2026-12-22T12:16Z",
+ "set": "2026-12-24T22:46Z",
  "covered": {
   "meidastouch": [
    [
     "2026-12-09T05:30:34Z",
     "2026-12-22T12:16:02Z"
+   ],
+   [
+    "2026-12-23T16:30:33Z",
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "closer-look": [
    [
     "2026-07-17T01:00:31Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "late-night-monologues": [
    [
     "2026-07-15T01:00:12Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "kimmel": [
    [
     "2026-12-04T04:35:23Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "jason-salmon": [
    [
     "2026-08-24T15:00:06Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "texas-paul": [
    [
     "2026-11-30T15:47:27Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "tennessee-brando": [
    [
     "2026-12-04T02:00:27Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "lawyer-oyer": [
    [
     "2026-09-01T01:12:06Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "hawk": [
-   [
-    "2026-12-12T19:00:35Z",
-    "2026-12-15T12:30:26Z"
-   ],
-   [
-    "2026-12-15T23:00:22Z",
-    "2026-12-16T12:17:18Z"
-   ],
    [
     "2026-12-16T16:00:35Z",
     "2026-12-17T12:12:15Z"
@@ -196,872 +192,26 @@
    [
     "2026-12-21T18:00:26Z",
     "2026-12-22T12:16:02Z"
+   ],
+   [
+    "2026-12-24T11:00:26Z",
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "daily-show": [
    [
     "2026-12-03T02:59:36Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ],
   "heather-cox-richardson": [
    [
     "2026-12-03T22:22:49Z",
-    "2026-12-22T12:16:02Z"
+    "2026-12-24T22:46:25Z"
    ]
   ]
  },
  "scoops": [
-  {
-   "id": "crJqg129118",
-   "source": "meidastouch",
-   "title": "Trump’s G20 NIGHTMARE DEEPENS!!!",
-   "published": "2026-12-15T12:00:29Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1126,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "JsP9opF9rXU",
-   "source": "meidastouch",
-   "title": "🚨FIRED General FINALLY GETS REVENGE on TRUMP!!!",
-   "published": "2026-12-15T13:30:14Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 774,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "7QhQk1PFG7s",
-   "source": "meidastouch",
-   "title": "🚨Fox News CRASHES OUT ON AIR at Trump G20 DISASTER!!!",
-   "published": "2026-12-15T15:00:23Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 870,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "EIM7ejUTxu4",
-   "source": "texas-paul",
-   "title": "Trump says its ok to sell Chips to China because they sell drugs to apple pie companies. No, really.",
-   "published": "2026-12-15T15:10:50Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 131,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "6eUrXMZaCG0",
-   "source": "meidastouch",
-   "title": "🚨Dems Finally GO ON OFFENSE over Trump’s DARK PAST!!",
-   "published": "2026-12-15T16:30:37Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 901,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "027QQyLnfp4",
-   "source": "meidastouch",
-   "title": "Trump GIVES UP at G20 DAY 2!!!",
-   "published": "2026-12-15T18:06:27Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1344,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "zczSz9D0e4U",
-   "source": "meidastouch",
-   "title": "Trump PANICS as XI WALKS OUT!!!",
-   "published": "2026-12-15T19:30:02Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 768,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "lvfBJA8jP9E",
-   "source": "tennessee-brando",
-   "title": "JD Vance Can’t Escape His Own Political Record",
-   "published": "2026-12-15T20:00:21Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 897,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "ZpcUlrd32PM",
-   "source": "meidastouch",
-   "title": "🚨MAGA Mike STABS TRUMP in BACK as HE EXITS!!!!",
-   "published": "2026-12-15T21:12:32Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1661,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "d2PuoEHdORc",
-   "source": "meidastouch",
-   "title": "🚨Ivanka PUBLICLY BETRAYS Trump!!",
-   "published": "2026-12-15T22:45:28Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 675,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "13-TnaNuRZU",
-   "source": "hawk",
-   "title": "#duet with FX David Dawud Alston, Hero",
-   "published": "2026-12-15T23:00:22Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 69,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "CJy1R0fSYww",
-   "source": "hawk",
-   "title": "Cowards",
-   "published": "2026-12-15T23:33:09Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 101,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "LCOWGjknqg4",
-   "source": "hawk",
-   "title": "Border Patrol Agent indicted for murder",
-   "published": "2026-12-15T23:40:54Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 162,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "_bXrRSTto70",
-   "source": "hawk",
-   "title": "#duet with Working Families Party He beat $70 Million",
-   "published": "2026-12-16T00:00:05Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 62,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "j-niMeV1vEc",
-   "source": "lawyer-oyer",
-   "title": "James Comey update (12/15/26)",
-   "published": "2026-12-16T00:05:08Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 151,
-   "channel": "Lawyer Oyer"
-  },
-  {
-   "id": "_9c1t_j36yk",
-   "source": "meidastouch",
-   "title": "Trump BLOWS UP after DISASTER G20!!",
-   "published": "2026-12-16T00:13:07Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 850,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "OQ3esA6Ge6k",
-   "source": "hawk",
-   "title": "Shot and killed by Border Patrol",
-   "published": "2026-12-16T01:00:05Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 87,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "-aVFp-o1nM4",
-   "source": "heather-cox-richardson",
-   "title": "The G20 Forum",
-   "published": "2026-12-16T01:56:44Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 687,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "OQUhMbQ_HcA",
-   "source": "hawk",
-   "title": "Born of a murdered mother",
-   "published": "2026-12-16T02:00:04Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 51,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "uNKAv_OXw3E",
-   "source": "late-night-monologues",
-   "title": "Trump Says It Was an Honor to Host the \"Greatest World Leaders in the World\"",
-   "published": "2026-12-16T02:00:17Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 568,
-   "channel": "Late Night with Seth Meyers"
-  },
-  {
-   "id": "GItnd5Pm4O4",
-   "source": "hawk",
-   "title": "Morons",
-   "published": "2026-12-16T02:16:23Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 63,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "RYDuT6wuGwA",
-   "source": "hawk",
-   "title": "Putin got called out",
-   "published": "2026-12-16T03:00:20Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 74,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "Agg54wuYWRo",
-   "source": "meidastouch",
-   "title": "🚨 BREAKING: Iran JUST GAVE ORDER TRUMP FEARED!!!",
-   "published": "2026-12-16T03:02:12Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 649,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "3AdAT2u8gPk",
-   "source": "heather-cox-richardson",
-   "title": "Politics Chat, December 15, 2026",
-   "published": "2026-12-16T03:35:14Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 2873,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "VtqiPJvMzBg",
-   "source": "heather-cox-richardson",
-   "title": "Today in Politics Chat | Livestream Replay",
-   "published": "2026-12-16T03:41:19Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 2771,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "WKfW0BYH-fQ",
-   "source": "heather-cox-richardson",
-   "title": "A Poor Snapshot of Trump and a Red Line | Explainer",
-   "published": "2026-12-16T03:55:56Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 941,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "AdZijfMaQf8",
-   "source": "hawk",
-   "title": "AbortionEveryDay.com .com",
-   "published": "2026-12-16T04:00:10Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 88,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "yY4vFNzUh8Q",
-   "source": "heather-cox-richardson",
-   "title": "The Untalented Group Standing Behind Trump | Explainer",
-   "published": "2026-12-16T04:17:08Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 566,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "s0dtQao-NnY",
-   "source": "meidastouch",
-   "title": "🚨Trump LOSES IT in EMERGENECY COURT FILING…",
-   "published": "2026-12-16T04:30:23Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1056,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "Zdrwm2rkIow",
-   "source": "kimmel",
-   "title": "Trump Sleeps Through G20 Summit, Gets an Ass-Kissing from World Leaders & Avengers Recap the MCU",
-   "published": "2026-12-16T04:35:01Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 969,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "6uxJRou0bc4",
-   "source": "heather-cox-richardson",
-   "title": "*Content Warning* Border Patrol Officer Charged With Alex Pretti’s Murder | Explainer",
-   "published": "2026-12-16T04:42:10Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 461,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "UXR1grid9jE",
-   "source": "hawk",
-   "title": "They’re just so aggressively stupid",
-   "published": "2026-12-16T05:00:34Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 151,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "ySTtOar7mOw",
-   "source": "meidastouch",
-   "title": "🚨Trump’s BIG BET Just BACKFIRED…",
-   "published": "2026-12-16T06:00:31Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1477,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "KlI5I6bfqDE",
-   "source": "hawk",
-   "title": "Amazing news today!!!!!",
-   "published": "2026-12-16T07:00:06Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 151,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "4ZWU4xwzejY",
-   "source": "kimmel",
-   "title": "Rhea Seehorn on Filming Pluribus, Red Carpet Mix-Up with Julia Roberts & Working with Owen Wilson",
-   "published": "2026-12-16T07:00:09Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 477,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "ckBP_Wx-R-4",
-   "source": "kimmel",
-   "title": "Robert Downey Jr. on Avengers: Doomsday Premiere, Dr. Doom’s Accent & Message for Timothée Chalamet",
-   "published": "2026-12-16T07:00:16Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 893,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "-7qOHVEoKR0",
-   "source": "kimmel",
-   "title": "Guillermo is a World Staring Contest Champion - Sponsored by Tarsus Pharmaceuticals",
-   "published": "2026-12-16T07:00:26Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 81,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "w_PifPKfdGY",
-   "source": "hawk",
-   "title": "Defamation",
-   "published": "2026-12-16T07:06:16Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 74,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "qdLai-LDs9s",
-   "source": "meidastouch",
-   "title": "🚨 Trump Gets OMINOUS WARNING from FORMER PENTAGON OFFICIAL",
-   "published": "2026-12-16T07:30:19Z",
-   "edition": "2026-12-16",
-   "state": "screen",
-   "runs": 1059,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "hhZW-H7W8Fs",
-   "source": "hawk",
-   "title": "Jesse Waters is a racist",
-   "published": "2026-12-16T08:00:39Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 26,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "7s7qq3VD4tQ",
-   "source": "hawk",
-   "title": "I really hate these cowards",
-   "published": "2026-12-16T09:00:05Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 69,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "kh6vKlbPmto",
-   "source": "hawk",
-   "title": "He lied and blamed a black man",
-   "published": "2026-12-16T10:00:13Z",
-   "edition": "2026-12-16",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 102,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "jfHZmsLxpVw",
-   "source": "meidastouch",
-   "title": "Trump’s G20 ENDS IN DISGRACE!!!",
-   "published": "2026-12-16T12:00:07Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1014,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "rS8_3oxzElE",
-   "source": "meidastouch",
-   "title": "🚨FURIOUS Zelenskyy STRIKES BACK after TRUMP G20 THREATS!!!",
-   "published": "2026-12-16T13:30:09Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1113,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "zDj2S5p1Zdg",
-   "source": "daily-show",
-   "title": "The Best of Ronny Chieng at the Desk in 2026 | The Daily Show",
-   "published": "2026-12-16T14:00:06Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1130,
-   "channel": "The Daily Show"
-  },
-  {
-   "id": "ix_FE2TVy4E",
-   "source": "meidastouch",
-   "title": "MAGA Mike FACES REVOLT on FINAL DAY!!!",
-   "published": "2026-12-16T15:00:06Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1143,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "BoelyyoCrqM",
-   "source": "jason-salmon",
-   "title": "Santa's like Tiger King with Lyme Disease #santaclaus #redflags #shorts",
-   "published": "2026-12-16T16:00:15Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 80,
-   "channel": "Jason Salmon"
-  },
-  {
-   "id": "2-qI90nul6c",
-   "source": "hawk",
-   "title": "Some of those that work forces",
-   "published": "2026-12-16T16:00:35Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 65,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "Hw7X7nYywH8",
-   "source": "meidastouch",
-   "title": "🚨World Leaders DELIVER DEATH BLOW!!!!",
-   "published": "2026-12-16T16:30:25Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 2291,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "Od60g-i9Eok",
-   "source": "hawk",
-   "title": "Oh FFS…",
-   "published": "2026-12-16T17:00:12Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 58,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "UAR7iXVYzgs",
-   "source": "meidastouch",
-   "title": "🚨 Trump Faces BRUTAL REALITY as EVENT ENDS!!!",
-   "published": "2026-12-16T18:00:21Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1119,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "mD3C36VECZ4",
-   "source": "hawk",
-   "title": "This seems fine",
-   "published": "2026-12-16T18:00:37Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 101,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "a_tRniK0yGs",
-   "source": "hawk",
-   "title": "Two Counts of 2nd Degree Murder",
-   "published": "2026-12-16T18:16:17Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 73,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "EeRM0eMSZaM",
-   "source": "hawk",
-   "title": "They’re not allowed to rebuild",
-   "published": "2026-12-16T19:00:11Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 131,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "NcP6cWozt9o",
-   "source": "meidastouch",
-   "title": "🚨 BREAKING: DOJ HACKED as CRISIS EXPLODES!!!",
-   "published": "2026-12-16T19:30:20Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1132,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "fgOx2GwWwBI",
-   "source": "hawk",
-   "title": "This Supreme Court Sucks",
-   "published": "2026-12-16T19:39:19Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 179,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "qkag-NLDy2w",
-   "source": "hawk",
-   "title": "Spineless",
-   "published": "2026-12-16T19:47:15Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 93,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "oK5d0wmykI8",
-   "source": "hawk",
-   "title": "He’s insane",
-   "published": "2026-12-16T20:00:38Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 91,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "4Ajg4gcWxdo",
-   "source": "tennessee-brando",
-   "title": "THIS Is What We've Been Demanding!",
-   "published": "2026-12-16T20:45:22Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 619,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "po5_xyfx0cA",
-   "source": "texas-paul",
-   "title": "Right wing military analysts panicked over Trump's weakness inviting Russian aggression!",
-   "published": "2026-12-16T20:51:35Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 97,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "sH-W0HGA_VE",
-   "source": "meidastouch",
-   "title": "All HELL BREAKS LOOSE as ISRAEL FACES CIVIL WAR?!!!",
-   "published": "2026-12-16T21:00:14Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 894,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "L52RaT97kOc",
-   "source": "hawk",
-   "title": "The 2nd Amendment is for EVERY American",
-   "published": "2026-12-16T21:00:20Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 98,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "3Lo90hMAS1c",
-   "source": "heather-cox-richardson",
-   "title": "MAGA Republicans Stick with Trump",
-   "published": "2026-12-16T21:15:55Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 615,
-   "channel": "Heather Cox Richardson"
-  },
-  {
-   "id": "Y5GuK1Waqag",
-   "source": "hawk",
-   "title": "Alex Pretti’s parents",
-   "published": "2026-12-16T22:00:26Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 82,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "b63VhqhbE10",
-   "source": "meidastouch",
-   "title": "Kimmel PRANKS Trump over COGNITIVE DECLINE…He’s FURIOUS!!!",
-   "published": "2026-12-16T22:34:10Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 692,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "yLEHSFxTHSQ",
-   "source": "hawk",
-   "title": "Fully endorse",
-   "published": "2026-12-16T23:00:08Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 160,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "MJoegeYINnc",
-   "source": "hawk",
-   "title": "Young Voters Prefer Socialism over Capitalism",
-   "published": "2026-12-16T23:32:44Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 62,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "N-7wBL_b9oc",
-   "source": "kimmel",
-   "title": "The Avengers Explain the Marvel Cinematic Universe in 3 Minutes and 34 Seconds",
-   "published": "2026-12-16T23:51:00Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 221,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "Gk2qH9aPIkQ",
-   "source": "hawk",
-   "title": "Incompetence",
-   "published": "2026-12-17T00:00:20Z",
-   "edition": "2026-12-17",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 144,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "3TRjTHv9Xds",
-   "source": "meidastouch",
-   "title": "🚨Trump Just CRASHED OUT BEFORE HEARING!!!",
-   "published": "2026-12-17T00:11:28Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 1400,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "S1DKU7CiD6A",
-   "source": "tennessee-brando",
-   "title": "Mike Johnson Will Go Down As A HISTORIC EMBARRASSMENT!",
-   "published": "2026-12-17T02:00:24Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 724,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "ysPUA0JFecs",
-   "source": "closer-look",
-   "title": "Trump Melts Down, Falls Asleep and Charges for Water at Embarrassing G20 Summit: A Closer Look",
-   "published": "2026-12-17T02:00:24Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 709,
-   "channel": "Late Night with Seth Meyers"
-  },
-  {
-   "id": "rm18pHhf-VU",
-   "source": "hawk",
-   "title": "No Pardon for State Murder",
-   "published": "2026-12-17T02:15:41Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 59,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "gzcVmvbl1ls",
-   "source": "meidastouch",
-   "title": "Trump FINALLY SAYS IT and FAILS INSTANTLY!!!!",
-   "published": "2026-12-17T02:30:18Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 773,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "-UZMElAnbkE",
-   "source": "meidastouch",
-   "title": "Trump's OWN JUDGE Just DELIVERED HIM BRUTAL NEWS",
-   "published": "2026-12-17T04:00:16Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 800,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "l5Ohs7Hr5B8",
-   "source": "kimmel",
-   "title": "Trump Doesn’t Seem to Want the Epstein Files Released, Stands By Putin & Our Show Gets Extended",
-   "published": "2026-12-17T04:35:38Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 932,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "_m6S1aSqHjI",
-   "source": "meidastouch",
-   "title": "🚨 BREAKING: TRUMP VETOES EPSTEIN BILL!!!",
-   "published": "2026-12-17T05:25:06Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 850,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "Xf2ezg1l2-E",
-   "source": "meidastouch",
-   "title": "🚨Trump Official PANICS as Lawyer GOES ROGUE…",
-   "published": "2026-12-17T06:30:21Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 600,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "P0SEiuQ-xR0",
-   "source": "kimmel",
-   "title": "Vanessa Kirby on Being Pregnant While Filming Avengers: Doomsday & Robert Downey Jr's Star Ceremony",
-   "published": "2026-12-17T07:00:03Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 498,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "xk_rxvGBHew",
-   "source": "kimmel",
-   "title": "Jack Black’s Interview Gets Crashed By Dwayne Johnson & Kevin Hart!",
-   "published": "2026-12-17T07:00:31Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 965,
-   "channel": "Jimmy Kimmel Live"
-  },
-  {
-   "id": "6BxfHw6AcZ4",
-   "source": "hawk",
-   "title": "Charges for Killer of Alex Pretti",
-   "published": "2026-12-17T07:05:41Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 65,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "XQ-eBa-pgcw",
-   "source": "meidastouch",
-   "title": "🚨Hegseth FACES GOP REVOLT in SENATE!!!",
-   "published": "2026-12-17T08:30:26Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 923,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "H9Ji5X-e3_s",
-   "source": "late-night-monologues",
-   "title": "Trump Says Iran Wants to Make a Deal to End the War",
-   "published": "2026-12-17T10:00:04Z",
-   "edition": "2026-12-17",
-   "state": "screen",
-   "runs": 921,
-   "channel": "Late Night with Seth Meyers"
-  },
   {
    "id": "iNrCnXwOl0w",
    "source": "meidastouch",
@@ -2973,7 +2123,538 @@
    "state": "screen",
    "runs": 1012,
    "channel": "MeidasTouch"
+  },
+  {
+   "id": "umj8cEpaMp4",
+   "source": "tennessee-brando",
+   "title": "I Knew Trump Would Eventually TURN on JD Vance!",
+   "published": "2026-12-22T16:00:04Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 452,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "Jc_3gnuDh7U",
+   "source": "texas-paul",
+   "title": "🚨911 911 911 911 911 911🚨  Trump is STEALING YOUR PROPERTY!!! You must act!!! Call Congress NOW!!",
+   "published": "2026-12-22T16:01:30Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 172,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "QXCjmtkThjg",
+   "source": "heather-cox-richardson",
+   "title": "“Lady Bird” Johnson | Talk & Draw with Liza & Heather",
+   "published": "2026-12-22T18:20:09Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 178,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "8QIlwlG9XWM",
+   "source": "texas-paul",
+   "title": "Somebody told Trump he isn't getting the Red Cross property and there will be investigations.",
+   "published": "2026-12-22T23:52:37Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 75,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "8KCtauM4Pio",
+   "source": "heather-cox-richardson",
+   "title": "A Last Grab",
+   "published": "2026-12-23T00:08:35Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 789,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "awj7cgX_oQI",
+   "source": "tennessee-brando",
+   "title": "History Won't Be Kind to These Republicans!",
+   "published": "2026-12-23T02:00:26Z",
+   "edition": "2026-12-23",
+   "state": "screen",
+   "runs": 565,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "UyEGfTLgkgE",
+   "source": "daily-show",
+   "title": "The Best of Josh Johnson at the Desk in 2026 | The Daily Show",
+   "published": "2026-12-23T14:00:03Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 1230,
+   "channel": "The Daily Show"
+  },
+  {
+   "id": "krW67ww-0c4",
+   "source": "heather-cox-richardson",
+   "title": "One of the Highest Moral Lessons",
+   "published": "2026-12-23T14:49:08Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 187,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "7LY59tJF6_o",
+   "source": "meidastouch",
+   "title": "GOP Reps RIP TRUMP with FINAL VOTE!!!",
+   "published": "2026-12-23T16:30:33Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 1642,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "xuK9PYlHcPk",
+   "source": "jason-salmon",
+   "title": "I give off the vibe that I take a real aggressive stance on the Baby Jesus #christmas #romania",
+   "published": "2026-12-23T16:35:56Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 177,
+   "channel": "Jason Salmon"
+  },
+  {
+   "id": "rwyStTF232w",
+   "source": "meidastouch",
+   "title": "🚨 Trump CRASHES OUT at MAR-A-LAGO!!!!",
+   "published": "2026-12-23T18:00:22Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 1222,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "787-3xUHIOo",
+   "source": "meidastouch",
+   "title": "🚨 BREAKING: Iran SHUTS DOWN IRAQ PORT…WAR SPREADS!!!!",
+   "published": "2026-12-23T19:37:47Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 986,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "0KBiANKtSXI",
+   "source": "texas-paul",
+   "title": "MAGA Trump Republicans are in trouble so they are going to hurt Somalis.",
+   "published": "2026-12-23T20:05:52Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 177,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "Gk8kWUVhU-c",
+   "source": "tennessee-brando",
+   "title": "I Think There's a Bigger Reason Trump Wants This Building!",
+   "published": "2026-12-23T20:16:22Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 656,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "LfPEI2vhXIk",
+   "source": "meidastouch",
+   "title": "🚨Trump CAVES TO CHINA!!!!",
+   "published": "2026-12-23T21:08:04Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 1072,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "SFRRCZfG2-4",
+   "source": "meidastouch",
+   "title": "Trump SURFACES and ERUPTS IN PUBLIC!!",
+   "published": "2026-12-23T23:27:57Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 899,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "uV3IxazFodk",
+   "source": "texas-paul",
+   "title": "Be sincere.  What education level do you think the person you are dealing with has?",
+   "published": "2026-12-24T00:31:01Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 10,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "7XZVxo88fEE",
+   "source": "meidastouch",
+   "title": "Trump Favorite Network REVOLTS as WAR ESCALATES!!!",
+   "published": "2026-12-24T00:45:25Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 628,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "TTIvawEv7YI",
+   "source": "tennessee-brando",
+   "title": "I Want Melania Trump to Answer THIS!",
+   "published": "2026-12-24T02:00:16Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 541,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "mQsAjljGJb4",
+   "source": "heather-cox-richardson",
+   "title": "Politics Chat, December 23, 2026",
+   "published": "2026-12-24T02:18:56Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 2041,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "E5a_f4IceDY",
+   "source": "meidastouch",
+   "title": "🚨Trump IMPLODES in LATE NIGHT DISASTER!!!",
+   "published": "2026-12-24T02:46:46Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 892,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "MzEJxo30wv4",
+   "source": "heather-cox-richardson",
+   "title": "Today in Politics Chat | Livestream Replay",
+   "published": "2026-12-24T03:58:07Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 1939,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "qqwr1SDmCzM",
+   "source": "heather-cox-richardson",
+   "title": "A Landmark 2026 | Explainer",
+   "published": "2026-12-24T04:06:34Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 637,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "KrXt1dsU-qY",
+   "source": "heather-cox-richardson",
+   "title": "Why Is the Trump Administration So Worried? | Explainer",
+   "published": "2026-12-24T04:20:39Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 994,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "BZTppP7olzY",
+   "source": "meidastouch",
+   "title": "🚨Trump’s $500 MILLION Partner Just DITCHED HIM!!!",
+   "published": "2026-12-24T05:00:25Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 561,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "AnYn6OTUzB4",
+   "source": "meidastouch",
+   "title": "UH OH! Putin Has EXACTLY What He Needs on TRUMP…",
+   "published": "2026-12-24T07:00:03Z",
+   "edition": "2026-12-24",
+   "state": "screen",
+   "runs": 765,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "_fESZn1rnBM",
+   "source": "hawk",
+   "title": "Treason pays better!",
+   "published": "2026-12-24T11:00:26Z",
+   "edition": "2026-12-24",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 69,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "hl-sz_pi45c",
+   "source": "meidastouch",
+   "title": "Trump IMPLODES as EVERYONE WANTS HIM GONE!!!",
+   "published": "2026-12-24T12:00:02Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 1176,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "ejGUrOLWoX8",
+   "source": "hawk",
+   "title": "Ban Congressional stock trading",
+   "published": "2026-12-24T12:00:06Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 72,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "xRz1f-B85eg",
+   "source": "hawk",
+   "title": "Bill Maher is an Idiot",
+   "published": "2026-12-24T12:31:22Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 54,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "9auwey-t7A0",
+   "source": "hawk",
+   "title": "Respiratory infection complications",
+   "published": "2026-12-24T13:00:35Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 178,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "Bjk8uFplOb4",
+   "source": "hawk",
+   "title": "I can’t believe we are still doing this",
+   "published": "2026-12-24T14:00:08Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 68,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "XLxEZK1Effk",
+   "source": "meidastouch",
+   "title": "🚨All HELL BREAKS LOOSE as Trump PUSHES WORLD WAR 3!!!",
+   "published": "2026-12-24T14:00:17Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 1053,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "LN6XKeKCeFs",
+   "source": "lawyer-oyer",
+   "title": "Happy holidays! (12/24/26)",
+   "published": "2026-12-24T14:27:59Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 91,
+   "channel": "Lawyer Oyer"
+  },
+  {
+   "id": "TUeoymEWEr4",
+   "source": "hawk",
+   "title": "Letters from a children’s prison",
+   "published": "2026-12-24T15:00:25Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 179,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "O4IKU52UpZk",
+   "source": "hawk",
+   "title": "Hegseth must go",
+   "published": "2026-12-24T16:00:19Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 55,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "kqCjTV7r0uo",
+   "source": "meidastouch",
+   "title": "🚨TOP NATO Commander FINALLY GOES PUBLIC!!!",
+   "published": "2026-12-24T16:00:34Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 878,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "podts582M58",
+   "source": "hawk",
+   "title": "Lunch with Epstein",
+   "published": "2026-12-24T16:15:42Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 119,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "GrLjNvd4ICg",
+   "source": "hawk",
+   "title": "Trump’s crypto corruption",
+   "published": "2026-12-24T17:00:24Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 70,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "vBPQRyxDQBs",
+   "source": "texas-paul",
+   "title": "Ukrainians are dying so Trump can have a talking point.  There is no Christmas ceasefire.",
+   "published": "2026-12-24T17:44:16Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 126,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "5PBc6hCQc30",
+   "source": "hawk",
+   "title": "Dumb, gullible, easily manipulated",
+   "published": "2026-12-24T18:00:02Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 90,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "Fb5on8P4lTY",
+   "source": "meidastouch",
+   "title": "🚨 Trump IMPLODES on CHRISTMAS EVE!!!",
+   "published": "2026-12-24T18:01:18Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 1099,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "jeex8S79fgY",
+   "source": "heather-cox-richardson",
+   "title": "NORAD Santa Tracker, Narrated by Representative-Elect Jessica Killin",
+   "published": "2026-12-24T18:08:43Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 61,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "fz0pmVYUazU",
+   "source": "hawk",
+   "title": "Trump's Muslim Ban & Ethnic Cleansing",
+   "published": "2026-12-24T18:15:52Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 64,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "vK2ziRrtA3c",
+   "source": "tennessee-brando",
+   "title": "Tucker Carlson Is Already Looking for an EXIT!",
+   "published": "2026-12-24T19:00:20Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 670,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "zormL0vLGVs",
+   "source": "hawk",
+   "title": "The Democratic Field for 2028",
+   "published": "2026-12-24T19:46:57Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 104,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "pLhgGre4IOo",
+   "source": "meidastouch",
+   "title": "Fox PANICS ON AIR as Trump DESTROYS HIMSELF!!!!",
+   "published": "2026-12-24T20:00:18Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 1005,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "W633fRURer8",
+   "source": "hawk",
+   "title": "JD. Habibi.",
+   "published": "2026-12-24T20:00:37Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 8,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "TG9y7gINY-I",
+   "source": "hawk",
+   "title": "1930’s Germany",
+   "published": "2026-12-24T21:00:01Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 92,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "iR7vuFFXaXk",
+   "source": "heather-cox-richardson",
+   "title": "Another Bipartisan Rebuke",
+   "published": "2026-12-24T21:42:05Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 469,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "4AyctzKihjE",
+   "source": "hawk",
+   "title": "Pete Hegseth is a serial killer",
+   "published": "2026-12-24T22:00:03Z",
+   "edition": "2026-12-25",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 20,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "pUpPKsbzzV4",
+   "source": "meidastouch",
+   "title": "Trump BLINDSIDED by BRUTAL Fox Interview on CHRISTMAS EVE!!!!",
+   "published": "2026-12-24T22:00:20Z",
+   "edition": "2026-12-25",
+   "state": "screen",
+   "runs": 749,
+   "channel": "MeidasTouch"
   }
  ],
- "newest": "2026-12-22"
+ "newest": "2026-12-24"
 }
