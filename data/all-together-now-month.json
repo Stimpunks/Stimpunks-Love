@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-24T22:59Z",
+ "set": "2026-12-25T12:23Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-24T22:59:00Z"
+     "2026-12-25T12:23:11Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-24T22:59:00Z"
+     "2026-12-25T12:23:11Z"
     ]
    ]
   }
@@ -95,16 +95,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "mRnpvXR2iZ4",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "You’re being scammed by yolk color",
-   "published": "2026-11-24T23:41:02Z",
-   "state": "screen",
-   "runs": 42,
    "channel": "Farming While Beige"
   },
   {
