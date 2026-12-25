@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-24T22:52Z",
+ "set": "2026-12-25T12:19Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -1443,16 +1443,6 @@
    "channel": "Riley Brown"
   },
   {
-   "id": "O_-QoxNBDX0",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "Claude Artifacts Just Got a Huge Upgrade",
-   "published": "2026-11-25T00:23:51Z",
-   "state": "screen",
-   "runs": 630,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
    "id": "YHRCFtHD5yo",
    "source": "nate-herk",
    "form": "long",
@@ -1763,16 +1753,6 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "reRtVTuXbNc",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "Claude Artifacts Just Got a HUGE Upgrade: Apps",
-   "published": "2026-11-25T00:56:52Z",
-   "state": "screen",
-   "runs": 48,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
    "id": "Mrl_jKJ3VtA",
    "source": "nate-herk",
    "form": "short",
@@ -2061,16 +2041,6 @@
    "state": "screen",
    "runs": 56,
    "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "jVTyW6gosOE",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "The BIGGEST MCP Upgrade In 2 Years Just Dropped",
-   "published": "2026-11-25T00:29:11Z",
-   "state": "screen",
-   "runs": 495,
-   "channel": "Chase AI"
   },
   {
    "id": "pXro0-ijFhM",
@@ -2460,6 +2430,16 @@
    "published": "2026-12-24T21:30:17Z",
    "state": "screen",
    "runs": 96,
+   "channel": "Chase AI"
+  },
+  {
+   "id": "0oe__zdxjPc",
+   "source": "chase-ai",
+   "form": "short",
+   "title": "If You Want To Edit With Claude, You Must Do This",
+   "published": "2026-12-24T23:00:28Z",
+   "state": "screen",
+   "runs": 112,
    "channel": "Chase AI"
   },
   {
@@ -2873,16 +2853,6 @@
    "channel": "Greg Isenberg"
   },
   {
-   "id": "hwWlEuI359w",
-   "source": "two-minute-papers",
-   "form": "long",
-   "title": "Claude AI’s Biggest Math Breakthrough Has A Problem.",
-   "published": "2026-11-25T09:54:23Z",
-   "state": "screen",
-   "runs": 487,
-   "channel": "Two Minute Papers"
-  },
-  {
    "id": "u6UYsl-KEoc",
    "source": "two-minute-papers",
    "form": "long",
@@ -2991,16 +2961,6 @@
    "state": "screen",
    "runs": 32,
    "channel": "Two Minute Papers"
-  },
-  {
-   "id": "nT_oMAIZ3P4",
-   "source": "robonuggets",
-   "form": "long",
-   "title": "Anthropic Just Revealed the NEW Rules of Claude Code (Master it in 11mins)",
-   "published": "2026-11-24T23:20:35Z",
-   "state": "screen",
-   "runs": 709,
-   "channel": "Jay E | RoboNuggets"
   },
   {
    "id": "7cX9Jqgi7_I",
@@ -3298,13 +3258,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3312,13 +3272,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3326,13 +3286,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3340,13 +3300,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3354,13 +3314,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3368,13 +3328,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3382,13 +3342,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3396,13 +3356,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3410,13 +3370,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3424,13 +3384,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3438,13 +3398,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3452,13 +3412,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3466,13 +3426,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   },
@@ -3480,13 +3440,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-24T22:52:00Z"
+     "2026-12-25T12:19:35Z"
     ]
    ]
   }
