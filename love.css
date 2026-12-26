@@ -7907,6 +7907,17 @@ html[data-intensity="max"] .burst--confetti span { animation: pb-confetti 1.5s e
 .room-plain .arch-zone { border: 2px dashed var(--ink-3); border-radius: 16px; padding: 12px 14px 14px; }
 .room-plain .arch-zone__name { margin: 0 0 10px; font-family: 'Bungee', var(--sans); font-size: 13px; letter-spacing: .5px; color: var(--chalk); }
 .room-plain .arch-link { margin: 0 0 0 26px; padding: 10px 0 10px 16px; border-left: 2px solid var(--ink-3); font-size: 14.5px; line-height: 1.5; color: var(--chalk); }
+/* The liner notes' tables have more columns than a phone has room for, and their
+   headings say who wrote, sang and published a thing, so a row cannot be stacked
+   without losing the credit. The privacy page's are here too: squeezed to fit,
+   their columns broke words in the middle. On a narrow screen each table slides inside its own
+   frame and the page stays put. Positioned, because the .sr words in a table are
+   absolute and would otherwise be placed against the page and widen it again. */
+@media (max-width: 760px) { .room-plain .plain-slide { position: relative; overflow-x: auto; } }
+/* On the page and not on what is inside it, so a table's own rule below still wins in
+   its cells; and on main rather than the body, because the share cards wear the body's
+   class and would all be drawn again for a rule that changes nothing on them. */
+.room-plain > main { overflow-wrap: break-word; }
 /* A table full of file names or button labels, which have nowhere to break, so on
    a phone they pushed the page sideways. Architecture and the CB guide wear it.
    ONLY ON A PHONE, THOUGH, AND WITH A FLOOR. `anywhere` also tells the browser
@@ -8501,6 +8512,10 @@ html[data-intensity="max"] .yurt-phono__disc { animation: yurt-spin 6s linear in
    Nothing in the sky moves. The doors swing at Regular and MAX and snap at
    Gentle, because §3 takes transitions away there. */
 .yurt-portal { display: flex; flex-direction: column; align-items: center; margin: 26px auto 0; max-width: 560px; }
+/* On a phone the opened shutters swing past the edge of the screen. This cuts them
+   off exactly there, where the screen did, so they no longer widen the page. The
+   14px is the page's own margin. */
+@media (max-width: 460px) { .yurt-portal { margin-left: -14px; margin-right: -14px; padding: 0 14px; overflow-x: clip; } }
 .yurt-portal__door { position: relative; width: min(100%, 360px); }
 .yurt-portal__check { position: absolute; opacity: 0; pointer-events: none; }
 .yurt-portal__frame {
@@ -8553,7 +8568,7 @@ html[data-intensity="max"] .yurt-phono__disc { animation: yurt-spin 6s linear in
    a pair already measured. Behind the shut doors it is hidden, and so out of
    the tab order until the doors are opened. */
 .room-yurt .yurt-portal__step {
-  position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); visibility: hidden; white-space: nowrap;
+  position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); visibility: hidden; width: max-content; max-width: 100%; text-align: center;
   padding: 10px 18px; border-radius: 6px; background: var(--tent); color: var(--tallow); border: 1px solid var(--candle);
   font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 21px; text-decoration: none;
   box-shadow: 0 10px 24px -8px rgba(0,0,0,.8);
@@ -20941,7 +20956,7 @@ section[aria-labelledby="bz-floor-h"], .bz-own, .bz-rules { margin-top: 38px; }
    the switch. A running fan's card takes --bz-on AND its switch says Switch off
    AND the line under it says so: the tint is never the only sign. */
 .bz-floor, .bz-room { list-style: none; margin: 0; padding: 0; display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 .bz-fan { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--bz-card);
   border: 2px solid var(--bz-card); border-radius: 16px; box-shadow: 0 2px 0 var(--bz-cage); }
 .bz-fan.is-on { background: var(--bz-on); border-color: var(--bz-blade); }
@@ -20951,14 +20966,14 @@ section[aria-labelledby="bz-floor-h"], .bz-own, .bz-rules { margin-top: 38px; }
 .bz-fan__words p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.5; }
 .bz-fan__words b { font-weight: 700; }
 .bz-fan__controls { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.bz-speeds { display: inline-flex; gap: 6px; }
+.bz-speeds { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .bz-speed { padding: 8px 12px; background: var(--bz-card); color: var(--bz-ink); }
 .bz-speed[aria-pressed="true"] { background: var(--bz-blade); border-color: var(--bz-blade); color: var(--bz-card); }
 .bz-switch[aria-pressed="true"] { background: var(--bz-card); color: var(--bz-ink); }
 .bz-said { flex: 1 1 100%; margin: 0; font-size: 14.5px; font-weight: 700; color: var(--bz-ink); }
 .bz-perch { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .bz-perch label { font-weight: 700; font-size: 15px; }
-.bz-perch select { font: 15px 'Urbanist', var(--sans); padding: 6px 8px; border: 2px solid var(--bz-ink);
+.bz-perch select { max-width: 100%; font: 15px 'Urbanist', var(--sans); padding: 6px 8px; border: 2px solid var(--bz-ink);
   border-radius: 8px; background: var(--bz-card); color: var(--bz-ink); }
 
 /* The drawings. */
@@ -20999,7 +21014,7 @@ html[data-intensity="max"] .bz-fan.is-on svg .bz-ribbon--lift {
 .bz-credit { margin: 30px 0 0; font-size: 15px; color: var(--bz-ink-2); max-width: 64ch; }
 
 @media (max-width: 560px) {
-  .bz-floor, .bz-room { grid-template-columns: 1fr; }
+  .bz-floor, .bz-room { grid-template-columns: minmax(0, 1fr); }
   .bz-fan__art { flex-basis: 72px; }
   .bz-fan__art svg { width: 72px; height: 72px; }
   .bz-words p { font-size: 18px; }

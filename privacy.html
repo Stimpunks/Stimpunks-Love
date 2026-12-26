@@ -92,7 +92,7 @@
 
   <h2 id="what-your-browser-keeps">What your browser keeps</h2>
   <p>These are stored with <code>localStorage</code> in your own browser. All but <code>love-cb</code> are never sent to us or to anybody else, and we cannot read them. <code>love-cb</code> only exists once you have signed on to the CB, and it is sent to us, and only to us, each time the radio checks the channel, when you write on the chalkboard, leave a pebble, drop something in the suggestion box or answer it, water Pando Calrissian&rsquo;s tree, pin a note to its fence, put a word up on the Fridge of Sighs, take a step on Count Me In&rsquo;s stair, rescue or adopt an animal, open Profile or Account, read or write in the forums or tasks or look at the World room, and every few seconds while you have chosen to be seen on the Slake. Each one only remembers something you asked this site to remember, which is why there is no consent banner here: there is nothing a banner would be asking about.</p>
-  <table>
+  <div class="plain-slide"><table>
     <caption class="sr">What this site stores in your browser, why, and how to clear it</caption>
     <thead><tr><th scope="col">Name</th><th scope="col">What it holds</th><th scope="col">How to clear it</th></tr></thead>
     <tbody>
@@ -110,7 +110,7 @@
       <tr><td><code>love-cb-guest</code></td><td>That you left the CB bar&rsquo;s panel open, before signing on, so it stays open on the next page. It holds the word <code>open</code> and nothing else, and is never sent anywhere.</td><td>Fold the panel away, or your browser settings.</td></tr>
       <tr><td><code>love-cb-kept</code></td><td>After you press <b>Sign off</b> on the radio, or after the CB signed you off because your pass stopped working (your password or two-step sign-in changed, or a moderator signed you off): the radio&rsquo;s own settings, such as its theme, size, Be seen here and what you follow, with your username and nothing that signs on, so they come back when the same username signs on again in this browser. Signing on, as yourself or anybody else, deletes it, and so does <b>Sign off and forget my settings here</b>, which is the one to press on a computer other people use.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Nothing else on this site stores anything: no session storage, no IndexedDB, no service worker. The site&rsquo;s own security policy lets its pages send data to this site and nowhere else (<code>connect-src &rsquo;self&rsquo;</code>) and never lets them submit a form (<code>form-action &rsquo;none&rsquo;</code>), and the only thing on any page that sends anything at all is the CB, with its chalkboard, its pebble bowls, the suggestion box, Pando Calrissian&rsquo;s tree, the Fridge of Sighs, Count Me In&rsquo;s stair, the shelters and Profile, the forums, tasks, and the Slake. Opening Plural Mural asks this site for what is on the board, once, opening Pando Calrissian asks for the tree and its fence, once, opening The Sandbox asks for what is in the suggestion box, once, and opening the street&rsquo;s front page, the Community Center, the forums or the office&rsquo;s dashboard asks for <a href="#notice">the notice</a>, once; none of those requests carries anything of yours.</p>
 
   <h2 id="what-our-host-sees">What our host sees</h2>
@@ -122,7 +122,7 @@
 
   <h2 id="when-you-press-play">When you press play</h2>
   <p>The jukeboxes, screens and players on the street are <strong>press-to-play</strong>: until you press one, this site has made no request to that service on your behalf. When you press, your browser loads that service&rsquo;s player, and from then on the service receives what any website receives from you &mdash; your IP address, your browser details, and that you came from stimpunks.world (the site&rsquo;s address only, not the page) &mdash; and may set its own cookies. What it does with that is covered by its own policy, not ours:</p>
-  <table>
+  <div class="plain-slide"><table>
     <caption class="sr">The services a press-to-play control loads, and their privacy policies</caption>
     <thead><tr><th scope="col">Service</th><th scope="col">Where on the street</th><th scope="col">Its privacy policy</th></tr></thead>
     <tbody>
@@ -138,7 +138,7 @@
       <tr><td>Wikimedia Commons</td><td>A Quiet Pint&rsquo;s player piano, which plays its rolls from where each recording is kept</td><td><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">The Wikimedia Foundation&rsquo;s privacy policy</a></td></tr>
       <tr><td>Josephmooon&rsquo;s own site, on WordPress.com</td><td>The Small Hours&rsquo; jukebox, which plays the band&rsquo;s recordings from where the band keeps them</td><td><a href="https://automattic.com/privacy/">Automattic&rsquo;s privacy policy</a></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The recordings in <a href="hear-queer-here.html">Hear Queer Here</a>, the Faery Yurt and the Playhouse are served from this site, and none of them loads until you press it either.</p>
 
   <h2 id="bodymind-break">The bodymind break</h2>
