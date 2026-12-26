@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-26T09:47Z",
+  "set": "2026-12-26T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "love",
@@ -438,6 +438,26 @@
       "feed": "https://github.com/Stimpunks/Stimpunks-Love/commits/main.atom",
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
+        {
+          "title": "Interests has its own group on the chat page",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/c440b1dea7c340af15b463d192597dd536a79d1a",
+          "date": "2026-12-26T10:19:31Z",
+          "sha": "c440b1d",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.6"
+          ]
+        },
+        {
+          "title": "A failed morning run puts its own files back",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/78fc47e751fab65989d93ec704ea5836696ba9a4",
+          "date": "2026-12-26T09:52:32Z",
+          "sha": "78fc47e",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.6"
+          ]
+        },
         {
           "title": "The CB guide's tables can be read again",
           "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/cb4bb5ddedef7a7365199dfef1a313ef3fc87aea",
@@ -469,7 +489,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     },
     {
       "id": "garden",
@@ -538,7 +558,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-26T09:47Z"
+      "read": "2026-12-26T12:16Z"
     }
   ]
 }
