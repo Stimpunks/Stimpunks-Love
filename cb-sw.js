@@ -160,6 +160,18 @@ function noticeWords(rooms) {
     }
     if (d.kind === 'dm') {
       var sender = String(d.handle || 'Somebody').slice(0, 40);
+      /* A group's (2026-12-26): its name only if the street sent it (the words
+         switch). It opens the group, by its address. */
+      if (typeof d.to === 'string' && /^group:[A-Za-z0-9_-]{32}$/.test(d.to)) {
+        var named = typeof d.name === 'string' && d.name ? 'the group \u201c' + d.name.slice(0, 60) + '\u201d' : 'a group';
+        return Promise.resolve({ title: sender + (d.call === true ? ' is ringing ' : d.asked ? ' asks you into ' : ' in ') + named,
+          body: d.call === true ? 'Open the group on the chat page to join: Join call is under the \u2026 beside it.'
+            : d.asked ? 'Open Messages on the CB to see who is in it, and to join or say no.'
+            : typeof d.text === 'string' && d.text ? d.text
+            : d.what === 'picture' ? 'A picture. Open Messages on the CB to see it.'
+            : d.what === 'sticker' ? 'A sticker. Open Messages on the CB to see it.' : 'Open Messages on the CB to read it.',
+          url: '/chat.html#cb=messages', tag: (d.call === true ? 'cb-dmcall-' : 'cb-dm-') + d.to, dm: d.to });
+      }
       /* A ring (2026-10-29): somebody you are messaging opened your call. It
          opens the conversation, where Join call is, as a message does. */
       if (d.call === true) {

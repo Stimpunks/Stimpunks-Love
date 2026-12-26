@@ -23,6 +23,15 @@
                                      a day or a week after they are sent, or
                                      0 for when direct messages go, once the
                                      conversation is accepted
+     { make: { name, people } }      make a group and ask people into it
+     { with: 'group:<id>', ... }     a group, wherever a username goes above,
+                                     and only for a group:
+       join | refuse: true           answer an invitation
+       leave: true, words: bool      leave, taking your messages or not
+       add: [usernames]              ask more people in
+       remove | pass: username       take somebody out, or an invitation back;
+                                     pass running it to somebody in it
+       name: words, mute: bool       name it; mute it for yourself
      { with, block: true }           block them, which empties the conversation
      { unblock: handle }             stop blocking them
      { ignore: handle }              ignore them: your radio folds their
@@ -44,12 +53,26 @@
    rule: shown before anybody writes, never while they are not taking messages
    from you, and it refuses nothing. */
 import { dmReady, readPass, forumReader, listDms, readDmWith, chatStatusOf, availabilityOf, petKey, sendDm, acceptDm, rejectDm, takeDm, takeMineDm, editDm, reactDm, setDmTimer, setDmOpen, blockDm,
-  unblockDm, ignoreDm, unignoreDm, DM_IGNORES, reportDm, notifyDm, cleanHandle, MESSAGE_MAX, REPORT_NOTE_MAX, DM_WITH, json, body, sameSite } from '../cb/lib.mjs';
+  unblockDm, ignoreDm, unignoreDm, DM_IGNORES, reportDm, notifyDm, dmAddress, groupId, makeGroup, addToGroup, joinGroup, refuseGroup, leaveGroup,
+  removeFromGroup, passGroup, nameGroup, muteGroup, GROUP_MAX, GROUPS_IN, GROUP_NAME_MAX, MESSAGE_MAX, REPORT_NOTE_MAX, DM_WITH, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it, as
 // privacy.html#messages says.
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
 const ok = (b) => json(200, { ...b, max: MESSAGE_MAX }, NOINDEX);
+const GONE = 'You are not in that group any more, or it has gone.';
+const groupWhy = (r) => ({
+  nobody: 'A group is you and at least one other person. Choose somebody first.',
+  full: `A group is at most ${GROUP_MAX} people, you and anybody asked who has not answered included.`,
+  name: `A group’s name is at most ${GROUP_NAME_MAX} characters.`,
+  many: `You are in ${GROUPS_IN} groups already, invitations included. Leave one first.`,
+  self: 'You are in it already.',
+  in: `${r.handle} is in it already, or has been asked.`,
+  blocked: `You have blocked ${r.handle}. Unblock them, under Messages, to ask them.`,
+  closed: `${r.handle || 'Somebody you chose'} is not taking messages from you just now, so nobody was asked.`,
+  runs: 'Only whoever runs the group can do that.',
+  who: 'They are not in the group any more.',
+}[r.error] || 'That did not work. Nothing changed.');
 
 export default async (req, context) => {
   // Sealed at rest with CB_DM_KEY (lib.mjs): without it, shut rather than written in the clear.
@@ -82,17 +105,60 @@ export default async (req, context) => {
       if (r.error) return json(404, { error: 'That name is not on your list of people you ignore.' });
       return ok(await listDms(who));
     }
+    const tell = (r) => {
+      const told = notifyDm('', who.handle, '', true, undefined, undefined, undefined, r.tell).catch(() => []);
+      if (context && typeof context.waitUntil === 'function') { context.waitUntil(told); return null; }
+      return told;
+    };
+    if (b.make && typeof b.make === 'object') {
+      const r = await makeGroup(who, b.make.name, b.make.people);
+      if (r.error) return json(r.error === 'many' ? 409 : 400, { error: groupWhy(r) });
+      await tell(r);
+      return ok({ ...await readDmWith(who, r.handle), made: true });
+    }
     if (b.with === undefined) return ok(await listDms(who));
-    const handle = cleanHandle(b.with);
+    const handle = dmAddress(b.with);
     if (!handle) return json(400, { error: 'Who with?' });
+    const group = !!groupId(handle);
     const talk = async (extra = {}) => {
       const r = await readDmWith(who, handle);
+      if (group) return r.error ? json(404, { error: GONE, gone: 'group' }) : ok({ ...r, ...extra });
       if (r.error === 'self') return json(400, { error: 'Messages are for somebody else.' });
       const shut = r.error || !r.handle || r.can === 'closed' || r.can === 'blocked';
       const chat = shut ? '' : await chatStatusOf(petKey(r.handle));
       const avail = shut ? { avail: '', note: '' } : await availabilityOf(petKey(r.handle));
       return ok({ ...r, chat, ...avail, ...extra });
     };
+    /* A group's own, all for somebody in it, and join and refuse for somebody
+       asked into it. Every other thing below is done in a group exactly as it
+       is between two people. */
+    if (group) {
+      if (b.join === true) {
+        const r = await joinGroup(who, handle);
+        return r.error ? json(404, { error: 'That invitation is not there any more.', gone: 'group' }) : talk();
+      }
+      if (b.refuse === true) {
+        await refuseGroup(who, handle);
+        return ok(await listDms(who));
+      }
+      if (b.leave === true) {
+        const r = await leaveGroup(who, handle, b.words === true);
+        return r.error ? json(404, { error: GONE, gone: 'group' }) : ok(await listDms(who));
+      }
+      let r = null;
+      if (Array.isArray(b.add)) r = await addToGroup(who, handle, b.add);
+      else if (typeof b.remove === 'string') r = await removeFromGroup(who, handle, b.remove);
+      else if (typeof b.pass === 'string') r = await passGroup(who, handle, b.pass);
+      else if (typeof b.name === 'string') r = await nameGroup(who, handle, b.name);
+      else if (typeof b.mute === 'boolean') r = await muteGroup(who, handle, b.mute);
+      if (r) {
+        if (r.error === 'which') return json(404, { error: GONE, gone: 'group' });
+        if (r.error) return json(r.error === 'runs' ? 403 : 400, { error: groupWhy(r) });
+        if (r.tell) await tell(r);
+        return talk();
+      }
+      if (b.accept !== undefined || b.reject !== undefined || b.block !== undefined) return json(400, { error: 'That is for a conversation with one person.' });
+    }
     if (b.send !== undefined) {
       const kinds = ['sticker', 'avatar', 'chimera', 'patch', 'jacket'];
       const said = b.img != null || b.re != null || kinds.some((k) => b[k] != null)
@@ -111,8 +177,9 @@ export default async (req, context) => {
       if (r.error === 'blocked') return json(403, { error: `You have blocked ${handle}. Unblock them, under Messages, to write to them.` });
       if (r.error === 'waiting') return json(409, { error: `Your first message is waiting for ${handle} to answer. You can write more once they do.` });
       if (r.error === 'many') return json(409, { error: `You are in ${DM_WITH} conversations already. One goes when nothing has been said in it for two weeks.` });
+      if (r.error && group) return json(404, { error: GONE, gone: 'group' });
       if (r.error) return json(400, { error: 'That did not send.' });
-      const told = notifyDm(r.handle, who.handle, r.sent, r.asked).catch(() => []);
+      const told = notifyDm(r.handle, who.handle, r.sent, r.asked, undefined, undefined, undefined, r.tell).catch(() => []);
       if (context && typeof context.waitUntil === 'function') context.waitUntil(told); else await told;
       return talk({ sent: r.sent.id, asked: r.asked, accepted: r.accepted });
     }

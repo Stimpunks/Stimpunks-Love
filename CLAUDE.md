@@ -2394,6 +2394,22 @@ rest. A reported picture is copied onto the desk, shown there only after **Show 
 The friendly edit is a picture in the request "so people can explain what they want"; it is the first contact the rule
 exists to keep words. The open questions, safeguarding first, are in `DECISIONS.md`.
 
+**A GROUP IS A CONVERSATION WITH AN ADDRESS, AND NOBODY IS PUT IN ONE.** Ryan's ask, 2026-12-26, after Discord's group
+chats: up to `GROUP_MAX` people in one sealed blob (`dm-group/<id>`), the GROUPS rules in `lib.mjs`'s Direct messages part.
+**`group:<id>` goes wherever a username goes** (`with` on `/cb/dm`, `/cb/call` and `/cb/gif`, `dmWith` in `cb.js`), and is
+longer than `HANDLE_MAX`, so it can never be one; `pairOf` tells them apart, `readConv` and `changeConv` read and write
+either, and sending, editing, taking back, reacting, reporting and pictures have one function each. **So a new thing done in
+a conversation is written once, through `pairOf`, `changeConv` and `saidTo`**: `changeConv` checks somebody is still in the
+group inside the write, and `saidTo` is what a person may read of it, only what was said after they joined. Claude's
+choices, each Ryan's to change: **an invitation waits** and shows who is in the group and nothing said; anybody in it asks
+people and names it; one person runs it, takes people out and passes it on; a block moves nobody and folds the words; a
+group with nothing left in it goes after two quiet weeks; and a group's call rings only on **Join and ring everybody**, or
+everybody joining would ring all the rest. A group is called by `dmName` everywhere it is shown, and its name is words, so a
+notification carries it only under the words switch and the archive never keeps it. `tools/check-messages.py`
+(`check_groups`) holds it. **The friendly edits are putting people straight in "as Discord does", showing somebody new what
+was said before "so they can catch up", a line saying who left or who took somebody out, a number of people beside the
+name, and an invite link.**
+
 **IGNORE AND BLOCK ARE YOURS ALONE, AND NOTHING CHANGES FOR THE OTHER PERSON.** A request from our community and Ryan's ask,
 2026-11-13, after Discord's Ignore and Block: somebody whom one person's messages can harm asked for a private way to stop
 seeing them, "a private setting that doesn't notify the other person", "without that limiting the other person's ability

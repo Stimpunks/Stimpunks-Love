@@ -85,7 +85,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=0a12096108', '/home.css?v=36bd68e349'].forEach(function (href) {
+  ['/cb.css?v=4d7397ec2c', '/home.css?v=36bd68e349'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -363,7 +363,9 @@
       item(r.name, chatHref(r.tag));
     });
     (n.dms || []).forEach(function (h) {
-      item('Your conversation with ' + h, null, function () {
+      // A group is named by its address, and n.groups says what it is called.
+      var g = n.groups && n.groups[h];
+      item(g ? (g.by ? g.by + ' asks you into ' : 'Your group ') + (g.name || (g.by ? 'a group' : 'with no name')) : 'Your conversation with ' + h, null, function () {
         if (!(window.loveRadioMessage && window.loveRadioMessage(h))) say('Conversations open on the radio, under Messages. If it is in a window of its own, it is there.');
       });
     });

@@ -2749,7 +2749,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0a12096108';
+    sheet.href = '/cb.css?v=4d7397ec2c';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5129,7 +5129,10 @@
     if (radio && radio.dmBox) {
       dms.push({ dm: '', name: 'All messages' });
       var b = radio.dmInboxBody, convs = b && Array.isArray(b.conversations) ? b.conversations : [];
-      convs.forEach(function (c) { if (c && typeof c.handle === 'string') dms.push({ dm: c.handle, name: c.handle, asking: c.state === 'asking', state: c.state }); });
+      convs.forEach(function (c) { if (c && typeof c.handle === 'string') dms.push({ dm: c.handle, name: c.handle, asking: c.state === 'asking', state: c.state, t: c.last ? c.last.t : 0 }); });
+      // Groups among them, whatever was said last first.
+      dmGroups(b).forEach(function (c) { dms.push({ dm: c.handle, name: dmName(c.handle), asking: c.state === 'asking', state: c.state, group: c.group, t: c.t }); });
+      dms = dms.slice(0, 1).concat(dms.slice(1).sort(function (x, y) { return y.t - x.t; }));
     }
     return [
       { key: 'community', name: 'Community', rooms: community },
@@ -5324,7 +5327,7 @@
     if (!btn) { this.histSaid.textContent = ''; return; }
     btn.focus();
     var v = chatNowView(), room = chatRoom();
-    var says = v.view === 'dm' ? 'With ' + v.handle : v.view === 'all' ? 'All messages' : v.view === 'events' ? 'Events'
+    var says = v.view === 'dm' ? (isGroup(v.handle) ? 'The group ' : 'With ') + dmName(v.handle) : v.view === 'all' ? 'All messages' : v.view === 'events' ? 'Events'
       : v.view === 'search' ? 'Search results' : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
     // Emptied first, so the same words twice are still said twice.
     this.histSaid.textContent = '';
@@ -6523,7 +6526,7 @@
   Radio.prototype.chatShown = function () {
     if (!this.chatGroupsBox || !this.chatSure) return;
     var groups = chatChannels(this.state);
-    var sig = JSON.stringify(groups.map(function (g) { return [g.key, g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + !!r.asking : r.tag + '|' + r.name; })]; }));
+    var sig = JSON.stringify(groups.map(function (g) { return [g.key, g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
     if (sig !== this.chatSig) { this.chatSig = sig; this.chatBuild(groups); }
     var room = chatRoom(), tuned = room.tag, n = this.news, focus = null, dmView = this.chatView === 'dm', evView = this.chatView === 'events', with_ = this.dmWith || '';
     var dmsNew = ((n && n.dms) || []).map(fold);
@@ -6555,7 +6558,7 @@
     }
     this.chatGoLink.href = room.path;
     this.chatGoLink.textContent = world ? 'Go to the World room' : room.forum ? 'Go to ' + room.name + ' in the forums' : 'Go to ' + room.name;
-    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : dmView ? (with_ ? 'messages with ' + with_ : 'All messages') : world ? 'World' : '#' + room.name);
+    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'All messages') : world ? 'World' : '#' + room.name);
     if (this.chatAfterPick) {
       this.chatAfterPick = false;
       (evView ? this.evH : this.chanH).focus();
@@ -6703,7 +6706,7 @@
           a.dataset.tag = 'dm|' + fold(r.dm);
           a.dataset.dm = r.dm;
           // Named in full, and markNew adds "something new" to the name.
-          if (r.dm) { a.dataset.label = r.asking ? r.dm + ', asking to message you' : 'Your conversation with ' + r.dm; a.setAttribute('aria-label', a.dataset.label); }
+          if (r.dm) { a.dataset.label = r.group ? (r.asking ? 'Asked to join the group ' : 'The group ') + r.name : r.asking ? r.dm + ', asking to message you' : 'Your conversation with ' + r.dm; a.setAttribute('aria-label', a.dataset.label); }
           a.appendChild(el('span', 'cb-chan-name', r.name));
           if (r.asking) a.appendChild(el('span', 'cb-chan-note', 'asking'));
         } else {
@@ -6726,7 +6729,7 @@
           mb0.appendChild(msgIcon('more'));
           mb0.setAttribute('aria-haspopup', 'menu');
           mb0.setAttribute('aria-expanded', 'false');
-          mb0.setAttribute('aria-label', 'More for ' + (r.dm ? 'your conversation with ' + r.dm : r.tag === WORLD_CALL ? 'World' : '#' + r.name));
+          mb0.setAttribute('aria-label', 'More for ' + (r.dm ? (r.group ? 'the group ' + r.name : 'your conversation with ' + r.dm) : r.tag === WORLD_CALL ? 'World' : '#' + r.name));
           mb0.title = 'More';
           li.appendChild(mb0);
         }
@@ -6777,7 +6780,7 @@
       hit = {};
       findRooms(q).forEach(function (x) { hit[x.room.tag] = true; });
       var fq = fold(q);
-      this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm || 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
+      this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
       // A tag's name finds the channels under it: "pets" finds the Pets group whole.
       (this.chatGroupEls || []).forEach(function (g) {
         if (g.key.indexOf('tag-') !== 0 || fold(g.name).indexOf(fq) < 0) return;
@@ -6851,7 +6854,7 @@
 
   Radio.prototype.chanMenu = function (x, at, from) {
     var me = this, r = x.room, tag = x.tag, world = tag === WORLD_CALL;
-    var name = x.dm ? 'Your conversation with ' + x.dm : world ? 'World' : '#' + r.name;
+    var name = x.dm ? (r.group ? 'The group ' + r.name : 'Your conversation with ' + x.dm) : world ? 'World' : '#' + r.name;
     this.chanMenuShut(false);
     var said = function (t) { me.chatMenuSaid.textContent = t; };
     var pop = el('div', 'cb-chan-pop');
@@ -6878,7 +6881,7 @@
     else this.chanMenuItems(x, r, item, line, said);
     if (pop.lastChild && pop.lastChild.getAttribute('role') === 'separator') pop.removeChild(pop.lastChild);
     // A request waiting on your answer has nothing here yet: it is answered in the conversation.
-    if (!items.length) { said(x.dm ? x.dm + ' is waiting for your answer: open the conversation to accept or reject it.' : ''); return; }
+    if (!items.length) { said(x.dm ? (r.group ? 'You have been asked into this group: open it to join or say no.' : x.dm + ' is waiting for your answer: open the conversation to accept or reject it.') : ''); return; }
     this.chanMenuPop(pop, items, at);
   };
 
@@ -6955,28 +6958,34 @@
     if (this.calls && r.state === 'open') {
       var inIt = this.dmCallWith && fold(this.dmCallWith) === fold(who) && !!callOpenTag();
       if (inIt) item('Leave call', function () { window.loveCall.leave(); });
-      else item('Join call', function () { me.dmCallJoin(who); });
+      else {
+        item('Join call', function () { me.dmCallJoin(who); });
+        // Joining a group's call tells nobody, or everybody joining would ring all the rest.
+        if (r.group) item('Join and ring everybody', function () { me.dmCallJoin(who, true); });
+      }
     }
+    if (r.group && r.state === 'open') item(r.group.muted ? 'Unmute' : 'Mute', function () { me.groupMute(who, !r.group.muted, said); });
     if (r.state === 'open' || r.state === 'asked') {
       item('Delete my messages', function () { me.dmTakeMine(who); });
     }
   };
 
-  Radio.prototype.dmCallJoin = function (who) {
-    var me = this, said = function (t) { me.chatMenuSaid.textContent = t; };
-    said('Opening the call with ' + who + '\u2026');
-    window.loveCall.open({ tag: 'dm', with: who, name: who, title: 'The call with ' + who }, {
+  Radio.prototype.dmCallJoin = function (who, ring) {
+    var me = this, said = function (t) { me.chatMenuSaid.textContent = t; }, group = isGroup(who), name = dmName(who);
+    var withIt = !group ? 'with ' + who : (groupsKnown[who] || {}).name ? 'in ' + name : name;
+    said('Opening the call ' + withIt + '\u2026');
+    window.loveCall.open({ tag: 'dm', with: who, ring: !!ring, name: name, title: 'The call ' + withIt }, {
       left: function (why) {
         me.callShown();
         if (why === 'switch') return;
         me.dmCallWith = null;
-        said('You have left the call with ' + who + '.');
+        said('You have left the call ' + withIt + '.');
       }
     }).then(function (r) {
       if (r.status === 401) return me.lost();
       if (r.ok) me.dmCallWith = who;
       me.callShown();
-      said(r.ok ? r.said + ' ' + who + ' is rung only on devices they switched on for calls from people they message, so say so in your conversation too.' : r.said);
+      said(r.ok && group ? r.said + (ring ? ' Everybody else in the group is rung, on devices they switched on for calls, unless they muted it.' : ' Nobody was told: say so in the group, or Join and ring everybody.') : r.ok ? r.said + ' ' + who + ' is rung only on devices they switched on for calls from people they message, so say so in your conversation too.' : r.said);
     });
   };
 
@@ -6987,7 +6996,7 @@
     var li = x.li, was = li.querySelector('.cb-chan-sure');
     if (was) was.remove();
     var sure = el('div', 'cb-forget-sure cb-chan-sure');
-    sure.appendChild(el('p', null, 'This deletes every message you sent in your conversation with ' + who + ', for both of you. Theirs stay. It cannot be undone.'));
+    sure.appendChild(el('p', null, isGroup(who) ? 'This deletes every message you sent in the group ' + dmName(who) + ', for everybody in it. The others’ stay. It cannot be undone.' : 'This deletes every message you sent in your conversation with ' + who + ', for both of you. Theirs stay. It cannot be undone.'));
     var y = el('button', 'cb-btn cb-copy', 'Yes, delete them');
     y.type = 'button';
     var n = el('button', 'cb-btn cb-copy', 'Not now');
@@ -7007,7 +7016,7 @@
         me.dmCall({ with: who, takeMine: true }, 'Your messages are deleted.').then(function (b) {
           if (!b) { y.disabled = false; return; }
           shut(false);
-          me.chatMenuSaid.textContent = 'Your messages with ' + who + ' are deleted.';
+          me.chatMenuSaid.textContent = 'Your messages ' + (isGroup(who) ? 'in the group ' : 'with ') + dmName(who) + ' are deleted.';
         });
         return;
       }
@@ -7015,7 +7024,7 @@
         if (r.status === 401) return me.lost();
         if (r.status !== 200) { y.disabled = false; me.chatMenuSaid.textContent = (r.body && r.body.error) || 'That did not work just now. Nothing changed.'; return; }
         shut(true);
-        me.chatMenuSaid.textContent = 'Your messages with ' + who + ' are deleted.';
+        me.chatMenuSaid.textContent = 'Your messages ' + (isGroup(who) ? 'in the group ' : 'with ') + dmName(who) + ' are deleted.';
         // The list asked again, since the conversation may have gone with them.
         me.chatDmAt = 0;
         me.chatDmTick();
@@ -11384,6 +11393,18 @@
       }
       if (d.kind === 'dm') {
         var sender = String(d.handle || 'Somebody').slice(0, 40);
+        /* A group's (2026-12-26): its name only if the street sent it (the words
+           switch). It opens the group, by its address. */
+        if (typeof d.to === 'string' && /^group:[A-Za-z0-9_-]{32}$/.test(d.to)) {
+          var named = typeof d.name === 'string' && d.name ? 'the group \u201c' + d.name.slice(0, 60) + '\u201d' : 'a group';
+          return Promise.resolve({ title: sender + (d.call === true ? ' is ringing ' : d.asked ? ' asks you into ' : ' in ') + named,
+            body: d.call === true ? 'Open the group on the chat page to join: Join call is under the \u2026 beside it.'
+              : d.asked ? 'Open Messages on the CB to see who is in it, and to join or say no.'
+              : typeof d.text === 'string' && d.text ? d.text
+              : d.what === 'picture' ? 'A picture. Open Messages on the CB to see it.'
+              : d.what === 'sticker' ? 'A sticker. Open Messages on the CB to see it.' : 'Open Messages on the CB to read it.',
+            url: '/chat.html#cb=messages', tag: (d.call === true ? 'cb-dmcall-' : 'cb-dm-') + d.to, dm: d.to });
+        }
         /* A ring (2026-10-29): somebody you are messaging opened your call. It
            opens the conversation, where Join call is, as a message does. */
         if (d.call === true) {
@@ -11581,7 +11602,7 @@
     call('/cb/unread', { body: {} }, this.state.pass).then(function (r) {
       me.newsAt = Date.now();
       if (r.status === 401) return me.lost();
-      if (r.status === 200 && r.body && r.body.latest) { me.news = r.body; me.newsShown(); }
+      if (r.status === 200 && r.body && r.body.latest) { me.news = r.body; noteGroups(r.body.groups); me.newsShown(); }
       // Who you ignore and block rides on this ask too, so another device's choice reaches here.
       if (r.status === 200 && r.body && r.body.hush) me.setHush(r.body.hush);
       else me.hushGaveUp();
@@ -12026,7 +12047,7 @@
     // The World room's channel is World, which is listed first already.
     (rooms || []).forEach(function (r) { if (r.tag !== WORLD_CALL && (all || follow.indexOf(r.tag) >= 0) && fresh(r.tag)) items.push({ key: 'r|' + r.tag, room: r }); });
     // A first message waiting is one of these: it opens where Accept is.
-    dms.forEach(function (h) { items.push({ key: 'd|' + h, dm: h }); });
+    dms.forEach(function (h) { items.push({ key: 'd|' + h + '|' + dmName(h), dm: h }); });
     // The Inbox is marked while anything here is new, or a reminder has come due.
     markNew(this.ibBtn, items.length > 0 || !!(n && n.due));
     this.newsAny = items.length > 0;
@@ -12059,7 +12080,7 @@
           b.appendChild(document.createTextNode(x.room.name));
           if (inInbox) b.addEventListener('click', function () { me.setInbox(false); });
         } else {
-          b = el('button', 'cb-btn cb-new-go', x.world ? 'World' : x.room ? '#' + x.room.name : 'Messages from ' + x.dm);
+          b = el('button', 'cb-btn cb-new-go', x.world ? 'World' : x.room ? '#' + x.room.name : isGroup(x.dm) ? 'The group ' + dmName(x.dm) : 'Messages from ' + x.dm);
           b.type = 'button';
           b.addEventListener('click', function () {
             if (inInbox) me.setInbox(false);
@@ -12429,12 +12450,96 @@
     return t.length > 140 ? t.slice(0, 139) + '…' : t;
   }
 
+  /* A GROUP (Ryan's ask, 2026-12-26, after Discord's group chats) is a
+     conversation whose `with` is the group's address, never a username, so
+     everything here that is done in a conversation is done in a group the same
+     way. dmName is what to call either; a group with no name is called by who
+     is in it. The rules are lib.mjs's Direct messages part (GROUPS). */
+  var groupsKnown = {};
+  function isGroup(a) { return /^group:/.test(a || ''); }
+  function noteGroups(g) { Object.keys(g || {}).forEach(function (a) { groupsKnown[a] = g[a]; }); }
+  function dmGroups(b) {
+    // As last heard, which can be newer than this answer: the list is drawn again from an old one.
+    return (b && Array.isArray(b.groups) ? b.groups : []).map(function (c) {
+      return { handle: c.handle, group: groupsKnown[c.handle] || c.group, state: c.state, t: c.t, last: c.last };
+    });
+  }
+  function listed(names) {
+    return names.map(function (n, i) { return (i ? (i === names.length - 1 ? ' and ' : ', ') : '') + n; }).join('');
+  }
+  function dmName(a) {
+    if (!isGroup(a)) return a;
+    var g = groupsKnown[a];
+    if (!g) return 'you were asked into';
+    if (g.name) return g.name;
+    var others = g.people.filter(function (p) { return !p.mine; }).map(function (p) { return p.handle; });
+    return others.length ? 'with ' + listed(others) : 'nobody else has joined yet';
+  }
+
+  /* Who to ask: the people you already have a conversation with, to tick, and
+     a box for anybody else's username, which joins the list ticked. */
+  function groupPick(id, legend) {
+    var set = el('fieldset', 'cb-dm-asks');
+    set.appendChild(el('legend', 'cb-lab', legend));
+    var ul = el('ul', 'cb-dm-asks__list');
+    set.appendChild(ul);
+    function boxes() { return Array.prototype.slice.call(ul.querySelectorAll('input')); }
+    function put(h, on) {
+      var had = boxes().filter(function (x) { return fold(x.value) === fold(h); })[0];
+      if (had) { if (on) had.checked = true; return; }
+      var li = el('li'), lab = el('label', 'cb-dm-asks__who'), x = el('input');
+      x.type = 'checkbox';
+      x.value = h;
+      x.checked = !!on;
+      lab.appendChild(x);
+      lab.appendChild(document.createTextNode(' ' + h));
+      li.appendChild(lab);
+      ul.appendChild(li);
+    }
+    var lab = el('label', 'cb-lab', 'Somebody else’s username');
+    lab.htmlFor = id;
+    var other = el('input', 'cb-say cb-dm-to');
+    other.id = id;
+    other.type = 'text';
+    other.maxLength = 24;
+    other.autocomplete = 'off';
+    other.spellcheck = false;
+    var add = el('button', 'cb-btn', 'Add');
+    add.type = 'button';
+    add.setAttribute('aria-label', 'Add this username to the people to ask');
+    function typed() { var h = other.value.trim(); if (h) { put(h, true); other.value = ''; } }
+    add.addEventListener('click', function () { typed(); other.focus(); });
+    other.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && other.value.trim()) { e.preventDefault(); typed(); } });
+    var row = el('div', 'cb-acct__row');
+    row.appendChild(other);
+    row.appendChild(add);
+    set.appendChild(lab);
+    set.appendChild(row);
+    return {
+      box: set,
+      offer: function (names) { names.forEach(function (h) { put(h, false); }); },
+      chosen: function () { typed(); return boxes().filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); },
+      clear: function () { ul.textContent = ''; other.value = ''; }
+    };
+  }
+  function dmFold(cls, words) {
+    var d = el('details', cls), sum = el('summary', 'cb-dm-go-sum', words), into = el('div', 'cb-dm-go-in');
+    d.appendChild(sum);
+    d.appendChild(into);
+    return { box: d, sum: sum, into: into };
+  }
+  // The people you are already talking with, who can always be asked.
+  Radio.prototype.groupOffer = function () {
+    var b = this.dmInboxBody;
+    return (b && Array.isArray(b.conversations) ? b.conversations : []).filter(function (c) { return c.state === 'open'; }).map(function (c) { return c.handle; });
+  };
+
   Radio.prototype.dmMake = function (sec) {
     var me = this;
     this.dmWith = null;
     this.dmBusy = null;
     if (!forumPass(this.state.pass)) {
-      sec.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account in You on this radio, and you can send direct messages and get them: one person to another, each gone two weeks after it was sent.'));
+      sec.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account in You on this radio, and you can send direct messages and get them: one person to another, or in a group, each gone two weeks after it was sent.'));
       return;
     }
     var btn = this.dmBtn = el('button', 'cb-btn cb-dm-btn', 'Your messages');
@@ -12452,7 +12557,7 @@
     // THE LIST: the switch, a way to write to a username, and the conversations.
     var inbox = this.dmInbox = el('div', 'cb-dm-inbox');
     var about = el('p', 'cb-online-about');
-    about.appendChild(document.createTextNode('Between you and one other person, both with claimed usernames. Unless our administrators set it otherwise, each message goes two weeks after it was sent. Nobody else can read them, moderators included, unless one of you reports a message to them. They are sealed where they are kept, and not end-to-end encrypted: '));
+    about.appendChild(document.createTextNode('Between you and one other person, or in a group you have joined, everybody with a claimed username. Unless our administrators set it otherwise, each message goes two weeks after it was sent. Nobody else can read them, moderators included, unless somebody they were sent to reports a message to them. They are sealed where they are kept, and not end-to-end encrypted: '));
     var pa = el('a', null, 'what that means');
     pa.href = '/privacy.html#messages';
     about.appendChild(pa);
@@ -12481,6 +12586,7 @@
     start.appendChild(sl);
     start.appendChild(srow);
     inbox.appendChild(start);
+    this.groupMake(inbox);
     this.dmLists = el('div', 'cb-dm-lists');
     inbox.appendChild(this.dmLists);
     box.appendChild(inbox);
@@ -12623,6 +12729,8 @@
     talk.appendChild(goRow);
     this.dmBlockRow = el('div', 'cb-dm-block');
     talk.appendChild(this.dmBlockRow);
+    this.groupBox = el('div', 'cb-dm-block cb-dm-group');
+    talk.appendChild(this.groupBox);
     box.appendChild(talk);
 
     var said = this.dmSaid = el('p', 'cb-said');
@@ -12694,6 +12802,7 @@
         if (me.dmFailed) { me.dmFailed = false; me.dmTold(''); }
         return;
       }
+      if (me.groupGone(r)) return;
       me.dmFailed = true;
       me.dmTold(r.body && typeof r.body.error === 'string' ? r.body.error : 'Your messages could not be fetched just now. Still trying.');
     }, function () {
@@ -12720,9 +12829,20 @@
         if (to && !to.hidden && to.isConnected) to.focus(); else if (done) me.dmSaid.focus();
         return r.body;
       }
+      if (me.groupGone(r)) return null;
       me.dmTold((r.body && typeof r.body.error === 'string') ? r.body.error : 'That did not work just now. Nothing changed.');
       return null;
     }, function () { me.dmTold('The street could not be reached just now. Nothing changed.'); return null; });
+  };
+
+  // You were taken out, or the group has gone: back to the list, saying so.
+  Radio.prototype.groupGone = function (r) {
+    if (!r.body || r.body.gone !== 'group' || !isGroup(this.dmWith)) return false;
+    this.dmShowInbox();
+    this.dmTick();
+    this.dmTold(r.body.error);
+    this.dmSaid.focus();
+    return true;
   };
 
   Radio.prototype.dmShowInbox = function () {
@@ -12750,10 +12870,13 @@
     var blocked = Array.isArray(b.blocked) ? b.blocked : [];
     var ignored = Array.isArray(b.ignored) ? b.ignored : [];
     this.setHush(b);
+    // An answer that has just come, not the last one drawn again (newsShown).
+    if (b !== this.dmInboxBody && Array.isArray(b.groups)) b.groups.forEach(function (c) { groupsKnown[c.handle] = c.group; });
     this.dmInboxBody = b;
     var fresh = (this.news && this.news.dms) || [];
+    var groups = dmGroups(b);
     if (inChat()) this.chatShown();
-    var sig = JSON.stringify([convs, blocked, ignored, fresh]);
+    var sig = JSON.stringify([convs, groups, blocked, ignored, fresh]);
     if (sig === this.dmSig) return;
     this.dmSig = sig;
     var on = this.box.getRootNode().activeElement;
@@ -12781,6 +12904,20 @@
       });
       box.appendChild(al);
     }
+    var invites = groups.filter(function (c) { return c.state === 'asking'; });
+    if (invites.length) {
+      box.appendChild(el('h3', 'cb-h3', 'Groups you are asked into'));
+      var gl = el('ul', 'cb-dm-list');
+      invites.forEach(function (c) {
+        var li = el('li', 'cb-dm-row');
+        li.appendChild(pick(c, 'a|' + c.handle, 'See who is in ' + (c.group.name || 'it')));
+        li.appendChild(el('p', 'cb-dm-peek', c.group.by + ' asks you into ' + (c.group.name ? '“' + c.group.name + '”.' : 'a group.')));
+        gl.appendChild(li);
+      });
+      box.appendChild(gl);
+    }
+    rest = rest.concat(groups.filter(function (c) { return c.state === 'open'; }))
+      .sort(function (x, y) { return (y.last ? y.last.t : y.t) - (x.last ? x.last.t : x.t); });
     box.appendChild(el('h3', 'cb-h3', 'Conversations'));
     if (!rest.length) {
       box.appendChild(el('p', 'cb-seen-now', 'None going. To write to somebody, press their name on Who’s online or their handle on the channel and choose Message, or type their username above.'));
@@ -12788,11 +12925,14 @@
       var ul = el('ul', 'cb-dm-list');
       rest.forEach(function (c) {
         var li = el('li', 'cb-dm-row');
-        var pk = pick(c, 'c|' + c.handle, c.handle, 'Your conversation with ' + c.handle);
-        pk.dataset.label = 'Your conversation with ' + c.handle;
+        var called = c.group ? 'The group ' + dmName(c.handle) : 'Your conversation with ' + c.handle;
+        var pk = pick(c, 'c|' + c.handle, c.group ? c.group.name || 'A group ' + dmName(c.handle) : c.handle, called);
+        pk.dataset.label = called;
         markNew(pk, fresh.some(function (h) { return fold(h) === fold(c.handle); }));
         li.appendChild(pk);
-        li.appendChild(el('p', 'cb-dm-peek', c.state === 'asked'
+        li.appendChild(el('p', 'cb-dm-peek', c.group
+          ? (c.group.muted ? 'Muted. ' : '') + (!c.last ? 'Nothing said since you joined.' : (c.last.mine ? 'You wrote last, ' : c.last.handle + ' wrote last, ') + clock(c.last.t) + '.')
+          : c.state === 'asked'
           ? 'Waiting for ' + c.handle + ' to answer.'
           : (c.last.mine ? 'You wrote last, ' : c.handle + ' wrote last, ') + clock(c.last.t) + '.'));
         ul.appendChild(li);
@@ -12859,7 +12999,9 @@
     this.dmStateSig = null;
     this.dmBlockState = null;
     this.dmHead.dataset.who = '';
-    this.dmHead.textContent = 'With ' + handle;
+    this.dmHead.textContent = isGroup(handle) ? (groupsKnown[handle] && groupsKnown[handle].name) || 'A group' : 'With ' + handle;
+    this.groupBox.textContent = '';
+    this.groupSig = null;
     this.dmLog.textContent = '';
     this.dmLog.setAttribute('aria-live', 'off');
     this.dmFirst = true;
@@ -12918,8 +13060,16 @@
   Radio.prototype.dmDrawTalk = function (b) {
     var me = this;
     if (typeof b.handle === 'string' && b.handle) this.dmWith = b.handle;
-    var who = this.dmWith;
-    if (this.dmHead.dataset.who !== who) {
+    var who = this.dmWith, g = b.group || null;
+    if (g) {
+      groupsKnown[who] = g;
+      if (this.dmHead.dataset.who !== who + '|' + g.name) {
+        this.dmHead.dataset.who = who + '|' + g.name;
+        this.dmHead.textContent = g.name || 'A group';
+        this.dmLab.textContent = 'Your message to ' + (g.name || 'the group');
+        if (inChat()) this.chatShown();
+      }
+    } else if (this.dmHead.dataset.who !== who) {
       this.dmHead.dataset.who = who;
       this.dmHead.textContent = '';
       this.dmHead.appendChild(document.createTextNode('With '));
@@ -12930,7 +13080,7 @@
       this.dmHead.appendChild(hb);
       this.dmLab.textContent = 'Your message to ' + who;
     }
-    var sig = b.state + '|' + b.can + '|' + (b.chat || '') + '|' + (b.avail || '') + '|' + (b.note || '');
+    var sig = b.state + '|' + b.can + '|' + (b.chat || '') + '|' + (b.avail || '') + '|' + (b.note || '') + '|' + (g ? JSON.stringify([g.people, g.asked, g.by]) : '');
     if (this.dmStateSig !== sig) { this.dmStateSig = sig; this.dmDrawState(b); }
     this.dmForm.hidden = b.can !== 'yes';
     // A picture only once the conversation is accepted: a request is words only.
@@ -12949,13 +13099,16 @@
     this.dmGoDraw(b, pics);
     var msgs = Array.isArray(b.messages) ? b.messages : [];
     this.dmDrawLog(msgs);
-    this.dmReadTick(msgs);
-    this.dmBlockShown(msgs.length > 0 && b.can !== 'blocked');
+    // An invitation stays marked until it is answered.
+    if (b.can !== 'asked') this.dmReadTick(msgs);
+    this.dmBlockShown(!g && msgs.length > 0 && b.can !== 'blocked');
+    this.groupDraw(b);
   };
 
   /* Where it stands, in words, with Accept and Reject on a request. */
   Radio.prototype.dmDrawState = function (b) {
     var me = this, box = this.dmState, who = this.dmWith;
+    if (b.group) { this.groupState(b); return; }
     box.textContent = '';
     if (b.can === 'blocked') {
       box.appendChild(el('p', null, 'You have blocked ' + who + '. Unblock them under All messages, and you can write to each other again.'));
@@ -13114,7 +13267,7 @@
     words.cbRaw = m.text || '';
     md(words, m.text || '');
     // An @name is drawn as a name, as on the channel: here only the two of you.
-    this.markAt(words, this.dmWith ? [this.dmWith] : []);
+    this.markAt(words, isGroup(this.dmWith) ? ((groupsKnown[this.dmWith] || {}).people || []).map(function (p) { return p.handle; }) : this.dmWith ? [this.dmWith] : []);
     li.dmText = m.text;
     li.dmEdited = m.edited || 0;
     this.markEdited(li, m);
@@ -13156,7 +13309,7 @@
       tb.setAttribute('aria-label', 'Take back your message ' + sentAt(m.t));
       tb.addEventListener('click', function () {
         shutMore(li);
-        me.dmSure(li, 'This deletes your message for both of you. It cannot be undone.', 'Yes, take it back', function () {
+        me.dmSure(li, 'This deletes your message for ' + (isGroup(me.dmWith) ? 'everybody in the group' : 'both of you') + '. It cannot be undone.', 'Yes, take it back', function () {
           return me.dmCall({ with: me.dmWith, take: m.id }, 'Taken back.');
         });
       });
@@ -13295,7 +13448,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       y.disabled = true;
-      me.dmCall({ with: me.dmWith, report: m.id, note: ta.value }, 'Reported. The moderators have it. If you do not want to hear from ' + m.handle + ', Block them below.')
+      me.dmCall({ with: me.dmWith, report: m.id, note: ta.value }, 'Reported. The moderators have it. If you do not want to hear from ' + m.handle + (isGroup(me.dmWith) ? ', Ignore or Block is on their profile.' : ', Block them below.'))
         .then(function (b) { if (b) shut(false); else y.disabled = false; });
     });
   };
@@ -13323,7 +13476,7 @@
       g.hidden = d !== 0 && d !== t && !!r && r.days !== 0 && d >= r.days;
     });
     var off = !r ? 'when direct messages do' : r.days === 0 ? 'only when they are taken back' : (FOR[r.days] || r.days + ' days') + ' after they are sent';
-    var about = 'Either of you can change it, and it reaches only messages sent after the change. Off, messages here go ' + off +
+    var about = (b.group ? 'Anybody in the group' : 'Either of you') + ' can change it, and it reaches only messages sent after the change. Off, messages here go ' + off +
       '. It does not stop a screenshot or a copy, and a message reported to the moderators stays on their desk for 30 days.';
     if (this.dmGoAbout.textContent !== about) this.dmGoAbout.textContent = about;
   };
@@ -13363,6 +13516,263 @@
       y.disabled = true;
       me.dmCall({ with: who, block: true }, who + ' is blocked.').then(function (r) { if (!r) y.disabled = false; });
     });
+  };
+
+  /* ── Groups ── */
+
+  // The chat page's list asked for again now, because which groups you are in has changed.
+  Radio.prototype.groupListed = function () {
+    if (!inChat()) return;
+    this.chatDmAt = 0;
+    this.chatDmTick();
+  };
+
+  // Start a group, folded under Write to a username.
+  Radio.prototype.groupMake = function (inbox) {
+    var me = this, d = dmFold('cb-dm-go cb-dm-new', 'Start a group'), f = el('form', 'cb-dm-start');
+    f.appendChild(el('p', 'cb-seen-now', 'Up to ten people, you included. Each person you ask is shown who is in it and joins only if they say yes. They read what is said after they join, and nothing from before.'));
+    var pick = groupPick('cb-dm-group-who', 'Who to ask');
+    f.appendChild(pick.box);
+    var lab = el('label', 'cb-lab', 'A name for it, if you like');
+    lab.htmlFor = 'cb-dm-group-name';
+    var name = el('input', 'cb-say');
+    name.id = 'cb-dm-group-name';
+    name.type = 'text';
+    name.maxLength = 60;
+    name.autocomplete = 'off';
+    f.appendChild(lab);
+    f.appendChild(name);
+    var go = el('button', 'cb-btn', 'Start the group');
+    go.type = 'submit';
+    f.appendChild(go);
+    d.into.appendChild(f);
+    d.box.addEventListener('toggle', function () { if (d.box.open) pick.offer(me.groupOffer()); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var people = pick.chosen();
+      if (!people.length) { me.dmTold('Choose who to ask first.'); return; }
+      go.disabled = true;
+      me.dmCall({ make: { name: name.value, people: people } }).then(function (b) {
+        go.disabled = false;
+        if (!b) { me.dmSaid.focus(); return; }
+        pick.clear();
+        name.value = '';
+        d.box.open = false;
+        me.dmOpen(b.handle);
+        me.dmTold('Your group is made. Asked: ' + listed(people) + '. It is just you until somebody joins.');
+        me.groupListed();
+      });
+    });
+    inbox.appendChild(d.box);
+  };
+
+  /* Who is in it, above the messages always, so nobody writes to somebody
+     they had not noticed; and on an invitation, Join and No thanks. Every
+     name opens its profile. */
+  Radio.prototype.groupState = function (b) {
+    var me = this, box = this.dmState, who = this.dmWith, g = b.group;
+    var on = this.box.getRootNode().activeElement, keep = on && box.contains(on) ? on.dataset.who : null;
+    box.textContent = '';
+    function names(p, list) {
+      list.forEach(function (x, i) {
+        if (i) p.appendChild(document.createTextNode(', '));
+        if (x.mine) p.appendChild(document.createTextNode('you'));
+        else {
+          var h = el('button', 'cb-handle', x.handle);
+          h.type = 'button';
+          h.dataset.who = x.handle;
+          h.setAttribute('aria-haspopup', 'dialog');
+          h.addEventListener('click', function () { me.peek(x.handle, h); });
+          p.appendChild(h);
+        }
+        if (x.runs) p.appendChild(document.createTextNode(x.mine ? ' (you run it)' : ' (runs it)'));
+      });
+      p.appendChild(document.createTextNode('.'));
+    }
+    if (b.can === 'asked') box.appendChild(el('p', null, g.by + ' asks you into ' + (g.name ? '“' + g.name + '”' : 'a group') + '. If you join, everybody in it can read what you write there, and you read what is said from then on. Nothing said before is shown to you.'));
+    var p = el('p', 'cb-dm-in', 'In it: ');
+    // Said when it changes, because it is who reads what you write next.
+    p.setAttribute('role', 'status');
+    names(p, g.people);
+    box.appendChild(p);
+    if (g.asked.length) {
+      var q = el('p', 'cb-seen-now cb-dm-in', 'Asked, and not answered yet: ');
+      names(q, g.asked.map(function (x) { return { handle: x.handle, mine: fold(x.handle) === fold(me.state.handle) }; }));
+      box.appendChild(q);
+    }
+    if (b.can === 'asked') {
+      var row = el('div', 'cb-acct__row');
+      var yes = el('button', 'cb-btn', 'Join');
+      yes.type = 'button';
+      var no = el('button', 'cb-btn', 'No thanks');
+      no.type = 'button';
+      row.appendChild(yes);
+      row.appendChild(no);
+      box.appendChild(row);
+      yes.addEventListener('click', function () {
+        yes.disabled = true;
+        me.dmCall({ with: who, join: true }, 'You are in. Everybody listed above can read what you write here.', function () { return me.dmSay; })
+          .then(function (r) { if (!r) yes.disabled = false; else me.groupListed(); });
+      });
+      no.addEventListener('click', function () {
+        no.disabled = true;
+        me.dmCall({ with: who, refuse: true }, 'The invitation is deleted.').then(function (r) { if (!r) no.disabled = false; });
+      });
+    }
+    if (keep) { var again = box.querySelector('[data-who="' + CSS.escape(keep) + '"]'); if (again) again.focus(); }
+  };
+
+  /* The group's own controls, under Disappearing messages. The two boxes to
+     type in are made once for each group opened, so nothing half-typed goes
+     when somebody joins; the list of people is drawn again when it changes. */
+  Radio.prototype.groupDraw = function (b) {
+    var me = this, box = this.groupBox, g = b.group, who = this.dmWith;
+    if (!g || b.can !== 'yes') { box.textContent = ''; this.groupSig = null; return; }
+    if (!box.firstChild) this.groupTools(box, who);
+    var sig = JSON.stringify(g);
+    if (this.groupSig === sig) return;
+    this.groupSig = sig;
+    this.groupMuteBtn.textContent = 'Mute this group: ' + (g.muted ? 'on' : 'off');
+    this.groupMuteBtn.setAttribute('aria-pressed', String(!!g.muted));
+    if (this.groupNameBox !== this.box.getRootNode().activeElement) this.groupNameBox.value = g.name;
+    var ul = this.groupList, on = this.box.getRootNode().activeElement, keep = on && ul.contains(on) ? on.dataset.who : null;
+    ul.textContent = '';
+    function act(li, words, aria, ask, body, done) {
+      var a = el('button', 'cb-btn', words);
+      a.type = 'button';
+      a.dataset.who = words + '|' + aria;
+      a.setAttribute('aria-label', aria);
+      li.appendChild(a);
+      a.addEventListener('click', function () {
+        me.groupSure(li, ask, 'Yes', a, function () { return me.dmCall(body, done, function () { return me.groupMuteBtn; }); });
+      });
+    }
+    g.people.forEach(function (x) {
+      if (x.mine || !g.runs) return;
+      var li = el('li', 'cb-dm-row');
+      li.appendChild(el('span', 'cb-handle', x.handle));
+      act(li, 'Take out', 'Take ' + x.handle + ' out of the group', 'This takes ' + x.handle + ' out. They can read nothing here any more, and what they wrote stays until its time is up. No message says so.', { with: who, remove: x.handle }, x.handle + ' is out of the group.');
+      act(li, 'Let them run it', 'Let ' + x.handle + ' run the group', x.handle + ' will be able to take people out, and you will not.', { with: who, pass: x.handle }, x.handle + ' runs the group now.');
+      ul.appendChild(li);
+    });
+    g.asked.forEach(function (x) {
+      if (!x.can) return;
+      var li = el('li', 'cb-dm-row');
+      li.appendChild(el('span', null, x.handle + ', asked by ' + x.by));
+      act(li, 'Take the invitation back', 'Take back ' + x.handle + '’s invitation', 'This deletes ' + x.handle + '’s invitation.', { with: who, remove: x.handle }, 'The invitation is taken back.');
+      ul.appendChild(li);
+    });
+    ul.hidden = !ul.firstChild;
+    if (keep) { var again = ul.querySelector('[data-who="' + CSS.escape(keep) + '"]'); (again || this.groupMuteBtn).focus(); }
+  };
+
+  Radio.prototype.groupTools = function (box, who) {
+    var me = this;
+    var add = dmFold('cb-dm-go', 'Ask somebody into the group'), af = el('form', 'cb-dm-start');
+    var pick = groupPick('cb-dm-group-add', 'Who to ask');
+    af.appendChild(el('p', 'cb-seen-now', 'Everybody in the group can do this. Whoever you ask is shown the names of everybody in it.'));
+    af.appendChild(pick.box);
+    var ago = el('button', 'cb-btn', 'Ask them');
+    ago.type = 'submit';
+    af.appendChild(ago);
+    add.into.appendChild(af);
+    add.box.addEventListener('toggle', function () {
+      if (!add.box.open) return;
+      var g = groupsKnown[who], names = g ? g.people.concat(g.asked).map(function (x) { return fold(x.handle); }) : [];
+      pick.clear();
+      pick.offer(me.groupOffer().filter(function (h) { return names.indexOf(fold(h)) < 0; }));
+    });
+    af.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var people = pick.chosen();
+      if (!people.length) { me.dmTold('Choose who to ask first.'); return; }
+      ago.disabled = true;
+      me.dmCall({ with: who, add: people }, 'Asked ' + listed(people) + '.').then(function (b) {
+        ago.disabled = false;
+        if (b) { pick.clear(); add.box.open = false; }
+      });
+    });
+    box.appendChild(add.box);
+
+    var set = dmFold('cb-dm-go', 'This group: name, mute, people and leaving');
+    var nf = el('form', 'cb-dm-start'), lab = el('label', 'cb-lab', 'The group’s name');
+    lab.htmlFor = 'cb-dm-group-rename';
+    var name = this.groupNameBox = el('input', 'cb-say cb-dm-to');
+    name.id = 'cb-dm-group-rename';
+    name.type = 'text';
+    name.maxLength = 60;
+    name.autocomplete = 'off';
+    var save = el('button', 'cb-btn', 'Save');
+    save.type = 'submit';
+    save.setAttribute('aria-label', 'Save the group’s name');
+    var nrow = el('div', 'cb-acct__row');
+    nrow.appendChild(name);
+    nrow.appendChild(save);
+    nf.appendChild(lab);
+    nf.appendChild(nrow);
+    nf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      me.dmCall({ with: who, name: name.value }, 'Saved, for everybody in it.');
+    });
+    set.into.appendChild(nf);
+    var mute = this.groupMuteBtn = el('button', 'cb-btn', 'Mute this group: off');
+    mute.type = 'button';
+    mute.addEventListener('click', function () {
+      me.groupMute(who, mute.getAttribute('aria-pressed') !== 'true', function (t) { me.dmTold(t); });
+    });
+    set.into.appendChild(mute);
+    this.groupList = el('ul', 'cb-dm-list');
+    set.into.appendChild(this.groupList);
+    var lv = el('div'), leave = el('button', 'cb-btn', 'Leave the group');
+    leave.type = 'button';
+    lv.appendChild(leave);
+    set.into.appendChild(lv);
+    leave.addEventListener('click', function () {
+      me.groupSure(lv, 'No message says you left, but your name goes from the names above. What you wrote stays for the others until its time is up, and you cannot take it back once you have left, unless you delete it as you go.', 'Leave', leave,
+        function () { return me.dmCall({ with: who, leave: true }, 'You have left the group.'); },
+        ['Leave and delete what I wrote', function () { return me.dmCall({ with: who, leave: true, words: true }, 'You have left the group, and what you wrote there is deleted.'); }]);
+    });
+    box.appendChild(set.box);
+  };
+
+  // Ask once more, with the keyboard on Not now.
+  Radio.prototype.groupSure = function (into, text, yes, from, act, also) {
+    if (into.querySelector('.cb-forget-sure')) return;
+    var sure = el('div', 'cb-forget-sure');
+    sure.appendChild(el('p', null, text));
+    var all = [];
+    function btn(words, go) {
+      var x = el('button', 'cb-btn', words);
+      x.type = 'button';
+      all.push(x);
+      sure.appendChild(x);
+      x.addEventListener('click', function () {
+        if (!go) { shut(); return; }
+        all.forEach(function (y) { y.disabled = true; });
+        go().then(function (r) { if (r) sure.remove(); else all.forEach(function (y) { y.disabled = false; }); });
+      });
+      return x;
+    }
+    function shut() { sure.remove(); if (from.isConnected) from.focus(); }
+    btn(yes, act);
+    if (also) btn(also[0], also[1]);
+    var n = btn('Not now', null);
+    sure.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+    into.appendChild(sure);
+    n.focus();
+  };
+
+  // From the group itself, or its menu on the chat page.
+  Radio.prototype.groupMute = function (who, on, said) {
+    var me = this, open = this.dmWith && fold(this.dmWith) === fold(who);
+    return call('/cb/dm', { body: { with: who, mute: on } }, this.state.pass).then(function (r) {
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200) { said((r.body && r.body.error) || 'That did not work just now. Nothing changed.'); return; }
+      groupsKnown[who] = r.body.group;
+      if (open && me.dmWith) me.dmDrawTalk(r.body);
+      said(on ? 'Muted: nothing in this group notifies or rings you, on any device. It is still marked when something is new.' : 'Not muted any more.');
+      me.groupListed();
+    }, function () { said('The street could not be reached just now. Nothing changed.'); });
   };
 
   // A picture chosen, and redrawn at once, the channel's way.
@@ -13471,6 +13881,7 @@
         return;
       }
       if (r.status === 409 && r.body && r.body.gone === 're' && me.dmReplying === re) me.dmReplyStop();
+      if (me.groupGone(r)) return;
       me.dmTold((r.body && typeof r.body.error === 'string') ? r.body.error : 'That did not send just now. Your words are still in the box.');
     }, function () { me.dmTold('The street could not be reached just now. It did not send; your words are still in the box.'); })
       .then(function () { me.dmSending = false; });
@@ -17043,7 +17454,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0a12096108';
+    sheet.href = '/cb.css?v=4d7397ec2c';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -17547,7 +17958,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0a12096108';
+    sheet.href = '/cb.css?v=4d7397ec2c';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -17630,7 +18041,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0a12096108';
+    sheet.href = '/cb.css?v=4d7397ec2c';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

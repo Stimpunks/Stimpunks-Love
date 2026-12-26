@@ -4493,7 +4493,37 @@ export async function sweepCalls(s = store(), now = Date.now()) {
    (dm-with/), holding when it was written and nothing else, written before
    the conversation, so a listing finds somebody's
    conversations without anybody keeping a list of them. Forget me and deleting
-   the username delete all of it. */
+   the username delete all of it.
+
+   GROUPS (Ryan's ask, 2026-12-26, after Discord's group chats): the same
+   conversation between up to GROUP_MAX people. privacy.html#groups was
+   written first. One sealed blob each, dm-group/<id>, reached by an ADDRESS,
+   `group:` and the id, wherever a username goes (pairOf), and too long ever to
+   be one (HANDLE_MAX), so every function here that takes a username takes a
+   group as well and there is one way a message is sent, edited, taken back,
+   reacted to and reported. The rules a group adds:
+     · AN INVITATION WAITS (addToGroup): nobody is in a group until they join
+       it, and until then they are shown who is in it and nothing said. Only
+       somebody who takes messages from new people, or whose conversation with
+       the asker is accepted, can be asked; everybody else is 'closed', the
+       same word as ever, a block included.
+     · YOU READ WHAT IS SAID AFTER YOU JOIN (saidTo). The people who wrote
+       before did not write to you. Every answer, picture, reaction, reply and
+       report asks saidTo() and never the group's whole list.
+     · BEING IN IT IS CHECKED INSIDE EVERY WRITE (changeConv), so somebody
+       taken out between a read and a write writes nothing.
+     · ANYBODY IN IT asks people, names it and sets its timer; ONE PERSON RUNS
+       IT, takes people out and passes it on, and it passes itself on, to
+       whoever has been in it longest, when they go.
+     · A BLOCK MOVES NOBODY. Two people who have blocked each other can be in
+       one group; the radio folds the words, as on a channel.
+     · A GROUP NEED NOT HAVE A MESSAGE IN IT, so it is kept until nothing is
+       left in it and nothing has happened there for LIFE (groupDoc), and then
+       it and who was in it go.
+   The friendly edits are putting people straight in "as Discord does", showing
+   somebody new what was said before "so they can catch up", a line in the
+   group saying who left or who took somebody out, a number of people beside
+   its name, and invite links, which let in whoever has the link. */
 export const DM_TIMERS = [1, 7];               // days a conversation's disappearing messages can be set to
 export const DM_KEEP = KEEP;                   // messages in one conversation at once, unless the desk says otherwise
 export const DM_WITH = 40;                     // conversations one person can be in at once
@@ -4512,8 +4542,19 @@ const DM_SET = 'dm-set/';
 const DM_IMG = 'dm-img/';                     // a conversation's pictures, never the channel's img/
 const REPORT_IMG = 'dm-report-img/';          // a reported picture's copy, by its report's id
 const REPORTS = 'dm-reports';
+const GROUP = 'dm-group/';
+const GROUP_MARK = 'dm-in/';                   // dm-in/<person>/<group>, a group's dm-with/
+export const GROUP_MAX = 10;                   // people in one group, anybody asked and not yet answered included
+export const GROUPS_IN = 40;                   // groups one person can be in or asked into at once
+export const GROUP_NAME_MAX = 60;
+const GROUP_ADDRESS = /^group:([A-Za-z0-9_-]{32})$/;
 const pairBlob = (a, b) => DM + [a, b].sort().join('.');
 const markBlob = (me, them) => `${DM_MARK}${me}/${them}`;
+const groupMark = (me, id) => `${GROUP_MARK}${me}/${id}`;
+/* The id in a group's address, or null: a username never looks like one. */
+export function groupId(to) { const m = typeof to === 'string' && GROUP_ADDRESS.exec(to); return m ? m[1] : null; }
+/* Who a request is for: a username tidied, or a group's address; or null. */
+export function dmAddress(to) { return groupId(to) ? to : cleanHandle(to); }
 
 /* SEALED AT REST (Ryan's call, 2026-10-25): every conversation, every picture
    sent in one, each person's switch and blocks, and the reports copied from
@@ -4562,6 +4603,28 @@ function convDoc(d, now = Date.now(), rule = ruleFrom({}, RULE_DM)) {
   if (d.open === true && DM_TIMERS.includes(d.timer)) out.timer = d.timer;
   return out;
 }
+/* A group as it stands now: convDoc's rule for its messages, and gone once
+   nobody is in it, or nothing is left in it and nothing has happened there for
+   LIFE. members is everybody in it (`at`, when they joined) and everybody
+   asked (`at` 0, and `by`, who asked them), by dmKey. */
+function groupDoc(d, now = Date.now(), rule = ruleFrom({}, RULE_DM)) {
+  d = plain(d);
+  const messages = stored(d).filter((m) => onAir(m, now, rule.life)).slice(-rule.keep);
+  const members = {};
+  for (const [k, m] of Object.entries(plain(d.members))) if (m && typeof m.handle === 'string' && typeof m.at === 'number') members[k] = m;
+  const t = typeof d.t === 'number' ? d.t : 0;
+  if (!Object.values(members).some((m) => m.at) || (!messages.length && now - t >= LIFE)) return noGroup();
+  const out = { group: true, open: true, name: typeof d.name === 'string' ? d.name : '', runs: d.runs, members, t, call: String(d.call || ''), messages };
+  if (DM_TIMERS.includes(d.timer)) out.timer = d.timer;
+  return out;
+}
+const noGroup = () => ({ group: true, open: false, name: '', runs: null, members: {}, t: 0, call: '', messages: [] });
+/* Whether somebody has joined this group, and what they may read of it: only
+   what was said since. In a conversation between two people, all of it. */
+const inGroup = (c, me) => !!(c.members[me] && c.members[me].at);
+const saidTo = (c, me) => (!c.group ? c.messages : inGroup(c, me) ? c.messages.filter((m) => m.t >= c.members[me].at) : []);
+const docFor = (key) => (key.startsWith(GROUP) ? groupDoc : convDoc);
+async function readConv(key, s, now) { return docFor(key)(await getDm(key, s), now, await ruleOf(RULE_DM, s)); }
 /* The rule a new message in this conversation is stamped under: its timer's
    days, when that is shorter than the desk's time for direct messages. */
 function timedRule(rule, timer) {
@@ -4631,11 +4694,12 @@ async function hushedFor(who, from, s, cache) {
 async function updateConv(key, change, s, now) {
   let before = null, after = null;
   const rule = await ruleOf(RULE_DM, s);
-  const out = await updateDm(key, (d) => convDoc(d, now, rule), (was) => {
+  const out = await updateDm(key, (d) => docFor(key)(d, now, rule), (was) => {
     const next = change(was);
     if (!next || next.error) return next;
     before = was;
-    after = { people: next.people, from: next.from, open: next.open === true, messages: stampNew(was.messages, next.messages, timedRule(rule, next.timer)).slice(-rule.keep) };
+    const whose = next.group ? { group: true, name: next.name, runs: next.runs, members: next.members, t: next.t, call: next.call } : { people: next.people, from: next.from };
+    after = { ...whose, open: next.open === true, messages: stampNew(was.messages, next.messages, timedRule(rule, next.timer)).slice(-rule.keep) };
     if (after.open && DM_TIMERS.includes(next.timer)) after.timer = next.timer;
     return after;
   }, s, true);
@@ -4646,10 +4710,27 @@ async function dropDmImages(ids, s) {
   for (const id of ids) if (imageId(id)) await s.delete(DM_IMG + id);
 }
 const emptied = () => ({ people: {}, from: null, open: false, messages: [] });
+/* A conversation with some of its messages taken out of it: one between two
+   people with nothing left is no conversation, and a group stands. */
+const leaving = (c, left) => (left.length || c.group ? { ...c, messages: left } : emptied());
+/* A write by somebody in the conversation pairOf found: for a group, only
+   while they are still in it when the write lands. */
+function changeConv(p, change, s, now) {
+  return updateConv(p.key, (c) => (p.group && !inGroup(c, p.me) ? { error: 'which' } : change(c)), s, now);
+}
 
-/* The two people a request is about, or why not. */
-async function pairOf(who, handle, s) {
+/* The two people a request is about, or the group, or why not. A group is
+   'which' to anybody not in it, whether or not there is one; `asked` lets in
+   somebody asked who has not answered, for the few things they may do. */
+async function pairOf(who, handle, s, now = Date.now(), asked = false) {
   if (!forumReader(who)) return { error: 'claim' };
+  const g = groupId(handle);
+  if (g) {
+    const me = dmKey(who.handle, who.since), key = GROUP + g;
+    const c = await readConv(key, s, now);
+    if (!(asked ? c.members[me] : inGroup(c, me))) return { error: 'which' };
+    return { group: g, me, them: g, handle, key };
+  }
   const h = cleanHandle(handle);
   if (!h) return { error: 'which' };
   if (foldHandle(h) === foldHandle(who.handle)) return { error: 'self' };
@@ -4729,12 +4810,16 @@ export async function sendDm(who, handle, said, s = store(), now = Date.now()) {
   if (img && stick) return { error: 'one' };
   if (!words && !img && !stick) return { error: 'empty' };
   let gif = null;
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: p.error };
-  const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
-  if (blocks(mine, p.handle)) return { error: 'blocked' };
-  if (blocks(theirs, who.handle)) return { error: 'closed' };
-  const was = convDoc(await getDm(p.key, s), now, await ruleOf(RULE_DM, s));
+  let theirs = null;
+  if (!p.group) {
+    const mine = await readDmSet(p.me, s);
+    theirs = await readDmSet(p.them, s);
+    if (blocks(mine, p.handle)) return { error: 'blocked' };
+    if (blocks(theirs, who.handle)) return { error: 'closed' };
+  }
+  const was = await readConv(p.key, s, now);
   // A sticker is not for a request either.
   if (stick && !was.open) return { error: 'accepted' };
   if (img) {
@@ -4746,15 +4831,17 @@ export async function sendDm(who, handle, said, s = store(), now = Date.now()) {
       if (!gif) return { error: 'picture' };
     }
   }
-  if (!was.messages.length) {
+  if (!p.group && !was.messages.length) {
     if (!theirs.open) return { error: 'closed' };
     const marks = ((await s.list({ prefix: DM_MARK + p.me + '/' })).blobs || []).map((b) => b.key);
     if (!marks.includes(markBlob(p.me, p.them)) && marks.length >= DM_WITH) return { error: 'many' };
   }
   // Both markers before the conversation, so no conversation is ever missing
   // from either person's list; a marker with nothing behind it is swept.
-  await s.setJSON(markBlob(p.me, p.them), { t: now }, { onlyIfNew: true });
-  await s.setJSON(markBlob(p.them, p.me), { t: now }, { onlyIfNew: true });
+  if (!p.group) {
+    await s.setJSON(markBlob(p.me, p.them), { t: now }, { onlyIfNew: true });
+    await s.setJSON(markBlob(p.them, p.me), { t: now }, { onlyIfNew: true });
+  }
   const m = { id: 'd' + randomBytes(8).toString('base64url').slice(0, 10), handle: who.handle, by: p.me, text: words, t: now };
   if (who.role === 'base') m.base = true;
   if (re) m.re = re;
@@ -4762,13 +4849,14 @@ export async function sendDm(who, handle, said, s = store(), now = Date.now()) {
   if (gif) m.gif = gif;
   if (stick) Object.assign(m, stick);
   let asked = false, accepted = false;
-  const next = await updateConv(p.key, (c) => {
+  const next = await changeConv(p, (c) => {
     asked = false; accepted = false;
     // A reply answers a message in this conversation, there now.
-    if (re && !c.messages.some((x) => x.id === re)) return { error: 'reply' };
+    if (re && !saidTo(c, p.me).some((x) => x.id === re)) return { error: 'reply' };
     // A request is words only, however the conversation got here.
     if (img && !c.open) return { error: 'accepted' };
     if (stick && !c.open) return { error: 'accepted' };
+    if (p.group) return { ...c, t: now, messages: [...c.messages, m] };
     if (!c.messages.length) {
       if (!theirs.open) return { error: 'closed' };
       asked = true;
@@ -4782,7 +4870,16 @@ export async function sendDm(who, handle, said, s = store(), now = Date.now()) {
     return { ...c, messages: [...c.messages, m] };
   }, s, now);
   if (next.error) return next;
+  if (p.group) return { sent: m, handle: p.handle, asked, accepted, tell: groupTell(next, p) };
   return { sent: m, handle: p.handle, asked, accepted };
+}
+
+/* Whether a block stands between the two people, in sendDm's words, or null.
+   Never in a group: a block moves nobody there. */
+async function shutBetween(who, p, s) {
+  if (p.group) return null;
+  const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
+  return blocks(mine, p.handle) ? 'blocked' : blocks(theirs, who.handle) ? 'closed' : null;
 }
 
 /* A picture for the conversation with `handle`, already redrawn by the radio,
@@ -4790,12 +4887,11 @@ export async function sendDm(who, handle, said, s = store(), now = Date.now()) {
    sendDm's for who, and 'accepted' until the conversation is. One nobody sends
    is swept after IMG_UNSENT. */
 export async function putDmImage(who, handle, bytes, s = store(), now = Date.now()) {
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: p.error };
-  const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
-  if (blocks(mine, p.handle)) return { error: 'blocked' };
-  if (blocks(theirs, who.handle)) return { error: 'closed' };
-  if (!convDoc(await getDm(p.key, s), now, await ruleOf(RULE_DM, s)).open) return { error: 'accepted' };
+  const shut = await shutBetween(who, p, s);
+  if (shut) return { error: shut };
+  if (!(await readConv(p.key, s, now)).open) return { error: 'accepted' };
   const k = pictureCheck(bytes);
   if (k.error) return { error: 'bad', why: k.error };
   const id = randomUUID();
@@ -4809,7 +4905,14 @@ export async function getDmImage(who, id, s = store(), now = Date.now()) {
   if (!forumReader(who) || !imageId(id)) return null;
   const got = await s.getWithMetadata(DM_IMG + id, { type: 'arrayBuffer' });
   const meta = got && got.metadata;
-  if (!meta || typeof meta.pair !== 'string' || !meta.pair.startsWith(DM)) return null;
+  if (!meta || typeof meta.pair !== 'string') return null;
+  if (meta.pair.startsWith(GROUP)) {
+    // A group's, for somebody in it who was there when its message was sent.
+    const g = await readConv(meta.pair, s, now);
+    if (!saidTo(g, dmKey(who.handle, who.since)).some((m) => heldFiles(m).includes(id))) return null;
+    return { data: openDmBytes(DM_IMG + id, got.data), type: meta.type };
+  }
+  if (!meta.pair.startsWith(DM)) return null;
   if (!meta.pair.slice(DM.length).split('.').includes(dmKey(who.handle, who.since))) return null;
   const c = convDoc(await getDm(meta.pair, s), now, await ruleOf(RULE_DM, s));
   if (!c.messages.some((m) => heldFiles(m).includes(id))) return null;
@@ -4824,12 +4927,11 @@ export async function getDmImage(who, id, s = store(), now = Date.now()) {
    sendDm's words for who, 'accepted' until the conversation is, or a sentence
    about Gifbox. Never in a request: a first message is words only. */
 export async function takeDmGif(who, handle, id, s = store(), now = Date.now(), fetchFn = fetch) {
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: p.error };
-  const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
-  if (blocks(mine, p.handle)) return { error: 'blocked' };
-  if (blocks(theirs, who.handle)) return { error: 'closed' };
-  if (!convDoc(await getDm(p.key, s), now, await ruleOf(RULE_DM, s)).open) return { error: 'accepted' };
+  const shut = await shutBetween(who, p, s);
+  if (shut) return { error: shut };
+  if (!(await readConv(p.key, s, now)).open) return { error: 'accepted' };
   const g = await fetchGif(id, fetchFn);
   if (g.error) return { error: 'gifbox', why: g.error };
   const img = randomUUID(), vid = randomUUID();
@@ -4854,7 +4956,15 @@ async function dmGifFor(p, img, meta, said, s) {
    have not answered), 'asking' (they asked you) or 'open'; can is 'yes',
    'closed', 'blocked' or 'waiting'. */
 export async function readDmWith(who, handle, s = store(), now = Date.now()) {
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now, true);
+  if (p.group) {
+    const rule = await ruleOf(RULE_DM, s);
+    const c = groupDoc(await getDm(p.key, s), now, rule);
+    if (!c.members[p.me]) return { error: 'which' };
+    const joined = inGroup(c, p.me);
+    return { handle, group: shapeGroup(c, p), state: joined ? 'open' : 'asking', can: joined ? 'yes' : 'asked', timer: joined ? c.timer || 0 : 0,
+      rule: shapeRule(rule), messages: saidTo(c, p.me).map((m) => shapeDm(m, p.me)) };
+  }
   if (p.error === 'closed') return { handle: p.handle, state: 'new', can: 'closed', messages: [] };
   if (p.error) return p;
   const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
@@ -4888,20 +4998,28 @@ export async function listDms(who, s = store(), now = Date.now()) {
     out.push(row);
   }
   out.sort((a, b) => b.last.t - a.last.t || a.handle.localeCompare(b.handle));
-  return { open: set.open, ...hushOf(set), conversations: out };
+  const groups = [];
+  for (const [p, c] of await groupsOf(me, s, now)) {
+    const row = { handle: p.handle, group: shapeGroup(c, p), state: inGroup(c, me) ? 'open' : 'asking', t: c.t };
+    const said = saidTo(c, me), last = said[said.length - 1];
+    if (last) row.last = { handle: last.handle, t: last.t, mine: last.by === me };
+    groups.push(row);
+  }
+  groups.sort((a, b) => b.t - a.t || a.handle.localeCompare(b.handle));
+  return { open: set.open, ...hushOf(set), conversations: out, groups };
 }
 
 /* Accept a request: what they asked is the start of a conversation. */
 export async function acceptDm(who, handle, s = store(), now = Date.now()) {
   const p = await pairOf(who, handle, s);
-  if (p.error) return { error: 'which' };
+  if (p.error || p.group) return { error: 'which' };
   return updateConv(p.key, (c) => (c.messages.length && !c.open && c.from === p.them ? { ...c, open: true } : { error: 'which' }), s, now);
 }
 
 /* Reject a request: emptied, and nobody is told. */
 export async function rejectDm(who, handle, s = store(), now = Date.now()) {
   const p = await pairOf(who, handle, s);
-  if (p.error) return { error: 'which' };
+  if (p.error || p.group) return { error: 'which' };
   return updateConv(p.key, (c) => (c.messages.length && !c.open && c.from === p.them ? emptied() : { error: 'which' }), s, now);
 }
 
@@ -4909,13 +5027,12 @@ export async function rejectDm(who, handle, s = store(), now = Date.now()) {
    conversation. Nobody else's: a moderator cannot reach in here. */
 export async function takeDm(who, handle, id, s = store(), now = Date.now()) {
   if (typeof id !== 'string' || !DM_ID.test(id)) return { error: 'which' };
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
-  return updateConv(p.key, (c) => {
+  return changeConv(p, (c) => {
     const m = c.messages.find((x) => x.id === id);
     if (!m || m.by !== p.me) return { error: 'which' };
-    const left = c.messages.filter((x) => x.id !== id);
-    return left.length ? { ...c, messages: left } : emptied();
+    return leaving(c, c.messages.filter((x) => x.id !== id));
   }, s, now);
 }
 
@@ -4924,12 +5041,11 @@ export async function takeDm(who, handle, id, s = store(), now = Date.now()) {
    left as they are. Nothing of yours left and nothing of theirs leaves no
    conversation. */
 export async function takeMineDm(who, handle, s = store(), now = Date.now()) {
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
-  return updateConv(p.key, (c) => {
+  return changeConv(p, (c) => {
     if (!c.messages.some((x) => x.by === p.me)) return { error: 'none' };
-    const left = c.messages.filter((x) => x.by !== p.me);
-    return left.length ? { ...c, messages: left } : emptied();
+    return leaving(c, c.messages.filter((x) => x.by !== p.me));
   }, s, now);
 }
 
@@ -4941,13 +5057,20 @@ export async function takeMineDm(who, handle, s = store(), now = Date.now()) {
    the name is never a room: roomAllows refuses it, so no channel, beacon or
    call by tag can use it, and callEventRoom ignores it, so who is in it is
    never kept, never on Who's online and never tells anybody. Joining tells
-   the other person nothing; the conversation is where you say so. */
+   the other person nothing; the conversation is where you say so.
+   A GROUP'S is the same, named from the group and its `call`, which is made
+   afresh when somebody is taken out (removeFromGroup), so the token they may
+   still hold opens a call nobody else will be given the name of. */
 export const DM_CALL = 'dmcall-';
 export function dmCallTag(tag) { return typeof tag === 'string' && tag.startsWith(DM_CALL); }
 export async function dmCallFor(who, handle, s = store(), now = Date.now()) {
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error === 'self') return { error: 'self' };
   if (p.error) return { error: 'closed' };
+  if (p.group) {
+    const c = await readConv(p.key, s, now);
+    return { tag: DM_CALL + createHash('sha256').update(`stimpunks-group-call|${p.group}|${c.call}`).digest('hex').slice(0, 24), handle, tell: groupTell(c, p) };
+  }
   const mine = await readDmSet(p.me, s), theirs = await readDmSet(p.them, s);
   if (blocks(mine, p.handle) || blocks(theirs, who.handle)) return { error: 'closed' };
   const c = convDoc(await getDm(p.key, s), now, await ruleOf(RULE_DM, s));
@@ -4962,9 +5085,9 @@ export async function editDm(who, handle, id, text, s = store(), now = Date.now(
   if (typeof id !== 'string' || !DM_ID.test(id)) return { error: 'which' };
   const words = cleanLines(text, MESSAGE_MAX);
   if (words === null) return { error: 'long' };
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
-  return updateConv(p.key, (c) => {
+  return changeConv(p, (c) => {
     const i = c.messages.findIndex((x) => x.id === id);
     if (i < 0 || c.messages[i].by !== p.me) return { error: 'which' };
     // Only a picture's or a sticker's message may be left with no words.
@@ -4984,11 +5107,11 @@ export async function reactDm(who, handle, id, emoji, s = store(), now = Date.no
   const ready = await reactionReady(emoji, s);
   if (!ready) return { error: 'emoji' };
   emoji = ready.emoji;
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
-  return updateConv(p.key, (c) => {
+  return changeConv(p, (c) => {
     if (!c.open) return { error: 'accepted' };
-    if (!c.messages.some((x) => x.id === id)) return { error: 'which' };
+    if (!saidTo(c, p.me).some((x) => x.id === id)) return { error: 'which' };
     const next = toggleReaction(c.messages, id, emoji, who.handle, ready.off);
     return next ? { ...c, messages: next } : { error: ready.off ? 'emoji' : 'full' };
   }, s, now);
@@ -5001,12 +5124,12 @@ export async function reactDm(who, handle, id, emoji, s = store(), now = Date.no
    already changes, and nothing records who set it. */
 export async function setDmTimer(who, handle, days, s = store(), now = Date.now()) {
   if (days !== 0 && !DM_TIMERS.includes(days)) return { error: 'days' };
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
   const rule = await ruleOf(RULE_DM, s);
   if (days && rule.life !== 0 && days * 24 * 60 * 60 * 1000 >= rule.life) return { error: 'longer' };
-  return updateConv(p.key, (c) => {
-    if (!c.messages.length) return { error: 'which' };
+  return changeConv(p, (c) => {
+    if (!c.group && !c.messages.length) return { error: 'which' };
     if (!c.open) return { error: 'accepted' };
     if ((c.timer || 0) === days) return null;
     const next = { ...c };
@@ -5027,6 +5150,7 @@ export async function blockDm(who, handle, s = store(), now = Date.now()) {
   const p = await pairOf(who, handle, s);
   if (p.error === 'closed' || p.error === 'self' || p.error === 'claim') return { error: p.error === 'closed' ? 'which' : p.error };
   if (p.error) return p;
+  if (p.group) return { error: 'which' };
   const k = petKey(p.handle);
   const set = await updateDmSet(p.me, (was) => {
     if (was.blocked.some((b) => b.k === k)) return null;
@@ -5094,8 +5218,207 @@ export async function forgetDms(handle, since, s = store()) {
     await s.delete(markBlob(them, me));
     await s.delete(b.key);
   }
+  // Out of every group, with everything they wrote there; the others' stays.
+  const inside = GROUP_MARK + me + '/';
+  for (const b of (await s.list({ prefix: inside })).blobs || []) {
+    const id = b.key.slice(inside.length);
+    if (groupId('group:' + id)) await updateConv(GROUP + id, (c) => (c.members[me] || c.messages.some((m) => m.by === me) ? without(c, me, true) : null), s, Date.now());
+    await s.delete(b.key);
+  }
   await s.delete(DM_SET + me);
   return true;
+}
+
+/* ── Groups ── */
+
+const joinedOf = (c) => Object.entries(c.members).filter(([, m]) => m.at);
+const groupName = (v) => { const t = tidy(v); return [...t].length <= GROUP_NAME_MAX ? t : null; };
+
+/* A group without somebody in it: their messages too when `words`, and
+   running it passed to whoever has been there longest. Nobody left in it is no
+   group, whoever is still being asked. */
+function without(c, key, words = false) {
+  const members = { ...c.members };
+  delete members[key];
+  const left = joinedOf({ members }).sort((a, b) => a[1].at - b[1].at || a[1].handle.localeCompare(b[1].handle));
+  if (!left.length) return noGroup();
+  return { ...c, members, runs: c.runs === key ? left[0][0] : c.runs, messages: words ? c.messages.filter((m) => m.by !== key) : c.messages };
+}
+
+/* A group as somebody in it, or asked into it, is shown it: names and never a
+   key, alphabetical and never how many. */
+function shapeGroup(c, p) {
+  const byName = (a, b) => a.handle.localeCompare(b.handle);
+  const me = c.members[p.me], all = Object.entries(c.members), runs = c.runs === p.me;
+  const out = { name: c.name, runs, muted: me.mute === true,
+    people: joinedOf(c).map(([k, m]) => ({ handle: m.handle, ...(k === c.runs ? { runs: true } : {}), ...(k === p.me ? { mine: true } : {}) })).sort(byName),
+    asked: all.filter(([, m]) => !m.at).map(([, m]) => ({ handle: m.handle, by: m.by, ...(runs || m.byKey === p.me ? { can: true } : {}) })).sort(byName) };
+  if (!me.at) out.by = me.by;
+  return out;
+}
+
+/* Every group somebody is in or asked into, as [{ me, handle, ... }, group]. */
+async function groupsOf(me, s, now) {
+  const prefix = GROUP_MARK + me + '/', out = [];
+  for (const b of (await s.list({ prefix })).blobs || []) {
+    const id = b.key.slice(prefix.length), handle = 'group:' + id;
+    if (!groupId(handle)) continue;
+    const c = await readConv(GROUP + id, s, now);
+    if (c.members[me]) out.push([{ group: id, me, them: id, handle, key: GROUP + id }, c]);
+  }
+  return out;
+}
+
+/* Who a group's message or ring is told to, for notifyDm and notifyDmCall:
+   everybody in it but whoever did it, and nobody who has muted it. */
+function groupTell(c, p) {
+  return { to: 'group:' + p.group, name: c.name, people: joinedOf(c).filter(([k, m]) => k !== p.me && m.mute !== true).map(([, m]) => m.handle) };
+}
+
+/* Whether `who` may ask this username into a group: { key, handle } or
+   { error, handle }. 'closed' is the one word for a name nobody has, somebody
+   not taking messages, somebody who has blocked them, and somebody asked into
+   as many groups as there can be. */
+async function mayAsk(who, handle, s, now) {
+  if (groupId(handle)) return { error: 'closed', handle: '' };
+  const p = await pairOf(who, handle, s, now);
+  if (p.error) return { error: p.error, handle: p.handle || cleanHandle(handle) || '' };
+  const shut = await shutBetween(who, p, s);
+  if (shut) return { error: shut, handle: p.handle };
+  if (!(await readDmSet(p.them, s)).open && !(await readConv(p.key, s, now)).open) return { error: 'closed', handle: p.handle };
+  if (await manyGroups(p.them, s)) return { error: 'closed', handle: p.handle };
+  return { key: p.them, handle: p.handle };
+}
+async function manyGroups(me, s) {
+  return ((await s.list({ prefix: GROUP_MARK + me + '/' })).blobs || []).length >= GROUPS_IN;
+}
+
+/* The people a list of usernames names, each once and each of them askable,
+   or the first that is not. */
+async function askable(who, handles, s, now) {
+  if (!Array.isArray(handles) || !handles.length) return { error: 'nobody' };
+  if (handles.length >= GROUP_MAX) return { error: 'full' };
+  const people = new Map();
+  for (const h of handles) {
+    const a = await mayAsk(who, h, s, now);
+    if (a.error) return a;
+    people.set(a.key, a.handle);
+  }
+  return { people };
+}
+const askedIn = (people, who, me) => Object.fromEntries([...people].map(([k, handle]) => [k, { handle, at: 0, by: who.handle, byKey: me }]));
+
+/* Make a group and ask people into it. All of them or none: { handle, tell }
+   or { error, handle }: 'claim', 'nobody', 'full', 'name', 'many', 'self',
+   'blocked' or 'closed'. */
+export async function makeGroup(who, name, handles, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  const called = groupName(name);
+  if (called === null) return { error: 'name' };
+  const me = dmKey(who.handle, who.since);
+  if (await manyGroups(me, s)) return { error: 'many' };
+  const a = await askable(who, handles, s, now);
+  if (a.error) return a;
+  const id = randomBytes(24).toString('base64url');
+  // Every marker before the group, as sendDm writes a conversation's.
+  for (const k of [me, ...a.people.keys()]) await s.setJSON(groupMark(k, id), { t: now }, { onlyIfNew: true });
+  await updateConv(GROUP + id, () => ({ group: true, open: true, name: called, runs: me, t: now, call: randomBytes(12).toString('base64url'), messages: [],
+    members: { [me]: { handle: who.handle, at: now }, ...askedIn(a.people, who, me) } }), s, now);
+  return { handle: 'group:' + id, tell: { to: 'group:' + id, name: called, people: [...a.people.values()] } };
+}
+
+/* Ask more people into a group you are in: makeGroup's answers, 'which' for
+   a group you are not in, and 'in' for somebody in it or asked already. */
+export async function addToGroup(who, to, handles, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  const a = await askable(who, handles, s, now);
+  if (a.error) return a;
+  for (const k of a.people.keys()) await s.setJSON(groupMark(k, p.group), { t: now }, { onlyIfNew: true });
+  const next = await changeConv(p, (c) => {
+    for (const [k, handle] of a.people) if (c.members[k]) return { error: 'in', handle };
+    if (Object.keys(c.members).length + a.people.size > GROUP_MAX) return { error: 'full' };
+    return { ...c, t: now, members: { ...c.members, ...askedIn(a.people, who, p.me) } };
+  }, s, now);
+  if (next.error) return next;
+  return { handle: to, tell: { to, name: next.name, people: [...a.people.values()] } };
+}
+
+/* Answer an invitation: in from now, or the invitation deleted. */
+export async function joinGroup(who, to, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now, true);
+  if (p.error || !p.group) return { error: 'which' };
+  return updateConv(p.key, (c) => {
+    const m = c.members[p.me];
+    if (!m || m.at) return { error: 'which' };
+    return { ...c, t: now, members: { ...c.members, [p.me]: { handle: who.handle, at: now } } };
+  }, s, now);
+}
+export async function refuseGroup(who, to, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now, true);
+  if (p.error || !p.group) return { error: 'which' };
+  const out = await updateConv(p.key, (c) => (c.members[p.me] && !c.members[p.me].at ? without(c, p.me) : { error: 'which' }), s, now);
+  if (!out.error) await s.delete(groupMark(p.me, p.group));
+  return out;
+}
+
+/* Leave, with the messages you wrote there or without them. */
+export async function leaveGroup(who, to, words, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  const out = await changeConv(p, (c) => without(c, p.me, words === true), s, now);
+  if (!out.error) await s.delete(groupMark(p.me, p.group));
+  return out;
+}
+
+/* Take somebody out, for whoever runs the group; or an invitation back, for
+   them or whoever sent it. Their messages stay. The call gets a new name. */
+export async function removeFromGroup(who, to, handle, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  let gone = null;
+  const out = await changeConv(p, (c) => {
+    const [k, m] = Object.entries(c.members).find(([, x]) => foldHandle(x.handle) === foldHandle(handle)) || [];
+    if (!k) return { error: 'who' };
+    if (k === p.me) return { error: 'self' };
+    if (c.runs !== p.me && (m.at || m.byKey !== p.me)) return { error: 'runs' };
+    gone = k;
+    return { ...without(c, k), call: m.at ? randomBytes(12).toString('base64url') : c.call };
+  }, s, now);
+  if (!out.error && gone) await s.delete(groupMark(gone, p.group));
+  return out;
+}
+
+/* Pass running it to somebody in it. */
+export async function passGroup(who, to, handle, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  return changeConv(p, (c) => {
+    if (c.runs !== p.me) return { error: 'runs' };
+    const [k] = joinedOf(c).find(([, x]) => foldHandle(x.handle) === foldHandle(handle)) || [];
+    if (!k) return { error: 'who' };
+    return k === p.me ? null : { ...c, runs: k };
+  }, s, now);
+}
+
+/* Name it, or take its name off. Anybody in it, and nothing says who. */
+export async function nameGroup(who, to, name, s = store(), now = Date.now()) {
+  const called = groupName(name);
+  if (called === null) return { error: 'name' };
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  return changeConv(p, (c) => (c.name === called ? null : { ...c, name: called }), s, now);
+}
+
+/* Mute it: none of its messages or rings notify you, on any device. */
+export async function muteGroup(who, to, on, s = store(), now = Date.now()) {
+  const p = await pairOf(who, to, s, now);
+  if (p.error || !p.group) return { error: 'which' };
+  return changeConv(p, (c) => {
+    const { mute, ...m } = c.members[p.me];
+    if (!!mute === !!on) return null;
+    return { ...c, members: { ...c.members, [p.me]: on ? { ...m, mute: true } : m } };
+  }, s, now);
 }
 
 /* ── New to you: what you have read, for a claimed username ──────────────
@@ -5231,8 +5554,18 @@ export async function newFor(who, s = store(), now = Date.now()) {
     const last = c.messages[c.messages.length - 1];
     if (last.by !== me && last.t > (r.dm[them] || 0)) dms.push(handle);
   }
+  // Groups are named by their addresses, with `groups` saying what each is called.
+  const groups = {};
+  for (const [p, c] of await groupsOf(me, s, now)) {
+    const m = c.members[me];
+    // An invitation waits until it is answered, unless you ignore or blocked who sent it.
+    const fresh = m.at ? saidTo(c, me).some((x) => x.by !== me && !hushes(set, x.handle) && x.t > (r.dm[p.group] || 0)) : !hushes(set, m.by);
+    if (!fresh) continue;
+    dms.push(p.handle);
+    groups[p.handle] = shapeGroup(c, p);
+  }
   dms.sort((a, b) => a.localeCompare(b));
-  return { latest, read: r.ch, dms, asking, hush: hushOf(set) };
+  return { latest, read: r.ch, dms, groups, asking, hush: hushOf(set) };
 }
 
 /* You have read a channel (`ch`, a room's tag or WORLD_CALL) or a conversation
@@ -5248,7 +5581,7 @@ export async function markRead(who, what, t, s = store(), now = Date.now()) {
     if (!tag || quietRoom(tag) || (tag !== WORLD_CALL && !roomAllows(who, tag))) return { error: 'which' };
     field = 'ch'; key = tag;
   } else if (what && typeof what.dm === 'string') {
-    const p = await pairOf(who, what.dm, s);
+    const p = await pairOf(who, what.dm, s, now);
     if (p.error) return { error: 'which' };
     field = 'dm'; key = p.them;
   } else return { error: 'which' };
@@ -5478,10 +5811,9 @@ export async function reportDm(who, handle, id, note, s = store(), now = Date.no
   if (typeof id !== 'string' || !DM_ID.test(id)) return { error: 'which' };
   const n = note == null ? '' : cleanLines(note, REPORT_NOTE_MAX);
   if (n === null) return { error: 'long' };
-  const p = await pairOf(who, handle, s);
+  const p = await pairOf(who, handle, s, now);
   if (p.error) return { error: 'which' };
-  const c = convDoc(await getDm(p.key, s), now, await ruleOf(RULE_DM, s));
-  const m = c.messages.find((x) => x.id === id);
+  const m = saidTo(await readConv(p.key, s, now), p.me).find((x) => x.id === id);
   if (!m || m.by === p.me) return { error: 'which' };
   const rec = { id: 'k' + randomBytes(8).toString('base64url').slice(0, 10), t: now, by: who.handle, of: m.handle,
     text: m.text, sent: m.t, msg: m.id, note: n };
@@ -5630,6 +5962,21 @@ export async function sweepDms(s = store(), now = Date.now()) {
     await s.delete(b.key);
     any = true;
   }
+  // A group past its time, and what is past its time in one that is not: a
+  // group can stand with nothing left in it, so its old words go here.
+  for (const b of (await s.list({ prefix: GROUP })).blobs || []) {
+    const d = openDm(b.key, await s.get(b.key, { type: 'json' })), c = groupDoc(d, now, rule);
+    if (!joinedOf(c).length) { await s.delete(b.key); any = true; continue; }
+    for (const k of Object.keys(c.members)) live.add(groupMark(k, b.key.slice(GROUP.length)));
+    if (stored(plain(d)).length !== c.messages.length) { await updateDm(b.key, (x) => groupDoc(x, now, rule), (was) => was, s, true); any = true; }
+  }
+  for (const b of (await s.list({ prefix: GROUP_MARK })).blobs || []) {
+    if (live.has(b.key)) continue;
+    const d = await s.get(b.key, { type: 'json' });
+    if (d && typeof d.t === 'number' && now - d.t < MARK_GRACE) continue;
+    await s.delete(b.key);
+    any = true;
+  }
   for (const b of (await s.list({ prefix: DM_SET })).blobs || []) {
     if (isSealedDm(await s.get(b.key, { type: 'json' }))) continue;
     await updateDm(b.key, dmSetDoc, (was) => was, s, true);
@@ -5662,8 +6009,8 @@ export async function sweepDms(s = store(), now = Date.now()) {
     const got = await s.getWithMetadata(b.key, { type: 'arrayBuffer' });
     const meta = (got && got.metadata) || {};
     if (typeof meta.t === 'number' && now - meta.t < IMG_UNSENT) continue;
-    if (typeof meta.pair === 'string' && meta.pair.startsWith(DM)) {
-      if (!held.has(meta.pair)) held.set(meta.pair, new Set(convDoc(await getDm(meta.pair, s), now, await ruleOf(RULE_DM, s)).messages.flatMap(heldFiles)));
+    if (typeof meta.pair === 'string' && (meta.pair.startsWith(DM) || meta.pair.startsWith(GROUP))) {
+      if (!held.has(meta.pair)) held.set(meta.pair, new Set((await readConv(meta.pair, s, now)).messages.flatMap(heldFiles)));
       if (held.get(meta.pair).has(id)) {
         if (!bytesSealed(got.data)) { await s.set(b.key, sealDmBytes(b.key, got.data), { metadata: meta }); any = true; }
         continue;
@@ -12820,22 +13167,25 @@ export async function notifySuggestion(item, reply, s = store(), mods, send = se
    and, if the device wants the words, its first words; never the picture,
    never how many are waiting, and never anything to the sender. A message
    stays on its conversation whether or not this arrives. `said` is its words,
-   or the message itself. */
-export async function notifyDm(handle, sender, said, asked, s = store(), mods, send = sendPush) {
+   or the message itself. For a GROUP, `group` is groupTell's { to, name,
+   people }: everybody in it who has not muted it, told which group, and its
+   name if the device wants the words. */
+export async function notifyDm(handle, sender, said, asked, s = store(), mods, send = sendPush, group = null) {
   if (mods === undefined) mods = await loadMods();
   const text = said && typeof said === 'object' ? said.text : said;
   const picture = !!(said && typeof said === 'object' && said.img);
   const stuck = !!(said && typeof said === 'object' && STICKER_KINDS.some((k) => said[k]));
   if (send === sendPush && !pushReady()) return [];
-  const to = foldHandle(handle), from = foldHandle(sender);
-  if (!to || to === from) return [];
+  const from = foldHandle(sender);
+  const to = new Set((group ? group.people : [handle]).map(foldHandle).filter((h) => h && h !== from));
+  if (!to.size) return [];
   const devs = await readDevices(s);
   const sends = [], gone = [], hush = new Map();
   for (const [id, d] of Object.entries(devs)) {
-    if (!d || d.fold !== to || !wants(d.want, 'messages')) continue;
+    if (!d || !to.has(d.fold) || !wants(d.want, 'messages')) continue;
     const who = await deviceWho(d, s, mods);
     if (!who) { gone.push(id); continue; }
-    if (!forumReader(who) || foldHandle(who.handle) !== to) continue;
+    if (!forumReader(who) || foldHandle(who.handle) !== d.fold) continue;
     if (await hushedFor(who, sender, s, hush)) continue;
     let words = '';
     if (d.want.words !== false) {
@@ -12845,9 +13195,15 @@ export async function notifyDm(handle, sender, said, asked, s = store(), mods, s
     const payload = { kind: 'dm', handle: String(sender || ''), asked: !!asked, text: words };
     if (picture) payload.what = 'picture';
     else if (stuck) payload.what = 'sticker';
+    if (group) inGroupOf(payload, group, d);
     sends.push({ id, d, payload, opts: {} });
   }
   return deliver(sends, gone, s, send);
+}
+// `name` is words, so the archive of past notifications never keeps it (NOTICE_WORDS).
+function inGroupOf(payload, group, d) {
+  payload.to = group.to;
+  if (d.want.words !== false && group.name) payload.name = group.name;
 }
 
 /* A RING (Ryan's ask, 2026-10-29): somebody opened the call with somebody
@@ -12855,21 +13211,26 @@ export async function notifyDm(handle, sender, said, asked, s = store(), mods, s
    conversation accepted and nobody blocked), so the other person's devices
    switched on for `ringing`, as that claimed username, are told who, and
    nothing else. Nothing records whether anybody is in the call, so it rings
-   whoever opens it, the second person included. */
-export async function notifyDmCall(handle, sender, s = store(), mods, send = sendPush) {
+   whoever opens it, the second person included. A GROUP'S call rings only when
+   somebody chooses to ring (/cb/call's `ring`), or every person joining would
+   ring all the rest. */
+export async function notifyDmCall(handle, sender, s = store(), mods, send = sendPush, group = null) {
   if (mods === undefined) mods = await loadMods();
   if (send === sendPush && !pushReady()) return [];
-  const to = foldHandle(handle), from = foldHandle(sender);
-  if (!to || to === from) return [];
+  const from = foldHandle(sender);
+  const to = new Set((group ? group.people : [handle]).map(foldHandle).filter((h) => h && h !== from));
+  if (!to.size) return [];
   const devs = await readDevices(s);
   const sends = [], gone = [], hush = new Map();
   for (const [id, d] of Object.entries(devs)) {
-    if (!d || d.fold !== to || !wants(d.want, 'ringing')) continue;
+    if (!d || !to.has(d.fold) || !wants(d.want, 'ringing')) continue;
     const who = await deviceWho(d, s, mods);
     if (!who) { gone.push(id); continue; }
-    if (!forumReader(who) || foldHandle(who.handle) !== to) continue;
+    if (!forumReader(who) || foldHandle(who.handle) !== d.fold) continue;
     if (await hushedFor(who, sender, s, hush)) continue;
-    sends.push({ id, d, payload: { kind: 'dm', handle: String(sender || ''), call: true }, opts: {} });
+    const payload = { kind: 'dm', handle: String(sender || ''), call: true };
+    if (group) inGroupOf(payload, group, d);
+    sends.push({ id, d, payload, opts: {} });
   }
   return deliver(sends, gone, s, send);
 }

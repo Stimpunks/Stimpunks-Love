@@ -2,7 +2,8 @@
    on and gets back the address to frame, carrying a token for that handle and
    that room only. There are no guests (Ryan's call, 2026-11-01): no pass, no
    call. A conversation's call, { with: handle }, is for the two people in it
-   only (dmCallFor). Nothing about the call is kept here. */
+   only, and a group's, { with: 'group:<id>', ring }, for the people in it
+   (dmCallFor). Nothing about the call is kept here. */
 import { readPass, roomTag, roomAllows, callsReady, callToken, callSrc, dmReady, dmCallFor, notifyDmCall, forumReader, json, body, sameSite } from '../cb/lib.mjs';
 
 export default async (req, context) => {
@@ -21,8 +22,9 @@ export default async (req, context) => {
     try { token = callToken(who, r.tag, undefined, undefined, { dm: true }); } catch (e) { token = null; }
     if (!token) return json(503, { error: 'Calls are switched on but the signing key cannot be read. Tell the base.' });
     // Rings the other person's devices that asked to be rung (notifyDmCall), after the answer.
-    const rung = notifyDmCall(r.handle, who.handle).catch(() => []);
-    if (context && typeof context.waitUntil === 'function') context.waitUntil(rung); else await rung;
+    // A group's call rings only when somebody chose to ring it.
+    const rung = r.tell && b.ring !== true ? null : notifyDmCall(r.handle, who.handle, undefined, undefined, undefined, r.tell).catch(() => []);
+    if (rung && context && typeof context.waitUntil === 'function') context.waitUntil(rung); else await rung;
     return json(200, { room: r.tag, src: callSrc(r.tag, token) });
   }
   const room = roomTag(b && b.room);

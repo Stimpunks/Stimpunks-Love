@@ -7,13 +7,20 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Group chats on the CB</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-26-groups</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-groups</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Messages on the CB can be between a few people now. Ryan asked for group chats like Discord’s. Start a group, under Messages, asks up to nine other people into one conversation, with everything a direct message has: pictures, GIFs, stickers, reactions, replies and disappearing messages. Anybody in it can ask more people in or name it; whoever runs it can take somebody out or pass it on; and you can mute it or leave, taking what you wrote with you if you like. On the chat page a group has a call of its own, and Join and ring everybody rings the others. How it works. It parts from Discord in two places, both about consent. Nobody is put in a group: you are shown who is in it and you join or say no. And somebody new reads only what is said after they join, because what was said before was not said to them. Who is in it is always above the messages. As private as a direct message: usernames only, sealed where it is kept, and read by no moderator unless somebody in it reports a message. A group with nothing left in it, quiet for two weeks, goes. What is kept.</description>
+    </item>
     <item>
       <title>Helen’s Neuroqueer Lineage, from the Faery Yurt</title>
       <link>https://stimpunks.world/changelog.html#2026-12-20-yurt-neuroqueer-lineage</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-20-yurt-neuroqueer-lineage</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. The Faery Yurt has a link at the foot of the page to Helen Edgar’s Neuroqueer Lineage, a Padlet board of the books, writers and ideas that make it up.</description>
+      <description>The Faery Yurt has a link at the foot of the page to Helen Edgar’s Neuroqueer Lineage, a Padlet board of the books, writers and ideas that make it up.</description>
     </item>
     <item>
       <title>Randimals and Spectrum Space on the Community Showground, and Joanna Grace’s training</title>

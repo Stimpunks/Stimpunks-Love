@@ -67,6 +67,13 @@ WHAT IT REFUSES, and why each one is here:
     read, and leave no time to report. The radio draws it only in an accepted
     conversation, and the privacy page says it stops no screenshot and no
     report.
+  · A GROUP THAT PUTS SOMEBODY IN, OR SHOWS THEM WHAT WAS SAID BEFORE THEM
+    (2026-12-26, check_groups): people are added with `at` 0 and joinGroup is
+    the only thing that sets it for somebody asked; every answer, picture,
+    reaction, reply and report goes through saidTo; every write checks inside
+    itself that whoever is writing is still in the group; a shape carries no
+    key, no time somebody joined and no number; and a group is sealed and
+    swept, and left by Forget me.
   · MARKUP FROM A STRING, on the radio or on the desk.
   · A function that logs anything, an answer search engines may keep, and a
     privacy page or CB guide with no section on messages.
@@ -100,6 +107,46 @@ def fn(src, name):
         refuse(f"lib.mjs has no {name}, which direct messages need.")
         return ""
     return m.group(0)
+
+
+def check_groups(part, radio, priv):
+    saw = "saidTo(c, p.me)"
+    if "m.t >= c.members[me].at" not in part or "inGroup(c, me) ?" not in part:
+        refuse("saidTo no longer keeps what was said before somebody joined a group from them.")
+    for name, want in (("sendDm", saw), ("reactDm", saw), ("readDmWith", saw), ("reportDm", "saidTo(await readConv("), ("listDms", "saidTo(c, me)"),
+                       ("newFor", "saidTo(c, me)"), ("getDmImage", "saidTo(g, dmKey(")):
+        if want not in fn(part, name):
+            refuse(f"{name} reads a group without saidTo, so somebody could be shown what was said before they joined.")
+    if "p.group && !inGroup(c, p.me) ? { error: 'which' }" not in fn(part, "changeConv"):
+        refuse("changeConv no longer checks, inside the write, that somebody is still in the group.")
+    for name in ("sendDm", "takeDm", "takeMineDm", "editDm", "reactDm", "setDmTimer", "addToGroup", "leaveGroup", "removeFromGroup",
+                 "passGroup", "nameGroup", "muteGroup"):
+        if "changeConv(p," not in fn(part, name):
+            refuse(f"{name} writes to a group without changeConv, so somebody taken out could still write to it.")
+    if "{ handle, at: 0, by:" not in part:
+        refuse("askedIn puts somebody straight into a group. An invitation waits for its person's yes.")
+    for name in ("makeGroup", "addToGroup"):
+        if "askable(" not in fn(part, name) or "askedIn(" not in fn(part, name):
+            refuse(f"{name} asks people without askable and askedIn.")
+    may = fn(part, "mayAsk")
+    if "shutBetween(who, p, s)" not in may or ".open && !" not in may:
+        refuse("mayAsk lets somebody be asked who has blocked the asker, or who takes no messages and has accepted no conversation.")
+    shape = fn(part, "shapeGroup")
+    if re.search(r"\bat\s*:|byKey\s*:|\bkey\s*:|\.length|\.\.\.m\b|\bt\s*:", shape):
+        refuse("shapeGroup sends a key, a time or a number. A group is shown as names.")
+    for name in ("sweepDms", "forgetDms"):
+        if "GROUP_MARK" not in fn(part, name) or "GROUP" not in fn(part, name):
+            refuse(f"{name} leaves groups behind.")
+    if "without(c, me, true)" not in fn(part, "forgetDms"):
+        refuse("Forget me leaves what somebody wrote in a group.")
+    if "now - t >= LIFE" not in fn(part, "groupDoc"):
+        refuse("a quiet group is kept for ever, and who was in it with it.")
+    if re.search(r"role\s*===?\s*'base'|\.roles\b", part[part.index("/* ── Groups ── */"):part.index("/* ── New to you")]):
+        refuse("the groups' code treats a moderator differently. No moderator reaches into a group.")
+    if "names(p, g.people);" not in radio:
+        refuse("the radio no longer says who is in a group above its messages.")
+    if 'id="groups"' not in priv:
+        refuse("the privacy page has no section on groups (id=\"groups\").")
 
 
 def main():
@@ -265,6 +312,7 @@ def main():
         refuse("the privacy page no longer says direct messages are not end-to-end encrypted.")
     elif "sealed at rest" not in priv:
         refuse("the privacy page does not say direct messages are sealed at rest.")
+    check_groups(part, radio, priv)
     if 'id="disappearing"' not in priv or "screenshot" not in priv[priv.find('id="disappearing"'):][:3000]:
         refuse("the privacy page has no section on disappearing messages (id=\"disappearing\") saying they stop no screenshot.")
     if 'id="messages"' not in (ROOT / "cb-guide.html").read_text():

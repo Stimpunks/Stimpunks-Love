@@ -393,7 +393,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0a12096108';
+    sheet.href = '/cb.css?v=4d7397ec2c';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);
@@ -738,7 +738,7 @@
     var pass = cbPass(), headers = { 'accept': 'application/json', 'content-type': 'application/json' };
     if (pass) headers.authorization = 'Bearer ' + pass;
     // A conversation's call asks by who it is with; the server names it (dmCallFor).
-    var b = room.with ? { with: room.with } : { room: room.tag };
+    var b = room.with ? { with: room.with, ring: room.ring === true } : { room: room.tag };
     return fetch('/cb/call', { method: 'POST', headers: headers, body: JSON.stringify(b), credentials: 'omit', cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (body) { return { status: r.status, body: body }; }); })
       .then(function (r) {

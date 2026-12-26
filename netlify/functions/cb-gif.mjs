@@ -9,7 +9,7 @@
    /cb/dm to send, once the conversation is accepted (the handle is in the
    body, never the address, as /cb/dm keeps it). All with the pass; nothing
    searched for is logged or kept. */
-import { staffReady, dmReady, readPass, forumReader, cleanHandle, roomTag, roomAllows, json, body, sameSite, gifsOn, gifSearch, gifPreview, takeGif, takeDmGif } from '../cb/lib.mjs';
+import { staffReady, dmReady, readPass, forumReader, dmAddress, roomTag, roomAllows, json, body, sameSite, gifsOn, gifSearch, gifPreview, takeGif, takeDmGif } from '../cb/lib.mjs';
 
 export default async (req) => {
   const who = await readPass(req);
@@ -37,13 +37,14 @@ export default async (req) => {
     // A conversation's GIF is sealed with CB_DM_KEY: without it, shut.
     if (!dmReady()) return json(503, { error: 'Direct messages are shut just now. Nothing was sent or read.' });
     if (!forumReader(who)) return json(403, { error: 'Claim your username first: messages are for claimed usernames only.' });
-    const handle = cleanHandle(b.with);
+    const handle = dmAddress(b.with);
     if (!handle) return json(400, { error: 'Who is the GIF for?' });
     const r = await takeDmGif(who, handle, b.id);
     if (r.error === 'accepted') return json(409, { error: `A GIF can go once ${handle} has accepted the conversation. A first message is words only.` });
     if (r.error === 'blocked') return json(403, { error: `You have blocked ${handle}. Unblock them, under Messages, to write to them.` });
     if (r.error === 'closed') return json(403, { error: `${handle} is not taking messages from you just now.` });
     if (r.error === 'gifbox') return json(400, { error: r.why });
+    if (r.error === 'which') return json(404, { error: 'You are not in that group any more, or it has gone.' });
     if (r.error) return json(400, { error: 'That GIF did not go.' });
     return json(200, r, { 'x-robots-tag': 'noindex, nofollow, noarchive' });
   }

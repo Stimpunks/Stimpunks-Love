@@ -4964,6 +4964,182 @@ test('a block refuses both ways, says nothing, empties the conversation and hold
   assert.ok((await sendDm(person('ADA', 55), 'Bex', 'hi again', s)).sent);
 }));
 
+/* ── Groups (2026-12-26) ── */
+import { makeGroup, addToGroup, joinGroup, refuseGroup, leaveGroup, removeFromGroup, passGroup, nameGroup, muteGroup, groupId, dmAddress,
+  putDmImage as putGroupImage, getDmImage as getGroupImage, HANDLE_MAX as HMAX, cleanHandle as asHandle, GROUP_MAX, GROUPS_IN } from './lib.mjs';
+async function groupOf(s, ...names) {
+  const all = [];
+  for (const [i, n] of names.entries()) {
+    await claimAccount(n, 'a long enough phrase', s, 100 + i, null);
+    all.push(person(n, 100 + i));
+    await setDmOpen(all[i], true, s);
+  }
+  return all;
+}
+const inGroupNames = async (who, g, s, now) => (await readDmWith(who, g, s, now)).group.people.map((x) => x.handle);
+const texts = async (who, g, s, now) => (await readDmWith(who, g, s, now)).messages.map((m) => m.text);
+
+test('a group: nobody is in it until they join, nothing said is shown before, and nobody else knows it is there', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex, cy, dee] = await groupOf(s, 'Ada', 'Bex', 'Cy', 'Dee');
+  assert.equal((await makeGroup({ ...ada, account: false }, 'Tea', ['Bex'], s)).error, 'claim');
+  assert.equal((await makeGroup(ada, 'Tea', [], s)).error, 'nobody');
+  assert.equal((await makeGroup(ada, 'Tea', ['ada'], s)).error, 'self');
+  assert.equal((await makeGroup(ada, 'x'.repeat(61), ['Bex'], s)).error, 'name');
+  const g = (await makeGroup(ada, 'Tea', ['Bex', 'cy', 'BEX'], s, 1e12)).handle;
+  assert.ok(groupId(g) && g.length > HMAX && asHandle(g) === null, 'a group’s address could be a username');
+  assert.equal(dmAddress(g), g);
+  assert.ok((await sendDm(ada, g, 'just me so far', s, 1e12 + 5)).sent);
+  const asked = await readDmWith(bex, g, s, 1e12 + 6);
+  assert.deepEqual([asked.state, asked.can, asked.messages, asked.group.by, asked.group.people.map((x) => x.handle), asked.group.asked.map((x) => x.handle)],
+    ['asking', 'asked', [], 'Ada', ['Ada'], ['Bex', 'Cy']]);
+  for (const f of [sendDm(bex, g, 'hi', s, 1e12 + 6), putGroupImage(bex, g, new Uint8Array(4), s, 1e12 + 6), dmCallFor(bex, g, s, 1e12 + 6), addToGroup(bex, g, ['Dee'], s, 1e12 + 6),
+    readDmWith(dee, g, s, 1e12 + 6), joinGroup(dee, g, s, 1e12 + 6), sendDm(dee, g, 'hi', s, 1e12 + 6), leaveGroup(bex, g, true, s, 1e12 + 6)]) {
+    assert.ok(['which', 'closed'].includes((await f).error), 'somebody not in a group did something in it');
+  }
+  await joinGroup(bex, g, s, 1e12 + 10);
+  assert.deepEqual(await texts(bex, g, s, 1e12 + 11), [], 'somebody new was shown what was said before they joined');
+  await sendDm(ada, g, 'welcome', s, 1e12 + 12);
+  assert.deepEqual(await texts(bex, g, s, 1e12 + 13), ['welcome']);
+  assert.deepEqual(await texts(ada, g, s, 1e12 + 13), ['just me so far', 'welcome']);
+  const old = (await readDmWith(ada, g, s, 1e12 + 13)).messages[0].id;
+  assert.equal((await reactDm(bex, g, old, '❤️', s, 1e12 + 13)).error, 'which');
+  assert.equal((await sendDm(bex, g, { text: 'hm', re: old }, s, 1e12 + 13)).error, 'reply');
+  assert.equal((await reportDm(bex, g, old, '', s, 1e12 + 13)).error, 'which');
+  await refuseGroup(cy, g, s, 1e12 + 14);
+  assert.equal((await readDmWith(cy, g, s, 1e12 + 15)).error, 'which');
+  assert.deepEqual((await listDms(cy, s, 1e12 + 15)).groups, []);
+  // Nothing sent anywhere holds a key.
+  const out = JSON.stringify([await listDms(ada, s, 1e12 + 15), await readDmWith(ada, g, s, 1e12 + 15), await newFor(bex, s, 1e12 + 15)]);
+  for (const w of [ada, bex, cy]) assert.ok(!out.includes(dmKey(w.handle, w.since)), 'an answer carried somebody’s key');
+}));
+
+test('a group asks only people taking messages, and a block is the same word as a shut switch', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex, cy, dee] = await groupOf(s, 'Ada', 'Bex', 'Cy', 'Dee');
+  await setDmOpen(cy, false, s);
+  assert.deepEqual(await makeGroup(ada, '', ['Bex', 'Cy'], s), { error: 'closed', handle: 'Cy' });
+  assert.equal((await makeGroup(ada, '', ['Nobody At All'], s)).error, 'closed');
+  assert.deepEqual((await listDms(bex, s)).groups, [], 'somebody was asked although the group was not made');
+  // An accepted conversation is enough, whatever the switch says.
+  await sendDm(cy, 'Ada', 'hi', s); await acceptDm(ada, 'Cy', s);
+  const g = (await makeGroup(ada, '', ['Cy'], s)).handle;
+  await blockDm(dee, 'Ada', s);
+  assert.equal((await addToGroup(ada, g, ['Dee'], s)).error, 'closed', 'a block was told apart');
+  await blockDm(ada, 'Bex', s);
+  assert.equal((await addToGroup(ada, g, ['Bex'], s)).error, 'blocked');
+  assert.equal((await addToGroup(ada, g, ['Cy'], s)).error, 'in');
+  assert.equal((await blockDm(ada, g, s)).error, 'which');
+}));
+
+test('whoever runs a group takes people out and passes it on; leaving passes it to who has been there longest', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex, cy, dee] = await groupOf(s, 'Ada', 'Bex', 'Cy', 'Dee');
+  const now = Date.now();
+  const g = (await makeGroup(ada, '', ['Bex', 'Cy'], s, now)).handle;
+  await joinGroup(cy, g, s, now + 1); await joinGroup(bex, g, s, now + 2);
+  assert.equal((await nameGroup(bex, g, 'The kettle', s, now + 3)).name, 'The kettle', 'only who runs it could name it');
+  assert.equal((await removeFromGroup(bex, g, 'Cy', s, now + 3)).error, 'runs');
+  assert.equal((await passGroup(bex, g, 'Bex', s, now + 3)).error, 'runs');
+  await addToGroup(bex, g, ['Dee'], s, now + 3);
+  assert.equal((await removeFromGroup(cy, g, 'Dee', s, now + 3)).error, 'runs');
+  assert.ok(!(await removeFromGroup(bex, g, 'Dee', s, now + 3)).error, 'whoever asked could not take the invitation back');
+  assert.equal((await joinGroup(dee, g, s, now + 4)).error, 'which');
+  await sendDm(cy, g, 'from cy', s, now + 5); await sendDm(ada, g, 'from ada', s, now + 5);
+  const call = (await dmCallFor(ada, g, s, now + 5)).tag;
+  assert.equal((await dmCallFor(cy, g, s, now + 5)).tag, call);
+  assert.equal(roomAllows(cy, call), false);
+  await removeFromGroup(ada, g, 'cy', s, now + 6);
+  assert.equal((await sendDm(cy, g, 'still here?', s, now + 7)).error, 'which');
+  assert.equal((await dmCallFor(cy, g, s, now + 7)).error, 'closed');
+  assert.notEqual((await dmCallFor(ada, g, s, now + 7)).tag, call, 'somebody taken out still holds the name of the group’s call');
+  assert.deepEqual(await texts(bex, g, s, now + 7), ['from cy', 'from ada']);
+  await addToGroup(ada, g, ['Cy'], s, now + 8); await joinGroup(cy, g, s, now + 9);
+  assert.deepEqual(await texts(cy, g, s, now + 9), [], 'coming back showed what was said before');
+  await leaveGroup(ada, g, true, s, now + 10);
+  const left = await readDmWith(bex, g, s, now + 11);
+  assert.deepEqual([left.group.runs, left.messages.map((m) => m.text)], [true, ['from cy']], 'leaving left the words, or passed it to the wrong person');
+  await passGroup(bex, g, 'Cy', s, now + 11);
+  assert.equal((await readDmWith(cy, g, s, now + 12)).group.runs, true);
+  await leaveGroup(bex, g, false, s, now + 12); await leaveGroup(cy, g, false, s, now + 12);
+  await sweepDms(s, now + 13);
+  for (const p of ['dm-group/', 'dm-in/']) assert.deepEqual((await s.list({ prefix: p })).blobs, [], `${p} outlived the group`);
+}));
+
+test('a quiet group goes, its old words go from a live one, and Forget me takes a person and their words', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex, cy] = await groupOf(s, 'Ada', 'Bex', 'Cy');
+  const now = Math.max(Date.now(), LONG), day = 864e5;
+  const g = (await makeGroup(ada, 'Quiet', ['Bex', 'Cy'], s, now)).handle;
+  await joinGroup(bex, g, s, now);
+  assert.equal((await setDmTimer(bex, g, 1, s, now)).timer, 1);
+  await sendDm(ada, g, 'for a day', s, now);
+  await sweepDms(s, now + 2 * day);
+  assert.deepEqual([await texts(ada, g, s, now + 2 * day), await inGroupNames(ada, g, s, now + 2 * day)], [[], ['Ada', 'Bex']], 'a quiet day ended a group');
+  const raw = await s.get('dm-group/' + groupId(g), { type: 'json' });
+  assert.ok(raw.sealed === 1 && !JSON.stringify(raw).includes('Ada'), 'a group was written in the clear');
+  await sweepDms(s, now + 15 * day);
+  assert.equal((await readDmWith(ada, g, s, now + 15 * day)).error, 'which');
+  for (const p of ['dm-group/', 'dm-in/']) assert.deepEqual((await s.list({ prefix: p })).blobs, [], `${p} outlived a quiet group`);
+  const t = Date.now();
+  const h = (await makeGroup(ada, '', ['Bex', 'Cy'], s, t)).handle;
+  await joinGroup(bex, h, s, t);
+  await sendDm(ada, h, 'mine', s, t); await sendDm(bex, h, 'theirs', s, t);
+  await forgetDms('Ada', ada.since, s);
+  const after = await readDmWith(bex, h, s);
+  assert.deepEqual([after.messages.map((m) => m.text), after.group.people.map((x) => x.handle), after.group.runs], [['theirs'], ['Bex'], true]);
+  await forgetDms('Cy', cy.since, s);
+  assert.deepEqual((await readDmWith(bex, h, s)).group.asked, []);
+}));
+
+for (const etagOnRead of [true, false]) {
+  test(`fifteen at once in a group, etag on reads ${etagOnRead}: none told it went is missing, and it is never over its size`, () => withPasswords(async () => {
+    const s = memoryStore({ etagOnRead });
+    const all = await groupOf(s, ...Array.from({ length: GROUP_MAX + 4 }, (_, i) => `P${i}`));
+    const [ada, bex] = all;
+    const g = (await makeGroup(ada, '', ['P1'], s)).handle;
+    await joinGroup(bex, g, s);
+    const told = await Promise.allSettled(Array.from({ length: 15 }, (_, i) => sendDm(i % 2 ? ada : bex, g, `n ${i}`, s)));
+    const kept = new Set((await readDmWith(ada, g, s)).messages.map((m) => m.id));
+    for (const r of told) if (r.status === 'fulfilled') assert.ok(kept.has(r.value.sent.id), 'a message told it went is not there');
+    await Promise.allSettled(all.slice(2).map((x) => addToGroup(ada, g, [x.handle], s)));
+    const v = (await readDmWith(ada, g, s)).group;
+    assert.ok(v.people.length + v.asked.length <= GROUP_MAX, 'a race put a group over its size');
+    // Taken out while writing: what lands was written by somebody in it.
+    await Promise.allSettled([removeFromGroup(ada, g, 'P1', s), sendDm(bex, g, 'late', s)]);
+    assert.equal((await sendDm(bex, g, 'later', s)).error, 'which');
+  }));
+}
+
+test('a group’s message, invitation and ring reach who they should, and what is new is marked', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const dev = {};
+  for (const n of ['Ada', 'Bex', 'Cy', 'Dee']) { dev[n] = aDevice(); await keepDevice(dev[n], await claimedPassFor(n, s), { messages: true, ringing: true }, s); }
+  const [ada, bex, cy, dee] = ['Ada', 'Bex', 'Cy', 'Dee'].map((n) => person(n, 1));
+  for (const w of [ada, bex, cy, dee]) await setDmOpen(w, true, s);
+  const sent = []; const send = async (sub, payload) => { sent.push([Object.keys(dev).find((n) => dev[n].endpoint === sub.endpoint), payload]); return 201; };
+  const m = await makeGroup(ada, 'Tea', ['Bex', 'Cy', 'Dee'], s), g = m.handle;
+  await notifyDm('', 'Ada', '', true, s, readMods(''), send, m.tell);
+  assert.deepEqual(sent.map((x) => x[0]).sort(), ['Bex', 'Cy', 'Dee']);
+  assert.deepEqual(sent[0][1], { kind: 'dm', handle: 'Ada', asked: true, text: '', to: g, name: 'Tea' });
+  assert.deepEqual(noticeOf(sent[0][1]), { kind: 'dm', handle: 'Ada', asked: true, to: g }, 'the archive kept a group’s name');
+  assert.deepEqual((await newFor(bex, s)).dms, [g], 'an invitation was not marked');
+  for (const w of [bex, cy, dee]) await joinGroup(w, g, s);
+  await muteGroup(cy, g, true, s); await ignoreDm(dee, 'Ada', s);
+  sent.length = 0;
+  const r = await sendDm(ada, g, 'hello all', s);
+  await notifyDm(r.handle, 'Ada', r.sent, false, s, readMods(''), send, r.tell);
+  const c = await dmCallFor(ada, g, s);
+  await notifyDmCall(c.handle, 'Ada', s, readMods(''), send, c.tell);
+  assert.deepEqual(sent.map((x) => x[0]), ['Bex', 'Bex'], 'somebody who muted it, ignores the sender or sent it was told');
+  assert.equal(sent[1][1].call, true);
+  assert.deepEqual((await newFor(bex, s)).dms, [g]);
+  assert.deepEqual((await newFor(ada, s)).dms, [], 'your own message was new to you');
+  assert.deepEqual((await newFor(dee, s)).dms, [], 'somebody ignored marked a group new');
+  await markRead(bex, { dm: g }, Date.now(), s);
+  assert.deepEqual((await newFor(bex, s)).dms, []);
+}));
+
 import { ignoreDm, unignoreDm } from './lib.mjs';
 test('ignoring somebody tells them nothing, changes nothing for them, and keeps their conversation quiet', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
@@ -5318,7 +5494,7 @@ test('what is new to a claimed username is a mark worked out from what it read, 
   await noteLatest('the-den', now - 9000, s, now);
   let n = await newFor(ada, s, now);
   // hush is the asker's own block and ignore lists (2026-11-13), never a count.
-  assert.deepEqual(Object.keys(n).sort(), ['asking', 'dms', 'hush', 'latest', 'read'], 'the answer carried more than marks need');
+  assert.deepEqual(Object.keys(n).sort(), ['asking', 'dms', 'groups', 'hush', 'latest', 'read'], 'the answer carried more than marks need');
   assert.deepEqual(n.hush, { blocked: [], ignored: [] });
   assert.equal(n.latest[WORLD_CALL], now - 5000);
   assert.equal(n.latest['the-den'], now - 4000, 'the newest time went backwards');

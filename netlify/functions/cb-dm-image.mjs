@@ -8,7 +8,7 @@
    else. Only an accepted conversation takes a picture: a request is words
    only. Nothing about a picture is kept but the picture, whose it is, which
    conversation it is for and when, and it goes when its message goes. */
-import { dmReady, readPass, forumReader, putDmImage, getDmImage, cleanHandle, json, sameSite, IMG_MAX } from '../cb/lib.mjs';
+import { dmReady, readPass, forumReader, putDmImage, getDmImage, dmAddress, json, sameSite, IMG_MAX } from '../cb/lib.mjs';
 
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
 
@@ -30,7 +30,7 @@ export default async (req) => {
   if (!sameSite(req)) return json(403, { error: 'Messages only answer stimpunks.world.' });
   let asked = '';
   try { asked = decodeURIComponent(req.headers.get('x-cb-with') || ''); } catch (e) { asked = ''; }
-  const handle = cleanHandle(asked);
+  const handle = dmAddress(asked);
   if (!handle) return json(400, { error: 'Who is the picture for?' });
   const len = Number(req.headers.get('content-length') || 0);
   if (len > IMG_MAX) return json(413, { error: 'That picture is too big to send.' });
@@ -42,6 +42,7 @@ export default async (req) => {
     if (r.error === 'blocked') return json(403, { error: `You have blocked ${handle}. Unblock them, under Messages, to write to them.` });
     if (r.error === 'closed') return json(403, { error: `${handle} is not taking messages from you just now.` });
     if (r.error === 'bad') return json(400, { error: r.why });
+    if (r.error === 'which') return json(404, { error: 'You are not in that group any more, or it has gone.' });
     if (r.error) return json(400, { error: 'That picture did not go.' });
     return json(200, { id: r.id }, NOINDEX);
   } catch (e) {
