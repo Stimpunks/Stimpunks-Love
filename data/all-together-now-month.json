@@ -9,34 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-25T12:23Z",
+ "set": "2026-12-26T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-25T12:23:11Z"
+     "2026-12-26T12:25:22Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-25T12:23:11Z"
+     "2026-12-26T12:25:22Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "LpspzRc658w",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "Thanksgiving Throwback: Wild Turkey vs. Feral Hens",
-   "published": "2026-11-26T12:17:24Z",
-   "state": "screen",
-   "runs": 566,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "bQRu69vHf58",
    "source": "farming-while-beige",
@@ -95,26 +85,6 @@
    "published": "2026-12-14T11:24:19Z",
    "state": "screen",
    "runs": 219,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "VdkbWUNyzKs",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Making social media pay",
-   "published": "2026-11-25T14:19:02Z",
-   "state": "screen",
-   "runs": 174,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "xrkvbj0G6bA",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Lil Miss Danille still ain’t learned to mind her own business 😂",
-   "published": "2026-11-25T23:01:40Z",
-   "state": "screen",
-   "runs": 142,
    "channel": "Farming While Beige"
   },
   {
