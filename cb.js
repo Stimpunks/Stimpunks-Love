@@ -135,7 +135,9 @@
   /* THE CHAT PAGE (Ryan's ask, 2026-10-22: "a /chat page with a Discord style
      interface for our room chat channels"). chat.html is the radio on a page
      of its own, docked into the page rather than floating over it, at Full,
-     with every room's channel listed down the left in groups: Community
+     with every room's channel listed down the left in groups: Information
+     (Events, and the forums' Announcements, Introductions and Help desk, Ryan's
+     ask, 2026-12-26), Community
      (World, the Community Center, Dead Tired Society, Community Care, Show
      Your Work and every room at Cavendish Coworking), Interests (the forums'
      categories under Interests, Ryan's ask, 2026-12-26), Staff (the Town Hall's
@@ -3871,7 +3873,7 @@
         continue;
       }
       this.seen[m.id] = true;
-      var bot = !!(m.feed || m.joined);
+      var bot = saidByBot(m);
       var li = el('li', 'cb-msg' + (m.base ? ' cb-msg--base' : '') + (bot ? ' cb-msg--bot' : ''));
       li.dataset.id = m.id;
       var head = el('p', 'cb-head');
@@ -3900,6 +3902,7 @@
       said.cbAt = m.at || [];
       said.cbRoles = m.roles || [];
       if (m.joined) li.appendChild(this.joinedCard(said, m));
+      else if (m.topic) li.appendChild(this.topicCard(said, m));
       else if (bot) li.appendChild(feedCard(said, m.feed));
       else {
         li.appendChild(md(said, m.text));
@@ -3930,8 +3933,8 @@
          look at). cb.css shows them while a message is pointed at or has the
          keyboard in it, and always where nothing can point. */
       this.drawActs(li, m);
-      // A welcome folds away for somebody who ignores or blocks who it names.
-      li.cbHandle = m.joined || (bot ? '' : m.handle);
+      // A welcome or a topic folds away for somebody who ignores or blocks who it names.
+      li.cbHandle = saidOf(m) || (bot ? '' : m.handle);
       this.hushLi(li);
       this.log.insertBefore(li, pos);
       if (news && !(mine && m.handle === this.state.handle) && !this.hushOf(li.cbHandle)) this.speak(li);
@@ -4049,6 +4052,11 @@
     return card;
   }
 
+  // A message the street said itself (byBot in lib.mjs), and who it is about:
+  // whoever joined, or whoever started the topic, if a person did.
+  function saidByBot(m) { return !!(m.feed || m.joined || m.topic); }
+  function saidOf(m) { return m.joined || (m.topic && !m.topic.bot ? m.topic.by : ''); }
+
   /* A NEW ARRIVAL, said by The Feed or The Source on its own channel (Ryan's
      ask, 2026-10-23, after Discord's feed bots; runFeedBot in lib.mjs): the
      site, the item's name as a link that says where it goes, and for a commit
@@ -4090,6 +4098,29 @@
     b.addEventListener('click', function () { me.peek(m.joined, b, { handle: m.joined, claimed: true }); });
     p.appendChild(b);
     p.appendChild(document.createTextNode(m.text.indexOf(m.joined) === 0 ? m.text.slice(m.joined.length) : ' has joined the CB.'));
+    said.appendChild(p);
+    return said;
+  };
+
+  /* A NEW TOPIC, said by The forums on its category's channel (Ryan's ask,
+     2026-12-26; shareTopic in lib.mjs): whose it is, as a button that opens
+     their profile, and its title as the way to it. Never any of its words,
+     and a title is whatever somebody typed, so it is never read as Markdown. */
+  Radio.prototype.topicCard = function (said, m) {
+    var me = this, t = m.topic, p = el('p', 'cb-feed__item');
+    p.appendChild(document.createTextNode('New topic in ' + t.cat + ', from '));
+    if (t.bot) p.appendChild(document.createTextNode(t.by));
+    else {
+      var b = el('button', 'cb-handle', t.by);
+      b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { me.peek(t.by, b, { handle: t.by, claimed: true }); });
+      p.appendChild(b);
+    }
+    p.appendChild(document.createTextNode(': '));
+    var a = el('a', null, t.title);
+    a.href = '/forum.html#/t/' + t.id;
+    p.appendChild(a);
     said.appendChild(p);
     return said;
   };
@@ -4242,7 +4273,7 @@
     var to = null;
     for (var i = 0; i < list.length; i++) if (list[i].id === m.re) { to = list[i]; break; }
     // A quote of somebody you ignore or block says neither who nor what.
-    var hid = !!to && !!this.hushOf(to.joined || to.handle);
+    var hid = !!to && !!this.hushOf(saidOf(to) || to.handle);
     var key = to ? (hid ? 'hidden' : to.handle + '\n' + reWords(to)) : '';
     if (was && was.dataset.key === key) return;
     var held = !!was && was === this.box.getRootNode().activeElement;
@@ -4296,8 +4327,9 @@
     said.cbAt = m.at || [];
     said.cbRoles = m.roles || [];
     said.textContent = '';
-    md(said, text);
-    this.markAt(said, said.cbAt, said.cbRoles);
+    // A topic renamed in the forums is renamed here, drawn as it was.
+    if (m.topic) this.topicCard(said, m);
+    else { md(said, text); this.markAt(said, said.cbAt, said.cbRoles); }
     if (had !== !!text) this.drawActs(li, m);
   };
 
@@ -4350,10 +4382,10 @@
     /* TAKE TO THE FORUMS, for a claimed username, on a message with words in
        it, anywhere but a room that keeps to itself (the server refuses that
        too). It only ticks; the server copies the messages off the channel. */
-    if (m.text && !m.joined && forumPass(this.state.pass) && !(offList() && this.tunedRoom())) items.push(this.forumBtn(m));
+    if (m.text && !m.joined && !m.topic && forumPass(this.state.pass) && !(offList() && this.tunedRoom())) items.push(this.forumBtn(m));
     /* IGNORE (2026-11-13): somebody else's, never a room's bot. Block is on
        their profile, where its second press is. */
-    if (!m.feed && !m.joined && forumPass(this.state.pass) && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(m.handle)) {
+    if (!saidByBot(m) && forumPass(this.state.pass) && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(m.handle)) {
       var ig = el('button', 'cb-btn cb-ignore', 'Ignore ' + m.handle);
       ig.type = 'button';
       ig.setAttribute('aria-label', 'Ignore ' + m.handle + ': fold their messages away for you, and they are not told');
@@ -4826,7 +4858,7 @@
     var me = this, out = [];
     function add(h) { if (h && fold(h) !== fold(me.state.handle) && out.every(function (x) { return fold(x) !== fold(h); })) out.push(h); }
     // A room's feed bot is nobody to @mention.
-    (this.aired || []).forEach(function (m) { if (m.joined) add(m.joined); else if (!m.feed) add(m.handle); (m.at || []).forEach(add); });
+    (this.aired || []).forEach(function (m) { if (saidOf(m)) add(saidOf(m)); else if (!saidByBot(m)) add(m.handle); (m.at || []).forEach(add); });
     (this.people || []).forEach(function (p) { add(p.handle); });
     (this.atPicked || []).forEach(add);
     return out.sort(function (a, b) { return fold(a).localeCompare(fold(b)); });
@@ -5073,7 +5105,8 @@
      on the chat page first and everywhere on World the same day). */
   function worldWide() { return !!radio && radio.tunedRoom() === null; }
 
-  /* The groups make-chat.py wrote on the chat page: Community's rooms, World
+  /* The groups make-chat.py wrote on the chat page: Information's forum
+     categories, which stand after Events; Community's rooms, World
      first, in its order; Interests, the forums' categories in their group of
      that name, in the forums' order; Staff's, each with the roles that open it, as its
      Town Hall page carries them; and every other room by its tags, out of
@@ -5083,8 +5116,10 @@
     if (chatSpecs) return chatSpecs;
     var g = null, dock = chatDock();
     try { g = JSON.parse((dock && dock.getAttribute('data-chat-groups')) || 'null'); } catch (e) { g = null; }
+    function forumTags(l) { return Array.isArray(l) ? l.filter(function (t) { return typeof t === 'string' && FORUMTAG.test(t); }) : []; }
     chatSpecs = {
-      interests: g && Array.isArray(g.interests) ? g.interests.filter(function (t) { return typeof t === 'string' && FORUMTAG.test(t); }) : [],
+      information: forumTags(g && g.information),
+      interests: forumTags(g && g.interests),
       community: g && Array.isArray(g.community) ? g.community.filter(function (t) { return typeof t === 'string'; }) : [WORLD_CALL],
       staff: g && Array.isArray(g.staff) ? g.staff.filter(function (x) { return x && typeof x.tag === 'string' && Array.isArray(x.roles); }) : [],
       tagged: g && Array.isArray(g.tagged) ? g.tagged.filter(function (x) {
@@ -5102,7 +5137,9 @@
     return !!(s && s.base) && (key || x.roles.some(function (r) { return roles.indexOf(r) >= 0; }));
   }
 
-  /* THE GROUPS, Ryan's: Community is World, the Community Center, Dead Tired
+  /* THE GROUPS, Ryan's: Information, first (his ask, 2026-12-26), is Events,
+     which is a list and no channel, and the channels of the forums'
+     Announcements, Introductions and Help desk; Community is World, the Community Center, Dead Tired
      Society, Community Care, Show Your Work and Cavendish Coworking's rooms;
      Interests, under it (Ryan's ask, 2026-12-26), is every category the forums
      keep under Interests, listed by its own name because the heading says what
@@ -5121,19 +5158,25 @@
      which the street's list does not name; never this page, which is no
      channel; and the World room once, as World, whose channel it is. */
   function chatChannels(s) {
-    var spec = chatSpec(), taken = {}, staffed = {}, community = [], interests = [], staff = [], tagged = [], seen = {}, cats = [], more = [];
+    var spec = chatSpec(), taken = {}, staffed = {}, information = [], community = [], interests = [], staff = [], tagged = [], seen = {}, cats = [], more = [];
     taken[CHAT_PAGE] = staffed[CHAT_PAGE] = staffed[WORLD_CALL] = true;
     spec.community.forEach(function (t) {
       taken[t] = true;
       if (t === WORLD_CALL) community.push(byTag[WORLD_CALL] || { tag: WORLD_CALL, name: 'World', path: '/' + WORLD_CALL + '.html' });
       else if (byTag[t]) community.push(byTag[t]);
     });
-    spec.interests.forEach(function (t) {
-      var r = byTag[t];
-      if (!r || !r.forum || r.locked) return;
-      seen[t] = true;
-      interests.push({ tag: r.tag, name: r.name, short: r.name.replace(/^The forums: /, ''), path: r.path, about: r.about, forum: true });
-    });
+    // The forums' categories a heading already explains, each by its own name.
+    function forumsIn(list) {
+      return function (t) {
+        var r = byTag[t];
+        if (!r || !r.forum || r.locked) return;
+        seen[t] = true;
+        list.push({ tag: r.tag, name: r.name, short: r.name.replace(/^The forums: /, ''), path: r.path, about: r.about, forum: true });
+      };
+    }
+    if (radio && radio.evSec) information.push({ ev: true, tag: 'events', name: 'Events' });
+    spec.information.forEach(forumsIn(information));
+    spec.interests.forEach(forumsIn(interests));
     spec.staff.forEach(function (x) {
       taken[x.tag] = staffed[x.tag] = true;
       if (byTag[x.tag] && mayStaff(s, x)) staff.push(byTag[x.tag]);
@@ -5164,6 +5207,7 @@
       dms = dms.slice(0, 1).concat(dms.slice(1).sort(function (x, y) { return y.t - x.t; }));
     }
     return [
+      { key: 'information', name: 'Information', rooms: information },
       { key: 'community', name: 'Community', rooms: community },
       { key: 'interests', name: 'Interests', rooms: interests },
       { key: 'dm', name: 'Direct messages', rooms: dms },
@@ -5385,8 +5429,8 @@
     this.chatChan = chanSec;
     this.chatView = 'channel';
     if (dmSec && this.dmBox) { chanSec.parentNode.insertBefore(dmSec, chanSec.nextSibling); dmSec.hidden = true; }
-    /* EVENTS IN THE MIDDLE TOO (2026-10-23): Events, at the top of the
-       channels, puts the list of events where the channel was, as tall as the
+    /* EVENTS IN THE MIDDLE TOO (2026-10-23): Events, first under
+       Information, puts the list of events where the channel was, as tall as the
        column, with its address #events, and an event's #events/<id>. */
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
     this.chatFolded = {};
@@ -6411,7 +6455,7 @@
      in the Inbox: where, who, when and its words, drawn as the log draws them,
      and nothing to press yet. */
   Radio.prototype.hitLi = function (m, where) {
-    var bot = !!(m.feed || m.joined), li = el('li', 'cb-msg cb-hit');
+    var bot = saidByBot(m), li = el('li', 'cb-msg cb-hit');
     var head = el('p', 'cb-head');
     head.appendChild(el('span', 'cb-hit-where', where));
     head.appendChild(el('b', 'cb-handle', m.handle));
@@ -6424,6 +6468,7 @@
     li.appendChild(head);
     var said = el('div', 'cb-text' + (bot ? ' cb-feed' : ''));
     if (m.joined) { said.textContent = m.text; li.appendChild(said); }
+    else if (m.topic) li.appendChild(this.topicCard(said, m));
     else if (bot) li.appendChild(feedCard(said, m.feed));
     else { li.appendChild(md(said, m.text)); this.markAt(said, m.at || [], m.roles || []); }
     if (m.img) said.appendChild(el('p', 'cb-quiet', m.alt ? 'A picture: ' + m.alt : 'A picture, with no description.'));
@@ -6697,27 +6742,6 @@
     box.textContent = '';
     this.chatLinks = [];
     this.chatGroupEls = [];
-    /* EVENTS, at the top, as on Discord: no group of its own, and saying
-       "on now" while something you can see is. */
-    if (this.evSec) {
-      var ew = el('div', 'cb-chan-group cb-chan-group--events'), eul = el('ul', 'cb-chan-list'), eli = el('li');
-      var ea = el('a', 'cb-chan cb-chan--events');
-      ea.href = '#events';
-      ea.dataset.tag = 'events';
-      ea.tabIndex = -1;
-      ea.appendChild(el('span', 'cb-chan-name', 'Events'));
-      // A space between, so a screen reader says "Events on now" and not one word.
-      ea.appendChild(document.createTextNode(' '));
-      var note = this.chatEvNote = el('span', 'cb-chan-note', 'on now');
-      note.hidden = true;
-      ea.appendChild(note);
-      eli.appendChild(ea);
-      eul.appendChild(eli);
-      ew.appendChild(eul);
-      box.appendChild(ew);
-      this.chatLinks.push({ tag: 'events', a: ea, li: eli, ev: true });
-      this.evDraw();
-    }
     groups.forEach(function (g) {
       var wrap = el('div', 'cb-chan-group');
       var h = el('h3', 'cb-h3 cb-chan-h');
@@ -6730,7 +6754,19 @@
       wrap.appendChild(h);
       g.rooms.forEach(function (r) {
         var li = el('li'), a;
-        if (r.dm != null) {
+        /* EVENTS, a list and no channel, so with no menu, and saying "on now"
+           while something you can see is. */
+        if (r.ev) {
+          a = el('a', 'cb-chan cb-chan--events');
+          a.href = '#events';
+          a.dataset.tag = 'events';
+          a.appendChild(el('span', 'cb-chan-name', r.name));
+          // A space between, so a screen reader says "Events on now" and not one word.
+          a.appendChild(document.createTextNode(' '));
+          var note = me.chatEvNote = el('span', 'cb-chan-note', 'on now');
+          note.hidden = true;
+          a.appendChild(note);
+        } else if (r.dm != null) {
           // A conversation is no address, so it is a button, and says whose.
           a = el('button', 'cb-chan cb-chan--dm');
           a.type = 'button';
@@ -6752,7 +6788,7 @@
         a.tabIndex = -1;
         li.appendChild(a);
         // A channel's own menu, beside it, and a conversation's (see chanMenu); All messages has none.
-        if (r.dm == null || r.dm) {
+        if (!r.ev && (r.dm == null || r.dm)) {
           li.className = 'cb-chan-row';
           var mb0 = el('button', 'cb-btn cb-ico cb-chan-menu');
           mb0.type = 'button';
@@ -6782,7 +6818,7 @@
           });
         }
         ul.appendChild(li);
-        me.chatLinks.push({ tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm });
+        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm });
       });
       wrap.appendChild(ul);
       box.appendChild(wrap);
@@ -6794,6 +6830,7 @@
         me.chatFilter();
       });
     });
+    if (this.evSec) this.evDraw();
     this.chatFilter();
     this.chatLinks.forEach(function (x) { if (x.dm === '') me.chatDmAll = x.a; });
     if (keep) {
@@ -6811,6 +6848,7 @@
       hit = {};
       findRooms(q).forEach(function (x) { hit[x.room.tag] = true; });
       var fq = fold(q);
+      if ('events'.indexOf(fq) >= 0) hit.events = true;
       this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
       // A tag's name finds the channels under it: "pets" finds the Pets group whole.
       (this.chatGroupEls || []).forEach(function (g) {
@@ -15763,8 +15801,8 @@
      message came from a claimed username, a claimed pass. A BASE message is
      only ever the base's. */
   Radio.prototype.mine = function (m) {
-    if (m.joined) return fold(m.joined) === fold(this.state.handle) && claimedPass(this.state.pass);
-    if (m.base || m.feed || fold(m.handle) !== fold(this.state.handle)) return false;
+    if (saidOf(m)) return fold(saidOf(m)) === fold(this.state.handle) && claimedPass(this.state.pass);
+    if (m.base || saidByBot(m) || fold(m.handle) !== fold(this.state.handle)) return false;
     return !m.claimed || claimedPass(this.state.pass);
   };
 
@@ -15772,7 +15810,7 @@
      claimed username's message only with a claimed pass; a BASE message only
      with the base's. Unlike Take off, the base gets no further than its own. */
   Radio.prototype.mayEdit = function (m) {
-    if (m.feed || m.joined || fold(m.handle) !== fold(this.state.handle)) return false;
+    if (saidByBot(m) || fold(m.handle) !== fold(this.state.handle)) return false;
     if (m.base) return !!this.state.base;
     return !m.claimed || claimedPass(this.state.pass);
   };

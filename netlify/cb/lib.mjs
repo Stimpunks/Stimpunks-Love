@@ -6680,7 +6680,7 @@ export function feedRooms() {
 export function sourceSkips(title) { return SOURCE_SKIP.test(String(title || '')); }
 export function botWord(h) {
   const f = foldHandle(h);
-  return !!f && (f === foldHandle(JOIN_NAME) || [...Object.values(FEED_NAMES), FORUM_BOT_NAME].some((n) => foldHandle(n) === f));
+  return !!f && (f === foldHandle(JOIN_NAME) || f === foldHandle(FORUM_SAYS) || [...Object.values(FEED_NAMES), FORUM_BOT_NAME].some((n) => foldHandle(n) === f));
 }
 
 /* ── Somebody new, said on the Community Center's channel ───────────────────
@@ -6715,7 +6715,7 @@ export const JOIN_ROOM = 'community-center';
 export const JOIN_NAME = 'The Community Center';
 export const joinWords = (handle) => `${handle} has joined the CB. Come and say hello.`;
 /* A message the street said itself, which is nobody talking. */
-const byBot = (m) => !!(m && (m.feed || m.joined));
+const byBot = (m) => !!(m && (m.feed || m.joined || m.topic));
 
 export async function announceJoin(handle, s = store(), now = Date.now(), notify = notifyMessage) {
   const joined = cleanHandle(handle);
@@ -6732,6 +6732,90 @@ export async function forgetJoined(handle, s = store()) {
   const f = foldHandle(handle), is = (m) => !!m.joined && foldHandle(m.joined) === f;
   await updateRoomTalk(JOIN_ROOM, (log) => (log.some(is) ? log.filter((m) => !is(m)) : null), s);
   return true;
+}
+
+/* ── A new topic in the forums, said on its category's channel ─────────────
+
+   Ryan's ask, 2026-12-26: "Automatically share posts published to forums in
+   their respective channels." When a topic is started, its category's room
+   (forumRoomOf, so a subcategory's is its top category's) hears it. A REPLY IS
+   NOT SAID: a topic is news of itself once, and every reply on the channel
+   too would be the thread twice and a notification for each.
+
+   IT SAYS WHO, WHERE, THE TITLE AND THE WAY TO IT, and never any of the post's
+   words, which stay in the forums where their writer can change them, take
+   them down and see how long they are kept: The Feed's rule about a summary.
+   The channel is read by exactly the people who can read the category
+   (roomAllows hands its tag to forumAllows), so a staff category's topics are
+   said to its own readers and to nobody else.
+
+   THE TOPIC IS THE RECORD AND THIS ONLY POINTS AT IT. fixShares reads a
+   channel's pointers against the topics they name: one taken down or gone is
+   taken off, a renamed one is renamed, and one moved to another category goes
+   to that category's channel, where it was in time, telling nobody again.
+   changeTopic calls it whenever one of those happens, and sweepForum every
+   hour, which catches a topic past its date and a channel too busy to change.
+   It lasts two weeks at most and never longer than its category keeps topics.
+
+   IT IS THE FORUMS' OWN MESSAGE, MARKED BOT, under FORUM_SAYS, which is
+   nobody's username (botWord). Nobody edits it; whoever started the topic can
+   take it off, and so can the base (canTakeOff). It tells whoever follows the
+   room, as a person's message does (notifyMessage), but never whoever started
+   it, nobody who ignores or blocks them, and nobody as a mention. A topic
+   Claude starts (forumBot) is said and rings no device; one brought from
+   Notion (importTopic) is not said at all. */
+export const FORUM_SAYS = 'The forums';
+const topicWords = (x) => `New topic in ${x.cat}, from ${x.by}: ${x.title}`;
+function pointerTo(t, now = Date.now()) {
+  const x = { id: t.id, cat: forumCat(t.cat, now).name, title: t.title, by: t.handle };
+  if (t.bot) x.bot = true;
+  return x;
+}
+function shareLife(t, at, now) {
+  const goes = goesAt(at, keepOf(forumCat(t.cat, now)));
+  return goes === null ? LIFE : Math.min(LIFE, goes - at);
+}
+
+export async function shareTopic(topic, s = store(), now = Date.now(), notify = notifyMessage) {
+  const room = topic && forumRoomOf(topic.cat, now);
+  if (!room) return null;
+  const x = pointerTo(topic, now);
+  const msg = { id: randomUUID(), handle: FORUM_SAYS, text: topicWords(x), t: now, base: false, claimed: false, topic: x, life: shareLife(topic, now, now) };
+  await updateRoomTalk(room, (log) => log.concat(msg), s);
+  await noteLatest(room, msg.t, s).catch(() => false);
+  if (!topic.bot) await notify(msg, room, s).catch(() => []);
+  return msg;
+}
+
+export async function fixShares(room, s = store(), now = Date.now()) {
+  const said = (await readRoomTalk(room, s, now)).messages.filter((m) => m.topic);
+  if (!said.length) return 0;
+  await loadForumRules(s, now);
+  const next = new Map(), moved = [];
+  for (const m of said) {
+    const t = await readTopic(m.topic.id, s), cat = t && forumCat(t.cat, now);
+    if (!cat || !topicLive(summaryOf(t), cat, now)) { next.set(m.id, null); continue; }
+    const x = pointerTo(t, now), to = forumRoomOf(t.cat, now);
+    if (to !== room) {
+      next.set(m.id, null);
+      moved.push([to, { id: m.id, handle: FORUM_SAYS, text: topicWords(x), t: m.t, base: false, claimed: false, topic: x, life: shareLife(t, m.t, now) }]);
+    } else if (topicWords(x) !== m.text) next.set(m.id, { topic: x, text: topicWords(x) });
+  }
+  if (!next.size) return 0;
+  // Off the old channel first: a topic moved somewhere fewer people read must not wait on the new one.
+  await updateRoomTalk(room, (log) => (log.some((m) => next.has(m.id))
+    ? log.filter((m) => next.get(m.id) !== null).map((m) => (next.has(m.id) ? { ...m, ...next.get(m.id) } : m)) : null), s);
+  for (const [to, m] of moved) {
+    await updateRoomTalk(to, (log) => (log.some((y) => y.id === m.id) ? null : log.concat(m).sort((a, b) => a.t - b.t)), s);
+  }
+  return next.size;
+}
+
+/* What a radio is sent of one, each part checked again. */
+export function shapePointer(x) {
+  const id = x && topicId(x.id), title = x && cleanForumTitle(x.title), by = x && cleanHandle(x.by);
+  if (!id || !title || !by || typeof x.cat !== 'string' || !x.cat) return null;
+  return { id, title, by, cat: [...x.cat].slice(0, 80).join(''), ...(x.bot === true ? { bot: true } : {}) };
 }
 
 /* Reading a feed: RSS 2.0 for The Feed's wires and GitHub's Atom for The
@@ -11218,7 +11302,8 @@ export async function cbTranscript(who, from, s = store(), cat = null) {
   if (!ids.length) return { error: 'Tick at least one message to take to the forums.' };
   const { messages } = await readTuned(room, s);
   // A welcome stays on the channel, for its two weeks (announceJoin): a topic could keep it for good.
-  const picked = messages.filter((m) => ids.includes(m.id) && m.text && !m.joined);
+  // A pointer to a topic does too (shareTopic): copied elsewhere, it would outlast the topic.
+  const picked = messages.filter((m) => ids.includes(m.id) && m.text && !m.joined && !m.topic);
   if (!picked.length) return { error: 'None of those messages is on the channel any more, or none of them has words in it.' };
   return { cb: { room, day: today(), messages: picked.map((m) => {
     const c = { id: m.id, handle: m.handle, t: m.t, text: m.text };
@@ -11302,12 +11387,13 @@ export async function startTopic(who, f, s = store(), now = Date.now(), get = sa
    null with a reason in why, or false to delete it. Refuses a topic the
    writer cannot see, or that has gone. */
 async function changeTopic(who, id, now, s, change) {
-  let why = null, gone = false, cat0 = null;
+  let why = null, gone = false, cat0 = null, title0 = null;
   const next = await updateDoc(topicKey(id), (t) => {
     why = null; gone = false;
     if (!t) { why = GONE; return null; }
     const cat = forumCat(t.cat, now);
     cat0 = t.cat;
+    title0 = t.title;
     if (!forumAllows(who, cat) || !topicLive(summaryOf(t), cat, now)) { why = GONE; return null; }
     const r = change(structuredClone(t), cat);
     if (r && r.why) { why = r.why; return null; }
@@ -11316,6 +11402,8 @@ async function changeTopic(who, id, now, s, change) {
     return r;
   }, s);
   if (why) return { error: why };
+  // Its pointer on the channel follows it (fixShares); a channel too busy now is put right by the hourly sweep.
+  if (gone || (next && (next.cat !== cat0 || next.title !== title0))) await fixShares(forumRoomOf(cat0, now), s, now).catch(() => 0);
   if (gone) { await listQuietly(cat0, () => unindexTopic(cat0, id, s), s); await dropOwner(FP, id, s); return { gone: true }; }
   if (next && next.cat !== cat0) await listQuietly(cat0, () => unindexTopic(cat0, id, s), s);
   if (next) await listQuietly(next.cat, () => indexTopic(next, s), s);
@@ -11729,8 +11817,9 @@ export async function retagTopic(who, id, f, s = store(), now = Date.now()) {
        downs, no pictures or files, no polls, no moving, no pinning;
      · always under FORUM_BOT_NAME, a name nobody can claim (botWord), marked
        `bot` on the topic and the post and never `base`, so the page says BOT;
-     · it calls no role (mentionableRoles) and tells nobody: nothing here calls
-       notifyForum, so an @mention in its words rings no device. */
+     · it calls no role (mentionableRoles) and rings no device: nothing here
+       calls notifyForum, and a page it starts is said on its category's
+       channel without telling anybody's devices (shareTopic). */
 export const FORUM_BOT_NAME = 'Claude';
 export const FORUM_BOT_MAX = 300000;
 function forumBotKey() {
@@ -11917,6 +12006,8 @@ export async function sweepForum(s = store(), now = Date.now()) {
     else { await s.delete(topicKey(id)); await dropOwner(FP, id, s); await dropLinksFrom(`post:${id}/`, false, s); }
   }
   await sweepForumFiles(there, s, now);
+  // What each category's channel still says of topics that have gone, moved or been renamed.
+  for (const c of forumCategories(now)) if (!c.parent) await fixShares(FORUM_ROOM + c.slug, s, now).catch(() => 0);
 }
 
 async function blobMeta(s, key) {
@@ -12979,8 +13070,9 @@ export function notifyEdit(msg, before, room, s = store(), mods = readMods(), se
 async function tellDevices(msg, room, before, s, mods, send, to = null) {
   if (send === sendPush && !pushReady()) return [];
   const devs = await readDevices(s);
-  // A welcome (announceJoin) is about the username it names, and never a mention of anybody.
-  const about = msg.joined || msg.handle;
+  // A welcome (announceJoin) is about the username it names, and a topic (shareTopic)
+  // about whoever started it, and neither is ever a mention of anybody.
+  const about = msg.joined || (msg.topic && msg.topic.by) || msg.handle;
   const from = foldHandle(about), quiet = !!(room && quietRoom(room));
   // The roles it calls that it did not call before an edit (ROLE_ANYBODY).
   const called = quiet ? [] : keptRoles(msg.roles).filter((r) => !(before && atName(before, r)));
@@ -12990,7 +13082,7 @@ async function tellDevices(msg, room, before, s, mods, send, to = null) {
     const w = d.want || {};
     const h = d.pass && d.pass.handle;
     const followed = before === null && (room ? followsRoom(w, room) : wants(w, 'world'));
-    const named = wants(w, 'mentions') && !quiet && !msg.joined && mentions(msg.text, h) && !(before && mentions(before, h));
+    const named = wants(w, 'mentions') && !quiet && !byBot(msg) && mentions(msg.text, h) && !(before && mentions(before, h));
     let answered = before === null && !!to && wants(w, 'replies') && !quiet && d.fold === foldHandle(to.handle);
     // Only a moderator's pass can hold a role, so no other device is read for one.
     let role = called.length && wants(w, 'mentions') && d.pass && d.pass.kind === 'base' ? called : null;
@@ -13013,7 +13105,8 @@ async function tellDevices(msg, room, before, s, mods, send, to = null) {
     }
     const what = msg.img ? 'picture' : (msg.sticker || msg.avatar || msg.chimera || msg.patch || msg.jacket) ? 'sticker' : '';
     const why = answered ? 'reply' : named || role ? 'mention' : 'channel';
-    const payload = { kind: 'message', why, handle: msg.handle, room: room || '', text, what, id: msg.id };
+    // A topic is news from whoever started it.
+    const payload = { kind: 'message', why, handle: msg.topic ? msg.topic.by : msg.handle, room: room || '', text, what, id: msg.id };
     // Called as a role and not by name: which role, so the notification can say so.
     if (why === 'mention' && !named) payload.as = role;
     // A forum category's room is in no public list, so it says its own name.
@@ -13448,6 +13541,8 @@ export function canTakeOff(who, m) {
   if (who.role === 'base') return true;
   // Somebody's own welcome (announceJoin) is about them, so it is theirs to take off.
   if (m.joined) return !!who.account && foldHandle(m.joined) === foldHandle(who.handle);
+  // A pointer to a topic (shareTopic) is whoever started it's, never the bot's.
+  if (m.topic) return !!who.account && !m.topic.bot && foldHandle(m.topic.by) === foldHandle(who.handle);
   // What a room's feed bot said is nobody's, so only the base takes it off.
   if (m.base || m.feed) return false;
   if (foldHandle(m.handle) !== foldHandle(who.handle)) return false;
@@ -13661,6 +13756,9 @@ export function shape(messages) {
     // Somebody new, said by the Community Center (announceJoin), marked BOT too.
     const jn = m.joined && cleanHandle(m.joined);
     if (jn) out.joined = jn;
+    // A new topic, said by the forums on its category's channel (shareTopic).
+    const tp = m.topic && shapePointer(m.topic);
+    if (tp) out.topic = tp;
     // The cards its links unfurled into (unfurlMessage).
     const links = Array.isArray(m.links) ? m.links.map(shapeChatPreview).filter(Boolean) : [];
     if (links.length) out.links = links;

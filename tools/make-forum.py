@@ -92,6 +92,9 @@ noticing (netlify/cb/lib.test.mjs tests what the code does):
   · THE RADIO TYPING MESSAGES IN. cb.js only says which messages to take; the
     server copies them off the channel, so nobody can quote somebody into
     saying anything. cb.js must never send to /cb/forum.
+  · A TOPIC SAID ON THE CHANNEL WITH ITS WORDS, OR LEFT THERE AFTER IT HAS
+    GONE. Ryan's ask, 2026-12-26: a new topic is said on its category's channel
+    (check_share).
   · A CATEGORY'S ROOM ON THE CB LOCKED BY ANYTHING BUT THE CATEGORY. Ryan's
     ask and calls, 2026-10-21: the radio's This room follows the category
     being read, and every category is a room under FORUM_ROOM and its slug,
@@ -774,6 +777,36 @@ def check_bot(lib):
         problems.append("privacy.html: the Wiki's bot needs its section (#forum-bot) saying what its key can read and write.")
 
 
+def check_share(lib):
+    """A NEW TOPIC SAID ON ITS CATEGORY'S CHANNEL (Ryan's ask, 2026-12-26): who,
+    where, the title and the way to it, never the words, on the room its own
+    readers hear, and true to the topic after that."""
+    def inner(name):
+        m = re.search(rf"\n(?:export )?(?:async )?function {name}\(.*?\n\}}", lib, re.S)
+        return m.group(0) if m else ""
+    pt, sh, fx = inner("pointerTo"), inner("shareTopic"), inner("fixShares")
+    if "{ id: t.id, cat: forumCat(t.cat, now).name, title: t.title, by: t.handle }" not in pt or re.search(r"posts|body", pt + sh):
+        problems.append(f"{LIB.name}: what a channel says of a new topic is its id, category, title and starter, and never any of its words, "
+                        "which would stay on the channel after the post was changed or taken down.")
+    if "forumRoomOf(topic.cat, now)" not in sh:
+        problems.append(f"{LIB.name}: shareTopic must say a topic on its own category's room, which only its readers hear.")
+    if "if (!topic.bot) await notify(" not in sh:
+        problems.append(f"{LIB.name}: shareTopic must ring no device for a page the bot starts.")
+    if "topicLive(" not in fx or "to !== room" not in fx:
+        problems.append(f"{LIB.name}: fixShares must take a pointer off when its topic has gone, and move it with its topic.")
+    if "fixShares(" not in inner("changeTopic") or "fixShares(" not in fn(lib, "sweepForum"):
+        problems.append(f"{LIB.name}: changeTopic and the hourly sweep must both keep the channels true to the topics (fixShares).")
+    if "shareTopic(" in fn(lib, "importTopic"):
+        problems.append(f"{LIB.name}: a page brought from Notion is announced nowhere.")
+    if "b.action === 'start' ? shareTopic(r.topic).catch(" not in (ROOT / "netlify/functions/cb-forum.mjs").read_text():
+        problems.append("cb-forum.mjs: a new topic is not said on its channel, or a busy channel can fail a post.")
+    card = re.search(r"Radio\.prototype\.topicCard = function.*?\n  \};", CB.read_text(), re.S)
+    if not card or re.search(r"\bmd\(|innerHTML", card.group(0)):
+        problems.append(f"{CB.name}: topicCard is missing or reads a title as Markdown. A title is whatever somebody typed.")
+    if 'id="new-topics"' not in PRIVACY.read_text():
+        problems.append(f"{PRIVACY.name}: has lost what is said when somebody starts a topic (#new-topics).")
+
+
 def check_tab():
     """THE TAB'S TITLE (2026-10-26): a topic's or a category's name, and only
     "Staff" for a staff category, whose topics can name somebody and would land
@@ -838,6 +871,7 @@ def main():
     check_cb()
     check_sealed(lib)
     check_bot(lib)
+    check_share(lib)
     check_tab()
     check_export()
     if problems:

@@ -10504,3 +10504,75 @@ test('deleting a username takes its welcome with it and leaves everybody else\'s
   // Nobody announced: nothing to forget, and nothing written.
   assert.equal(await forgetJoined('Nobody', memoryStore({ etagOnRead: true })), true);
 }));
+
+// A NEW TOPIC, SAID ON ITS CATEGORY'S CHANNEL (Ryan's ask, 2026-12-26).
+import { shareTopic, fixShares, FORUM_SAYS } from './lib.mjs';
+
+const TALK = async (slug, s, t) => shape((await readRoomTalk('forum-' + slug, s, t)).messages);
+test('a new topic is said on its category\'s channel by its title and never its words, and follows the topic after that', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true }), told = [], t = Date.now(), quiet = async () => [];
+  const mod = { ...ADA, handle: 'Mo', role: 'base', roles: new Set(['moderator']) };
+  const { topic } = await startTopic(ADA, { cat: 'introductions', title: 'Hello from *Ada* @Bex', body: 'a private sort of sentence' }, s, t, NO_NET);
+  const m = await shareTopic(topic, s, t, async (msg, room) => { told.push(room); });
+  assert.deepEqual(told, ['forum-introductions']);
+  assert.ok(!JSON.stringify(m).includes('private sort'), 'the post\'s words are on the channel');
+  let [out] = await TALK('introductions', s, t);
+  assert.equal(out.handle, FORUM_SAYS); assert.ok(botWord(FORUM_SAYS));
+  assert.deepEqual(out.topic, { id: topic.id, title: 'Hello from *Ada* @Bex', by: ADA.handle, cat: 'Introductions' });
+  // Nobody edits it; whoever started the topic takes it off, and so does the base.
+  const on = (handle, account = true) => ({ handle, role: 'mobile', account, roles: new Set() });
+  assert.ok(canTakeOff(on(ADA.handle), m)); assert.ok(canTakeOff(mod, m));
+  assert.equal(canTakeOff(on('Bex'), m), false); assert.equal(canTakeOff(on(ADA.handle, false), m), false); assert.equal(canTakeOff(on(FORUM_SAYS), m), false);
+  for (const who of [on(ADA.handle), mod, on(FORUM_SAYS)]) assert.equal(canEdit(who, m), false);
+  // It cannot be carried back into the forums, where it would outlast its topic.
+  assert.match((await cbTranscript(ADA, { room: 'forum-introductions', ids: [m.id] }, s)).error, /None of those/);
+  // Renamed, it is renamed; the channel a month on, or for good, never keeps it past two weeks.
+  await editPost(ADA, topic.id, topic.posts[0].id, { title: 'Hello again', body: 'x' }, s, t + 1, NO_NET);
+  [out] = await TALK('introductions', s, t);
+  assert.equal(out.topic.title, 'Hello again'); assert.match(out.text, /Hello again$/);
+  assert.equal(onAir(m, t + LIFE, 0), false);
+  // Moved, it is on the new channel where it was in time, and off the old one.
+  assert.ok(!(await moderateTopic(mod, topic.id, { move: 'help-desk' }, s, t + 2)).error);
+  assert.equal((await TALK('introductions', s, t)).length, 0);
+  [out] = await TALK('help-desk', s, t);
+  assert.equal(out.id, m.id); assert.equal(out.t, t); assert.equal(out.topic.cat, 'Help desk');
+  // Taken down, it goes.
+  assert.ok((await removeTopic(ADA, topic.id, s, t + 3)).gone);
+  assert.equal((await TALK('help-desk', s, t)).length, 0);
+  // A category that keeps topics a week keeps this no longer; a topic gone by itself takes it at the sweep.
+  const c = (await startTopic(ADA, { cat: 'coping', title: 'A hard day', body: 'x' }, s, t, NO_NET)).topic;
+  const cm = await shareTopic(c, s, t, quiet);
+  assert.equal(cm.life, 7 * 86400000);
+  await s.delete('forum/t/' + c.id);
+  await sweepForum(s, t + 4);
+  assert.equal((await TALK('coping', s, t)).length, 0, 'the channel still points at a topic that has gone');
+  // What Claude starts is said, and rings no device.
+  let rang = 0;
+  await shareTopic({ ...topic, cat: 'wiki', bot: true, handle: 'Claude' }, s, t, async () => { rang++; });
+  [out] = await TALK('wiki', s, t);
+  assert.equal(out.topic.bot, true); assert.equal(rang, 0);
+  assert.equal(await fixShares('forum-nature', s, t), 0);
+}));
+
+test('fifteen topics started at once are all said on the channel', () => withPasswords(async () => {
+  for (const etagOnRead of [true, false]) {
+    const s = memoryStore({ etagOnRead }), t = Date.now(), quiet = async () => [];
+    const all = await Promise.allSettled(Array.from({ length: 15 }, (_, i) => shareTopic({ id: 't' + String(i).padStart(12, '0'), cat: 'help-desk', title: 'T' + i, handle: 'P' + i }, s, t, quiet)));
+    const kept = new Set((await TALK('help-desk', s, t)).map((m) => m.id));
+    for (const r of all) if (r.status === 'fulfilled') assert.ok(kept.has(r.value.id), 'a topic told it was said is missing'); else assert.equal(r.reason.message, 'busy');
+  }
+}));
+
+test('a new topic tells whoever follows its channel, never whoever started it, and is nobody\'s mention', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true }), sent = [];
+  const send = async (sub, payload) => { sent.push(payload); return 201; };
+  const ring = (msg, room, st) => notifyMessage(msg, room, st, readMods(''), send);
+  const wants = { Fay: { rooms: ['forum-nature'] }, Ada: { rooms: ['forum-nature'] }, Bex: { mentions: true } };
+  for (const [h, want] of Object.entries(wants)) {
+    await claimAccount(h, 'a long enough phrase', s, 9, null);
+    await keepDevice(aDevice(), issueAccountPass(h, (await readAccount(h, s)).v), want, s);
+  }
+  const m = await shareTopic({ id: 'tAAAAAAAAAAAA', cat: 'nature', title: 'Moss for @Bex', handle: 'Ada' }, s, Date.now(), ring);
+  assert.equal(sent.length, 1, 'somebody who should not have been told was, or a follower was not');
+  assert.deepEqual([sent[0].handle, sent[0].room, sent[0].why, sent[0].id], ['Ada', 'forum-nature', 'channel', m.id]);
+}));

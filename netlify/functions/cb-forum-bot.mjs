@@ -11,8 +11,9 @@
      { action: 'tags', id, tags }                  a page's tags, all of them
      { test: true }                                whether the bot is open
    Only in the Wiki and in Team Docs, always under its own name
-   marked BOT, and telling nobody. See ../cb/lib.mjs, the Wiki's bot. */
-import { forumBotReady, forumBotSigned, forumBot, json, FORUM_BOT_MAX } from '../cb/lib.mjs';
+   marked BOT, and ringing no device: a page it starts is said on its
+   category's channel, as anybody's is (shareTopic). See ../cb/lib.mjs, the Wiki's bot. */
+import { forumBotReady, forumBotSigned, forumBot, readTopic, shareTopic, json, FORUM_BOT_MAX } from '../cb/lib.mjs';
 
 // Never for search engines, and never cached anywhere.
 const QUIET = { 'x-robots-tag': 'noindex', 'cache-control': 'no-store' };
@@ -28,6 +29,7 @@ export default async (req) => {
   try {
     const r = await forumBot(b);
     if (r.error) return json(400, { error: r.error }, QUIET);
+    if (b.action === 'start' && r.page) await readTopic(r.page.id).then((t) => shareTopic(t)).catch(() => null);
     return json(200, { ok: true, ...r }, QUIET);
   } catch (e) {
     return json(503, { error: 'The forums are busy just now. Try again in a moment.' }, QUIET);

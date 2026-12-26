@@ -37,10 +37,11 @@
                                                      never one holding {directors}, {board} or {administrators};
                                                      nobody else is sent any
    A post that @mentions somebody tells their devices, if they asked
-   (notifyForum). Nothing a person types is logged. See ../cb/lib.mjs, the forums. */
+   (notifyForum), and a new topic is said on its category's channel, by its
+   title and never its words (shareTopic). Nothing a person types is logged. See ../cb/lib.mjs, the forums. */
 import { staffReady, loadForumRules, readPass, hushFor, forumReader, mentionableRoles, noteModCall, rolesOf, tasksAllow, officeAllow, taskSnippets, nameRefs, findLinks, backlinksTo, forumPeople, forumTags, forumNav, forumHome, forumLatest, forumCategory, forumTopic, searchForum, forumMentions,
   cbTranscript, shapeTranscript, startTopic, replyTopic, editPost, removePost, removeTopic, uncopyMessage,
-  reactPost, votePoll, closePoll, addPoll, moderateTopic, retagTopic, importTopic, notifyForum, parseBrass, cleanForumBody, json, body, sameSite, FORUM_BODY_MAX, REACTIONS,
+  reactPost, votePoll, closePoll, addPoll, moderateTopic, retagTopic, importTopic, notifyForum, shareTopic, parseBrass, cleanForumBody, json, body, sameSite, FORUM_BODY_MAX, REACTIONS,
   FORUM_ATTACH_MAX, FORUM_DOC_ATTACH_MAX, FORUM_DOC_BODY_MAX, FILE_MAX, FILE_PART, FORUM_FILE_TYPES, POLL_CHOICES_MAX, POLL_CHOICE_MAX, POLL_Q_MAX, forumTemplates, placePictures, imageId } from '../cb/lib.mjs';
 
 // Never for search engines, and never cached anywhere: the forums are for
@@ -140,7 +141,10 @@ export default async (req, context) => {
       // A member's post that newly calls the moderators leaves a note on the desk (noteModCall).
       await noteModCall(who, r.post, { topic: r.topic }, r.before || '').catch(() => null);
       const told = notifyForum(r.topic, r.post, r.before || '').catch(() => []);
-      if (context && typeof context.waitUntil === 'function') context.waitUntil(told); else await told;
+      // A new topic is said on its category's channel, after the answer, so a busy channel never fails a post.
+      const said = b.action === 'start' ? shareTopic(r.topic).catch(() => null) : null;
+      const after = Promise.all([told, said]);
+      if (context && typeof context.waitUntil === 'function') context.waitUntil(after); else await after;
     }
     const id = r.topic ? r.topic.id : t;
     const topic = await forumTopic(who, id);

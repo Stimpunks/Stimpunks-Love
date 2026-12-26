@@ -4,6 +4,11 @@
 Ryan's ask, 2026-10-22: "a /chat page with a Discord style interface for our
 room chat channels", with the channels in groups:
 
+  · INFORMATION, at the top (Ryan's ask, 2026-12-26): Events, which used to
+    stand above the groups on its own, then the channels of the forums'
+    Announcements, Introductions and Help desk (INFORMATION, below). cb.js puts
+    Events there; it is a list and not a room. The three stay after The forums
+    under its tags as well.
   · COMMUNITY: World, the Community Center, Community Care (the street's room
     for asking for mutual aid, peer support and other help, Ryan's, the same
     day), Coping (the eye of the storm, for talking about coping, Ryan's,
@@ -82,10 +87,12 @@ noticing:
     else on the street can check, so they are checked against
     data/now-playing.json both ways: a tag is a claim about a room, and this
     one is a claim somebody pressing will test.
+  · AN INFORMATION CATEGORY THE FORUMS DO NOT HAVE, or one only some may read,
+    or a subcategory, whose room is its top category's.
   · AN INTERESTS GROUP WITH NOTHING IN IT, OR WITH A STAFF CATEGORY. This page
     is public, and a category with roles is named only to its readers.
   · A ROOM CALLED events. The chat page's #events is its Events, the list of
-    scheduled events at the top of the channels (cb.js, evFromHash; Ryan's
+    scheduled events under Information (cb.js, evFromHash; Ryan's
     ask, 2026-10-23), so a room with that tag would be a channel nobody could
     pick there. And cb.js must still read #events before it reads a channel.
 
@@ -117,6 +124,8 @@ HOUSE = "cavendish-coworking.html"
 # Volunteers in, 2026-10-27).
 COMMUNITY = ["community-center.html", "community-care.html", "coping.html", "pets.html", "show-your-work.html",
              "volunteers.html"]
+# Information's forum categories, after Events, in this order (Ryan, 2026-12-26).
+INFORMATION = ["announcements", "introductions", "help-desk"]
 
 problems = []
 
@@ -179,6 +188,20 @@ for p in COMMUNITY:
     elif t not in named and t not in cav:
         named.append(t)
 community = [world] + named + sorted(cav, key=lambda t: order[t]) if world else []
+
+# INFORMATION: the forums' categories named above, each public, because this page is.
+forum_cats = {c["slug"]: c for c in json.loads(FORUM.read_text())["categories"]}
+information = []
+for slug in INFORMATION:
+    c = forum_cats.get(slug)
+    if not c or c.get("parent"):
+        refuse(f"Information names the forums' {slug}, and {FORUM.name} has no top category of that name, so the chat would drop it.")
+    elif c.get("see"):
+        refuse(f"{FORUM.name}: only some may read {slug}, and this page is public: Information cannot name it.")
+    else:
+        information.append("forum-" + slug)
+if "key: 'information', name: 'Information'" not in cb or "ev: true, tag: 'events'" not in cb:
+    refuse("cb.js no longer lists Information, with Events in it, at the top of the chat page's channels.")
 
 # INTERESTS: the forums' own group of that name, its top categories in their order. The page is
 # public, so a category only some may read is refused here rather than named.
@@ -381,7 +404,7 @@ if problems:
         print("  · " + p)
     sys.exit(1)
 
-groups = json.dumps({"community": community, "interests": interests, "staff": staff,
+groups = json.dumps({"information": information, "community": community, "interests": interests, "staff": staff,
                      "tagged": [dict(v, rooms=tagged[v["key"]]) for v in vocab]},
                     ensure_ascii=False, separators=(",", ":"))
 block = (

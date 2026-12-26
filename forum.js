@@ -2638,6 +2638,7 @@
           });
         },
       });
+      view.appendChild(el('p', 'cb-quiet fm-hint', 'Once it is started, your username and its title are said on its category’s channel on the CB, which the same people can read. None of its words are.'));
       view.appendChild(f);
       return h;
     });
