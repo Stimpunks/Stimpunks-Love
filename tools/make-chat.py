@@ -14,6 +14,10 @@ room chat channels", with the channels in groups:
     Society was in Community from 2026-10-22 and came out of it on 2026-10-24,
     Ryan's call, so that it does not compete with Coping; it is still under its
     tags, Coping and Calm, like every other room.
+  · INTERESTS, straight after Community (Ryan's ask, 2026-12-26): every
+    category the forums keep in their Interests group, in the forums' order,
+    out of data/forum.json, so a category added there is in the chat at the
+    next build. They stay after The forums under its tags as well.
   · STAFF: the Town Hall's private rooms, and Tasks and the Office (Ryan's
     ask, 2026-10-26), whose channels are their pages' readers'.
   · EVERY ROOM BUT STAFF'S AND WORLD, BY ITS TAGS (Ryan's ask, 2026-10-24,
@@ -78,6 +82,8 @@ noticing:
     else on the street can check, so they are checked against
     data/now-playing.json both ways: a tag is a claim about a room, and this
     one is a claim somebody pressing will test.
+  · AN INTERESTS GROUP WITH NOTHING IN IT, OR WITH A STAFF CATEGORY. This page
+    is public, and a category with roles is named only to its readers.
   · A ROOM CALLED events. The chat page's #events is its Events, the list of
     scheduled events at the top of the channels (cb.js, evFromHash; Ryan's
     ask, 2026-10-23), so a room with that tag would be a channel nobody could
@@ -100,6 +106,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "chat.html"
 ROOMS = ROOT / "cb-rooms.json"
 COWORKING = ROOT / "data" / "coworking.json"
+FORUM = ROOT / "data" / "forum.json"
 TAGS = ROOT / "data" / "room-tags.json"
 PLAYING = ROOT / "data" / "now-playing.json"
 LIB = ROOT / "netlify" / "cb" / "lib.mjs"
@@ -172,6 +179,21 @@ for p in COMMUNITY:
     elif t not in named and t not in cav:
         named.append(t)
 community = [world] + named + sorted(cav, key=lambda t: order[t]) if world else []
+
+# INTERESTS: the forums' own group of that name, its top categories in their order. The page is
+# public, so a category only some may read is refused here rather than named.
+interests = []
+for c in json.loads(FORUM.read_text())["categories"]:
+    if c.get("group") != "Interests" or c.get("parent"):
+        continue
+    if c.get("see"):
+        refuse(f"{FORUM.name}: {c['slug']} is under Interests and only some may read it, and this page is public: it cannot be named here.")
+        continue
+    interests.append("forum-" + c["slug"])
+if not interests:
+    refuse(f"{FORUM.name} has no categories in a group called Interests, so the chat's Interests would be empty.")
+if "key: 'interests', name: 'Interests'" not in cb:
+    refuse("cb.js no longer lists Interests, the group this tool writes, on the chat page.")
 
 # STAFF: MOD_ROOMS, the Town Hall's private rooms and Tasks' and the Office's, never one that keeps to itself.
 mods = lib_rolemap(lib, "MOD_ROOMS")
@@ -359,7 +381,7 @@ if problems:
         print("  · " + p)
     sys.exit(1)
 
-groups = json.dumps({"community": community, "staff": staff,
+groups = json.dumps({"community": community, "interests": interests, "staff": staff,
                      "tagged": [dict(v, rooms=tagged[v["key"]]) for v in vocab]},
                     ensure_ascii=False, separators=(",", ":"))
 block = (
@@ -377,4 +399,4 @@ new = re.sub(re.escape(begin) + r".*?" + re.escape(end),
 if new != src:
     PAGE.write_text(new)
     print(f"make-chat.py: wrote the channel groups into {PAGE.name}.")
-print("make-chat.py: the chat's groups agree with the street's rooms, Cavendish Coworking's, MOD_ROOMS and every room's tags.")
+print("make-chat.py: the chat's groups agree with the street's rooms, Cavendish Coworking's, the forums' Interests, MOD_ROOMS and every room's tags.")

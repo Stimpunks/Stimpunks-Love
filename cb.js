@@ -137,7 +137,8 @@
      of its own, docked into the page rather than floating over it, at Full,
      with every room's channel listed down the left in groups: Community
      (World, the Community Center, Dead Tired Society, Community Care, Show
-     Your Work and every room at Cavendish Coworking), Staff (the Town Hall's
+     Your Work and every room at Cavendish Coworking), Interests (the forums'
+     categories under Interests, Ryan's ask, 2026-12-26), Staff (the Town Hall's
      private rooms and the forums' locked categories, each listed only for the
      people who can go in) and every other room under each of its tags (Ryan's
      ask, 2026-10-24, out of data/room-tags.json), A to Z unless the reader
@@ -155,7 +156,7 @@
          to the one channel picked and to nothing else. The marks on the other
          channels are Unreads' (newsTick), which asks nothing new.
      tools/make-chat.py writes the groups onto the page, out of
-     data/coworking.json and MOD_ROOMS, and holds the rest. See chatMake. */
+     data/coworking.json, data/forum.json and MOD_ROOMS, and holds the rest. See chatMake. */
   function chatDock() { return document.querySelector('[data-cb-dock]'); }
   function inChat() { return !inWindow() && !!(document.body && document.body.hasAttribute('data-cb-chat') && chatDock()); }
   var CHAT_OWN = ['folded', 'size', 'small', 'popped', 'band', 'x', 'y', 'fold'];
@@ -5073,7 +5074,8 @@
   function worldWide() { return !!radio && radio.tunedRoom() === null; }
 
   /* The groups make-chat.py wrote on the chat page: Community's rooms, World
-     first, in its order; Staff's, each with the roles that open it, as its
+     first, in its order; Interests, the forums' categories in their group of
+     that name, in the forums' order; Staff's, each with the roles that open it, as its
      Town Hall page carries them; and every other room by its tags, out of
      data/room-tags.json, each tag with its name and its rooms in walking
      order. Read once. */
@@ -5082,6 +5084,7 @@
     var g = null, dock = chatDock();
     try { g = JSON.parse((dock && dock.getAttribute('data-chat-groups')) || 'null'); } catch (e) { g = null; }
     chatSpecs = {
+      interests: g && Array.isArray(g.interests) ? g.interests.filter(function (t) { return typeof t === 'string' && FORUMTAG.test(t); }) : [],
       community: g && Array.isArray(g.community) ? g.community.filter(function (t) { return typeof t === 'string'; }) : [WORLD_CALL],
       staff: g && Array.isArray(g.staff) ? g.staff.filter(function (x) { return x && typeof x.tag === 'string' && Array.isArray(x.roles); }) : [],
       tagged: g && Array.isArray(g.tagged) ? g.tagged.filter(function (x) {
@@ -5101,7 +5104,9 @@
 
   /* THE GROUPS, Ryan's: Community is World, the Community Center, Dead Tired
      Society, Community Care, Show Your Work and Cavendish Coworking's rooms;
-     Staff is the Town Hall's private rooms and the forums' locked categories,
+     Interests, under it (Ryan's ask, 2026-12-26), is every category the forums
+     keep under Interests, listed by its own name because the heading says what
+     it is, and still after The forums under its tags as well; Staff is the Town Hall's private rooms and the forums' locked categories,
      each only for a pass that can go in (the server named the categories to
      their readers only); and every room but Staff's and World is under each
      of its tags (Ryan's asks, 2026-10-24), Community's too, a tag's group in
@@ -5116,12 +5121,18 @@
      which the street's list does not name; never this page, which is no
      channel; and the World room once, as World, whose channel it is. */
   function chatChannels(s) {
-    var spec = chatSpec(), taken = {}, staffed = {}, community = [], staff = [], tagged = [], seen = {}, cats = [], more = [];
+    var spec = chatSpec(), taken = {}, staffed = {}, community = [], interests = [], staff = [], tagged = [], seen = {}, cats = [], more = [];
     taken[CHAT_PAGE] = staffed[CHAT_PAGE] = staffed[WORLD_CALL] = true;
     spec.community.forEach(function (t) {
       taken[t] = true;
       if (t === WORLD_CALL) community.push(byTag[WORLD_CALL] || { tag: WORLD_CALL, name: 'World', path: '/' + WORLD_CALL + '.html' });
       else if (byTag[t]) community.push(byTag[t]);
+    });
+    spec.interests.forEach(function (t) {
+      var r = byTag[t];
+      if (!r || !r.forum || r.locked) return;
+      seen[t] = true;
+      interests.push({ tag: r.tag, name: r.name, short: r.name.replace(/^The forums: /, ''), path: r.path, about: r.about, forum: true });
     });
     spec.staff.forEach(function (x) {
       taken[x.tag] = staffed[x.tag] = true;
@@ -5154,6 +5165,7 @@
     }
     return [
       { key: 'community', name: 'Community', rooms: community },
+      { key: 'interests', name: 'Interests', rooms: interests },
       { key: 'dm', name: 'Direct messages', rooms: dms },
       { key: 'staff', name: 'Staff', rooms: staff }
     ].concat(tagged, [{ key: 'more', name: 'More rooms', rooms: chatSorted(more, 'more') }]).filter(function (g) { return g.rooms.length; });
@@ -6735,7 +6747,7 @@
           var hash = el('span', 'cb-chan-hash', r.tag === WORLD_CALL ? '' : '#');
           hash.setAttribute('aria-hidden', 'true');
           a.appendChild(hash);
-          a.appendChild(el('span', 'cb-chan-name', r.tag === WORLD_CALL ? 'World' : r.name));
+          a.appendChild(el('span', 'cb-chan-name', r.tag === WORLD_CALL ? 'World' : r.short || r.name));
         }
         a.tabIndex = -1;
         li.appendChild(a);
