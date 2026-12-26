@@ -49,6 +49,8 @@ dirty_owned="$(git status --porcelain -- "${OWNED[@]}")"
 # Catch up with GitHub by fast-forward only, so a commit made elsewhere cannot
 # strand this run's push. See tools/ff-main.sh.
 . "$REPO/tools/ff-main.sh"
+# From here on, a run that fails puts its own files back. See tools/put-back.sh.
+. "$REPO/tools/put-back.sh"
 
 # ── 2 & 3. Read the feeds, refill the month ──────────────────────────────────
 # pull-live-month.py reads EVERY feed before it writes anything, so a refusal
@@ -62,8 +64,8 @@ python3 tools/make-live-room.py --month || refuse "the month would not fill from
 # need a browser are not here, for daily-arrivals.sh's reason.
 for check in check-ids check-classes check-counts check-headings check-contrast; do
   python3 "tools/$check.py" >/dev/null 2>&1 || refuse "tools/$check.py failed after the month was filled.
-         The working tree has an unpublished month in it — look before you commit.
-         Re-run it by hand to see what it says."
+         The unpublished month is put back and kept in .cache/daily-failed/.
+         Apply that patch and run the check by hand to see what it says."
 done
 
 # ── 5. Commit and push, or say plainly that nothing changed ──────────────────

@@ -64,6 +64,10 @@ first. So:
      change: a page, a data file or a stylesheet can change a room nobody touched.
   3. **Commit and push when you stop.** Work left uncommitted blocks the other person's turn, and
      it blocks the morning's arrivals task, which refuses to run over anybody's edits.
+     A morning run that fails puts its own files back (`tools/put-back.sh`, 2026-12-26, after one
+     stopped partway and its leftovers blocked The Feed for a week); what it had drawn is kept in
+     `.cache/daily-failed/`. Every `daily-*.sh` sources it **after** its clean check: moved above that
+     check, it would throw away somebody's edit.
   4. **Never hand-merge a generated file.** If a pull conflicts in `feed.xml`, `sitemap.xml`,
      `llms.txt`, `cb-rooms.json`, a share card in `og/`, `data/og-prints.json`, or anything between
      `:begin` and `:end` markers, take either side, finish the merge in the sources, and run `tools/check-all.sh` to
