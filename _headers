@@ -6,7 +6,7 @@
 # is the reasoning here.
 
 /*
-  # HTML revalidates every time. There is no build step and no fingerprinting, so
+  # HTML revalidates every time. No page has a hash in its name, so
   # a long max-age would strand a reader on a stale page with no way to bust it.
   # NO stale-if-error: RFC 9111 forbids serving a stale must-revalidate response,
   # so the two directives cancel and pairing them is a mistake the spec names.

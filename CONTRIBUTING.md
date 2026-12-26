@@ -57,7 +57,7 @@ Other ways to install it, Windows included, are in [Anthropic’s setup guide](h
 npx -y serve . -l 8919
 ```
 
-Then open `http://localhost:8919` in your browser. There is no build step: every page is a file, served as it is.
+Then open `http://localhost:8919` in your browser. There is nothing to build: every page is a file you can open and edit.
 
 **The CB does not run there**, so the radio says it has no signal and the suggestion box says it cannot be read. To try the CB too, see [Running the CB yourself](CONTRIBUTING.md#running-the-cb-yourself).
 

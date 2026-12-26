@@ -9,87 +9,94 @@
     <copyright>CC BY-SA 4.0</copyright>
     <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>A few rooms open faster on a slow connection</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-26-stylesheet-parts</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-stylesheet-parts</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Some rooms now download their own styles and not the whole street’s. One stylesheet dresses every room here, so walking into any of them meant downloading all of them first. On trial, The Chappell, The Mopery, Club Chronic, the Arcade, the Feed and the Foundry get a shared part and a small part of their own, less than a tenth of the size. In our test on a slow phone connection, The Chappell appeared in under a second and not in more than three. Nothing looks different, and if something does, tell us. How it works.</description>
+    </item>
+    <item>
       <title>The rest of the street fits a small phone too</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-narrow-pages</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-narrow-pages</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Five more pages stop scrolling sideways on a narrow phone. Our first pass missed them. In the liner notes and on the privacy page each table now slides inside its own frame, so its headings stay with it. This changelog and Stay Breezy wrap to fit. So does the way through to the Reading Room in the Faery Yurt, Helen Edgar’s room, where the label was a little too wide and the opened doors reached past the edge of the screen. It looks the same on anything wider.</description>
+      <pubDate>Sat, 26 Dec 2026 11:59:00 GMT</pubDate>
+      <description>Five more pages stop scrolling sideways on a narrow phone. Our first pass missed them. In the liner notes and on the privacy page each table now slides inside its own frame, so its headings stay with it. This changelog and Stay Breezy wrap to fit. So does the way through to the Reading Room in the Faery Yurt, Helen Edgar’s room, where the label was a little too wide and the opened doors reached past the edge of the screen. It looks the same on anything wider.</description>
     </item>
     <item>
       <title>Rooms stop sliding sideways on a small phone</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-narrow-phones</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-narrow-phones</guid>
-      <pubDate>Sat, 26 Dec 2026 11:59:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:58:00 GMT</pubDate>
       <description>Rooms that scrolled sideways on the narrowest phones now fit. We checked the street against the Website Specification, which asks every page to fit a window 320 pixels wide. That is a small phone, and also an ordinary laptop window zoomed in to 400%. These rooms did not, and do now: Fantasy Fancy Dress, Cloud Atlas, the Broadsheet Broadside, the Pebble Board, The Chappell, Hey, Good Cookin’, Club Chronic, Cavendish Primary Classroom, the Solarpunk Hermitage, Pink Pony Club, the Zibaldone and The Sandbox. Long words and links break onto a second line and cards shrink to the screen. Nothing changes on a wide one. Our security.txt said the site has no accounts. It has had usernames with passwords since September, and the file says so now.</description>
     </item>
     <item>
       <title>The top of the front page keeps its two columns</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-front-page-columns</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-front-page-columns</guid>
-      <pubDate>Sat, 26 Dec 2026 11:58:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:57:00 GMT</pubDate>
       <description>The dial stays beside the name on the front page in a narrower window, down to about 800 pixels wide. Ryan found it dropped underneath in a laptop window with a sidebar open, with a big empty space beside it. The name of the street was holding its column open; it now shrinks to fit. Narrower than that the dial fills the width, and a phone looks as it did.</description>
     </item>
     <item>
       <title>Props &amp; Gratitude and Discourse, in the chat’s Community group</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-community-forums</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-community-forums</guid>
-      <pubDate>Sat, 26 Dec 2026 11:57:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:56:00 GMT</pubDate>
       <description>The chat page lists the channels of the forums’ Props &amp; Gratitude and Discourse under Community, at Ryan’s ask, after Volunteers. They are still under Forums too.</description>
     </item>
     <item>
       <title>Recently active, in the chat</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-recently-active</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-recently-active</guid>
-      <pubDate>Sat, 26 Dec 2026 11:56:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:55:00 GMT</pubDate>
       <description>The chat page has a Recently active group, under Community: up to ten channels where something has been said in the last two weeks, the newest first. Somebody in our community asked for it. It is taken when the page opens and when you press Look again, so nothing moves while you are reaching for it. How it works. The Recently active and Most active orders for the channels under tags count the last two weeks only, as the guide already said. A channel that keeps its messages for longer was counting older ones too.</description>
     </item>
     <item>
       <title>Moderators can change what a channel says it is for</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-channel-descriptions</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-channel-descriptions</guid>
-      <pubDate>Sat, 26 Dec 2026 11:55:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:54:00 GMT</pubDate>
       <description>The line under a channel’s name on the chat page can be edited there by a moderator, Ryan’s ask, for World and every channel they can go into. It starts as the room’s own words, and one press puts those back. It changes the channel’s line and not the room’s page. How it works, and what is kept, which is the words and not who changed them.</description>
     </item>
     <item>
       <title>Information at the top of the chat, and new topics on the channels</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-information</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-information</guid>
-      <pubDate>Sat, 26 Dec 2026 11:54:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:53:00 GMT</pubDate>
       <description>The chat page starts with an Information group, at Ryan’s ask: Events, which used to stand on its own above the groups, and the channels of the forums’ Announcements, Introductions and Help desk. The three are still under Forums too. A new topic in the forums is said on its category’s channel, Ryan’s ask too: who started it, its title, and the way to it. None of its words are copied, and replies are not said. If the topic is renamed, moved or taken down, what the channel says follows it, and whoever started it can take it off the channel. A staff category’s topics are said only where its own readers can hear. What is said and kept.</description>
     </item>
     <item>
       <title>Interests has its own place in the chat</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-interests</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-interests</guid>
-      <pubDate>Sat, 26 Dec 2026 11:53:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:52:00 GMT</pubDate>
       <description>The chat page has an Interests group, right under Community, at Ryan’s ask. It lists the channels of the forums’ interest categories: Infodumps; Reading, watching, listening, playing; Education; Science and making; Nature; and Artificial Intelligence. They were only under Forums before, a long way down, and they are still there too.</description>
     </item>
     <item>
       <title>The Feed and The Source are moving again</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-feed-moving</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-feed-moving</guid>
-      <pubDate>Sat, 26 Dec 2026 11:52:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:51:00 GMT</pubDate>
       <description>The Feed and The Source stood still from 19 December until today: one morning’s update stopped partway, and what it left behind stopped every update after it. A morning that goes wrong now clears up after itself, in every room that refills overnight, so the next one can start.</description>
     </item>
     <item>
       <title>The CB guide’s tables can be read again</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-guide-tables</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-guide-tables</guid>
-      <pubDate>Sat, 26 Dec 2026 11:51:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:50:00 GMT</pubDate>
       <description>The first columns of the tables in the CB guide were so narrow that Small came out as three lines of letters. Ryan spotted it. They are as wide as their words now, and so are the tables in Architecture, which had the same fault. On a phone the narrow columns keep room for a long word, and the page still does not scroll sideways.</description>
     </item>
     <item>
       <title>The Community Center says when somebody joins</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-welcomes</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-welcomes</guid>
-      <pubDate>Sat, 26 Dec 2026 11:50:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:49:00 GMT</pubDate>
       <description>When somebody joins the CB, the Community Center’s channel says so, so people can come and say hello. Ryan asked for it. It says their username, which opens their profile, and nothing else: not whose invite it was, and not how many of us there are. The person it names has a say. The joining page tells you before you press Join, and you can take your own off. It goes after two weeks at most, however long the channel keeps everything else, and it goes when your username does. What is said and kept.</description>
     </item>
     <item>
       <title>Group chats on the CB</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-groups</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-groups</guid>
-      <pubDate>Sat, 26 Dec 2026 11:49:00 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 11:48:00 GMT</pubDate>
       <description>Messages on the CB can be between a few people now. Ryan asked for group chats like Discord’s. Start a group, under Messages, asks up to nine other people into one conversation, with everything a direct message has: pictures, GIFs, stickers, reactions, replies and disappearing messages. Anybody in it can ask more people in or name it; whoever runs it can take somebody out or pass it on; and you can mute it or leave, taking what you wrote with you if you like. On the chat page a group has a call of its own, and Join and ring everybody rings the others. How it works. It parts from Discord in two places, both about consent. Nobody is put in a group: you are shown who is in it and you join or say no. And somebody new reads only what is said after they join, because what was said before was not said to them. Who is in it is always above the messages. As private as a direct message: usernames only, sealed where it is kept, and read by no moderator unless somebody in it reports a message. A group with nothing left in it, quiet for two weeks, goes. What is kept.</description>
     </item>
     <item>

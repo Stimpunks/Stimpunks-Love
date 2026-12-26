@@ -20,7 +20,9 @@
 //
 // It only reads. It serves this folder to itself, keeps its own Chrome profile,
 // and runs several pages at a time.
-//   node tools/check-split-css.mjs [--break HOW] [page.html ...]
+//   node tools/check-split-css.mjs [--all] [--break HOW] [page.html ...]
+// With no pages named it takes the ones that go out in parts today; --all takes
+// every page that could, which is about two minutes.
 // --break breaks the parts on purpose, and the pages it touches should then be
 // refused: a section's number takes that section out, `frames` takes out the
 // animations borrowed from other sections, `order` puts the last sections first.
@@ -29,9 +31,9 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { plan, ROOT } from './split-css.mjs';
+import { live, plan, ROOT } from './split-css.mjs';
 
-const args = process.argv.slice(2), at = args.indexOf('--break');
+const args = process.argv.slice(2).filter(a => a !== '--all'), at = args.indexOf('--break');
 const how = at < 0 ? '' : args.splice(at, 2)[1];
 const AT_ONCE = Math.max(2, Math.min(10, os.cpus().length - 2));
 const p = plan(ROOT);
@@ -42,7 +44,8 @@ if (how) for (const v of Object.values(p.pages)) {
   if (how === 'order') t = p.tail + t.replace(p.tail, '');
   p.files.set(v.room, t);
 }
-const pages = Object.keys(p.pages).filter(f => !args.length || args.includes(f));
+const pages = args.length ? args.filter(f => f in p.pages) : process.argv.includes('--all') ? Object.keys(p.pages) : live(p);
+if (!pages.length) { console.log('REFUSING: no page to check.'); process.exit(1); }
 
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2' };
 const server = http.createServer((q, a) => {

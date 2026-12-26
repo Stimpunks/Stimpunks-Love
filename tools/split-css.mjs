@@ -10,8 +10,9 @@
 //                    the dial, the shared furniture (sections 1 to 4)
 //   css/<hash>.css   one per room: its own section, then Small screens and
 //                    Print, which come last in love.css and have to stay last
-//   love.css         the whole file without its comments, for the pages that
-//                    wear many rooms at once (WHOLE, below)
+//   love.css         the whole file, for the pages that wear many rooms at once
+//                    (WHOLE, below) and, during the trial, for every page not
+//                    on it (FIRST, below)
 //
 // Named by what is in them, so a browser keeps one for a year and a change to
 // one room is one small file, and so no file name says a room's name: the
@@ -45,6 +46,11 @@ export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname)
 // windows hold the radio and a call for whatever room they came from.
 export const WHOLE = { 'cel-street.html': 'lifts pieces of every room', 'paper-street.html': 'lifts pieces of every room',
   'call-window.html': 'a window, not a room', 'cb-window.html': 'a window, not a room' };
+// THE FIRST FEW, on trial from 2026-12-26 (Ryan's call): only these are served in
+// parts, and love.css goes out untouched for everybody else. None is Helen's or a
+// room somebody brought in. To serve every page in parts, make this null, and
+// love.css then goes out without its comments.
+export const FIRST = ['arcade.html', 'club-chronic.html', 'foundry.html', 'the-chappell.html', 'the-feed.html', 'the-mopery.html'];
 // A script on more pages than this is the street's and not a room's.
 const OWN = 8;
 const BASE = 4, TAIL = ['Small screens', 'Print'];
@@ -190,11 +196,15 @@ export function plan(root = ROOT) {
   return { files, pages, kept, whole: BANNER + strip(read(root, 'love.css')), rooms, tail: last, base: baseFile };
 }
 
+// The pages that go out in parts today.
+export const live = p => Object.keys(p.pages).filter(f => !FIRST || FIRST.includes(f));
+
 function write(dir, p) {
+  const going = live(p), used = new Set(going.flatMap(f => [p.pages[f].base, p.pages[f].room]));
   fs.mkdirSync(path.join(dir, 'css'), { recursive: true });
-  for (const [f, text] of p.files) fs.writeFileSync(path.join(dir, f), text);   // the parts before anything points at them
-  fs.writeFileSync(path.join(dir, 'love.css'), p.whole);
-  for (const [f, v] of Object.entries(p.pages)) fs.writeFileSync(path.join(dir, f), v.html);
+  for (const f of used) fs.writeFileSync(path.join(dir, f), p.files.get(f));   // the parts before anything points at them
+  if (!FIRST) fs.writeFileSync(path.join(dir, 'love.css'), p.whole);
+  for (const f of going) fs.writeFileSync(path.join(dir, f), p.pages[f].html);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
@@ -202,6 +212,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   try {
     if (mode === '--deploy') must(process.env.NETLIFY === 'true', '--deploy overwrites love.css, so it only runs on Netlify');
     const p = plan(), n = Object.keys(p.pages).length;
+    if (FIRST) for (const f of FIRST) must(f in p.pages, `${f} is on the trial's list and cannot be split`);
     const odd = Object.entries(p.kept).filter(([f]) => !(f in WHOLE));
     if (mode === '--out') {
       must(arg && path.resolve(arg) !== ROOT && !ROOT.startsWith(path.resolve(arg) + path.sep), '--out needs a folder that is not this repository');
@@ -211,7 +222,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
       write(arg, p);
     } else if (mode === '--deploy') write(ROOT, p);
     else must(mode === '--check', 'say --check, --out DIR or --deploy');
-    console.log(`split-css: ${n} pages take the base and their own part; ${Object.keys(p.kept).length} keep love.css.`);
+    console.log(`split-css: ${live(p).length} pages go out on the base and their own part${FIRST ? ` (the trial's), and ${n} could` : ''}; ${Object.keys(p.kept).length} always keep love.css.`);
     for (const [f, why] of odd) console.log(`  ${f}: ${why}`);
     if (mode === '--check' && odd.length) process.exit(1);
   } catch (e) {

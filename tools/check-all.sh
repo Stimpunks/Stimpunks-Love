@@ -252,6 +252,13 @@ if ! step "every chimera is drawn" node --test tools/chimera.test.mjs; then
   report; exit 1
 fi
 
+# The rooms served on their own part of love.css look as they do on the whole of
+# it. The deploy does the cutting, so this is the last chance to see it.
+if ! step "every page can be cut from love.css" node tools/split-css.mjs --check || ! step "rooms look the same on their part of love.css" node tools/check-split-css.mjs; then
+  printf '\n\033[1mSTOPPED at the split stylesheet.\033[0m A room would look different served on its part of love.css.\n'
+  report; exit 1
+fi
+
 if ! step "every avatar choice is drawn, against the lists just written" node --test tools/avatar.test.mjs; then
   printf '\n\033[1mSTOPPED at the avatar test.\033[0m make-bodymind.py wrote a list avatar.js cannot draw.\n'
   report; exit 1

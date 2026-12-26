@@ -398,6 +398,8 @@ python3 tools/check-classes.py     # refuses a class two rooms claim, or a page 
 python3 tools/check-quests.py      # refuses a code a room and the board disagree about
 python3 tools/check-faces.py       # refuses a typeface either room about type has lost
 python3 tools/check-weights.py     # refuses a weight on the Foundry's bench that renders the same as another, or one love.css does not declare
+node tools/split-css.mjs --check    # every page can be served on its own part of love.css; the deploy does the cutting, for the rooms in FIRST
+node tools/check-split-css.mjs      # in Chrome: those rooms look the same on their part as on the whole of love.css (--all for every page)
 python3 tools/check-unlisted.py    # refuses a page marked data-unlisted without noindex, or its address or name in anything a visitor, crawler or agent follows
 ```
 
@@ -908,7 +910,8 @@ npx -y serve . -l 8919
 ```
 
 Or start it from `.claude/launch.json`, which is tracked here for the same reason it is in
-every sibling repo. There is no build step; the only thing to install is a Chrome for
+every sibling repo. There is nothing to build here (the deploy cuts `love.css` into parts for a few
+rooms, `tools/split-css.mjs`, and `serve` shows the whole file); the only thing to install is a Chrome for
 `check-print.py`.
 
 **Building on the street from a fork of your own** starts with `tools/setup.sh`, which checks this

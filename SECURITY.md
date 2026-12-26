@@ -18,9 +18,10 @@ per RFC 9116.
 ## What this thing actually is, so you don't waste your time
 
 **[stimpunks.world](https://stimpunks.world/) is a static site with one small
-exception, the CB.** Every page is a file Netlify serves as-is: a directory of
+exception, the CB.** Every page is a file, served as it is but for its stylesheet: a directory of
 HTML files, a stylesheet and a handful of scripts. The tools in `tools/` are
-local scripts that write those files; nothing in them runs on a server.
+local scripts that write those files; nothing in them runs on a server. One,
+`tools/split-css.mjs`, runs as the site is deployed and cuts `love.css` into parts.
 
 **The exception is the CB**, a chat channel patterned after citizens band
 radio, and it is the only server-side code of ours. It is a set of Netlify

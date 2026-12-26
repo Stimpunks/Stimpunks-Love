@@ -597,6 +597,19 @@ the contrast checker's own Python and fixed only there, because Python fails lou
 not fail at all. **When a name collides, look for the same collision in every file that holds
 names.**
 
+**`love.css` IS EDITED WHOLE AND SERVED IN PARTS, AND NOBODY SPLITS IT BY HAND.** Ryan's call, 2026-12-26, a trial on a few of
+our own rooms: it is about 600 KB on the wire and a page uses one section of it, so `tools/split-css.mjs`, the one build
+command in `netlify.toml`, cuts the served copy into `css/<hash>.css` files, a base (§1 to §4, every `:root` token among them)
+and one per room (its section, then Small screens and Print, which must stay last). **`FIRST` in that tool is the list of pages
+on it**; null means every page. Everything else is served untouched, and if anything is unexpected the tool writes nothing and
+the deploy goes out on `love.css`. **So the numbered section headers (`/* §N ── `) are load-bearing on the live site now**, a
+typeface, an `@layer` or an `@property` goes in §1 to §4 and never in a room's section, and a class a shared script puts on a
+page needs its rule in §4 or that script's own stylesheet. `tools/check-split-css.mjs` proves it in Chrome (`--all` for every
+page, `--break` to break it on purpose). The dev server serves the whole file, so a fault in the split is invisible there. The
+friendly edits are **one file per room in the repository "since that is what is served"**, which a hundred tools would have to
+learn, **a file named after its room**, which publishes an unlisted room's name, and **`--deploy` run here**, which it refuses
+because it overwrites `love.css`.
+
 **`check-contrast.py` IS A LIST OF PAIRS SOMEBODY WROTE DOWN. `check-contrast-live.py` IS THE
 PAGE.** The second exists because the first was blind three times, and every one was found by a
 person looking rather than by a tool: a link colour nobody ever *decided*, so there was no pair
