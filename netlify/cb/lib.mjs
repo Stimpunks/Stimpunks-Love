@@ -4175,15 +4175,18 @@ export async function worldIndex(who, s = store(), now = Date.now()) {
    The street's own bot (the Feed's and the Source's arrivals, runFeedBot) is
    nobody talking, so its messages count for neither order. Orders only, never
    a time or a count: the page puts the channels in order and says nothing
-   about how busy any of them is. */
+   about how busy any of them is. Since 2026-12-26 every chat page asks as it
+   opens, for its Recently active group, so the channels are read side by side;
+   and only the last two weeks count, or a channel kept for longer would be
+   recently active on something said in the autumn. */
 export async function channelActivity(who, s = store(), now = Date.now()) {
-  const rows = [];
-  for (const b of (await s.list({ prefix: ROOM_TALK })).blobs || []) {
-    const tag = b.key.slice(ROOM_TALK.length);
-    if (!roomTag(tag) || tag === WORLD_CALL || quietRoom(tag) || !roomAllows(who, tag)) continue;
-    const said = (await readRoomTalk(tag, s, now)).messages.filter((m) => !byBot(m) && typeof m.t === 'number');
-    if (said.length) rows.push({ tag, last: Math.max(...said.map((m) => m.t)), n: said.length });
-  }
+  const tags = ((await s.list({ prefix: ROOM_TALK })).blobs || []).map((b) => b.key.slice(ROOM_TALK.length))
+    .filter((tag) => roomTag(tag) && tag !== WORLD_CALL && !quietRoom(tag) && roomAllows(who, tag));
+  await loadRules(s, now);   // once, before every channel asks for them at the same moment
+  const rows = (await Promise.all(tags.map(async (tag) => {
+    const said = (await readRoomTalk(tag, s, now)).messages.filter((m) => !byBot(m) && typeof m.t === 'number' && now - m.t < LIFE);
+    return said.length ? { tag, last: Math.max(...said.map((m) => m.t)), n: said.length } : null;
+  }))).filter(Boolean);
   const recent = rows.slice().sort((a, b) => b.last - a.last || a.tag.localeCompare(b.tag)).map((r) => r.tag);
   const active = rows.slice().sort((a, b) => b.n - a.n || b.last - a.last || a.tag.localeCompare(b.tag)).map((r) => r.tag);
   return { recent, active };

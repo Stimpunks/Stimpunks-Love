@@ -205,7 +205,7 @@
     host.setAttribute('data-dial', dial());
     var waiting = 2;
     host.style.visibility = 'hidden';
-    ['/cb.css?v=9255f67610', '/notice.css?v=7092e5cc6e'].forEach(function (href) {
+    ['/cb.css?v=e8c81bffe9', '/notice.css?v=7092e5cc6e'].forEach(function (href) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
       l.href = href;

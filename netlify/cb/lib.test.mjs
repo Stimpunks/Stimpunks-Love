@@ -4068,6 +4068,10 @@ test('the chat page is sent two orders by activity, without a time or a count, a
   await say('the-den', 1, now - 1000);          // newest, one message
   await say('the-garden', 3, now - 60000);      // most messages
   await say('the-mopery', 2, now - 30000);
+  // Kept for good, and quiet for two weeks: still on the channel, and not recently active.
+  await setRule({ role: 'base', handle: 'Ada', roles: new Set(['moderator', 'administrator']) }, 'pets', { keep: 200, days: 0 }, s, now);
+  await s.setJSON('room-talk-pets', { messages: Array.from({ length: 6 }, (_, i) => ({ id: 'p' + i, handle: 'Ada', text: 'hi', t: now - LIFE - 1000 - i, life: 0 })) }, { onlyIfNew: true });
+  assert.equal((await readRoomTalk('pets', s, now)).messages.length, 6, 'the old messages were not on the channel to begin with');
   await say('the-feed', 9, now - 500, { feed: { wire: 'x' } });   // the bot alone
   await say('the-secret-cabin', 5, now - 100);  // a room that keeps to itself
   await say('town-hall-board', 5, now - 200);   // a private room

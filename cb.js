@@ -139,7 +139,8 @@
      (Events, and the forums' Announcements, Introductions and Help desk, Ryan's
      ask, 2026-12-26), Community
      (World, the Community Center, Dead Tired Society, Community Care, Show
-     Your Work and every room at Cavendish Coworking), Interests (the forums'
+     Your Work and every room at Cavendish Coworking), Recently active (up to
+     ten channels, newest message first, 2026-12-26), Interests (the forums'
      categories under Interests, Ryan's ask, 2026-12-26), Staff (the Town Hall's
      private rooms and the forums' locked categories, each listed only for the
      people who can go in) and every other room under each of its tags (Ryan's
@@ -2764,7 +2765,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9255f67610';
+    sheet.href = '/cb.css?v=e8c81bffe9';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5097,7 +5098,7 @@
   function chatSorted(list, key) {
     var by = radio ? chatSortOf(radio.state) : 'az', rank = {}, ranked = null;
     if (by === 'mine') ranked = radio.chatMine && radio.chatMine[key];
-    else if (by !== 'az' && radio.chatOrder && radio.chatOrder.by === by) ranked = radio.chatOrder.tags;
+    else if (by !== 'az' && radio.chatOrder) ranked = radio.chatOrder[by];
     if (ranked) ranked.forEach(function (t, i) { rank[t] = i; });
     return list.slice().sort(function (a, b) {
       if (ranked) {
@@ -5106,6 +5107,24 @@
       }
       return chatByName(a, b);
     });
+  }
+
+  /* RECENTLY ACTIVE (a request from our community, Ryan's call, 2026-12-26): up
+     to this many channels, newest message first, in a group after Community,
+     for everybody. It is /cb/chat-order's `recent`, taken when the page opens
+     and on Look again, and never as messages come in, so nothing moves under
+     your pointer. Only channels another group already lists for this pass, and
+     never World, which is first in Community and would nearly always be first
+     here. The friendly edits are a Most active group beside it, which is a
+     ranking put in front of everybody (it stays an order somebody chooses), a
+     number or a time beside a channel, and a "Top 10" for its name. */
+  var CHAT_RECENT = 10;
+  function chatRecent(groups) {
+    var o = radio && radio.chatOrder, there = {};
+    groups.forEach(function (g) { g.rooms.forEach(function (r) { if (!r.ev && r.dm == null) there[r.tag] = true; }); });
+    return ((o && o.recent) || []).filter(function (t) {
+      return t !== WORLD_CALL && there[t] && byTag[t];
+    }).slice(0, CHAT_RECENT).map(function (t) { return byTag[t]; });
   }
 
   function chatRoom() {
@@ -5220,13 +5239,17 @@
       dmGroups(b).forEach(function (c) { dms.push({ dm: c.handle, name: dmName(c.handle), asking: c.state === 'asking', state: c.state, group: c.group, t: c.t }); });
       dms = dms.slice(0, 1).concat(dms.slice(1).sort(function (x, y) { return y.t - x.t; }));
     }
-    return [
+    var groups = [
       { key: 'information', name: 'Information', rooms: information },
       { key: 'community', name: 'Community', rooms: community },
       { key: 'interests', name: 'Interests', rooms: interests },
       { key: 'dm', name: 'Direct messages', rooms: dms },
       { key: 'staff', name: 'Staff', rooms: staff }
-    ].concat(tagged, [{ key: 'more', name: 'More rooms', rooms: chatSorted(more, 'more') }]).filter(function (g) { return g.rooms.length; });
+    ].concat(tagged, [{ key: 'more', name: 'More rooms', rooms: chatSorted(more, 'more') }]);
+    // After Community. With no order yet because the street could not be
+    // reached, it is there with Look again and nothing under it.
+    groups.splice(2, 0, { key: 'recent', name: 'Recently active', rooms: chatRecent(groups), again: !!(radio && radio.chatActLost && !radio.chatOrder) });
+    return groups.filter(function (g) { return g.rooms.length || g.again; });
   }
 
   // On the chat page, a link to a room that is a channel there is a link to
@@ -5515,6 +5538,15 @@
     this.chatMenuSaid = el('p', 'cb-quiet cb-chans-said');
     this.chatMenuSaid.setAttribute('role', 'status');
     body.appendChild(this.chatMenuSaid);
+    // Under Recently active: when it was taken, and Look again (chatBuild).
+    var actRow = this.chatActRow = el('div', 'cb-tools cb-chans-act');
+    this.chatActSaid = el('p', 'cb-quiet cb-chans-sorted');
+    var look = this.chatActBtn = el('button', 'cb-btn cb-chans-again', 'Look again');
+    look.type = 'button';
+    look.setAttribute('aria-label', 'Look again at which channels are recently active');
+    look.addEventListener('click', function () { me.chatActTake(); });
+    actRow.appendChild(this.chatActSaid);
+    actRow.appendChild(look);
     body.appendChild(groups);
     body.appendChild(this.chatNone);
     sec.appendChild(body);
@@ -5728,12 +5760,44 @@
 
   Radio.prototype.chatWide = function () { return !CHAT_WIDE || CHAT_WIDE.matches; };
 
-  /* Asks the server for the orders by activity, if one is chosen, and keeps
-     them until the next ask. A to Z asks nothing. What it answers is whether
-     there is an order to sort by: false when the street could not be reached. */
+  /* Asks the server for the two orders by activity and keeps them until the
+     next ask: for Recently active, which everybody has, and for whoever sorts
+     by one. Asked twice at once, it asks once. False when the street could not
+     be reached, and the order there was stays. */
+  Radio.prototype.chatActAsk = function () {
+    var me = this;
+    if (this.chatActing) return this.chatActing;
+    function tags(l) { return Array.isArray(l) ? l.filter(function (t) { return typeof t === 'string'; }) : null; }
+    return (this.chatActing = call('/cb/chat-order', null, this.state.pass).then(function (r) {
+      if (r.status === 401) { me.lost(); return false; }
+      var recent = r.status === 200 && r.body && tags(r.body.recent), active = recent && tags(r.body.active);
+      if (!active) return false;
+      me.chatOrder = { recent: recent, active: active, at: Date.now() };
+      return true;
+    }, function () { return false; }).then(function (ok) { me.chatActing = null; me.chatActLost = !ok; return ok; }));
+  };
+  // Look again, under Recently active: the keyboard stays on it, or goes to
+  // Find a channel if nothing is recently active any more.
+  Radio.prototype.chatActTake = function () {
+    var me = this;
+    return this.chatActAsk().then(function (ok) {
+      if (radio !== me) return;
+      var had = me.box.getRootNode().activeElement === me.chatActBtn;
+      if (ok) me.chatSortTold(true);
+      me.chatShown();
+      if (had) (me.chatActBtn.isConnected ? me.chatActBtn : me.chatFind).focus();
+      me.chatMenuSaid.textContent = ok
+        ? (me.chatActBtn.isConnected ? 'Recently active is as at ' + hhmm(new Date(me.chatOrder.at)) + '.' : 'Nothing has been said on a room\u2019s channel lately.')
+        : 'The street could not be reached just now. Try Look again.';
+    });
+  };
+
+  /* The order chosen for the channels under tags, asked for if there is one.
+     A to Z needs nothing. What it answers is whether there is an order to
+     sort by: false when the street could not be reached. */
   Radio.prototype.chatSortAsk = function () {
     var me = this, by = chatSortOf(this.state);
-    if (by === 'az') { this.chatOrder = null; this.chatSortTold(true); return Promise.resolve(true); }
+    if (by === 'az') { this.chatSortTold(true); return Promise.resolve(true); }
     if (by === 'mine') {
       return call('/cb/chat-arrange', null, this.state.pass).then(function (r) {
         if (r.status === 401) { me.lost(); return false; }
@@ -5747,13 +5811,7 @@
         return true;
       }, function () { return false; }).then(function (ok) { me.chatSortTold(ok); return ok; });
     }
-    return call('/cb/chat-order', null, this.state.pass).then(function (r) {
-      if (r.status === 401) { me.lost(); return false; }
-      var list = r.status === 200 && r.body && Array.isArray(r.body[by]) ? r.body[by].filter(function (t) { return typeof t === 'string'; }) : null;
-      if (!list) return false;
-      me.chatOrder = { by: by, tags: list, at: Date.now() };
-      return true;
-    }, function () { return false; }).then(function (ok) { me.chatSortTold(ok); return ok; });
+    return this.chatActAsk().then(function (ok) { me.chatSortTold(ok); return ok; });
   };
   // Sort now: on choosing an order, and on Sort again.
   Radio.prototype.chatSortTake = function () {
@@ -5773,8 +5831,8 @@
         : 'Your own order could not be fetched just now, so the channels are A to Z. Arrange tries again.';
       return;
     }
-    if (!ok || !o || o.by !== by) {
-      said.textContent = 'The street could not be reached just now, so ' + (o ? 'the channels are in the order they had.' : 'the channels are A to Z.') + ' Try Sort again.';
+    if (!ok || !o) {
+      said.textContent = 'The street could not be reached just now, so ' + (o ? 'the channels are in their order as at ' + hhmm(new Date(o.at)) + '.' : 'the channels are A to Z.') + ' Try Sort again.';
       return;
     }
     said.textContent = (by === 'recent' ? 'Newest message first' : 'Most messages in the last two weeks first') +
@@ -6129,7 +6187,12 @@
     function settled(p) { return p ? p.then(null, function () {}) : null; }
     // An order by activity is asked for with the lists, so the channels open
     // in it rather than moving once it arrives.
-    Promise.all([settled(this.roomsReady), settled(this.forumReady), settled(this.chatSortAsk())]).then(function () {
+    // Recently active's too, but a slow answer holds nobody's channels back:
+    // after a moment they open without it, and it goes in when it comes.
+    var act = this.chatActAsk();
+    act.then(function () { if (radio === me) me.chatShown(); });
+    var moment = new Promise(function (go) { setTimeout(go, 2500); });
+    Promise.all([settled(this.roomsReady), settled(this.forumReady), settled(this.chatSortAsk()), Promise.race([act, moment])]).then(function () {
       if (radio !== me) return;
       me.chatSure = true;
       // The list first, because it is what says which channels there are;
@@ -6722,8 +6785,9 @@
   Radio.prototype.chatShown = function () {
     if (!this.chatGroupsBox || !this.chatSure) return;
     var groups = chatChannels(this.state);
-    var sig = JSON.stringify(groups.map(function (g) { return [g.key, g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
+    var sig = JSON.stringify(groups.map(function (g) { return [g.key + (g.again ? '|again' : ''), g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
     if (sig !== this.chatSig) { this.chatSig = sig; this.chatBuild(groups); }
+    this.chatActSaid.textContent = this.chatOrder ? 'Newest first, as at ' + hhmm(new Date(this.chatOrder.at)) : 'The street could not be reached just now.';
     var room = chatRoom(), tuned = room.tag, n = this.news, focus = null, dmView = this.chatView === 'dm', evView = this.chatView === 'events', with_ = this.dmWith || '';
     var dmsNew = ((n && n.dms) || []).map(fold);
     this.chatDmSeen = this.chatLinks.filter(function (x) { return x.dm; }).map(function (x) { return fold(x.dm); });
@@ -6941,6 +7005,7 @@
         me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm });
       });
       wrap.appendChild(ul);
+      if (g.key === 'recent') wrap.appendChild(me.chatActRow);
       box.appendChild(wrap);
       var ge = { key: g.key, name: g.name, wrap: wrap, ul: ul, button: b };
       me.chatGroupEls.push(ge);
@@ -6993,6 +7058,7 @@
       g.wrap.hidden = !!hit && !shown;
       var open = !!hit || !me.chatFolded[g.key];
       g.ul.hidden = !open;
+      if (g.key === 'recent') me.chatActRow.hidden = !open || !!hit;
       g.button.setAttribute('aria-expanded', String(open));
       g.button.disabled = !!hit;
     });
@@ -17650,7 +17716,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9255f67610';
+    sheet.href = '/cb.css?v=e8c81bffe9';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18154,7 +18220,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9255f67610';
+    sheet.href = '/cb.css?v=e8c81bffe9';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18237,7 +18303,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9255f67610';
+    sheet.href = '/cb.css?v=e8c81bffe9';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

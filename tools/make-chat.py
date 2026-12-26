@@ -19,7 +19,12 @@ room chat channels", with the channels in groups:
     Society was in Community from 2026-10-22 and came out of it on 2026-10-24,
     Ryan's call, so that it does not compete with Coping; it is still under its
     tags, Coping and Calm, like every other room.
-  · INTERESTS, straight after Community (Ryan's ask, 2026-12-26): every
+  · RECENTLY ACTIVE, after Community (a request from our community, Ryan's
+    call, 2026-12-26): up to ten channels, newest message first, for everybody.
+    cb.js makes it from /cb/chat-order, taken when the page opens and on Look
+    again, never as messages arrive. Most active stays an order somebody
+    chooses: as a group it would be a ranking put in front of everybody.
+  · INTERESTS, after that (Ryan's ask, 2026-12-26): every
     category the forums keep in their Interests group, in the forums' order,
     out of data/forum.json, so a category added there is in the chat at the
     next build. They stay after The forums under its tags as well.
@@ -377,6 +382,19 @@ def _code(t):
 act = re.search(r"export async function channelActivity\(.*?\n\}", lib_src, re.S)
 if not act or "return { recent, active };" not in act.group(0):
     refuse("channelActivity in lib.mjs must answer two orders, { recent, active }, and nothing else: never a time or a count.")
+# RECENTLY ACTIVE (2026-12-26): one group, from the newest-first order, and asked for only when the
+# page opens and on a press.
+rec = re.search(r"function chatRecent\(groups\) \{.*?\n  \}", cb, re.S)
+if not rec or "o.recent" not in rec.group(0) or "o.active" in rec.group(0) or "there[t]" not in rec.group(0):
+    refuse("cb.js: chatRecent must list the server's recent order, only channels another group already lists for this pass, and never Most active.")
+if "key: 'recent', name: 'Recently active'" not in cb:
+    refuse("cb.js no longer lists Recently active on the chat page.")
+if "name: 'Most active'" in cb:
+    refuse("cb.js lists Most active as a group: it is an order somebody chooses, never a ranking put in front of everybody (Ryan, 2026-12-26).")
+asks = [re.findall(r"Radio\.prototype\.(\w+) = function", cb[:m.start()])[-1] for m in re.finditer(r"\.chatActAsk\(\)", cb)]
+if sorted(set(asks)) != ["chatActTake", "chatSortAsk", "chatWait"]:
+    refuse(f"cb.js asks for the order by activity from {', '.join(sorted(set(asks))) or 'nowhere'}: only when the page opens (chatWait) and on a press "
+           "(chatActTake, chatSortAsk), or channels move out from under somebody's pointer.")
 own = re.search(r"export const CHAT_ORDER_GROUPS.*?export async function forgetChatOrder\(.*?\n\}", lib_src, re.S)
 if not own:
     refuse("lib.mjs has no part for My own order (CHAT_ORDER_GROUPS to forgetChatOrder) for this tool to hold.")
