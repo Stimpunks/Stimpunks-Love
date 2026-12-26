@@ -7198,7 +7198,7 @@ div.facade--square { border: 0; background: none; }
 }
 .consent strong { display: block; font-family: 'Bungee', var(--sans); font-weight: 400; font-size: clamp(19px,2.6vw,23px); line-height: 1.15; color: var(--yellow); margin-bottom: 11px; }
 
-.jukebox { list-style: none; margin: 18px 0 0; padding: 16px; background: var(--cream); border: 4px solid #2b0a1c; border-radius: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.jukebox { list-style: none; margin: 18px 0 0; padding: 16px; background: var(--cream); border: 4px solid #2b0a1c; border-radius: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
 .track { background: #fff; border: 2px solid #e0a9c6; border-radius: 12px; padding: 13px 14px; }
 .track h3 { margin: 0; font-size: 18px; color: #2b0a1c; }
 .track p  { margin: 3px 0 11px; font-size: 13px; color: #6b3a55; }
@@ -8053,7 +8053,7 @@ html[data-intensity="gentle"] .room-chappell h1 { text-shadow: none; }
 .nave {
   list-style: none; margin: 20px 0 0; padding: 0;
   display: grid; gap: 30px 26px;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
   align-items: start;
 }
 .niche {
@@ -11186,7 +11186,7 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
 /* The solar bench. Things lying on a worktop, not filed — so they are a plain
    column of laid-out items with a rule between them, rather than boxes. */
 .bench { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
 .lay { padding: 16px 0; border-top: 1px solid var(--cedar); display: flex; flex-direction: column; gap: 7px; }
 .bench .lay + .lay { padding-left: 0; }
 .lay h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 17.5px;
@@ -11363,7 +11363,7 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
    YouTube's is 16:9 and Spotify's is a fixed 352px list. Stretching the decks
    to match left the shorter one with a hole in it where nothing was. */
 .stage { margin: 26px 0 0; display: grid; gap: 18px; align-items: start;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .deck { background: var(--brick-2); border: 3px solid var(--paste); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .deck__where { margin: 0; font-family: 'Anton', Impact, sans-serif; font-size: 17px; letter-spacing: 1.5px;
   text-transform: uppercase; color: var(--marker); }
@@ -11540,7 +11540,7 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
   opacity: 0.42; pointer-events: none;
 }
 .pb-plate {
-  position: relative; margin: 0 auto 14px; width: max-content;
+  position: relative; margin: 0 auto 14px; width: max-content; max-width: 100%; text-align: center;
   padding: 7px 18px 6px; border-radius: 2px;
   background: linear-gradient(#cdb06a, var(--pbplate));
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.28), 0 2px 5px rgba(0,0,0,0.4);
@@ -14218,7 +14218,9 @@ html[data-intensity="gentle"] .zb-leaf { transform: none; }
 /* ── The foot ────────────────────────────────────────────────────────────── */
 .zb-foot { display: flex; flex-wrap: wrap; gap: 24px 30px; align-items: flex-start; }
 .zb-foot__who { flex: 1 1 380px; }
-.zb-foot__dial { flex: 0 1 340px; }
+.zb-foot__dial { flex: 0 1 340px; min-width: 0; }
+/* On the narrowest phones the dial's row of three is wider than the leaf, so it wraps. */
+.zb-foot__dial .dial__row { flex-wrap: wrap; }
 
 /* MAX is the lamp moving, and it is the only ambient thing in this room. A
    low sun crossing a desk is slow, and nothing flashes: this is a 90-second
@@ -20344,6 +20346,8 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
   .bb-sheet { min-height: 0; padding: 8mm 6mm; }
   .bb-panels, .bb-cols { grid-template-columns: 1fr; }
   .room-broadside .bb-title { font-size: 26pt; }
+  /* "Stimpunks.World" is one word to a browser; this lets it break before the dot on a phone. */
+  .room-broadside .bb-title em { display: inline-block; }
   .room-broadside .bb-claim__line { font-size: 22pt; }
   .bb-mast { flex-direction: column; gap: 2mm; }
   .room-broadside .bb-mast__side { text-align: left; }
@@ -25093,7 +25097,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 .hgc-racked { margin: 18px 0 0; }
 .hgc-racked > summary { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
 .hgc-chan { margin: 38px 0 0; }
-.cookin .hgc-chan__name { margin: 0; }
+.cookin .hgc-chan__name { margin: 0; overflow-wrap: anywhere; }
 .cookin .hgc-chan__name a { color: var(--hgc-ink); text-decoration-color: var(--hgc-enamel); }
 .cookin .hgc-chan__gap, .cookin .hgc-chan__none, .cookin .hgc-rack__quiet { margin: 6px 0 0; max-width: 72ch; font-size: 15px; color: var(--hgc-dim); }
 .cookin .hgc-rack__quiet { margin-top: 30px; }
@@ -28232,6 +28236,9 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 .room-sandbox .sbs-cmd:focus-visible { outline: 3px solid var(--sb-glow); outline-offset: 3px; }
 .room-sandbox .sbs-fine { font-size: .95rem; margin-top: 2rem; }
 /* street:sandbox:board:end */
+/* The street's, outside the import's markers so a re-import keeps it: on a phone the
+   laptop's deck reached 3px past the page and let the whole room scroll sideways. */
+@media (max-width: 700px) { .room-sandbox .sb-deck { margin-left: -16px; margin-right: -16px; } }
 
 /* THE SANDBOX, WALKED INTO ON PAPER STREET (walk-sandbox.js, 2026-11-04). Ours,
    not its maker's, and theirs to keep or send back: Paper Street's stage takes
@@ -29145,8 +29152,8 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
 .fancy-dress .ffd-hanger__name { font-weight: 700; font-size: 16px; }
 .fancy-dress .ffd-hanger__feel, .fancy-dress .ffd-hanger__on { font-size: 14px; line-height: 1.45; color: var(--ffd-ink-2); }
 .fancy-dress .ffd-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; font-size: 15px; }
-.ffd-pick__one { display: inline-flex; gap: 8px; align-items: center; }
-.ffd-pick__sel { font: 15px 'Kumbh Sans', var(--sans), sans-serif; color: var(--ffd-ink); background: var(--ffd-ground); border: 2px solid var(--ffd-edge); border-radius: 8px; padding: 4px 8px; }
+.ffd-pick__one { display: inline-flex; gap: 8px; align-items: center; max-width: 100%; }
+.ffd-pick__sel { min-width: 0; font: 15px 'Kumbh Sans', var(--sans), sans-serif; color: var(--ffd-ink); background: var(--ffd-ground); border: 2px solid var(--ffd-edge); border-radius: 8px; padding: 4px 8px; }
 .ffd-pick__sel:disabled { opacity: .55; }
 /* WHICH CHIMERA a chimera onesie is made after, under the suits rail: the
    rail's own picks, a hairline above it, in the shop's own inks. */
@@ -29183,8 +29190,8 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
    rule: a pick that changes a drawing three screens away is an answer nobody
    sees. Last in the section, so it wins over the rules above it. */
 @media (max-width: 760px) {
-  .ffd-fit { grid-template-columns: 1fr; gap: 18px; }
-  .ffd-mirror { top: 0; z-index: 2; padding: 10px; display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
+  .ffd-fit { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .ffd-mirror { top: 0; z-index: 2; padding: 10px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: start; }
   .ffd-mirror > * { grid-column: 2; }
   .ffd-body { grid-column: 1; grid-row: 1 / span 4; }
   .fancy-dress .ffd-who { display: none; }
@@ -34795,7 +34802,7 @@ html[data-intensity="max"] .sfb-glint { animation: sfb-glint 6s ease-in-out infi
   .cavendish-classroom .cpc-day th, .cavendish-classroom .cpc-day td { padding: 6px 4px; font-size: 15px; }
   .cavendish-classroom .cpc-day tbody th { white-space: normal; }
 }
-.cpc-refs { margin: 0; padding: 0 0 0 1.2em; }
+.cpc-refs { margin: 0; padding: 0 0 0 1.2em; overflow-wrap: anywhere; }
 .cavendish-classroom .cpc-refs li { font-size: 16px; line-height: 1.5; margin: 0 0 8px; }
 /* THE INTERACTIVE WHITEBOARD, with an essay on it (Helen's ask, 2026-11-11):
    the panel's dark bezel on the wall, a sheet of the room's own card inside it
@@ -35597,6 +35604,7 @@ html[data-intensity="max"] .cla-art__drift--1 { animation-duration: 58s; animati
 .cla-facts { margin: 10px 0 6px; padding-left: 22px; }
 .cla-facts li { margin-bottom: 10px; max-width: 70ch; }
 .cla-src { font-size: 16px; white-space: nowrap; }
+@media (max-width: 560px) { .cla-src { white-space: normal; } }
 .cla-fine { font-size: 16.5px; color: var(--cla-ink-2); }
 .cla-layers { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; gap: 18px; }
 .cla-layer { width: min(100%, 720px); padding: 18px 22px 16px; background: var(--cla-sky); color: var(--cla-pale); border-radius: 26px; border-bottom: 8px solid var(--cla-sky-2); }

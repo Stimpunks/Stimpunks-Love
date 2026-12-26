@@ -50,9 +50,10 @@ def main():
     text = "\n".join([
         "# stimpunks.world -- Stimpunks Foundation",
         "#",
-        "# A static site with one exception, the CB, a small chat channel on Netlify",
-        "# Functions. No accounts, no database, no cookies. The full policy, including",
-        "# what is in scope and what is not, is at the Policy URL",
+        "# A static site with one exception, the CB: Netlify Functions behind the",
+        "# chat, the forums and what our team keeps, with usernames that have passwords",
+        "# of their own. No cookies. The full policy, including what is in scope and",
+        "# what is not, is at the Policy URL",
         "# below. Please use the private channel -- issues on the repository are public",
         "# the moment they are opened.",
         "",
