@@ -3870,7 +3870,7 @@
         continue;
       }
       this.seen[m.id] = true;
-      var bot = !!m.feed;
+      var bot = !!(m.feed || m.joined);
       var li = el('li', 'cb-msg' + (m.base ? ' cb-msg--base' : '') + (bot ? ' cb-msg--bot' : ''));
       li.dataset.id = m.id;
       var head = el('p', 'cb-head');
@@ -3898,7 +3898,8 @@
       said.cbRaw = m.text || '';
       said.cbAt = m.at || [];
       said.cbRoles = m.roles || [];
-      if (bot) li.appendChild(feedCard(said, m.feed));
+      if (m.joined) li.appendChild(this.joinedCard(said, m));
+      else if (bot) li.appendChild(feedCard(said, m.feed));
       else {
         li.appendChild(md(said, m.text));
         this.markAt(said, said.cbAt, said.cbRoles);
@@ -3928,7 +3929,8 @@
          look at). cb.css shows them while a message is pointed at or has the
          keyboard in it, and always where nothing can point. */
       this.drawActs(li, m);
-      li.cbHandle = bot ? '' : m.handle;
+      // A welcome folds away for somebody who ignores or blocks who it names.
+      li.cbHandle = m.joined || (bot ? '' : m.handle);
       this.hushLi(li);
       this.log.insertBefore(li, pos);
       if (news && !(mine && m.handle === this.state.handle) && !this.hushOf(li.cbHandle)) this.speak(li);
@@ -4074,6 +4076,22 @@
     }
     return said;
   }
+
+  /* SOMEBODY NEW, said by the Community Center on its own channel (Ryan's ask,
+     2026-12-26; announceJoin in lib.mjs): their username as a button that
+     opens their profile, and the server's own words after it. A username is
+     whatever somebody typed, so it is never read as Markdown. */
+  Radio.prototype.joinedCard = function (said, m) {
+    var me = this, p = el('p', 'cb-feed__item');
+    var b = el('button', 'cb-handle', m.joined);
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function () { me.peek(m.joined, b, { handle: m.joined, claimed: true }); });
+    p.appendChild(b);
+    p.appendChild(document.createTextNode(m.text.indexOf(m.joined) === 0 ? m.text.slice(m.joined.length) : ' has joined the CB.'));
+    said.appendChild(p);
+    return said;
+  };
 
   /* React and More, after everything else in the message (above for why).
      Drawn again only when an edit gives a message words or takes them all
@@ -4223,7 +4241,7 @@
     var to = null;
     for (var i = 0; i < list.length; i++) if (list[i].id === m.re) { to = list[i]; break; }
     // A quote of somebody you ignore or block says neither who nor what.
-    var hid = !!to && !!this.hushOf(to.handle);
+    var hid = !!to && !!this.hushOf(to.joined || to.handle);
     var key = to ? (hid ? 'hidden' : to.handle + '\n' + reWords(to)) : '';
     if (was && was.dataset.key === key) return;
     var held = !!was && was === this.box.getRootNode().activeElement;
@@ -4331,10 +4349,10 @@
     /* TAKE TO THE FORUMS, for a claimed username, on a message with words in
        it, anywhere but a room that keeps to itself (the server refuses that
        too). It only ticks; the server copies the messages off the channel. */
-    if (m.text && forumPass(this.state.pass) && !(offList() && this.tunedRoom())) items.push(this.forumBtn(m));
+    if (m.text && !m.joined && forumPass(this.state.pass) && !(offList() && this.tunedRoom())) items.push(this.forumBtn(m));
     /* IGNORE (2026-11-13): somebody else's, never a room's bot. Block is on
        their profile, where its second press is. */
-    if (!m.feed && forumPass(this.state.pass) && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(m.handle)) {
+    if (!m.feed && !m.joined && forumPass(this.state.pass) && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(m.handle)) {
       var ig = el('button', 'cb-btn cb-ignore', 'Ignore ' + m.handle);
       ig.type = 'button';
       ig.setAttribute('aria-label', 'Ignore ' + m.handle + ': fold their messages away for you, and they are not told');
@@ -4807,7 +4825,7 @@
     var me = this, out = [];
     function add(h) { if (h && fold(h) !== fold(me.state.handle) && out.every(function (x) { return fold(x) !== fold(h); })) out.push(h); }
     // A room's feed bot is nobody to @mention.
-    (this.aired || []).forEach(function (m) { if (!m.feed) add(m.handle); (m.at || []).forEach(add); });
+    (this.aired || []).forEach(function (m) { if (m.joined) add(m.joined); else if (!m.feed) add(m.handle); (m.at || []).forEach(add); });
     (this.people || []).forEach(function (p) { add(p.handle); });
     (this.atPicked || []).forEach(add);
     return out.sort(function (a, b) { return fold(a).localeCompare(fold(b)); });
@@ -6381,7 +6399,7 @@
      in the Inbox: where, who, when and its words, drawn as the log draws them,
      and nothing to press yet. */
   Radio.prototype.hitLi = function (m, where) {
-    var bot = !!m.feed, li = el('li', 'cb-msg cb-hit');
+    var bot = !!(m.feed || m.joined), li = el('li', 'cb-msg cb-hit');
     var head = el('p', 'cb-head');
     head.appendChild(el('span', 'cb-hit-where', where));
     head.appendChild(el('b', 'cb-handle', m.handle));
@@ -6393,7 +6411,8 @@
     head.appendChild(when);
     li.appendChild(head);
     var said = el('div', 'cb-text' + (bot ? ' cb-feed' : ''));
-    if (bot) li.appendChild(feedCard(said, m.feed));
+    if (m.joined) { said.textContent = m.text; li.appendChild(said); }
+    else if (bot) li.appendChild(feedCard(said, m.feed));
     else { li.appendChild(md(said, m.text)); this.markAt(said, m.at || [], m.roles || []); }
     if (m.img) said.appendChild(el('p', 'cb-quiet', m.alt ? 'A picture: ' + m.alt : 'A picture, with no description.'));
     if (m.sticker || m.avatar || m.chimera || m.patch || m.jacket) said.appendChild(el('p', 'cb-quiet', 'A sticker.'));
@@ -15732,6 +15751,7 @@
      message came from a claimed username, a claimed pass. A BASE message is
      only ever the base's. */
   Radio.prototype.mine = function (m) {
+    if (m.joined) return fold(m.joined) === fold(this.state.handle) && claimedPass(this.state.pass);
     if (m.base || m.feed || fold(m.handle) !== fold(this.state.handle)) return false;
     return !m.claimed || claimedPass(this.state.pass);
   };
@@ -15740,7 +15760,7 @@
      claimed username's message only with a claimed pass; a BASE message only
      with the base's. Unlike Take off, the base gets no further than its own. */
   Radio.prototype.mayEdit = function (m) {
-    if (m.feed || fold(m.handle) !== fold(this.state.handle)) return false;
+    if (m.feed || m.joined || fold(m.handle) !== fold(this.state.handle)) return false;
     if (m.base) return !!this.state.base;
     return !m.claimed || claimedPass(this.state.pass);
   };

@@ -10471,3 +10471,36 @@ test('meta: with a Facebook Login for Business configuration, the sign-in addres
     assert.equal(go.searchParams.get('override_default_response_type'), 'true');
   } finally { if (was == null) delete process.env.CB_FB_CONFIG_ID; else process.env.CB_FB_CONFIG_ID = was; }
 })));
+
+// SOMEBODY NEW, SAID ON THE COMMUNITY CENTER'S CHANNEL (Ryan's ask, 2026-12-26).
+import { announceJoin, forgetJoined, JOIN_ROOM, JOIN_NAME } from './lib.mjs';
+
+test('a welcome names the username and nothing else, goes in two weeks whatever the channel keeps, and is its person\'s to take off', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true }), t = Date.now(), told = [];
+  const m = await announceJoin('*Bex* #the-den', s, t, async (msg, room) => { told.push([msg.id, room]); });
+  assert.deepEqual(Object.keys(m).sort(), ['base', 'claimed', 'handle', 'id', 'joined', 'life', 't', 'text'], 'a welcome carries something more than the username');
+  assert.deepEqual(told, [[m.id, JOIN_ROOM]]);
+  const [out] = shape((await readRoomTalk(JOIN_ROOM, s, t)).messages);
+  assert.equal(out.handle, JOIN_NAME); assert.equal(out.joined, '*Bex* #the-den'); assert.ok(!out.base && !out.claimed);
+  // For good at the desk is still two weeks for this.
+  assert.ok(onAir(m, t + LIFE - 1, 0)); assert.equal(onAir(m, t + LIFE, 0), false, 'a channel kept for good kept who joined');
+  // Nobody can be the room, and only the person named or the base takes it off.
+  assert.ok(botWord(` ${JOIN_NAME.toUpperCase()} `));
+  const on = (handle, account = true, role = 'mobile') => ({ handle, role, account, roles: new Set() });
+  assert.ok(canTakeOff(on('*bex* #the-den'), m)); assert.ok(canTakeOff(on('Mo', true, 'base'), m));
+  assert.equal(canTakeOff(on('Ada'), m), false); assert.equal(canTakeOff(on('*Bex* #the-den', false), m), false);
+  assert.equal(canTakeOff(on(JOIN_NAME), m), false);
+  for (const who of [on('*Bex* #the-den'), on('Mo', true, 'base'), on(JOIN_NAME)]) assert.equal(canEdit(who, m), false);
+}));
+
+test('deleting a username takes its welcome with it and leaves everybody else\'s, and fifteen at once are all said', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true }), quiet = async () => [];
+  await claimAccount('Bex', 'bex has a long phrase', s, 1, null);
+  await Promise.all(['Bex', ...Array.from({ length: 14 }, (_, i) => `P${i}`)].map((h) => announceJoin(h, s, Date.now(), quiet)));
+  assert.equal((await readRoomTalk(JOIN_ROOM, s)).messages.length, 15, 'a welcome was lost');
+  await deleteAccount('Bex', s);
+  const left = (await readRoomTalk(JOIN_ROOM, s)).messages.map((m) => m.joined);
+  assert.equal(left.length, 14); assert.ok(!left.includes('Bex'), 'a deleted username is still welcomed');
+  // Nobody announced: nothing to forget, and nothing written.
+  assert.equal(await forgetJoined('Nobody', memoryStore({ etagOnRead: true })), true);
+}));

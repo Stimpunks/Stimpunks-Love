@@ -4181,7 +4181,7 @@ export async function channelActivity(who, s = store(), now = Date.now()) {
   for (const b of (await s.list({ prefix: ROOM_TALK })).blobs || []) {
     const tag = b.key.slice(ROOM_TALK.length);
     if (!roomTag(tag) || tag === WORLD_CALL || quietRoom(tag) || !roomAllows(who, tag)) continue;
-    const said = (await readRoomTalk(tag, s, now)).messages.filter((m) => !m.feed && typeof m.t === 'number');
+    const said = (await readRoomTalk(tag, s, now)).messages.filter((m) => !byBot(m) && typeof m.t === 'number');
     if (said.length) rows.push({ tag, last: Math.max(...said.map((m) => m.t)), n: said.length });
   }
   const recent = rows.slice().sort((a, b) => b.last - a.last || a.tag.localeCompare(b.tag)).map((r) => r.tag);
@@ -4260,8 +4260,8 @@ export function searchMatches(m, q) {
   if (!m || typeof m.t !== 'number') return false;
   if (q.after && m.t < q.after) return false;
   if (q.before && m.t >= q.before) return false;
-  if (q.by === 'bot' && !m.feed) return false;
-  if (q.by === 'person' && m.feed) return false;
+  if (q.by === 'bot' && !byBot(m)) return false;
+  if (q.by === 'person' && byBot(m)) return false;
   if (q.from.length && !q.from.includes(foldHandle(m.handle))) return false;
   if (q.mentions.length) {
     const at = (Array.isArray(m.at) ? m.at : []).map(foldHandle).concat(keptRoles(m.roles));
@@ -6680,7 +6680,58 @@ export function feedRooms() {
 export function sourceSkips(title) { return SOURCE_SKIP.test(String(title || '')); }
 export function botWord(h) {
   const f = foldHandle(h);
-  return !!f && [...Object.values(FEED_NAMES), FORUM_BOT_NAME].some((n) => foldHandle(n) === f);
+  return !!f && (f === foldHandle(JOIN_NAME) || [...Object.values(FEED_NAMES), FORUM_BOT_NAME].some((n) => foldHandle(n) === f));
+}
+
+/* ── Somebody new, said on the Community Center's channel ───────────────────
+
+   Ryan's ask, 2026-12-26: "When people create an account, announce them in the
+   Community Center channel." cb-join.mjs calls this once somebody has joined,
+   and joining (joinAccount) is the only way a username is made, so this is
+   the only place it is said.
+
+   IT SAYS A USERNAME AND NOTHING ELSE. Not the invite, whose invite it was,
+   an email address, or how many of us there are now: "you are member 212" is
+   what these bots say elsewhere, and it is the headcount and the ranking by
+   who came first that the street refuses. The joining page says it will be
+   said before anybody presses Join.
+
+   IT IS THE ROOM'S OWN MESSAGE, MARKED BOT, under JOIN_NAME, which is nobody's
+   username (botWord), and it carries the username as `joined`, so a radio
+   draws it as a name to press and never reads it as Markdown: a username is
+   whatever somebody typed. Nobody edits it; the base takes it off, and so
+   does the person it names (canTakeOff); deleting the username deletes it
+   (forgetJoined).
+
+   TWO WEEKS AT MOST, whatever the desk sets the channel to keep: its `life` is
+   stamped here, and onAir keeps the shorter. A channel kept for good would
+   otherwise be a dated list of who joined when.
+
+   IT IS NEWS OF A PERSON, so unlike the feed bot's arrivals it tells everybody
+   who follows the room, by name or by following every room (notifyMessage),
+   but nobody who ignores or blocks that username. It is not counted in the
+   office's messages a day, which are people's. */
+export const JOIN_ROOM = 'community-center';
+export const JOIN_NAME = 'The Community Center';
+export const joinWords = (handle) => `${handle} has joined the CB. Come and say hello.`;
+/* A message the street said itself, which is nobody talking. */
+const byBot = (m) => !!(m && (m.feed || m.joined));
+
+export async function announceJoin(handle, s = store(), now = Date.now(), notify = notifyMessage) {
+  const joined = cleanHandle(handle);
+  if (!joined) return null;
+  const msg = { id: randomUUID(), handle: JOIN_NAME, text: joinWords(joined), t: now, base: false, claimed: false, joined, life: LIFE };
+  await updateRoomTalk(JOIN_ROOM, (log) => log.concat(msg), s);
+  await noteLatest(JOIN_ROOM, msg.t, s).catch(() => false);
+  await notify(msg, JOIN_ROOM, s).catch(() => []);
+  return msg;
+}
+
+/* Deleting a username takes its announcement off the channel with it. */
+export async function forgetJoined(handle, s = store()) {
+  const f = foldHandle(handle), is = (m) => !!m.joined && foldHandle(m.joined) === f;
+  await updateRoomTalk(JOIN_ROOM, (log) => (log.some(is) ? log.filter((m) => !is(m)) : null), s);
+  return true;
 }
 
 /* Reading a feed: RSS 2.0 for The Feed's wires and GitHub's Atom for The
@@ -7528,7 +7579,7 @@ async function updateAccount(handle, change, s) {
 // A role's word is not a username (ROLE_ANYBODY, under Notifications).
 const ROLE_WORD = 'That is the name of a role on the CB: @moderator, @director, @board and @administrator call everybody who holds one, so nobody can have it as a username. Pick another.';
 // Nor is a room's feed bot's name (botWord, under Room channels).
-const BOT_WORD = 'That is a name the street\u2019s own bots write under (The Feed\u2019s and The Source\u2019s arrivals, and the Wiki\u2019s bot), so nobody can have it as a username. Pick another.';
+const BOT_WORD = 'That is a name the street\u2019s own bots write under (The Feed\u2019s and The Source\u2019s arrivals, the Community Center\u2019s welcomes, and the Wiki\u2019s bot), so nobody can have it as a username. Pick another.';
 
 /* Claim `handle` with `password`, and an email address for recovery if one
    is given. The first claim wins; a handle on the moderators' list cannot be
@@ -7667,6 +7718,7 @@ export async function deleteAccount(handle, s = store()) {
   await forgetReads(acct.handle, acct.since, s);
   await forgetInbox(acct.handle, acct.since, s);
   await dropDevicesOf(handle, s);
+  await forgetJoined(handle, s);
   await s.delete(acctBlob(handle));
   return { deleted: true };
 }
@@ -11165,7 +11217,8 @@ export async function cbTranscript(who, from, s = store(), cat = null) {
   const ids = from && Array.isArray(from.ids) ? from.ids.filter((x) => typeof x === 'string' && x.length <= 64).slice(0, KEEP) : [];
   if (!ids.length) return { error: 'Tick at least one message to take to the forums.' };
   const { messages } = await readTuned(room, s);
-  const picked = messages.filter((m) => ids.includes(m.id) && m.text);
+  // A welcome stays on the channel, for its two weeks (announceJoin): a topic could keep it for good.
+  const picked = messages.filter((m) => ids.includes(m.id) && m.text && !m.joined);
   if (!picked.length) return { error: 'None of those messages is on the channel any more, or none of them has words in it.' };
   return { cb: { room, day: today(), messages: picked.map((m) => {
     const c = { id: m.id, handle: m.handle, t: m.t, text: m.text };
@@ -12926,7 +12979,9 @@ export function notifyEdit(msg, before, room, s = store(), mods = readMods(), se
 async function tellDevices(msg, room, before, s, mods, send, to = null) {
   if (send === sendPush && !pushReady()) return [];
   const devs = await readDevices(s);
-  const from = foldHandle(msg.handle), quiet = !!(room && quietRoom(room));
+  // A welcome (announceJoin) is about the username it names, and never a mention of anybody.
+  const about = msg.joined || msg.handle;
+  const from = foldHandle(about), quiet = !!(room && quietRoom(room));
   // The roles it calls that it did not call before an edit (ROLE_ANYBODY).
   const called = quiet ? [] : keptRoles(msg.roles).filter((r) => !(before && atName(before, r)));
   const sends = [], gone = [], hush = new Map();
@@ -12935,7 +12990,7 @@ async function tellDevices(msg, room, before, s, mods, send, to = null) {
     const w = d.want || {};
     const h = d.pass && d.pass.handle;
     const followed = before === null && (room ? followsRoom(w, room) : wants(w, 'world'));
-    const named = wants(w, 'mentions') && !quiet && mentions(msg.text, h) && !(before && mentions(before, h));
+    const named = wants(w, 'mentions') && !quiet && !msg.joined && mentions(msg.text, h) && !(before && mentions(before, h));
     let answered = before === null && !!to && wants(w, 'replies') && !quiet && d.fold === foldHandle(to.handle);
     // Only a moderator's pass can hold a role, so no other device is read for one.
     let role = called.length && wants(w, 'mentions') && d.pass && d.pass.kind === 'base' ? called : null;
@@ -12944,7 +12999,7 @@ async function tellDevices(msg, room, before, s, mods, send, to = null) {
     if (!who) { gone.push(id); continue; }
     if (!roomAllows(who, room)) continue;
     // Nothing somebody ignores or blocks says reaches them (Direct messages, IGNORE AND BLOCK).
-    if (await hushedFor(who, msg.handle, s, hush)) continue;
+    if (await hushedFor(who, about, s, hush)) continue;
     // The message answered is this device's only if it is its sender's, the
     // way an edit would be (canEdit): a name somebody else holds now is not.
     if (answered && !canEdit(who, to)) answered = false;
@@ -13391,6 +13446,8 @@ export function json(status, body, extra = {}) {
 export function canTakeOff(who, m) {
   if (!who || !m) return false;
   if (who.role === 'base') return true;
+  // Somebody's own welcome (announceJoin) is about them, so it is theirs to take off.
+  if (m.joined) return !!who.account && foldHandle(m.joined) === foldHandle(who.handle);
   // What a room's feed bot said is nobody's, so only the base takes it off.
   if (m.base || m.feed) return false;
   if (foldHandle(m.handle) !== foldHandle(who.handle)) return false;
@@ -13419,7 +13476,7 @@ export function canTakeOff(who, m) {
    handle is whatever somebody typed, so anybody signed on as it can edit
    what was said under it, as they could take it off, and the mark says so. */
 export function canEdit(who, m) {
-  if (!who || !m || m.feed) return false;
+  if (!who || !m || byBot(m)) return false;
   if (foldHandle(m.handle) !== foldHandle(who.handle)) return false;
   if (m.base) return who.role === 'base';
   return !m.claimed || !!who.account;
@@ -13601,6 +13658,9 @@ export function shape(messages) {
     // Said by a room's feed bot (above), which every radio marks BOT.
     const fd = m.feed && shapeFeed(m.feed);
     if (fd) out.feed = fd;
+    // Somebody new, said by the Community Center (announceJoin), marked BOT too.
+    const jn = m.joined && cleanHandle(m.joined);
+    if (jn) out.joined = jn;
     // The cards its links unfurled into (unfurlMessage).
     const links = Array.isArray(m.links) ? m.links.map(shapeChatPreview).filter(Boolean) : [];
     if (links.length) out.links = links;

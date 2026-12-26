@@ -12,11 +12,14 @@
                                              moderators too (2026-10-28). The
                                              answer is a pass and a recovery
                                              code, shown once
+   Somebody who has joined is then announced on the Community Center's channel
+   (announceJoin, Ryan's ask, 2026-12-26), after the answer is ready, so a busy
+   channel never holds up a join or makes one look as if it failed.
    Nothing is kept about who joined with which invite, and nothing a person
    types is ever logged. See ../cb/lib.mjs, invites. */
-import { checkInvite, checkHandle, joinAccount, emailOn, json, body, sameSite } from '../cb/lib.mjs';
+import { checkInvite, checkHandle, joinAccount, announceJoin, emailOn, json, body, sameSite } from '../cb/lib.mjs';
 
-export default async (req) => {
+export default async (req, context) => {
   if (!sameSite(req)) return json(403, { error: 'This desk only answers stimpunks.world.' });
   const b = (await body(req)) || {};
   try {
@@ -29,6 +32,8 @@ export default async (req) => {
     if (b.action === 'join') {
       const r = await joinAccount(b);
       if (r.error) return json(400, { error: r.error, taken: !!r.taken, invite: !!r.invite });
+      const told = announceJoin(r.handle).catch(() => null);
+      if (context && typeof context.waitUntil === 'function') context.waitUntil(told); else await told;
       return json(200, r);
     }
     return json(400, { error: 'Do what?' });

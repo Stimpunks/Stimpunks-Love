@@ -167,6 +167,7 @@
   norms.appendChild(link('/community-center.html#cb-norms', 'the CB’s house norms'));
   norms.appendChild(document.createTextNode('.'));
   form.appendChild(norms);
+  form.appendChild(el('p', 'cb-quiet', 'When you join, the Community Center’s channel says that your username has joined, so people can say hello. It says nothing else about you, and you can take it off.'));
   var go = el('button', 'cb-btn jn-go', 'Join');
   go.type = 'submit';
   form.appendChild(go);

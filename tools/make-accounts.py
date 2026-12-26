@@ -107,6 +107,33 @@ MODS = ROOT / "town-hall-moderators.html"
 problems = []
 
 
+def check_joined(lib):
+    """Somebody joining is announced on the Community Center's channel (Ryan's
+    ask, 2026-12-26): the username, for two weeks at most, and nothing else."""
+    m = re.search(r"export async function announceJoin\(.*?\n\}", lib, re.S)
+    say = m.group(0) if m else ""
+    w = re.search(r"export const joinWords = (.*)", lib)
+    if "text: joinWords(joined), t: now, base: false, claimed: false, joined, life: LIFE };" not in say:
+        problems.append(f"{LIB.name}: announceJoin is missing, says more than the username, or lasts longer than "
+                        "two weeks, which on a channel kept for good is a dated list of who joined.")
+    if re.search(r"invite|email|\.length|accountDirectory", say + (w.group(1) if w else "")):
+        problems.append(f"{LIB.name}: a welcome reads an invite, an address or a count. It says a username and "
+                        "nothing else: never whose invite, never how many of us there are.")
+    m = re.search(r"export async function deleteAccount\(.*?\n\}", lib, re.S)
+    if not m or "await forgetJoined(handle, s);" not in m.group(0):
+        problems.append(f"{LIB.name}: deleting a username leaves its welcome on the channel.")
+    if "announceJoin(r.handle).catch(" not in (FUNCS / "cb-join.mjs").read_text():
+        problems.append("cb-join.mjs: somebody joining is not announced, or a busy channel can fail a join.")
+    m = re.search(r"Radio\.prototype\.joinedCard = function.*?\n  \};", CB.read_text(), re.S)
+    if not m or re.search(r"\bmd\(|innerHTML", m.group(0)):
+        problems.append(f"{CB.name}: joinedCard is missing or reads a username as Markdown. A username is "
+                        "whatever somebody typed.")
+    if "channel says that your username has joined" not in JOIN.read_text():
+        problems.append(f"{JOIN.name}: no longer says, before Join is pressed, that joining is announced.")
+    if 'id="joined"' not in PRIVACY.read_text():
+        problems.append(f"{PRIVACY.name}: has lost what is said when somebody joins (#joined).")
+
+
 def main():
     for f in sorted((ROOT / "netlify").rglob("*.mjs")):
         code = re.sub(r"/\*.*?\*/", " ", f.read_text(), flags=re.S)
@@ -119,6 +146,7 @@ def main():
             problems.append(f"{f.relative_to(ROOT)}: it lists the accounts. The moderators' directory "
                             "(accountDirectory in lib.mjs) is the one list of usernames.")
     lib = LIB.read_text()
+    check_joined(lib)
     m = re.search(r"export async function accountDirectory\(.*?\n\}", lib, re.S)
     dirf = m.group(0) if m else ""
     row = re.search(r"return \{ (handle: a\.handle[^}]*?) \};", dirf)

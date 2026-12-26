@@ -7735,6 +7735,8 @@ request, the invites' rule; a mailing refuses a template with `{invite}`. `make-
 `writeInvite` make invites, and `make-office.py` the mailing's refusal. The friendly edits are **reusing one invite per
 contact "to save invites"**, which writes down whom it was for, and **making the invite when the page opens**.
 
+**SOMEBODY JOINING IS ANNOUNCED ON THE COMMUNITY CENTER'S CHANNEL, BY USERNAME AND NOTHING ELSE.** Ryan's ask, 2026-12-26: `announceJoin` in `lib.mjs`, called by `cb-join.mjs` after the join has worked and never able to fail one, says it as The Community Center (`JOIN_NAME`, nobody's username), marked BOT, with the username in `joined`, which `joinedCard` in `cb.js` draws as a button and never as Markdown, because a username is whatever somebody typed. Its `life` is two weeks whatever the desk sets the channel to keep, the person named can take it off (`canTakeOff`), and deleting the username deletes it (`forgetJoined`). Unlike the feed bots it tells whoever follows every room, and `byBot` is what search and the channels' order ask. `check_joined` in `tools/make-accounts.py` holds it. **The friendly edits are "you are member 212"**, the headcount and the who-came-first the profile cards refuse, **naming who invited them**, the register by sponsor the invites refuse, **and letting it last as long as the channel does**, which is a dated list of members.
+
 **THE MEMBER MAP IS ON THE COMMUNITY CENTER'S WALL, AND IT COUNTS PEOPLE BY PLACE, NEVER BY NAME.** Ryan's brief,
 2026-10-22: move the member map off Google My Maps into Stimpunks.World. **Ryan's call over one pin per place: "We like
 knowing how many folks are in each place"**, so the map shows how many of us are in each place, and the Mission says the
