@@ -1,4 +1,4 @@
-# stimpunks.world — static files, no build step. Netlify serves them as-is.
+# stimpunks.world — static files, served as committed but for the stylesheet (below).
 # Pushing to main publishes. There is no staging step.
 #
 # Kept in the repository rather than only in the dashboard so the deploy setup is
@@ -6,7 +6,10 @@
 
 [build]
   publish = "."
-  command = ""
+  # The one thing done to the files on their way out: love.css is served in
+  # parts, a base and one per room (tools/split-css.mjs). If it is unsure of
+  # anything it writes nothing and the site goes out on love.css as committed.
+  command = "node tools/split-css.mjs --deploy"
 
 [build.processing]
   skip_processing = true

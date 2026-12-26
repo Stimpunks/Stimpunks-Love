@@ -105,6 +105,13 @@
 /love.css
   Cache-Control: public, max-age=0, must-revalidate
 
+# love.css in parts, written at deploy by tools/split-css.mjs. A year AND
+# immutable, which nothing else here gets: each name is a hash of what is in the
+# file, so the promise that it never changes is one we keep. The pages that name
+# them revalidate every time, so a new part is picked up at once.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /love.js
   Cache-Control: public, max-age=0, must-revalidate
 
