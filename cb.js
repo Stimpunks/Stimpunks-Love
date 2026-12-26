@@ -138,8 +138,9 @@
      with every room's channel listed down the left in groups: Information
      (Events, and the forums' Announcements, Introductions and Help desk, Ryan's
      ask, 2026-12-26), Community
-     (World, the Community Center, Dead Tired Society, Community Care, Show
-     Your Work and every room at Cavendish Coworking), Recently active (up to
+     (World, the Community Center, Community Care, Coping, Pets, Show Your
+     Work, Volunteers, the forums' Props & Gratitude and Discourse, Ryan's ask,
+     2026-12-26, and every room at Cavendish Coworking), Recently active (up to
      ten channels, newest message first, 2026-12-26), Interests (the forums'
      categories under Interests, Ryan's ask, 2026-12-26), Staff (the Town Hall's
      private rooms and the forums' locked categories, each listed only for the
@@ -5172,8 +5173,9 @@
 
   /* THE GROUPS, Ryan's: Information, first (his ask, 2026-12-26), is Events,
      which is a list and no channel, and the channels of the forums'
-     Announcements, Introductions and Help desk; Community is World, the Community Center, Dead Tired
-     Society, Community Care, Show Your Work and Cavendish Coworking's rooms;
+     Announcements, Introductions and Help desk; Community is World, the Community Center,
+     Community Care, Coping, Pets, Show Your Work, Volunteers, the forums' Props &
+     Gratitude and Discourse (Ryan's ask, 2026-12-26) and Cavendish Coworking's rooms;
      Interests, under it (Ryan's ask, 2026-12-26), is every category the forums
      keep under Interests, listed by its own name because the heading says what
      it is, and still after The forums under its tags as well; Staff is the Town Hall's private rooms and the forums' locked categories,
@@ -5194,6 +5196,7 @@
     var spec = chatSpec(), taken = {}, staffed = {}, information = [], community = [], interests = [], staff = [], tagged = [], seen = {}, cats = [], more = [];
     taken[CHAT_PAGE] = staffed[CHAT_PAGE] = staffed[WORLD_CALL] = true;
     spec.community.forEach(function (t) {
+      if (FORUMTAG.test(t)) { forumsIn(community)(t); return; }
       taken[t] = true;
       if (t === WORLD_CALL) community.push(byTag[WORLD_CALL] || { tag: WORLD_CALL, name: 'World', path: '/' + WORLD_CALL + '.html' });
       else if (byTag[t]) community.push(byTag[t]);

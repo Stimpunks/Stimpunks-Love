@@ -15,7 +15,9 @@ room chat channels", with the channels in groups:
     2026-10-24), Pets (for talking about your animals, Ryan's, the same day),
     Show Your Work (where our community shows what it is making, Ryan's,
     2026-10-23), Volunteers (for volunteering with Stimpunks, Ryan's,
-    2026-10-27), and every room at Cavendish Coworking. Dead Tired
+    2026-10-27), the channels of the forums' Props & Gratitude and Discourse
+    (COMMUNITY_FORUMS, below; Ryan's ask, 2026-12-26, and they stay after The
+    forums under its tags as well), and every room at Cavendish Coworking. Dead Tired
     Society was in Community from 2026-10-22 and came out of it on 2026-10-24,
     Ryan's call, so that it does not compete with Coping; it is still under its
     tags, Coping and Calm, like every other room.
@@ -92,7 +94,7 @@ noticing:
     else on the street can check, so they are checked against
     data/now-playing.json both ways: a tag is a claim about a room, and this
     one is a claim somebody pressing will test.
-  · AN INFORMATION CATEGORY THE FORUMS DO NOT HAVE, or one only some may read,
+  · AN INFORMATION OR COMMUNITY CATEGORY THE FORUMS DO NOT HAVE, or one only some may read,
     or a subcategory, whose room is its top category's.
   · AN INTERESTS GROUP WITH NOTHING IN IT, OR WITH A STAFF CATEGORY. This page
     is public, and a category with roles is named only to its readers.
@@ -134,6 +136,8 @@ HOUSE = "cavendish-coworking.html"
 # Volunteers in, 2026-10-27).
 COMMUNITY = ["community-center.html", "community-care.html", "coping.html", "pets.html", "show-your-work.html",
              "volunteers.html"]
+# Community's forum categories, after those rooms and before Cavendish's, in this order (Ryan, 2026-12-26).
+COMMUNITY_FORUMS = ["props-and-gratitude", "discourse"]
 # Information's forum categories, after Events, in this order (Ryan, 2026-12-26).
 INFORMATION = ["announcements", "introductions", "help-desk"]
 
@@ -197,19 +201,28 @@ for p in COMMUNITY:
         refuse(f"Community names {p}, and cb-rooms.json has no such room, so the chat would drop it.")
     elif t not in named and t not in cav:
         named.append(t)
-community = [world] + named + sorted(cav, key=lambda t: order[t]) if world else []
 
-# INFORMATION: the forums' categories named above, each public, because this page is.
+# THE FORUMS' CATEGORIES NAMED ABOVE, Community's and Information's, each public, because this page is.
 forum_cats = {c["slug"]: c for c in json.loads(FORUM.read_text())["categories"]}
-information = []
-for slug in INFORMATION:
-    c = forum_cats.get(slug)
-    if not c or c.get("parent"):
-        refuse(f"Information names the forums' {slug}, and {FORUM.name} has no top category of that name, so the chat would drop it.")
-    elif c.get("see"):
-        refuse(f"{FORUM.name}: only some may read {slug}, and this page is public: Information cannot name it.")
-    else:
-        information.append("forum-" + slug)
+
+
+def forum_tags(group, slugs):
+    out = []
+    for slug in slugs:
+        c = forum_cats.get(slug)
+        if not c or c.get("parent"):
+            refuse(f"{group} names the forums' {slug}, and {FORUM.name} has no top category of that name, so the chat would drop it.")
+        elif c.get("see"):
+            refuse(f"{FORUM.name}: only some may read {slug}, and this page is public: {group} cannot name it.")
+        else:
+            out.append("forum-" + slug)
+    return out
+
+
+community = [world] + named + forum_tags("Community", COMMUNITY_FORUMS) + sorted(cav, key=lambda t: order[t]) if world else []
+if "if (FORUMTAG.test(t)) { forumsIn(community)(t); return; }" not in cb:
+    refuse("cb.js no longer lists Community's forum categories by their own names.")
+information = forum_tags("Information", INFORMATION)
 if "key: 'information', name: 'Information'" not in cb or "ev: true, tag: 'events'" not in cb:
     refuse("cb.js no longer lists Information, with Events in it, at the top of the chat page's channels.")
 

@@ -5218,7 +5218,7 @@ list of conversations is asked from `listen()` at most every `NEWS_EVERY` (`chat
 conversation is never in the address, because the address goes into the browser's history. The channel's pick lives only
 in the address's `#`; `save()` writes back `CHAT_OWN` (size, folded, where it sits,
 World or This room, popped) as they are stored, so the chat page never resizes or retunes the radio on another page. The
-groups: Information (Events, then `INFORMATION`'s forum categories: Announcements, Introductions, Help desk; Ryan's ask, 2026-12-26), Community (World, the Community Center, Community Care, Coping, Pets, Show Your Work, Volunteers and Cavendish's rooms out of
+groups: Information (Events, then `INFORMATION`'s forum categories: Announcements, Introductions, Help desk; Ryan's ask, 2026-12-26), Community (World, the Community Center, Community Care, Coping, Pets, Show Your Work, Volunteers, `COMMUNITY_FORUMS`' Props & Gratitude and Discourse, Ryan's ask, 2026-12-26, and Cavendish's rooms out of
 `data/coworking.json`), Interests (the forums' categories in their Interests group, out of `data/forum.json`; Ryan's ask, 2026-12-26), Staff (MOD_ROOMS with their roles, and the categories `forumRooms` marks `locked`), and **every room
 but Staff's and World under each of its tags**, Community's too (Ryan's asks, 2026-10-24, replacing the one World group). `tools/make-chat.py` writes them onto
 the page and refuses a quiet room there, because the page is public. **ROOM TAGS ARE `data/room-tags.json`**: the tags in
