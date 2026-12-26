@@ -5882,8 +5882,18 @@ div.facade--square { border: 0; background: none; }
 .street > * { position: relative; z-index: 1; }
 
 .masthead { display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; padding: 34px 0 0; }
-.masthead__names { flex: 1 1 420px; }
+/* TWO COLUMNS WHEREVER THEY FIT (2026-12-26). The wordmark was sized by the
+   window alone and will not break, so it held its column open and dropped the
+   dial under it at about 1010px: a laptop window with a sidebar open got one
+   column and half a screen of nothing beside it. The names column is a size
+   container now, so the wrap is decided by these two bases (794px, or 809 with
+   a scrollbar that takes up width) and the wordmark is sized to the column as
+   well. Below the wrap the dial fills the row. NOT A CONTAINER ON A PHONE,
+   where the masthead is a column: a size container there is measured as if it
+   were no width at all, and came out twice as tall as its words. */
+.masthead__names { flex: 1 1 320px; container-type: inline-size; }
 .masthead__dial  { flex: 0 1 400px; }
+@media (max-width: 815px) { .masthead__dial { flex: 1 1 400px; } }
 
 /* THE NAME OF THE THING THE WHOLE SITE WAS TAKEN FROM, said in text under the
    dial. The marquee across the top of the page says DANNY IS THE STREET and is
@@ -5921,12 +5931,10 @@ div.facade--square { border: 0; background: none; }
    repaints itself is Plural Mural's, at MAX only.
    Until the script picks, the space is empty and the caption is held back, so
    nobody watches one mural swapped for another; index.html's <noscript> puts
-   up the first. HIDDEN BELOW 1040px, because there the dial wraps under the
-   name and there is nothing to fill: a mural would only push the dial down.
-   The wrap is set by the wordmark, which scales with the viewport, so the flex
-   bases do not predict it (they say 894). Measured 2026-10-26: wraps at 1000,
-   side by side from 1010; the rest is room for a scrollbar that takes up
-   width. Check it again if the wordmark or the dial changes size. */
+   up the first. HIDDEN BELOW 1015px: narrower than that the wordmark and the
+   tagline take most of the dial's height, and a mural would only push the page
+   down. Measured 2026-12-26; check it again if the wordmark or the dial
+   changes size. */
 .masthead__names { display: flex; flex-direction: column; align-self: stretch; }
 .masthead__mural { display: flex; flex-direction: column; flex: 1 1 auto; margin: 26px 0 0; color: var(--chalk); text-decoration: none; }
 .masthead__wall { position: relative; flex: 1 1 auto; min-height: 140px; }
@@ -5936,9 +5944,9 @@ div.facade--square { border: 0; background: none; }
 .masthead__mural--hung .masthead__mural-say { visibility: visible; }
 .masthead__mural-say b { color: #fff; }
 .masthead__mural:hover .masthead__mural-say, .masthead__mural:focus-visible .masthead__mural-say { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1039px) { .masthead__mural { display: none; } }
+@media (max-width: 1014px) { .masthead__mural { display: none; } }
 
-.wordmark   { font-family: 'Bungee', var(--sans); font-size: clamp(46px, 8.5vw, 92px); line-height: .92; color: #fff; text-shadow: 4px 0 0 var(--pink), 8px 0 0 var(--cyan); letter-spacing: -1px; margin: 0; }
+.wordmark   { font-family: 'Bungee', var(--sans); font-size: clamp(46px, min(8.5vw, 15.5cqi), 92px); line-height: .92; color: #fff; text-shadow: 4px 0 0 var(--pink), 8px 0 0 var(--cyan); letter-spacing: -1px; margin: 0; }
 .wordmark b { font-family: 'Shrikhand', var(--sans); font-weight: 400; color: var(--pink); text-shadow: none; display: block; font-size: .78em; margin-top: -.06em; }
 
 /* The tagline is the font-play thesis statement: six phrases, six faces, six
@@ -36089,6 +36097,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
   body { font-size: 16px; }
   .wrap { width: calc(100% - 32px); }
   .masthead { flex-direction: column; gap: 22px; }
+  .masthead__names { container-type: normal; }
   .masthead__dial { flex: 1 1 auto; width: 100%; }
   .tagline { gap: 8px 12px; }
   .zine-cols { columns: 1; }
