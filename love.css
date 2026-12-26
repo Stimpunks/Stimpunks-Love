@@ -7901,9 +7901,17 @@ html[data-intensity="max"] .burst--confetti span { animation: pb-confetti 1.5s e
 .room-plain .arch-link { margin: 0 0 0 26px; padding: 10px 0 10px 16px; border-left: 2px solid var(--ink-3); font-size: 14.5px; line-height: 1.5; color: var(--chalk); }
 /* A table full of file names or button labels, which have nowhere to break, so on
    a phone they pushed the page sideways. Architecture and the CB guide wear it.
-   Breaking anywhere costs a hyphen-less split in a long name; scrolling the whole
-   page sideways costs reading it. */
-.room-plain .plain-table th, .room-plain .plain-table td { overflow-wrap: anywhere; }
+   ONLY ON A PHONE, THOUGH, AND WITH A FLOOR. `anywhere` also tells the browser
+   that a column can be one letter wide, and the long column beside it then took
+   all the room, so the guide's first columns read "S / m / all" at every width
+   until 2026-12-26. A width on a cell is the least its column can be, so on a
+   phone the first column, and the last of three, keep room for a long word. */
+.room-plain .plain-table :is(th, td) { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .room-plain .plain-table :is(th, td) { overflow-wrap: anywhere; padding-left: 8px; padding-right: 8px; }
+  .room-plain .plain-table :is(th, td):first-child { box-sizing: border-box; width: clamp(110px, 33vw, 124px); }
+  .room-plain .plain-table :is(th, td):nth-child(3):last-child { box-sizing: border-box; width: clamp(84px, 27vw, 104px); }
+}
 
 /* YOUR ROOM, WALKED INTO ON PAPER STREET (walk-your-room.js, round 1,
    2026-11-04). Paper Street's stage takes the plain rooms' clothes while you
