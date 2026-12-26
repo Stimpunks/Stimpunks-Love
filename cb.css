@@ -2310,6 +2310,10 @@ button.cb-help-btn[hidden] { display: none; }
 }
 .cb-chat-about--open { display: block; -webkit-line-clamp: none; line-clamp: none; }
 .cb-chat-about[hidden] { display: none; }
+/* A moderator changing it: the box in the line's place (cb.js, chatAboutEdit). */
+.cb-chat-head--editing > .cb-chat-about, .cb-chat-head--editing > .cb-chat-go { display: none; }
+.cb-chat-aboutform { display: grid; gap: 6px; }
+.cb-chat-aboutform > .cb-row { flex-wrap: wrap; }
 .cb-chat-go { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 /* THE CHANNELS. Each a link in the case's steel; the one picked in the
    readout's amber on its black, as a pressed button is the other way round;
@@ -2715,7 +2719,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
      the messages and the box always fit, and there is nothing to keep. */
   .cb-radio--app.cb-radio--full:not(.cb-radio--folded) { container: cb-app / size; }
   @container cb-app (max-height: 560px) {
-    .cb-sec--channel > .cb-chat-head, .cb-sec--channel > .cb-band, .cb-forum-line, .cb-world-line, .cb-tx .cb-help { display: none; }
+    .cb-sec--channel > .cb-chat-head:not(.cb-chat-head--editing), .cb-sec--channel > .cb-band, .cb-forum-line, .cb-world-line, .cb-tx .cb-help { display: none; }
     .cb-set:has(textarea:focus, input:focus) ~ .cb-app-tabs { display: none; }
   }
   /* The tabs, the width of the screen, clear of a phone's home bar. */

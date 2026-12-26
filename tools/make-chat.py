@@ -96,6 +96,11 @@ noticing:
     ask, 2026-10-23), so a room with that tag would be a channel nobody could
     pick there. And cb.js must still read #events before it reads a channel.
 
+What a channel says it is for, under its name, is the room's own words until a
+moderator changes it there (Ryan's ask, 2026-12-26; setChannelAbout in lib.mjs,
+/cb/channel-about). This tool refuses it keeping who or when, reaching anybody
+who may not go into the room, or being written as markup.
+
 Since 2026-10-30 the chat page is an app (cb.js, inApp; Ryan's ask, after
 Discord's mobile app): no page round the radio, which fills the screen, one part
 at a time on a phone, chosen from tabs along its foot. So its <body> must say
@@ -397,6 +402,27 @@ cb_code = _code(CB.read_text())
 if "cb-chan-move" not in cb_code or "e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')" not in cb_code:
     refuse("cb.js: arranging must keep Move up and Move down beside each channel, and Alt and an arrow on one, "
            "as well as dragging, which shuts out a keyboard, a screen reader and a phone.")
+
+# WHAT A CHANNEL SAYS IT IS FOR, changed by a moderator (Ryan's ask, 2026-12-26).
+ab = re.search(r"export const ABOUT_MAX = (\d+);.*?export async function setChannelAbout\(.*?\n\}", lib_src, re.S)
+if not ab:
+    refuse("lib.mjs has no part for what a channel says it is for (ABOUT_MAX to setChannelAbout) for this tool to hold.")
+else:
+    ac = _code(ab.group(0))
+    if "return Object.keys(rooms).length ? { rooms } : false;" not in ac or re.search(r"\bhandle\b|Date\.now|\bnow\b", ac):
+        refuse("a channel's description is kept as its words by room and nothing else: never who changed it, nor when.")
+    if "who.role !== 'base'" not in ac or "quietRoom(tag) || !roomAllows(who, tag)" not in ac:
+        refuse("setChannelAbout must refuse anybody but a moderator, a room that keeps to itself, and a room the moderator may not enter.")
+    if "filter(([tag]) => roomAllows(who, tag))" not in ac:
+        refuse("channelAbouts must send a channel's words only to somebody who may go into it.")
+    if f"var ABOUT_MAX = {ab.group(1)};" not in cb_code:
+        refuse("cb.js and lib.mjs disagree about ABOUT_MAX, how long a channel's description can be.")
+if "/^channel-about$/" not in (re.search(r"const STAFF_SEALED = \[(.*?)\];\n", lib_src, re.S) or [None, ""])[1]:
+    refuse("STAFF_SEALED no longer seals the channels' descriptions, and a staff room's are among them.")
+if "this.chatAbout.textContent = aboutNow;" not in cb_code:
+    refuse("cb.js must write a channel's description as text, never markup: somebody typed it.")
+if 'id="channel-descriptions"' not in (ROOT / "privacy.html").read_text():
+    refuse("privacy.html has no #channel-descriptions saying what changing one keeps.")
 
 if problems:
     print("make-chat.py refused:")

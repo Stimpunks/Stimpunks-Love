@@ -10576,3 +10576,48 @@ test('a new topic tells whoever follows its channel, never whoever started it, a
   assert.equal(sent.length, 1, 'somebody who should not have been told was, or a follower was not');
   assert.deepEqual([sent[0].handle, sent[0].room, sent[0].why, sent[0].id], ['Ada', 'forum-nature', 'channel', m.id]);
 }));
+
+/* ── What a channel says it is for, changed by a moderator on the chat page (2026-12-26) ── */
+import { setChannelAbout, channelAbouts, ABOUT_MAX } from './lib.mjs';
+
+{
+  const base = (...roles) => ({ role: 'base', handle: 'Bo', account: true, since: 1, roles: new Set(['moderator', ...roles]) });
+  const MEMBER = { role: 'community', handle: 'Cy', account: true, since: 2 };
+
+  test('a moderator changes what a channel says it is for, and puts it back, and nobody else can', async () => {
+    const s = memoryStore({ etagOnRead: true });
+    assert.match((await setChannelAbout(MEMBER, 'the-den', 'Mine now', s)).error, /moderator/);
+    assert.match((await setChannelAbout(null, 'the-den', 'Mine now', s)).error, /moderator/);
+    for (const bad of ['', '   ', 7, undefined, 'x'.repeat(ABOUT_MAX + 1)]) assert.match((await setChannelAbout(base(), 'the-den', bad, s)).error, /characters/);
+    for (const room of ['../channel', 'the-secret-cabin', 'dmcall-abc', '', null, 'forum-no-such-category']) assert.match((await setChannelAbout(base(), room, 'Words', s)).error, /not a channel/, String(room));
+    assert.equal(await s.get('channel-about'), null, 'a refusal wrote something');
+
+    assert.deepEqual(await setChannelAbout(base(), 'the-den', ' Records,\n and <b>talk</b>. ', s), { room: 'the-den', about: 'Records, and <b>talk</b>.' });
+    await setChannelAbout(base(), 'world', 'Everybody.', s);
+    assert.deepEqual(await s.get('channel-about'), { rooms: { 'the-den': 'Records, and <b>talk</b>.', world: 'Everybody.' } }, 'the blob holds more than the words');
+    assert.deepEqual(await channelAbouts(MEMBER, s), { 'the-den': 'Records, and <b>talk</b>.', world: 'Everybody.' });
+    assert.deepEqual(await channelAbouts(null, s), {});
+    assert.deepEqual(await setChannelAbout(base(), 'the-den', null, s), { room: 'the-den', about: null });
+    await setChannelAbout(base(), 'world', null, s);
+    assert.equal(await s.get('channel-about'), null, 'put back, something was kept');
+  });
+
+  test('a staff channel\'s words are changed and read only by somebody who may go in', async () => {
+    const s = memoryStore({ etagOnRead: true });
+    assert.match((await setChannelAbout(base(), 'town-hall-executive-session', 'Hush', s)).error, /not a channel/);
+    assert.match((await setChannelAbout(base('administrator'), 'town-hall-executive-session', 'Hush', s)).error, /not a channel/);
+    assert.equal((await setChannelAbout(base('board'), 'town-hall-executive-session', 'Hush', s)).about, 'Hush');
+    assert.deepEqual(await channelAbouts(MEMBER, s), {});
+    assert.deepEqual(await channelAbouts(base('administrator'), s), {});
+    assert.deepEqual(await channelAbouts(base('board'), s), { 'town-hall-executive-session': 'Hush' });
+  });
+
+  test('fifteen channels changed at once: none told it was saved is missing', async () => {
+    for (const etagOnRead of [true, false]) {
+      const s = memoryStore({ etagOnRead });
+      const all = await Promise.allSettled(Array.from({ length: 15 }, (_, i) => setChannelAbout(base(), 'room-' + i, 'Words ' + i, s)));
+      const kept = await channelAbouts(MEMBER, s);
+      for (const r of all) if (r.status === 'fulfilled') assert.equal(kept[r.value.room], r.value.about, 'a saved description is missing'); else assert.equal(r.reason.message, 'busy');
+    }
+  });
+}

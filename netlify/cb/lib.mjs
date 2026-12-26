@@ -193,7 +193,7 @@ export function store() {
    and its blobs must be JSON, because a sealed blob is. Losing the key loses
    what it sealed, so Ryan keeps a copy of it. */
 const STAFF_SEALED = [/^tasks$/, /^task-recurs$/, /^task-templates$/, /^task-snippets$/, /^task-(?:comments|activity|inbox|views)\//,
-  /^forum\/[ct]\//, /^mod-calls$/, /^push-devices$/, /^roles$/];
+  /^forum\/[ct]\//, /^mod-calls$/, /^push-devices$/, /^roles$/, /^channel-about$/];
 /* Names whose blobs are bytes, not JSON: a forum post's files and the uploads
    waiting for a post (2026-10-25), and a task's (2026-10-27). Sealed whole, SST1 and the nonce and tag
    before them. EVERY forum topic, list and file, not only the staff
@@ -6572,6 +6572,54 @@ export function roomAllows(who, tag) {
   if (!who || who.role !== 'base' || !who.roles) return false;
   if (!STRICT_ROOMS.includes(tag) && who.roles.has('administrator')) return true;
   return MOD_ROOMS[tag].some((r) => who.roles.has(r));
+}
+
+/* WHAT A CHANNEL SAYS IT IS FOR (Ryan's ask, 2026-12-26: "Make channel
+   descriptions editable from the /chat interface. Allow moderators to edit").
+   Under a channel's name the chat page says what its room is about, in the
+   room's own words; a moderator can say something else there. One blob,
+   `channel-about`, holding each changed channel's words by its room's tag
+   (World's by WORLD_CALL) and nothing else: not who changed it, nor when, nor
+   the words it replaced. Putting it back takes the entry out, and the room's
+   own words show again. It changes the channel's line and never the room's
+   page, its description or the teleporter.
+     · a moderator changes only a channel they may go into (roomAllows), and a
+       channel's words go only to somebody who may (channelAbouts), so a staff
+       room's are never told to anybody else. The blob is sealed for the same
+       reason (STAFF_SEALED).
+     · never a room that keeps to itself, which the chat page does not list.
+     · words only, on one line: the page writes them as text, never markup. */
+export const ABOUT_MAX = 700;
+const ABOUT = 'channel-about';
+export function cleanAbout(v) {
+  const t = typeof v === 'string' ? tidy(v) : '';
+  return t && [...t].length <= ABOUT_MAX ? t : null;
+}
+function aboutRooms(d) {
+  const out = {};
+  const src = d && typeof d === 'object' && d.rooms && typeof d.rooms === 'object' ? d.rooms : {};
+  for (const [k, v] of Object.entries(src)) { const t = cleanAbout(v); if (t && roomTag(k) && !quietRoom(k)) out[k] = t; }
+  return out;
+}
+/* Every changed description this pass may read. */
+export async function channelAbouts(who, s = store()) {
+  if (!who) return {};
+  const rooms = aboutRooms(await s.get(ABOUT, { type: 'json' }));
+  return Object.fromEntries(Object.entries(rooms).filter(([tag]) => roomAllows(who, tag)));
+}
+/* Change one, or with text null put the room's own words back. */
+export async function setChannelAbout(who, room, text, s = store()) {
+  if (!who || who.role !== 'base') return { error: 'Only a moderator can change what a channel says it is for.' };
+  const tag = roomTag(room);
+  if (!tag || quietRoom(tag) || !roomAllows(who, tag)) return { error: 'That is not a channel you can change.' };
+  const words = text === null ? null : cleanAbout(text);
+  if (text !== null && !words) return { error: `A description is some words, ${ABOUT_MAX} characters at most.` };
+  await updateDoc(ABOUT, (d) => {
+    const rooms = aboutRooms(d);
+    if (words) rooms[tag] = words; else delete rooms[tag];
+    return Object.keys(rooms).length ? { rooms } : false;
+  }, s);
+  return { room: tag, about: words };
 }
 
 /* The channel a request names: a room's, or World's when it names none. */

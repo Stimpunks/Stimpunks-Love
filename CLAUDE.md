@@ -5297,6 +5297,14 @@ friendly edits are the page's heading and footer back "so it explains itself" (t
 explanation is the dock's text for anybody not signed on), and a tab remembered in `love-cb`, which `CHAT_OWN` exists
 to keep the chat page from writing.
 
+**WHAT A CHANNEL SAYS IT IS FOR IS ITS ROOM'S WORDS UNTIL A MODERATOR CHANGES IT ON THE CHAT PAGE.** Ryan's ask, 2026-12-26:
+**Edit description** under the channel's name (`chatAboutEdit` in `cb.js`), `setChannelAbout` and `channelAbouts` in
+`lib.mjs`, `/cb/channel-about`, one sealed blob (`channel-about`) of words by room tag, sent with `/cb/rooms` once a page and
+only for rooms `roomAllows` lets the reader into. It lays over the room's `about` and never writes it, so the teleporter and
+the room's page are untouched; it is written with `textContent`. `tools/make-chat.py` holds it. The friendly edits are
+**who changed it and when**, a record kept against a person that `privacy.html#channel-descriptions` says is not kept, and
+**Markdown in it "so it can have links"**, which is Ryan's call first.
+
 **THE CHANNELS UNDER TAGS ARE A TO Z, OR IN AN ORDER BY ACTIVITY TAKEN ONLY WHEN ASKED.** Ryan's ask, 2026-10-24:
 `chatSorted` in `cb.js` puts every tag group and More rooms A to Z (a leading The, A or An passed over), or by the
 order the reader chose in **Sort the channels under tags** (kept in `love-cb` as `chatSort`): **Recently active**, newest

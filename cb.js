@@ -1027,6 +1027,18 @@
   var FORUMPATH = /^\/forum\.html#\/c\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var streetRooms = null, forumRooms = [];
 
+  /* WHAT A CHANNEL SAYS IT IS FOR, where a moderator has changed it (Ryan's
+     ask, 2026-12-26): by room tag, from /cb/rooms with the rooms above. It is
+     the chat page's line under a channel's name and nothing else, so a room's
+     own `about`, which the teleporter searches, is never written over. */
+  var ABOUT_MAX = 700;   // ABOUT_MAX in netlify/cb/lib.mjs, which make-chat.py holds this to
+  var abouts = {};
+  function takeAbouts(d) {
+    abouts = {};
+    if (!d || typeof d !== 'object') return;
+    Object.keys(d).forEach(function (t) { if (typeof d[t] === 'string' && d[t]) abouts[t] = d[t]; });
+  }
+
   function takeRooms(list) {
     var ok = [];
     for (var i = 0; i < (list || []).length; i++) {
@@ -2752,7 +2764,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4d7397ec2c';
+    sheet.href = '/cb.css?v=9255f67610';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -4733,6 +4745,8 @@
       this.forumReady = call('/cb/rooms', null, this.state.pass).then(function (r) {
         if (r.status !== 200 || !r.body || !Array.isArray(r.body.rooms)) return;
         takeForumRooms(r.body.rooms);
+        takeAbouts(r.body.abouts);
+        if (me.chatAbout) me.chatShown();
         if (!rooms) return;
         me.rerender(); me.bandShown();
         if (!me.tpPanel.hidden) me.tpRender();
@@ -5583,6 +5597,15 @@
       more.setAttribute('aria-label', (open ? 'Less' : 'More') + ' of what the room is about');
     });
     go.appendChild(more);
+    /* EDIT, for a moderator (Ryan's ask, 2026-12-26): the line becomes a box
+       in its own place. The server decides who may; the button only keeps
+       quiet for everybody else. See chatAboutEdit. */
+    var edit = this.chatAboutBtn = el('button', 'cb-help-btn cb-chat-edit', 'Edit description');
+    edit.type = 'button';
+    edit.hidden = true;
+    edit.setAttribute('aria-expanded', 'false');
+    edit.addEventListener('click', function () { me.chatAboutEdit(); });
+    go.appendChild(edit);
     head.appendChild(about);
     head.appendChild(go);
     // The channel's name with its call beside it (see headCall).
@@ -5604,6 +5627,103 @@
     var a = this.chatAbout, more = this.chatAboutMore;
     if (!more || a.classList.contains('cb-chat-about--open')) return;
     more.hidden = a.hidden || a.scrollHeight <= a.clientHeight + 1;
+  };
+
+  /* What is under a channel's name: a moderator's words where there are some,
+     and otherwise the room's own. */
+  function chatAboutOwn(room) {
+    return room.tag === WORLD_CALL
+      ? 'The whole street’s channel, heard by everybody tuned to World, whichever room they are in.'
+      : room.about || (room.forum ? 'A category in the forums, and its channel.' : '');
+  }
+  function chatAboutNow(room) { return Object.prototype.hasOwnProperty.call(abouts, room.tag) ? abouts[room.tag] : chatAboutOwn(room); }
+
+  /* The box to change it in, for the channel picked now. It asks for the words
+     as they are first, so two moderators do not write over each other's from
+     an old page, and it goes, unsaved, when another channel is picked. */
+  Radio.prototype.chatAboutEdit = function () {
+    var me = this, btn = this.chatAboutBtn, room = chatRoom(), tag = room.tag;
+    if (this.chatAboutForm || this.chatAboutAsking) return;
+    this.chatAboutAsking = true;
+    call('/cb/channel-about', { body: { action: 'look' } }, this.state.pass).then(function (r) {
+      me.chatAboutAsking = false;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200 || !r.body.abouts) { me.said.textContent = (r.body && r.body.error) || 'The description could not be read just now. Try again in a moment.'; return; }
+      takeAbouts(r.body.abouts);
+      me.chatShown();
+      if (chatRoom().tag !== tag || me.chatAboutForm) return;
+      open();
+    }, function () { me.chatAboutAsking = false; me.said.textContent = 'The street could not be reached. Nothing was changed.'; });
+
+    function open() {
+      var form = me.chatAboutForm = el('form', 'cb-chat-aboutform');
+      form.cbTag = tag;
+      var name = tag === WORLD_CALL ? 'World' : '#' + room.name;
+      var lab = el('label', 'cb-lab', 'What ' + name + ' is for');
+      var box = el('textarea', 'cb-say cb-say--msg');
+      box.id = 'cb-chat-about-box'; lab.htmlFor = box.id;
+      box.rows = 4; box.value = chatAboutNow(room);
+      var hint = el('p', 'cb-hint', 'Everybody who can hear this channel reads it here, ' + ABOUT_MAX + ' characters at most. It changes this line, not the room’s own page.');
+      hint.id = 'cb-chat-about-hint'; box.setAttribute('aria-describedby', hint.id);
+      var said = el('p', 'cb-hint'); said.setAttribute('role', 'status');
+      var row = el('div', 'cb-row');
+      var save = el('button', 'cb-btn', 'Save'), cancel = el('button', 'cb-btn', 'Cancel');
+      save.type = 'submit'; cancel.type = 'button';
+      row.appendChild(save); row.appendChild(cancel);
+      if (Object.prototype.hasOwnProperty.call(abouts, tag)) {
+        var back = el('button', 'cb-btn', tag === WORLD_CALL ? 'Put the first words back' : 'Use the room’s own words');
+        back.type = 'button';
+        back.addEventListener('click', function () { send({ action: 'clear', room: tag }); });
+        row.appendChild(back);
+      }
+      [lab, box, hint, row, said].forEach(function (x) { form.appendChild(x); });
+      function send(b) {
+        if (form.cbBusy) return;
+        form.cbBusy = true;
+        said.textContent = 'Saving…';
+        call('/cb/channel-about', { body: b }, me.state.pass).then(function (r) {
+          form.cbBusy = false;
+          if (r.status === 401) return me.lost();
+          if (r.status !== 200) { said.textContent = (r.body && r.body.error) || 'That did not save. Try again in a moment.'; return; }
+          if (r.body.about) abouts[tag] = r.body.about; else delete abouts[tag];
+          if (me.chatAboutForm === form) me.chatAboutShut(true);
+          me.chatShown();
+          me.said.textContent = name + (r.body.about ? ' has its new description.' : ' has its first description back.');
+        }, function () { form.cbBusy = false; said.textContent = 'The street could not be reached. Nothing was changed.'; });
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = box.value.replace(/\s+/g, ' ').trim();
+        if (!text) { said.textContent = 'Write some words first.'; box.focus(); return; }
+        if (Array.from(text).length > ABOUT_MAX) { said.textContent = 'That is ' + (Array.from(text).length - ABOUT_MAX) + ' characters too long.'; box.focus(); return; }
+        // The words it already has: nothing to send.
+        if (text === chatAboutNow(room)) { me.chatAboutShut(true); return; }
+        send({ action: 'set', room: tag, text: text });
+      });
+      cancel.addEventListener('click', function () { me.chatAboutShut(true); });
+      form.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || e.isComposing) return;
+        e.preventDefault(); e.stopPropagation();
+        me.chatAboutShut(true);
+      });
+      btn.setAttribute('aria-expanded', 'true');
+      me.chatAbout.parentNode.classList.add('cb-chat-head--editing');
+      me.chatAbout.insertAdjacentElement('afterend', form);
+      box.focus();
+    }
+  };
+  // The box goes, and the keyboard is put back on Edit when asked.
+  Radio.prototype.chatAboutShut = function (focus) {
+    if (!this.chatAboutForm) return;
+    this.chatAboutForm.remove();
+    this.chatAboutForm = null;
+    this.chatAbout.parentNode.classList.remove('cb-chat-head--editing');
+    this.chatAboutBtn.setAttribute('aria-expanded', 'false');
+    this.chatAboutFit();
+    if (!focus) return;
+    this.chatAboutBtn.focus();
+    // A window too short for the line has no Edit to go back to (cb.css).
+    if (this.chatAboutBtn.getRootNode().activeElement !== this.chatAboutBtn) this.chanH.focus();
   };
 
   Radio.prototype.chatWide = function () { return !CHAT_WIDE || CHAT_WIDE.matches; };
@@ -6623,9 +6743,9 @@
     this.chanH.textContent = '';
     if (!world) { var hash = el('span', 'cb-chan-hash', '#'); hash.setAttribute('aria-hidden', 'true'); this.chanH.appendChild(hash); }
     this.chanH.appendChild(document.createTextNode(world ? 'World' : room.name));
-    var aboutNow = world
-      ? 'The whole street’s channel, heard by everybody tuned to World, whichever room they are in.'
-      : room.about || (room.forum ? 'A category in the forums, and its channel.' : '');
+    var aboutNow = chatAboutNow(room);
+    if (this.chatAboutForm && this.chatAboutForm.cbTag !== tuned) this.chatAboutShut();
+    this.chatAboutBtn.hidden = !this.state.base;
     if (aboutNow !== this.chatAbout.textContent) {
       this.chatAbout.textContent = aboutNow;
       this.chatAbout.hidden = !aboutNow;
@@ -6847,6 +6967,12 @@
     if (q && rooms) {
       hit = {};
       findRooms(q).forEach(function (x) { hit[x.room.tag] = true; });
+      // And a moderator's words for a channel, where they stand for the room's.
+      var qw = tpWords(q).map(tpRoot).filter(function (t) { return !TP_SMALL.test(t); });
+      if (qw.length && tpAll(qw, function (t) { return t.length >= 3; })) Object.keys(abouts).forEach(function (t) {
+        var said = tpWords(abouts[t]);
+        if (tpAll(qw, function (w) { return tpBegins(said, w); })) hit[t] = true;
+      });
       var fq = fold(q);
       if ('events'.indexOf(fq) >= 0) hit.events = true;
       this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
@@ -17524,7 +17650,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4d7397ec2c';
+    sheet.href = '/cb.css?v=9255f67610';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18028,7 +18154,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4d7397ec2c';
+    sheet.href = '/cb.css?v=9255f67610';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18111,7 +18237,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4d7397ec2c';
+    sheet.href = '/cb.css?v=9255f67610';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
