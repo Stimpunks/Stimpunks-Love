@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-26T12:16Z",
+  "set": "2026-12-27T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "love",
@@ -439,57 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "Interests has its own group on the chat page",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/c440b1dea7c340af15b463d192597dd536a79d1a",
-          "date": "2026-12-26T10:19:31Z",
-          "sha": "c440b1d",
+          "title": "Six rooms served on their own part of love.css, on trial",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/256a833624d0492dd111ff1ed65e6732e9a31071",
+          "date": "2026-12-26T20:08:17Z",
+          "sha": "256a833",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "A failed morning run puts its own files back",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/78fc47e751fab65989d93ec704ea5836696ba9a4",
-          "date": "2026-12-26T09:52:32Z",
-          "sha": "78fc47e",
+          "title": "Serve love.css in parts, a base and one per room, cut at deploy",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/47582a4f941e7eea83f5233e6bc1bb2f54e41ae2",
+          "date": "2026-12-26T19:43:26Z",
+          "sha": "47582a4",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "The CB guide's tables can be read again",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/cb4bb5ddedef7a7365199dfef1a313ef3fc87aea",
-          "date": "2026-12-26T09:43:30Z",
-          "sha": "cb4bb5d",
+          "title": "The last five pages stop sliding sideways at 320px",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/421fc138d69323522601ac03e3f2fdfd466bd6a6",
+          "date": "2026-12-26T18:47:37Z",
+          "sha": "421fc13",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "The Community Center says when somebody joins",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/efb413613c4982cc9622be486747bfa770d334cf",
-          "date": "2026-12-26T09:27:07Z",
-          "sha": "efb4136",
+          "title": "Rooms stop sliding sideways at 320px, and security.txt says there are…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/f71dddcaecf62b715bdb6d704b3069a34e32564e",
+          "date": "2026-12-26T18:22:49Z",
+          "sha": "f71dddc",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Group chats on the CB",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/d48533bb8756f6501effec970cfd5edb4578d4c3",
-          "date": "2026-12-26T07:22:47Z",
-          "sha": "d48533b",
+          "title": "The front page keeps its two columns in a narrower window",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/2ef9b6f3f8fdbbb40836198e124dc60e4b6a605d",
+          "date": "2026-12-26T17:50:05Z",
+          "sha": "2ef9b6f",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.6"
+          ]
+        },
+        {
+          "title": "Props & Gratitude and Discourse, in the chat's Community group",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/24e2dee9110a986374a5c0232f01fb0c6955535d",
+          "date": "2026-12-26T15:16:47Z",
+          "sha": "24e2dee",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     },
     {
       "id": "garden",
@@ -558,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-26T12:16Z"
+      "read": "2026-12-27T12:16Z"
     }
   ]
 }
