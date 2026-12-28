@@ -114,7 +114,7 @@
    ]
   }
  ],
- "set": "2026-12-27T12:16Z",
+ "set": "2026-12-28T12:16Z",
  "covered": {
   "meidastouch": [
    [
@@ -123,56 +123,52 @@
    ],
    [
     "2026-12-23T16:30:33Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "closer-look": [
    [
     "2026-07-17T01:00:31Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "late-night-monologues": [
    [
     "2026-07-15T01:00:12Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "kimmel": [
    [
     "2026-12-04T04:35:23Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "jason-salmon": [
    [
     "2026-08-24T15:00:06Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "texas-paul": [
    [
     "2026-11-30T15:47:27Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "tennessee-brando": [
    [
     "2026-12-04T02:00:27Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "lawyer-oyer": [
    [
     "2026-09-01T01:12:06Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "hawk": [
-   [
-    "2026-12-19T23:32:54Z",
-    "2026-12-20T12:17:11Z"
-   ],
    [
     "2026-12-20T22:00:05Z",
     "2026-12-21T12:17:00Z"
@@ -188,336 +184,26 @@
    [
     "2026-12-27T00:00:36Z",
     "2026-12-27T12:16:41Z"
+   ],
+   [
+    "2026-12-28T00:42:05Z",
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "daily-show": [
    [
     "2026-12-03T02:59:36Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ],
   "heather-cox-richardson": [
    [
     "2026-12-03T22:22:49Z",
-    "2026-12-27T12:16:41Z"
+    "2026-12-28T12:16:59Z"
    ]
   ]
  },
  "scoops": [
-  {
-   "id": "b14a6QtDQ4k",
-   "source": "hawk",
-   "title": "Trump and his supporters are dumb",
-   "published": "2026-12-20T12:00:14Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 34,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "3qx-afp6Ld4",
-   "source": "meidastouch",
-   "title": "Trump IMPLODES as IMPEACHMENT GETS LOUDER!!!",
-   "published": "2026-12-20T12:00:37Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 999,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "NEV7azx7fB4",
-   "source": "meidastouch",
-   "title": "Melania’s DARK PAST SURFACES after VETO FAILS!!!",
-   "published": "2026-12-20T14:00:26Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1143,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "MAm0uRL4rF0",
-   "source": "meidastouch",
-   "title": "All HELL BREAKS LOOSE with ISRAEL  UP IN FLAMES!!!",
-   "published": "2026-12-20T16:00:10Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 943,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "HA5z_YVcbh0",
-   "source": "tennessee-brando",
-   "title": "Hegseth Just CROSSED THE LINE",
-   "published": "2026-12-20T16:00:31Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 638,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "fU01AQO6o5A",
-   "source": "meidastouch",
-   "title": "Trump Faces DISASTER SUNDAY!!!",
-   "published": "2026-12-20T18:00:38Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1269,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "f2Mq76sTpzU",
-   "source": "meidastouch",
-   "title": "Trump’s CUBA PLAN BACKFIRES!!!",
-   "published": "2026-12-20T19:30:30Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1018,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "pYj4U2WpXRs",
-   "source": "meidastouch",
-   "title": "Trump Faces BRUTAL REBUKE IN PHOENIX!!!!",
-   "published": "2026-12-20T21:00:09Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1190,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "1HBjkAOxZMk",
-   "source": "hawk",
-   "title": "Zero",
-   "published": "2026-12-20T22:00:05Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 8,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "uVJkU7YX0Oo",
-   "source": "texas-paul",
-   "title": "First time in 65 years congress fails to pass military funding bill.",
-   "published": "2026-12-20T22:10:17Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 107,
-   "channel": "Texas Paul"
-  },
-  {
-   "id": "qZg4kFGZBt8",
-   "source": "meidastouch",
-   "title": "Trump BOOED by YOUNG MAGA over Epstein VETO!!!",
-   "published": "2026-12-20T22:30:20Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 809,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "yjLLcCq_BXo",
-   "source": "hawk",
-   "title": "LOSER",
-   "published": "2026-12-20T23:00:34Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 62,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "rYvA4ItO4xA",
-   "source": "hawk",
-   "title": "Smile Kaitlyn",
-   "published": "2026-12-21T00:00:16Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 33,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "9qlXuIiId6Q",
-   "source": "meidastouch",
-   "title": "🚨 GOP Reps RIP TRUMP in FINAL HEARING!!!",
-   "published": "2026-12-21T00:00:20Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1362,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "3g88uLqPvq4",
-   "source": "hawk",
-   "title": "Riley Gaines is a racist scumbag",
-   "published": "2026-12-21T01:00:31Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 147,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "LQZP9daBHMg",
-   "source": "hawk",
-   "title": "This is grotesque",
-   "published": "2026-12-21T02:00:00Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 67,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "HDVgS_3ESx8",
-   "source": "tennessee-brando",
-   "title": "JD Vance Just Got HUMILIATED by His Own Base!",
-   "published": "2026-12-21T02:00:36Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 554,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "cl-NJ30qgpY",
-   "source": "meidastouch",
-   "title": "Trump Just CRASHED IT as BLUFF CALLED!!!",
-   "published": "2026-12-21T02:30:15Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 923,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "ysPjGBlU5hM",
-   "source": "hawk",
-   "title": "Trump is cooked",
-   "published": "2026-12-21T03:00:20Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 100,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "PKHdRe5D68o",
-   "source": "hawk",
-   "title": "Rahm Emanuel is a D-Bag",
-   "published": "2026-12-21T04:00:03Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 152,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "RhFGDBXWipo",
-   "source": "meidastouch",
-   "title": "Fox star THROWS TRUMP under the BUS!!",
-   "published": "2026-12-21T04:00:33Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 421,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "IW956YfXkxU",
-   "source": "hawk",
-   "title": "Sunday Night Football with the pups",
-   "published": "2026-12-21T04:41:43Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 21,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "4dvRjjK1ORc",
-   "source": "meidastouch",
-   "title": "🚨 Minnesota AG Goes ON THE RECORD after MURDER CHARGES!!!",
-   "published": "2026-12-21T05:30:33Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 940,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "mA55sHyMQHY",
-   "source": "hawk",
-   "title": "Riley Gaines Sucks",
-   "published": "2026-12-21T06:22:01Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 130,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "4qXo_tUYm5Q",
-   "source": "hawk",
-   "title": "A blow torch lol",
-   "published": "2026-12-21T07:00:24Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 25,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "Byz0aX5KhC4",
-   "source": "meidastouch",
-   "title": "🚨 Doctors SOUND ALARM over What Just Happened…",
-   "published": "2026-12-21T07:00:37Z",
-   "edition": "2026-12-21",
-   "state": "screen",
-   "runs": 1078,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "u5h_8WgkqhA",
-   "source": "hawk",
-   "title": "Super Moon and King Tides!",
-   "published": "2026-12-21T08:00:09Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 90,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "Bm0i0mQ6GEs",
-   "source": "hawk",
-   "title": "Donny’s Dementia",
-   "published": "2026-12-21T09:00:14Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 116,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "gxUIs55kJJs",
-   "source": "hawk",
-   "title": "MAGA Idiots",
-   "published": "2026-12-21T10:00:17Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 65,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "JZ67HHAfDCU",
-   "source": "hawk",
-   "title": "Forgive and submit",
-   "published": "2026-12-21T11:00:19Z",
-   "edition": "2026-12-21",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 133,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
   {
    "id": "YRCavD5FwGc",
    "source": "meidastouch",
@@ -2164,7 +1850,339 @@
    "why": "no embedding",
    "runs": 52,
    "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "vDfPsRdEr2A",
+   "source": "meidastouch",
+   "title": "Trump makes FATAL ERROR IN CUBA!!!",
+   "published": "2026-12-27T14:00:05Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1177,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "uWTT9w_3er0",
+   "source": "meidastouch",
+   "title": "All HELL BREAKS LOOSE as PUTIN STRIKES NATO!!!",
+   "published": "2026-12-27T16:00:13Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1081,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "yqr-O3lIt00",
+   "source": "meidastouch",
+   "title": "Trump has CATASTROPHIC SUNDAY!!!",
+   "published": "2026-12-27T18:19:18Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1510,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "bFcDdzlqq98",
+   "source": "meidastouch",
+   "title": "🚨Israel BURNS DOWN as CRISIS SPREADS!!",
+   "published": "2026-12-27T20:00:20Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 819,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "I6Bz0as_mBY",
+   "source": "texas-paul",
+   "title": "For you new people.  First, welcome.  Second NOBODY pays me.  Thank you.",
+   "published": "2026-12-27T20:09:55Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 102,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "Ig7fUJKymJ8",
+   "source": "heather-cox-richardson",
+   "title": "Bibles, Babies, Borders, and Bullets",
+   "published": "2026-12-27T20:17:37Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 746,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "tn8DyZpBsoQ",
+   "source": "tennessee-brando",
+   "title": "Trump Thinks ANOTHER WAR will HIDE his DARK SECRET?!",
+   "published": "2026-12-27T20:30:26Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 835,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "dGxJH-IDhOA",
+   "source": "meidastouch",
+   "title": "Trump gets RUDE AWAKENING as IRAQ PREPARES WAR?!!",
+   "published": "2026-12-27T22:00:30Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1129,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "NUyRIAYbP7A",
+   "source": "meidastouch",
+   "title": "Trump JUST CRASHED IT!!!",
+   "published": "2026-12-28T00:00:25Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1269,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "hSQU4Pwfv38",
+   "source": "hawk",
+   "title": "But They're Communists!!!",
+   "published": "2026-12-28T00:42:05Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 79,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "Ep9aZjX-508",
+   "source": "hawk",
+   "title": "Cuba",
+   "published": "2026-12-28T01:00:35Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 72,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "TVJOT3PXxK0",
+   "source": "tennessee-brando",
+   "title": "MAGA Just TURNED ON HIM…KARMA!!",
+   "published": "2026-12-28T02:00:02Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 796,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "lN52FgXeHuA",
+   "source": "hawk",
+   "title": "He offers nothing of value",
+   "published": "2026-12-28T02:00:08Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 80,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "OtmFdYpXXrw",
+   "source": "hawk",
+   "title": "Donald Trump is So Cooked",
+   "published": "2026-12-28T02:16:29Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 73,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "e4HtXRVjWgI",
+   "source": "meidastouch",
+   "title": "🚨Meidas Host SUES TRUMP!!!",
+   "published": "2026-12-28T02:30:14Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 523,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "R7lzJku3UvM",
+   "source": "jason-salmon",
+   "title": "Weird Red Cross Christmas #redcross #christmas #turningpoint #corruption#politics #comedy #shorts",
+   "published": "2026-12-28T02:54:27Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 179,
+   "channel": "Jason Salmon"
+  },
+  {
+   "id": "SBlt3XtC8gQ",
+   "source": "hawk",
+   "title": "King James was incredibly gay",
+   "published": "2026-12-28T03:00:20Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 78,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "EIGDChCqF00",
+   "source": "hawk",
+   "title": "Why are we doing this?",
+   "published": "2026-12-28T04:00:04Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 65,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "2-8j3MkiYl8",
+   "source": "meidastouch",
+   "title": "Trump PANICS as FAMILY CRYPTO SCAM is BLOWN WIDE OPEN!!",
+   "published": "2026-12-28T04:00:37Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 608,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "jiMZWDXYLE4",
+   "source": "hawk",
+   "title": "Why Trump wants Cuba",
+   "published": "2026-12-28T05:00:02Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 178,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "L80PBwo8i_k",
+   "source": "meidastouch",
+   "title": "Trump ICE Agent FINALLY FIRED…For THIS?!?",
+   "published": "2026-12-28T05:30:08Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 764,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "WirUf48oZxk",
+   "source": "hawk",
+   "title": "Pics don’t lie",
+   "published": "2026-12-28T06:00:14Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 77,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "xz1QEWBiNbc",
+   "source": "hawk",
+   "title": "This will be incredibly stupid",
+   "published": "2026-12-28T07:00:20Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 36,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "NYZ3ZBhwH6Y",
+   "source": "meidastouch",
+   "title": "Former MAGA Supporter REVEALS How They Pulled Her In…",
+   "published": "2026-12-28T07:00:22Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 1214,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "yyK3Sztf_rI",
+   "source": "hawk",
+   "title": "CNN's Islamaphobic Bullsh*t",
+   "published": "2026-12-28T07:06:25Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 99,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "crEGc4N0Wbg",
+   "source": "hawk",
+   "title": "JD Vance will never be president",
+   "published": "2026-12-28T08:00:01Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 59,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "3ecbnZtYk6A",
+   "source": "hawk",
+   "title": "White Supremacist Thugs",
+   "published": "2026-12-28T09:00:14Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 77,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "LjcRXMZNFtM",
+   "source": "meidastouch",
+   "title": "🚨BREAKING: TRUMP ATTACKS CUBA!!",
+   "published": "2026-12-28T09:19:31Z",
+   "edition": "2026-12-28",
+   "state": "screen",
+   "runs": 772,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "hTyBVjYFY1U",
+   "source": "hawk",
+   "title": "Evangelical hypocrites",
+   "published": "2026-12-28T10:00:06Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 54,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "fWYGtUa5_qY",
+   "source": "hawk",
+   "title": "It’s wildly illegal",
+   "published": "2026-12-28T11:00:24Z",
+   "edition": "2026-12-28",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 85,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "_BNKXpDqRF4",
+   "source": "hawk",
+   "title": "Science vs Prayer",
+   "published": "2026-12-28T12:00:05Z",
+   "edition": "2026-12-29",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 16,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "NVQ4XOXawjE",
+   "source": "meidastouch",
+   "title": "Trump’s Cuba STRIKES BACKFIRE!!!!",
+   "published": "2026-12-28T12:00:15Z",
+   "edition": "2026-12-29",
+   "state": "screen",
+   "runs": 669,
+   "channel": "MeidasTouch"
   }
  ],
- "newest": "2026-12-27"
+ "newest": "2026-12-28"
 }
