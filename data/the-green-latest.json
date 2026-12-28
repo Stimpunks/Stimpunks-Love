@@ -68,8 +68,64 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-27T12:22Z",
+ "set": "2026-12-28T12:23Z",
  "latest": [
+  {
+   "id": "G9n-7AGFHjU",
+   "title": "SUSTAINABLE REAL ESTATE DEVELOPMENT | Green Building Code, BERDE, LEED, EDGE and Property Valuation",
+   "channel": "Appraiser Rodel Revilla",
+   "published": "2026-12-28T00:28:48Z",
+   "runs": 555,
+   "search": "green-building"
+  },
+  {
+   "id": "xoa0XOf0bm8",
+   "title": "What is Solarpunk? - 3D Explainer",
+   "channel": "Solarpunky",
+   "published": "2026-12-27T20:52:36Z",
+   "runs": 791,
+   "search": "solarpunk"
+  },
+  {
+   "id": "Nbh_Gh_pg54",
+   "title": "Crayfish Concerns, Meridian State Park, Austin Food Forest | Texas Parks & Wildlife Series",
+   "channel": "Texas Parks and Wildlife",
+   "published": "2026-12-27T17:00:01Z",
+   "runs": 1590,
+   "search": "edibles"
+  },
+  {
+   "id": "F4Ur_XAZk1E",
+   "title": "Is this the best Green Space in MEXICO CITY? | Parque Bicentenario 4K 🇲🇽🌳",
+   "channel": "The Globe on Foot",
+   "published": "2026-12-27T14:00:08Z",
+   "runs": 3808,
+   "search": "green-spaces"
+  },
+  {
+   "id": "uV8S5Q3c1a8",
+   "title": "I TURNED MY BACKYARD INTO A FOOD FOREST! LOOK WHAT I'M GROWING!",
+   "channel": "Islandboy Afrik i",
+   "published": "2026-12-26T22:06:38Z",
+   "runs": 1610,
+   "search": "edibles"
+  },
+  {
+   "id": "OBw9Z6SALeU",
+   "title": "Urban Farms Help South Africans Fight Hunger and Earn Money 🇿🇦 | News English",
+   "channel": "Bochi Bochi Hyperpolyglot",
+   "published": "2026-12-26T21:00:27Z",
+   "runs": 63,
+   "search": "urban-farms"
+  },
+  {
+   "id": "FSIpXt6f2IA",
+   "title": "Efficient & Green Building in Real Estate with Robert Politzer The Real Estate Investing Club",
+   "channel": "GreenStreet Global",
+   "published": "2026-12-26T20:50:48Z",
+   "runs": 2781,
+   "search": "green-building"
+  },
   {
    "id": "FGfYeD6I4Ec",
    "title": "Riversdale: A Renewable Start | Episode 8 - Flip The Switch",
@@ -92,14 +148,6 @@
    "channel": "BbyCloud",
    "published": "2026-12-25T23:00:08Z",
    "runs": 1180,
-   "search": "solarpunk"
-  },
-  {
-   "id": "dBSsDtLIRYI",
-   "title": "The Bifurcation Ahead: What Cyberpunk & Solarpunk Reveal About the Future | Neon & Canopy Ep. 5",
-   "channel": "IlluminatedSTEM",
-   "published": "2026-12-25T22:27:59Z",
-   "runs": 312,
    "search": "solarpunk"
   },
   {
@@ -127,14 +175,6 @@
    "search": "green-spaces"
   },
   {
-   "id": "HLMeNbet0aY",
-   "title": "She Turned a Blank Lawn Into a Thriving Florida Food Forest (Full Property Tour)",
-   "channel": "Jon's Tropical Paradise",
-   "published": "2026-12-24T12:00:13Z",
-   "runs": 7592,
-   "search": "edibles"
-  },
-  {
    "id": "5LWBOvQVvtk",
    "title": "Housing crisis? Lack of green space? Here is Seoul's solution",
    "channel": "스브스뉴스 SUBUSUNEWS",
@@ -159,22 +199,6 @@
    "search": "green-building"
   },
   {
-   "id": "nPPLLvR7V6U",
-   "title": "Inside Adelaide's Secret Public Food Forest - A Mediterranean Wonderland - Christmas Special",
-   "channel": "Southern Sustenance",
-   "published": "2026-12-23T20:30:20Z",
-   "runs": 1359,
-   "search": "edibles"
-  },
-  {
-   "id": "kNR9ExthuHs",
-   "title": "Green Building Technologies in Rwanda: Lessons from Global Leaders | THE EDI GreenTech Ltd",
-   "channel": "The EDI GreenTech",
-   "published": "2026-12-23T15:58:51Z",
-   "runs": 304,
-   "search": "green-building"
-  },
-  {
    "id": "NqVpOPsPMyY",
    "title": "URBAN FARMERS OF SYOKIMAU,KEEPING 60 DAIRY COWS IN 1/4 ACRE PLOT",
    "channel": "Its ME Again - ELDER EM",
@@ -183,11 +207,11 @@
    "search": "urban-farms"
   },
   {
-   "id": "SboC2Na01K4",
-   "title": "Schiff highlights Senate farm bill during Sacramento urban farm visit",
-   "channel": "ABC10",
-   "published": "2026-12-23T01:22:13Z",
-   "runs": 60,
+   "id": "fK5rBghovT8",
+   "title": "Urban Farming Guide for Beginners Audiobook by RyLee Reads",
+   "channel": "Free Audiobook",
+   "published": "2026-12-23T03:08:09Z",
+   "runs": 130,
    "search": "urban-farms"
   },
   {
@@ -199,35 +223,11 @@
    "search": "urban-forests"
   },
   {
-   "id": "qZrM3sgRFj8",
-   "title": "WodenGreen Established Greenery Video 3 Pool Greenspace",
-   "channel": "The Property Collective Canberra",
-   "published": "2026-12-22T00:58:21Z",
-   "runs": 36,
-   "search": "green-spaces"
-  },
-  {
-   "id": "3nQ4weUoNfw",
-   "title": "December 21, 2026 Urban Agriculture Grants Webinar",
-   "channel": "Colorado Department of Agriculture",
-   "published": "2026-12-21T19:21:20Z",
-   "runs": 2012,
-   "search": "urban-farms"
-  },
-  {
    "id": "eshnrXDkAS8",
    "title": "Is it Real ?? Truth behind the Gazipur Urban Forest",
    "channel": "Green Planet Soceity",
    "published": "2026-12-21T13:01:39Z",
    "runs": 220,
-   "search": "urban-forests"
-  },
-  {
-   "id": "sYNchk79V-g",
-   "title": "Peaceful River Sounds in an Urban Forest 🌿 | Relaxing Nature ASMR",
-   "channel": "Italian Vintage Song",
-   "published": "2026-12-21T02:15:08Z",
-   "runs": 185,
    "search": "urban-forests"
   }
  ],
@@ -308,28 +308,12 @@
    "state": "screen"
   },
   {
-   "id": "uptsqC0J5yw",
-   "search": "green-building",
-   "title": "David Gottfried: Built to Last — The Father of Green Building on Purpose, Regeneration and Legacy",
-   "state": "pending",
-   "why": "live, or not out yet"
-  },
-  {
-   "id": "hmUe4fH76yA",
-   "search": "green-building",
-   "title": "FBA2026 Green Building to Green Finance with TREES_2C1",
-   "channel": "FutureBuild Asia",
-   "published": "2026-12-21T03:21:26Z",
-   "runs": 3962,
-   "state": "screen"
-  },
-  {
-   "id": "SSbvbO8VM90",
-   "search": "green-building",
-   "title": "FBA2026 Expanding Green Building Horizons: SOOK, Passive Design and Well-being City_2C4",
-   "channel": "FutureBuild Asia",
-   "published": "2026-12-21T03:40:23Z",
-   "runs": 3314,
+   "id": "F4Ur_XAZk1E",
+   "search": "green-spaces",
+   "title": "Is this the best Green Space in MEXICO CITY? | Parque Bicentenario 4K 🇲🇽🌳",
+   "channel": "The Globe on Foot",
+   "published": "2026-12-27T14:00:08Z",
+   "runs": 3808,
    "state": "screen"
   },
   {
@@ -387,6 +371,15 @@
    "state": "screen"
   },
   {
+   "id": "_m_CwjxmN3g",
+   "search": "green-building",
+   "title": "Seismic Retrofitting and Green Building Transformation at İnönü University Campus: GreenRetrofit-AI",
+   "channel": "M³ LAB RESEARCH GROUP — INONU UNIVERSITY",
+   "published": "2026-12-24T01:01:10Z",
+   "runs": 163,
+   "state": "screen"
+  },
+  {
    "id": "fCAV1-t9xTs",
    "search": "green-building",
    "title": "The GREEN BUILDING Trap: What Builders Won't Tell You! | TKMP #122",
@@ -415,30 +408,21 @@
    "state": "screen"
   },
   {
-   "id": "THCmQB_xJz4",
-   "search": "urban-forests",
-   "title": "When a City Grows a Forest on a 35-Year-Old Dumping Site - Althan Surat Van Urban Forest | Hindi",
-   "channel": "Surat Van Foundation",
-   "published": "2026-12-20T18:27:23Z",
-   "runs": 420,
+   "id": "FSIpXt6f2IA",
+   "search": "green-building",
+   "title": "Efficient & Green Building in Real Estate with Robert Politzer The Real Estate Investing Club",
+   "channel": "GreenStreet Global",
+   "published": "2026-12-26T20:50:48Z",
+   "runs": 2781,
    "state": "screen"
   },
   {
-   "id": "lcAdYm47JEM",
-   "search": "urban-forests",
-   "title": "Seeing the forest for the trees: Urban Forest Management with James Williams",
-   "channel": "Cities@Tufts",
-   "published": "2026-12-20T22:48:47Z",
-   "runs": 3340,
-   "state": "screen"
-  },
-  {
-   "id": "sYNchk79V-g",
-   "search": "urban-forests",
-   "title": "Peaceful River Sounds in an Urban Forest 🌿 | Relaxing Nature ASMR",
-   "channel": "Italian Vintage Song",
-   "published": "2026-12-21T02:15:08Z",
-   "runs": 185,
+   "id": "G9n-7AGFHjU",
+   "search": "green-building",
+   "title": "SUSTAINABLE REAL ESTATE DEVELOPMENT | Green Building Code, BERDE, LEED, EDGE and Property Valuation",
+   "channel": "Appraiser Rodel Revilla",
+   "published": "2026-12-28T00:28:48Z",
+   "runs": 555,
    "state": "screen"
   },
   {
@@ -460,15 +444,6 @@
    "state": "screen"
   },
   {
-   "id": "Py35YXH85qQ",
-   "search": "urban-farms",
-   "title": "Urban Agriculture and Food Security Explained",
-   "channel": "Mr Carter's Human Geography Class",
-   "published": "2026-12-20T22:00:21Z",
-   "runs": 148,
-   "state": "screen"
-  },
-  {
    "id": "3nQ4weUoNfw",
    "search": "urban-farms",
    "title": "December 21, 2026 Urban Agriculture Grants Webinar",
@@ -484,6 +459,15 @@
    "channel": "ABC10",
    "published": "2026-12-23T01:22:13Z",
    "runs": 60,
+   "state": "screen"
+  },
+  {
+   "id": "fK5rBghovT8",
+   "search": "urban-farms",
+   "title": "Urban Farming Guide for Beginners Audiobook by RyLee Reads",
+   "channel": "Free Audiobook",
+   "published": "2026-12-23T03:08:09Z",
+   "runs": 130,
    "state": "screen"
   },
   {
@@ -506,12 +490,12 @@
    "why": "filed under Music"
   },
   {
-   "id": "0uR2MtdrMX0",
-   "search": "edibles",
-   "title": "Red Shed Guild, Part 2: Food Forest Design for Growing Food Next to a Shed",
-   "channel": "Onion Grass Food Forest",
-   "published": "2026-12-21T00:56:53Z",
-   "runs": 734,
+   "id": "OBw9Z6SALeU",
+   "search": "urban-farms",
+   "title": "Urban Farms Help South Africans Fight Hunger and Earn Money 🇿🇦 | News English",
+   "channel": "Bochi Bochi Hyperpolyglot",
+   "published": "2026-12-26T21:00:27Z",
+   "runs": 63,
    "state": "screen"
   },
   {
@@ -530,6 +514,15 @@
    "channel": "Food Forest Design Minnesota",
    "published": "2026-12-22T19:00:08Z",
    "runs": 524,
+   "state": "screen"
+  },
+  {
+   "id": "0dKsHTZTEfc",
+   "search": "edibles",
+   "title": "How to Structure Your Own Water for a Thriving Food Forest",
+   "channel": "It's All About The Biology",
+   "published": "2026-12-23T01:00:08Z",
+   "runs": 210,
    "state": "screen"
   },
   {
@@ -578,44 +571,22 @@
    "state": "screen"
   },
   {
-   "id": "2eBhKLzYp94",
-   "search": "solarpunk",
-   "title": "SolarPunk - Start Building the Base - S2-E01",
-   "channel": "FurbabyChaos",
-   "published": "2026-12-20T13:00:30Z",
-   "runs": 2810,
-   "state": "left",
-   "why": "filed under Gaming"
+   "id": "uV8S5Q3c1a8",
+   "search": "edibles",
+   "title": "I TURNED MY BACKYARD INTO A FOOD FOREST! LOOK WHAT I'M GROWING!",
+   "channel": "Islandboy Afrik i",
+   "published": "2026-12-26T22:06:38Z",
+   "runs": 1610,
+   "state": "screen"
   },
   {
-   "id": "a3nDYubsDd8",
-   "search": "solarpunk",
-   "title": "Solarpunk (100%) geometry dash (Level By Koukl)",
-   "channel": "SP4RK",
-   "published": "2026-12-20T15:00:39Z",
-   "runs": 70,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "6JglCd40_Ys",
-   "search": "solarpunk",
-   "title": "Solarpunk | This Game is Certifiably the Cosiest Game Ever Made!",
-   "channel": "Friendly Corner",
-   "published": "2026-12-20T16:00:09Z",
-   "runs": 13984,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "MPWfsRt6M3Y",
-   "search": "solarpunk",
-   "title": "Granola's new SOLARPUNK entrance!",
-   "channel": "LilBranchesCrossing",
-   "published": "2026-12-20T18:00:17Z",
-   "runs": 2811,
-   "state": "left",
-   "why": "filed under Gaming"
+   "id": "Nbh_Gh_pg54",
+   "search": "edibles",
+   "title": "Crayfish Concerns, Meridian State Park, Austin Food Forest | Texas Parks & Wildlife Series",
+   "channel": "Texas Parks and Wildlife",
+   "published": "2026-12-27T17:00:01Z",
+   "runs": 1590,
+   "state": "screen"
   },
   {
    "id": "rv-UodY3p34",
@@ -744,6 +715,15 @@
    "why": "filed under Music"
   },
   {
+   "id": "n6IvYSplTf0",
+   "search": "solarpunk",
+   "title": "Engineer Solarpunk Solutions with AI",
+   "channel": "Techledgr",
+   "published": "2026-12-24T02:56:40Z",
+   "runs": 197,
+   "state": "screen"
+  },
+  {
    "id": "xqnzhKwch50",
    "search": "solarpunk",
    "title": "What If Minecraft Was in the Sky? | Solarpunk",
@@ -850,12 +830,61 @@
    "state": "screen"
   },
   {
+   "id": "oIECLAcDqEE",
+   "search": "solarpunk",
+   "title": "All The Ways Up | Part 92 | Solarpunk",
+   "channel": "True Blue",
+   "published": "2026-12-26T13:00:16Z",
+   "runs": 3846,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "Fv2X4xDNwrw",
+   "search": "solarpunk",
+   "title": "The Cloudsail From Newest Update - Solarpunk - 04",
+   "channel": "Long",
+   "published": "2026-12-27T00:00:09Z",
+   "runs": 3359,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "rtY58X57I-A",
    "search": "solarpunk",
    "title": "Boxing Day Solarpunk",
    "channel": "Torrista9",
    "published": "2026-12-27T03:49:22Z",
    "runs": 10723,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "mzDd8-OSPzY",
+   "search": "solarpunk",
+   "title": "Searching for a solarpunk dreamie on Granola!",
+   "channel": "LilBranchesCrossing",
+   "published": "2026-12-27T17:00:03Z",
+   "runs": 2099,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "xoa0XOf0bm8",
+   "search": "solarpunk",
+   "title": "What is Solarpunk? - 3D Explainer",
+   "channel": "Solarpunky",
+   "published": "2026-12-27T20:52:36Z",
+   "runs": 791,
+   "state": "screen"
+  },
+  {
+   "id": "VGf2amHoC6E",
+   "search": "solarpunk",
+   "title": "Solarpunk w/ my friend Indy! | 24 Hour Stream! | Crowd Control, Collabs, and more!",
+   "channel": "Aliza Gekkota",
+   "published": "2026-12-28T00:28:41Z",
+   "runs": 10589,
    "state": "left",
    "why": "filed under Gaming"
   },
