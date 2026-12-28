@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-27T12:25Z",
+ "set": "2026-12-28T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-27T12:25:05Z"
+     "2026-12-28T12:25:26Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-27T12:25:05Z"
+     "2026-12-28T12:25:26Z"
     ]
    ]
   }
@@ -88,23 +88,13 @@
    "channel": "Farming While Beige"
   },
   {
-   "id": "W21Sy1eix_I",
+   "id": "ne6gWylbJR8",
    "source": "farming-while-beige",
-   "form": "short",
-   "title": "Eggs in the yiddies, tho?",
-   "published": "2026-11-27T17:16:37Z",
+   "form": "long",
+   "title": "Bad News About “Pasture Raised”",
+   "published": "2026-12-28T03:30:28Z",
    "state": "screen",
-   "runs": 149,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "jKlnM6424s0",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "The guys that spent 100s of millions of $ to kill a billionaire tax will never give away dividends",
-   "published": "2026-11-27T23:11:08Z",
-   "state": "screen",
-   "runs": 156,
+   "runs": 430,
    "channel": "Farming While Beige"
   },
   {
