@@ -853,6 +853,36 @@
    "channel": "KEXP"
   },
   {
+   "id": "SI5aDQQ4-BI",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kal-El - B.T.D.S.C. (Live on KEXP)",
+   "published": "2026-12-28T12:00:00Z",
+   "state": "screen",
+   "runs": 389,
+   "channel": "KEXP"
+  },
+  {
+   "id": "GkKvfjBLZbc",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kal-El - Juggernaut (Live on KEXP)",
+   "published": "2026-12-28T12:00:06Z",
+   "state": "screen",
+   "runs": 406,
+   "channel": "KEXP"
+  },
+  {
+   "id": "kxoQNk7pUSo",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kal-El - Juno (Live on KEXP)",
+   "published": "2026-12-28T12:00:09Z",
+   "state": "screen",
+   "runs": 397,
+   "channel": "KEXP"
+  },
+  {
    "id": "-19Q3t9PSrU",
    "source": "kexp",
    "form": "short",
@@ -1098,13 +1128,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ]
   },
@@ -1112,13 +1142,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ]
   },
@@ -1126,16 +1156,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-27T12:28:37Z"
+     "2026-12-28T12:28:47Z"
     ]
    ]
   }
  },
- "set": "2026-12-27T12:28Z"
+ "set": "2026-12-28T12:28Z"
 }
