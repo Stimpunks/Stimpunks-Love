@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Proves tools/split-css.mjs in Chrome: a page on its two parts of love.css
+// Proves tools/split-css.mjs in Chrome: a page on its parts of love.css
 // looks exactly as it does on the whole of it.
 //
 // The splitter decides from the markup, so this decides from the page as it
-// runs, and asks two different questions of every page that was split:
+// runs, and asks three different questions of every page that was split:
 //
 //   1. COULD A RULE THAT WAS LEFT OUT EVER APPLY? Every selector in every section
 //      the page was not given is tried against the page, with :hover, :checked and
@@ -16,7 +16,14 @@
 //   2. IS IT THE SAME PAGE? Every property Chrome computed for an element and
 //      its ::before and ::after, on love.css and then on the two parts, on a
 //      wide screen, on a phone and on paper, with the dial at MAX. Of
-//      elements alike in tag and class all the way up it takes three.
+//      elements alike in tag and class all the way up it takes three. The CB's
+//      colours are left out of this where they come last, so it also says that
+//      nothing on the page itself needed to wait for them. What stands in a shadow
+//      root does wear them, so its host is put away for it, and 3 answers for it.
+//   3. IS EVERY COLOUR THE SAME? Each custom property love.css declares, read off
+//      the page with all the parts in, plain and in each low-stimulation mode.
+//      The radio, the forums and the rest live in shadow roots, which inherit
+//      those and nothing else of love.css, so this is what answers for them.
 //
 // It only reads. It serves this folder to itself, keeps its own Chrome profile,
 // and runs several pages at a time.
@@ -32,7 +39,7 @@
 // streets get, holds exactly the rules it does with them.
 // --break breaks the parts on purpose, and the pages it touches should then be
 // refused: a section's number takes that section out, `frames` takes out the
-// animations borrowed from other sections, `order` puts the last sections first.
+// animations borrowed from other sections, `colour` loses one of the CB's, `order` puts the last sections first.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -51,6 +58,7 @@ if (how) for (const v of Object.values(p.pages)) {
   if (how === 'frames' && v.frames) for (const k of v.borrowed) t = t.replace(k, '');
   if (how === 'order') t = p.tail + t.replace(p.tail, '');
   p.files.set(v.room, t);
+  if (how === 'colour') p.files.set(v.late, p.files.get(v.late).replace(/--cb-fairy-[\w-]+:[^;]+;/, ''));
 }
 const every = process.argv.includes('--all');
 const asked = args.length ? args.filter(f => f in p.pages) : every ? Object.keys(p.pages) : live(p);
@@ -60,7 +68,7 @@ const file = f => fs.readFileSync(path.join(ROOT, f));
 const digest = xs => { const h = crypto.createHash('sha256'); for (const x of xs) { h.update(String(x.length)); h.update('\0'); h.update(x); } return h.digest('hex'); };
 const shared = digest([...fs.readdirSync(ROOT).filter(f => /\.(js|css)$/.test(f)).sort().flatMap(f => [f, file(f)]), file('tools/split-css.mjs'), file('tools/check-split-css.mjs'),
   fs.readFileSync(path.resolve(path.dirname(CHROME), '../Info.plist'))]);
-const key = f => digest([shared, file(f), p.files.get(p.pages[f].base), p.files.get(p.pages[f].room)]);
+const key = f => digest([shared, file(f), p.files.get(p.pages[f].base), p.files.get(p.pages[f].room), p.files.get(p.pages[f].late)]);
 const BOOK = path.join(ROOT, '.cache', 'render', 'split-css.json');
 let book = {}; try { book = JSON.parse(fs.readFileSync(BOOK, 'utf8')); } catch (e) { /* the first time */ }
 const fresh = every || how || args.length || process.env.RENDER_FRESH;
@@ -125,7 +133,8 @@ const LIB = `(() => {
     return n;
   };
   const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; caret-color: transparent !important }';
-  window.__same = async ([base, room]) => {
+  window.__same = async ([base, room, late, head]) => {
+    for (const e of document.querySelectorAll('*')) if (e.shadowRoot) e.style.setProperty('display', 'none', 'important');
     // At MAX, where most of what moves is, held at its first moment.
     document.documentElement.dataset.intensity = 'max'; delete document.documentElement.dataset.low;
     const link = document.querySelector('link[href$="love.css"]');
@@ -135,7 +144,8 @@ const LIB = `(() => {
     // The faces stay up throughout, last, so no swap sends a font off to load again.
     const faces = mk((whole.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').match(/@font-face\\s*\\{[^}]*\\}/g) || []).join('\\n'));
     const A = mk(whole), B = [mk(await get(base)), mk(await get(room))];
-    link.after(A, ...B); document.head.append(faces, still); link.disabled = true;
+    const C = mk(await get(late)); C.disabled = !head;
+    link.after(A, ...B, C); document.head.append(faces, still); link.disabled = true;
     // Up to three of a kind, the same tags and classes all the way up: the first
     // two and the last. The changelog's thousandth list item is its second again.
     const kinds = new Map(), kind = new Map();
@@ -144,10 +154,17 @@ const LIB = `(() => {
       kind.set(e, k); const had = kinds.get(k); if (!had) kinds.set(k, [e]); else had[Math.min(had.length, 2)] = e;
     }
     const els = [document.documentElement, document.body, ...[...kinds.values()].flat()];
-    const names = [...getComputedStyle(document.body)];
-    const look = parts => { A.disabled = parts; B.forEach(s => s.disabled = !parts); document.getAnimations().forEach(a => { try { a.currentTime = 0; } catch (x) {} });
+    const names = [...getComputedStyle(document.body)].filter(n => !n.startsWith('--'));
+    const look = parts => { A.disabled = parts; B.forEach(s => s.disabled = !parts); C.disabled = !(parts && head); document.getAnimations().forEach(a => { try { a.currentTime = 0; } catch (x) {} });
       return els.map(e => ['', '::before', '::after'].map(ps => { const c = getComputedStyle(e, ps || null); if (ps && c.content === 'none') return ''; let o = ''; for (const n of names) o += c.getPropertyValue(n) + ';'; return o; })); };
     const settle = async () => { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]); document.body.getBoundingClientRect(); };   // never a frame: a tab behind another is not drawn
+    window.__colours = () => {
+      const all = [...new Set([...whole.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').matchAll(/(--[\\w-]+)\\s*:/g)].map(m => m[1]))], bad = [], html = document.documentElement;
+      const at = parts => { A.disabled = parts; B.forEach(s => s.disabled = !parts); C.disabled = !parts; const c = getComputedStyle(html), b = getComputedStyle(document.body); return all.map(n => c.getPropertyValue(n) + '|' + b.getPropertyValue(n)); };
+      for (const mode of ['', 'warm', 'cool', 'green', 'red']) { if (mode) html.dataset.low = mode; else delete html.dataset.low;
+        const a = at(false), b = at(true); a.forEach((v, i) => { if (v !== b[i]) bad.push((mode || 'plain') + ' ' + all[i] + ': ' + v.slice(0, 40) + ' became ' + b[i].slice(0, 40)); }); }
+      delete html.dataset.low; return { all: all.length, bad };
+    };
     window.__look = async () => {
     look(true); await settle(); look(false); await settle();
     const a = look(false), b = look(true), bad = []; let count = 0;
@@ -169,7 +186,7 @@ server.on('request', (q, a) => {
   a.writeHead(200, { 'content-type': 'application/json' }); a.end(JSON.stringify(left(q.url.slice(8))));
 });
 
-const bad = [], notes = []; let elements = 0, pressed = 0, done = 0; const t0 = Date.now();
+const bad = [], notes = []; let elements = 0, colours = 0, pressed = 0, done = 0; const t0 = Date.now();
 const queue = [...pages], passed = {};
 async function worker() {
   let t = await tab();
@@ -190,7 +207,8 @@ async function worker() {
       await open();
       const a = await run('__try()'); if (a.hit.length) say.push(`left out a rule that applies: ${a.hit.slice(0, 3).join('; ')}`);
       if (a.odd) notes.push(`${f}: ${a.odd} selectors Chrome would not try`);
-      await run(`__same(${JSON.stringify(['/' + p.pages[f].base, '/' + p.pages[f].room])})`);
+      await run(`__same(${JSON.stringify(['/' + p.pages[f].base, '/' + p.pages[f].room, '/' + p.pages[f].late, p.pages[f].head])})`);
+      const c = await run('__colours()'); colours = Math.max(colours, c.all); if (c.bad.length) say.push(`${c.bad.length} colours differ: ${c.bad.slice(0, 3).join(' | ')}`);
       // On a computer, on a phone, and on paper: Small screens and Print come last
       // in love.css and only show whether they still do at these.
       for (const [where, width, media] of [['a wide screen', 1280, ''], ['a phone', 390, ''], ['paper', 733, 'print']]) {
@@ -227,7 +245,7 @@ await new Promise(r => setTimeout(r, 400));
 try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5 }); } catch (e) { /* Chrome is still letting go of it */ }
 if (notes.length) console.log(`Notes:\n  ${notes.join('\n  ')}`);
 if (bad.length) { console.log(`REFUSING: ${bad.length} of ${done} pages are not the same on their parts of love.css:\n${bad.sort().join('\n')}`); }
-else console.log(`check-split-css: ${done} pages, ${elements} elements, every computed property the same on a wide screen, a phone and paper; no rule left out could apply, before or after ${pressed} presses.`);
+else console.log(`check-split-css: ${done} pages, ${elements} elements, every computed property the same on a wide screen, a phone and paper, and all ${colours} custom properties the same in every mode; no rule left out could apply, before or after ${pressed} presses.`);
 console.log(`(${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 if (!how) { fs.mkdirSync(path.dirname(BOOK), { recursive: true }); fs.writeFileSync(BOOK, JSON.stringify({ ...Object.fromEntries(Object.entries(book).filter(([f]) => f in p.pages && !pages.includes(f))), ...passed })); }
 process.exit(bad.length ? 1 : 0);

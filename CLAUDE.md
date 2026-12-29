@@ -599,8 +599,12 @@ names.**
 
 **`love.css` IS EDITED WHOLE AND SERVED IN PARTS, AND NOBODY SPLITS IT BY HAND.** Ryan's call, 2026-12-26, first on a few of
 our own rooms and on every page since 2026-12-28, with Helen's yes for hers: it is about 600 KB on the wire and a page uses one section of it, so `tools/split-css.mjs`, the one build
-command in `netlify.toml`, cuts the served copy into `css/<hash>.css` files, a base (§1 to §4, every `:root` token among them)
-and one per room (its section, then Small screens and Print, which must stay last). **Only the pages
+command in `netlify.toml`, cuts the served copy into `css/<hash>.css` files, a base (§1 to §4, the `:root` tokens among them),
+one per room (its section, then Small screens and Print, which must stay last), and **the CB's colours, linked at the foot of the
+page since 2026-12-28**: every `--cb-*` and `--pfx-*` that no section and no page's own markup or stylesheet names, which only the radio
+and the CB's pages wear, so nobody waits for thirty themes before a room draws. The CB's own pages (the chat, the forums, Tasks, the Office)
+keep them in the head. Chrome holds deferred scripts for it and **Safari's engine holds them for no stylesheet**, so a script that reads a
+`--cb-*` colour once, as it starts, is wrong there; **a page script that is not deferred stops the check**. A room that starts using a `--cb-*` colour simply keeps it in the base. **Only the pages
 in `WHOLE` in that tool keep all of `love.css`, without its comments** (the 3D streets and the two windows); `FIRST`, null now, is
 the way back: a list of pages, and only those are split. If anything is unexpected the tool writes nothing and
 the deploy goes out on `love.css`. **So the numbered section headers (`/* §N ── `) are load-bearing on the live site now**, a
@@ -609,7 +613,8 @@ page needs its rule in §4 or that script's own stylesheet. `tools/check-split-c
 changed since they last passed on this Mac, every one after a change to `love.css` or a script; `--all` for all of them, `--break` to
 break it on purpose). The dev server serves the whole file, so a fault in the split is invisible there. The
 friendly edits are **one file per room in the repository "since that is what is served"**, which a hundred tools would have to
-learn, **a file named after its room**, which publishes an unlisted room's name, and **`--deploy` run here**, which it refuses
+learn, **a file named after its room**, which publishes an unlisted room's name, **those colours moved into `cb.css` by hand**,
+where `:host` would beat the low-stimulation modes' versions on `html`, and **`--deploy` run here**, which it refuses
 because it overwrites `love.css`.
 
 **`check-contrast.py` IS A LIST OF PAIRS SOMEBODY WROTE DOWN. `check-contrast-live.py` IS THE

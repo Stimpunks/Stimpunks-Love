@@ -10,6 +10,9 @@
 //                    the dial, the shared furniture (sections 1 to 4)
 //   css/<hash>.css   one per room: its own section, then Small screens and
 //                    Print, which come last in love.css and have to stay last
+//   css/<hash>.css   the CB's colours: its themes' and its profile effects',
+//                    which only the radio and the CB's own pages wear (LATE,
+//                    below), linked at the foot of the page
 //   love.css         the whole file, for the pages that wear many rooms at once
 //                    (WHOLE, below), without its comments
 //
@@ -52,6 +55,20 @@ export const WHOLE = { 'cel-street.html': 'lifts pieces of every room', 'paper-s
 export const FIRST = null;
 // A script on more pages than this is the street's and not a room's.
 const OWN = 8;
+// THE CB'S COLOURS COME LAST, since 2026-12-28. They were more than a quarter of
+// what every page waited for before it could draw anything, and no page's own
+// styles name them: the radio does, and a script puts that there. A stylesheet at
+// the foot of the page holds up no drawing above it. Chrome holds a deferred
+// script until every stylesheet the page asked for is in; Safari's engine does
+// not, for these or for any other (measured 2026-12-28 with one held back two
+// seconds), so there the radio could be drawn a moment before its colours and take
+// them as they land. It is hidden until cb.css is in, which is asked for later and
+// is four times the size. A page that IS the CB (the chat, the forums, Tasks, the
+// Office and the rest) is drawn in these from the start, and Tasks and the Office
+// measure one, so those have them in the head and wait for them as they always did. A colour with one of these names that any
+// section or any page's markup does use stays in the base, and so does whatever a
+// colour in the base is made of. The low-stimulation modes' versions go with them.
+const LATE = /^--(cb|pfx)-/;
 const BASE = 4, TAIL = ['Small screens', 'Print'];
 const LINK = /<link rel="stylesheet" href="\/?love\.css">/g;
 const BANNER = '/* Stimpunks.World. Served without its comments; the stylesheet as it is written, comments and all, is love.css at https://github.com/Stimpunks/Stimpunks-Love */\n';
@@ -147,6 +164,23 @@ const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 1
 // css/ is one folder down, so a file named beside love.css is named from the top.
 const fromTop = s => s.replace(/url\((['"]?)(?!['"]?(?:#|\/|data:|https?:))/g, 'url($1/');
 
+// The CB's colours out of the base: [the base without them, them].
+function late(base, others) {
+  const names = t => [...t.matchAll(/--[\w-]+/g)].map(m => m[0]);
+  const holds = r => /^(:root|html\[data-low\])$/.test(r[0]);
+  const lines = all => parts(all.slice(all.indexOf('{') + 1, all.lastIndexOf('}')), ';').map(x => x.trim()).filter(Boolean);
+  const said = new Map(), stay = new Set(others.flatMap(names)), rs = base.flatMap(s => s.rules);
+  for (const r of rs) if (!holds(r)) names(r[1]).forEach(n => stay.add(n));
+    else for (const d of lines(r[1])) { const n = (/^(--[\w-]+)\s*:/.exec(d) || [])[1], made = names(d);
+      if (n) { said.set(n, [...(said.get(n) || []), ...made.slice(1)]); if (!LATE.test(n)) stay.add(n); } else made.forEach(x => stay.add(x)); }
+  for (const n of stay) for (const x of said.get(n) || []) stay.add(x);   // a Set hands on what is added while it is walked
+  const goes = d => { const n = (/^(--[\w-]+)\s*:/.exec(d) || [])[1]; return n && !stay.has(n); };
+  const cut = want => rs.map(r => { if (!holds(r)) return want ? '' : r[1]; const l = lines(r[1]).filter(d => goes(d) === want); return l.length ? `${r[0]} {\n${l.map(d => `  ${d};\n`).join('')}}` : ''; }).filter(Boolean).join('\n') + '\n';
+  const out = [cut(false), cut(true)], count = t => rules(t).filter(holds).reduce((a, r) => a + lines(r[1]).length, 0);
+  must(count(out[0]) + count(out[1]) === rs.filter(holds).reduce((a, r) => a + lines(r[1]).length, 0), 'the colours do not add up to the ones in the base');
+  return out;
+}
+
 export function plan(root = ROOT) {
   const secs = sections(read(root, 'love.css'));
   const base = secs.slice(0, BASE), tail = secs.slice(-TAIL.length), rooms = secs.slice(BASE, -TAIL.length);
@@ -160,9 +194,11 @@ export function plan(root = ROOT) {
 
   const files = new Map(), pages = {}, kept = {}, last = tail.map(s => s.css).join('');
   const add = text => { const f = `css/${hash(text)}.css`; files.set(f, text); return f; };
-  const baseFile = add(BANNER + fromTop(base.map(s => s.css).join('')));
   const all = fs.readdirSync(root).filter(f => /^[\w-]+\.html$/.test(f)).sort();
   const live = Object.fromEntries(all.map(f => [f, read(root, f).replace(/<!--[\s\S]*?-->/g, '')]));
+  const [first, after] = late(base, [...rooms.map(s => s.css), last, ...Object.keys(live).filter(f => !(f in WHOLE)).map(f => live[f])]);
+  must(rules(after).length > 0, 'no CB colours to put last');
+  const baseFile = add(BANNER + fromTop(first)), lateFile = add(BANNER + after);
   const loads = f => [...new Set([...live[f].matchAll(/<script\b[^>]*\bsrc=["']\/?([\w-]+\.js)/g)].map(m => m[1]))].filter(x => fs.existsSync(path.join(root, x)));
   const by = new Map(); for (const f of all) for (const x of loads(f)) by.set(x, (by.get(x) || 0) + 1);
   const scripts = new Map();
@@ -174,6 +210,8 @@ export function plan(root = ROOT) {
     const html = read(root, page), links = html.match(LINK) || [];
     if (page in WHOLE) { kept[page] = WHOLE[page]; continue; }
     if (links.length !== 1) { kept[page] = `${links.length} links to love.css where one was expected`; continue; }
+    if (['head', 'body'].some(t => html.split(`\n</${t}>`).length !== 2)) { kept[page] = 'not one </head> and one </body>, each on a line of its own'; continue; }
+    if (/<script\b(?=[^>]*\bsrc=)(?![^>]*\bdefer\b)/.test(live[page])) { kept[page] = 'a script that is not deferred, which could look for a CB colour before it is there'; continue; }
     const names = new Set([...live[page].matchAll(/\bclass=("([^"]*)"|'([^']*)')/g)].flatMap(m => (m[2] ?? m[3]).split(/\s+/)));
     // A script many pages load (love.js, rack.js) names classes of rooms it is not
     // in, so only a room's own scripts count here. check-split-css.mjs is what
@@ -188,18 +226,21 @@ export function plan(root = ROOT) {
     for (const [name, k] of frames) if (rooms.includes(k.s) && !need.has(k.s) && new RegExp(`(^|[\\s:,])${name}([\\s;,}]|$)`, 'm').test(text)) extra.push(k.all);
     text = BANNER + fromTop([...extra.map(x => x + '\n'), text, last].join(''));
     const roomFile = add(text);
-    pages[page] = { base: baseFile, room: roomFile, sections: mine.map(r => r.n), frames: extra.length, borrowed: extra,
-      html: html.replace(LINK, () => `<link rel="stylesheet" href="/${baseFile}">\n<link rel="stylesheet" href="/${roomFile}">`) };
+    const wears = [...html.matchAll(/<link rel="stylesheet" href="\/?([\w-]+\.css)"/g)].some(m => m[1] !== 'love.css' && /--(cb|pfx)-/.test(read(root, m[1])))
+      || /<[^>]*\bdata-cb-dock\b/.test(live[page]) || loads(page).some(f => f !== 'notice.js' && by.get(f) <= OWN && script(f).t.includes("'/cb.css"));   // the notice is one line on somebody else's page
+    pages[page] = { base: baseFile, room: roomFile, late: lateFile, head: wears, sections: mine.map(r => r.n), frames: extra.length, borrowed: extra,
+      html: html.replace(LINK, () => `<link rel="stylesheet" href="/${baseFile}">\n<link rel="stylesheet" href="/${roomFile}">`)
+        .replace(wears ? /^<\/head>/m : /^<\/body>/m, tag => `<link rel="stylesheet" href="/${lateFile}">\n${tag}`) };
   }
   must(Object.keys(pages).length > 0, 'not one page could be split');
-  return { files, pages, kept, whole: BANNER + strip(read(root, 'love.css')), rooms, tail: last, base: baseFile };
+  return { files, pages, kept, whole: BANNER + strip(read(root, 'love.css')), rooms, tail: last, base: baseFile, late: lateFile };
 }
 
 // The pages that go out in parts today.
 export const live = p => Object.keys(p.pages).filter(f => !FIRST || FIRST.includes(f));
 
 function write(dir, p) {
-  const going = live(p), used = new Set(going.flatMap(f => [p.pages[f].base, p.pages[f].room]));
+  const going = live(p), used = new Set(going.flatMap(f => [p.pages[f].base, p.pages[f].room, p.pages[f].late]));
   fs.mkdirSync(path.join(dir, 'css'), { recursive: true });
   for (const f of used) fs.writeFileSync(path.join(dir, f), p.files.get(f));   // the parts before anything points at them
   if (!FIRST) fs.writeFileSync(path.join(dir, 'love.css'), p.whole);
@@ -221,7 +262,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
       write(arg, p);
     } else if (mode === '--deploy') write(ROOT, p);
     else must(mode === '--check', 'say --check, --out DIR or --deploy');
-    console.log(`split-css: ${live(p).length} pages go out on the base and their own part${FIRST ? ` (the list in FIRST), and ${n} could` : ''}; ${Object.keys(p.kept).length} always keep love.css.`);
+    console.log(`split-css: ${live(p).length} pages go out on the base, their own part and the CB's colours${FIRST ? ` (the list in FIRST), and ${n} could` : ''}; ${Object.keys(p.kept).length} always keep love.css.`);
     for (const [f, why] of odd) console.log(`  ${f}: ${why}`);
     if (mode === '--check' && odd.length) process.exit(1);
   } catch (e) {
