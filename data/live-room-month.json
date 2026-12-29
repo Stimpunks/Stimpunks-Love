@@ -883,6 +883,56 @@
    "channel": "KEXP"
   },
   {
+   "id": "4ecwDFguliw",
+   "source": "kexp",
+   "form": "long",
+   "title": "Kal-El - Full Performance (Live on KEXP)",
+   "published": "2026-12-28T16:00:29Z",
+   "state": "screen",
+   "runs": 1500,
+   "channel": "KEXP"
+  },
+  {
+   "id": "1rfYr61e5B8",
+   "source": "kexp",
+   "form": "long",
+   "title": "GEORGE - Johnson (dedicated to George F. Johnson) (Live on KEXP)",
+   "published": "2026-12-29T12:00:06Z",
+   "state": "screen",
+   "runs": 204,
+   "channel": "KEXP"
+  },
+  {
+   "id": "3eKhczdQk7w",
+   "source": "kexp",
+   "form": "long",
+   "title": "GEORGE - Lewis (dedicated to George Lewis) (Live on KEXP)",
+   "published": "2026-12-29T12:00:08Z",
+   "state": "screen",
+   "runs": 501,
+   "channel": "KEXP"
+  },
+  {
+   "id": "3CBiUC04dVY",
+   "source": "kexp",
+   "form": "long",
+   "title": "GEORGE - bounce (Live on KEXP)",
+   "published": "2026-12-29T12:00:11Z",
+   "state": "screen",
+   "runs": 696,
+   "channel": "KEXP"
+  },
+  {
+   "id": "85p4h02C4O8",
+   "source": "kexp",
+   "form": "long",
+   "title": "GEORGE - Norma (in support of reproductive autonomy) (Live on KEXP)",
+   "published": "2026-12-29T12:00:25Z",
+   "state": "screen",
+   "runs": 255,
+   "channel": "KEXP"
+  },
+  {
    "id": "-19Q3t9PSrU",
    "source": "kexp",
    "form": "short",
@@ -1013,6 +1063,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "8URmKbYU3-g",
+   "source": "kexp",
+   "form": "short",
+   "title": "Kal-El performs \"Juno\" & more Live on KEXP",
+   "published": "2026-12-28T18:46:08Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "KEXP"
+  },
+  {
    "id": "KNc6Q4LneY0",
    "source": "kcrw",
    "form": "long",
@@ -1121,6 +1181,16 @@
    "state": "screen",
    "runs": 1499,
    "channel": "KCRW"
+  },
+  {
+   "id": "H6xb5-4jxdY",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Serene Sounds | 8 Hours",
+   "published": "2026-12-28T16:00:23Z",
+   "state": "screen",
+   "runs": 29282,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1128,13 +1198,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ]
   },
@@ -1142,13 +1212,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ]
   },
@@ -1156,16 +1226,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-28T12:28:47Z"
+     "2026-12-29T12:29:49Z"
     ]
    ]
   }
  },
- "set": "2026-12-28T12:28Z"
+ "set": "2026-12-29T12:29Z"
 }
