@@ -5830,8 +5830,12 @@ foot of cb.css each hold one block: whatever is chosen (`aria-pressed`, `aria-se
 Highlight, a button gets an edge, a hidden spoiler is a bar, and a job marker is outlined with `--fc-edge`. **So a button that stays
 pressed needs nothing if it says so with one of those attributes**, and a new shadow root with buttons of its own needs the rule in its
 own sheet (fractal.css, bodymind-break.css). In a room's own section, inside the same media query: a colour sample takes
-`forced-color-adjust: none`, a drawing that would fade takes that and its room's ground, or `filter: var(--fc-edge)`. No checker renders
-the mode; look at a new room in it (Chrome's DevTools, Rendering, forced-colors). The friendly edit is `forced-color-adjust: none` on a
+`forced-color-adjust: none`, a drawing that would fade takes that and its room's ground, or `filter: var(--fc-edge)`. **`tools/check-high-contrast.mjs` draws
+every page and the signed-on radio in the mode**, in a dark palette and a light one, and refuses what was there before it and is not there
+in it: a chosen control, words, a button's edge, a focus ring, a drawing (read off the pixels), a set of samples, a spoiler. It is a step
+of its own in check-all.sh, keeps this Mac's record like the others, and takes about two and a half minutes when love.css or cb.js has
+changed; its `--break` takes each fix out to prove it still refuses. It cannot see Tasks, the Office or the forums signed on, a call, or a
+real Windows PC. The friendly edits are leaving a drawing out of it "because it is only decoration", and `forced-color-adjust: none` on a
 whole room "so it keeps its look", which takes the visitor's own colours away from the person who needs them.
 
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under

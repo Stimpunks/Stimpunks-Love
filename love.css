@@ -9632,6 +9632,8 @@ html[data-intensity="max"] body[data-moon="full"] .crown-light { fill: var(--tal
 /* High contrast mode: the invitation's arch keeps the ground it was drawn on. */
 @media (forced-colors: active) {
   .yurt-invite__arch { forced-color-adjust: none; background: var(--hearth); }
+  /* and her small drawings get an outline round them (§4). */
+  .egg svg, .resident__open svg, .yurt-wish__art, .yurt-mooncal__day svg { filter: var(--fc-edge); }
 }
 
 

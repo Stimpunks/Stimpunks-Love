@@ -3115,6 +3115,7 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
   :is(button, a, summary, [role="button"], [role="tab"], [role="option"], [role="radio"], [role="switch"]):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) :not(svg, svg *) { color: inherit !important; }
   [data-spoiler="hidden"] { forced-color-adjust: none; background: CanvasText; }
   .cb-opt[aria-selected="true"] .cb-tag { color: inherit !important; background: none; outline: 1px solid; }
+  .cb-at--me { outline: 1px solid; }
   .cb-swatch { forced-color-adjust: none; }
   .cb-swatch__lcd.cb-swatch__lcd.cb-swatch__lcd.cb-swatch__lcd { color: var(--sw-amber) !important; }
 }

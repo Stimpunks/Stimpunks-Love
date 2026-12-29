@@ -259,6 +259,14 @@ if ! step "every page can be cut from love.css" node tools/split-css.mjs --check
   report; exit 1
 fi
 
+# Every page and the signed-on radio in high contrast mode, in a dark palette and
+# a light one. By itself and never beside the others: it takes pictures, and on a
+# busy Mac a picture can be taken before the page is painted.
+if ! step "nothing is lost in high contrast mode" node tools/check-high-contrast.mjs; then
+  printf '\n\033[1mSTOPPED at high contrast mode.\033[0m Somebody using a contrast theme would lose something. See HIGH CONTRAST MODE in CLAUDE.md.\n'
+  report; exit 1
+fi
+
 if ! step "every avatar choice is drawn, against the lists just written" node --test tools/avatar.test.mjs; then
   printf '\n\033[1mSTOPPED at the avatar test.\033[0m make-bodymind.py wrote a list avatar.js cannot draw.\n'
   report; exit 1
