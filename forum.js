@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=0c42f01717', '/forum.css?v=5de823f8bd'].forEach(function (href) {
+  ['/cb.css?v=4fef229eb2', '/forum.css?v=fab7b22214'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -750,9 +750,13 @@
       });
       return ul;
     }
-    groups.forEach(function (g) {
-      d.appendChild(el('p', 'cb-h fm-side__group', g));
-      d.appendChild(list(cats.filter(function (c) { return !c.parent && c.group === g; }), 'fm-side__list'));
+    groups.forEach(function (g, i) {
+      var name = el('p', 'cb-h fm-side__group', g);
+      name.id = 'fm-side-' + i;
+      d.appendChild(name);
+      var ul = list(cats.filter(function (c) { return !c.parent && c.group === g; }), 'fm-side__list');
+      ul.setAttribute('aria-labelledby', name.id);
+      d.appendChild(ul);
     });
     side.appendChild(d);
   }
@@ -762,7 +766,9 @@
   // `pic` draws a picture the server placed in the words (markdown.js's hook).
   function blocks(nodes, into, pic, head) {
     var run = [];
-    function flush() { if (run.length) { window.loveMarkdown.blocks(run, into, { top: 3, prefix: 'fm', pic: pic || null, head: head || null }); run = []; } }
+    // The post's own heading is an h3, so its words' largest is an h4 whatever they typed.
+    var least = Math.min.apply(null, (nodes || []).filter(function (b) { return b.t === 'h'; }).map(function (b) { return b.level; }).concat(6));
+    function flush() { if (run.length) { window.loveMarkdown.blocks(run, into, { top: 4 - least, prefix: 'fm', pic: pic || null, head: head || null }); run = []; } }
     (nodes || []).forEach(function (b) {
       if (b.t === 'preview') { flush(); into.appendChild(previewOf(b)); }
       else run.push(b);
@@ -1011,6 +1017,7 @@
     });
     var add = el('button', 'cb-btn fm-small', 'React');
     add.type = 'button';
+    add.setAttribute('aria-label', 'React to ' + p.handle + '’s post of ' + when(p.t));
     add.setAttribute('aria-expanded', 'false');
     var pick = null;
     add.addEventListener('click', function () {
@@ -1302,12 +1309,16 @@
     var art = el('article', 'fm-post');
     art.id = 'fm-p-' + p.id;
     art.setAttribute('aria-labelledby', 'fm-p-' + p.id + '-by');
-    var head = el('p', 'fm-post__head');
+    var head = el('div', 'fm-post__head');
     head.id = 'fm-p-' + p.id + '-by';
     // A wiki page is everybody's to keep up: it says who started it, and who
     // edited it last when that was somebody else.
     if (p.wiki) { head.appendChild(tag('WIKI PAGE', true)); head.appendChild(document.createTextNode(' started by ')); }
-    head.appendChild(who(p.handle, p.base, p.bot));
+    // Whose post it is, is its heading, so a screen reader can go from post to post.
+    var by = el('h3', 'fm-post__by');
+    by.appendChild(who(p.handle, p.base, p.bot));
+    by.setAttribute('aria-label', p.handle + '’s post');
+    head.appendChild(by);
     marks(head, p.base, p.bot);
     var link = el('a', 'fm-post__when', when(p.t));
     link.href = '#/t/' + t.id + '/' + p.id;
@@ -1348,23 +1359,29 @@
     if (p.files && p.files.some(function (f) { return !f.placed; })) art.appendChild(attached(t, p));
     art.appendChild(reactions(t, p));
     var tools = el('div', 'fm-post__tools');
+    // The words on each button, then whose post, as the channel's say.
+    var whose = ' ' + p.handle + '’s post of ' + when(p.t);
     if (t.reply && !t.full) {
       var rb = el('button', 'cb-btn fm-small', 'Reply'); rb.type = 'button';
+      rb.setAttribute('aria-label', 'Reply to' + whose);
       rb.addEventListener('click', function () { replyTo(p); });
       tools.appendChild(rb);
       if (p.body) {
         var qb = el('button', 'cb-btn fm-small', 'Quote'); qb.type = 'button';
+        qb.setAttribute('aria-label', 'Quote' + whose);
         qb.addEventListener('click', function () { quote(p); });
         tools.appendChild(qb);
       }
     }
     if (p.edit) {
       var eb = el('button', 'cb-btn fm-small', 'Edit'); eb.type = 'button';
+      eb.setAttribute('aria-label', 'Edit' + whose);
       eb.addEventListener('click', function () { editing(t, p, i, art); });
       tools.appendChild(eb);
     }
     if (p.takeDown) {
       var db = el('button', 'cb-btn fm-small', 'Take down'); db.type = 'button';
+      db.setAttribute('aria-label', 'Take down' + whose);
       db.addEventListener('click', function () {
         sure(tools, (p.edit ? 'This takes your post down' : 'This takes ' + p.handle + '’s post down') + ' for everybody, its reactions with it. It cannot be put back.',
           'Take it down', function (done) { act({ action: 'remove', t: t.id, p: p.id }, 'Taken down.', done); }, db);

@@ -1360,6 +1360,7 @@
     // In its own window it is out, and says so for any page opened meanwhile.
     if (inWindow() && !state.popped) { state.popped = true; save(state); }
 
+    if (!you) box.appendChild(skipBtn('Go to the message box', function () { me.toSay(); }));
     // The bar along the top is the handle you drag it by, and holds the buttons.
     var bar = this.bar = el('div', 'cb-bar');
     /* THE ICON, the smallest size (Ryan, 2026-10-19): a CB set drawn on the
@@ -2066,9 +2067,18 @@
       me.listen();
     });
     lcd.appendChild(earlier);
+    /* THE MESSAGES ARE A LIST AND NOT A LIVE REGION (Ryan's go, 2026-12-29).
+       They were a live region until then, and it announced whatever was drawn
+       in it: a channel's whole history on every page, every message with its
+       own buttons after it, and all the emoji when React opened. What is news
+       is said once, in one sentence, by hear() below. role="list" because a
+       list with no bullets is no list to Safari. */
+    lcd.appendChild(this.skipLog('channel'));
     var log = this.log = el('ol', 'cb-log');
-    log.setAttribute('role', 'log');
+    log.setAttribute('role', 'list');
+    msgKeys(log);
     lcd.appendChild(log);
+    lcd.appendChild(this.heardBox = heardBox());
     // Nothing is claimed about the channel until it has been heard.
     this.quiet = el('p', 'cb-quiet', 'Tuning in\u2026');
     lcd.appendChild(this.quiet);
@@ -2766,7 +2776,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0c42f01717';
+    sheet.href = '/cb.css?v=4fef229eb2';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -2847,9 +2857,73 @@
 
   Radio.prototype.aloud = function () { return this.state.aloud !== false; };
 
+  /* WHAT A SCREEN READER HEARS OF A NEW MESSAGE (Ryan's go, 2026-12-29): who,
+     what it answers, and its words, in one sentence, in a polite region of its
+     own beside the list. Nothing that was already on the channel when it was
+     drawn, no buttons, no reactions, and of your own only "Sent.". When a tab
+     comes back to a crowd of them it says there are several and reads the
+     newest, never how many. Each sentence goes from the page once it has been
+     said, so nobody reading the page meets the words twice. */
+  var HEAR_MOST = 3, HEARD_FOR = 12000;
+  function heardBox() {
+    var d = el('div', 'sr cb-heard');
+    d.setAttribute('aria-live', 'polite');
+    d.setAttribute('aria-relevant', 'additions');
+    return d;
+  }
+  function hear(box, words) {
+    if (!box || !words) return;
+    var p = el('p', null, words.replace(/\s+/g, ' ').trim());
+    box.appendChild(p);
+    setTimeout(function () { p.remove(); }, HEARD_FOR);
+  }
+  function hearNew(box, lis) {
+    if (!lis.length) return;
+    if (lis.length > HEAR_MOST) hear(box, 'Several new messages. The newest: ' + spokenText(lis[lis.length - 1]));
+    else lis.forEach(function (li) { hear(box, spokenText(li)); });
+  }
+
+  /* PAST THE MESSAGES, AND FROM ONE TO THE NEXT (the same day): every message
+     has a name and three buttons in the tab order, so a hundred of them stood
+     between the keyboard and the message box. A button before the list goes
+     straight to the box, and so does the first thing on the radio; both show
+     only while they have the keyboard. In the list, Up and Down go a message
+     at a time, Home and End to the first and the newest, and Tab goes into
+     the one you are on. Never from a box you write in, the emoji or an open
+     menu, which have arrows of their own. */
+  function skipBtn(words, go) {
+    var b = el('button', 'cb-btn cb-skip', words);
+    b.type = 'button';
+    b.addEventListener('click', go);
+    return b;
+  }
+  Radio.prototype.skipLog = function (which) {
+    var me = this;
+    return skipBtn('Skip past the messages', function () { (which === 'dm' ? me.dmSay : me.say).focus(); });
+  };
+  Radio.prototype.toSay = function () {
+    if (inApp()) this.appTo(this.chatView === 'search' ? 'search' : 'chat');
+    var to = [this.say, this.dmSay, this.dmHead, this.evH, this.box.querySelector('#cb-search-words')].filter(function (x) { return x && x.getClientRects().length; })[0];
+    if (to) to.focus();
+  };
+  function msgKeys(log) {
+    log.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (['ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) < 0) return;
+      if (e.target.closest('input, textarea, select, .cb-rx-pick, .cb-more-menu')) return;
+      var all = Array.prototype.filter.call(log.children, function (x) { return x.getClientRects().length; });
+      var at = all.findIndex(function (x) { return x.contains(e.target); });
+      if (at < 0) return;
+      e.preventDefault();
+      var li = all[e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : Math.max(0, Math.min(all.length - 1, at + (e.key === 'ArrowUp' ? -1 : 1)))];
+      li.tabIndex = -1;
+      li.scrollIntoView({ block: 'nearest' });
+      li.focus({ preventScroll: true });
+    });
+  }
+
   Radio.prototype.setAloud = function (on, quiet) {
     this.state.aloud = on;
-    this.log.setAttribute('aria-live', on ? 'polite' : 'off');
     this.aloudBtn.setAttribute('aria-pressed', String(on));
     this.aloudBtn.textContent = on ? 'New messages to a screen reader: on' : 'New messages to a screen reader: off';
     if (!quiet) save(this.state);
@@ -3816,7 +3890,7 @@
      the newest message only when something new has arrived AND the log was
      already at the bottom, or when you have just transmitted yourself. Anybody
      scrolled up stays where they are; the screen reader still hears what
-     arrives, because that is the live region's job and not the scroll bar's. */
+     arrives, because that is hear()'s job and not the scroll bar's. */
   Radio.prototype.show = function (messages, mine) {
     var me = this, want = {}, i, added = 0;
     /* NOT BEFORE THE RADIO KNOWS WHO YOU IGNORE AND BLOCK (2026-11-13): on a
@@ -3842,7 +3916,7 @@
     var fromEnd = log.scrollHeight - log.scrollTop;
     // The first hearing is what was already said; only what comes after is
     // news. Earlier messages are never news.
-    var news = this.heard && !this.backfill;
+    var news = this.heard && !this.backfill, arrived = [];
     this.heard = true;
     for (i = 0; i < messages.length; i++) want[messages[i].id] = true;
     // Gone from the channel: pushed off by a newer one, taken off, or past its
@@ -3883,7 +3957,7 @@
         // Already on the log: only its words, if its sender edited it, and
         // its reactions can have changed.
         var was = this.msgLi(m.id);
-        if (was) { this.drawWords(was, m); this.drawReactions(was, m); this.drawRe(was, m, messages, this.log, RE_GONE); this.drawUnfurls(was, m); this.hushLi(was); pos = was.nextElementSibling; }
+        if (was) { if (this.drawWords(was, m) && news && m.edited && !saidByBot(m) && !this.hushOf(m.handle) && fold(m.handle) !== fold(this.state.handle) && this.aloud()) hear(this.heardBox, 'Edited. ' + spokenText(was)); this.drawReactions(was, m); this.drawRe(was, m, messages, this.log, RE_GONE); this.drawUnfurls(was, m); this.hushLi(was); pos = was.nextElementSibling; }
         continue;
       }
       this.seen[m.id] = true;
@@ -3909,7 +3983,7 @@
       head.appendChild(when);
       li.appendChild(head);
       // A reply says what it answers above the name, first in the markup too,
-      // so the log's live region reads who it answers before what it says.
+      // so it is read in that order.
       this.drawRe(li, m, messages, this.log, RE_GONE);
       var said = el('div', 'cb-text' + (bot ? ' cb-feed' : ''));
       said.cbRaw = m.text || '';
@@ -3930,18 +4004,15 @@
       if (m.patch) li.appendChild(patchSticker(m.patch));
       if (m.jacket) li.appendChild(jacketSticker(m.jacket));
       /* REACTIONS: who pressed what, by handle and never how many. Not read out
-         as they change: the log is a live region, and a reaction landing is
-         not a message, so this line is its own region with politeness off. */
+         as they change, because a reaction landing is not a message. */
       var rx = el('div', 'cb-rx');
-      rx.setAttribute('aria-live', 'off');
       li.appendChild(rx);
       this.drawReactions(li, m);
       this.drawUnfurls(li, m);
       added++;
       /* Drawn on the message's own name-and-time line by cb.css, but kept
-         AFTER the words in the markup: the log is a live region, and a new
-         message is announced in markup order, so "React" or "More" first
-         would be read in front of every message. Two icons, a smiley for React
+         AFTER the words in the markup, so "React" or "More" is not read in
+         front of every message. Two icons, a smiley for React
          and three dots for More, which holds Copy and Take off (a proposal
          Ryan brought, 2026-10-17: a row of words on every message was a lot to
          look at). cb.css shows them while a message is pointed at or has the
@@ -3952,7 +4023,10 @@
       this.hushLi(li);
       this.log.insertBefore(li, pos);
       if (news && !(mine && m.handle === this.state.handle) && !this.hushOf(li.cbHandle)) this.speak(li);
+      if (news && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(li.cbHandle)) arrived.push(li);
     }
+    if (this.aloud()) hearNew(this.heardBox, arrived);
+    if (mine) hear(this.heardBox, 'Sent.');
     this.quiet.textContent = this.quietText();
     this.quiet.hidden = messages.length > 0;
     this.log.hidden = messages.length === 0;
@@ -3997,9 +4071,8 @@
      then; the frame is love-embed.js's, built as a frame apart, so the
      CB's Host this film, Follow and @times leave it alone, as they leave the
      bodymind break's forest. Anything else that plays is a door off the
-     street. The cards are their own region with politeness off, the
-     reactions' rule, so one arriving a moment after its message is not read
-     out as a message, and they are drawn again only when they change, so a
+     street. A card arriving a moment after its message is not read out, the
+     reactions' rule, and they are drawn again only when they change, so a
      film playing in one carries on while the channel moves around it. */
   Radio.prototype.drawUnfurls = function (li, m) {
     var links = m.links || [], sig = JSON.stringify(links);
@@ -4009,7 +4082,6 @@
     if (was) was.remove();
     if (!links.length) return;
     var box = el('div', 'cb-unfurls');
-    box.setAttribute('aria-live', 'off');
     links.forEach(function (l) { var c = unfurlCard(l); if (c) box.appendChild(c); });
     if (box.firstChild) li.insertBefore(box, li.querySelector(':scope > .cb-rx'));
   };
@@ -4327,14 +4399,13 @@
 
   /* AN EDIT arrives as the same message with new words and a later `edited`
      (Ryan, 2026-10-18). The words and the mark are drawn again and nothing
-     else on the message moves. The log is a live region, so the new words are
-     read out as they land, after the mark the first time: what a screen
-     reader hears is that it was edited, and what it says now. */
+     else on the message moves. Answers whether they changed, so show() can say
+     to a screen reader that it was edited, and what it says now. */
   Radio.prototype.drawWords = function (li, m) {
     var said = li.querySelector(':scope > .cb-text');
     if (!said) return;
     var text = m.text || '';
-    if (said.cbRaw === text && (li.dataset.edited || '') === String(m.edited || '')) return;
+    if (said.cbRaw === text && (li.dataset.edited || '') === String(m.edited || '')) return false;
     var had = !!said.cbRaw;
     this.markEdited(li, m);
     said.cbRaw = text;
@@ -4345,6 +4416,7 @@
     if (m.topic) this.topicCard(said, m);
     else { md(said, text); this.markAt(said, said.cbAt, said.cbRoles); }
     if (had !== !!text) this.drawActs(li, m);
+    return true;
   };
 
   /* EDITED, after the time on the message's line, with the time of the
@@ -4365,8 +4437,7 @@
 
   /* MORE, the three dots: Copy, Read aloud, Edit and Take off, folded under
      the message's line. A disclosure and not an ARIA menu: a row of ordinary buttons straight
-     under the line, ready from the start and hidden, so opening it adds
-     nothing to the log's live region, and the keyboard reaches them with Tab
+     under the line, ready from the start and hidden, and the keyboard reaches them with Tab
      like everything else on the radio. Escape folds it and puts the keyboard
      back on the dots. Where the browser has a voice, every message has Read
      aloud; where it has none, a message with nothing in it to copy and
@@ -4437,7 +4508,6 @@
     box.hidden = true;
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'More for ' + m.handle + '\u2019s message');
-    box.setAttribute('aria-live', 'off');
     items.forEach(function (x) { box.appendChild(x); });
     var b = el('button', 'cb-btn cb-ico cb-more');
     b.type = 'button';
@@ -5128,6 +5198,7 @@
     }).slice(0, CHAT_RECENT).map(function (t) { return byTag[t]; });
   }
 
+  var CHAT_TITLE = document.title;
   function chatRoom() {
     if (chatTag !== WORLD_CALL && byTag[chatTag]) return byTag[chatTag];
     return byTag[WORLD_CALL] || { tag: WORLD_CALL, name: 'World', path: '/' + WORLD_CALL + '.html' };
@@ -6807,6 +6878,11 @@
     });
     this.chatRove(focus);
     var world = tuned === WORLD_CALL;
+    /* THE TAB SAYS WHAT IS IN THE MIDDLE (2026-12-29). A title goes into the
+       browser's history, so a conversation is only Messages, a search only
+       Search and a staff channel only Staff, never who, what for or which. */
+    document.title = (this.chatView === 'search' ? 'Search' : dmView ? 'Messages' : evView ? 'Events' : world ? 'World' :
+      room.locked || chatSpec().staff.some(function (x) { return x.tag === tuned; }) ? 'Staff' : room.name) + ' \u2014 ' + CHAT_TITLE;
     this.chanH.textContent = '';
     if (!world) { var hash = el('span', 'cb-chan-hash', '#'); hash.setAttribute('aria-hidden', 'true'); this.chanH.appendChild(hash); }
     this.chanH.appendChild(document.createTextNode(world ? 'World' : room.name));
@@ -9487,6 +9563,7 @@
     picker.setAttribute('aria-label', 'GIFs, stickers and emoji');
     var list = el('div', 'cb-picker__tabs');
     list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', names(kinds.map(function (k) { return PICK_TABS[k][0]; })));
     picker.appendChild(list);
     kinds.forEach(function (k) {
       var b = el('button', 'cb-fico cb-fico--' + k);
@@ -12863,6 +12940,7 @@
     talk.appendChild(back);
     var head = this.dmHead = el('h3', 'cb-h3 cb-dm-with');
     head.tabIndex = -1;
+    head.id = 'cb-dm-with';
     talk.appendChild(head);
     this.dmState = el('div', 'cb-dm-state');
     talk.appendChild(this.dmState);
@@ -12872,11 +12950,15 @@
     talk.appendChild(goNote);
     var lcd = this.dmLcd = el('div', 'cb-lcd cb-dm-lcd');
     lcd.hidden = true;
+    lcd.appendChild(this.skipLog('dm'));
+    // A list, as the channel's is, and hear() says what is new.
     var log = this.dmLog = el('ol', 'cb-log cb-dm-log');
-    log.setAttribute('role', 'log');
-    log.setAttribute('aria-live', 'off');
+    log.setAttribute('role', 'list');
+    log.setAttribute('aria-labelledby', 'cb-dm-with');
+    msgKeys(log);
     lcd.appendChild(log);
     talk.appendChild(lcd);
+    talk.appendChild(this.dmHeard = heardBox());
     var form = this.dmForm = el('form', 'cb-tx cb-dm-tx');
     form.hidden = true;
     var lab = this.dmLab = el('label', 'cb-lab', 'Your message');
@@ -13267,7 +13349,7 @@
     this.groupBox.textContent = '';
     this.groupSig = null;
     this.dmLog.textContent = '';
-    this.dmLog.setAttribute('aria-live', 'off');
+    this.dmHeard.textContent = '';
     this.dmFirst = true;
     this.dmState.textContent = '';
     this.dmForm.hidden = true;
@@ -13451,7 +13533,7 @@
   Radio.prototype.dmDrawLog = function (msgs) {
     var me = this, log = this.dmLog;
     var atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
-    var want = {}, added = 0, prev = null;
+    var want = {}, added = 0, prev = null, fresh = [];
     msgs.forEach(function (m) { want[m.id] = m; });
     this.dmNow = msgs;
     Array.prototype.slice.call(log.children).forEach(function (li) {
@@ -13469,9 +13551,13 @@
         // Its quote before it goes into the log, so it is read in order.
         me.drawRe(li, m, msgs, log, RE_GONE_DM);
         added++;
+        if (!m.mine && !me.hushOf(m.handle)) fresh.push(li);
         if (prev) prev.after(li); else log.prepend(li);
       } else {
-        if (!li.dmEditing && (li.dmText !== m.text || li.dmEdited !== (m.edited || 0))) me.dmWords(li, m);
+        if (!li.dmEditing && (li.dmText !== m.text || li.dmEdited !== (m.edited || 0))) {
+          me.dmWords(li, m);
+          if (!m.mine && !me.hushOf(m.handle)) hear(me.dmHeard, 'Edited. ' + spokenText(li));
+        }
         if (li.dmLive !== me.dmLive) me.dmDrawActs(li, m);
         me.drawReactions(li, m, function (e) { me.dmReact(m.id, e); });
         me.drawRe(li, m, msgs, log, RE_GONE_DM);
@@ -13482,8 +13568,11 @@
     if (this.dmFirst) {
       this.dmFirst = false;
       log.scrollTop = log.scrollHeight;
-      log.setAttribute('aria-live', 'polite');
-    } else if (added && (atEnd || this.dmJustSent)) log.scrollTop = log.scrollHeight;
+    } else {
+      if (added && (atEnd || this.dmJustSent)) log.scrollTop = log.scrollHeight;
+      hearNew(this.dmHeard, fresh);
+    }
+    if (added && this.dmJustSent) hear(this.dmHeard, 'Sent.');
     this.dmJustSent = false;
   };
 
@@ -13516,7 +13605,6 @@
     if (m.jacket) li.appendChild(jacketSticker(m.jacket));
     li.dmStuck = !!(m.sticker || m.avatar || m.chimera || m.patch || m.jacket);
     var rx = el('div', 'cb-rx');
-    rx.setAttribute('aria-live', 'off');
     li.appendChild(rx);
     this.drawReactions(li, m, function (e) { me.dmReact(m.id, e); });
     this.dmDrawActs(li, m);
@@ -17736,7 +17824,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0c42f01717';
+    sheet.href = '/cb.css?v=4fef229eb2';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18240,7 +18328,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0c42f01717';
+    sheet.href = '/cb.css?v=4fef229eb2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18323,7 +18411,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=0c42f01717';
+    sheet.href = '/cb.css?v=4fef229eb2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

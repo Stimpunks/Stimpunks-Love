@@ -122,6 +122,7 @@
 .fm-post:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 4px; }
 .fm-post__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .fm-post__head .cb-tag { margin-left: 0; }
+.fm-post__by { font: inherit; }
 .fm-post__when, .fm-post__edited { font-size: 14px; }
 .fm-post__edited { color: var(--cb-amber-2); }
 .fm-post__reply { font-size: 14px; color: var(--cb-amber-2); }

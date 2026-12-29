@@ -609,8 +609,8 @@ a.cb-chat-bar[hidden] { display: none; }
   background: none; border: 0; cursor: pointer;
 }
 .cb-partfold:hover .cb-partfold__words { text-decoration: underline; text-underline-offset: 3px; }
-.cb-partfold__mark::before { content: '\25B8'; display: inline-block; width: 1em; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
-.cb-partfold[aria-expanded="true"] .cb-partfold__mark::before { content: '\25BE'; }
+.cb-partfold__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.cb-partfold[aria-expanded="true"] .cb-partfold__mark::before { content: '\25BE'; content: '\25BE' / ''; }
 .cb-sec--folded > :not(.cb-h):not(.cb-divider) { display: none !important; }
 /* A PART'S SUBSECTIONS ARE BIGGER TOO (Ryan's ask, 2026-10-24: "we like big
    headings and breaking things into sections"): People, Calls going now, Your
@@ -682,6 +682,13 @@ a.cb-to-chat, a.cb-to-you { display: inline-flex; align-items: center; text-deco
   border: 2px solid #000; border-radius: 6px;
   padding: 8px 10px;
 }
+/* The two ways past the messages (cb.js, skipBtn): there for the keyboard, drawn
+   only while they have it, over what is under them so nothing moves. */
+.cb-lcd, .cb-dm-talk { position: relative; }
+.cb-btn.cb-skip { position: absolute; z-index: 6; top: 4px; left: 4px; }
+.cb-btn.cb-skip:not(:focus) { width: 1px; height: 1px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cb-radio--folded .cb-skip, .cb-radio--small .cb-skip, .cb-radio--icon .cb-skip,
+.cb-skip:has(+ .cb-log[hidden]), .cb-dm-talk > .cb-dm-lcd:has(~ .cb-dm-tx[hidden]) > .cb-skip { display: none; }
 .cb-earlier { display: block; margin: 0 auto 6px; }
 .cb-radio--small .cb-earlier, .cb-radio--icon .cb-earlier { display: none; }
 /* EVERY SCROLLING LIST OF MESSAGES IS POSITIONED (2026-10-30), so what is
@@ -1977,8 +1984,8 @@ button.cb-help-btn {
   font: inherit; color: var(--cb-amber); background: none; border: 0; padding: 2px 0; margin: 0; min-height: 24px;
   text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left;
 }
-button.cb-help-btn::before { content: '\25B8\00a0'; display: inline-block; text-decoration: none; }
-button.cb-help-btn[aria-expanded="true"]::before { content: '\25BE\00a0'; }
+button.cb-help-btn::before { content: '\25B8\00a0'; content: '\25B8\00a0' / ''; display: inline-block; text-decoration: none; }
+button.cb-help-btn[aria-expanded="true"]::before { content: '\25BE\00a0'; content: '\25BE\00a0' / ''; }
 button.cb-help-btn[hidden] { display: none; }
 .cb-said:empty { display: none; }
 /* The channel's answer line and its Dismiss (cb.js, saidRow). */
@@ -2123,8 +2130,8 @@ button.cb-help-btn[hidden] { display: none; }
   background: none; border: 0; cursor: pointer;
 }
 .cb-pfsec__btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cb-pfsec__mark::before { content: '\25B8'; display: inline-block; width: 1em; }
-.cb-pfsec__btn[aria-expanded="true"] .cb-pfsec__mark::before { content: '\25BE'; }
+.cb-pfsec__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; }
+.cb-pfsec__btn[aria-expanded="true"] .cb-pfsec__mark::before { content: '\25BE'; content: '\25BE' / ''; }
 .cb-pfsec__body { padding: 2px 0 12px; }
 .cb-acct p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
 .cb-acct__field { display: grid; gap: 4px; }
@@ -2339,8 +2346,8 @@ button.cb-help-btn[hidden] { display: none; }
   font: 700 15px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
   color: var(--cb-steel); background: none; border: 0; border-radius: 4px; cursor: pointer; text-align: left;
 }
-.cb-chan-fold::before { content: '\25BE'; display: inline-block; width: 1em; text-align: center; }
-.cb-chan-fold[aria-expanded="false"]::before { content: '\25B8'; }
+.cb-chan-fold::before { content: '\25BE'; content: '\25BE' / ''; display: inline-block; width: 1em; text-align: center; }
+.cb-chan-fold[aria-expanded="false"]::before { content: '\25B8'; content: '\25B8' / ''; }
 .cb-chan-fold:disabled { cursor: default; }
 .cb-chan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .cb-chan-list[hidden], .cb-chan-list > li[hidden] { display: none; }

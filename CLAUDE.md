@@ -5838,6 +5838,18 @@ changed; its `--break` takes each fix out to prove it still refuses. It cannot s
 real Windows PC. The friendly edits are leaving a drawing out of it "because it is only decoration", and `forced-color-adjust: none` on a
 whole room "so it keeps its look", which takes the visitor's own colours away from the person who needs them.
 
+**A LIST OF MESSAGES IS NEVER A LIVE REGION, AND `hear()` SAYS WHAT IS NEW.** Ryan's go, 2026-12-29, after the channel's log, a
+`role="log"`, was found to announce whatever was drawn in it: a hundred old messages on every page, each new one with its buttons, and
+every emoji there is when React opened, about 30,000 characters, on a page that looked perfect. `this.log` and `this.dmLog` in `cb.js`
+are lists (`role="list"`, for Safari); `heardBox()` beside each is the polite region, and `hear()` puts one sentence in it, `spokenText`'s,
+for what is new and somebody else's, `Sent.` for your own, *Several new messages* past `HEAR_MOST`, and takes it off the page again.
+**So a new thing drawn in a message is not announced, and one that should be goes through `spokenText`.** Past the messages by keyboard:
+`skipBtn` (Go to the message box, first on the radio; Skip past the messages, before each list) and `msgKeys` (Up, Down, Home, End, never
+from a box, the emoji or an open menu). The chat page's title says the channel, and only Messages, Search or Staff for those, the forums'
+rule. `tools/check-heard.py` holds it. **The friendly edits are `role="log"` back "because it is the right role for a chat"**, a count of
+what arrived, a heading on every message, which buries the radio's own, and "Sent." left out, after which a screen reader is never told.
+A triangle or an arrow drawn by `content` takes an empty alternative after it (`content: '\25BE'; content: '\25BE' / '';`), or it is read out.
+
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation
 modes, and **Open in Chat** after it opens `chat.html#<the room you are in>` (World where the page is no room; not on
