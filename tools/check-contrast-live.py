@@ -244,7 +244,7 @@ def probe(browser, page: Path):
     # one that ships is the blind spot this tool exists to close. The probe sits
     # in ROOT, so dropping the leading slash points at the same file.
     src = re.sub(r'((?:href|src)=")/(?!/)', r"\1", src)
-    PROBE.write_text(src.replace("</body>", JS + render_cache.LOADED_JS + "</body>", 1))
+    PROBE.write_text(src.replace("</body>", render_cache.DRAWN + JS + render_cache.LOADED_JS + "</body>", 1))
     try:
         proc = subprocess.run(
             [browser, "--headless=new", "--disable-gpu", "--no-sandbox", f"--user-data-dir={PROFILE}",

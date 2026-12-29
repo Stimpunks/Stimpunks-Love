@@ -132,9 +132,10 @@ const LIB = `(() => {
     document.querySelectorAll('details').forEach(x => x.open = true);
     return n;
   };
-  const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; caret-color: transparent !important }';
+  const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; caret-color: transparent !important; content-visibility: visible !important }';
   window.__same = async ([base, room, late, head]) => {
     for (const e of document.querySelectorAll('*')) if (e.shadowRoot) e.style.setProperty('display', 'none', 'important');
+    document.querySelectorAll('.doors > li').forEach(l => l.setAttribute('data-near', ''));   // every sign in its own face
     // At MAX, where most of what moves is, held at its first moment.
     document.documentElement.dataset.intensity = 'max'; delete document.documentElement.dataset.low;
     const link = document.querySelector('link[href$="love.css"]');

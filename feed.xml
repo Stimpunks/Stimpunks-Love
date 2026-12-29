@@ -9,17 +9,24 @@
     <copyright>CC BY-SA 4.0</copyright>
     <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>The front page fetches a door’s lettering when you get near it</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-28-front-page-type</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-28-front-page-type</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Walking onto the street downloads far less. Every door is lettered in its own room’s typeface, and the front page used to fetch all of them at once, about three megabytes. Now it fetches the ones near you, and the rest as you walk. In our test on a slow phone connection the last sign on the screen had its lettering in under five seconds and not twenty-one. On a slow connection a sign may be in plain type for a moment as you reach it. Every door is still there for the keyboard, for a screen reader and for find in page. The page no longer jumps when a notice from our moderators arrives. It used to be laid out for a moment before its styles had come, and pushed everything off the screen and back. It still moves the page down by its own height, once.</description>
+    </item>
+    <item>
       <title>Rooms no longer wait for the CB’s theme colours</title>
       <link>https://stimpunks.world/changelog.html#2026-12-28-cb-colours-last</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-28-cb-colours-last</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. The CB’s theme colours now load after the room you are walking into. The radio has a great many themes, and every page used to fetch all of their colours before it could draw anything. They come last now, so what a room waits for is about a quarter smaller again. The radio, its themes and your profile look the same.</description>
+      <pubDate>Mon, 28 Dec 2026 11:59:00 GMT</pubDate>
+      <description>The CB’s theme colours now load after the room you are walking into. The radio has a great many themes, and every page used to fetch all of their colours before it could draw anything. They come last now, so what a room waits for is about a quarter smaller again. The radio, its themes and your profile look the same.</description>
     </item>
     <item>
       <title>Every room opens faster on a slow connection</title>
       <link>https://stimpunks.world/changelog.html#2026-12-28-stylesheet-parts</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-28-stylesheet-parts</guid>
-      <pubDate>Mon, 28 Dec 2026 11:59:00 GMT</pubDate>
+      <pubDate>Mon, 28 Dec 2026 11:58:00 GMT</pubDate>
       <description>Every page now downloads its own styles and not the whole street’s. The six rooms that tried it first came through fine, so the rest have joined them, Helen Edgar’s rooms with her yes. In our test on a slow phone connection, the front page appeared in about one second and not four, and the Faery Yurt in one and a half and not eight. Cel Street and Paper Street draw every room, so they still fetch all of it. Nothing looks different, and if something does, tell us. How it works.</description>
     </item>
     <item>

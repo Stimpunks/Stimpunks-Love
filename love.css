@@ -5969,6 +5969,30 @@ div.facade--square { border: 0; background: none; }
    thinner in the process. */
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
 
+/* A DOOR IS DRAWN WHEN SOMEBODY COMES NEAR IT (2026-12-28). Every sign is in its
+   own room's typeface, so drawing the whole row at once fetched every one of them,
+   three megabytes, for doors most people had not walked to yet. A door still off
+   the screen is skipped, which leaves its face unasked for; it is still there for
+   Tab, for find in page and for a screen reader. A skipped thing is clipped at its
+   box, so the padding, given straight back by the margin, is room for the focus
+   ring and the lift. It is under the 16px gap, so it covers nobody else's door. The
+   heights are the average row's, measured, and only until a door has been drawn;
+   Back lands where it was because they are close. The checkers that read every
+   door on a page switch this off (render_cache.py's DRAWN).
+   SAFARI'S ENGINE SKIPS THE DOOR AND FETCHES ITS FACE ANYWAY (measured the same
+   day), so a door not yet near is set in the street's own face as well, until
+   love.js marks it data-near, a screen ahead of whoever is walking. Only where
+   doors are skipped, so nobody sees one change that they could already read, and
+   only once the page's scripts have started (data-intensity), so without them
+   every sign is its own. */
+@media screen {
+  .doors > li { content-visibility: auto; contain-intrinsic-size: auto 290px; padding: 14px; margin: -14px; }
+  @supports (content-visibility: auto) {
+    html[data-intensity] .doors > li:not([data-near]) * { font-family: var(--sans); }
+  }
+}
+@media screen and (max-width: 550px) { .doors > li { contain-intrinsic-size: auto 232px; } }
+
 .door {
   display: flex; flex-direction: column; text-decoration: none;
   border: 3px solid #fff; border-radius: 12px 12px 5px 5px; overflow: hidden;

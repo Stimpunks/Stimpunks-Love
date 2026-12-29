@@ -77,6 +77,8 @@ def check_script():
             problems.append(f"{JS.name}: localStorage.{what}({key}). It writes love-notice and nothing else, and reads love-cb only for the colours.")
     if "if (!preview) keep(notice.id);" not in js or "put(slot, notice, true)" not in js:
         problems.append(f"{JS.name}: the desk's previews must remember nothing when they are put away.")
+    if "host.style.display = 'none';" not in js:
+        problems.append(f"{JS.name}: a notice waiting for its stylesheets must be out of the page (display: none). Only hidden, it stands there undressed and pushes the page down and back.")
     if "'Put it away'" not in js or "away.type = 'button'" not in js:
         problems.append(f"{JS.name}: the notice has lost its Put it away button.")
     for bad in ("AudioContext", "new Audio", ".play(", "speechSynthesis"):

@@ -204,12 +204,15 @@
     if (own) host.setAttribute('data-scheme', schemeNow());
     host.setAttribute('data-dial', dial());
     var waiting = 2;
-    host.style.visibility = 'hidden';
+    // Out of the page until it is dressed, not only out of sight: hidden, it still
+    // stood there at its size with no stylesheet, horns and all, and pushed the
+    // whole page down and back (2026-12-28). A stylesheet loads either way.
+    host.style.display = 'none';
     ['/cb.css?v=e8c81bffe9', '/notice.css?v=7092e5cc6e'].forEach(function (href) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
       l.href = href;
-      function ready() { if (--waiting === 0) { host.style.visibility = ''; fanfare(b); } }
+      function ready() { if (--waiting === 0) { host.style.display = ''; fanfare(b); } }
       l.addEventListener('load', ready);
       l.addEventListener('error', ready);
       root.appendChild(l);

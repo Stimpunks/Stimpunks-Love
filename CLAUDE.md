@@ -617,6 +617,14 @@ learn, **a file named after its room**, which publishes an unlisted room's name,
 where `:host` would beat the low-stimulation modes' versions on `html`, and **`--deploy` run here**, which it refuses
 because it overwrites `love.css`.
 
+**A DOOR ON THE FRONT PAGE IS DRAWN, AND ITS TYPEFACE FETCHED, WHEN SOMEBODY COMES NEAR IT.** Ryan's go, 2026-12-28, after the
+page was measured at 131 font files and 3 MB on arrival: `.doors > li` is `content-visibility: auto` in §5, and since Safari's
+engine fetches a skipped door's face anyway, a door is in `--sans` until `nearDoors()` in `love.js` marks it `data-near`, a screen
+ahead. **A checker that reads every door on a page must put `render_cache.DRAWN` in it** (check-gentle, check-contrast-live and
+check-focus do), or it passes doors nobody drew; the contrast one was broken on purpose at a far door to prove it. A new door needs
+nothing. The friendly edits are **a cut-down font file per sign**, which alters typefaces some of whose licences reserve their
+names and has to be remade when a sign's words change, and **taking `data-near` out because Chrome does not need it**.
+
 **`check-contrast.py` IS A LIST OF PAIRS SOMEBODY WROTE DOWN. `check-contrast-live.py` IS THE
 PAGE.** The second exists because the first was blind three times, and every one was found by a
 person looking rather than by a tool: a link colour nobody ever *decided*, so there was no pair

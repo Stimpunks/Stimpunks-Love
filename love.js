@@ -1663,7 +1663,23 @@
     link.classList.add('masthead__mural--hung');
   }
 
-  function go() { dial(); frontMural(); sectionLinks(); secretWord(); playhouse(); soundboard(); superposition(); sequences(); yurtEggs(); cb(); fractal(); patches(); familiar(); wayBack(); }
+  /* ── The doors nearby ─────────────────────────────────────────────────────
+     Every door on the front page is lettered in its own room's typeface, and
+     love.css §5 leaves a door undrawn until somebody is near it. This says which
+     are near, a screen ahead either way, so a sign has its own face by the time
+     it is reached and a face nobody walked to is never fetched. Once near, a
+     door stays so. It keeps and sends nothing. */
+  function nearDoors() {
+    var doors = document.querySelectorAll('.doors > li');
+    function near(li) { li.setAttribute('data-near', ''); }
+    if (!window.IntersectionObserver) { Array.prototype.forEach.call(doors, near); return; }
+    var eye = new IntersectionObserver(function (seen) {
+      seen.forEach(function (s) { if (s.isIntersecting) { near(s.target); eye.unobserve(s.target); } });
+    }, { rootMargin: '100% 0px' });
+    Array.prototype.forEach.call(doors, function (li) { eye.observe(li); });
+  }
+
+  function go() { nearDoors(); dial(); frontMural(); sectionLinks(); secretWord(); playhouse(); soundboard(); superposition(); sequences(); yurtEggs(); cb(); fractal(); patches(); familiar(); wayBack(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();
 })();
