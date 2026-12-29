@@ -7,13 +7,20 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Every room opens faster on a slow connection</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-28-stylesheet-parts</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-28-stylesheet-parts</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Every page now downloads its own styles and not the whole street’s. The six rooms that tried it first came through fine, so the rest have joined them, Helen Edgar’s rooms with her yes. In our test on a slow phone connection, the front page appeared in about one second and not four, and the Faery Yurt in one and a half and not eight. Cel Street and Paper Street draw every room, so they still fetch all of it. Nothing looks different, and if something does, tell us. How it works.</description>
+    </item>
     <item>
       <title>A few rooms open faster on a slow connection</title>
       <link>https://stimpunks.world/changelog.html#2026-12-26-stylesheet-parts</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-26-stylesheet-parts</guid>
       <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Some rooms now download their own styles and not the whole street’s. One stylesheet dresses every room here, so walking into any of them meant downloading all of them first. On trial, The Chappell, The Mopery, Club Chronic, the Arcade, the Feed and the Foundry get a shared part and a small part of their own, less than a tenth of the size. In our test on a slow phone connection, The Chappell appeared in under a second and not in more than three. Nothing looks different, and if something does, tell us. How it works.</description>
+      <description>Some rooms now download their own styles and not the whole street’s. One stylesheet dresses every room here, so walking into any of them meant downloading all of them first. On trial, The Chappell, The Mopery, Club Chronic, the Arcade, the Feed and the Foundry get a shared part and a small part of their own, less than a tenth of the size. In our test on a slow phone connection, The Chappell appeared in under a second and not in more than three. Nothing looks different, and if something does, tell us. How it works.</description>
     </item>
     <item>
       <title>The rest of the street fits a small phone too</title>

@@ -87,7 +87,7 @@
   <!-- dial:end -->
 
   <h2 id="hosting">Hosting and deploy</h2>
-  <p>Netlify serves the repository root as it is, and a push to <code>main</code> is a deploy: live in a minute or two, with no staging step and no review. There is no bundler. One thing is done to the files on their way out, for a few rooms on trial: <code>tools/split-css.mjs</code> cuts <code>love.css</code> into a base and a part for each of those rooms, so somebody walking in downloads that room&rsquo;s styles and not the whole street&rsquo;s. Every other page goes out exactly as it is in the repository. If the tool is unsure of anything it changes nothing.</p>
+  <p>Netlify serves the repository root as it is, and a push to <code>main</code> is a deploy: live in a minute or two, with no staging step and no review. There is no bundler. One thing is done to the files on their way out: <code>tools/split-css.mjs</code> cuts <code>love.css</code> into a base and a part for each page, so somebody walking into a room downloads that room&rsquo;s styles and not the whole street&rsquo;s. The two 3D streets draw every room, so they and the two pop-out windows get the whole of it, without its comments. Everything else goes out exactly as it is in the repository. If the tool is unsure of anything it changes nothing.</p>
   <ul>
     <li><strong>Domain.</strong> <code>stimpunks.world</code> since 2026-09-23. <code>stimpunks.love</code> (2026-09-19 to 2026-09-23) and <code>stimpunks-love.netlify.app</code> stay registered and send you here, path for path, with a 301.</li>
     <li><strong>Functions.</strong> Netlify bundles <code>netlify/functions/*.mjs</code> on deploy and installs the one dependency in <code>package.json</code>, <code>@netlify/blobs</code>. Nothing else is installed.</li>

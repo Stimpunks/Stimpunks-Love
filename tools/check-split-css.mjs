@@ -21,17 +21,25 @@
 // It only reads. It serves this folder to itself, keeps its own Chrome profile,
 // and runs several pages at a time.
 //   node tools/check-split-css.mjs [--all] [--break HOW] [page.html ...]
-// With no pages named it takes the ones that go out in parts today; --all takes
-// every page that could, which is about two minutes.
+// With no pages named it takes the ones that go out in parts today that have
+// changed since they last passed on this Mac; --all takes every page that could,
+// passed before or not, which is about two minutes. What decides a page is hashed
+// and kept in .cache/render/split-css.json (gitignored, as render_cache.py's are):
+// the page, its two parts, the whole of love.css, every script and stylesheet
+// beside it, both tools and Chrome. So a change to love.css or to any script looks
+// at every page again, and check-all.sh --full (RENDER_FRESH) always does.
+// It also asks Chrome whether love.css without its comments, which is what the 3D
+// streets get, holds exactly the rules it does with them.
 // --break breaks the parts on purpose, and the pages it touches should then be
 // refused: a section's number takes that section out, `frames` takes out the
 // animations borrowed from other sections, `order` puts the last sections first.
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { live, plan, ROOT } from './split-css.mjs';
+import { FIRST, live, plan, ROOT } from './split-css.mjs';
 
 const args = process.argv.slice(2).filter(a => a !== '--all'), at = args.indexOf('--break');
 const how = at < 0 ? '' : args.splice(at, 2)[1];
@@ -44,13 +52,25 @@ if (how) for (const v of Object.values(p.pages)) {
   if (how === 'order') t = p.tail + t.replace(p.tail, '');
   p.files.set(v.room, t);
 }
-const pages = args.length ? args.filter(f => f in p.pages) : process.argv.includes('--all') ? Object.keys(p.pages) : live(p);
-if (!pages.length) { console.log('REFUSING: no page to check.'); process.exit(1); }
+const every = process.argv.includes('--all');
+const asked = args.length ? args.filter(f => f in p.pages) : every ? Object.keys(p.pages) : live(p);
+if (!asked.length) { console.log('REFUSING: no page to check.'); process.exit(1); }
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const file = f => fs.readFileSync(path.join(ROOT, f));
+const digest = xs => { const h = crypto.createHash('sha256'); for (const x of xs) { h.update(String(x.length)); h.update('\0'); h.update(x); } return h.digest('hex'); };
+const shared = digest([...fs.readdirSync(ROOT).filter(f => /\.(js|css)$/.test(f)).sort().flatMap(f => [f, file(f)]), file('tools/split-css.mjs'), file('tools/check-split-css.mjs'),
+  fs.readFileSync(path.resolve(path.dirname(CHROME), '../Info.plist'))]);
+const key = f => digest([shared, file(f), p.files.get(p.pages[f].base), p.files.get(p.pages[f].room)]);
+const BOOK = path.join(ROOT, '.cache', 'render', 'split-css.json');
+let book = {}; try { book = JSON.parse(fs.readFileSync(BOOK, 'utf8')); } catch (e) { /* the first time */ }
+const fresh = every || how || args.length || process.env.RENDER_FRESH;
+const pages = fresh ? asked : asked.filter(f => book[f] !== key(f));
+if (!pages.length) { console.log(`check-split-css: nothing that decides any of ${asked.length} pages has changed since each was the same on its parts of love.css.`); process.exit(0); }
 
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2' };
 const server = http.createServer((q, a) => {
   const f = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1) || 'index.html';
-  const part = p.files.get(f), at = path.join(ROOT, f);
+  const part = f === '__whole' ? p.whole : p.files.get(f), at = path.join(ROOT, f);
   if (part === undefined && (!at.startsWith(ROOT + path.sep) || !fs.existsSync(at) || !fs.statSync(at).isFile())) { a.writeHead(404); return a.end(); }
   a.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'max-age=600' });
   a.end(part ?? fs.readFileSync(at));
@@ -60,7 +80,7 @@ const HOME = `http://127.0.0.1:${server.address().port}/`;
 
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'split-css-'));
 const port = 13600 + Math.floor(Math.random() * 400);
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--window-size=1280,900',
   `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
 let ver;
@@ -150,7 +170,7 @@ server.on('request', (q, a) => {
 });
 
 const bad = [], notes = []; let elements = 0, pressed = 0, done = 0; const t0 = Date.now();
-const queue = [...pages];
+const queue = [...pages], passed = {};
 async function worker() {
   let t = await tab();
   const run = async (expression, ms = 45000) => {
@@ -187,11 +207,21 @@ async function worker() {
         if (more.length) say.push(`left out a rule that applies once something is pressed: ${more.slice(0, 3).join('; ')}`);
       } catch (e) { notes.push(`${f}: pressing it went nowhere to look at (${e.message})`); }
     } catch (e) { say.push(`could not be checked: ${e.message}`); t = await tab(); }
+    if (!say.length) passed[f] = key(f);
     if (say.length) bad.push(`  ${f}: ${say.join('\n    ')}`);
     done++;
   }
 }
 await Promise.all(Array.from({ length: Math.min(AT_ONCE, pages.length) }, worker));
+if (!FIRST) {                          // love.css as the 3D streets get it, against love.css as it is written
+  const t = await tab(), up = new Promise(r => t.on['Page.loadEventFired'] = r);
+  await t.send('Page.navigate', { url: HOME + '404.html' }); await up;
+  const r = await t.send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
+    const [a, b] = await Promise.all(['/love.css', '/__whole'].map(async u => { const s = new CSSStyleSheet(); s.replaceSync(await (await fetch(u)).text()); return [...s.cssRules].map(r => r.cssText); }));
+    const i = a.findIndex((x, n) => x !== b[n]); return a.length > 1000 && a.length === b.length && i < 0 ? '' : 'rule ' + i + ' of ' + a.length + ' and ' + b.length; })()` });
+  const why = r.result?.exceptionDetails ? 'Chrome could not read it' : r.result?.result?.value ?? 'no answer';
+  if (why) bad.push(`  love.css without its comments is not love.css: ${why}`);
+}
 chrome.kill(); server.close(); server.closeAllConnections?.();
 await new Promise(r => setTimeout(r, 400));
 try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5 }); } catch (e) { /* Chrome is still letting go of it */ }
@@ -199,4 +229,5 @@ if (notes.length) console.log(`Notes:\n  ${notes.join('\n  ')}`);
 if (bad.length) { console.log(`REFUSING: ${bad.length} of ${done} pages are not the same on their parts of love.css:\n${bad.sort().join('\n')}`); }
 else console.log(`check-split-css: ${done} pages, ${elements} elements, every computed property the same on a wide screen, a phone and paper; no rule left out could apply, before or after ${pressed} presses.`);
 console.log(`(${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+if (!how) { fs.mkdirSync(path.dirname(BOOK), { recursive: true }); fs.writeFileSync(BOOK, JSON.stringify({ ...Object.fromEntries(Object.entries(book).filter(([f]) => f in p.pages && !pages.includes(f))), ...passed })); }
 process.exit(bad.length ? 1 : 0);
