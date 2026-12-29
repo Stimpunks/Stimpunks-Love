@@ -421,3 +421,9 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-snip { display: grid; gap: 8px; padding-top: 10px; border-top: 2px solid var(--cb-bar); }
 .tk-snip > * { margin: 0; }
 .tk-snip__words { margin: 0; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 14px; border: 1px solid var(--cb-steel-2); border-radius: 4px; }
+
+/* High contrast mode: a status, a tag's dot and a tag's bar are each their colour, on a
+   pair check-contrast.py measures, and say their names in words beside it. */
+@media (forced-colors: active) {
+  .tk-status, .tk-dot, .tk-tl__stripes > span, .tk .tk-tl__bar.tk-filled { forced-color-adjust: none; }
+}

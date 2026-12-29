@@ -5824,6 +5824,16 @@ in every mode until the evening it was fixed). Decoration that covers something 
 Faery Yurt's shutters). `check-gentle.py` renders every page in a mode and refuses words under anything the mode filled
 in; the fix is marking the layer `aria-hidden`, never an exception for the room.
 
+**HIGH CONTRAST MODE IS THE VISITOR'S COLOURS, AND ONLY WHAT A GROUND ALONE WAS SAYING IS SAID AGAIN.** Ryan's go, 2026-12-29.
+Windows' contrast themes (`forced-colors: active`) replace every word, ground and edge and leave drawings alone, so §4 of love.css and the
+foot of cb.css each hold one block: whatever is chosen (`aria-pressed`, `aria-selected`, `aria-checked`, `aria-current`) is the visitor's
+Highlight, a button gets an edge, a hidden spoiler is a bar, and a job marker is outlined with `--fc-edge`. **So a button that stays
+pressed needs nothing if it says so with one of those attributes**, and a new shadow root with buttons of its own needs the rule in its
+own sheet (fractal.css, bodymind-break.css). In a room's own section, inside the same media query: a colour sample takes
+`forced-color-adjust: none`, a drawing that would fade takes that and its room's ground, or `filter: var(--fc-edge)`. No checker renders
+the mode; look at a new room in it (Chrome's DevTools, Rendering, forced-colors). The friendly edit is `forced-color-adjust: none` on a
+whole room "so it keeps its look", which takes the visitor's own colours away from the person who needs them.
+
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation
 modes, and **Open in Chat** after it opens `chat.html#<the room you are in>` (World where the page is no room; not on

@@ -5860,6 +5860,36 @@ div.facade--square { border: 0; background: none; }
 .pebbles__rules { margin: 18px 0 0; padding-left: 1.2em; }
 .pebbles__rules li + li { margin-top: 6px; }
 
+/* HIGH CONTRAST MODE (forced colours: Windows' contrast themes, 2026-12-29).
+   The browser swaps every word, ground and edge for the visitor's own colours,
+   which is what they asked for and is left alone everywhere. It also takes away
+   anything a room said with a ground and nothing else, and these rules say those
+   things again in the visitor's colours: which button is chosen is their
+   highlight, a button with no edge gets one, a spoiler is still a bar, and a job
+   marker gets an outline round its drawing. NOTHING HERE APPLIES TO ANYBODY
+   ELSE. forced-color-adjust: none is only ever for a thing whose colour is what
+   it says (a sample of an ink, a drawing on its room's own ground), never to
+   keep a room's look: the friendly edit is a room opting out of the mode because
+   its own colours are nicer. cb.css holds the same for the CB's shadow roots,
+   and a room with a sample or a pale drawing says so in its section. */
+@media (forced-colors: active) {
+  /* The outline: the drawing keeps its colours, inside an edge in the visitor's ink. */
+  html {
+    --fc-edge: drop-shadow(1px 0 0 CanvasText) drop-shadow(-1px 0 0 CanvasText) drop-shadow(0 1px 0 CanvasText) drop-shadow(0 -1px 0 CanvasText);
+  }
+  :is(button, a, summary, [role="button"], [role="tab"], [role="option"], [role="radio"], [role="switch"]):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) {
+    forced-color-adjust: none;
+    color: HighlightText !important; background: Highlight !important; border-color: Highlight !important;
+    outline-color: CanvasText !important;
+  }
+  :is(button, a, summary, [role="button"], [role="tab"], [role="option"], [role="radio"], [role="switch"]):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) :not(svg, svg *) { color: inherit !important; }
+  :where(button, summary.quest__mark, [role="button"], [role="tab"], [role="switch"], input[type="submit"], input[type="button"]):not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  [data-spoiler="hidden"] { forced-color-adjust: none; background: CanvasText; }
+  .quest__mark { opacity: 1; }
+  .quest__draw { filter: var(--fc-edge); }
+}
+
+
 /* §5 ── THE STREET (index) ───────────────────────────────────────────────────
    Night asphalt, shopfronts, bunting. The only page that has to hold every one
    of those worlds side by side without letting any of them win. */
@@ -7879,6 +7909,12 @@ html[data-intensity="max"] .burst--confetti span { animation: pb-confetti 1.5s e
 }
 .play-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--blue); }
 
+/* High contrast mode: the mood keys' waves keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .stimpad--night .stimpad__wave { forced-color-adjust: none; background: #101014; }
+}
+
+
 /* §11 ── The plain rooms: Your Room, Liner Notes, Changelog and the others ───
    The pages that have a job rather than a vibe: Your Room, the liner notes,
    how the site is made, privacy and the changelog. They take the street's night
@@ -9593,6 +9629,12 @@ html[data-intensity="max"] body[data-moon="full"] .crown-light { fill: var(--tal
 .yurt-map__mid, .yurt-map__placename { font-size: 15px; font-style: italic; fill: var(--tallow-2) !important; }
 .yurt-map__ways { margin: 6px 0 10px; padding-left: 1.4em; line-height: 1.6; color: var(--tallow); }
 
+/* High contrast mode: the invitation's arch keeps the ground it was drawn on. */
+@media (forced-colors: active) {
+  .yurt-invite__arch { forced-color-adjust: none; background: var(--hearth); }
+}
+
+
 /* §15 ── ROOM: The Arcade ────────────────────────────────────────────────────
    The only room on this street with a game in it. Coin-op at
    midnight: a grape carpet, a cabinet built out of hard blocks, and a screen
@@ -10270,6 +10312,12 @@ html[data-intensity="max"] .lamp-flame { animation: latibulum-breathe 9s ease-in
 }
 .lat-walk-wall iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--loam); }
 
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .burrow-shelf svg, .aerial { filter: var(--fc-edge); }
+}
+
+
 /* §17 ── ROOM: The Jungle Room ───────────────────────────────────────────────
    A VIEWING ROOM UNDER A CLOSED ROOF, and the thing it is NOT is the
    campgrounds. That is the pairing to watch here the way the yurt and the
@@ -10577,6 +10625,12 @@ html[data-intensity="max"] .cam__dot { animation: jungle-blink 3.4s ease-in-out 
 .jr-walk-den { --ps-way: var(--palm); top: 104px; height: 230px; justify-content: center; padding: 10px 66px; font-family: 'Cabin', system-ui, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; }
 .jr-walk-den.ps-way .ps-way__name { text-decoration-thickness: 1px; }
 .jr-walk-door .ps-walkin { top: calc(100% + 16px); }
+
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .gallery__head svg { filter: var(--fc-edge); }
+}
+
 
 /* §18 ── SUBROOM: The Den (off the Jungle Room) ──────────────────────────────
    GRACELAND'S JUNGLE ROOM, WHICH IS WHY THERE IS A DOOR AT THE BACK OF OURS.
@@ -11291,6 +11345,12 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
 .hermit-walk-way .ps-way__no { color: var(--furrow); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
 .hermit-walk-ice .ps-way { top: 24px; }
 .hermit-walk-ice .ps-walkin { top: 210px; }
+
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .candles svg { filter: var(--fc-edge); }
+}
+
 
 /* §20 ── ROOM: Club Chronic ──────────────────────────────────────────────────
    A BLACK WALL WITH PAPER STUCK TO IT. Every other room on this street is a
@@ -13274,6 +13334,12 @@ html[data-intensity="max"] .guild-spark { animation: gu-rise 2.1s ease-out forwa
 .gu-walk-sheet { --ps-takes: auto; overflow: hidden; background: var(--gu-paper); outline: 8px solid var(--gu-ink); }
 .gu-walk-sheet iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--gu-paper); }
 
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .badge__draw { filter: var(--fc-edge); }
+}
+
+
 /* §27 ── ROOM: The Feed ──────────────────────────────────────────────────────
    AN ARRIVALS BOARD IN A DARK CONCOURSE, AND THE ONLY MACHINE ON THIS STREET.
 
@@ -13945,6 +14011,13 @@ html[data-intensity="max"]     .gd-dapple { animation: gd-breeze 17s ease-in-out
 .gd-walk-label .ps-way__no { color: var(--gd-leaf); font-family: 'Mulish', var(--sans); font-size: 15px; letter-spacing: .02em; }
 .gd-walk-silk .ps-walkin { top: 248px; }
 
+/* High contrast mode: the drawings keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .gd-bed__art svg { forced-color-adjust: none; background: var(--gd-day); }
+  .gd-spider__art svg { forced-color-adjust: none; background: var(--gd-board); }
+}
+
+
 /* §29 ── ROOM: The Zibaldone ──────────────────────────────────────────────────
    A commonplace book left open on a desk. Asked for by somebody in our
    community as a quote bank; built as the thing that has been doing that job
@@ -14293,6 +14366,10 @@ html[data-intensity="max"] .zb-flyleaf, html[data-intensity="max"] .zb-sheet {
 .zb-walk-leaf::before { left: 0; }
 .zb-walk-leaf::after { right: 0; }
 
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .zb-leaf__pressed svg { filter: var(--fc-edge); }
+}
 
 
 /* §30 ── ROOM: The Rabbit Hole ────────────────────────────────────────────────
@@ -15169,6 +15246,13 @@ html[data-intensity="max"] .room-foundry .glow { animation: fo-motes 21s linear 
 }
 .fo-walk-page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--fo-floor); }
 
+/* High contrast mode: the pair somebody picks is an ink on a paper, so its sample and the proof keep both. */
+@media (forced-colors: active) {
+  .fo-ink__chip { forced-color-adjust: none; border-color: CanvasText; }
+  .fo-proof { forced-color-adjust: none; }
+}
+
+
 /* §33 ── ROOM: Danny the Street (the page about the name) ────────────────────
    THE ROAD SURFACE, SEEN FROM DIRECTLY ABOVE, UNDER ONE SODIUM LAMP AT FOUR IN
    THE MORNING. This page says where the street's name came from, so it is the
@@ -15958,6 +16042,12 @@ html[data-intensity="max"] .room-foundry .glow { animation: fo-motes 21s linear 
 }
 .cov-walk-leaf iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--cov-wash); }
 
+/* High contrast mode: the drawings keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .meet__art svg { forced-color-adjust: none; background: var(--cov-sun); }
+}
+
+
 /* §38 ── ROOM: Looming Rocks Amphitheatre (turning 03 in The Outskirts) ──────
    AN OPEN-AIR VENUE AT THE FOOT OF ENORMOUS ROCK FACES, AFTER DARK. Turning 03
    off The Outskirts, and it earns that road rather than the campsite: a venue
@@ -16116,6 +16206,12 @@ html[data-intensity="max"] .room-foundry .glow { animation: fo-motes 21s linear 
   border-radius: 4px; box-shadow: 0 0 0 4px var(--lr-lichen), 0 0 0 10px var(--lr-face);
 }
 .looming-walk-set iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--lr-rock); }
+
+/* High contrast mode: the drawings keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .glowwall__art svg { forced-color-adjust: none; background: var(--lr-rock); }
+}
+
 
 /* §39 ── THE ADDRESS THAT IS NOT ON THE STREET (404.html) ────────────────────
    WHAT NETLIFY SERVES AT ANY ADDRESS NOBODY BUILT, WITH A 404 STATUS. It is
@@ -16456,6 +16552,12 @@ html[data-intensity="max"] .dts-dust circle:nth-child(5) { animation-duration: 1
   border-radius: 4px; box-shadow: 0 0 0 8px var(--dts-deep), 0 0 0 11px var(--dts-edge);
 }
 .dts-walk-wall iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--dts-room); }
+
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .dts-peg__art { filter: var(--fc-edge); }
+}
+
 
 /* §41 ── ROOM: Laughingstock (a shopfront on the street) ─────────────────────
    A COMEDY CELLAR SEEN FROM THE BACK OF THE HOUSE. Disabled comics on their own
@@ -18234,6 +18336,12 @@ html[data-intensity="max"] .cc-lamp--door-strip:not(.cc-case--dark):hover::befor
   .mm-pitches { gap: 16px 18px; }
 }
 
+/* High contrast mode: the treeline keeps the mat it stands on. */
+@media (forced-colors: active) {
+  .mm-trees { forced-color-adjust: none; background: var(--mm-mat); }
+}
+
+
 /* §50 ── ROOM: Vital Plant Living (a shopfront on the street) ─────────────────
    A PLANT-BASED KITCHEN DRAWN CUT STRAIGHT THROUGH THE MIDDLE, WHERE EVERYTHING
    IN THE BOWL TOUCHES. Build your own bowl or wrap out of Ryan's own pantry, or
@@ -19300,6 +19408,12 @@ textarea.dd-fallback {
   box-shadow: 0 0 0 4px var(--np-both), 0 0 0 40px var(--np-drum-2);
 }
 .np-walk-bill iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--np-stock); }
+
+/* High contrast mode: the two inks keep the stock they are printed on. */
+@media (forced-colors: active) {
+  .np-inks { forced-color-adjust: none; background: var(--np-stock); }
+}
+
 
 /* §54 ── ROOM: Plural Mural (a shopfront on the street) ────────────────────────
    An end wall on the street, and never the same mural twice. Ryan's brief,
@@ -21057,6 +21171,12 @@ html[data-intensity="max"] .bz-fan.is-on svg .bz-ribbon--lift {
 }
 .bz-walk-card iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bz-wall); }
 
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .bz-fan__art svg { filter: var(--fc-edge); }
+}
+
+
 /* §65 ── ROOM: Mycelium Munchies (level B2 of Arlesglad Caverns) ───────────
    A MUSHROOM FARM WITH A RESTAURANT AT THE END OF THE GROWING ROOMS. Ryan's
    brief, 2026-09-26, built out of data/mycelium.json by make-mycelium.py. The
@@ -21361,6 +21481,12 @@ html[data-intensity="max"] .bz-fan.is-on svg .bz-ribbon--lift {
 .bs-walk { --ps-frame: var(--bs-rack); --ps-back: var(--bs-rock); --ps-backcloth: none; }
 .bs-walk-screen { --ps-takes: auto; overflow: hidden; background: var(--bs-rock); border-radius: 18px; box-shadow: 0 0 0 8px var(--bs-rack); }
 .bs-walk-screen iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bs-rock); }
+
+/* High contrast mode: an outline round each glass (§4), its drink still its colour. */
+@media (forced-colors: active) {
+  .bs-vessel { filter: var(--fc-edge); }
+}
+
 
 /* §67 ── ROOM: Glow Go Gee Gaws (level B3 of Arlesglad Caverns) ────────────
    GLOW-IN-THE-DARK TOYS AND TRINKETS, IN EVERY COLOUR GLOW COMES IN. Ryan's
@@ -26713,6 +26839,13 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 }
 
 /* import:words-bud-beats:section:begin */
+
+/* High contrast mode: the drawing keeps the ground it was drawn on. */
+@media (forced-colors: active) {
+  .snug-glow svg { forced-color-adjust: none; background: var(--snug-dark); }
+}
+
+
 /* §103 ── ROOM: Words, Bud, Beats (a shopfront on the street) ─────────────────
    KRISTINA BROOKE'S ROOM (she/her), AND NOT OURS TO REDESIGN. Built with
    Claude, an AI model made by Anthropic and brought onto the street by tools/import-room.py from the
@@ -28502,6 +28635,12 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 }
 .bmb-walk-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bmb-curtain); }
 
+/* High contrast mode: a sample is its colour, ringed in the visitor's own ink. */
+@media (forced-colors: active) {
+  .bmb-swatch { forced-color-adjust: none; border-color: CanvasText; }
+}
+
+
 /* §114 ── SUBROOM: The Reading Room (behind the Faery Yurt) ──────────────────
    HELEN'S, LIKE THE YURT IT IS BEHIND, and asked for on 2026-10-15 when the
    yurt's bookcases outgrew the page: every book she keeps, on shelves of
@@ -28803,6 +28942,12 @@ html[data-intensity="max"] .rdr-phono__disc { animation: rdr-spin 6s linear infi
 .rdr-walk-lps { max-height: 760px; overflow-y: auto; }
 .rdr-walk-lps > div { background: transparent; }
 
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .rdr-sconces svg { filter: var(--fc-edge); }
+}
+
+
 /* §115 ── SUBROOM: The Music Room (behind the Faery Yurt) ──────────────────
    HELEN'S, LIKE THE YURT AND THE READING ROOM, and asked for on 2026-10-16
    "for those who just want to listen and not scroll": the phonograph, the whole
@@ -29093,6 +29238,12 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
 .room-music .mus-book__song:hover { border-color: var(--rdr-flame-2); }
 .room-music .mus-book__song:focus-visible { outline: 3px solid var(--rdr-flame-2); outline-offset: 2px; }
 .mus-book__from { margin: 22px 0 0; font-size: 15px; font-style: italic; color: var(--rdr-ink-2); text-align: center; }
+
+/* High contrast mode: an outline round each small drawing (§4). */
+@media (forced-colors: active) {
+  .mus-sconces svg { filter: var(--fc-edge); }
+}
+
 
 /* §116 ── SUBROOM: Fantasy Fancy Dress (through the curtain behind the Dopamine Dress-Up Den)
    THE BACK OF A FANCY DRESS SHOP, LIT ONLY FROM BEHIND, THROUGH SHEER STUFF.
@@ -31262,6 +31413,12 @@ html[data-intensity="max"] .myth-glint { animation: myth-glint 3.4s ease-in-out 
 .myth-walk-lift { max-height: 540px; overflow-y: auto; border-radius: 6px; box-shadow: -4px 0 0 2px var(--myth-amber), 4px 0 0 2px var(--myth-amethyst-2), 0 0 0 12px var(--rdr-timber); }
 .myth-walk-lift > div { padding: 18px 22px; background: var(--rdr-wall); border-radius: 6px; }
 
+/* High contrast mode: the picture that is chosen in the visitor's own highlight. */
+@media (forced-colors: active) {
+  .myth-sun__pick input:checked + label { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; outline-color: CanvasText; }
+}
+
+
 /* §129 ── SUBROOM: Glow Wild Hollow (behind the Faery Yurt, down through the glowing mushroom)
    HELEN'S, LIKE THE YURT AND ITS OTHER ROOMS, and asked for at the keyboard on
    2026-10-27, after Kew's "How nature glows wild": something about how nature
@@ -32516,6 +32673,11 @@ body.cel-street { background: var(--cel-page); color: var(--cel-print); font-fam
 .wds-walk-way { --ps-way: var(--wds-dawn); top: 18px; height: 150px; justify-content: center; padding: 10px 26px; font-family: 'Grenze', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.05; }
 .wds-walk-door { --ps-takes: auto; }
 .wds-walk-way .ps-way__no { color: var(--wds-ink-2); font-family: 'Proza Libre', Georgia, serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+
+/* High contrast mode: the drawings keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .wds-figure__svg { forced-color-adjust: none; background: var(--wds-slab); }
+}
 
 
 /* §136 ── ROOM: Champuru (a shopfront on the street) ─────────────────────────
@@ -33946,6 +34108,12 @@ body.sunshine {
 }
 .ss-walk-board iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--ss-ground); }
 
+/* High contrast mode: the menu's drawings keep the board they were drawn on. */
+@media (forced-colors: active) {
+  .ss-icon { forced-color-adjust: none; background: var(--ss-board); }
+}
+
+
 /* §147 ── PITCH 6: The Aerial Arbour (in the campgrounds) ────────────────────
    Rowena's circus tent, from Rowena's brief as Helen Edgar passed it on, 2026-11-05:
    a round circus tent near a tree, ropes and rope ladders, aerial poles, hoops
@@ -35101,6 +35269,12 @@ html[data-intensity="max"] .rvd-vale__mist { animation: rvd-mist 16s ease-in-out
   .rvd-track button.facade { display: block; margin: 4px 0 0; }
 }
 
+/* High contrast mode: the vines between the parts keep the dusk they were drawn on. */
+@media (forced-colors: active) {
+  .rvd-rule { forced-color-adjust: none; background: var(--rvd-dusk); }
+}
+
+
 /* §154 ── SUBROOM: The Secret Garden (behind the Faery Yurt, through the door in the ivy)
    Helen Edgar's ask, 2026-12-11, off a list of what her yurt could still have, with "real images, art,
    quotes": Frances Hodgson Burnett's book of 1911, out of copyright everywhere. Written by
@@ -35473,6 +35647,12 @@ body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); f
 .kld-card { margin: 34px 0; padding: 24px 28px; background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 8px; }
 .kld-card > p { max-width: 64ch; }
 
+/* High contrast mode: a sample is its colour, ringed in the ink beside it. */
+@media (forced-colors: active) {
+  .kld__swatch { forced-color-adjust: none; border-color: currentColor; }
+}
+
+
 /* §160 ── SUBROOM: Space Time (off the Faery Yurt)
    ──────────────────────────────────────────────────────────────────────────
    Helen Edgar's, asked for on 2026-12-15: 8D and bilateral music, films of deep space, real telescope
@@ -35729,6 +35909,12 @@ html[data-intensity="max"] .cla-art__drift--1 { animation-duration: 58s; animati
 .cla-walk-cabin .ps-way { top: 310px; height: 130px; padding: 0 86px; }
 .cla-walk-cabin .ps-walkin { top: 452px; }
 @media (max-width: 620px) { .cla-card { padding: 20px 18px 18px; border-radius: 22px; } .cla-layer { padding-left: 58px; } .cla-screens, .cla-plates, .cla-summit { grid-template-columns: 1fr; } .cla-summit__art { max-width: 220px; } }
+
+/* High contrast mode: the drawings keep the ground they were drawn on. */
+@media (forced-colors: active) {
+  .cla-emb svg { forced-color-adjust: none; background: var(--cla-sky); }
+}
+
 
 /* §162 ── SUBROOM: The Left Hand of Darkness (between the Solarpunk Hermitage and the Faery Yurt)
    ──────────────────────────────────────────────────────────────────────────

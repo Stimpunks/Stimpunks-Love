@@ -3102,3 +3102,19 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .pf-hush .cb-forget-sure { margin: 6px 0 0; }
 .pf-hush__about, .pf-hush__said { margin: 4px 0 0; }
 
+/* HIGH CONTRAST MODE (forced colours), love.css §4's rules again inside the
+   CB's shadow roots, where that sheet does not reach: the row the arrow keys are
+   on and everything chosen in the visitor's own highlight, a spoiler still a
+   bar, and a theme's sample in its theme's colours. */
+@media (forced-colors: active) {
+  :is(button, a, summary, [role="button"], [role="tab"], [role="option"], [role="radio"], [role="switch"]):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) {
+    forced-color-adjust: none;
+    color: HighlightText !important; background: Highlight !important; border-color: Highlight !important;
+    outline-color: CanvasText !important;
+  }
+  :is(button, a, summary, [role="button"], [role="tab"], [role="option"], [role="radio"], [role="switch"]):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) :not(svg, svg *) { color: inherit !important; }
+  [data-spoiler="hidden"] { forced-color-adjust: none; background: CanvasText; }
+  .cb-opt[aria-selected="true"] .cb-tag { color: inherit !important; background: none; outline: 1px solid; }
+  .cb-swatch { forced-color-adjust: none; }
+  .cb-swatch__lcd.cb-swatch__lcd.cb-swatch__lcd.cb-swatch__lcd { color: var(--sw-amber) !important; }
+}

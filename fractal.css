@@ -80,3 +80,8 @@
 }
 .fx:fullscreen .fx-bar { border-radius: 0; }
 .fx:fullscreen .fx-screen { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; }
+
+/* High contrast mode: the chosen button in the visitor's own highlight. */
+@media (forced-colors: active) {
+  .fx-btn[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; outline-color: CanvasText; }
+}

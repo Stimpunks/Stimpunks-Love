@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=e8c81bffe9', '/forum.css?v=5de823f8bd'].forEach(function (href) {
+  ['/cb.css?v=98743ec7fe', '/forum.css?v=5de823f8bd'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;

@@ -380,3 +380,8 @@ th[aria-sort] .of-sort { color: var(--cb-steel); text-decoration: underline; tex
 .of-social-meta { margin: 6px 0 16px; display: grid; gap: 6px; }
 .of-social-meta h3 { margin: 0; font-size: 18px; color: var(--cb-steel); }
 .of-social-told { margin: 0; padding: 6px 10px; border: 2px solid var(--cb-amber); border-radius: 6px; }
+
+/* High contrast mode: a chart's key is its colour. */
+@media (forced-colors: active) {
+  .of-swatch, .of-key { forced-color-adjust: none; }
+}
