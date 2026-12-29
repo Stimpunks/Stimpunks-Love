@@ -9,19 +9,19 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-28T12:25Z",
+ "set": "2026-12-29T12:26Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-28T12:25:26Z"
+     "2026-12-29T12:26:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-28T12:25:26Z"
+     "2026-12-29T12:26:00Z"
     ]
    ]
   }
@@ -95,26 +95,6 @@
    "published": "2026-12-28T03:30:28Z",
    "state": "screen",
    "runs": 430,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "4473PrsN7Xw",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "Imagine if this dude made his own content",
-   "published": "2026-11-28T18:31:14Z",
-   "state": "screen",
-   "runs": 114,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "LoB5xpUdrrk",
-   "source": "farming-while-beige",
-   "form": "short",
-   "title": "ICYMI, the Bog Witch’s website is live and has weird sh*t on it",
-   "published": "2026-11-29T03:21:29Z",
-   "state": "screen",
-   "runs": 174,
    "channel": "Farming While Beige"
   },
   {
@@ -475,6 +455,36 @@
    "published": "2026-12-26T18:42:37Z",
    "state": "screen",
    "runs": 140,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "VUWiULUpQks",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "The way bro just casually dragged Black women into a debate that had nothing to do with us 😂",
+   "published": "2026-12-28T14:53:35Z",
+   "state": "screen",
+   "runs": 180,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "5HeNdg2_0-s",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "I just turned down a $10,504 brand deal",
+   "published": "2026-12-28T23:55:05Z",
+   "state": "screen",
+   "runs": 83,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "agLTAhY-udg",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "I wrote my book so you won’t end up being me.",
+   "published": "2026-12-29T12:22:50Z",
+   "state": "screen",
+   "runs": 145,
    "channel": "Farming While Beige"
   }
  ]
