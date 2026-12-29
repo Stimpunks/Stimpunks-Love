@@ -68,8 +68,16 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-28T12:23Z",
+ "set": "2026-12-29T12:23Z",
  "latest": [
+  {
+   "id": "JRM3tGOHA78",
+   "title": "Green Space: How Nature Calms Your Mind",
+   "channel": "The Voice Inside",
+   "published": "2026-12-28T09:10:51Z",
+   "runs": 120,
+   "search": "green-spaces"
+  },
   {
    "id": "G9n-7AGFHjU",
    "title": "SUSTAINABLE REAL ESTATE DEVELOPMENT | Green Building Code, BERDE, LEED, EDGE and Property Valuation",
@@ -152,11 +160,43 @@
   },
   {
    "id": "XmwC-CeaI6Q",
-   "title": "150+ Trees on a 1 Acre Tour Florida Food Forest 6 Month Update",
+   "title": "Urban Backyard Garden FULL of Fruit Trees! Tour Florida Winter Food Forest",
    "channel": "The Food Forest Property",
    "published": "2026-12-25T21:43:07Z",
    "runs": 7816,
    "search": "edibles"
+  },
+  {
+   "id": "OjoKF9pV5jc",
+   "title": "Narsapur Urban Forest 🌳 | Hyderabad Deggara Nature Escape | Miles and memories",
+   "channel": "Miles and memories",
+   "published": "2026-12-25T09:38:45Z",
+   "runs": 948,
+   "search": "urban-forests"
+  },
+  {
+   "id": "uESZYBpgtPE",
+   "title": "Urban Farming",
+   "channel": "Sow America",
+   "published": "2026-12-25T06:19:14Z",
+   "runs": 563,
+   "search": "urban-farms"
+  },
+  {
+   "id": "KAQWm1aFfGo",
+   "title": "Solar Just Smashed Records in Australia's Biggest State Grid as Renewables Hit 80% of Demand",
+   "channel": "The Electric Viking",
+   "published": "2026-12-25T05:30:24Z",
+   "runs": 183,
+   "search": "renewable-energy"
+  },
+  {
+   "id": "4GMk8aWSvh0",
+   "title": "Lightstar Renewables 2026",
+   "channel": "Good Life Productions",
+   "published": "2026-12-24T18:24:43Z",
+   "runs": 107,
+   "search": "renewable-energy"
   },
   {
    "id": "5EqK181Qh0o",
@@ -183,83 +223,16 @@
    "search": "green-spaces"
   },
   {
-   "id": "W7MWHA97SO4",
-   "title": "Baltimore Green Space | 2026 Greater Baltimore Climate Summit",
-   "channel": "Claude C Thornton Foundation",
-   "published": "2026-12-24T05:57:42Z",
-   "runs": 268,
-   "search": "green-spaces"
-  },
-  {
-   "id": "fCAV1-t9xTs",
-   "title": "The GREEN BUILDING Trap: What Builders Won't Tell You! | TKMP #122",
-   "channel": "Kishen Milaney",
-   "published": "2026-12-24T04:27:39Z",
-   "runs": 3749,
-   "search": "green-building"
-  },
-  {
    "id": "NqVpOPsPMyY",
    "title": "URBAN FARMERS OF SYOKIMAU,KEEPING 60 DAIRY COWS IN 1/4 ACRE PLOT",
    "channel": "Its ME Again - ELDER EM",
    "published": "2026-12-23T07:06:33Z",
    "runs": 2897,
    "search": "urban-farms"
-  },
-  {
-   "id": "fK5rBghovT8",
-   "title": "Urban Farming Guide for Beginners Audiobook by RyLee Reads",
-   "channel": "Free Audiobook",
-   "published": "2026-12-23T03:08:09Z",
-   "runs": 130,
-   "search": "urban-farms"
-  },
-  {
-   "id": "yuLTo-rNaIg",
-   "title": "The Best Urban Forest in East Java. Hutan Kota Trenggalek Walking Tour ASMR",
-   "channel": "JJT Journey",
-   "published": "2026-12-22T12:19:34Z",
-   "runs": 707,
-   "search": "urban-forests"
-  },
-  {
-   "id": "eshnrXDkAS8",
-   "title": "Is it Real ?? Truth behind the Gazipur Urban Forest",
-   "channel": "Green Planet Soceity",
-   "published": "2026-12-21T13:01:39Z",
-   "runs": 220,
-   "search": "urban-forests"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "3Pip4shcdZo",
-   "search": "green-spaces",
-   "title": "Real Urban Green – Co-Designing Climate-Resilient Urban Green Spaces",
-   "channel": "I BORGHI PIU' BELLI D'ITALIA",
-   "published": "2026-12-21T16:16:04Z",
-   "runs": 65,
-   "state": "screen"
-  },
-  {
-   "id": "BB0LNo-ugaI",
-   "search": "green-spaces",
-   "title": "Ideas from Fern for the Stone Mountain Village Green Space 12.21.26",
-   "channel": "Vision Accomplished with Fern Cook",
-   "published": "2026-12-21T22:04:14Z",
-   "runs": 375,
-   "state": "screen"
-  },
-  {
-   "id": "qZrM3sgRFj8",
-   "search": "green-spaces",
-   "title": "WodenGreen Established Greenery Video 3 Pool Greenspace",
-   "channel": "The Property Collective Canberra",
-   "published": "2026-12-22T00:58:21Z",
-   "runs": 36,
-   "state": "screen"
-  },
   {
    "id": "oan8osZ5-mc",
    "search": "green-spaces",
@@ -317,21 +290,12 @@
    "state": "screen"
   },
   {
-   "id": "rrR9Ee0maJ8",
-   "search": "green-building",
-   "title": "🏢🌿 LEED Certification Explained: What Those Green Building Plaques Mean! 📊✨ #LEED #GreenBuilding",
-   "channel": "Learn & Love",
-   "published": "2026-12-21T18:00:07Z",
-   "runs": 244,
-   "state": "screen"
-  },
-  {
-   "id": "J4CD_dgi4gU",
-   "search": "green-building",
-   "title": "From Wind to Sustainability: Shafts as a Foundation for Creating Green Buildings",
-   "channel": "UI GreenMetric",
-   "published": "2026-12-21T20:32:31Z",
-   "runs": 8850,
+   "id": "JRM3tGOHA78",
+   "search": "green-spaces",
+   "title": "Green Space: How Nature Calms Your Mind",
+   "channel": "The Voice Inside",
+   "published": "2026-12-28T09:10:51Z",
+   "runs": 120,
    "state": "screen"
   },
   {
@@ -426,30 +390,12 @@
    "state": "screen"
   },
   {
-   "id": "eshnrXDkAS8",
+   "id": "OjoKF9pV5jc",
    "search": "urban-forests",
-   "title": "Is it Real ?? Truth behind the Gazipur Urban Forest",
-   "channel": "Green Planet Soceity",
-   "published": "2026-12-21T13:01:39Z",
-   "runs": 220,
-   "state": "screen"
-  },
-  {
-   "id": "yuLTo-rNaIg",
-   "search": "urban-forests",
-   "title": "The Best Urban Forest in East Java. Hutan Kota Trenggalek Walking Tour ASMR",
-   "channel": "JJT Journey",
-   "published": "2026-12-22T12:19:34Z",
-   "runs": 707,
-   "state": "screen"
-  },
-  {
-   "id": "3nQ4weUoNfw",
-   "search": "urban-farms",
-   "title": "December 21, 2026 Urban Agriculture Grants Webinar",
-   "channel": "Colorado Department of Agriculture",
-   "published": "2026-12-21T19:21:20Z",
-   "runs": 2012,
+   "title": "Narsapur Urban Forest 🌳 | Hyderabad Deggara Nature Escape | Miles and memories",
+   "channel": "Miles and memories",
+   "published": "2026-12-25T09:38:45Z",
+   "runs": 948,
    "state": "screen"
   },
   {
@@ -490,21 +436,21 @@
    "why": "filed under Music"
   },
   {
+   "id": "uESZYBpgtPE",
+   "search": "urban-farms",
+   "title": "Urban Farming",
+   "channel": "Sow America",
+   "published": "2026-12-25T06:19:14Z",
+   "runs": 563,
+   "state": "screen"
+  },
+  {
    "id": "OBw9Z6SALeU",
    "search": "urban-farms",
    "title": "Urban Farms Help South Africans Fight Hunger and Earn Money 🇿🇦 | News English",
    "channel": "Bochi Bochi Hyperpolyglot",
    "published": "2026-12-26T21:00:27Z",
    "runs": 63,
-   "state": "screen"
-  },
-  {
-   "id": "Mv8nnQtAQ1w",
-   "search": "edibles",
-   "title": "Food Forest Front Yard Garden tour! DECEMBER 21ST 2026",
-   "channel": "Teach YHWH",
-   "published": "2026-12-21T20:09:40Z",
-   "runs": 614,
    "state": "screen"
   },
   {
@@ -562,9 +508,18 @@
    "state": "screen"
   },
   {
+   "id": "VDiS_bFZVzQ",
+   "search": "edibles",
+   "title": "We built a FOOD FOREST in our CHICKEN RUN",
+   "channel": "Endless Sol",
+   "published": "2026-12-25T02:00:24Z",
+   "runs": 661,
+   "state": "screen"
+  },
+  {
    "id": "XmwC-CeaI6Q",
    "search": "edibles",
-   "title": "150+ Trees on a 1 Acre Tour Florida Food Forest 6 Month Update",
+   "title": "Urban Backyard Garden FULL of Fruit Trees! Tour Florida Winter Food Forest",
    "channel": "The Food Forest Property",
    "published": "2026-12-25T21:43:07Z",
    "runs": 7816,
@@ -587,65 +542,6 @@
    "published": "2026-12-27T17:00:01Z",
    "runs": 1590,
    "state": "screen"
-  },
-  {
-   "id": "rv-UodY3p34",
-   "search": "solarpunk",
-   "title": "Fixing This Supply Issue | Part 90 | Solarpunk",
-   "channel": "True Blue",
-   "published": "2026-12-21T13:00:14Z",
-   "runs": 3869,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "vOG3xw42QT4",
-   "search": "solarpunk",
-   "title": "Cyber Druid Aurora Sanctuary 🌌 1 Hour Solarpunk Ambient Music for Deep Sleep",
-   "channel": "sudoroottech",
-   "published": "2026-12-21T17:00:26Z",
-   "runs": 3600,
-   "state": "screen"
-  },
-  {
-   "id": "hwhbW2Wonzw",
-   "search": "solarpunk",
-   "title": "solarpunk",
-   "channel": "Mary Portilla",
-   "published": "2026-12-21T18:59:53Z",
-   "runs": 5690,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "WzJdmXozi9M",
-   "search": "solarpunk",
-   "title": "Going back to Solarpunk Part 2 || VOD",
-   "channel": "GrannyTato",
-   "published": "2026-12-21T20:00:26Z",
-   "runs": 10275,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "MEQ1ibMNw-8",
-   "search": "solarpunk",
-   "title": "Getting started on this charming floating island! | Solarpunk Gameplay #1",
-   "channel": "313VeeGaming",
-   "published": "2026-12-21T20:00:39Z",
-   "runs": 4013,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "W1GsQnvSjAQ",
-   "search": "solarpunk",
-   "title": "SolarPunk",
-   "channel": "M1NGE",
-   "published": "2026-12-22T03:23:41Z",
-   "runs": 118,
-   "state": "left",
-   "why": "filed under Gaming"
   },
   {
    "id": "BtFz6vFVcwI",
@@ -734,6 +630,16 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "gBTC9fJelbM",
+   "search": "solarpunk",
+   "title": "Sunnyside up | Solarpunk: Part 7",
+   "channel": "Mellow Mindy",
+   "published": "2026-12-24T13:00:22Z",
+   "runs": 4315,
+   "state": "door",
+   "why": "no embedding"
+  },
+  {
    "id": "LmF4R2hEUD0",
    "search": "solarpunk",
    "title": "Midnight Downtown Street in a Solarpunk City 🌧️| Chill Ambient Lofi & Rain",
@@ -754,12 +660,32 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "s0sJu2iZQIY",
+   "search": "solarpunk",
+   "title": "Solarpunk, Part 5 | Eggs and Upgrading the Airship! Short Stream | Tomorrow, My Mic Arrives!",
+   "channel": "Rūnəkis Qụịbī",
+   "published": "2026-12-24T20:23:56Z",
+   "runs": 4154,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "obSVZgpwtcw",
    "search": "solarpunk",
    "title": "I Played 100% of Solarpunk (The Movie)",
    "channel": "Chaotic Engineer",
    "published": "2026-12-24T23:00:17Z",
    "runs": 1917,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "Pj7Ej38jAnw",
+   "search": "solarpunk",
+   "title": "Solarpunk",
+   "channel": "Mary Portilla",
+   "published": "2026-12-25T06:53:36Z",
+   "runs": 2098,
    "state": "left",
    "why": "filed under Gaming"
   },
@@ -887,6 +813,44 @@
    "runs": 10589,
    "state": "left",
    "why": "filed under Gaming"
+  },
+  {
+   "id": "sT3jPeROpiA",
+   "search": "solarpunk",
+   "title": "Going back to Solarpunk Part 3 || VOD",
+   "channel": "GrannyTato",
+   "published": "2026-12-28T20:00:10Z",
+   "runs": 11549,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "5eJzLySgDag",
+   "search": "solarpunk",
+   "title": "Solarpunk 1.4 Release!",
+   "channel": "Beacon of Nick",
+   "published": "2026-12-29T12:02:34Z",
+   "runs": 25348,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "4GMk8aWSvh0",
+   "search": "renewable-energy",
+   "title": "Lightstar Renewables 2026",
+   "channel": "Good Life Productions",
+   "published": "2026-12-24T18:24:43Z",
+   "runs": 107,
+   "state": "screen"
+  },
+  {
+   "id": "KAQWm1aFfGo",
+   "search": "renewable-energy",
+   "title": "Solar Just Smashed Records in Australia's Biggest State Grid as Renewables Hit 80% of Demand",
+   "channel": "The Electric Viking",
+   "published": "2026-12-25T05:30:24Z",
+   "runs": 183,
+   "state": "screen"
   },
   {
    "id": "FGfYeD6I4Ec",
