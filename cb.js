@@ -14170,6 +14170,18 @@
     if (this.host.style.visibility === 'hidden') this.whenShown = go; else go();
   };
 
+  /* /.well-known/change-password, where a password manager sends you to change
+     a password, goes to Your page at #cb=account (_redirects), and this opens
+     Account with the keyboard on Change my password. It presses nothing, and
+     goes by toProps' rules for the address, the fold and the size. */
+  Radio.prototype.toAccount = function () {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
+    if (this.state.folded) this.setFolded(false, true);
+    if (this.cramped()) this.setSize('normal', true);
+    this.acctWanted = true;
+    this.setAccount(true);
+  };
+
   Radio.prototype.loadProps = function () {
     var me = this;
     me.prBox.textContent = '';
@@ -14865,6 +14877,11 @@
     box.appendChild(row);
     var form = el('div', 'cb-acct__form'); form.hidden = true;
     box.appendChild(form);
+    if (me.acctWanted) {
+      me.acctWanted = false;
+      var toChange = function () { me.reveal(change); change.scrollIntoView({ block: 'center' }); change.focus(); };
+      if (me.host.style.visibility === 'hidden') me.whenShown = toChange; else toChange();
+    }
     /* AN EMAIL ADDRESS FOR RECOVERY, optional (Ryan, 2026-10-21): shown here to
        its owner and to nobody else, and used only to send a reset code they ask
        for at the front desk. Setting, changing or taking it off asks for the
@@ -18822,6 +18839,7 @@
 
   function arrive() {
     if (location.hash === '#cb=props') { if (radio) radio.toProps(); return; }
+    if (location.hash === '#cb=account') { if (radio) radio.toAccount(); return; }
     if (location.hash === '#cb=call') { if (radio && !inChat()) radio.toCall(); return; }
     if (location.hash === '#cb=messages') { if (radio) { radio.toMessages(); dmFromNotice(); } return; }
     var m = location.hash.match(/^#spot=(\d{1,6}|live)(?:&film=([^&]*))?$/);

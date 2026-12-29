@@ -343,6 +343,12 @@ def main():
                  "it says so only after the right password"):
         if want not in priv:
             problems.append(f"{PRIVACY.name}: the accounts section has lost {want!r}.")
+    # A password manager's way to Change my password, end to end.
+    if not re.search(r"^/\.well-known/change-password\s+/you\.html#cb=account\s+302$", (ROOT / "_redirects").read_text(), re.M):
+        problems.append("_redirects: /.well-known/change-password no longer goes to Account on Your page.")
+    cb = (ROOT / "cb.js").read_text()
+    if "'#cb=account'" not in cb or "Radio.prototype.toAccount" not in cb:
+        problems.append("cb.js: #cb=account no longer opens Account, which is where /.well-known/change-password goes.")
     if problems:
         print("REFUSING:\n  " + "\n  ".join(problems))
         return 1

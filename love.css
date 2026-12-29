@@ -5582,6 +5582,11 @@ html[data-low] {
 [data-spoiler]:has(> button:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
 [data-spoiler-words]:focus { outline: none; }
 
+/* NOTHING THAT FOLDS IS SHORTER THAN A THUMB CAN FIND (2026-12-29): 24px is the
+   least a control may be (WCAG 2.5.8). At no weight, so a room's own height or
+   padding always wins; this only catches a summary nobody gave one. */
+:where(summary) { min-height: 24px; }
+
 /* THE SIGN-OFF, on every page but the front one, written by tools/make-signoff.py.
    It is layout and nothing else: NO colour, NO typeface, NO ground. It takes the
    room's own ink, face and link colour the way a job marker does, so that it
@@ -11555,7 +11560,7 @@ html[data-intensity="max"] .candle-flame { animation: guttering 3.4s ease-in-out
 .club .deck__return:hover, .club .sleeve__stage:hover { background: var(--paste-2); }
 .club .deck__return:focus-visible, .club .sleeve__stage:focus-visible { outline-offset: 3px; }
 .rack__fold { margin: 14px 0 0; }
-.rack__sum { cursor: pointer; font-family: 'Anton', Impact, sans-serif; font-size: 15px; letter-spacing: 1.5px;
+.rack__sum { cursor: pointer; padding-block: 5px; font-family: 'Anton', Impact, sans-serif; font-size: 15px; letter-spacing: 1.5px;
   text-transform: uppercase; color: var(--marker); }
 .rack__fold .sleeves { margin-top: 12px; }
 
@@ -11762,7 +11767,7 @@ html[data-intensity="gentle"] .pb-tape { transform: translateX(-50%); }
   letter-spacing: 0.6px; text-transform: uppercase; color: var(--pbink-soft); margin: 0 0 8px; }
 .pb-note { font-size: 14px; line-height: 1.5; color: var(--pbink-soft); margin: 0 0 8px; }
 .pb-more { margin: 0 0 8px; }
-.pb-more summary { cursor: pointer; list-style: none; font-family: 'Josefin Sans', var(--sans);
+.pb-more summary { cursor: pointer; padding-block: 3px; list-style: none; font-family: 'Josefin Sans', var(--sans);
   font-weight: 600; font-size: 11.5px; letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--pbink-soft); }
 .pb-more summary::-webkit-details-marker { display: none; }
@@ -16714,7 +16719,7 @@ html[data-intensity="max"] .dts-dust circle:nth-child(5) { animation-duration: 1
    away and ships open, because a shut bill is text the render checkers cannot
    measure; the summary is set like the line over the sign, in the house. */
 .ls-fold { margin: 22px 0 0; }
-.ls-fold > summary { cursor: pointer; font-weight: 700; font-size: 14px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--ls-cream); }
+.ls-fold > summary { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 14px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--ls-cream); }
 .ls-bill { list-style: none; margin: 22px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 34px 26px; }
 .ls-set { display: flex; flex-direction: column; gap: 8px; }
 .ls-set__title { margin: 0; font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--ls-cream); }
@@ -18603,7 +18608,7 @@ html[data-intensity="max"] .vpl-steam path:nth-child(3) { animation-delay: -2.2s
 .vpl-back:hover, .vpl-vid__big:hover { background: var(--vpl-chip); }
 
 .vpl-racked { margin: 26px 0 0; }
-.vpl-racked > summary { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--vpl-ink); }
+.vpl-racked > summary { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--vpl-ink); }
 .vpl-cook { margin: 26px 0 0; }
 .vpl-cook__name { font-size: 25px; }
 .vital .vpl-cook__gap, .vital .vpl-cook__none, .vital .vpl-telly__quiet { margin: 6px 0 0; max-width: 72ch; font-size: 14px; color: var(--vpl-ink-2); }
@@ -20250,7 +20255,7 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 /* EVERY RACK FOLDS AWAY, and ships open. */
 .lvr-rack { margin: 22px 0 0; }
 .lvr-rack__sum {
-  cursor: pointer; font-family: 'B612', var(--sans); font-weight: 700; font-size: 14px;
+  cursor: pointer; padding-block: 5px; font-family: 'B612', var(--sans); font-weight: 700; font-size: 14px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--lvr-text);
 }
 .lvr-rack .lvr-desk { margin-top: 18px; }
@@ -24642,7 +24647,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 /* The racks: every card an index card with a strip of tape across its top,
    the tape's colour going round the four rolls. */
 .onb-racked { margin: 18px 0 0; }
-.onb-racked > summary { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.onb-racked > summary { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
 .onb-shelf { margin: 26px 0 0; }
 .notebook .onb-shelf__name, .notebook .onb-chan__name { margin: 0; }
 .notebook .onb-shelf__back { margin: 4px 0 0; font-size: 15px; }
@@ -24981,7 +24986,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 /* THE RACK: every card a cell in a seed tray, lit along its top edge and
    throwing the room's two shadows. */
 .ll-racked { margin: 18px 0 0; }
-.ll-racked > summary { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.ll-racked > summary { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
 .ll-chan { margin: 38px 0 0; }
 .glasshouse .ll-chan__name { margin: 0; }
 .glasshouse .ll-chan__name a { color: var(--ll-text); text-decoration-color: var(--ll-rim); }
@@ -25262,7 +25267,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 
 /* THE RACK: every video a card, the play button a slab of the kettle's enamel. */
 .hgc-racked { margin: 18px 0 0; }
-.hgc-racked > summary { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.hgc-racked > summary { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
 .hgc-chan { margin: 38px 0 0; }
 .cookin .hgc-chan__name { margin: 0; overflow-wrap: anywhere; }
 .cookin .hgc-chan__name a { color: var(--hgc-ink); text-decoration-color: var(--hgc-enamel); }
@@ -27401,7 +27406,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 .anm-btn:focus-visible { outline-color: var(--anm-warm); outline-offset: 3px; }
 .sanctuary .anm-rack__set { margin: 16px 0 0; max-width: 72ch; font-size: 15px; color: var(--anm-dim); }
 .anm-rack { margin: 14px 0 0; }
-.anm-rack__sum { cursor: pointer; font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.anm-rack__sum { cursor: pointer; padding-block: 5px; font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
 .anm-chan { margin: 34px 0 0; }
 .sanctuary .anm-chan__name { margin: 0; font-size: 19px; }
 .sanctuary .anm-chan__gap, .sanctuary .anm-chan__none, .sanctuary .anm-rack__quiet { margin: 6px 0 0; max-width: 72ch; font-size: 15px; color: var(--anm-dim); }
@@ -27516,7 +27521,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 .bds-btn:hover { background: var(--bds-text); border-color: var(--bds-text); color: var(--bds-glass); }
 .bds-btn:focus-visible { outline-color: var(--bds-sun); outline-offset: 3px; }
 .bds-rack { margin: 16px 0 0; }
-.bds-rack__sum { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.bds-rack__sum { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
 .bds-vids { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 22px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .bds-vid { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 14px 12px; background: var(--bds-card); border-top: 3px solid var(--bds-sun); }
 .solarfarm .bds-vid__title { margin: 0; font-family: 'Montserrat', var(--sans); font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--bds-text); overflow-wrap: anywhere; }
@@ -27627,7 +27632,7 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
 .ghc-btn:hover { background: var(--ghc-press); border-color: var(--ghc-press); color: var(--ghc-card); }
 .ghc-btn:focus-visible { outline-color: var(--ghc-purple); outline-offset: 3px; }
 .ghc-rack { margin: 16px 0 0; }
-.ghc-rack__sum { cursor: pointer; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ghc-head); }
+.ghc-rack__sum { cursor: pointer; padding-block: 5px; font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ghc-head); }
 .ghc-vids { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 22px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .ghc-vid { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 14px 12px; background: var(--ghc-card); border-radius: 14px; box-shadow: 0 6px 16px var(--ghc-shadow); }
 .gentlehelp .ghc-vid__title { margin: 0; font-family: 'Cantarell', var(--sans); font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--ghc-ink); overflow-wrap: anywhere; }

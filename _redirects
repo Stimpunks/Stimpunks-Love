@@ -44,6 +44,13 @@ http://stimpunks-love.netlify.app/*   https://stimpunks.world/:splat  301!
 /package.json     /404.html   404!
 /package-lock.json /404.html  404!
 
+# WHERE TO CHANGE A PASSWORD (2026-12-29): the address a password manager asks
+# for on any site (W3C, "A Well-Known URL for Changing Passwords"). Your page
+# opens Account on the radio with the keyboard on Change my password (toAccount
+# in cb.js), and says how to sign on to anybody who is not. 302, because where it
+# goes may change.
+/.well-known/change-password  /you.html#cb=account  302
+
 # THE CHAT IS AN APP (Ryan's ask, 2026-10-30): chat.html fills the screen, and
 # /app and /mobile, the names it was asked for by, send their reader there.
 # No force flag: there is no app.html or mobile.html to serve.
