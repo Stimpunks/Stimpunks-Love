@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-28T12:20Z",
+ "set": "2026-12-29T12:21Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -493,6 +493,16 @@
    "channel": "Matt Wolfe"
   },
   {
+   "id": "KlnjMNbRzaQ",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "The Most Powerful ChatGPT 6.3 Astra Prompts",
+   "published": "2026-12-28T15:16:20Z",
+   "state": "screen",
+   "runs": 54,
+   "channel": "Matt Wolfe"
+  },
+  {
    "id": "3RthLAVII2E",
    "source": "nate-b-jones",
    "form": "long",
@@ -783,6 +793,16 @@
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
+   "id": "DgbWsJM1eY8",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Why your PM job might vanish by 2027 #ai #productmanagement",
+   "published": "2026-12-28T15:00:33Z",
+   "state": "screen",
+   "runs": 57,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
    "id": "2Sf9GEbhIR4",
    "source": "less-bitter",
    "form": "long",
@@ -940,6 +960,16 @@
    "published": "2026-12-27T13:00:18Z",
    "state": "screen",
    "runs": 1433,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "iG5mGnMM0zc",
+   "source": "theo",
+   "form": "long",
+   "title": "Please stop using SSH",
+   "published": "2026-12-29T00:20:40Z",
+   "state": "screen",
+   "runs": 1320,
    "channel": "Theo - t3․gg"
   },
   {
@@ -1113,6 +1143,16 @@
    "channel": "Paul J Lipsky"
   },
   {
+   "id": "WdiKD6jwyPc",
+   "source": "paul-j-lipsky",
+   "form": "long",
+   "title": "Gemini is So Different Now: 5 Updates That Change Everything",
+   "published": "2026-12-28T14:00:05Z",
+   "state": "screen",
+   "runs": 886,
+   "channel": "Paul J Lipsky"
+  },
+  {
    "id": "qUApfGl0Xgk",
    "source": "austin-marchese",
    "form": "long",
@@ -1183,14 +1223,14 @@
    "channel": "Austin Marchese"
   },
   {
-   "id": "96dhYm4z89Y",
-   "source": "riley-brown",
+   "id": "LMwmGtMTa_o",
+   "source": "austin-marchese",
    "form": "long",
-   "title": "How To Use Claude + Blender To Make 4K Movies (Without GPU)",
-   "published": "2026-11-28T18:50:36Z",
+   "title": "The NEXT Wave of AI Agents is Already Here",
+   "published": "2026-12-28T17:45:15Z",
    "state": "screen",
-   "runs": 592,
-   "channel": "Riley Brown"
+   "runs": 658,
+   "channel": "Austin Marchese"
   },
   {
    "id": "bkPkPmwCaU0",
@@ -1293,6 +1333,16 @@
    "channel": "Riley Brown"
   },
   {
+   "id": "r-36rTcO_h4",
+   "source": "riley-brown",
+   "form": "long",
+   "title": "I Combined Claude, ChatGPT & Gemini (and Finally Solved Video Editing)",
+   "published": "2026-12-28T20:19:34Z",
+   "state": "screen",
+   "runs": 2378,
+   "channel": "Riley Brown"
+  },
+  {
    "id": "xU3WIlGhcqs",
    "source": "riley-brown",
    "form": "short",
@@ -1361,16 +1411,6 @@
    "state": "screen",
    "runs": 161,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "5Yco9lHkNG8",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Tried to Make Claude Go Rogue 100 Times",
-   "published": "2026-11-28T16:19:30Z",
-   "state": "screen",
-   "runs": 521,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "T8IReVFl-lM",
@@ -1660,16 +1700,6 @@
    "published": "2026-12-26T15:04:24Z",
    "state": "screen",
    "runs": 2257,
-   "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "DfrKr4d8IRA",
-   "source": "nate-herk",
-   "form": "short",
-   "title": "I Tried to Make Claude Go Rogue 100 Times...",
-   "published": "2026-11-28T19:17:10Z",
-   "state": "screen",
-   "runs": 36,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -1970,6 +2000,16 @@
    "published": "2026-12-28T12:20:04Z",
    "state": "screen",
    "runs": 34,
+   "channel": "Nate Herk | AI Automation"
+  },
+  {
+   "id": "_f9BfYdYLFU",
+   "source": "nate-herk",
+   "form": "short",
+   "title": "People Are Using Claude to Fix Their WiFi?!",
+   "published": "2026-12-29T12:20:23Z",
+   "state": "screen",
+   "runs": 40,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2440,6 +2480,16 @@
    "published": "2026-12-27T15:00:05Z",
    "state": "screen",
    "runs": 1374,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "ITJs0RaRNEc",
+   "source": "greg-isenberg",
+   "form": "long",
+   "title": "AI Agents for Marketing FULL COURSE (2027)",
+   "published": "2026-12-28T23:00:14Z",
+   "state": "screen",
+   "runs": 4611,
    "channel": "Greg Isenberg"
   },
   {
@@ -3138,13 +3188,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3152,13 +3202,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3166,13 +3216,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3180,13 +3230,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3194,13 +3244,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3208,13 +3258,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3222,13 +3272,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3236,13 +3286,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3250,13 +3300,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3264,13 +3314,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3278,13 +3328,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3292,13 +3342,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3306,13 +3356,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   },
@@ -3320,13 +3370,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-28T12:20:45Z"
+     "2026-12-29T12:21:13Z"
     ]
    ]
   }
