@@ -152,16 +152,6 @@
  ],
  "log": [
   {
-   "id": "8nMr4A30A1Y",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "The Best Carrot Cake is in Cookie Form | America’s Test Kitchen",
-   "published": "2026-11-28T16:59:52Z",
-   "state": "screen",
-   "runs": 669,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "4U9CWrk1beg",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -369,6 +359,16 @@
    "published": "2026-12-27T17:30:06Z",
    "state": "screen",
    "runs": 77,
+   "channel": "America's Test Kitchen"
+  },
+  {
+   "id": "u9-K1qkA2fc",
+   "source": "americas-test-kitchen",
+   "form": "short",
+   "title": "4 Steps to Restaurant-Worthy Shrimp Cocktail",
+   "published": "2026-12-28T17:29:58Z",
+   "state": "screen",
+   "runs": 68,
    "channel": "America's Test Kitchen"
   },
   {
@@ -682,16 +682,6 @@
    "channel": "NYT Cooking"
   },
   {
-   "id": "fZkf39DFjio",
-   "source": "iron-chef-dad",
-   "form": "long",
-   "title": "Iron Chef Dad's Catch & Cook in Hawaii!",
-   "published": "2026-11-28T15:00:07Z",
-   "state": "screen",
-   "runs": 698,
-   "channel": "Iron Chef Dad"
-  },
-  {
    "id": "eU7foDo1lII",
    "source": "iron-chef-dad",
    "form": "short",
@@ -962,14 +952,13 @@
    "channel": "Andy Cooks"
   },
   {
-   "id": "08FgCp97RIs",
-   "source": "back-of-house",
-   "form": "long",
-   "title": "Crispy Potato Recipe for Christmas Lunch",
-   "published": "2026-11-29T06:00:23Z",
-   "state": "screen",
-   "runs": 1512,
-   "channel": "Back of House"
+   "id": "dspIObxTGGI",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Scarpaccia",
+   "published": "2026-12-29T10:00:01Z",
+   "state": "gone",
+   "why": "unplayable"
   },
   {
    "id": "Ic8gjQHBK8Y",
@@ -1269,6 +1258,16 @@
    "published": "2026-12-21T20:05:45Z",
    "state": "screen",
    "runs": 89,
+   "channel": "The Pasta Queen"
+  },
+  {
+   "id": "XoEV_DosUyk",
+   "source": "the-pasta-queen",
+   "form": "short",
+   "title": "The Party Tiramisu 🍸",
+   "published": "2026-12-28T20:08:28Z",
+   "state": "screen",
+   "runs": 90,
    "channel": "The Pasta Queen"
   },
   {
@@ -1752,6 +1751,26 @@
    "channel": "Japanese Food Noodles"
   },
   {
+   "id": "fjMpN4Vmp3o",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "88 Pounds of Chicken a Day and Unlimited Rice! Inside a Japanese Roadside Diner Workers Love",
+   "published": "2026-12-28T22:00:35Z",
+   "state": "screen",
+   "runs": 2200,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "ywuLTnfyBcI",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "3AM → Clean-Up! How Japan’s Restaurant Runs LAST DAY of the Year?",
+   "published": "2026-12-29T02:00:21Z",
+   "state": "screen",
+   "runs": 2911,
+   "channel": "Japanese Food Noodles"
+  },
+  {
    "id": "cRa-VOa4nA4",
    "source": "japanese-cooking-101",
    "form": "short",
@@ -1842,6 +1861,16 @@
    "channel": "Japanese Kitchen Tour"
   },
   {
+   "id": "CllmDBJbyow",
+   "source": "japanese-kitchen-tour",
+   "form": "short",
+   "title": "3児の母が開いた弁当屋｜おべんとうやのばばちゃん（福岡県志免町）",
+   "published": "2026-12-29T06:22:45Z",
+   "state": "screen",
+   "runs": 24,
+   "channel": "Japanese Kitchen Tour"
+  },
+  {
    "id": "vhoc0u3QvEo",
    "source": "food-star",
    "form": "long",
@@ -1882,14 +1911,14 @@
    "channel": "FOOD☆STAR フードスター"
   },
   {
-   "id": "3VPvErwXPns",
-   "source": "japanese-food-craftsman",
-   "form": "long",
-   "title": "Living With 70 Animals in Japan! Foraging & Cooking Breakfast Together",
-   "published": "2026-11-29T09:50:19Z",
+   "id": "hOau8GIka9k",
+   "source": "food-star",
+   "form": "short",
+   "title": "秘伝ダレ×名物ホルモン！京都「ホルモン三吉」　#京都焼肉 #KyotoYakiniku",
+   "published": "2026-12-29T04:30:22Z",
    "state": "screen",
-   "runs": 901,
-   "channel": "Japanese Food Craftsman"
+   "runs": 60,
+   "channel": "FOOD☆STAR フードスター"
   },
   {
    "id": "XxSIAmOTsSQ",
@@ -1979,16 +2008,6 @@
    "published": "2026-12-28T09:50:13Z",
    "state": "screen",
    "runs": 2564,
-   "channel": "Japanese Food Craftsman"
-  },
-  {
-   "id": "l7ePrD9yFDY",
-   "source": "japanese-food-craftsman",
-   "form": "short",
-   "title": "【福岡・長浜】初の２０代女将の誕生。子育てしながら夫婦で屋台を盛り上げる。２人で手掛けるラーメンとつくねが絶品！",
-   "published": "2026-11-29T09:30:02Z",
-   "state": "screen",
-   "runs": 50,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2272,6 +2291,16 @@
    "channel": "Japanese Food Craftsman"
   },
   {
+   "id": "7nHljnYYzYU",
+   "source": "japanese-food-craftsman",
+   "form": "short",
+   "title": "売上５３０億円！14年連続日本一の霧島酒造に潜入！",
+   "published": "2026-12-29T10:00:36Z",
+   "state": "screen",
+   "runs": 58,
+   "channel": "Japanese Food Craftsman"
+  },
+  {
    "id": "g4ooow5vpYM",
    "source": "bon-appetit",
    "form": "long",
@@ -2362,13 +2391,13 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "AO5rWGCxI-Q",
+   "id": "OOBAcJFd6I0",
    "source": "bon-appetit",
-   "form": "short",
-   "title": "Turning Thanksgiving Leftovers Into Crispy Gyoza",
-   "published": "2026-11-28T17:00:04Z",
+   "form": "long",
+   "title": "We Tried the Best Hand-Pulled Noodles in Chinatown NYC | Street Eats | Bon Appétit",
+   "published": "2026-12-28T17:00:02Z",
    "state": "screen",
-   "runs": 41,
+   "runs": 863,
    "channel": "Bon Appétit"
   },
   {
@@ -3112,6 +3141,16 @@
    "channel": "Eater"
   },
   {
+   "id": "1oVfRwUJABE",
+   "source": "eater",
+   "form": "short",
+   "title": "\"There is an art to a good hamburger\"  - Martha Stewart #shorts",
+   "published": "2026-12-28T14:00:21Z",
+   "state": "screen",
+   "runs": 54,
+   "channel": "Eater"
+  },
+  {
    "id": "6fbgHgTajUQ",
    "source": "munchies",
    "form": "long",
@@ -3477,13 +3516,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3491,13 +3530,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3505,13 +3544,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3519,13 +3558,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3533,13 +3572,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3547,13 +3586,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3561,13 +3600,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3575,13 +3614,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3589,13 +3628,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3603,13 +3642,13 @@
    "long": [
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3617,13 +3656,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3631,13 +3670,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3645,13 +3684,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3659,13 +3698,13 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3673,13 +3712,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3687,13 +3726,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3701,13 +3740,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3715,13 +3754,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3729,13 +3768,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3743,13 +3782,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3757,13 +3796,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3771,13 +3810,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3785,13 +3824,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   },
@@ -3799,16 +3838,16 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-28T12:21:38Z"
+     "2026-12-29T12:22:12Z"
     ]
    ]
   }
  },
- "set": "2026-12-28T12:21Z"
+ "set": "2026-12-29T12:22Z"
 }
