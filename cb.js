@@ -5389,7 +5389,7 @@
       var tops = function (list) { return list.map(function (k) { return { top: k, tag: 'top|' + k, name: TOP_SAYS[k][0] }; }); };
       var claimed = forumPass(s.pass);
       groups = groups.filter(function (g) { return g.key !== 'dm'; });
-      groups.unshift({ key: 'top', bare: true, rail: 'chans', name: 'Yours', rooms: tops(['drafts', 'sent']) });
+      groups.unshift({ key: 'top', rail: 'chans', name: 'Outbox', rooms: tops(['drafts', 'sent']) });
       groups.push(
         { key: 'dmtop', bare: true, rail: 'dms', name: 'Your direct messages', rooms: radio.dmBox ? [{ dm: '', name: 'Conversations' }] : [] },
         { key: 'asking', rail: 'dms', name: 'Asking', rooms: dms.filter(function (r) { return r.asking; }) },
@@ -6735,7 +6735,7 @@
      Outbox at the top of the channels. CHANNELS, which was
      called Home for its first half hour, until the bar's house and it were two
      Homes on one page (Ryan's call), is every channel, with Drafts and
-     Sent over them. On a wide window pressing one opens its first thing in the
+     Sent over them, under Outbox (Ryan's ask, the same evening). On a wide window pressing one opens its first thing in the
      middle too; on a phone it is a row at the top of the Channels tab and only
      changes the list, because the middle is another tab. Whatever is in the
      middle turns the rail to its list (railShown), so Back does as well. A dot
