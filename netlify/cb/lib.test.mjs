@@ -5559,7 +5559,7 @@ test('a channel gone quiet by its own keep is not new, though LATEST still remem
   assert.equal(n.latest['covenstead'], now - 2 * day, 'a channel kept longer lost its newest time');
 }));
 
-import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, inboxReplies, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
+import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, inboxReplies, listTodos, addTodo, setTodo, dropTodos, remindTodo, TODO_MAX, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
 
 test('the Inbox keeps pointers and times, never words, and a reminder is told once', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
@@ -5606,6 +5606,64 @@ test('the Inbox keeps pointers and times, never words, and a reminder is told on
   await forgetInbox('Ada', 11, s);
   assert.deepEqual(await inboxSaved(ada, s, now), { saved: [], remind: [] }, 'Forget me left the Inbox');
   assert.deepEqual(PUSH_ON, ['reminders']);
+}));
+
+test('to-dos are one person’s, sealed, say nothing about when, and remind like anything else', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada, bex] = await twoPeople(s);
+  const now = Date.now();
+  await updateChannel((l) => [...l, { id: 'm1', handle: 'Bex', text: 'the otter link', t: now - 5000 }], s);
+  assert.equal((await addTodo({ role: 'mobile', handle: 'Cy', roles: new Set() }, { text: 'x' }, s)).error, 'claim');
+  assert.equal((await addTodo(ada, { text: '  ' }, s)).error, 'empty');
+  assert.equal((await addTodo(ada, { text: 'x'.repeat(TODO_MAX + 1) }, s)).error, 'long');
+  assert.equal((await addTodo(ada, { room: QUIET_ROOMS[0], msg: 'm1' }, s)).error, 'which', 'a room that keeps to itself was put on a list');
+  assert.equal((await addTodo(ada, { room: WORLD_CALL, msg: 'nope' }, s)).error, 'gone');
+  const a = await addTodo(ada, { text: ' bring  snacks ' }, s), b = await addTodo(ada, { room: WORLD_CALL, msg: 'm1' }, s);
+  assert.equal((await addTodo(ada, { room: WORLD_CALL, msg: 'm1' }, s)).id, b.id, 'the same message went on twice');
+  let got = (await listTodos(ada, s, now)).todos;
+  assert.deepEqual(got.map((x) => [x.text, x.done, x.at ? x.at.message.text : null]), [['bring snacks', false, null], ['', false, 'the otter link']]);
+  assert.deepEqual((await listTodos(bex, s, now)).todos, [], 'one person saw another’s to-dos');
+  for (const k of (await s.list({ prefix: 'todos/' })).blobs) assert.ok(!JSON.stringify(await s.get(k.key, { type: 'json' })).includes('snacks'), 'a to-do was kept in the clear');
+  assert.deepEqual(Object.keys(got[0]).sort(), ['done', 'id', 'text'], 'a to-do says more than its words and whether it is ticked');
+  // Reminders.
+  assert.equal((await remindTodo(ada, a.id, now - 1, s, now)).error, 'when');
+  assert.equal((await remindTodo(bex, a.id, now + 60000, s, now)).error, 'todo', 'somebody else’s to-do was reminded about');
+  await remindTodo(ada, a.id, now + 30000, s, now);
+  await remindTodo(ada, a.id, now + 60000, s, now);
+  let box = await inboxSaved(ada, s, now);
+  assert.deepEqual(box.remind.map((x) => [x.todo, x.text, x.due]), [[a.id, 'bring snacks', now + 60000]], 'a to-do had two reminders, or none');
+  for (const k of (await s.list({ prefix: 'inbox/' })).blobs) assert.ok(!JSON.stringify(await s.get(k.key, { type: 'json' })).includes('snacks'), 'a reminder kept a to-do’s words');
+  assert.equal(await remindersDue(ada, s, now + 61000), true);
+  assert.equal(await tellReminders(s, now + 61000, null, async () => 201), 1);
+  assert.equal(await tellReminders(s, now + 62000, null, async () => 201), 0, 'a to-do was told twice');
+  // Ticking takes the reminder with it.
+  await setTodo(ada, a.id, { done: true }, s);
+  assert.deepEqual((await inboxSaved(ada, s, now)).remind, [], 'a ticked to-do was still reminded about');
+  assert.equal((await setTodo(ada, a.id, { text: '' }, s)).error, 'empty');
+  await setTodo(ada, b.id, { text: 'send it on' }, s);
+  await updateChannel((l) => l.filter((m) => m.id !== 'm1'), s);
+  got = (await listTodos(ada, s, now)).todos;
+  assert.equal(got[1].at.gone, true);
+  assert.equal(got[1].text, 'send it on', 'a to-do lost its own words when the message went');
+  await dropTodos(ada, null, s);
+  assert.deepEqual((await listTodos(ada, s, now)).todos.map((x) => x.id), [b.id], 'Clear took one that was not ticked, or left one that was');
+  await forgetInbox('Ada', 11, s);
+  assert.deepEqual((await listTodos(ada, s, now)).todos, [], 'Forget me left the to-dos');
+  // Fifteen at once, and none that was told it went on is missing.
+  const told = await Promise.allSettled(Array.from({ length: 15 }, (_, i) => addTodo(ada, { text: 'n' + i }, s)));
+  const kept = (await listTodos(ada, s, now)).todos.map((x) => x.text);
+  told.forEach((r, i) => { if (r.status === 'fulfilled' && r.value.id) assert.ok(kept.includes('n' + i), 'a to-do was told it went on and is missing'); });
+}));
+
+test('Files finds stills and GIFs apart', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada] = await twoPeople(s);
+  const now = Date.now();
+  await updateChannel((l) => [...l, { id: 'm1', handle: 'Bex', text: 'a', img: 'p1', t: now - 3 }, { id: 'm2', handle: 'Bex', text: 'b', img: 'p2', gif: { vid: 'v' }, t: now - 2 }, { id: 'm3', handle: 'Bex', text: 'c', t: now - 1 }], s);
+  const ids = async (h) => (await searchChannels(ada, cleanSearch({ has: [h] }), s, now)).results.map((x) => x.message.id);
+  assert.deepEqual(await ids('still'), ['m1']);
+  assert.deepEqual(await ids('gif'), ['m2']);
+  assert.deepEqual(await ids('picture'), ['m2', 'm1']);
 }));
 
 test('Replies to you lists what answers your messages, from channels you can hear, and keeps nothing', () => withPasswords(async () => {

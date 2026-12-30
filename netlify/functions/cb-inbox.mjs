@@ -11,8 +11,15 @@
                                        true or false; neither turns it over)
      { remind: { room, id }, due }     remind me about a message at due
      { done: r }                       a reminder done with, or taken back
+     { view: 'files', mine }           { files }: pictures and files in the
+                                       forums you can read, yours alone if mine
+     { view: 'todos' }                 { todos }: your to-dos
+     { todo: { text } | { room, msg } }          a new one
+     { todo: { id, text } | { id, done } }       its words, or ticked or not
+     { todo: { id, due } }             remind me about it
+     { todo: { id, gone: true } | { cleared: true } }   delete it, or every ticked one
    room is a room's tag, or world. See the Inbox in ../cb/lib.mjs. */
-import { readPass, forumReader, inboxMentions, inboxReplies, inboxSaved, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
+import { readPass, forumReader, inboxMentions, inboxReplies, inboxSaved, listTodos, addTodo, setTodo, dropTodos, remindTodo, forumFiles, TODO_MAX, TODO_KEEP, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it.
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
@@ -20,6 +27,11 @@ const SAID = {
   which: 'That message is not on a channel you can hear.',
   gone: 'That message is no longer on the channel.',
   full: 'Your Inbox is full: take off a bookmark or a reminder you are done with first.',
+  shut: 'To-dos are switched off just now.',
+  long: `A to-do is at most ${TODO_MAX} characters.`,
+  empty: 'Write something first.',
+  todos: `That is ${TODO_KEEP} to-dos, the most one list holds. Clear the ticked ones, under Done, first.`,
+  todo: 'That to-do is not there any more.',
   when: 'A reminder has to be in the future, and within a year.',
 };
 
@@ -35,10 +47,19 @@ export default async (req) => {
     if (b.save) r = await bookmark(who, room(b.save), b.save.id, typeof b.on === 'boolean' ? b.on : undefined);
     else if (b.remind) r = await remindMe(who, room(b.remind), b.remind.id, b.due);
     else if (b.done !== undefined) r = await reminderDone(who, b.done);
+    else if (b.todo && typeof b.todo === 'object') {
+      const t = b.todo;
+      if (t.cleared === true) r = await dropTodos(who, null);
+      else if (t.id === undefined) r = await addTodo(who, { text: t.text, room: room(t), msg: t.msg });
+      else if (t.gone === true) r = await dropTodos(who, String(t.id));
+      else if (t.due !== undefined) r = await remindTodo(who, String(t.id), t.due);
+      else r = await setTodo(who, String(t.id), t);
+    } else if (b.view === 'todos') r = await listTodos(who);
+    else if (b.view === 'files') r = { files: await forumFiles(who, b.mine === true) };
     else if (b.view === 'mentions') r = await inboxMentions(who);
     else if (b.view === 'replies') r = await inboxReplies(who);
     else r = await inboxSaved(who);
-    if (r && r.error) return json(r.error === 'full' ? 409 : 400, { error: SAID[r.error] || 'Which message?' }, NOINDEX);
+    if (r && r.error) return json(r.error === 'full' || r.error === 'todos' ? 409 : r.error === 'shut' ? 503 : 400, { error: SAID[r.error] || 'Which message?' }, NOINDEX);
     return json(200, r, NOINDEX);
   } catch (e) {
     return json(503, { error: 'busy' }, NOINDEX);

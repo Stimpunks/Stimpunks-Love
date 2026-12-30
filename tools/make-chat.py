@@ -508,17 +508,54 @@ else:
         fn = re.search(r"Radio\.prototype\." + name + r" = function.*?\n  \};", cb_code, re.S)
         if not fn or asks not in fn.group(0):
             refuse(f"cb.js: {name} finishes after it began, so it must ask which box it was for ({asks}), or it lands in somebody else's.")
-# The Inbox and the Outbox at the top of the channel list (Ryan, 2026-12-30), in place of the bar's tray there.
+# THE RAIL (Ryan, 2026-12-30): Home, DMs, Activity, Files and To-dos, in place of the bar's tray there.
 if "ib.hidden = chat;" not in cb_code or "this.ibBtn.hidden = folded || inChat();" not in cb_code:
-    refuse("cb.js shows the Inbox's tray on the chat page's bar, where its rows are in the channel list already: one place, not two.")
-if "{ key: 'inbox', name: 'Inbox'" not in cb_code or "{ key: 'outbox', name: 'Outbox'" not in cb_code:
-    refuse("cb.js no longer lists the Inbox and the Outbox at the top of the chat page's channels, and the tray is off its bar, so nothing opens them.")
-sent = re.search(r"Radio\.prototype\.sentLoad = function.*?\n  \};", cb_code, re.S)
-if not sent or "call('/cb/search', { body: { from: [this.state.handle], order: 'new', page: page } }" not in sent.group(0) or re.search(r"\btotal\b|localStorage|\bsave\(|setInterval", sent.group(0)):
-    refuse("Sent must be a search for the reader's own name on the channels they can hear, asked when it is opened, and never kept nor counted.")
-asked = [re.findall(r"Radio\.prototype\.(\w+) = function", cb_code[:m.start()])[-1] for m in re.finditer(r"\.(?:topAsk|sentLoad)\(", cb_code)]
+    refuse("cb.js shows the Inbox's tray on the chat page's bar, where Activity and To-dos are on the rail already: one place, not two.")
+rail = re.search(r"var RAIL = (\[.*?\]);", cb_code)
+lists = re.findall(r"\['(\w+)', '[^']+', '[^']+'\]", rail.group(1)) if rail else []
+if lists != ["home", "dms", "act", "files", "todo"]:
+    refuse(f"cb.js: the rail is {lists or 'gone'}, and it is Home, DMs, Activity, Files and To-dos, in that order.")
+says = re.search(r"var TOP_SAYS = \{(.*?)\n  \};", cb_code, re.S)
+to = re.search(r"var TOP_RAIL = \{(.*?)\};", cb_code, re.S)
+rows = set(re.findall(r"^    (\w+): \[", says.group(1), re.M)) if says else set()
+homes = dict(re.findall(r"(\w+): '(\w+)'", to.group(1))) if to else {}
+if not rows or rows != set(homes) or not set(homes.values()) <= set(lists):
+    refuse("cb.js: every row opened in the middle (TOP_SAYS) needs the one list of the rail it belongs to (TOP_RAIL), or Back leaves the rail on another.")
+views = re.search(r"var CHAT_VIEWS = /\^\(([^)]*)\)\$/;", cb_code)
+if not views or not rows <= set(views.group(1).split("|")):
+    refuse("cb.js: a row of the rail is not one of CHAT_VIEWS, so Back and Forward cannot come back to it.")
+railed = re.search(r"Radio\.prototype\.railMake = .*?(?=\n  function railIcon)", cb_code, re.S)
+if not railed or re.search(r"\bsave\(|localStorage|\bcall\(|setInterval|\.length \+", railed.group(0)):
+    refuse("the rail keeps nothing, asks nothing and counts nothing: a dot at most.")
+found = re.search(r"Radio\.prototype\.foundLoad = function.*?\n  \};", cb_code, re.S)
+if not found or "call('/cb/search', { body: q }" not in found.group(0) or re.search(r"\btotal\b|localStorage|\bsave\(|setInterval", found.group(0)):
+    refuse("Sent, Pictures and GIFs must be a search of the channels the reader can hear, asked when opened, and never kept nor counted.")
+asked = [re.findall(r"Radio\.prototype\.(\w+) = function", cb_code[:m.start()])[-1] for m in re.finditer(r"\.(?:topAsk|foundLoad|filesLoad|activityLoad)\(", cb_code)]
 if not set(asked) <= {"topMake", "topAsk", "chatViewTop"}:
-    refuse(f"cb.js asks for a row of the Inbox or the Outbox from {', '.join(sorted(set(asked)))}: only when it is opened and on a press.")
+    refuse(f"cb.js asks for one of the rail's rows from {', '.join(sorted(set(asked)))}: only when it is opened and on a press.")
+
+# TO-DOS (Ryan, 2026-12-30): one person's, sealed, and never a scoreboard.
+todo = re.search(r"const TODOS = 'todos/';.*?(?=export async function inboxMentions)", _code(lib_src), re.S)
+page = re.search(r"var TODO_MAX = .*?(?=\n  Radio\.prototype\.toTodos = )", cb_code, re.S)
+if not todo or not page:
+    refuse("the to-dos have no part in lib.mjs (TODOS) or cb.js (TODO_MAX to toTodos) for this tool to hold.")
+else:
+    t = todo.group(0)
+    if "updateDm(todoBlob(who), todoDoc, change, s, true)" not in t or re.search(r"s\.set(?:JSON)?\(", t):
+        refuse("a to-do is written without sealing it: the words are private ones, and privacy.html#todos says they are encrypted.")
+    if "items.push({ id: x.id, text, ...(msg && room ? { room, msg } : {}), done: x.done === true });" not in t:
+        refuse("a to-do keeps its words, the message it points at and whether it is ticked, and nothing else: never when.")
+    if t.count("if (!forumReader(who)) return { error: 'claim' };") != 5 or t.count("if (!dmReady()) return { error: 'shut' };") != 5:
+        refuse("every way to read or change a to-do must ask for a claimed username and shut without the key.")
+    if "await s.delete(TODOS + me);" not in _code(lib_src):
+        refuse("Forget me and deleting the username no longer delete somebody's to-dos.")
+    if re.search(r"\b(?:streak|overdue|percent|progress)\b|length \+|\+ [\w.()]*\.length|localStorage|\bsave\(|setInterval", page.group(0)):
+        refuse("To-dos in cb.js count, hurry or keep something: a list somebody asked for is not a scoreboard.")
+    a, b = re.search(r"TODO_MAX = (\d+)", t), re.search(r"TODO_MAX = (\d+)", page.group(0))
+    if not a or not b or a.group(1) != b.group(1):
+        refuse("cb.js and lib.mjs disagree about TODO_MAX, how long a to-do can be.")
+if 'id="todos"' not in (ROOT / "privacy.html").read_text():
+    refuse("privacy.html has no #todos saying what a to-do keeps, which it must say before one is kept.")
 if 'id="drafts"' not in (ROOT / "privacy.html").read_text():
     refuse("privacy.html has no #drafts saying where what you have not sent is kept.")
 

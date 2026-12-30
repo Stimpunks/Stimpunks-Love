@@ -44,7 +44,7 @@ function noticeWords(rooms) {
   }
   function safePath(p) {
     if (typeof p !== 'string') return '/';
-    if (/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html)?(?:#cb=(?:props|messages))?$/.test(p)) return p;
+    if (/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html)?(?:#cb=(?:props|messages|todos))?$/.test(p)) return p;
     if (/^\/tasks\.html#\/(?:t\/k[A-Za-z0-9_-]{12}(?:\/c\/m[A-Za-z0-9_-]{12})?|inbox)$/.test(p)) return p;
     if (/^\/office\.html#\/(?:(?:c|g|k|mailings|templates)\/[cgknt][A-Za-z0-9_-]{12}|m\/[0-9a-f]{8,32})(?:\/c\/m[A-Za-z0-9_-]{12})?$/.test(p)) return p;
     if (/^\/forum\.html#\/c\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
@@ -210,6 +210,11 @@ function noticeWords(rooms) {
          message still opens its own page. */
       if (place || !tag || tag === 'world') url = '/chat.html#' + (place ? tag : 'world');
       var who = String(d.handle || 'Somebody').slice(0, 40);
+      // A reminder about a to-do (2026-12-30) opens To-dos.
+      if (d.why === 'todo') {
+        return { title: 'Reminder: a to-do of yours', body: typeof d.text === 'string' && d.text ? d.text : 'Open To-dos on the chat page to see it.',
+          url: safePath('/chat.html#cb=todos'), tag: 'cb-todo-' + String(d.todo || '') };
+      }
       /* A reminder you set (2026-10-29) opens the chat page on the message
          itself, and says so if the message has gone. */
       if (d.why === 'remind') {

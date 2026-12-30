@@ -5281,11 +5281,15 @@ room by room), **how long you have been in the call**, and **a second copy of th
 Slack's drafts: one box serves every channel and one every conversation, and until then the words in it, and a picture, went with you
 into the next. `draftFor` in `cb.js`, called by `bandShown`, `dmOpen` and `dmShowInbox`, says whose the box is now and swaps what is in
 it (words, picture or GIF, reply). **Anything that finishes later than it began (a send, a redraw, a GIF being fetched) asks which draft
-it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. **The Inbox and
-the Outbox are the first two groups of the chat page's list** (Ryan's ask, the same day: Unreads, Mentions, Replies to you, Bookmarks, Reminders
-and Conversations; Drafts and Sent), each row opening in the middle (`chatViewTop`, the view `top`), what is new listed straight under
-Unreads (`newUnder`), and that page has no tray and no Unreads part. Sent is a search for your own name (`sentLoad`), never a record. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
-private words on a shared computer, **a number beside Drafts**, and **an icon rail as Slack has**, a fourth column repeating the bar.
+it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. **The rail is the chat page's
+lists** (Ryan's call, the same day, over Claude's advice, after a mock-up): Home, DMs, Activity, Files and To-dos (`railMake`), each group of
+`chatChannels` carrying its `rail`, all of them built and one shown, because `chatHas` reads what is built. What is in the middle turns the
+rail (`railShown`, `TOP_RAIL`), so Back does too; on a phone it is a row over the Channels tab. A new row is an entry in `TOP_SAYS`,
+`TOP_RAIL` and `CHAT_VIEWS`. Sent, Pictures and GIFs are searches (`foundLoad`), never a record. **To-dos (`TODOS` in `lib.mjs`) are one
+person's**, sealed with the DM key through `updateDm(…, true)`, words or a pointer to a message and whether it is ticked, **nothing about
+when**; a reminder on one is a `{ todo }` entry in the Inbox's own list, never its words. The friendly edits there are a number on the rail,
+a streak, an overdue colour, and a shared list, which is Tasks. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
+private words on a shared computer, **a number beside Drafts**.
 
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
 the page around the docked radio was a second scroll on a phone. `chat.html` says `data-cb-app` (`inApp()` in `cb.js`,

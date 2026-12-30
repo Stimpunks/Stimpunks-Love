@@ -4219,7 +4219,8 @@ export async function channelActivity(who, s = store(), now = Date.now()) {
 export const SEARCH_PAGE = 25;      // results one answer holds
 export const SEARCH_WORDS = 200;    // characters of words one search may hold
 const SEARCH_TERMS = 10, SEARCH_NAMES = 10, SEARCH_IN = 60, SEARCH_PAGES = 40;
-export const SEARCH_HAS = ['link', 'picture', 'sticker', 'card'];
+// `gif` and `still` split a picture in two for the chat page's Files; `picture` is either.
+export const SEARCH_HAS = ['link', 'picture', 'sticker', 'card', 'gif', 'still'];
 const SEARCH_BY = ['any', 'person', 'bot'];
 const searchFold = (v) => String(v == null ? '' : v).normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 // The words as terms: a "quoted phrase" is one term, everything else a word.
@@ -4272,6 +4273,8 @@ export function searchMatches(m, q) {
   }
   for (const h of q.has) {
     const ok = h === 'picture' ? !!m.img
+      : h === 'gif' ? !!m.gif
+      : h === 'still' ? !!m.img && !m.gif
       : h === 'sticker' ? STICKERS.some((k) => m[k])
       : h === 'card' ? Array.isArray(m.links) && m.links.length > 0
       : /https?:\/\/|stimpunks\.world\//i.test(m.text || '') || (Array.isArray(m.links) && m.links.length > 0) || !!m.feed;
@@ -5640,6 +5643,7 @@ export const SAVED_MAX = 200;                       // bookmarks one person keep
 export const REMIND_MAX = 50;                       // reminders one person keeps
 export const REMIND_FAR = 366 * 86400000;           // how far ahead a reminder may be set
 const REMIND_ID = /^r[A-Za-z0-9_-]{10}$/;
+const TODO_ID = /^t[A-Za-z0-9_-]{10}$/;
 
 function inboxDoc(d) {
   d = plain(d);
@@ -5653,6 +5657,11 @@ function inboxDoc(d) {
   }
   const remind = [];
   for (const x of Array.isArray(d.remind) ? d.remind : []) {
+    // About a to-do of yours: which one, and never its words (TODOS, below).
+    if (x && TODO_ID.test(String(x.todo)) && REMIND_ID.test(String(x.r)) && typeof x.due === 'number' && isFinite(x.due)) {
+      remind.push({ r: x.r, todo: x.todo, due: x.due, told: x.told === true });
+      continue;
+    }
     const r = room(x && x.room), id = replyTo(x && x.id);
     if (!r || !id || !REMIND_ID.test(String(x.r)) || typeof x.due !== 'number' || !isFinite(x.due)) continue;
     remind.push({ r: x.r, room: r, id, due: x.due, told: x.told === true });
@@ -5742,20 +5751,160 @@ export async function remindersDue(who, s = store(), now = Date.now()) {
 export async function inboxSaved(who, s = store(), now = Date.now()) {
   if (!forumReader(who)) return null;
   const d = inboxDoc(await s.get(INBOX + dmKey(who.handle, who.since), { type: 'json' }));
+  const look = inboxLook(who, s);
+  const saved = [];
+  for (const x of d.saved) saved.push(await look(x));
+  const todos = d.remind.some((x) => x.todo) ? await readTodos(who, s) : [];
+  const remind = [];
+  for (const x of d.remind) {
+    const at = { r: x.r, due: x.due, come: x.due <= now };
+    const t = x.todo ? todos.find((y) => y.id === x.todo) : null;
+    if (!x.todo) remind.push({ ...(await look(x)), ...at });
+    else if (t) remind.push({ ...(t.msg ? await look({ room: t.room, id: t.msg }) : {}), ...at, todo: t.id, text: t.text });
+  }
+  return { saved, remind };
+}
+/* A message a bookmark, a reminder or a to-do points at, as it is on its channel now. */
+function inboxLook(who, s) {
   const logs = new Map();
-  async function look(x) {
+  return async function look(x) {
     const out = { room: x.room, id: x.id };
     if (!inboxHears(who, x.room)) return { ...out, shut: true };
     if (!logs.has(x.room)) logs.set(x.room, readTuned(x.room, s).then((l) => l.messages, () => []));
     const said = await logs.get(x.room), i = said.findIndex((m) => m.id === x.id);
     if (i < 0) return { ...out, gone: true };
     return { ...out, back: said.length - 1 - i, message: shape([said[i]])[0] };
+  };
+}
+
+/* ── TO-DOS (one request from our community, and Ryan's go, 2026-12-30) ────
+
+   A private list on the chat page, for a claimed username: a line of your own,
+   or a message you mean to come back to, ticked off when it is done. Nobody
+   else is ever sent it, a moderator included; Tasks is the team's list and has
+   nothing to do with this one. One blob a person, todos/<dmKey>, SEALED WITH
+   THE KEY DIRECT MESSAGES USE, because the words are private ones, and shut
+   without it (dmReady). Each holds its words, the message it points at if there
+   is one (which channel and which message, never its words, the bookmarks'
+   rule), whether it is ticked, and NOTHING ABOUT WHEN: not made, not ticked.
+
+   REMIND ME ABOUT ONE is a reminder in the Inbox's own list ({ todo } in place
+   of a message), so it comes due, is marked and is told exactly as those are;
+   the reminder holds which to-do and never its words. Ticking or deleting a
+   to-do takes its reminder with it.
+
+   Nothing is counted, nothing is overdue, and nothing says how long one has
+   been there. The friendly edits are a number beside To-dos, a streak, a tick
+   that says when, an overdue colour, and sharing one's list "so somebody can
+   help": the first four turn a list somebody asked for into a scoreboard, and
+   the last is Tasks. */
+const TODOS = 'todos/';
+export const TODO_KEEP = 200;                       // to-dos one person keeps, ticked ones included
+export const TODO_MAX = 280;                        // characters in one
+function todoDoc(d) {
+  const items = [], seen = new Set();
+  for (const x of Array.isArray(plain(d).items) ? d.items : []) {
+    if (!x || !TODO_ID.test(String(x.id)) || seen.has(x.id)) continue;
+    const text = typeof x.text === 'string' ? [...x.text].slice(0, TODO_MAX).join('') : '';
+    const msg = replyTo(x.msg), room = x.room === WORLD_CALL ? WORLD_CALL : roomTag(x.room);
+    if (!text && !(msg && room)) continue;
+    seen.add(x.id);
+    items.push({ id: x.id, text, ...(msg && room ? { room, msg } : {}), done: x.done === true });
   }
-  const saved = [];
-  for (const x of d.saved) saved.push(await look(x));
-  const remind = [];
-  for (const x of d.remind) remind.push({ ...(await look(x)), r: x.r, due: x.due, come: x.due <= now });
-  return { saved, remind };
+  return { items: items.slice(0, TODO_KEEP) };
+}
+const todoBlob = (who) => TODOS + dmKey(who.handle, who.since);
+const cleanTodo = (t) => (typeof t === 'string' ? t.replace(/\s+/g, ' ').trim() : '');
+async function readTodos(who, s) { return todoDoc(await getDm(todoBlob(who), s)).items; }
+const changeTodos = (who, change, s) => updateDm(todoBlob(who), todoDoc, change, s, true);
+
+/* Yours, as you put them, each with the message it points at as it is now, and
+   when you asked to be reminded of it. */
+export async function listTodos(who, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  const items = await readTodos(who, s), look = inboxLook(who, s), out = [];
+  const due = inboxDoc(await s.get(INBOX + dmKey(who.handle, who.since), { type: 'json' })).remind;
+  for (const t of items) {
+    const r = due.find((x) => x.todo === t.id);
+    out.push({ id: t.id, text: t.text, done: t.done, ...(t.msg ? { at: await look({ room: t.room, id: t.msg }) } : {}), ...(r ? { r: r.r, due: r.due, come: r.due <= now } : {}) });
+  }
+  return { todos: out };
+}
+/* A new one: your words, or a message on a channel you can hear, or both. */
+export async function addTodo(who, f, s = store()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  const text = cleanTodo(f && f.text), id = 't' + randomBytes(8).toString('base64url').slice(0, 10);
+  if ([...text].length > TODO_MAX) return { error: 'long' };
+  const item = { id, text, done: false };
+  if (f && f.msg != null) {
+    const room = f.room === WORLD_CALL || !f.room ? WORLD_CALL : roomTag(f.room), msg = replyTo(f.msg);
+    if (!room || !msg || !inboxHears(who, room)) return { error: 'which' };
+    if (!(await onTheAir(room, msg, s))) return { error: 'gone' };
+    item.room = room;
+    item.msg = msg;
+  } else if (!text) return { error: 'empty' };
+  let was = null;
+  const out = await changeTodos(who, (d) => {
+    // The same message twice is the one already there.
+    was = item.msg ? d.items.find((x) => !x.done && x.msg === item.msg && x.room === item.room) || null : null;
+    if (was) return null;
+    if (d.items.length >= TODO_KEEP) return { error: 'todos' };
+    return { items: [...d.items, item] };
+  }, s);
+  return out.error ? out : { id: was ? was.id : id, had: !!was };
+}
+/* Its words changed, or ticked, or unticked. */
+export async function setTodo(who, id, f, s = store()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  const text = f && f.text != null ? cleanTodo(f.text) : null, done = f && typeof f.done === 'boolean' ? f.done : null;
+  if (text !== null && [...text].length > TODO_MAX) return { error: 'long' };
+  const out = await changeTodos(who, (d) => {
+    const x = d.items.find((y) => y.id === id);
+    if (!x) return { error: 'todo' };
+    if (text === '' && !x.msg) return { error: 'empty' };
+    const next = { ...x, ...(text !== null ? { text } : {}), ...(done !== null ? { done } : {}) };
+    if (next.text === x.text && next.done === x.done) return null;
+    return { items: d.items.map((y) => (y === x ? next : y)) };
+  }, s);
+  if (out.error) return out;
+  if (done) await todoUnremind(who, [id], s);
+  return { id };
+}
+/* Deleted: one, or every one that is ticked. */
+export async function dropTodos(who, id, s = store()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  let gone = [];
+  await changeTodos(who, (d) => {
+    gone = d.items.filter((x) => (id === null ? x.done : x.id === id)).map((x) => x.id);
+    return gone.length ? { items: d.items.filter((x) => !gone.includes(x.id)) } : null;
+  }, s);
+  if (gone.length) await todoUnremind(who, gone, s);
+  return { gone: true };
+}
+async function todoUnremind(who, ids, s) {
+  const me = dmKey(who.handle, who.since);
+  const out = await updateDm(INBOX + me, inboxDoc, (d) => (d.remind.some((x) => ids.includes(x.todo)) ? { ...d, remind: d.remind.filter((x) => !ids.includes(x.todo)) } : null), s);
+  await noteDue(me, out, s);
+}
+/* Remind me about one of yours at `due`; one reminder each, the newest. */
+export async function remindTodo(who, id, due, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  if (typeof due !== 'number' || !isFinite(due) || due <= now || due > now + REMIND_FAR) return { error: 'when' };
+  if (!(await readTodos(who, s)).some((x) => x.id === id && !x.done)) return { error: 'todo' };
+  const me = dmKey(who.handle, who.since), r = 'r' + randomBytes(8).toString('base64url').slice(0, 10);
+  const out = await updateDm(INBOX + me, inboxDoc, (d) => {
+    const rest = d.remind.filter((x) => x.todo !== id);
+    if (rest.length >= REMIND_MAX) return { error: 'full' };
+    return { ...d, handle: who.handle, remind: [...rest, { r, todo: id, due: Math.floor(due), told: false }].sort((a, b) => a.due - b.due) };
+  }, s);
+  if (out.error) return out;
+  await noteDue(me, out, s);
+  return { r, due: Math.floor(due) };
 }
 
 /* Where you have been @mentioned, by name or as a role you hold, by somebody
@@ -5800,10 +5949,11 @@ export async function inboxReplies(who, s = store(), now = Date.now()) {
   return { replies: found.slice(0, SEARCH_PAGE).map((r) => ({ room: r.tag, back: r.back, message: shape([r.m])[0], to: shape([r.to])[0] })) };
 }
 
-/* Forget me, and deleting the username: the bookmarks and reminders, and the index's line. */
+/* Forget me, and deleting the username: the bookmarks, reminders and to-dos, and the index's line. */
 export async function forgetInbox(handle, since, s = store()) {
   const me = dmKey(handle, since);
   await s.delete(INBOX + me);
+  await s.delete(TODOS + me);
   await updateMap(REMIND_DUE, 'due', (map) => { if (!(me in map)) return false; delete map[me]; }, s);
   return true;
 }
@@ -11345,6 +11495,23 @@ export async function forumMentions(who, s = store(), now = Date.now()) {
   return out;
 }
 
+/* The pictures and files on posts in the topics the reader may see, the newest
+   first, for the chat page's Files (Ryan's ask, 2026-12-30): where each is and
+   what it is called, never the file itself, which its topic serves. Worked out
+   each time it is asked, and kept nowhere. */
+export const FORUM_FILES_SHOWN = 50;
+export async function forumFiles(who, mine = false, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return [];
+  const mark = authorMark(who), out = [];
+  for (const { t, c } of await readableTopics(who, s, now)) {
+    for (const p of t.posts) {
+      if (mine && p.by !== mark) continue;
+      for (const f of p.files || []) out.push({ topic: t.id, title: t.title, cat: c.name, post: p.id, handle: p.handle, t: p.t, kind: f.kind === 'pic' ? 'pic' : 'file', name: f.kind === 'pic' ? f.alt || '' : f.name || '' });
+    }
+  }
+  return out.sort((a, b) => b.t - a.t).slice(0, FORUM_FILES_SHOWN);
+}
+
 /* ── Copying from the CB ── */
 
 /* Whether everybody a category is for can already hear a private room, so
@@ -13078,7 +13245,10 @@ export async function noticeArchive(who, s = store(), now = Date.now()) {
   for (const x of items) {
     const d = { ...x.d };
     try {
-      if (d.kind === 'message' && typeof d.id === 'string') {
+      if (d.kind === 'message' && d.why === 'todo') {
+        const t = dmReady() ? (await readTodos(who, s)).find((y) => y.id === d.todo) : null;
+        if (t) d.text = noticeCut(t.text);
+      } else if (d.kind === 'message' && typeof d.id === 'string') {
         const room = typeof d.room === 'string' && d.room ? d.room : '';
         if (!room || roomAllows(who, room)) {
           if (!logs.has(room)) logs.set(room, readTuned(room || null, s).then((l) => l.messages, () => []));
@@ -13310,6 +13480,7 @@ export async function notifyReminder(me, handle, x, s = store(), mods, send = se
   if (send === sendPush && !pushReady()) return [];
   const to = foldHandle(handle);
   if (!to || !x) return [];
+  if (x.todo) return notifyTodo(me, to, x, s, mods, send);
   const room = x.room === WORLD_CALL ? '' : x.room;
   let msg = null;
   try { msg = (await readTuned(x.room, s)).messages.find((m) => m.id === x.id) || null; } catch (e) { msg = null; }
@@ -13330,6 +13501,22 @@ export async function notifyReminder(me, handle, x, s = store(), mods, send = se
     const payload = { kind: 'message', why: 'remind', handle: msg ? msg.handle : '', room, text, what, id: x.id };
     if (forumRoom(room)) payload.place = forumPlace(room);
     sends.push({ id, d, payload, opts: { urgency: 'high' } });
+  }
+  return deliver(sends, gone, s, send);
+}
+
+/* A to-do you asked to be reminded about: its words, or that it is about a
+   message, to your own devices and nobody else's, under the reminders' switch. */
+async function notifyTodo(me, to, x, s, mods, send) {
+  const devs = await readDevices(s), sends = [], gone = [];
+  for (const [id, d] of Object.entries(devs)) {
+    if (!d || d.fold !== to || !wants(d.want, 'reminders')) continue;
+    const who = await deviceWho(d, s, mods);
+    if (!who) { gone.push(id); continue; }
+    if (!who.account || dmKey(who.handle, who.since) !== me) continue;
+    const t = dmReady() ? (await readTodos(who, s)).find((y) => y.id === x.todo) : null;
+    if (!t) continue;
+    sends.push({ id, d, payload: { kind: 'message', why: 'todo', todo: t.id, text: d.want.words !== false ? noticeCut(t.text) : '' }, opts: { urgency: 'high' } });
   }
   return deliver(sends, gone, s, send);
 }

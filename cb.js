@@ -1412,6 +1412,8 @@
     home.title = 'Home: what is on the street and what is new';
     if (location.pathname === '/home.html' || location.pathname === '/home') home.setAttribute('aria-current', 'page');
     home.appendChild(homeIcon());
+    // The chat page's rail has a Home of its own, the channels, so this is a row under it there.
+    home.hidden = chat;
     name.appendChild(home);
     /* THE TELEPORTER, where "CH 19" used to sit. Ryan, 2026-09-26: the channel
        number was decoration, and the radio now knows every room on the street.
@@ -1444,7 +1446,7 @@
     ib.setAttribute('aria-expanded', 'false');
     ib.setAttribute('aria-controls', 'cb-ib-panel');
     ib.addEventListener('click', function () { me.setInbox(me.ibPanel.hidden); });
-    // The chat page's list has the Inbox in it, by name (Ryan, 2026-12-30).
+    // The chat page has it on the rail, under Activity and To-dos (Ryan, 2026-12-30).
     ib.hidden = chat;
     name.appendChild(ib);
     /* CHAT (Ryan's proposal, 2026-10-30): a speech bubble beside the Inbox
@@ -1667,7 +1669,7 @@
        to reach), and what is about the channel picked and who is around stand
        on the right, after the channel, the way chat lays them out. See
        chatMake. Unreads was a part of its own above them until 2026-12-30;
-       it is the first row of the list's Inbox now, and what the part held is
+       it is a row of the rail's Activity now, and what the part held is
        in the middle when that row is opened (chatViewTop). */
     var newSec = this.newSec = chat ? el('div', 'cb-top-new') : null;
     var chansSec = chat ? part('cb-sec--chans', 'Channels', 0) : null;
@@ -2696,7 +2698,7 @@
     box.appendChild(trimFoot);
     box.appendChild(sideL);
     box.appendChild(sideR);
-    if (inApp()) { this.appMake(); this.meMake(); }
+    if (inApp()) { this.appMake(); this.meMake(); this.railMake(); }
     if (window.ResizeObserver) new ResizeObserver(function () { me.drawArt(); }).observe(trimTop);
 
     fold.addEventListener('click', function () { me.setFolded(!me.state.folded); });
@@ -2809,7 +2811,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b1910a8d9b';
+    sheet.href = '/cb.css?v=1c3c2b1aea';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -4480,7 +4482,7 @@
     if (VOICE) items.push(this.readBtn(m, li));
     /* BOOKMARK and REMIND ME (2026-10-29), into the Inbox, for a claimed
        username, never in a room that keeps to itself. */
-    if (forumPass(this.state.pass) && !(offList() && this.tunedRoom())) { items.push(this.saveBtn(m)); items.push(this.remindBtn(m, li)); }
+    if (forumPass(this.state.pass) && !(offList() && this.tunedRoom())) { items.push(this.saveBtn(m)); items.push(this.remindBtn(m, li)); items.push(this.todoBtn(m)); }
     /* EDIT is on your own messages, and only yours, even for the base (Ryan,
        2026-10-18): which are yours to edit is canEdit's rule in lib.mjs,
        asked again by the server. */
@@ -5349,17 +5351,23 @@
     // After Community. With no order yet because the street could not be
     // reached, it is there with Look again and nothing under it.
     groups.splice(2, 0, { key: 'recent', name: 'Recently active', rooms: chatRecent(groups), again: !!(radio && radio.chatActLost && !radio.chatOrder) });
-    /* THE INBOX AND THE OUTBOX, above Information (Ryan's ask, 2026-12-30), in
-       place of the bar's tray and the Unreads part, on this page only: each
-       row opens in the middle (chatViewTop). What is new is listed straight
-       under Unreads as well (newsShown), so it is still one press away. A dot
-       at most, never a number. */
+    /* THE RAIL'S FIVE LISTS (Ryan's ask, 2026-12-30, after Slack's; see
+       railMake). Every group belongs to one, and all of them are built, so a
+       channel is always there to go to; only the list picked is shown. */
+    groups.forEach(function (g) { g.rail = 'home'; });
     if (radio && radio.topSec) {
       var tops = function (list) { return list.map(function (k) { return { top: k, tag: 'top|' + k, name: TOP_SAYS[k][0] }; }); };
-      groups.unshift(
-        { key: 'inbox', name: 'Inbox', rooms: tops(forumPass(s.pass) ? ['unreads', 'mentions', 'replies', 'saved', 'remind'] : ['unreads'])
-          .concat(radio.dmBox ? [{ dm: '', name: 'Conversations' }] : []) },
-        { key: 'outbox', name: 'Outbox', rooms: tops(['drafts', 'sent']) });
+      var claimed = forumPass(s.pass);
+      groups = groups.filter(function (g) { return g.key !== 'dm'; });
+      groups.unshift({ key: 'top', bare: true, rail: 'home', name: 'Yours', rooms: tops(['drafts', 'sent']).concat([{ go: '/home.html', tag: 'go|home', name: 'The CB\u2019s Home page' }]) });
+      groups.push(
+        { key: 'dmtop', bare: true, rail: 'dms', name: 'Your direct messages', rooms: radio.dmBox ? [{ dm: '', name: 'Conversations' }] : [] },
+        { key: 'asking', rail: 'dms', name: 'Asking', rooms: dms.filter(function (r) { return r.asking; }) },
+        { key: 'dm', rail: 'dms', name: 'Direct messages', rooms: dms.filter(function (r) { return !r.asking; }) },
+        { key: 'act', bare: true, rail: 'act', name: 'Activity', rooms: tops(claimed ? ['activity', 'unreads', 'mentions', 'replies'] : ['unreads']) },
+        { key: 'files', bare: true, rail: 'files', name: 'Files', rooms: tops(claimed ? ['pictures', 'gifs', 'files'] : ['pictures', 'gifs']) },
+        { key: 'from', rail: 'files', name: 'From', rooms: [{ from: 'all', tag: 'from|all', name: 'Everybody' }, { from: 'me', tag: 'from|me', name: 'Only me' }] },
+        { key: 'todo', bare: true, rail: 'todo', name: 'To-dos', rooms: claimed ? tops(['todo', 'remind', 'saved', 'done']) : [] });
     }
     return groups.filter(function (g) { return g.rooms.length || g.again; });
   }
@@ -5451,7 +5459,7 @@
      radio's own file. A view is recorded once the change that made it is
      done (a microtask later), so opening a conversation from Events is one
      step and not three; walking the history replaces rather than pushes. */
-  var CHAT_VIEWS = /^(channel|events|all|dm|search|unreads|mentions|replies|saved|remind|drafts|sent)$/;
+  var CHAT_VIEWS = /^(channel|events|all|dm|search|activity|unreads|mentions|replies|pictures|gifs|files|todo|remind|saved|done|drafts|sent)$/;
   var chatMemo = {}, chatWalking = false;
   function chatStepOf(s) {
     var x = s && typeof s === 'object' ? s.loveChat : null;
@@ -5555,7 +5563,7 @@
     btn.focus();
     var v = chatNowView(), room = chatRoom();
     var says = v.view === 'dm' ? (isGroup(v.handle) ? 'The group ' : 'With ') + dmName(v.handle) : v.view === 'all' ? 'Conversations' : v.view === 'events' ? 'Events'
-      : v.view === 'search' ? 'Search results' : TOP_SAYS[v.view] ? TOP_SAYS[v.view][0] : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
+      : v.view === 'search' ? 'Search results' : TOP_SAYS[v.view] ? radio.topH.textContent : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
     // Emptied first, so the same words twice are still said twice.
     this.histSaid.textContent = '';
     setTimeout(function () { if (radio === me) me.histSaid.textContent = 'Now showing ' + says + '.'; }, 50);
@@ -5588,8 +5596,7 @@
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
     this.topMake();
     this.chatFolded = {};
-    // Whether the Inbox and the Outbox are folded is remembered; the other groups open afresh.
-    (Array.isArray(this.state.chatShut) ? this.state.chatShut : []).forEach(function (k) { if (k === 'inbox' || k === 'outbox') me.chatFolded[k] = true; });
+    this.rail = 'home';
     this.chatLinks = [];
     var t = this.chatToggle = el('button', 'cb-btn cb-chans-toggle');
     t.type = 'button';
@@ -5652,6 +5659,8 @@
     body.appendChild(find);
     body.appendChild(sortLab);
     body.appendChild(sortRow);
+    // Finding and sorting channels are the rail's Home's (railShown).
+    this.railHome = [lab, find, sortLab, sortRow, this.chatSortSaid];
     body.appendChild(this.chatSortSaid);
     // What a channel's menu did: Copied, Following, and the rest.
     this.chatMenuSaid = el('p', 'cb-quiet cb-chans-said');
@@ -5700,7 +5709,16 @@
       if (inApp()) me.appTo('chat');
       var narrow = !me.chatWide();
       if (narrow) me.chatOpen(false);
-      // Mentions and Drafts, which are not in the address either.
+      // A page of the street, which is an ordinary link.
+      if (a.dataset.go) return;
+      // Whose pictures and files: everybody's, or yours.
+      if (a.dataset.from) {
+        me.filesMine = a.dataset.from === 'me';
+        me.chatViewTop(me.chatView === 'top' && TOP_RAIL[me.topWhich] === 'files' ? me.topWhich : 'pictures');
+        if (narrow) me.topH.focus();
+        return;
+      }
+      // The rail's own rows, which are not in the address either.
       if (a.dataset.top) {
         me.chatViewTop(a.dataset.top);
         if (narrow) me.topH.focus();
@@ -6673,19 +6691,105 @@
     this.chatView = 'channel';
   };
 
-  /* THE INBOX'S AND THE OUTBOX'S ROWS, IN THE MIDDLE (Ryan's asks, 2026-12-30):
-     each opens where the channel was, as Events opens, and the channel goes on
-     listening. The Inbox's are its tray's tabs elsewhere, drawn by the same
-     functions from the same answers, asked for when a row is opened and on Look
-     again; Unreads is the part's own list, words and Follow every room. DRAFTS
-     is draftList, out of this page's memory; it asks nothing and sends nothing.
-     SENT is a search for what you have said (sentLoad), and keeps nothing. */
+  /* THE RAIL, down the far left of the chat page (Ryan's ask, 2026-12-30, after
+     Slack's; asked about, mocked up, and built as drawn): Home, DMs, Activity,
+     Files and To-dos, each with a list of its own beside it, in place of the
+     bar's tray, the Unreads part and, for an hour that day, an Inbox and an
+     Outbox at the top of the channels. HOME is the channels, with Drafts and
+     Sent over them. On a wide window pressing one opens its first thing in the
+     middle too; on a phone it is a row at the top of the Channels tab and only
+     changes the list, because the middle is another tab. Whatever is in the
+     middle turns the rail to its list (railShown), so Back does as well. A dot
+     at most, never a number, and which was picked is kept nowhere. */
+  var RAIL = [['home', 'Home', 'Channels'], ['dms', 'DMs', 'Direct messages'], ['act', 'Activity', 'Activity'], ['files', 'Files', 'Files'], ['todo', 'To-dos', 'To-dos']];
+  // Which list each row opened in the middle belongs to.
+  var TOP_RAIL = { drafts: 'home', sent: 'home', activity: 'act', unreads: 'act', mentions: 'act', replies: 'act',
+    pictures: 'files', gifs: 'files', files: 'files', todo: 'todo', remind: 'todo', saved: 'todo', done: 'todo' };
+  Radio.prototype.railMake = function () {
+    var me = this, nav = this.railBox = el('nav', 'cb-rail');
+    nav.setAttribute('aria-label', 'The chat\u2019s lists');
+    this.railBtns = {};
+    RAIL.forEach(function (t) {
+      var b = me.railBtns[t[0]] = el('button', 'cb-rail__btn');
+      b.type = 'button';
+      b.dataset.label = t[1];
+      b.appendChild(railIcon(t[0]));
+      b.appendChild(el('span', 'cb-rail__words', t[1]));
+      b.addEventListener('click', function () { me.railPick(t[0]); });
+      nav.appendChild(b);
+    });
+    var parts = this.box.querySelector('.cb-set--parts');
+    parts.insertBefore(nav, parts.querySelector('.cb-col--a'));
+    this.railShown();
+  };
+  Radio.prototype.railPick = function (k) {
+    if (this.chatFind.value) this.chatFind.value = '';
+    this.rail = k;
+    if (this.chatWide()) {
+      if (k === 'home') { if (this.chatView !== 'channel') this.chatViewChannel(); }
+      else if (k === 'dms') { if (this.dmBox && this.chatView !== 'dm') this.chatAllMessages(); }
+      else if (this.chatView !== 'top' || TOP_RAIL[this.topWhich] !== k) this.chatViewTop(!forumPass(this.state.pass) && k === 'act' ? 'unreads' : { act: 'activity', files: 'pictures', todo: 'todo' }[k]);
+    }
+    this.railShown();
+    this.chatFilter();
+  };
+  Radio.prototype.railShown = function () {
+    if (!this.railBtns) return;
+    // What is in the middle has changed: its list is the one beside it. A search is every list's.
+    var v = this.chatView, at = v + '|' + (v === 'top' ? this.topWhich : '');
+    if (at !== this.railAt) {
+      this.railAt = at;
+      var to = v === 'top' ? TOP_RAIL[this.topWhich] : v === 'dm' ? 'dms' : v === 'search' ? '' : 'home';
+      if (to && to !== this.rail) { this.rail = to; this.chatFilter(); }
+    }
+    var n = this.news, dot = { dms: !!(n && n.dms && n.dms.length), act: !!this.newsAny, todo: !!(n && n.due) }, now = this.rail;
+    for (var k in this.railBtns) {
+      if (k === now) this.railBtns[k].setAttribute('aria-current', 'true'); else this.railBtns[k].removeAttribute('aria-current');
+      markNew(this.railBtns[k], !!dot[k]);
+    }
+    this.railHome.forEach(function (x) { x.hidden = now !== 'home'; });
+    var name = RAIL.filter(function (t) { return t[0] === now; })[0][2];
+    var h = this.chatSec.querySelector(':scope > .cb-h');
+    if (h.textContent !== name) { h.textContent = name; this.chatGroupsBox.setAttribute('aria-label', name); }
+  };
+  function railIcon(kind) {
+    if (kind === 'dms') return appIcon('chat');
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'cb-app-tab__art');
+    var p = document.createElementNS(SVGNS, 'path');
+    var at = { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      d: kind === 'home' ? 'M4 11.5 12 4.5l8 7M6 10v9.5h4.5V14h3v5.5H18V10'
+        : kind === 'act' ? 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4'
+        : kind === 'files' ? 'M4 6.5h6l2 2.5h8v10H4zM7 4h6'
+        : 'M20.5 12a8.5 8.5 0 1 1-4-7.2M8.5 11.5l3 3 8-8.5' };
+    for (var k in at) p.setAttribute(k, at[k]);
+    svg.appendChild(p);
+    return svg;
+  }
+
+  /* THE RAIL'S ROWS, IN THE MIDDLE: each opens where the channel was, as Events
+     opens, and the channel goes on listening. Activity's and two of To-dos' are
+     the Inbox's tabs elsewhere, drawn by the same functions from the same
+     answers, asked for when a row is opened and on Look again; Unreads is the
+     part's own list, words and Follow every room. DRAFTS is draftList, out of
+     this page's memory; it asks nothing and sends nothing. SENT, PICTURES and
+     GIFS are searches (foundLoad) and keep nothing. TO-DOS are the server's,
+     sealed, and nobody else's (todoLoad). */
   var TOP_SAYS = {
+    activity: ['All', 'Where somebody has @mentioned you or replied to you, the newest first, while the messages are still there. Worked out when you open this, and kept nowhere.'],
     unreads: ['Unreads', 'What has been said since you last read it, on World, in the rooms you follow and in your conversations.'],
     mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
     replies: ['Replies to you', 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this, and kept nowhere. Replies in a conversation are in the conversation.'],
-    saved: ['Bookmarks', 'Messages you bookmarked, under a message’s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'],
-    remind: ['Reminders', 'Messages you asked to be reminded about, under a message’s three dots, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'],
+    pictures: ['Pictures', 'Pictures on the channels you can hear, the newest first, while their messages are still there. Found when you open this, and kept nowhere. Pictures in a conversation stay in it.'],
+    gifs: ['GIFs', 'GIFs on the channels you can hear, the newest first, while their messages are still there. Each is still until you press it.'],
+    files: ['In the forums', 'Pictures and files on posts in the forums you can read, the newest first. Go to it opens the post.'],
+    todo: ['To do', 'Your own list. Nobody else can see it, our moderators included. Add to my to-dos, under a message\u2019s three dots, puts a message on it.'],
+    remind: ['Reminders', 'Messages and to-dos you asked to be reminded about, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'],
+    saved: ['Bookmarks', 'Messages you bookmarked, under a message\u2019s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'],
+    done: ['Done', 'What you have ticked. Untick one to put it back, or clear them all.'],
     drafts: ['Drafts', 'What you have written and not sent, on each channel and in each conversation. Drafts are kept only in this page, so they go when it closes or reloads, and nobody else ever sees them.'],
     sent: ['Sent', 'What you have said on the channels you can hear, the newest first, while it is still there. Worked out when you open this, and kept nowhere. What you have said to somebody in a conversation is in the conversation.']
   };
@@ -6705,14 +6809,18 @@
     this.topMore = el('button', 'cb-btn cb-ib-again', 'More');
     this.topMore.type = 'button';
     this.topMore.hidden = true;
-    this.topMore.addEventListener('click', function () { me.sentLoad(me.sentPage + 1); });
+    this.topMore.addEventListener('click', function () { me.foundLoad(me.foundPage + 1); });
+    this.todoForm = this.todoMake();
+    this.todoClear = el('button', 'cb-btn cb-ib-again', 'Clear the ticked ones');
+    this.todoClear.type = 'button';
+    this.todoClear.addEventListener('click', function () { me.todoDo({ cleared: true }, 'Cleared.', function () { return me.topH; }); });
     this.topSaid = el('p', 'cb-said');
     this.topSaid.setAttribute('role', 'status');
     this.topUndo = el('button', 'cb-btn cb-ib-again', 'Put it back');
     this.topUndo.type = 'button';
     this.topUndo.hidden = true;
     this.topUndo.addEventListener('click', function () { me.draftBack(); });
-    [this.topAbout, this.topSaid, this.topUndo, this.topList, this.newSec, this.topNone, this.topMore, this.topAgain].forEach(function (x) { sec.appendChild(x); });
+    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.newSec, this.topNone, this.topMore, this.topAgain].forEach(function (x) { sec.appendChild(x); });
     // What is new, straight under the Unreads row: kept, so drawing the channels again moves nothing in it.
     this.newUnder = el('ul', 'cb-new-list cb-new-under');
     this.newUnder.hidden = true;
@@ -6720,11 +6828,14 @@
   };
   // Asked when a row is opened and on Look again, never on a timer.
   Radio.prototype.topAsk = function (again) {
-    if (this.topWhich === 'sent') this.sentLoad(0);
+    var w = this.topWhich;
+    if (w === 'sent' || w === 'pictures' || w === 'gifs') this.foundLoad(0);
+    else if (w === 'files') this.filesLoad();
+    else if (w === 'activity') this.activityLoad();
+    else if (w === 'todo' || w === 'done') this.todoLoad();
     else this.ibLoad(this.topWhich, again, this.topList, this.topNone);
   };
-  /* The dots on the Inbox: Unreads while something is new, Reminders while one
-     has come due, and the heading for either while it is folded. */
+  // The dots on the rows: Unreads while something is new, Reminders while one has come due.
   Radio.prototype.topMarks = function () {
     var me = this, due = !!(this.news && this.news.due), any = !!this.newsAny;
     (this.chatLinks || []).forEach(function (x) {
@@ -6734,7 +6845,7 @@
       x.a.classList.toggle('cb-chan--new', on);
       if (x.top === 'drafts') me.draftMark(x, me.draftList().length > 0, ' unsent');
     });
-    (this.chatGroupEls || []).forEach(function (g) { if (g.key === 'inbox') markNew(g.button, (any || due) && !!me.chatFolded.inbox); });
+    this.railShown();
   };
   Radio.prototype.chatViewTop = function (which) {
     var there = this.chatView === 'top' && this.topWhich === which;
@@ -6746,7 +6857,10 @@
     this.topWhich = which;
     this.chatChan.hidden = true;
     this.topSec.hidden = false;
-    this.topH.textContent = TOP_SAYS[which][0];
+    this.topH.textContent = which === 'activity' ? 'Activity' : which === 'files' ? 'Files in the forums' : TOP_SAYS[which][0];
+    this.todoForm.hidden = which !== 'todo';
+    this.todoClear.hidden = true;
+    this.topList.classList.toggle('cb-file-grid', which === 'pictures' || which === 'gifs');
     this.topAbout.textContent = TOP_SAYS[which][1];
     this.topSaid.textContent = '';
     this.topUndo.hidden = true;
@@ -6841,7 +6955,7 @@
          over every channel searched, and never a count per channel, per
          person or of anything else. */
   var SEARCH_HAS = { link: 'link', links: 'link', picture: 'picture', pictures: 'picture', image: 'picture', images: 'picture',
-    sticker: 'sticker', stickers: 'sticker', card: 'card', cards: 'card', embed: 'card', embeds: 'card' };
+    gif: 'gif', gifs: 'gif', sticker: 'sticker', stickers: 'sticker', card: 'card', cards: 'card', embed: 'card', embeds: 'card' };
   var SEARCH_BY = { user: 'person', person: 'person', people: 'person', bot: 'bot', bots: 'bot' };
   var SEARCH_TOKEN = /(^|\s)(from|mentions|has|in|before|after|during|author-type):(?:"([^"]*)"|(\S+))/gi;
   var SEARCH_HINT = 'Words to find, and Discord’s filters if you like them: from:name, mentions:name, has:link, ' +
@@ -7021,7 +7135,7 @@
     var seen = {}, list = [];
     chatChannels(this.state).forEach(function (g) {
       g.rooms.forEach(function (r) {
-        if (r.dm != null || r.ev || r.top || !r.tag || seen[r.tag]) return;
+        if (r.dm != null || r.ev || r.top || r.go || r.from || !r.tag || seen[r.tag]) return;
         seen[r.tag] = true;
         list.push({ tag: r.tag, name: r.tag === WORLD_CALL ? 'World' : r.name || r.tag });
       });
@@ -7317,6 +7431,8 @@
         if (evView) { x.a.setAttribute('aria-current', 'page'); focus = x.a; } else x.a.removeAttribute('aria-current');
         return;
       }
+      if (x.go) return;
+      if (x.from) { x.a.setAttribute('aria-pressed', String((x.from === 'me') === !!me.filesMine)); return; }
       if (x.top) {
         if (topView && me.topWhich === x.top) { x.a.setAttribute('aria-current', 'true'); focus = x.a; } else x.a.removeAttribute('aria-current');
         return;
@@ -7330,12 +7446,13 @@
       if (fresh !== x.a.classList.contains('cb-chan--new')) { markNew(x.a, fresh); x.a.classList.toggle('cb-chan--new', fresh); }
     });
     this.topMarks();
+    this.railShown();
     this.chatRove(focus);
     var world = tuned === WORLD_CALL;
     /* THE TAB SAYS WHAT IS IN THE MIDDLE (2026-12-29). A title goes into the
        browser's history, so a conversation is only Messages, a search only
        Search and a staff channel only Staff, never who, what for or which. */
-    document.title = (this.chatView === 'search' ? 'Search' : dmView ? 'Messages' : evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : world ? 'World' :
+    document.title = (this.chatView === 'search' ? 'Search' : dmView ? 'Messages' : evView ? 'Events' : topView ? this.topH.textContent : world ? 'World' :
       room.locked || chatSpec().staff.some(function (x) { return x.tag === tuned; }) ? 'Staff' : room.name) + ' \u2014 ' + CHAT_TITLE;
     this.chanH.textContent = '';
     if (!world) { var hash = el('span', 'cb-chan-hash', '#'); hash.setAttribute('aria-hidden', 'true'); this.chanH.appendChild(hash); }
@@ -7351,7 +7468,7 @@
     }
     this.chatGoLink.href = room.path;
     this.chatGoLink.textContent = world ? 'Go to the World room' : room.forum ? 'Go to ' + room.name + ' in the forums' : 'Go to ' + room.name;
-    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'Conversations') : world ? 'World' : '#' + room.name);
+    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? this.topH.textContent : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'Conversations') : world ? 'World' : '#' + room.name);
     if (this.chatAfterPick) {
       this.chatAfterPick = false;
       (evView ? this.evH : this.chanH).focus();
@@ -7440,7 +7557,7 @@
     if (!inChat() || !this.chatLinks) return;
     var me = this;
     this.chatLinks.forEach(function (x) {
-      if (x.dm != null || x.ev || x.top) return;
+      if (x.dm != null || x.ev || x.top || x.go || x.from) return;
       var names = me.callersOf(x.tag);
       var sig = callSig(names);
       if (x.callSig === sig) return;
@@ -7483,8 +7600,9 @@
       var ul = el('ul', 'cb-chan-list');
       ul.id = 'cb-chans-' + g.key;
       b.setAttribute('aria-controls', ul.id);
-      h.appendChild(b);
-      wrap.appendChild(h);
+      // The first rows of a list are under its own name already, and do not fold.
+      if (g.bare) ul.setAttribute('aria-label', g.name);
+      else { h.appendChild(b); wrap.appendChild(h); }
       g.rooms.forEach(function (r) {
         var li = el('li'), a;
         /* EVENTS, a list and no channel, so with no menu, and saying "on now"
@@ -7499,6 +7617,18 @@
           var note = me.chatEvNote = el('span', 'cb-chan-note', 'on now');
           note.hidden = true;
           a.appendChild(note);
+        } else if (r.go) {
+          a = el('a', 'cb-chan');
+          a.href = r.go;
+          a.dataset.tag = r.tag;
+          a.dataset.go = '1';
+          a.appendChild(el('span', 'cb-chan-name', r.name));
+        } else if (r.from) {
+          a = el('button', 'cb-chan cb-chan--dm');
+          a.type = 'button';
+          a.dataset.tag = r.tag;
+          a.dataset.from = r.from;
+          a.appendChild(el('span', 'cb-chan-name', r.name));
         } else if (r.top) {
           a = el('button', 'cb-chan cb-chan--dm');
           a.type = 'button';
@@ -7528,7 +7658,7 @@
         li.appendChild(a);
         if (r.top === 'unreads') li.appendChild(me.newUnder);
         // A channel's own menu, beside it, and a conversation's (see chanMenu); Conversations has none.
-        if (!r.ev && !r.top && (r.dm == null || r.dm)) {
+        if (!r.ev && !r.top && !r.go && !r.from && (r.dm == null || r.dm)) {
           li.className = 'cb-chan-row';
           var mb0 = el('button', 'cb-btn cb-ico cb-chan-menu');
           mb0.type = 'button';
@@ -7558,21 +7688,16 @@
           });
         }
         ul.appendChild(li);
-        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : r.top ? { tag: r.tag, a: a, li: li, top: r.top } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm, label: a.dataset.label });
+        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : r.top ? { tag: r.tag, a: a, li: li, top: r.top } : r.go || r.from ? { tag: r.tag, a: a, li: li, go: r.go, from: r.from } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm, label: a.dataset.label });
       });
       wrap.appendChild(ul);
       if (g.key === 'recent') wrap.appendChild(me.chatActRow);
       box.appendChild(wrap);
-      var ge = { key: g.key, name: g.name, wrap: wrap, ul: ul, button: b };
+      var ge = { key: g.key, name: g.name, rail: g.rail, wrap: wrap, ul: ul, button: b };
       me.chatGroupEls.push(ge);
       if (me.chatArranging && chatSortable(g.key)) me.chatDrags(ge);
       b.addEventListener('click', function () {
         me.chatFolded[g.key] = !me.chatFolded[g.key];
-        if (g.key === 'inbox' || g.key === 'outbox') {
-          me.state.chatShut = ['inbox', 'outbox'].filter(function (k) { return me.chatFolded[k]; });
-          save(me.state);
-        }
-        me.topMarks();
         me.chatFilter();
       });
     });
@@ -7618,7 +7743,8 @@
         if (!x.li.hidden) shown++;
       });
       any = any || shown > 0;
-      g.wrap.hidden = !!hit && !shown;
+      // While something is being looked for, every list is; otherwise only the one the rail is on.
+      g.wrap.hidden = hit ? !shown : g.rail !== me.rail;
       var open = !!hit || !me.chatFolded[g.key];
       g.ul.hidden = !open;
       if (g.key === 'recent') me.chatActRow.hidden = !open || !!hit;
@@ -12114,7 +12240,7 @@
     }
     function safePath(p) {
       if (typeof p !== 'string') return '/';
-      if (/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html)?(?:#cb=(?:props|messages))?$/.test(p)) return p;
+      if (/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html)?(?:#cb=(?:props|messages|todos))?$/.test(p)) return p;
       if (/^\/tasks\.html#\/(?:t\/k[A-Za-z0-9_-]{12}(?:\/c\/m[A-Za-z0-9_-]{12})?|inbox)$/.test(p)) return p;
       if (/^\/office\.html#\/(?:(?:c|g|k|mailings|templates)\/[cgknt][A-Za-z0-9_-]{12}|m\/[0-9a-f]{8,32})(?:\/c\/m[A-Za-z0-9_-]{12})?$/.test(p)) return p;
       if (/^\/forum\.html#\/c\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
@@ -12280,6 +12406,11 @@
            message still opens its own page. */
         if (place || !tag || tag === 'world') url = '/chat.html#' + (place ? tag : 'world');
         var who = String(d.handle || 'Somebody').slice(0, 40);
+        // A reminder about a to-do (2026-12-30) opens To-dos.
+        if (d.why === 'todo') {
+          return { title: 'Reminder: a to-do of yours', body: typeof d.text === 'string' && d.text ? d.text : 'Open To-dos on the chat page to see it.',
+            url: safePath('/chat.html#cb=todos'), tag: 'cb-todo-' + String(d.todo || '') };
+        }
         /* A reminder you set (2026-10-29) opens the chat page on the message
            itself, and says so if the message has gone. */
         if (d.why === 'remind') {
@@ -13170,17 +13301,19 @@
     none.hidden = !!ul.firstChild;
     none.textContent = 'Nobody has replied to a message of yours that is still on a channel you can hear.';
   };
-  /* SENT: a search for your own name (searchChannels), a page at a time, so it
-     is every channel you can hear and never a conversation or a room that
+  /* SENT, PICTURES AND GIFS: a search (searchChannels), a page at a time, so
+     each is every channel you can hear and never a conversation or a room that
      keeps to itself. Nothing says how many. */
-  Radio.prototype.sentLoad = function (page) {
-    var me = this, ul = this.topList, none = this.topNone;
-    if (this.sentBusy) return;
-    this.sentBusy = true;
-    if (!page) { ul.textContent = ''; none.hidden = false; none.textContent = 'Looking…'; }
+  Radio.prototype.foundLoad = function (page) {
+    var me = this, ul = this.topList, none = this.topNone, w = this.topWhich, mine = w === 'sent' || !!this.filesMine;
+    var ask = this.foundAsk = { w: w, mine: mine };
+    if (!page) { ul.textContent = ''; none.hidden = false; none.textContent = 'Looking\u2026'; }
     this.topMore.hidden = true;
-    call('/cb/search', { body: { from: [this.state.handle], order: 'new', page: page } }, this.state.pass).then(function (r) {
-      if (me.chatView !== 'top' || me.topWhich !== 'sent') return;
+    var q = { order: 'new', page: page };
+    if (mine) q.from = [this.state.handle];
+    if (w !== 'sent') q.has = [w === 'gifs' ? 'gif' : 'still'];
+    call('/cb/search', { body: q }, this.state.pass).then(function (r) {
+      if (me.foundAsk !== ask || me.chatView !== 'top' || me.topWhich !== w) return;
       if (r.status === 401) return me.lost();
       if (r.status !== 200 || !r.body || !Array.isArray(r.body.results)) {
         none.hidden = false;
@@ -13188,15 +13321,240 @@
         me.topMore.hidden = !page;
         return;
       }
-      me.sentPage = page;
+      me.foundPage = page;
       var first = null;
-      r.body.results.forEach(function (x) { if (x.message && typeof x.message.id === 'string') { var li = me.ibHit(x); first = first || li; ul.appendChild(li); } });
+      r.body.results.forEach(function (x) {
+        if (!x.message || typeof x.message.id !== 'string') return;
+        var li = w === 'sent' ? me.ibHit(x) : me.fileLi(x);
+        first = first || li;
+        ul.appendChild(li);
+      });
       none.hidden = !!ul.firstChild;
-      none.textContent = 'Nothing of yours is on a channel you can hear.';
+      none.textContent = w === 'sent' ? 'Nothing of yours is on a channel you can hear.' : 'No ' + (w === 'gifs' ? 'GIFs' : 'pictures') + (mine ? ' of yours' : '') + ' on a channel you can hear just now.';
       me.topMore.hidden = !r.body.more;
       if (page && first) { var go = first.querySelector('.cb-hit-jump'); if (go) go.focus(); }
-    }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; })
-      .then(function () { me.sentBusy = false; });
+    }, function () { if (me.foundAsk !== ask) return; none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
+  };
+  // One picture or GIF, as its message draws it, with whose, where and Go to it.
+  Radio.prototype.fileLi = function (x) {
+    var li = el('li', 'cb-file'), head = el('p', 'cb-head');
+    li.appendChild(this.picture_(x.message));
+    head.appendChild(el('b', 'cb-handle', x.message.handle));
+    head.appendChild(document.createTextNode(' '));
+    head.appendChild(el('span', 'cb-hit-where', inboxWhere(x.room)));
+    li.appendChild(head);
+    li.appendChild(this.ibGo(x));
+    li.cbHandle = x.message.handle;
+    this.hushLi(li);
+    return li;
+  };
+  Radio.prototype.filesLoad = function () {
+    var me = this, ul = this.topList, none = this.topNone, mine = !!this.filesMine;
+    ul.textContent = ''; none.hidden = false; none.textContent = 'Looking\u2026';
+    call('/cb/inbox', { body: { view: 'files', mine: mine } }, this.state.pass).then(function (r) {
+      if (me.chatView !== 'top' || me.topWhich !== 'files' || mine !== !!me.filesMine) return;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200 || !r.body || !Array.isArray(r.body.files)) { none.textContent = 'The street could not be reached just now. Look again in a moment.'; return; }
+      ul.textContent = '';
+      r.body.files.forEach(function (f) {
+        var li = el('li', 'cb-msg cb-hit'), head = el('p', 'cb-head');
+        head.appendChild(el('span', 'cb-hit-where', f.cat));
+        head.appendChild(document.createTextNode(' '));
+        head.appendChild(el('b', 'cb-handle', f.handle));
+        var when = el('time', 'cb-time', clock(f.t));
+        when.dateTime = new Date(f.t).toISOString();
+        head.appendChild(when);
+        li.appendChild(head);
+        li.appendChild(el('p', 'cb-ib-title', f.kind === 'pic' ? 'A picture' + (f.name ? ': ' + f.name : '') : f.name || 'A file'));
+        li.appendChild(el('p', 'cb-quiet', 'In ' + f.title));
+        var a = el('a', 'cb-btn cb-hit-jump', 'Go to it');
+        a.href = '/forum.html#/t/' + encodeURIComponent(f.topic) + '/' + encodeURIComponent(f.post);
+        a.setAttribute('aria-label', 'Go to ' + f.handle + '\u2019s post in ' + f.title);
+        li.appendChild(a);
+        li.cbHandle = f.handle;
+        me.hushLi(li);
+        ul.appendChild(li);
+      });
+      none.hidden = !!ul.firstChild;
+      none.textContent = 'No pictures or files' + (mine ? ' of yours' : '') + ' in the forums you can read.';
+    }, function () { none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
+  };
+  // Activity's All: the Mentions and Replies to you of the tray, as one list.
+  Radio.prototype.activityLoad = function () {
+    var me = this, ul = this.topList, none = this.topNone, pass = this.state.pass;
+    if (!ul.firstChild) { none.hidden = false; none.textContent = 'Looking\u2026'; }
+    Promise.all(['mentions', 'replies'].map(function (v) { return call('/cb/inbox', { body: { view: v } }, pass); })).then(function (rs) {
+      if (me.chatView !== 'top' || me.topWhich !== 'activity') return;
+      if (rs.some(function (r) { return r.status !== 200 || !r.body; })) { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; return; }
+      var seen = {}, all = (rs[1].body.replies || []).concat(rs[0].body.channel || []).filter(function (x) {
+        // A reply that also names you is one thing, and says it is a reply.
+        if (!x.message || typeof x.message.id !== 'string' || seen[x.message.id]) return false;
+        return (seen[x.message.id] = true);
+      });
+      all.sort(function (a, b) { return b.message.t - a.message.t; });
+      ul.textContent = '';
+      all.forEach(function (x) { ul.appendChild(me.ibHit(x)); });
+      (rs[0].body.forum || []).forEach(function (f) { var li = me.ibForumLi(f); if (li) ul.appendChild(li); });
+      none.hidden = !!ul.firstChild;
+      none.textContent = 'Nobody has @mentioned you or replied to you, in what is there now.';
+    }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
+  };
+
+  /* TO-DOS (one request from our community, and Ryan's go, 2026-12-30): your own
+     list, kept sealed on the server (lib.mjs, TODOS) so it is there on every
+     device, and shown to nobody else. One is words of yours, or a message, or
+     both. Nothing about when is kept, nothing is counted and nothing is
+     overdue; ticking one moves it to Done. */
+  var TODO_MAX = 280;       // characters; lib.mjs has the same number
+  Radio.prototype.todoMake = function () {
+    var me = this, f = el('form', 'cb-todo-new');
+    f.noValidate = true;
+    var lab = el('label', 'cb-lab', 'Add a to-do');
+    lab.htmlFor = 'cb-todo-say';
+    var say = this.todoSay = el('input', 'cb-say');
+    say.id = 'cb-todo-say';
+    say.type = 'text';
+    say.maxLength = TODO_MAX;
+    say.autocomplete = 'off';
+    var add = el('button', 'cb-btn', 'Add');
+    add.type = 'submit';
+    var row = el('div', 'cb-tools');
+    row.appendChild(say);
+    row.appendChild(add);
+    f.appendChild(lab);
+    f.appendChild(row);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = say.value.trim();
+      if (!text) { me.topSaid.textContent = 'Write something first.'; say.focus(); return; }
+      me.todoDo({ text: text }, 'Added.', function () { say.value = ''; return say; });
+    });
+    return f;
+  };
+  // One change, then the list as it is now. `to` says where the keyboard goes, and is asked only once it worked.
+  Radio.prototype.todoDo = function (todo, done, to) {
+    var me = this;
+    if (this.todoBusy) return;
+    this.todoBusy = true;
+    call('/cb/inbox', { body: { todo: todo } }, this.state.pass).then(function (r) {
+      me.todoBusy = false;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200) { me.topSaid.textContent = r.body && typeof r.body.error === 'string' && r.body.error !== 'busy' ? r.body.error : 'That did not work just now. Nothing changed.'; me.todoLoad(); return; }
+      if (me.news && todo.due === undefined && todo.text === undefined) me.newsAt = 0;
+      me.todoLoad(function () { me.topSaid.textContent = done; var x = to && to(); if (x && x.focus) x.focus(); });
+    }, function () { me.todoBusy = false; me.topSaid.textContent = 'The street could not be reached just now. Nothing changed.'; });
+  };
+  Radio.prototype.todoLoad = function (then) {
+    var me = this, ul = this.topList, none = this.topNone, w = this.topWhich;
+    if (!ul.firstChild) { none.hidden = false; none.textContent = 'Looking\u2026'; }
+    call('/cb/inbox', { body: { view: 'todos' } }, this.state.pass).then(function (r) {
+      if (me.chatView !== 'top' || me.topWhich !== w) return;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200 || !r.body || !Array.isArray(r.body.todos)) { none.hidden = false; none.textContent = r.body && typeof r.body.error === 'string' && r.body.error !== 'busy' ? r.body.error : 'The street could not be reached just now. Look again in a moment.'; return; }
+      var list = r.body.todos.filter(function (t) { return !!t.done === (w === 'done'); });
+      ul.textContent = '';
+      list.forEach(function (t) { ul.appendChild(me.todoLi(t)); });
+      none.hidden = !!list.length;
+      none.textContent = w === 'done' ? 'Nothing ticked.' : 'Nothing on your list.';
+      me.todoClear.hidden = w !== 'done' || !list.length;
+      if (then) then();
+    }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
+  };
+  Radio.prototype.todoLi = function (t) {
+    var me = this, li = el('li', 'cb-todo'), m = t.at && t.at.message;
+    li.dataset.todo = t.id;
+    var hid = m && !!this.hushOf(saidOf(m) || m.handle);
+    var words = t.text || (hid ? 'A message you have hidden' : m ? m.handle + ': ' + reWords(m) : 'A message that has gone');
+    var lab = el('label', 'cb-todo__row'), tick = el('input');
+    tick.type = 'checkbox';
+    tick.checked = !!t.done;
+    // Where the keyboard goes when this one leaves the list: the next, or the one before.
+    function near() {
+      var next = li.nextElementSibling || li.previousElementSibling, id = next && next.dataset.todo;
+      return function () { return (id && me.topList.querySelector('[data-todo="' + CSS.escape(id) + '"] input')) || me.topH; };
+    }
+    tick.addEventListener('change', function () { me.todoDo({ id: t.id, done: tick.checked }, tick.checked ? 'Ticked. It is under Done.' : 'Back under To do.', near()); });
+    lab.appendChild(tick);
+    lab.appendChild(el('span', 'cb-todo__words', words));
+    li.appendChild(lab);
+    var more = el('button', 'cb-btn cb-ico cb-todo__more');
+    more.type = 'button';
+    more.appendChild(msgIcon('more'));
+    more.setAttribute('aria-label', 'More for ' + words);
+    more.setAttribute('aria-expanded', 'false');
+    li.appendChild(more);
+    if (t.at) {
+      var at = el('p', 'cb-quiet cb-todo__at');
+      at.textContent = m ? 'From ' + (hid ? 'a message' : m.handle + '\u2019s message') + ' in ' + inboxWhere(t.at.room) + (t.text && !hid ? ': ' + reWords(m) : '') + ' '
+        : t.at.shut ? 'From a message in a room you can no longer go into.' : 'The message it came from is no longer on the channel.';
+      if (m) at.appendChild(this.ibGo({ room: t.at.room, back: t.at.back, message: m, id: m.id }));
+      li.appendChild(at);
+    }
+    if (t.due) li.appendChild(el('p', 'cb-ib-due' + (t.come ? ' cb-ib-due--now' : ''), (t.come ? 'Due: you asked to be reminded ' : 'Remind me ') + remindAt(t.due) + '.'));
+    var box = el('div', 'cb-ib-acts cb-todo__acts');
+    box.hidden = true;
+    function act(name, run) {
+      var b = el('button', 'cb-btn', name);
+      b.type = 'button';
+      b.setAttribute('aria-label', name + ': ' + words);
+      b.addEventListener('click', run);
+      box.appendChild(b);
+      return b;
+    }
+    var again = function () { return me.topList.querySelector('[data-todo="' + CSS.escape(t.id) + '"] .cb-todo__more'); };
+    act('Edit', function () {
+      box.textContent = '';
+      var say = el('input', 'cb-say');
+      say.type = 'text';
+      say.maxLength = TODO_MAX;
+      say.value = t.text;
+      say.setAttribute('aria-label', 'Your words for this to-do');
+      function keep() { me.todoDo({ id: t.id, text: say.value }, 'Changed.', again); }
+      say.addEventListener('keydown', function (e) {
+        if (e.isComposing) return;
+        if (e.key === 'Enter') { e.preventDefault(); keep(); }
+        else if (e.key === 'Escape') { e.preventDefault(); me.todoLoad(function () { var x = again(); if (x) x.focus(); }); }
+      });
+      box.appendChild(say);
+      act('Save', keep);
+      act('Cancel', function () { me.todoLoad(function () { var x = again(); if (x) x.focus(); }); });
+      say.focus();
+    });
+    if (!t.done) act('Remind me', function () {
+      box.textContent = '';
+      REMIND_WHEN.forEach(function (w) { act(w[0], function () { me.todoDo({ id: t.id, due: w[1](new Date()) }, 'I will remind you.', again); }); });
+      box.firstChild.focus();
+    });
+    if (t.r) act(t.come ? 'Done with the reminder' : 'Cancel the reminder', function () {
+      call('/cb/inbox', { body: { done: t.r } }, me.state.pass).then(function (r) {
+        if (r.status !== 200) { me.topSaid.textContent = 'That did not work just now.'; return; }
+        if (me.news) { me.news.due = false; me.newsAt = 0; me.newsShown(); }
+        me.todoLoad(function () { me.topSaid.textContent = 'No reminder on it now.'; var x = again(); if (x) x.focus(); });
+      }, function () { me.topSaid.textContent = 'The street could not be reached just now.'; });
+    });
+    act('Delete', function () { me.todoDo({ id: t.id, gone: true }, 'Deleted.', near()); });
+    more.addEventListener('click', function () { box.hidden = !box.hidden; more.setAttribute('aria-expanded', String(!box.hidden)); });
+    li.appendChild(box);
+    return li;
+  };
+  // Under a message's three dots, beside Bookmark: the message itself goes on your list, as where it is.
+  Radio.prototype.todoBtn = function (m) {
+    var me = this, tag = this.tunedRoom() || WORLD_CALL, b = el('button', 'cb-btn', 'Add to my to-dos');
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      call('/cb/inbox', { body: { todo: { room: tag, msg: m.id } } }, me.state.pass).then(function (r) {
+        if (r.status !== 200) { me.tell((r.body && typeof r.body.error === 'string' && r.body.error !== 'busy') ? r.body.error : 'That did not work just now.'); return; }
+        me.tell(r.body.had ? 'It is on your to-dos already.' : m.handle + '\u2019s message is on your to-dos, on the chat page. Give it words of your own there, and it still makes sense when the message goes.');
+      }, function () { me.tell('The street could not be reached just now.'); });
+    });
+    return b;
+  };
+  // A notification about a to-do opens the chat page here (#cb=todos).
+  Radio.prototype.toTodos = function () {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
+    if (!inChat() || !this.topSec) return;
+    this.chatViewTop('todo');
+    this.topH.focus();
   };
   Radio.prototype.ibMentions = function (b, ul, none) {
     var me = this;
@@ -13205,8 +13563,12 @@
       if (!x.message || typeof x.message.id !== 'string') return;
       ul.appendChild(me.ibHit(x));
     });
-    (b.forum || []).forEach(function (f) {
-      if (!f || typeof f.id !== 'string' || !f.match) return;
+    (b.forum || []).forEach(function (f) { var li = me.ibForumLi(f); if (li) ul.appendChild(li); });
+    none.hidden = !!ul.firstChild;
+    none.textContent = 'Nobody has @mentioned you on a channel you can hear, or in the forums, in what is there now.';
+  };
+  Radio.prototype.ibForumLi = function (f) {
+      if (!f || typeof f.id !== 'string' || !f.match) return null;
       var li = el('li', 'cb-msg cb-hit');
       var head = el('p', 'cb-head');
       head.appendChild(el('span', 'cb-hit-where', 'In the forums'));
@@ -13218,10 +13580,9 @@
       a.href = '/forum.html#/t/' + encodeURIComponent(f.id) + (f.match.post ? '/' + encodeURIComponent(f.match.post) : '');
       a.setAttribute('aria-label', 'Go to ' + f.match.handle + '’s post in ' + (f.title || 'the forums'));
       li.appendChild(a);
-      ul.appendChild(li);
-    });
-    none.hidden = !!ul.firstChild;
-    none.textContent = 'Nobody has @mentioned you on a channel you can hear, or in the forums, in what is there now.';
+      li.cbHandle = f.match.handle;
+      this.hushLi(li);
+      return li;
   };
 
   // In the tray's own tab, or where the chat page's middle says.
@@ -13237,7 +13598,10 @@
     ul.textContent = '';
     (list || []).forEach(function (x) {
       var where = inboxWhere(x.room), li;
-      if (x.message) li = me.hitLi(x.message, where);
+      if (x.todo) {
+        li = el('li', 'cb-msg cb-hit');
+        li.appendChild(el('p', 'cb-text', x.text || (x.message ? x.message.handle + ': ' + reWords(x.message) : 'A to-do about a message that has gone')));
+      } else if (x.message) li = me.hitLi(x.message, where);
       else {
         li = el('li', 'cb-msg cb-hit');
         var head = el('p', 'cb-head');
@@ -13255,7 +13619,7 @@
       if (x.message) acts.appendChild(me.ibGo(x));
       var off = el('button', 'cb-btn', which === 'saved' ? 'Remove bookmark' : x.come ? 'Done' : 'Cancel reminder');
       off.type = 'button';
-      off.setAttribute('aria-label', (which === 'saved' ? 'Remove the bookmark on ' : x.come ? 'Done with the reminder about ' : 'Cancel the reminder about ') + (x.message ? x.message.handle + '’s message' : 'a message') + ' in ' + where);
+      off.setAttribute('aria-label', (which === 'saved' ? 'Remove the bookmark on ' : x.come ? 'Done with the reminder about ' : 'Cancel the reminder about ') + (x.todo ? 'your to-do' : (x.message ? x.message.handle + '’s message' : 'a message') + ' in ' + where));
       off.addEventListener('click', function () {
         var body = which === 'saved' ? { save: { room: x.room, id: x.id }, on: false } : { done: x.r };
         call('/cb/inbox', { body: body }, me.state.pass).then(function (r) {
@@ -13294,7 +13658,7 @@
         me.savedIds = me.savedIds || {};
         if (r.body.saved) me.savedIds[tag + '/' + m.id] = true; else delete me.savedIds[tag + '/' + m.id];
         b.textContent = r.body.saved ? 'Remove bookmark' : 'Bookmark';
-        me.tell(r.body.saved ? 'Bookmarked ' + m.handle + '’s message. It is under Bookmarks in the Inbox, while it is on the channel.' : 'Bookmark removed.');
+        me.tell(r.body.saved ? 'Bookmarked ' + m.handle + '’s message. It is under Bookmarks in ' + (inChat() ? 'To-dos' : 'the Inbox') + ', while it is on the channel.' : 'Bookmark removed.');
       }, function () { me.tell('The street could not be reached just now.'); });
     });
     return b;
@@ -13320,7 +13684,7 @@
             row.remove();
             b.setAttribute('aria-expanded', 'false');
             b.focus();
-            me.tell('I will remind you about ' + m.handle + '’s message ' + remindAt(r.body.due) + ', under Reminders in the Inbox.');
+            me.tell('I will remind you about ' + m.handle + '’s message ' + remindAt(r.body.due) + ', under Reminders in ' + (inChat() ? 'To-dos' : 'the Inbox') + '.');
           }, function () { me.tell('The street could not be reached just now.'); });
         });
         row.appendChild(x);
@@ -15235,7 +15599,7 @@
       }
       markNew(f.btn, on);
     }
-    // The app's Channels tab, while the Inbox there has something new or due and it is not shown.
+    // The app's Channels tab, while its rail has something new or due and it is not shown.
     if (this.appTabs) markNew(this.appTabs.chans, (!!this.newsAny || !!(this.news && this.news.due)) && this.appPane !== 'chans');
   };
 
@@ -18766,7 +19130,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b1910a8d9b';
+    sheet.href = '/cb.css?v=1c3c2b1aea';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19273,7 +19637,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b1910a8d9b';
+    sheet.href = '/cb.css?v=1c3c2b1aea';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19356,7 +19720,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b1910a8d9b';
+    sheet.href = '/cb.css?v=1c3c2b1aea';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19874,6 +20238,7 @@
     if (location.hash === '#cb=props') { if (radio) radio.toProps(); return; }
     if (location.hash === '#cb=account') { if (radio) radio.toAccount(); return; }
     if (location.hash === '#cb=call') { if (radio && !inChat()) radio.toCall(); return; }
+    if (location.hash === '#cb=todos') { if (radio) radio.toTodos(); return; }
     if (location.hash === '#cb=messages') { if (radio) { radio.toMessages(); dmFromNotice(); } return; }
     var m = location.hash.match(/^#spot=(\d{1,6}|live)(?:&film=([^&]*))?$/);
     if (m && !radio && stub) {

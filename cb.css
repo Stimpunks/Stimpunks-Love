@@ -2445,7 +2445,7 @@ button.cb-help-btn[hidden] { display: none; }
   overflow-wrap: anywhere; font: calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 .cb-radio .cb-chan:hover { background: var(--cb-bar); }
-.cb-radio .cb-chan[aria-current] { background: var(--cb-lcd); color: var(--cb-amber); }
+.cb-radio .cb-chan[aria-current], .cb-radio .cb-chan[aria-pressed="true"] { background: var(--cb-lcd); color: var(--cb-amber); }
 .cb-chan-note { flex: none; margin-left: 6px; font-size: calc(12px * var(--ease-text, 1)); letter-spacing: .04em; }
 .cb-chan-name { flex: 1 1 auto; min-width: 0; }
 .cb-chan--new .cb-chan-name { font-weight: 700; }
@@ -2453,6 +2453,50 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-new-under { padding: 2px 8px 6px; }
 .cb-new-under[hidden], .cb-top-new[hidden] { display: none; }
 .cb-top-new { display: grid; gap: 8px; justify-items: start; }
+/* THE RAIL (cb.js, railMake; Ryan's ask, 2026-12-30, after Slack's): five
+   buttons down the far left on a wide window, over the first column's own
+   space, and a row over the lists on a phone's Channels tab. The bar's ground
+   and the phone tabs' clothes, so no pair here is new. */
+.cb-rail { display: none; }
+.cb-rail__btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; box-sizing: border-box;
+  padding: 5px 2px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--cb-steel); cursor: pointer;
+  font: calc(12px * min(var(--ease-text, 1), 1.3))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+.cb-rail__btn > svg { width: 24px; height: 24px; flex: none; }
+.cb-rail__words { max-width: 100%; overflow-wrap: anywhere; }
+.cb-rail__btn:hover { border-color: var(--cb-steel); }
+.cb-rail__btn[aria-current="true"] { background: var(--cb-lcd); color: var(--cb-amber); font-weight: 700; }
+.cb-rail__btn:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: -3px; }
+.cb-rail__btn > .cb-new { position: absolute; margin: 0; top: 6px; left: calc(50% + 11px); }
+/* Pictures and GIFs, as many across as there is room for. */
+.cb-ib-list.cb-file-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 14px 12px; align-items: start; }
+.cb-file { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; min-width: 0; }
+.cb-file > .cb-picture { margin: 0; min-width: 0; max-width: 100%; }
+.cb-radio .cb-file .cb-picture-img { max-height: 160px; }
+.cb-file > .cb-head { margin: 0; overflow-wrap: anywhere; }
+.cb-file > .cb-hush { margin: 0; }
+.cb-file.cb-msg--hushed > :not(.cb-hush) { display: none !important; }
+/* To-dos: a tick, its words and its dots on one line, and the rest under. */
+.cb-todo-new { display: grid; gap: 6px; }
+.cb-todo-new[hidden], .cb-todo__acts[hidden] { display: none; }
+.cb-todo-new .cb-tools { flex-wrap: nowrap; }
+.cb-todo-new .cb-say, .cb-todo__acts > .cb-say { flex: 1 1 10em; min-width: 0; }
+.cb-todo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--cb-steel-2); }
+.cb-todo > :not(.cb-todo__row):not(.cb-todo__more) { grid-column: 1 / -1; }
+.cb-todo__row { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+/* Drawn here, because a browser's own box takes the page's dark scheme and
+   looked ticked on a pale theme. */
+.cb-todo__row > input {
+  appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: calc(24px * var(--ease-text, 1)); height: calc(24px * var(--ease-text, 1)); margin: 0; box-sizing: border-box;
+  border: 2px solid var(--cb-steel); border-radius: 4px; background: var(--cb-lcd); color: var(--cb-amber); cursor: pointer;
+}
+.cb-todo__row > input:checked::before { content: '\2713'; content: '\2713' / ''; font: 700 calc(17px * var(--ease-text, 1))/1 system-ui, sans-serif; }
+.cb-todo__row > input:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.cb-todo__words { min-width: 0; overflow-wrap: anywhere; }
+.cb-todo__row > input:checked + .cb-todo__words { text-decoration: line-through; }
+.cb-todo__at { margin: 0 0 0 32px; overflow-wrap: anywhere; }
+.cb-todo > .cb-ib-due, .cb-todo__acts { margin-left: 32px; }
 /* A draft waiting, in words beside the name (draftMark). */
 .cb-chan-draft { font-style: italic; }
 .cb-chan > .cb-new { flex: none; align-self: center; }
@@ -2744,6 +2788,15 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
   .cb-radio--app.cb-radio--full:not(.cb-radio--folded):not(.cb-radio--big) .cb-set--parts { grid-template-rows: minmax(0, 1fr) auto; }
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > * { grid-row: 1 / -1; }
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1; }
+  /* The rail stands in the first column with the lists and you and your call
+     beside it, so every arrangement of columns keeps its numbers. */
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-rail {
+    display: flex; flex-direction: column; gap: 4px; grid-column: 1; grid-row: 1 / -1; justify-self: start; width: 76px; box-sizing: border-box; padding: 8px 5px;
+    background: var(--cb-bar); overflow-y: auto; z-index: 1;
+  }
+  .cb-rail > .cb-rail__btn { flex: none; }
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-col--a, .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me { margin-left: 76px; }
+  .cb-radio--app:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts { grid-template-columns: minmax(18.5rem, 1fr) minmax(0, 2.4fr) minmax(16rem, 1.05fr); }
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me {
     grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: 6px; padding: 6px 8px; border-top: 2px solid var(--cb-bar);
     /* With the words at their largest on a short window, the channels keep half. */
@@ -2759,7 +2812,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-call-slot, .cb-side-flip, .cb-call-mid { display: none; }
 @media (min-width: 1000px) {
   .cb-radio--app.cb-radio--beside:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts {
-    grid-template-columns: minmax(14rem, .8fr) minmax(0, 2.2fr) minmax(20rem, 1.35fr);
+    grid-template-columns: minmax(18.5rem, .9fr) minmax(0, 2.1fr) minmax(20rem, 1.35fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1 / 3; }
@@ -2812,6 +2865,8 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
     display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; overflow: clip;
   }
   .cb-radio--app .cb-set--parts > .cb-col { display: none; }
+  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-rail { display: flex; flex: none; gap: 4px; padding: 6px 8px; background: var(--cb-bar); }
+  .cb-rail > .cb-rail__btn { flex: 1 1 0; min-height: 48px; }
   .cb-radio--app[data-pane="call"] .cb-set--parts > .cb-col--call,
   .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-col--a,
   .cb-radio--app[data-pane="people"] .cb-set--parts > .cb-col--c,
