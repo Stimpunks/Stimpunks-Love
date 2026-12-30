@@ -5269,8 +5269,9 @@ is ever behind it: your worn avatar (`meLoad`, one `/cb/avatars` when the chat o
 and availability, and, only while in a call (`loveCall.current()` or `away()`), which one with Show and Leave. **A status chosen in its menu
 is chosen on the part's own radio buttons** (`pick`), so one function sends it, and the choices are there only once the server has said what
 you show, or a choice could lay an empty line over yours. Its menu is `chanMenuPop`'s, held to the column's width because a call's window
-stands over the next one. `make-chat.py` holds it. **The friendly edits are a microphone button** (8x8's frame does not tell us whether you
-are muted, and a wrong one is worse than none; it is Ryan's call after a test in a real call), **a green dot for online** (Be seen here is
+stands over the next one. `make-chat.py` holds it. **The friendly edits are a microphone button** (our frame does not
+ask whether you are muted, and a wrong one is worse than none; asked, it answers truly, tried in a real call on 2026-12-30,
+`DECISIONS.md`, and building one is Ryan's call), **a green dot for online** (Be seen here is
 room by room), **how long you have been in the call**, and **a second copy of the code that sends a status**.
 
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
