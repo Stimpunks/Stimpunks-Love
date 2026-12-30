@@ -696,6 +696,254 @@
      60
     ]
    ]
+  },
+  {
+   "id": "libraries-are-social-infrastructure",
+   "name": "Libraries Are Social Infrastructure",
+   "page": "community-library.html",
+   "room": "Community Library",
+   "how": "shop",
+   "spot": "On the front desk, beside the returns, free to take.",
+   "says": "Social infrastructure is what Eric Klinenberg calls libraries, in Palaces for the People. On the patch, the books are what holds the building up.",
+   "w": 128,
+   "h": 126,
+   "ground": "--cl-wall",
+   "alt": "A patch in the shape of a small public library, edged in oak brown. The roof is an open book lying face down in purple covers, the columns are book spines in many colours, and the words Libraries Are are carved over them. Social Infrastructure is lettered under the steps.",
+   "draw": [
+    [
+     "path",
+     "M64 1 L127 31 V125 H1 V31 Z",
+     "--cl-oak",
+     null,
+     0
+    ],
+    [
+     "path",
+     "M64 5 L123.5 33.3 V121.5 H4.5 V33.3 Z",
+     "--cl-wall",
+     null,
+     0
+    ],
+    [
+     "path",
+     "M64 22 L107 42 H21 Z",
+     "--cl-sky",
+     null,
+     0
+    ],
+    [
+     "path",
+     "M64 14 L114 37.6 L110 43 L64 22.4 L18 43 L14 37.6 Z",
+     "--cl-card",
+     "--cl-ink-2",
+     0.5
+    ],
+    [
+     "path",
+     "M64 16.9 L112.6 39.6 M64 19.7 L111.3 41.3 M64 16.9 L15.4 39.6 M64 19.7 L16.7 41.3",
+     null,
+     "--cl-ink-2",
+     0.4
+    ],
+    [
+     "path",
+     "M64 8.6 L118 34.2 L115.6 39 L64 14.6 L12.4 39 L10 34.2 Z",
+     "--cl-stamp",
+     null,
+     0
+    ],
+    [
+     "path",
+     "M14 43 H114 V59 H14 Z",
+     "--cl-stone",
+     "--cl-ink-2",
+     0.5
+    ],
+    [
+     "path",
+     "M17 59 H24 V87 H17 Z",
+     "#2F6E4F",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M17 64.5 H24 M17 66.5 H24 M17 82 H24",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M24 59 H31 V87 H24 Z",
+     "#E07B39",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M24 64.5 H31 M24 66.5 H31 M24 82 H31",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M37 59 H44 V87 H37 Z",
+     "#2D4E8A",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M37 64.5 H44 M37 66.5 H44 M37 82 H44",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M44 59 H51 V87 H44 Z",
+     "#D9A62B",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M44 64.5 H51 M44 66.5 H51 M44 82 H51",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M57 59 H64 V87 H57 Z",
+     "#B8322A",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M57 64.5 H64 M57 66.5 H64 M57 82 H64",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M64 59 H71 V87 H64 Z",
+     "#3F8A8C",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M64 64.5 H71 M64 66.5 H71 M64 82 H71",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M77 59 H84 V87 H77 Z",
+     "#7A3E6E",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M77 64.5 H84 M77 66.5 H84 M77 82 H84",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M84 59 H91 V87 H84 Z",
+     "#C9536B",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M84 64.5 H91 M84 66.5 H91 M84 82 H91",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M97 59 H104 V87 H97 Z",
+     "#2F6E4F",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M97 64.5 H104 M97 66.5 H104 M97 82 H104",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M104 59 H111 V87 H104 Z",
+     "#D9A62B",
+     "--cl-ink",
+     0.4
+    ],
+    [
+     "path",
+     "M104 64.5 H111 M104 66.5 H111 M104 82 H111",
+     null,
+     "--cl-card",
+     0.7
+    ],
+    [
+     "path",
+     "M14 87 H114 V90 H14 Z",
+     "--cl-stone",
+     "--cl-ink-2",
+     0.5
+    ],
+    [
+     "path",
+     "M10 90 H118 V93 H10 Z",
+     "--cl-stone",
+     "--cl-ink-2",
+     0.5
+    ],
+    [
+     "text",
+     64,
+     56,
+     15,
+     "Marcellus SC",
+     "--cl-ink",
+     "Libraries Are",
+     87
+    ],
+    [
+     "text",
+     64,
+     105,
+     15,
+     "Marcellus SC",
+     "--cl-ink",
+     "Social",
+     43
+    ],
+    [
+     "text",
+     64,
+     118.4,
+     15,
+     "Marcellus SC",
+     "--cl-ink",
+     "Infrastructure",
+     103
+    ]
+   ]
   }
  ]
 }

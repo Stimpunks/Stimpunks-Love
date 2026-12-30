@@ -290,7 +290,9 @@ def main():
         '<a href="https://hieroglyph.asu.edu/2014/09/solarpunk-notes-toward-a-manifesto/">&ldquo;Solarpunk: '
         "Notes toward a manifesto&rdquo;</a> (Project Hieroglyph, 2014): &ldquo;Solarpunk is a future with a "
         "human face and dirt behind its ears.&rdquo; Our glossary credits the line to a video; Star "
-        "Stuff&rsquo;s Shared Air zine traced it to Flynn, and the line was read in his piece for this patch. A battle "
+        "Stuff&rsquo;s Shared Air zine traced it to Flynn, and the line was read in his piece for this patch. "
+        "<b>Social infrastructure</b>, on the Community Library&rsquo;s, is what Eric Klinenberg calls libraries in "
+        '<a href="https://openlibrary.org/works/OL19753504W"><i>Palaces for the People</i></a>. A battle '
         "jacket is a punk and metal tradition that belongs to nobody, and nothing of anybody else&rsquo;s "
         "patches is copied here.</p>",
         "  "])
