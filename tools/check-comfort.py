@@ -13,6 +13,9 @@ person who asked for larger. Refused here:
   · comfortNow() IN cb.js AND love.js SAYING DIFFERENT THINGS.
   · A STEP THE RADIO OFFERS THAT comfortNow() WOULD NOT TAKE, or no way up to 200%.
   · LESS COLOUR LAID OVER A CALL, whose box holds people's faces.
+  · SETTINGS (setsMake) WITHOUT ONE OF ITS PAGES, or with what is reached for in
+    the moment moved into it: the bodymind break, the Glitter dial and Text size
+    stay on the radio, for somebody who cannot go looking for a window.
   · A SETTING THAT ANOTHER TAB WOULD WRITE BACK (EASE), and the privacy page or
     the guide not naming them.
 
@@ -61,6 +64,15 @@ def main():
     ease = re.search(r"var EASE = \[([^\]]*)\]", cb)
     if not ease or {"text", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
         bad.append("EASE in cb.js does not name every comfort setting, so another tab writes an old one back.")
+
+    sets = cb[cb.find("Radio.prototype.setsMake = "):cb.find("Radio.prototype.setsShow = ")]
+    for page in ("profile", "account", "comfort", "sound", "themes", "notify"):
+        if f"['{page}'," not in sets:
+            bad.append(f"Settings has no page called {page}.")
+    for stays, how in (("I need a bodymind break", "comfortRow.appendChild(brk)"), ("the Glitter dial", "comfortRow.appendChild(dialBtn)"),
+                       ("Text size", "this.textRow(box, 'cb-text-size', true)"), ("Sign off", "youTools.appendChild(off)")):
+        if how not in cb:
+            bad.append(f"{stays} is no longer on the radio itself ({how}).")
 
     css = re.sub(r"/\*.*?\*/", "", (ROOT / "cb.css").read_text(), flags=re.S)
     rule = re.search(r"([^{}]*)\{ filter: var\(--ease-colour, none\); \}", css)

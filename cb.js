@@ -184,7 +184,7 @@
      now; on the chat page not Messages or Events either, which are views in
      its middle, nor its Channels or Search; on Your page not You, which is the
      page. */
-  var FOLDS = ['comfort', 'here', 'around', 'status', 'new', 'events', 'dm', 'film', 'you', 'yours'];
+  var FOLDS = ['comfort', 'here', 'around', 'status', 'new', 'events', 'dm', 'film', 'you'];
   function foldable(key) {
     if (FOLDS.indexOf(key) < 0) return false;
     if (inChat() && (key === 'dm' || key === 'events')) return false;
@@ -1739,9 +1739,10 @@
     /* YOU, Profile and Sign off under a heading of their own (Ryan's ask,
        2026-10-19): with Profile open he lost where it started, and scrolled
        past its top looking for the button to close it. The tray opens under
-       this heading, and Your radio, after it, is the radio's own switches. */
+       this heading until 2026-12-29, when it, Your radio's switches and Comfort's
+       went into the Settings window (setsMake); on Your page Profile and
+       Account still open here. */
     var youSec = youFirst || part('cb-sec--you', 'You', chat ? 2 : 3);
-    var yourSec = part('cb-sec--yours', 'Your radio', chat ? 2 : 3);
     /* MESSAGES, straight after the channel (Ryan, 2026-10-18; under it since
        2026-10-23): one person to another, for claimed usernames. See dmMake. */
     this.dmMake(dmSec);
@@ -1996,7 +1997,7 @@
        .cb-sub), so no heading ever stands over nothing. */
     var present = this.present = el('div', 'cb-sub cb-present');
     present.appendChild(el('h3', 'cb-h3', 'Seen here'));
-    // It says whether it is on, as the switches under Your radio do (Ryan's ask, 2026-10-19).
+    // It says whether it is on, as the switches in Settings do (Ryan's ask, 2026-10-19).
     var seenBtn = this.seenBtn = el('button', 'cb-btn cb-seen', 'Be seen here: off');
     seenBtn.type = 'button';
     seenBtn.setAttribute('aria-pressed', 'false');
@@ -2256,7 +2257,6 @@
     linkBox(say, function (t) { me.tell(t); });
 
     var film = el('div', 'cb-tools cb-film');
-    var tools = el('div', 'cb-tools');
     var youTools = el('div', 'cb-tools');
     /* ADD MY SPOT, shown only while a film on this page has been started. It
        reads where your player is and writes "@34:12" into the box, and that
@@ -2299,18 +2299,18 @@
     this.calls = false;
     var aloud = this.aloudBtn = el('button', 'cb-btn cb-aloud');
     aloud.type = 'button';
-    tools.appendChild(aloud);
+    this.soundTools.appendChild(aloud);
     var speak = this.speakBtn = el('button', 'cb-btn cb-speak');
     speak.type = 'button';
     // Not on Your page, whose channel is not shown: it would read out a channel you cannot see.
     speak.hidden = !VOICE || you;
-    tools.appendChild(speak);
+    this.soundTools.appendChild(speak);
     // Not on Your page, whose channel is not shown: it would clear one you cannot see.
     if (state.base && !you) {
       var clear = el('button', 'cb-btn cb-clear', 'Clear the channel');
       clear.type = 'button';
       clear.addEventListener('click', function () { me.moderate({ clear: true }); });
-      tools.appendChild(clear);
+      hereSec.appendChild(clear);
     }
     /* PROFILE. Ryan, 2026-09-30: one button in the tools row, beside Sign off,
        because the bar is full, and a tray that pops up from the radio with two
@@ -2327,16 +2327,21 @@
        the radio is no busier than it was; every choice shows a swatch of
        itself, and pressing one puts it on at once. call.js decides what each
        means and puts it on the hosts; see setScheme. */
-    var schemeBtn = this.schemeBtn = el('button', 'cb-btn cb-scheme-btn', 'Themes');
-    schemeBtn.type = 'button';
-    schemeBtn.setAttribute('aria-expanded', 'false');
-    schemeBtn.setAttribute('aria-controls', 'cb-scheme-panel');
-    tools.appendChild(schemeBtn);
+    /* SETTINGS (Ryan's go, 2026-12-29, after Discord's; a request from our
+       community): what is set and left is in one window, and what is reached
+       for in the moment stays on the radio. See setsMake. */
+    var setsBtn = this.setsBtn = el('button', 'cb-btn cb-sets-btn');
+    setsBtn.type = 'button';
+    setsBtn.setAttribute('aria-haspopup', 'dialog');
+    setsBtn.appendChild(cogIcon());
+    setsBtn.appendChild(el('span', null, 'Settings'));
+    setsBtn.addEventListener('click', function () { me.setsOpen(); });
+    youTools.appendChild(setsBtn);
     var petsBtn = this.petsBtn = el('button', 'cb-btn cb-pets-btn', 'Profile');
     petsBtn.type = 'button';
     petsBtn.setAttribute('aria-expanded', 'false');
     petsBtn.setAttribute('aria-controls', 'cb-pets');
-    youTools.appendChild(petsBtn);
+    if (you) youTools.appendChild(petsBtn);
     /* ACCOUNT (Ryan's ask, 2026-10-19): your username, claiming it, its
        password, its recovery and deleting it, and Forget me, out of Profile
        into a tray of their own. Profile is what you show; Account is what
@@ -2345,17 +2350,12 @@
     acctBtn.type = 'button';
     acctBtn.setAttribute('aria-expanded', 'false');
     acctBtn.setAttribute('aria-controls', 'cb-account');
-    youTools.appendChild(acctBtn);
+    if (you) youTools.appendChild(acctBtn);
     /* NOTIFICATIONS (Ryan, 2026-10-18, after requests, "especially for
        staff"): a tray under this row, like Themes and Profile, where a device
        is switched on to be told about mentions, rooms it follows, calls
        starting and everything on World. Nothing is asked of the browser, and
        nothing is registered or sent, until a button in it is pressed. */
-    var notifyBtn = this.notifyBtn = el('button', 'cb-btn cb-notify-btn', 'Notifications');
-    notifyBtn.type = 'button';
-    notifyBtn.setAttribute('aria-expanded', 'false');
-    notifyBtn.setAttribute('aria-controls', 'cb-notify');
-    tools.appendChild(notifyBtn);
     /* POP OUT, into a window of its own (see CB_WINDOW), and in that window,
        the way back. Only where the browser can tell the other pages, because a
        radio out that the pages cannot hear about would be a second radio. */
@@ -2369,14 +2369,14 @@
     popHow.id = 'cb-pop-how';
     popBtn.setAttribute('aria-describedby', 'cb-pop-how');
     popBtn.addEventListener('click', function () { if (inWindow()) closeWindow(); else me.popOut(); });
-    tools.appendChild(popBtn);
-    tools.appendChild(popHow);
     /* YOUR PAGE (2026-10-25): this part docked into a page of its own, with
        your past notifications beside it. A link, not on that page. */
     var toYou = el('a', 'cb-btn cb-to-you', 'Your page');
     toYou.href = '/you.html';
     toYou.hidden = you;
     youTools.appendChild(toYou);
+    youTools.appendChild(popBtn);
+    youTools.appendChild(popHow);
     var off = el('button', 'cb-btn cb-off', 'Sign off');
     off.type = 'button';
     off.addEventListener('click', function () { signOff(true); });
@@ -2393,7 +2393,6 @@
     youSec.appendChild(this.twostepNote);
     youSec.appendChild(youTools);
     youSec.appendChild(el('p', 'cb-quiet', 'Sign off keeps the radio\u2019s settings in this browser, with your username, for when you sign on again. On a computer other people use, sign off and forget your settings here.'));
-    yourSec.appendChild(tools);
     var scp = this.schemePanel = el('div', 'cb-scheme-panel');
     scp.id = 'cb-scheme-panel';
     scp.hidden = true;
@@ -2433,11 +2432,6 @@
     mv.addEventListener('click', function () { me.setMotion(!me.state.motion); });
     scp.appendChild(mv);
     scp.appendChild(el('p', 'cb-hint', 'A theme with a drawing moves by itself at MAX GLITTER and stands still at the other settings unless you let it move. Nothing in any of them flashes, and nothing moves when a message arrives.'));
-    scp.appendChild(this.footClose('Close Themes', function () { me.setSchemePanel(false); }, schemeBtn));
-    scp.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); me.setSchemePanel(false); me.schemeBtn.focus(); }
-    });
-    yourSec.appendChild(scp);
 
     var scr = this.screenPanel = el('form', 'cb-screen');
     scr.id = 'cb-screen';
@@ -2638,24 +2632,20 @@
     var forgetSaid = this.forgetSaid = el('p', 'cb-said');
     forgetSaid.setAttribute('role', 'status');
     acctP.appendChild(forgetSaid);
-    pets.appendChild(this.footClose('Close Profile', function () { me.setPets(false); }, petsBtn));
-    acctP.appendChild(this.footClose('Close Account', function () { me.setAccount(false); }, acctBtn));
-    youSec.appendChild(pets);
-    youSec.appendChild(acctP);
+    if (you) {
+      pets.appendChild(this.footClose('Close Profile', function () { me.setPets(false); }, petsBtn));
+      acctP.appendChild(this.footClose('Close Account', function () { me.setAccount(false); }, acctBtn));
+      youSec.appendChild(pets);
+      youSec.appendChild(acctP);
+    }
     var ntf = this.notifyPanel = el('div', 'cb-notify');
     ntf.id = 'cb-notify';
-    // notifyLoad and notifyDraw redraw the body; the foot is the tray's own.
+    // notifyLoad and notifyDraw redraw the body.
     this.notifyBody = el('div', 'cb-notify__body');
     ntf.appendChild(this.notifyBody);
-    ntf.appendChild(this.footClose('Close Notifications', function () { me.setNotify(false); }, notifyBtn));
     ntf.hidden = true;
     ntf.setAttribute('role', 'group');
     ntf.setAttribute('aria-label', 'Notifications');
-    ntf.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); me.setNotify(false); me.notifyBtn.focus(); }
-    });
-    yourSec.appendChild(ntf);
-    notifyBtn.addEventListener('click', function () { me.setNotify(ntf.hidden); });
     petsBtn.addEventListener('click', function () { me.setPets(pets.hidden); });
     acctBtn.addEventListener('click', function () { me.setAccount(acctP.hidden); });
     // Your page opens on Profile, whose sections stay folded and unread until opened.
@@ -2679,7 +2669,8 @@
     var guide = el('a', null, 'The CB guide');
     guide.href = '/cb-guide.html';
     norms.appendChild(guide);
-    yourSec.appendChild(norms);
+    youSec.appendChild(norms);
+    this.setsMake(box, you);
 
     box.appendChild(set);
     box.appendChild(trimFoot);
@@ -2700,7 +2691,6 @@
       me.setSize('small');
       larger.focus();
     });
-    schemeBtn.addEventListener('click', function () { me.setSchemePanel(me.schemePanel.hidden); });
     tp.addEventListener('click', function () { me.setTeleport(tpp.hidden); });
     find.addEventListener('input', function () { me.tpRender(); });
     find.addEventListener('keydown', function (e) { me.tpKey(e); });
@@ -2799,7 +2789,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=937a5e4ce4';
+    sheet.href = '/cb.css?v=27f02f7777';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -3495,7 +3485,6 @@
 
   Radio.prototype.setNotify = function (open) {
     this.notifyPanel.hidden = !open;
-    this.notifyBtn.setAttribute('aria-expanded', String(!!open));
     if (open) this.notifyLoad();
     this.place();
   };
@@ -3738,13 +3727,7 @@
 
   Radio.prototype.setSchemePanel = function (open) {
     this.schemePanel.hidden = !open;
-    this.schemeBtn.setAttribute('aria-expanded', String(!!open));
-    if (open) {
-      this.schemeShown();
-      var on = this.schemePanel.querySelector('[aria-pressed="true"]') || this.schemePanel.querySelector('button');
-      if (on) on.focus();
-    }
-    this.place();
+    if (open) this.schemeShown();
   };
 
   /* Minus and plus: one size down or up, and at either end the button with
@@ -3776,8 +3759,7 @@
     this.breakBarBtn.hidden = !folded;
     if (folded && !this.tpPanel.hidden) this.setTeleport(false);
     if (folded && !this.ibPanel.hidden) this.setInbox(false);
-    if (folded && !this.petsPanel.hidden) this.setPets(false);
-    if (folded && !this.acctPanel.hidden) this.setAccount(false);
+    if (folded) this.setsClose();
     if (folded && !this.screenPanel.hidden) this.setScreenPanel(false);
     this.foldBtn.setAttribute('aria-expanded', String(!folded));
     // Folded, the words, because Switch on is the one thing the bar then offers;
@@ -6033,7 +6015,7 @@
      Channels (Unreads and every channel), Chat (the channel, a conversation
      or Events, the message box always at the foot), Search, People (what is
      in this channel, who is around, what is happening and watching together)
-     and You (You and Your radio). Which is shown is the box's data-pane,
+     and You (Comfort, status and You). Which is shown is the box's data-pane,
      which cb.css reads; on a wide window the tabs are not there and the
      columns are, as on the chat page. Picking a channel, a conversation or
      Events goes to Chat, and a search's results to Search. Nothing is kept:
@@ -8469,7 +8451,7 @@
         if (rs[0].status !== 200) cardBody.appendChild(el('p', 'cb-quiet pf-empty', 'Their profile card could not be fetched just now.'));
         else if (rs[0].body.private) cardBody.appendChild(el('p', 'cb-quiet pf-empty', whose + ' keeps their card private.'));
         else if (!p) cardBody.appendChild(el('p', 'cb-quiet pf-empty', mineP
-          ? (me.state.claimed ? 'Your card has nothing on it yet. Edit my profile card, in Profile on this radio, is where you fill it in.' : 'Claim your username, under Account on this radio, and you can fill in a profile card.')
+          ? (me.state.claimed ? 'Your card has nothing on it yet. Edit my profile card, under Profile in Settings on this radio, is where you fill it in.' : 'Claim your username, under Account in Settings on this radio, and you can fill in a profile card.')
           : whose + ' has nothing on their card.'));
         /* ITS OWN PAGE (2026-10-26), profile.html#<username>, a link to share:
            who may open it there is its owner's choice, and the page says so. */
@@ -8807,7 +8789,7 @@
         ? 'You have not opened your Props tab. Profile, on this radio, is where you switch that on.'
         : whose + ' has not opened their Props tab.'));
     } else {
-      if (mine && b.yours) box.appendChild(el('p', null, 'Props are waiting for you to confirm or reject, in Profile on this radio.'));
+      if (mine && b.yours) box.appendChild(el('p', null, 'Props are waiting for you to confirm or reject, under Profile in Settings on this radio.'));
       if (waiting.length || up.length) box.appendChild(el('h3', 'pf-props__h', mine ? 'Your props' : 'Props for ' + whose));
       if (!up.length) {
         box.appendChild(el('p', 'cb-quiet', mine ? 'Nobody has given you props yet.' : 'Nobody has given ' + whose + ' props yet.'));
@@ -8889,7 +8871,7 @@
     var me = this, box = ctx.box;
     if (waiting) return;
     if (!forumPass(me.state.pass)) {
-      box.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account on this radio, and you can give ' + whose + ' props.'));
+      box.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account in Settings on this radio, and you can give ' + whose + ' props.'));
       return;
     }
     var form = el('form', 'pf-props__give');
@@ -11960,7 +11942,7 @@
       list.hidden = !said.length;
       me.noticeClear.hidden = !said.length;
       me.noticeNone.hidden = !!said.length;
-      me.noticeNone.textContent = said.length ? '' : 'Nothing yet. This keeps what your devices are told from now on, so a device has to be switched on under Notifications, in Your radio, for anything to be here.';
+      me.noticeNone.textContent = said.length ? '' : 'Nothing yet. This keeps what your devices are told from now on, so a device has to be switched on under Notifications, in Settings, for anything to be here.';
       if (had) { var back = list.querySelector('[data-n="' + had + '"]'); if (back) back.focus(); }
     });
   };
@@ -12613,7 +12595,7 @@
     this.ibSaid.textContent = '';
     if (open) {
       if (!forumPass(this.state.pass)) {
-        this.ibSaid.textContent = 'The Inbox is for a claimed username: claim yours under Account in You on this radio.';
+        this.ibSaid.textContent = 'The Inbox is for a claimed username: claim yours under Account in Settings on this radio.';
       }
       // Due reminders come first, so they are seen; otherwise the tab last open.
       this.ibShow(this.news && this.news.due ? 'remind' : this.ibTab);
@@ -12911,7 +12893,7 @@
     this.dmWith = null;
     this.dmBusy = null;
     if (!forumPass(this.state.pass)) {
-      sec.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account in You on this radio, and you can send direct messages and get them: one person to another, or in a group, each gone two weeks after it was sent.'));
+      sec.appendChild(el('p', 'cb-quiet', 'Claim your username, under Account in Settings on this radio, and you can send direct messages and get them: one person to another, or in a group, each gone two weeks after it was sent.'));
       return;
     }
     var btn = this.dmBtn = el('button', 'cb-btn cb-dm-btn', 'Your messages');
@@ -14281,7 +14263,7 @@
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
     if (this.state.folded) this.setFolded(false, true);
     if (this.cramped()) this.setSize('normal', true);
-    if (this.petsPanel.hidden) this.setPets(true);
+    if (this.sets.pages.profile) this.setsOpen('profile'); else if (this.petsPanel.hidden) this.setPets(true);
     if (this.pfSecs.props.body.hidden) this.pfOpen('props', true);
     var me = this, head = this.pfSecs.props.btn;
     function go() { me.reveal(head); head.scrollIntoView({ block: 'start' }); head.focus(); }
@@ -14298,7 +14280,7 @@
     if (this.state.folded) this.setFolded(false, true);
     if (this.cramped()) this.setSize('normal', true);
     this.acctWanted = true;
-    this.setAccount(true);
+    if (this.sets.pages.account) this.setsOpen('account'); else this.setAccount(true);
   };
 
   Radio.prototype.loadProps = function () {
@@ -14655,7 +14637,6 @@
     }
     if (open && key === 'around' && this.online && !this.online.hidden) this.onlineTick();
     if (open && key === 'dm' && this.dmBox && !this.dmBox.hidden) { this.dmSig = null; this.dmTick(); }
-    if (open && key === 'you' && this.petsPanel && !this.petsPanel.hidden) this.setPets(true);
     this.foldMarks();
     this.place();
   };
@@ -14735,7 +14716,7 @@
   // Is that section on the screen, so that reading it again is worth a request?
   Radio.prototype.pfShown = function (key) {
     var s = this.pfSecs && this.pfSecs[key];
-    return !!s && !s.body.hidden && !this.petsPanel.hidden && !this.partFolded('you');
+    return !!s && !s.body.hidden && !this.petsPanel.hidden;
   };
 
   Radio.prototype.setAccount = function (open) {
@@ -16617,7 +16598,7 @@
   /* COMFORT'S OWN SETTINGS (a request from our community, 2026-12-29, for larger
      text in the chat without knowing the browser's zoom, and for some of what
      Discord's Accessibility settings have). TEXT SIZE is out in the open,
-     because it is the one asked for; the rest open under More:
+     because it is the one asked for; the rest are in Settings, which More opens:
        · LESS COLOUR, Discord's saturation slider in four steps. Four themes keep
          theirs, since they cannot be read without it (cb.css), and say so.
        · HIGH CONTRAST, the theme of that name under one press, and back.
@@ -16631,65 +16612,34 @@
   var COLOURS = [['full', 'All of it'], ['less', 'Less'], ['faint', 'Faint'], ['none', 'None, in greys']];
   var RATES = [[0.75, 'Slower'], [1, 'Usual'], [1.25, 'Faster'], [1.6, 'Fastest']];
   Radio.prototype.easeMake = function (into) {
-    var me = this, box = el('div', 'cb-ease');
-    // One row, name and all, so Comfort does not push the channel down.
-    var row = el('div', 'cb-ease__row');
-    row.setAttribute('role', 'group');
-    var name = el('span', 'cb-ease__name', 'Text size');
-    name.id = 'cb-text-size';
-    row.setAttribute('aria-labelledby', name.id);
-    row.appendChild(name);
-    function button(words, press, name) {
-      var b = el('button', 'cb-btn', words);
-      b.type = 'button';
-      if (name) b.setAttribute('aria-label', name);
-      b.addEventListener('click', function () { press(b); });
-      return b;
-    }
-    this.textLess = button('A\u2212', function (b) { me.setText(-1, b); }, 'Smaller text');
-    this.textMore = button('A+', function (b) { me.setText(1, b); }, 'Larger text');
-    this.textNow = el('span', 'cb-ease__size');
-    this.textNow.setAttribute('role', 'status');
-    this.textUsual = button('Back to 100%', function (b) { me.setText(0, me.textMore); me.textMore.focus({ preventScroll: true }); });
-    [this.textLess, this.textNow, this.textMore].forEach(function (x) { row.appendChild(x); });
-    box.appendChild(row);
-    var more = this.easeBtn = button('More', function () { me.easeOpen(me.easePanel.hidden); }, 'More comfort settings');
-    more.setAttribute('aria-expanded', 'false');
-    more.setAttribute('aria-controls', 'cb-ease');
-    row.appendChild(more);
-    row.appendChild(this.textUsual);
+    var me = this;
+    this.textRows = [];
+    var box = el('div', 'cb-ease');
+    this.textRow(box, 'cb-text-size', true);
+    into.appendChild(box);
+    // COMFORT IN SETTINGS: Text size again, and what is set once.
     var p = this.easePanel = el('div', 'cb-ease');
-    p.id = 'cb-ease';
-    p.hidden = true;
-    function choices(title, list, cls, press) {
-      p.appendChild(el('h3', 'cb-h3', title));
-      var r = el('div', 'cb-ease__row');
-      r.setAttribute('role', 'group');
-      r.setAttribute('aria-label', title);
-      list.forEach(function (x) {
-        var b = button(x[1], function () { press(x[0]); });
-        b.classList.add(cls);
-        b.dataset.k = String(x[0]);
-        r.appendChild(b);
-      });
-      p.appendChild(r);
-      return r;
-    }
-    choices('Colour', COLOURS, 'cb-ease-colour', function (k) { me.setEase('colour', k === 'full' ? null : k); });
+    this.textRow(p, 'cb-text-size-2');
+    this.easeChoices(p, 'Colour', COLOURS, 'cb-ease-colour', function (k) { me.setEase('colour', k === 'full' ? null : k); });
     this.colourNote = el('p', 'cb-hint');
     p.appendChild(this.colourNote);
-    p.appendChild(el('h3', 'cb-h3', 'Contrast'));
-    this.highBtn = button('', function () { me.setHigh(me.state.scheme !== 'high'); });
+    p.appendChild(el('h4', 'cb-h3', 'Contrast'));
+    this.highBtn = plainButton('', function () { me.setHigh(me.state.scheme !== 'high'); });
     p.appendChild(this.highBtn);
-    p.appendChild(el('h3', 'cb-h3', 'Other people\u2019s profiles'));
-    this.plainBtn = button('', function () { me.setEase('plain', me.state.plain ? null : true); });
+    p.appendChild(el('h4', 'cb-h3', 'Other people\u2019s profiles'));
+    this.plainBtn = plainButton('', function () { me.setEase('plain', me.state.plain ? null : true); });
     p.appendChild(this.plainBtn);
     p.appendChild(el('p', 'cb-hint', 'On, every profile opens in your theme\u2019s colours and plain letters, whatever theme and typeface its owner chose.'));
+    p.appendChild(el('p', 'cb-hint', 'GIFs here wait until you press them and stickers never move. The Glitter dial, under Comfort on the radio, holds everything else that moves.'));
+    // SPEAKING AND SCREEN READERS: the two switches, which the radio makes
+    // later (aloudBtn, speakBtn), and how fast it speaks.
+    var v = this.soundPanel = el('div', 'cb-ease');
+    v.appendChild(this.soundTools = el('div', 'cb-ease__row'));
     if (VOICE) {
-      var vr = choices('How fast the radio speaks', RATES, 'cb-ease-rate', function (k) { me.setEase('rate', k === 1 ? null : k); });
-      this.tryBtn = button('Hear it', function () {
+      var vr = this.easeChoices(v, 'How fast the radio speaks', RATES, 'cb-ease-rate', function (k) { me.setEase('rate', k === 1 ? null : k); });
+      this.tryBtn = plainButton('Hear it', function () {
         if (me.reading === me.tryBtn) { me.hush(); return; }
-        if (!localVoice()) { me.easeSaid.textContent = 'This device has no voice of its own to read with, so nothing will be spoken.'; return; }
+        if (!localVoice()) { me.tell('This device has no voice of its own to read with, so nothing will be spoken.'); return; }
         me.hush();
         me.reading = me.tryBtn;
         me.tryBtn.textContent = 'Stop';
@@ -16697,26 +16647,178 @@
         me.transmitNext();
       });
       vr.appendChild(this.tryBtn);
-      p.appendChild(el('p', 'cb-hint', 'For Speak new messages aloud, under Your radio, and Read aloud, under a message\u2019s three dots.'));
+      v.appendChild(el('p', 'cb-hint', 'For Speak new messages aloud, above, and Read aloud, under a message\u2019s three dots.'));
     }
-    p.appendChild(el('p', 'cb-hint', 'GIFs here wait until you press them and stickers never move. The Glitter dial, above, holds everything else that moves.'));
-    this.easeSaid = el('p', 'cb-said');
-    this.easeSaid.setAttribute('role', 'status');
-    p.appendChild(this.easeSaid);
-    p.appendChild(this.footClose('Close comfort settings', function () { me.easeOpen(false); }, more));
-    p.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); me.easeOpen(false); more.focus(); }
-    });
-    box.appendChild(p);
-    into.appendChild(box);
     this.easeShown();
   };
-  Radio.prototype.easeOpen = function (open) {
-    this.easePanel.hidden = !open;
-    this.easeBtn.setAttribute('aria-expanded', String(open));
-    if (open) { this.easeSaid.textContent = ''; this.easeShown(); }
-    this.place();
+  function plainButton(words, press, name) {
+    var b = el('button', 'cb-btn', words);
+    b.type = 'button';
+    if (name) b.setAttribute('aria-label', name);
+    b.addEventListener('click', function () { press(b); });
+    return b;
+  }
+  // Text size, on one row so Comfort does not push the channel down. It is on
+  // the radio and in Settings, and both say the same.
+  Radio.prototype.textRow = function (into, id, more) {
+    var me = this, row = el('div', 'cb-ease__row');
+    row.setAttribute('role', 'group');
+    var name = el('span', 'cb-ease__name', 'Text size');
+    name.id = id;
+    row.setAttribute('aria-labelledby', id);
+    row.appendChild(name);
+    var r = {
+      less: plainButton('A\u2212', function (b) { me.setText(-1, b); }, 'Smaller text'),
+      now: el('span', 'cb-ease__size'),
+      more: plainButton('A+', function (b) { me.setText(1, b); }, 'Larger text'),
+      usual: plainButton('Back to 100%', function () { me.setText(0, r.more); r.more.focus({ preventScroll: true }); }),
+    };
+    r.now.setAttribute('role', 'status');
+    [r.less, r.now, r.more].forEach(function (x) { row.appendChild(x); });
+    if (more) {
+      var m = plainButton('More', function () { me.setsOpen('comfort'); }, 'More comfort settings');
+      m.setAttribute('aria-haspopup', 'dialog');
+      row.appendChild(m);
+    }
+    row.appendChild(r.usual);
+    this.textRows.push(r);
+    into.appendChild(row);
   };
+  Radio.prototype.easeChoices = function (into, title, list, cls, press) {
+    into.appendChild(el('h4', 'cb-h3', title));
+    var r = el('div', 'cb-ease__row');
+    r.setAttribute('role', 'group');
+    r.setAttribute('aria-label', title);
+    list.forEach(function (x) {
+      var b = plainButton(x[1], function () { press(x[0]); });
+      b.classList.add(cls);
+      b.dataset.k = String(x[0]);
+      r.appendChild(b);
+    });
+    into.appendChild(r);
+    return r;
+  };
+
+  /* SETTINGS, ONE WINDOW FOR WHAT IS SET AND LEFT (Ryan's go, 2026-12-29, from a
+     request from our community with Discord's User Settings as the picture):
+     Profile, Account, Comfort, Speaking and screen readers, Themes and
+     Notifications, listed down the side, one shown at a time.
+       · WHAT IS REACHED FOR IN THE MOMENT STAYS ON THE RADIO: the bodymind
+         break, the Glitter dial, Text size, your status and availability, and
+         Sign off. Somebody overwhelmed, or who cannot read the words, is not
+         sent to look for a window first.
+       · THE PANELS ARE THE ONES THAT WERE TRAYS. Each is read when it is shown
+         and put away when another is, exactly as opening and closing its tray
+         did, so the window asks the street for nothing new and keeps nothing.
+       · ON A PHONE the list comes first and a page fills the window, with All
+         settings to go back.
+       · ON YOUR PAGE Profile and Account stay in its wide column, where they
+         are the page, and the window has the rest.
+       · The radio's line is under the window, so tell() says it here. */
+  Radio.prototype.setsMake = function (into, you) {
+    var me = this, d = el('dialog', 'cb-sets');
+    d.setAttribute('aria-labelledby', 'cb-sets-h');
+    var head = el('div', 'cb-sets__head');
+    var back = plainButton('All settings', function () {
+      var key = me.sets.now;
+      me.setsShow(null);
+      if (key) me.sets.pages[key].btn.focus();
+    });
+    back.classList.add('cb-sets__back');
+    var h = el('h2', 'cb-h', 'Settings');
+    h.id = 'cb-sets-h';
+    head.appendChild(back);
+    head.appendChild(h);
+    head.appendChild(plainButton('Close', function () { me.setsClose(); }, 'Close settings'));
+    d.appendChild(head);
+    var said = el('p', 'cb-said cb-sets__said');
+    said.setAttribute('role', 'status');
+    d.appendChild(said);
+    var body = el('div', 'cb-sets__body'), nav = el('nav', 'cb-sets__nav'), main = el('div', 'cb-sets__main');
+    nav.setAttribute('aria-label', 'Settings');
+    body.appendChild(nav);
+    body.appendChild(main);
+    d.appendChild(body);
+    this.sets = { box: d, said: said, main: main, pages: {}, now: null };
+    function group(title, list) {
+      if (!list.length) return;
+      nav.appendChild(el('h3', 'cb-sets__group', title));
+      var ul = el('ul', 'cb-sets__list');
+      list.forEach(function (x) {
+        var li = el('li'), b = plainButton(x[1], function () { me.setsShow(x[0], true); });
+        b.classList.add('cb-sets__to');
+        li.appendChild(b);
+        ul.appendChild(li);
+        var page = el('section', 'cb-sets__page');
+        page.hidden = true;
+        var t = el('h3', 'cb-sets__title', x[1]);
+        t.id = 'cb-sets-' + x[0];
+        t.tabIndex = -1;
+        page.setAttribute('aria-labelledby', t.id);
+        page.appendChild(t);
+        page.appendChild(x[2]);
+        main.appendChild(page);
+        me.sets.pages[x[0]] = { btn: b, page: page, title: t, turn: x[3] };
+      });
+      nav.appendChild(ul);
+    }
+    group('You', you ? [] : [
+      ['profile', 'Profile', this.petsPanel, function (on) { me.setPets(on); }],
+      ['account', 'Account', this.acctPanel, function (on) { me.setAccount(on); }],
+    ]);
+    group('Your radio', [
+      ['comfort', 'Comfort', this.easePanel, function (on) { if (on) me.easeShown(); }],
+      ['sound', 'Speaking and screen readers', this.soundPanel, function (on) { if (on) me.easeShown(); else if (me.reading === me.tryBtn) me.hush(); }],
+      ['themes', 'Themes', this.schemePanel, function (on) { me.setSchemePanel(on); }],
+      ['notify', 'Notifications', this.notifyPanel, function (on) { me.setNotify(on); }],
+    ]);
+    // Closed any way at all, Escape included, whatever was shown is put away.
+    d.addEventListener('close', function () { me.setsShow(null); said.textContent = ''; });
+    into.appendChild(d);
+  };
+  function setsNarrow() { return window.matchMedia('(max-width: 720px)').matches; }
+  Radio.prototype.setsShow = function (key, go) {
+    var s = this.sets, k;
+    s.said.textContent = '';
+    for (k in s.pages) {
+      if (k === key || s.pages[k].page.hidden) continue;
+      s.pages[k].page.hidden = true;
+      s.pages[k].btn.removeAttribute('aria-current');
+      s.pages[k].turn(false);
+    }
+    s.now = key || null;
+    s.box.dataset.view = key ? 'page' : 'list';
+    if (!key) return;
+    var x = s.pages[key];
+    if (x.page.hidden) { x.page.hidden = false; x.btn.setAttribute('aria-current', 'true'); x.turn(true); }
+    s.main.scrollTop = 0;
+    // On a phone the list has just gone, so the keyboard goes to the page's name.
+    if (go && setsNarrow()) x.title.focus();
+  };
+  Radio.prototype.setsOpen = function (key) {
+    var s = this.sets, first = Object.keys(s.pages)[0];
+    if (!s.box.open) s.box.showModal();
+    this.setsShow(key || (setsNarrow() ? null : first));
+    if (key && setsNarrow()) s.pages[key].title.focus();
+    else s.pages[key || first].btn.focus();
+  };
+  Radio.prototype.setsClose = function () { if (this.sets && this.sets.box.open) this.sets.box.close(); };
+  // A cog, in the button's own ink.
+  function cogIcon() {
+    var NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'svg');
+    g.setAttribute('viewBox', '0 0 24 24');
+    g.setAttribute('class', 'cb-sets-btn__art');
+    g.setAttribute('aria-hidden', 'true');
+    [['circle', { cx: 12, cy: 12, r: 6 }], ['circle', { cx: 12, cy: 12, r: 2.2 }],
+      ['path', { d: 'M12 2.5v3.5M12 18v3.5M2.5 12h3.5M18 12h3.5M5.3 5.3l2.4 2.4M16.3 16.3l2.4 2.4M5.3 18.7l2.4-2.4M16.3 7.7l2.4-2.4' }]].forEach(function (x) {
+      var n = document.createElementNS(NS, x[0]);
+      for (var k in x[1]) n.setAttribute(k, x[1][k]);
+      n.setAttribute('fill', 'none'); n.setAttribute('stroke', 'currentColor'); n.setAttribute('stroke-width', '2.2'); n.setAttribute('stroke-linecap', 'round');
+      g.appendChild(n);
+    });
+    return g;
+  }
+
   Radio.prototype.setEase = function (k, v) {
     if (v == null) delete this.state[k]; else this.state[k] = v;
     save(this.state);
@@ -16744,18 +16846,20 @@
     this.easeShown();
   };
   Radio.prototype.easeShown = function () {
-    if (!this.textNow) return;
+    if (!this.textRows || !this.plainBtn) return;
     var s = this.state, t = s.text || 100, c = s.colour || 'full', rate = s.rate || 1, lc = window.loveCall;
-    this.textNow.textContent = t + '%';
     this.box.classList.toggle('cb-radio--bigtext', t >= 150);
-    this.textLess.setAttribute('aria-disabled', String(t <= SIZES_TEXT[0]));
-    this.textMore.setAttribute('aria-disabled', String(t >= SIZES_TEXT[SIZES_TEXT.length - 1]));
-    this.textUsual.hidden = t === 100;
+    this.textRows.forEach(function (r) {
+      r.now.textContent = t + '%';
+      r.less.setAttribute('aria-disabled', String(t <= SIZES_TEXT[0]));
+      r.more.setAttribute('aria-disabled', String(t >= SIZES_TEXT[SIZES_TEXT.length - 1]));
+      r.usual.hidden = t === 100;
+    });
     this.easePanel.querySelectorAll('.cb-ease-colour').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === c)); });
-    this.easePanel.querySelectorAll('.cb-ease-rate').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.k) === rate)); });
+    this.soundPanel.querySelectorAll('.cb-ease-rate').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.k) === rate)); });
     var look = lc && lc.schemeFor ? lc.schemeFor(s.scheme) : '', keeps = lc && lc.keepsColour && lc.keepsColour.indexOf(look) >= 0;
     this.colourNote.textContent = keeps && c !== 'full'
-      ? 'Your theme cannot be read without its colour, so it is keeping it. Another theme, under Your radio, will have less.'
+      ? 'Your theme cannot be read without its colour, so it is keeping it. Another one, under Themes, will have less.'
       : 'Over the radio and the CB\u2019s pages, pictures and films in them included. Never over a call or a room.';
     this.highBtn.setAttribute('aria-pressed', String(s.scheme === 'high'));
     this.highBtn.textContent = 'High contrast: ' + (s.scheme === 'high' ? 'on' : 'off');
@@ -18004,7 +18108,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=937a5e4ce4';
+    sheet.href = '/cb.css?v=27f02f7777';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18247,6 +18351,8 @@
   };
 
   Radio.prototype.tell = function (s) {
+    // While Settings covers the radio, it is said there, where the press was.
+    if (this.sets && this.sets.box.open) { this.sets.said.textContent = s; return; }
     this.said.textContent = s;
     if (this.filmSaid) this.filmSaid.textContent = '';
     if (this.newsSaid) this.newsSaid.textContent = '';
@@ -18304,6 +18410,7 @@
     }, function () { me.losing = false; /* no answer: the next listen asks again */ });
   };
   Radio.prototype.signedOff = function () {
+    this.setsClose();
     keepSettings(this.state);
     forget();
     clearTimeout(this.timer);
@@ -18508,7 +18615,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=937a5e4ce4';
+    sheet.href = '/cb.css?v=27f02f7777';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18591,7 +18698,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=937a5e4ce4';
+    sheet.href = '/cb.css?v=27f02f7777';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

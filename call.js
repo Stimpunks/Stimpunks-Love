@@ -202,7 +202,7 @@
   /* COLOUR SCHEMES (Ryan, 2026-10-17, from a request). The radio, the call
      window and the guest bar wear one, on their shadow root's host as
      data-scheme, which cb.css lays over the radio's seven colours. This is the
-     one place that decides which: what somebody chose under Your radio, kept
+     one place that decides which: what somebody chose under Themes in Settings, kept
      in love-cb as scheme, or, for Match my device (auto, and what nobody has
      chosen means), High contrast where the device asks for more contrast,
      Daylight where it is set light, and Amber otherwise, followed as the
@@ -397,7 +397,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=937a5e4ce4';
+    sheet.href = '/cb.css?v=27f02f7777';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);

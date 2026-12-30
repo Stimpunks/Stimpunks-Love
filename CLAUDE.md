@@ -5850,6 +5850,17 @@ rule. `tools/check-heard.py` holds it. **The friendly edits are `role="log"` bac
 what arrived, a heading on every message, which buries the radio's own, and "Sent." left out, after which a screen reader is never told.
 A triangle or an arrow drawn by `content` takes an empty alternative after it (`content: '\25BE'; content: '\25BE' / '';`), or it is read out.
 
+**WHAT IS SET AND LEFT IS IN THE SETTINGS WINDOW, AND WHAT IS REACHED FOR IN THE MOMENT IS ON THE RADIO.** Ryan's go, 2026-12-29,
+after a request from our community with Discord's settings as the picture (`setsMake` in `cb.js`, a `<dialog>` inside the radio's
+box): Profile, Account, Comfort, Speaking and screen readers, Themes and Notifications, one page at a time. **Where this file says
+the Profile, Account, Themes or Notifications tray, or under Your radio, it is a page of that window now**, and the part called Your
+radio is gone. The bodymind break, the Glitter dial, Text size, status and availability and Sign off stay on the radio, because
+somebody overwhelmed or unable to read the words must not have to find a window first. A panel is read when its page shows and put
+away when another does, through its own `setPets`, `setAccount`, `setNotify`, so the window asks for nothing new; on Your page Profile
+and Account stay in the column, so anything that opens one asks `this.sets.pages` first (`toProps`, `toAccount`). `tell()` speaks in
+the window while it is open. **A new setting is a row on a page, and a new page an entry in `setsMake`'s list.** `check-comfort.py`
+holds it. The friendly edits are moving the break or Text size in "so all the settings are together", and a count beside a page.
+
 **EVERY FONT SIZE ON THE CB IS MULTIPLIED BY `--ease-text`, AND LESS COLOUR IS A FILTER THAT IS NEVER OVER A CALL.** A request from
 our community, 2026-12-29, after Discord's Accessibility settings: Text size and, under More, Colour, High contrast, Profiles in
 my theme and how fast the radio speaks, in Comfort (`easeMake` in `cb.js`), kept in `love-cb` as `text`, `colour`, `plain` and

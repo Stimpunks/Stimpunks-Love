@@ -85,7 +85,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=937a5e4ce4', '/home.css?v=dc266645c3'].forEach(function (href) {
+  ['/cb.css?v=27f02f7777', '/home.css?v=dc266645c3'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -339,7 +339,7 @@
      anything. */
   function drawNews(r) {
     var b = news.body;
-    if (r.status === 403) { quiet(b, 'Claim your username, under Account on the radio, and Home marks what is new to you.'); return; }
+    if (r.status === 403) { quiet(b, 'Claim your username, under Account in the radio’s Settings, and Home marks what is new to you.'); return; }
     if (r.status !== 200) { quiet(b, 'What is new could not be read just now.'); return; }
     var n = r.body, s = cbState() || {}, mine = s.follow || [], all = !!s.followAll;
     var latestBy = n.latest || {}, read = n.read || {};
@@ -429,7 +429,7 @@
   }
   function drawForum(r) {
     var b = forumCol.body;
-    if (r.status === 403) { quiet(b, 'The forums are for claimed usernames. Claim yours under Account on the radio.'); return; }
+    if (r.status === 403) { quiet(b, 'The forums are for claimed usernames. Claim yours under Account in the radio’s Settings.'); return; }
     var topics = (r.status === 200 && Array.isArray(r.body.topics)) ? r.body.topics : null;
     if (!topics) { quiet(b, 'The forums could not be read just now.'); return; }
     if (!topics.length) { quiet(b, 'No topics yet.'); return; }
@@ -462,7 +462,7 @@
   var EVENTS_SHOWN = 4;
   function drawEvents(r) {
     var b = events.body;
-    if (r.status === 403) { quiet(b, 'Events are for a claimed username. Claim yours under Account on the radio.'); return; }
+    if (r.status === 403) { quiet(b, 'Events are for a claimed username. Claim yours under Account in the radio’s Settings.'); return; }
     var list = (r.status === 200 && Array.isArray(r.body.events)) ? r.body.events : null;
     if (!list) { quiet(b, 'Events could not be read just now.'); return; }
     b.textContent = '';

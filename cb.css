@@ -613,7 +613,7 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-set--parts { gap: 16px; }
 .cb-sec { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; }
 .cb-sec.cb-sec--after { padding-top: 14px; border-top: 2px solid var(--cb-bar); }
-.cb-radio h2, .cb-radio h3 { margin: 0; }
+.cb-radio h2, .cb-radio h3, .cb-radio h4 { margin: 0; }
 .cb-h {
   font: 400 calc(12px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Bungee'), system-ui, sans-serif;
   letter-spacing: var(--cb-display-track, .1em); text-transform: var(--cb-display-case, none); color: var(--cb-steel-2);
@@ -689,7 +689,47 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-dial > .cb-h3 { margin-top: 2px; }
 .cb-dial > .cb-dial-off { justify-self: start; }
 .cb-dial .cb-btn[aria-pressed="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
-/* TEXT SIZE, and Comfort's other settings, which open under their button. */
+/* SETTINGS (cb.js, setsMake): one window over the page, the list down the side
+   and one page beside it, each scrolling by itself. In the radio's own pairs:
+   the one shown is filled, as every chosen thing on the radio is. */
+.cb-sets-btn { display: inline-flex; align-items: center; gap: 7px; }
+.cb-sets-btn__art { width: 18px; height: 18px; flex: none; }
+.cb-sets {
+  width: min(96vw, 960px); max-width: none; height: min(90vh, 760px); height: min(90dvh, 760px); max-height: none; margin: auto; padding: 0; overflow: hidden;
+  background: var(--cb-case); color: var(--cb-steel); border: 2px solid var(--cb-steel-2); border-radius: 12px;
+  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left; cursor: auto;
+}
+.cb-sets[open] { display: flex; flex-direction: column; }
+.cb-sets::backdrop { background: rgba(0, 0, 0, .78); }
+.cb-sets__head { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--cb-bar); }
+.cb-sets__head > .cb-h { flex: 1 1 auto; min-width: 0; font-size: min(calc(18px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(20px * min(var(--ease-text, 1), 1.4))); color: var(--cb-steel); }
+.cb-sets__back { display: none; }
+.cb-sets__said { flex: none; margin: 10px 16px 0; }
+.cb-sets__said:empty { display: none; }
+.cb-sets__body { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.cb-sets__nav { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 10px; border-right: 2px solid var(--cb-bar); }
+.cb-sets__group { padding: 0 8px 6px; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-steel-2); }
+.cb-sets__list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 4px; }
+.cb-radio .cb-sets__to { width: 100%; text-align: left; font-size: calc(15px * var(--ease-text, 1)); border-color: transparent; background: none; }
+.cb-radio .cb-sets__to:hover { border-color: var(--cb-steel-2); }
+.cb-radio .cb-sets__to[aria-current="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
+.cb-sets__main { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px; }
+.cb-sets__title { margin: 0 0 12px !important; font-size: calc(22px * min(var(--ease-text, 1), 1.4)); line-height: 1.25; }
+.cb-sets__page .cb-pets, .cb-sets__page .cb-notify { padding: 0; border: 0; }
+/* On a phone, and in the radio's own window, the list and then a page. */
+@media (max-width: 720px) {
+  .cb-sets { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .cb-sets__body { grid-template-columns: minmax(0, 1fr); }
+  .cb-sets__nav { border-right: 0; }
+  .cb-sets[data-view="list"] .cb-sets__main, .cb-sets[data-view="page"] .cb-sets__nav { display: none; }
+  .cb-sets[data-view="page"] .cb-sets__back { display: block; }
+  /* The page's own name is under the bar, so the bar has only its two buttons. */
+  .cb-sets[data-view="page"] .cb-sets__head { justify-content: space-between; }
+  .cb-sets[data-view="page"] .cb-sets__head > .cb-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cb-sets__main { padding: 14px 14px 24px; }
+}
+
+/* TEXT SIZE on the radio, and Comfort's page in Settings. */
 .cb-ease { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 .cb-ease__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cb-ease__name { font-weight: 700; }
@@ -2154,7 +2194,6 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-forget-sure { margin: 8px 0 0; }
 .cb-forget-sure p { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-forget-sure .cb-btn { margin: 0 8px 6px 0; }
-.cb-radio--small .cb-pets { display: none; }
 .cb-pets .cb-pets__h ~ .cb-pets__h { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--cb-steel-2); }
 /* PROFILE'S SECTIONS, folded (cb.js, pfSection): each heading a full-width
    button that opens its section, with a mark saying which way it is, the
@@ -2721,17 +2760,15 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
   /* People and You share the right-hand column, split by part; Chat is the
      middle without Search, and Search is Search alone. */
   .cb-radio--app[data-pane="people"] .cb-col--c > .cb-sec--you,
-  .cb-radio--app[data-pane="people"] .cb-col--c > .cb-sec--yours,
   .cb-radio--app[data-pane="people"] .cb-col--c > .cb-sec--status,
   .cb-radio--app[data-pane="people"] .cb-col--c > .cb-sec--comfort,
-  .cb-radio--app[data-pane="you"] .cb-col--c > .cb-sec:not(.cb-sec--you):not(.cb-sec--yours):not(.cb-sec--status):not(.cb-sec--comfort),
+  .cb-radio--app[data-pane="you"] .cb-col--c > .cb-sec:not(.cb-sec--you):not(.cb-sec--status):not(.cb-sec--comfort),
   .cb-radio--app[data-pane="chat"] .cb-col--b > .cb-sec--search,
   .cb-radio--app[data-pane="search"] .cb-col--b > .cb-sec:not(.cb-sec--search) { display: none; }
   /* Each part's groove is between parts on one screen, never over the first. */
   .cb-radio--app .cb-col > .cb-sec.cb-sec--after { padding-top: 0; border-top: 0; }
   .cb-radio--app .cb-col > .cb-sec > .cb-divider { display: none; }
   .cb-radio--app[data-pane="people"] .cb-col--c > .cb-sec:not(:first-child),
-  .cb-radio--app[data-pane="you"] .cb-col--c > .cb-sec--yours,
   .cb-radio--app[data-pane="you"] .cb-col--c > .cb-sec--status ~ .cb-sec--you,
   .cb-radio--app[data-pane="you"] .cb-col--c > .cb-sec--comfort ~ .cb-sec--status,
   .cb-radio--app[data-pane="chans"] .cb-col--a > .cb-sec:not(:first-child) { padding-top: 14px; border-top: 2px solid var(--cb-bar); }
