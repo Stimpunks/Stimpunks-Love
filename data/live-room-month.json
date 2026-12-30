@@ -123,46 +123,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "7rQOAjrGVIw",
-   "source": "kexp",
-   "form": "long",
-   "title": "dälek - Better Than (Live on KEXP)",
-   "published": "2026-11-30T12:00:07Z",
-   "state": "screen",
-   "runs": 265,
-   "channel": "KEXP"
-  },
-  {
-   "id": "x0DqWSAg-J0",
-   "source": "kexp",
-   "form": "long",
-   "title": "dälek - Decimation (Dis Nation) (Live on KEXP)",
-   "published": "2026-11-30T12:00:25Z",
-   "state": "screen",
-   "runs": 224,
-   "channel": "KEXP"
-  },
-  {
-   "id": "I1pC1iQulrc",
-   "source": "kexp",
-   "form": "long",
-   "title": "dälek - Echoes Of... (Live on KEXP)",
-   "published": "2026-11-30T12:00:37Z",
-   "state": "screen",
-   "runs": 234,
-   "channel": "KEXP"
-  },
-  {
-   "id": "DzbzJKVU4ak",
-   "source": "kexp",
-   "form": "long",
-   "title": "dälek - Ever Somber (Live on KEXP)",
-   "published": "2026-11-30T12:00:38Z",
-   "state": "screen",
-   "runs": 311,
-   "channel": "KEXP"
-  },
-  {
    "id": "xJ_bscYABVY",
    "source": "kexp",
    "form": "long",
@@ -933,6 +893,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "4VoUofxlNsE",
+   "source": "kexp",
+   "form": "long",
+   "title": "GEORGE - Full Performance (Live on KEXP)",
+   "published": "2026-12-29T16:00:16Z",
+   "state": "screen",
+   "runs": 2296,
+   "channel": "KEXP"
+  },
+  {
    "id": "-19Q3t9PSrU",
    "source": "kexp",
    "form": "short",
@@ -1073,6 +1043,16 @@
    "channel": "KEXP"
   },
   {
+   "id": "Qew7xAEoDWs",
+   "source": "kexp",
+   "form": "short",
+   "title": "GEORGE performs \"Lewis (dedicated to George Lewis)\" & more Live on KEXP",
+   "published": "2026-12-29T19:36:41Z",
+   "state": "screen",
+   "runs": 60,
+   "channel": "KEXP"
+  },
+  {
    "id": "KNc6Q4LneY0",
    "source": "kcrw",
    "form": "long",
@@ -1191,6 +1171,16 @@
    "state": "screen",
    "runs": 29282,
    "channel": "KCRW"
+  },
+  {
+   "id": "7YufgeLBgEI",
+   "source": "kcrw",
+   "form": "long",
+   "title": "Jungle's Must-Listen CDs",
+   "published": "2026-12-29T15:00:30Z",
+   "state": "screen",
+   "runs": 442,
+   "channel": "KCRW"
   }
  ],
  "covered": {
@@ -1198,13 +1188,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ]
   },
@@ -1212,13 +1202,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ]
   },
@@ -1226,16 +1216,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-29T12:29:49Z"
+     "2026-12-30T12:29:00Z"
     ]
    ]
   }
  },
- "set": "2026-12-29T12:29Z"
+ "set": "2026-12-30T12:29Z"
 }
