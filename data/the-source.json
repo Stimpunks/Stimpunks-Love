@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-29T12:16Z",
+  "set": "2026-12-30T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -12,6 +12,26 @@
       "feed": "https://github.com/Stimpunks/Star-Stuff/commits/main.atom",
       "note": "Every zine, field guide, broadside and working paper on starstuff.earth, and the tools that check each one before it goes up.",
       "items": [
+        {
+          "title": "Regenerate the derived files for edition eighteen",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/ea6ef988479d390168453734b3f4f1afacd7253a",
+          "date": "2026-12-29T17:21:39Z",
+          "sha": "ea6ef98",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
+        {
+          "title": "Glimmer Wire, edition eighteen: seven of eight filed papers find two …",
+          "url": "https://github.com/Stimpunks/Star-Stuff/commit/0d388bbc3e8f216057c495ce2b3311f5b5eb6406",
+          "date": "2026-12-29T17:20:53Z",
+          "sha": "0d388bb",
+          "by": [
+            "claude",
+            "Claude Opus 5"
+          ]
+        },
         {
           "title": "Regenerate the derived files for edition seventeen, after unshallowin…",
           "url": "https://github.com/Stimpunks/Star-Stuff/commit/a0905e8720e8daa7df3d78943ab3819c2554db47",
@@ -51,29 +71,9 @@
             "claude",
             "Claude Opus 5"
           ]
-        },
-        {
-          "title": "Regenerate the derived files for edition fifteen",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/2a36abe5e73c971a1876d80226d36a9454f7cf54",
-          "date": "2026-12-04T12:46:26Z",
-          "sha": "2a36abe",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
-        },
-        {
-          "title": "Glimmer Wire, edition fifteen: six of seven filed papers report an ab…",
-          "url": "https://github.com/Stimpunks/Star-Stuff/commit/fa9b3bfef5b13a97937f1a6ea24cdb1ea05d7dac",
-          "date": "2026-12-04T12:40:09Z",
-          "sha": "fa9b3bf",
-          "by": [
-            "claude",
-            "Claude Opus 5"
-          ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "love",
@@ -439,47 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "The street works in high contrast mode",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/b724bb71f2bc382fa28507f9e12e8046ca15b31f",
-          "date": "2026-12-29T11:40:20Z",
-          "sha": "b724bb7",
+          "title": "Unreads on the chat page shows the messages, a channel at a time",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/95463de7bb504d5da4614fdb75c9e22d051f22c7",
+          "date": "2026-12-30T11:21:14Z",
+          "sha": "95463de",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "The front page fetches a door's typeface when somebody nears it, and …",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/26ed5c669a4d0972f5dd0fe5c24455948fa12ab3",
-          "date": "2026-12-29T05:05:32Z",
-          "sha": "26ed5c6",
+          "title": "One Home on the chat page: the rail's first button is Channels",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/dba1ec9d189d9a410fb92c4f20d32ce17829de7d",
+          "date": "2026-12-30T10:32:11Z",
+          "sha": "dba1ec9",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "The CB's theme colours load last in every room",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/b187a9fe10db34cdbfd397a5b6c53e6b88023803",
-          "date": "2026-12-29T01:26:24Z",
-          "sha": "b187a9f",
+          "title": "A rail down the side of the chat, with Files and To-dos",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e2178bb77c38419ec9fff36391f28a8b83b275b7",
+          "date": "2026-12-30T10:18:33Z",
+          "sha": "e2178bb",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Every page served on its own part of love.css, with Helen's yes for h…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/352dc0d5d7880c851d823909a24a1961e0eea747",
-          "date": "2026-12-29T01:13:56Z",
-          "sha": "352dc0d",
+          "title": "An Inbox and an Outbox at the top of the chat's channels",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/87c0c7bf770473e913f7a74ea2a9d4d4e6ec2f4c",
+          "date": "2026-12-30T09:42:55Z",
+          "sha": "87c0c7b",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.6"
+          ]
+        },
+        {
+          "title": "Replies to you, a tab in the CB's Inbox",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/294ae70f856205ff3bdca8ceb9263f0008570fc6",
+          "date": "2026-12-30T09:19:49Z",
+          "sha": "294ae70",
+          "by": [
+            "ryanboren",
+            "Claude Opus 5.6"
+          ]
+        },
+        {
+          "title": "Unsent words stay where they were written, and a short list above the…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/982521dac9030aa92580039a86072d18dfc2b4fa",
+          "date": "2026-12-30T09:03:57Z",
+          "sha": "982521d",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     },
     {
       "id": "garden",
@@ -548,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-29T12:16Z"
+      "read": "2026-12-30T12:16Z"
     }
   ]
 }
