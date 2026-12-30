@@ -508,13 +508,15 @@ else:
         fn = re.search(r"Radio\.prototype\." + name + r" = function.*?\n  \};", cb_code, re.S)
         if not fn or asks not in fn.group(0):
             refuse(f"cb.js: {name} finishes after it began, so it must ask which box it was for ({asks}), or it lands in somebody else's.")
-# THE RAIL (Ryan, 2026-12-30): Home, DMs, Activity, Files and To-dos, in place of the bar's tray there.
+# THE RAIL (Ryan, 2026-12-30): Channels, DMs, Activity, Files and To-dos, in place of the bar's tray there.
 if "ib.hidden = chat;" not in cb_code or "this.ibBtn.hidden = folded || inChat();" not in cb_code:
     refuse("cb.js shows the Inbox's tray on the chat page's bar, where Activity and To-dos are on the rail already: one place, not two.")
+if "home.hidden" in cb_code or re.search(r"\['\w+', 'Home'", cb_code):
+    refuse("cb.js: Home is the house on the bar, on the chat page as everywhere, and nothing else there is called Home.")
 rail = re.search(r"var RAIL = (\[.*?\]);", cb_code)
 lists = re.findall(r"\['(\w+)', '[^']+', '[^']+'\]", rail.group(1)) if rail else []
-if lists != ["home", "dms", "act", "files", "todo"]:
-    refuse(f"cb.js: the rail is {lists or 'gone'}, and it is Home, DMs, Activity, Files and To-dos, in that order.")
+if lists != ["chans", "dms", "act", "files", "todo"]:
+    refuse(f"cb.js: the rail is {lists or 'gone'}, and it is Channels, DMs, Activity, Files and To-dos, in that order.")
 says = re.search(r"var TOP_SAYS = \{(.*?)\n  \};", cb_code, re.S)
 to = re.search(r"var TOP_RAIL = \{(.*?)\};", cb_code, re.S)
 rows = set(re.findall(r"^    (\w+): \[", says.group(1), re.M)) if says else set()

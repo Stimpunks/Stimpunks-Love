@@ -5282,7 +5282,7 @@ Slack's drafts: one box serves every channel and one every conversation, and unt
 into the next. `draftFor` in `cb.js`, called by `bandShown`, `dmOpen` and `dmShowInbox`, says whose the box is now and swaps what is in
 it (words, picture or GIF, reply). **Anything that finishes later than it began (a send, a redraw, a GIF being fetched) asks which draft
 it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. **The rail is the chat page's
-lists** (Ryan's call, the same day, over Claude's advice, after a mock-up): Home, DMs, Activity, Files and To-dos (`railMake`), each group of
+lists** (Ryan's call, the same day, over Claude's advice, after a mock-up): Channels, DMs, Activity, Files and To-dos (`railMake`), each group of
 `chatChannels` carrying its `rail`, all of them built and one shown, because `chatHas` reads what is built. What is in the middle turns the
 rail (`railShown`, `TOP_RAIL`), so Back does too; on a phone it is a row over the Channels tab. A new row is an entry in `TOP_SAYS`,
 `TOP_RAIL` and `CHAT_VIEWS`. Sent, Pictures and GIFs are searches (`foundLoad`), never a record. **To-dos (`TODOS` in `lib.mjs`) are one

@@ -1412,8 +1412,6 @@
     home.title = 'Home: what is on the street and what is new';
     if (location.pathname === '/home.html' || location.pathname === '/home') home.setAttribute('aria-current', 'page');
     home.appendChild(homeIcon());
-    // The chat page's rail has a Home of its own, the channels, so this is a row under it there.
-    home.hidden = chat;
     name.appendChild(home);
     /* THE TELEPORTER, where "CH 19" used to sit. Ryan, 2026-09-26: the channel
        number was decoration, and the radio now knows every room on the street.
@@ -5354,12 +5352,12 @@
     /* THE RAIL'S FIVE LISTS (Ryan's ask, 2026-12-30, after Slack's; see
        railMake). Every group belongs to one, and all of them are built, so a
        channel is always there to go to; only the list picked is shown. */
-    groups.forEach(function (g) { g.rail = 'home'; });
+    groups.forEach(function (g) { g.rail = 'chans'; });
     if (radio && radio.topSec) {
       var tops = function (list) { return list.map(function (k) { return { top: k, tag: 'top|' + k, name: TOP_SAYS[k][0] }; }); };
       var claimed = forumPass(s.pass);
       groups = groups.filter(function (g) { return g.key !== 'dm'; });
-      groups.unshift({ key: 'top', bare: true, rail: 'home', name: 'Yours', rooms: tops(['drafts', 'sent']).concat([{ go: '/home.html', tag: 'go|home', name: 'The CB\u2019s Home page' }]) });
+      groups.unshift({ key: 'top', bare: true, rail: 'chans', name: 'Yours', rooms: tops(['drafts', 'sent']) });
       groups.push(
         { key: 'dmtop', bare: true, rail: 'dms', name: 'Your direct messages', rooms: radio.dmBox ? [{ dm: '', name: 'Conversations' }] : [] },
         { key: 'asking', rail: 'dms', name: 'Asking', rooms: dms.filter(function (r) { return r.asking; }) },
@@ -5596,7 +5594,7 @@
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
     this.topMake();
     this.chatFolded = {};
-    this.rail = 'home';
+    this.rail = 'chans';
     this.chatLinks = [];
     var t = this.chatToggle = el('button', 'cb-btn cb-chans-toggle');
     t.type = 'button';
@@ -5659,8 +5657,8 @@
     body.appendChild(find);
     body.appendChild(sortLab);
     body.appendChild(sortRow);
-    // Finding and sorting channels are the rail's Home's (railShown).
-    this.railHome = [lab, find, sortLab, sortRow, this.chatSortSaid];
+    // Finding and sorting channels are for the rail's Channels (railShown).
+    this.railChans = [lab, find, sortLab, sortRow, this.chatSortSaid];
     body.appendChild(this.chatSortSaid);
     // What a channel's menu did: Copied, Following, and the rest.
     this.chatMenuSaid = el('p', 'cb-quiet cb-chans-said');
@@ -5709,8 +5707,6 @@
       if (inApp()) me.appTo('chat');
       var narrow = !me.chatWide();
       if (narrow) me.chatOpen(false);
-      // A page of the street, which is an ordinary link.
-      if (a.dataset.go) return;
       // Whose pictures and files: everybody's, or yours.
       if (a.dataset.from) {
         me.filesMine = a.dataset.from === 'me';
@@ -6692,18 +6688,20 @@
   };
 
   /* THE RAIL, down the far left of the chat page (Ryan's ask, 2026-12-30, after
-     Slack's; asked about, mocked up, and built as drawn): Home, DMs, Activity,
+     Slack's; asked about, mocked up, and built as drawn): Channels, DMs, Activity,
      Files and To-dos, each with a list of its own beside it, in place of the
      bar's tray, the Unreads part and, for an hour that day, an Inbox and an
-     Outbox at the top of the channels. HOME is the channels, with Drafts and
+     Outbox at the top of the channels. CHANNELS, which was
+     called Home for its first half hour, until the bar's house and it were two
+     Homes on one page (Ryan's call), is every channel, with Drafts and
      Sent over them. On a wide window pressing one opens its first thing in the
      middle too; on a phone it is a row at the top of the Channels tab and only
      changes the list, because the middle is another tab. Whatever is in the
      middle turns the rail to its list (railShown), so Back does as well. A dot
      at most, never a number, and which was picked is kept nowhere. */
-  var RAIL = [['home', 'Home', 'Channels'], ['dms', 'DMs', 'Direct messages'], ['act', 'Activity', 'Activity'], ['files', 'Files', 'Files'], ['todo', 'To-dos', 'To-dos']];
+  var RAIL = [['chans', 'Channels', 'Channels'], ['dms', 'DMs', 'Direct messages'], ['act', 'Activity', 'Activity'], ['files', 'Files', 'Files'], ['todo', 'To-dos', 'To-dos']];
   // Which list each row opened in the middle belongs to.
-  var TOP_RAIL = { drafts: 'home', sent: 'home', activity: 'act', unreads: 'act', mentions: 'act', replies: 'act',
+  var TOP_RAIL = { drafts: 'chans', sent: 'chans', activity: 'act', unreads: 'act', mentions: 'act', replies: 'act',
     pictures: 'files', gifs: 'files', files: 'files', todo: 'todo', remind: 'todo', saved: 'todo', done: 'todo' };
   Radio.prototype.railMake = function () {
     var me = this, nav = this.railBox = el('nav', 'cb-rail');
@@ -6726,7 +6724,7 @@
     if (this.chatFind.value) this.chatFind.value = '';
     this.rail = k;
     if (this.chatWide()) {
-      if (k === 'home') { if (this.chatView !== 'channel') this.chatViewChannel(); }
+      if (k === 'chans') { if (this.chatView !== 'channel') this.chatViewChannel(); }
       else if (k === 'dms') { if (this.dmBox && this.chatView !== 'dm') this.chatAllMessages(); }
       else if (this.chatView !== 'top' || TOP_RAIL[this.topWhich] !== k) this.chatViewTop(!forumPass(this.state.pass) && k === 'act' ? 'unreads' : { act: 'activity', files: 'pictures', todo: 'todo' }[k]);
     }
@@ -6739,7 +6737,7 @@
     var v = this.chatView, at = v + '|' + (v === 'top' ? this.topWhich : '');
     if (at !== this.railAt) {
       this.railAt = at;
-      var to = v === 'top' ? TOP_RAIL[this.topWhich] : v === 'dm' ? 'dms' : v === 'search' ? '' : 'home';
+      var to = v === 'top' ? TOP_RAIL[this.topWhich] : v === 'dm' ? 'dms' : v === 'search' ? '' : 'chans';
       if (to && to !== this.rail) { this.rail = to; this.chatFilter(); }
     }
     var n = this.news, dot = { dms: !!(n && n.dms && n.dms.length), act: !!this.newsAny, todo: !!(n && n.due) }, now = this.rail;
@@ -6747,12 +6745,13 @@
       if (k === now) this.railBtns[k].setAttribute('aria-current', 'true'); else this.railBtns[k].removeAttribute('aria-current');
       markNew(this.railBtns[k], !!dot[k]);
     }
-    this.railHome.forEach(function (x) { x.hidden = now !== 'home'; });
+    this.railChans.forEach(function (x) { x.hidden = now !== 'chans'; });
     var name = RAIL.filter(function (t) { return t[0] === now; })[0][2];
     var h = this.chatSec.querySelector(':scope > .cb-h');
     if (h.textContent !== name) { h.textContent = name; this.chatGroupsBox.setAttribute('aria-label', name); }
   };
   function railIcon(kind) {
+    if (kind === 'chans') return appIcon('chans');
     if (kind === 'dms') return appIcon('chat');
     var svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -6761,8 +6760,7 @@
     svg.setAttribute('class', 'cb-app-tab__art');
     var p = document.createElementNS(SVGNS, 'path');
     var at = { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-      d: kind === 'home' ? 'M4 11.5 12 4.5l8 7M6 10v9.5h4.5V14h3v5.5H18V10'
-        : kind === 'act' ? 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4'
+      d: kind === 'act' ? 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4'
         : kind === 'files' ? 'M4 6.5h6l2 2.5h8v10H4zM7 4h6'
         : 'M20.5 12a8.5 8.5 0 1 1-4-7.2M8.5 11.5l3 3 8-8.5' };
     for (var k in at) p.setAttribute(k, at[k]);
@@ -7135,7 +7133,7 @@
     var seen = {}, list = [];
     chatChannels(this.state).forEach(function (g) {
       g.rooms.forEach(function (r) {
-        if (r.dm != null || r.ev || r.top || r.go || r.from || !r.tag || seen[r.tag]) return;
+        if (r.dm != null || r.ev || r.top || r.from || !r.tag || seen[r.tag]) return;
         seen[r.tag] = true;
         list.push({ tag: r.tag, name: r.tag === WORLD_CALL ? 'World' : r.name || r.tag });
       });
@@ -7431,7 +7429,6 @@
         if (evView) { x.a.setAttribute('aria-current', 'page'); focus = x.a; } else x.a.removeAttribute('aria-current');
         return;
       }
-      if (x.go) return;
       if (x.from) { x.a.setAttribute('aria-pressed', String((x.from === 'me') === !!me.filesMine)); return; }
       if (x.top) {
         if (topView && me.topWhich === x.top) { x.a.setAttribute('aria-current', 'true'); focus = x.a; } else x.a.removeAttribute('aria-current');
@@ -7557,7 +7554,7 @@
     if (!inChat() || !this.chatLinks) return;
     var me = this;
     this.chatLinks.forEach(function (x) {
-      if (x.dm != null || x.ev || x.top || x.go || x.from) return;
+      if (x.dm != null || x.ev || x.top || x.from) return;
       var names = me.callersOf(x.tag);
       var sig = callSig(names);
       if (x.callSig === sig) return;
@@ -7617,12 +7614,6 @@
           var note = me.chatEvNote = el('span', 'cb-chan-note', 'on now');
           note.hidden = true;
           a.appendChild(note);
-        } else if (r.go) {
-          a = el('a', 'cb-chan');
-          a.href = r.go;
-          a.dataset.tag = r.tag;
-          a.dataset.go = '1';
-          a.appendChild(el('span', 'cb-chan-name', r.name));
         } else if (r.from) {
           a = el('button', 'cb-chan cb-chan--dm');
           a.type = 'button';
@@ -7658,7 +7649,7 @@
         li.appendChild(a);
         if (r.top === 'unreads') li.appendChild(me.newUnder);
         // A channel's own menu, beside it, and a conversation's (see chanMenu); Conversations has none.
-        if (!r.ev && !r.top && !r.go && !r.from && (r.dm == null || r.dm)) {
+        if (!r.ev && !r.top && !r.from && (r.dm == null || r.dm)) {
           li.className = 'cb-chan-row';
           var mb0 = el('button', 'cb-btn cb-ico cb-chan-menu');
           mb0.type = 'button';
@@ -7688,7 +7679,7 @@
           });
         }
         ul.appendChild(li);
-        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : r.top ? { tag: r.tag, a: a, li: li, top: r.top } : r.go || r.from ? { tag: r.tag, a: a, li: li, go: r.go, from: r.from } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm, label: a.dataset.label });
+        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : r.top ? { tag: r.tag, a: a, li: li, top: r.top } : r.from ? { tag: r.tag, a: a, li: li, from: r.from } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm, label: a.dataset.label });
       });
       wrap.appendChild(ul);
       if (g.key === 'recent') wrap.appendChild(me.chatActRow);
