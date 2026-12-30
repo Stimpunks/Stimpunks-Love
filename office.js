@@ -509,7 +509,7 @@
       if (c.noCall) ph.appendChild(tag('ASKED NOT TO BE CALLED'));
       fact('Phone', ph);
     } else fact('Phone', 'None');
-    fact('Added', (c.by ? c.by + ', ' : '') + when(c.t) + (c.espo ? ', in EspoCRM' : ''));
+    fact('Added', (c.by ? c.by + ', ' : '') + when(c.t));
     if (c.edited) fact('Changed', (c.editedBy ? c.editedBy + ', ' : '') + when(c.edited));
     view.appendChild(dl);
     var body = el('div', 'of-body');
@@ -567,7 +567,7 @@
     tools.appendChild(edit);
     var del = el('button', 'cb-btn of-small', 'Delete'); del.type = 'button';
     del.addEventListener('click', function () {
-      sure(tools, 'This deletes ' + nameOf(c) + ' for everybody. It cannot be put back' + (c.espo ? ', and bringing contacts over from EspoCRM again leaves it deleted.' : '.'), 'Delete it', function (done) {
+      sure(tools, 'This deletes ' + nameOf(c) + ' for everybody. It cannot be put back.', 'Delete it', function (done) {
         call(null, { action: 'contact-remove', id: c.id }).then(function (r) {
           done();
           if (r.status !== 200) { say(why(r, 'That did not delete. Nothing was changed.')); return; }
@@ -698,7 +698,7 @@
   /* What happened to a record last, in words, for its card and its preview. */
   function happened(x) {
     return x.edited ? 'Changed' + (x.editedBy ? ' by ' + x.editedBy : '') + ', ' + when(x.edited)
-      : 'Added' + (x.by ? ' by ' + x.by : '') + (x.espo ? ', in EspoCRM' : '') + ', ' + when(x.t);
+      : 'Added' + (x.by ? ' by ' + x.by : '') + ', ' + when(x.t);
   }
   /* A GRANT REQUEST'S OR A CASE'S PREVIEW in its list (Norah's ask,
      2026-10-21): what happened to it last, the first parts of its description
@@ -1103,7 +1103,7 @@
       fact('Contact', cs);
     } else fact('Contact', g.contactGone ? 'A contact since deleted' : 'None');
     if (g.form) fact('Form entry', '#' + g.form);
-    fact('Added', (g.by ? g.by + ', ' : '') + when(g.t) + (g.espo ? ', in EspoCRM' : ''));
+    fact('Added', (g.by ? g.by + ', ' : '') + when(g.t));
     if (g.edited) fact('Changed', (g.editedBy ? g.editedBy + ', ' : '') + when(g.edited));
     view.appendChild(dl);
     var body = el('div', 'of-body');
@@ -1133,7 +1133,7 @@
     tools.appendChild(edit);
     var del = el('button', 'cb-btn of-small', 'Delete'); del.type = 'button';
     del.addEventListener('click', function () {
-      sure(tools, 'This deletes “' + g.name + '” for everybody. It cannot be put back' + (g.espo ? ', and bringing grant requests over from EspoCRM again leaves it deleted.' : '.'), 'Delete it', function (done) {
+      sure(tools, 'This deletes “' + g.name + '” for everybody. It cannot be put back.', 'Delete it', function (done) {
         call(null, { action: 'grant-remove', id: g.id }).then(function (r) {
           done();
           if (r.status !== 200) { say(why(r, 'That did not delete. Nothing was changed.')); return; }
@@ -1528,7 +1528,7 @@
       fact('Contact', cs);
     } else fact('Contact', k.contactGone ? 'A contact since deleted' : 'None');
     if (k.form) fact('Form entry', '#' + k.form);
-    fact('Added', (k.by ? k.by + ', ' : '') + when(k.t) + (k.espo ? ', in EspoCRM' : ''));
+    fact('Added', (k.by ? k.by + ', ' : '') + when(k.t));
     if (k.edited) fact('Changed', (k.editedBy ? k.editedBy + ', ' : '') + when(k.edited));
     view.appendChild(dl);
     var body = el('div', 'of-body');
@@ -1569,7 +1569,7 @@
     tools.appendChild(edit);
     var del = el('button', 'cb-btn of-small', 'Delete'); del.type = 'button';
     del.addEventListener('click', function () {
-      sure(tools, 'This deletes case #' + k.number + ' for everybody. It cannot be put back, and its number is not given again' + (k.espo ? '; bringing cases over from EspoCRM again leaves it deleted.' : '.'), 'Delete it', function (done) {
+      sure(tools, 'This deletes case #' + k.number + ' for everybody. It cannot be put back, and its number is not given again.', 'Delete it', function (done) {
         call(null, { action: 'case-remove', id: k.id }).then(function (r) {
           done();
           if (r.status !== 200) { say(why(r, 'That did not delete. Nothing was changed.')); return; }
@@ -3150,7 +3150,7 @@
     view.textContent = '';
     var h = heading(2, 'Reports');
     view.appendChild(h);
-    view.appendChild(el('p', 'cb-quiet', 'EspoCRM’s reports, by the names it gave them, worked out ' + when(d.asOf) + ' from the office’s own records. A request or case counts in the year it was submitted, and an award in the year it was decided.'));
+    view.appendChild(el('p', 'cb-quiet', 'Worked out ' + when(d.asOf) + ' from the office’s own records. A request or case counts in the year it was submitted, and an award in the year it was decided.'));
     view.appendChild(viewLinks([['#/dashboard', 'Dashboard'], ['#/reports', 'Reports', true]]));
     var pc = ['of-c1', 'of-c2'], kc = ['of-c3', 'of-c4'];
     function sumOf(a) { return a.reduce(function (x, y) { return x + y; }, 0); }

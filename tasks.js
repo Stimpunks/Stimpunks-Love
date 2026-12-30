@@ -1452,7 +1452,7 @@
     function happened(t, got) {
       var ev = got && got.acts && got.acts[0];
       return (ev ? actWords(ev) : t.recur ? 'Its recurring task made this task.' : t.by ? whoWords(t.by, true) + ' made this task.'
-        : t.espo ? 'Brought over from EspoCRM.' : t.notion ? 'Brought over from Notion.' : 'Made.')
+        : t.espo ? 'Brought over from the system we used before.' : t.notion ? 'Brought over from Notion.' : 'Made.')
         + ' ' + when(ev ? ev.t : t.t);
     }
     /* A TASK'S PREVIEW in the list (Norah's ask, 2026-10-21): what happened to
@@ -2327,7 +2327,7 @@
     if (r.with.length) fact('Also on it', r.with.join(', '));
     fact('Priority', r.priority);
     if (r.tags.length) fact('Tags', tagWords(r.tags));
-    if (r.espo) fact('From', 'Brought over from EspoCRM');
+    if (r.espo) fact('From', 'Brought over from the system we used before');
     fact('Made', (r.by ? r.by + ', ' : '') + when(r.t));
     if (r.edited) fact('Changed', (r.editedBy ? r.editedBy + ', ' : '') + when(r.edited));
     view.appendChild(dl);
@@ -2376,7 +2376,7 @@
     view.appendChild(tools);
 
     view.appendChild(heading(3, 'Tasks it has made (' + made.length + ')'));
-    if (!made.length) view.appendChild(quiet(r.espo ? 'None here yet. The tasks EspoCRM made from it were brought over as tasks of their own.' : 'None yet.'));
+    if (!made.length) view.appendChild(quiet(r.espo ? 'None here yet. The tasks it made before it came here were brought over as tasks of their own.' : 'None yet.'));
     else {
       var ml = el('ul', 'tk-made');
       made.slice().sort(function (a, b) { return a.on < b.on ? 1 : a.on > b.on ? -1 : 0; }).forEach(function (t) {
