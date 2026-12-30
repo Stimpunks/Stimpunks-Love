@@ -2666,7 +2666,7 @@
     no.addEventListener('click', function () { sure.hidden = true; forgetBtn.hidden = false; forgetBtn.focus(); });
     yes.addEventListener('click', function () { me.forgetMe(); });
     window.addEventListener('love-pets', function () { if (me.pfShown('pets')) me.loadPets(); });
-    window.addEventListener('love-avatars', function () { if (me.pfShown('avatars')) me.loadAvatars(); });
+    window.addEventListener('love-avatars', function () { if (me.pfShown('avatars')) me.loadAvatars(); else me.meLoad(true); });
     window.addEventListener('love-chimeras', function () { if (me.pfShown('chimeras')) me.loadChimeras(); });
     window.addEventListener('love-patches', function () { if (me.pfShown('jacket')) me.loadPatches(); });
     window.addEventListener('love-crystals', function () { if (me.pfShown('crystals')) me.loadCrystals(); });
@@ -2688,7 +2688,7 @@
     box.appendChild(trimFoot);
     box.appendChild(sideL);
     box.appendChild(sideR);
-    if (inApp()) this.appMake();
+    if (inApp()) { this.appMake(); this.meMake(); }
     if (window.ResizeObserver) new ResizeObserver(function () { me.drawArt(); }).observe(trimTop);
 
     fold.addEventListener('click', function () { me.setFolded(!me.state.folded); });
@@ -2801,7 +2801,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=2eacfe4cef';
+    sheet.href = '/cb.css?v=6b566a6098';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -6212,6 +6212,212 @@
       if (c.scrollTop > most) c.scrollTop = most;
     });
   };
+  /* YOU AND YOUR CALL, UNDER THE CHANNELS (Ryan's ask, 2026-12-30, after
+     Discord's strip): on the chat page's wide window, a strip that stays at
+     the foot of the left-hand column while the channels scroll over it. It
+     holds the avatar you wear, your username and what you are showing (your
+     chat status and your availability, in words), as one button that opens a
+     menu of them; and, only while you are in a call, which call and Show and
+     Leave. It is a shortcut: Your status & availability and You are where
+     they were, and a choice made here is made with those same buttons, so
+     there is one way a status is sent. It has no microphone button, because
+     the call is 8x8's frame and the radio cannot tell whether you are muted;
+     no dot for online, because Be seen here is room by room; and nothing
+     about it is timed or counted. A phone has its You and Call tabs instead
+     (cb.css). It stands beside the column rather than in it, so nothing in
+     the column can take the keyboard underneath it. */
+  Radio.prototype.meMake = function () {
+    var me = this;
+    var box = this.meBox = el('div', 'cb-me');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'You and your call');
+    var c = this.meCall = el('div', 'cb-me-call');
+    c.hidden = true;
+    this.meCallName = el('p', 'cb-me-call__name');
+    c.appendChild(this.meCallName);
+    var show = this.meCallGo = el('button', 'cb-btn', 'Show');
+    show.type = 'button';
+    show.setAttribute('aria-label', 'Show the call');
+    show.addEventListener('click', function () { me.meCallShow(); });
+    var leave = el('button', 'cb-btn', 'Leave');
+    leave.type = 'button';
+    leave.setAttribute('aria-label', 'Leave the call');
+    leave.addEventListener('click', function () { me.meCallLeave(); });
+    c.appendChild(show);
+    c.appendChild(leave);
+    box.appendChild(c);
+    var said = this.meSaid = el('p', 'cb-me-said');
+    said.setAttribute('role', 'status');
+    box.appendChild(said);
+    var b = this.meBtn = el('button', 'cb-me-btn');
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'menu');
+    b.setAttribute('aria-expanded', 'false');
+    this.meFace = el('span', 'cb-me-face');
+    this.meFace.setAttribute('aria-hidden', 'true');
+    this.meFace.appendChild(appIcon('you'));
+    b.appendChild(this.meFace);
+    var words = el('span', 'cb-me-words');
+    words.appendChild(el('b', 'cb-me-name', this.state.handle));
+    this.meStatus = el('span', 'cb-me-status');
+    words.appendChild(this.meStatus);
+    b.appendChild(words);
+    b.addEventListener('click', function () {
+      if (me.chanPop && me.chanPop.from === b) { me.chanMenuShut(true); return; }
+      me.meMenu();
+    });
+    box.appendChild(b);
+    var parts = this.box.querySelector('.cb-set--parts');
+    parts.insertBefore(box, parts.querySelector('.cb-col--a').nextSibling);
+    if (CHAT_WIDE && CHAT_WIDE.addEventListener) CHAT_WIDE.addEventListener('change', function () { me.chanMenuShut(false); me.meLoad(); });
+    this.meShown();
+    this.meCallShown();
+  };
+
+  // What the strip answers, gone again after a while: what it is about stays shown.
+  Radio.prototype.meTell = function (t) {
+    var said = this.meSaid;
+    clearTimeout(this.meSaidFor);
+    said.textContent = t;
+    if (t) this.meSaidFor = setTimeout(function () { said.textContent = ''; }, 10000);
+  };
+
+  /* What you are showing. of is which of the two has just been drawn: when it
+     is the one chosen in this menu, its answer is said here too, because the
+     part that says it may be scrolled away or behind the chat beside a call. */
+  Radio.prototype.meShown = function (of) {
+    if (!this.meBox) return;
+    var s = this.meStatus, a = this.availMine;
+    s.textContent = '';
+    var chat = this.chatStatusMine && chatBadge(this.chatStatusMine);
+    if (chat) s.appendChild(chat);
+    var avail = availLine(a, 'cb-me-avail');
+    if (avail) { avail.title = availOf(a.avail).name + (a.note ? ': ' + a.note : ''); s.appendChild(avail); }
+    // Said only once the street has answered, so it is never a guess.
+    if (!chat && !avail && typeof this.chatStatusMine === 'string' && a) s.appendChild(el('span', 'cb-me-avail', 'No status shown'));
+    if (of && this.meAsked === of) {
+      this.meAsked = null;
+      this.meTell((of === 'chat' ? this.chatStatusSaid : this.availSaid).textContent);
+    }
+  };
+
+  Radio.prototype.meMenu = function () {
+    var me = this, items = [];
+    this.chanMenuShut(false);
+    this.meTell('');
+    var pop = el('div', 'cb-chan-pop cb-me-pop');
+    pop.setAttribute('role', 'menu');
+    pop.setAttribute('aria-label', 'You');
+    pop.from = this.meBtn;
+    pop.style.width = Math.round(this.meBtn.getBoundingClientRect().width) + 'px';
+    function item(into, words, act, on) {
+      var b = el('button', 'cb-chan-pop__item');
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.setAttribute('role', on === undefined ? 'menuitem' : 'menuitemradio');
+      if (on !== undefined) b.setAttribute('aria-checked', String(on));
+      if (typeof words === 'string') b.textContent = words; else b.appendChild(words);
+      b.addEventListener('click', function () { me.chanMenuShut(true); act(); });
+      into.appendChild(b);
+      items.push(b);
+    }
+    function group(title) {
+      var g = el('div', 'cb-me-pop__group');
+      g.setAttribute('role', 'group');
+      g.setAttribute('aria-label', title);
+      var h = el('p', 'cb-me-pop__h', title);
+      h.setAttribute('aria-hidden', 'true');
+      g.appendChild(h);
+      pop.appendChild(g);
+      return g;
+    }
+    function line() {
+      var hr = el('div', 'cb-chan-pop__line');
+      hr.setAttribute('role', 'separator');
+      pop.appendChild(hr);
+    }
+    // Pressed on the part's own button for it, so its one sender sends it.
+    function pick(inputs, v, of, send) {
+      inputs.forEach(function (r) { r.checked = r.value === v; });
+      me.meAsked = of;
+      send();
+    }
+    // Only once the street has said what you show now, or a choice could lay an empty line over yours.
+    if (this.chatStatusInputs && typeof this.chatStatusMine === 'string') {
+      var g = group('Your chat status');
+      this.chatStatusInputs.forEach(function (r) {
+        item(g, r.value ? chatBadge(r.value, true) : 'None', function () {
+          pick(me.chatStatusInputs, r.value, 'chat', function () { me.setChatStatus(r.value); });
+        }, me.chatStatusMine === r.value);
+      });
+      line();
+    }
+    if (this.availInputs && this.availMine) {
+      var h = group('Your availability');
+      this.availInputs.forEach(function (r) {
+        var a = availOf(r.value);
+        item(h, a ? a.name : 'Not shown', function () {
+          pick(me.availInputs, r.value, 'avail', function () { me.setAvailability(); });
+        }, me.availMine.avail === r.value);
+      });
+      line();
+    }
+    if (this.availBox) item(pop, 'Your line, and Away by itself', function () {
+      me.reveal(me.availBox);
+      me.availBox.scrollIntoView({ block: 'start' });
+      (me.availNote.disabled ? me.availInputs.filter(function (r) { return r.checked; })[0] || me.availInputs[0] : me.availNote).focus();
+    });
+    item(pop, 'See my profile', function () { me.peek(me.state.handle, me.meBtn); });
+    item(pop, 'Edit my profile', function () { me.setsOpen('profile'); });
+    line();
+    item(pop, 'Sign off', function () { signOff(true); });
+    this.chanMenuPop(pop, items, null);
+  };
+
+  /* The avatar you wear, asked for once when the chat opens on a wide window,
+     and again when one is changed: never on a timer. avatar.js is loaded only
+     if you wear one. */
+  Radio.prototype.meLoad = function (again) {
+    var me = this;
+    if (!this.meBox || !(CHAT_WIDE && CHAT_WIDE.matches) || !forumPass(this.state.pass) || (this.meAsk && !again)) return;
+    this.meAsk = true;
+    call('/cb/avatars', null, this.state.pass).then(function (r) {
+      if (r.status === 200 && r.body && r.body.avatars) me.meWorn(r.body);
+    }, function () { me.meAsk = false; });
+  };
+  Radio.prototype.meWorn = function (b) {
+    if (!this.meBox) return;
+    var face = this.meFace, worn = (b.avatars || []).filter(function (a) { return a.id === b.wearing; })[0];
+    function put(art) { face.textContent = ''; face.appendChild(art); }
+    var seq = this.meFaceSeq = (this.meFaceSeq || 0) + 1, me = this;
+    if (!worn) { put(appIcon('you')); return; }
+    withAvatar(function () { if (seq === me.meFaceSeq) put(avatarArt(worn.look, '', 'cb-online-face', 'bust')); });
+  };
+
+  // Which call you are in: this page's, or the one its own window holds.
+  Radio.prototype.meCallShown = function () {
+    if (!this.meBox) return;
+    var lc = window.loveCall, on = lc.current() || lc.away();
+    var had = !this.meCall.hidden && this.meCall.contains(this.meCall.getRootNode().activeElement);
+    this.meCall.hidden = !on;
+    if (on) this.meCallName.title = this.meCallName.textContent = 'In a call: ' + (on.name || on.title || '');
+    // Left from anywhere while the keyboard was here: it stays on the strip.
+    else if (had) this.meBtn.focus();
+  };
+  Radio.prototype.meCallShow = function () {
+    var lc = window.loveCall;
+    if (lc.current()) { lc.focus(); this.meTell('The call is in the middle column.'); return; }
+    if (!lc.showAway()) this.meTell('The call\u2019s window has closed, so the call has ended.');
+  };
+  Radio.prototype.meCallLeave = function () {
+    var lc = window.loveCall;
+    if (lc.current()) lc.leave();
+    else lc.leaveAway();
+    this.meTell('You have left the call.');
+    // Whatever opened the call takes the keyboard as it goes; pressed here, it stays here.
+    this.meBtn.focus();
+  };
+
   Radio.prototype.appTo = function (pane) {
     if (!this.appTabs || !this.appTabs[pane]) return;
     /* A log out of sight keeps no place, so where Chat's was is kept here
@@ -6293,6 +6499,7 @@
       me.chatShown();
       var moved = chatTake(true);
       if (!moved) me.tune();
+      me.meLoad();
       // The step the page opened on says what is in the middle: a reload keeps
       // the tab's steps, and this one is a channel or Events again.
       chatWalking = true;
@@ -7415,8 +7622,9 @@
     });
     this.chatSec.appendChild(pop);
     this.chanPop = pop;
-    if (pop.from && pop.from.classList.contains('cb-chan-menu')) pop.from.setAttribute('aria-expanded', 'true');
-    pop.from.closest('li').classList.add('cb-chan-row--menu');
+    if (pop.from && pop.from.hasAttribute('aria-expanded')) pop.from.setAttribute('aria-expanded', 'true');
+    var row = pop.from.closest('li');
+    if (row) row.classList.add('cb-chan-row--menu');
     // Where the pointer was, or under what opened it, and always on the screen.
     var box = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
     var px, py;
@@ -7455,7 +7663,7 @@
     window.removeEventListener('scroll', this.chanAway, true);
     if (this.chanRoot) this.chanRoot.removeEventListener('scroll', this.chanAway, true);
     var from = pop.from;
-    if (from.classList.contains('cb-chan-menu')) from.setAttribute('aria-expanded', 'false');
+    if (from.hasAttribute('aria-expanded')) from.setAttribute('aria-expanded', 'false');
     var li = from.closest('li');
     if (li) li.classList.remove('cb-chan-row--menu');
     pop.remove();
@@ -11483,6 +11691,7 @@
       ? ', and keep it here. They are kept under your username, scrambled, and only your password reaches them. The one you wear is shown beside your name on Who\u2019s online, and large in your profile, to anybody signed on to the CB.'
       : ', and keep it here. They are kept under the handle ' + this.state.handle + ', scrambled. A handle is not an account: anybody who signs on with it sees them too. Claim your username under Account to wear one on the CB, beside your name on Who\u2019s online.'));
     this.avatarShow(b, told && told.show);
+    this.meWorn(b);
     if (!b.avatars.length) {
       ul.hidden = true;
       this.avState.hidden = false;
@@ -12063,6 +12272,7 @@
     if (!this.chatStatusInputs) return;
     var v = typeof this.chatStatusMine === 'string' ? this.chatStatusMine : null;
     this.chatStatusInputs.forEach(function (r) { r.checked = v !== null && r.value === v; });
+    this.meShown('chat');
   };
 
   // The channel being listened to has been read up to its newest message, if
@@ -12248,6 +12458,7 @@
       this.autoInputs.forEach(function (r) { r.checked = Number(r.value) === auto; });
     }
     this.availStaleShown();
+    this.meShown('avail');
   };
 
   /* STILL AVAILABLE? Your availability, chosen on another day, is asked about
@@ -17344,6 +17555,7 @@
     if (this.evTray) this.evDraw();
     if (inApp()) this.appCall();
     else this.lineCall();
+    this.meCallShown();
   };
 
   /* One call at a time: joining the World call leaves this room's, and the
@@ -18120,7 +18332,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=2eacfe4cef';
+    sheet.href = '/cb.css?v=6b566a6098';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18627,7 +18839,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=2eacfe4cef';
+    sheet.href = '/cb.css?v=6b566a6098';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18710,7 +18922,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=2eacfe4cef';
+    sheet.href = '/cb.css?v=6b566a6098';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

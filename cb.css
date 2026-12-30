@@ -2691,6 +2691,54 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
    under In this channel or Happening now, as on every page. */
 .cb-set--parts > .cb-col.cb-col--call { display: none; }
 .cb-app-call-where { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+/* YOU AND YOUR CALL, UNDER THE CHANNELS (cb.js, meMake; Ryan's ask,
+   2026-12-30, after Discord's): the foot of the left-hand column on a wide
+   window, a row of its own under the channels, so they scroll above it and
+   nothing is ever behind it. Steel on the case, as the channels are, with the
+   bar's line over it; a status keeps its own badge. Not on a phone, which has
+   the You and Call tabs, nor while the chat is enlarged. Nothing moves. */
+.cb-me { display: none; }
+.cb-me-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; box-sizing: border-box; padding: 4px 8px; text-align: left; cursor: pointer;
+  font: calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
+  background: none; border: 1px solid transparent; border-radius: 6px;
+}
+.cb-me-btn:hover, .cb-me-btn[aria-expanded="true"] { border-color: var(--cb-steel); }
+.cb-me-btn:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 1px; }
+.cb-me-face { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; }
+.cb-me-face > .cb-online-face, .cb-me-face > .cb-online-face svg { width: 40px; height: 40px; margin: 0; }
+.cb-me-face > .cb-app-tab__art { width: 28px; height: 28px; }
+.cb-me-words { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.cb-me-name { overflow-wrap: anywhere; }
+.cb-me-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: calc(13px * var(--ease-text, 1)); }
+.cb-me-status:empty { display: none; }
+.cb-me-status .cb-chat { margin: 0; max-width: 100%; box-sizing: border-box; white-space: normal; }
+.cb-me-avail { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-me-call { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 8px; }
+.cb-me-call[hidden] { display: none; }
+.cb-me-call > .cb-btn { flex: 1 1 5em; min-height: 36px; }
+.cb-me-call__name { margin: 0; flex: 1 1 100%; min-width: 0; font-weight: 700; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.cb-me-said { margin: 0; padding: 0 8px; font-size: calc(13px * var(--ease-text, 1)); }
+.cb-me-said:empty { display: none; }
+/* As wide as the column (meMenu), because a call's window stands over the one beside it. */
+.cb-me-pop { min-width: 0; max-width: none; grid-template-columns: minmax(0, 1fr); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; box-sizing: border-box; }
+.cb-me-pop__h { margin: 4px 10px 2px; font-weight: 700; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-steel); }
+.cb-radio .cb-me-pop [aria-checked] { display: flex; align-items: center; gap: 8px; }
+/* Which is chosen is a tick as well as aria-checked, and never a colour. */
+.cb-me-pop [aria-checked]::before { content: ''; flex: none; width: 1em; }
+.cb-me-pop [aria-checked="true"]::before { content: '\2713'; content: '\2713' / ''; font-weight: 700; }
+.cb-me-pop .cb-chat { margin: 0; white-space: normal; }
+.cb-call:focus { outline: 3px solid var(--cb-amber); outline-offset: -3px; }
+@media (min-width: 1000px) {
+  .cb-radio--app.cb-radio--full:not(.cb-radio--folded):not(.cb-radio--big) .cb-set--parts { grid-template-rows: minmax(0, 1fr) auto; }
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > * { grid-row: 1 / -1; }
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1; }
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me {
+    grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: 6px; padding: 6px 8px; border-top: 2px solid var(--cb-bar);
+    /* With the words at their largest on a short window, the channels keep half. */
+    max-height: 50vh; max-height: 50dvh; box-sizing: border-box; overflow-y: auto;
+  }
+}
 /* BESIDE THE CALL (cb.js, appMake and appCall; Ryan's ask, 2026-11-01, after
    Discord's): on a wide window a call open in the chat stands in the middle
    column, over the place kept for it, and the right-hand column holds the
@@ -2701,9 +2749,10 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 @media (min-width: 1000px) {
   .cb-radio--app.cb-radio--beside:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts {
     grid-template-columns: minmax(14rem, .8fr) minmax(0, 2.2fr) minmax(20rem, 1.35fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
-  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1 / -1; }
+  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1 / 3; }
+  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-me { grid-row: 3; }
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-call-mid {
     display: flex; flex-direction: column; grid-column: 2; grid-row: 1 / -1; min-height: 0; border-left: 2px solid var(--cb-bar);
   }
@@ -2727,7 +2776,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
   }
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--b,
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--c,
-  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--d { grid-column: 3; grid-row: 2; border-left: 2px solid var(--cb-bar); }
+  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--d { grid-column: 3; grid-row: 2 / -1; border-left: 2px solid var(--cb-bar); }
   .cb-radio--beside[data-side="chat"]:not(.cb-radio--big) .cb-set--parts > .cb-col--c,
   .cb-radio--beside[data-side="chat"]:not(.cb-radio--big) .cb-set--parts > .cb-col--d,
   .cb-radio--beside[data-side="search"]:not(.cb-radio--big) .cb-set--parts > .cb-col--c,

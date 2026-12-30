@@ -5263,6 +5263,16 @@ edits are a second chat in a file of its own** (two copies of the message log, w
 layout into `love-cb`**, and **listening to every channel at once for live dots**: the dots are Unreads', which asks
 nothing new, and a listen per channel would tell us where everybody is reading.
 
+**THE STRIP UNDER THE CHAT'S CHANNELS IS A SHORTCUT, AND IT NEVER SAYS WHAT IT CANNOT KNOW.** Ryan's ask and choice, 2026-12-30, after
+Discord's: `meMake` in `cb.js`, on the chat page's wide window, a grid row of its own under column a (`.cb-me`), so nothing in the column
+is ever behind it: your worn avatar (`meLoad`, one `/cb/avatars` when the chat opens and on `love-avatars`), your username, your chat status
+and availability, and, only while in a call (`loveCall.current()` or `away()`), which one with Show and Leave. **A status chosen in its menu
+is chosen on the part's own radio buttons** (`pick`), so one function sends it, and the choices are there only once the server has said what
+you show, or a choice could lay an empty line over yours. Its menu is `chanMenuPop`'s, held to the column's width because a call's window
+stands over the next one. `make-chat.py` holds it. **The friendly edits are a microphone button** (8x8's frame does not tell us whether you
+are muted, and a wrong one is worse than none; it is Ryan's call after a test in a real call), **a green dot for online** (Be seen here is
+room by room), **how long you have been in the call**, and **a second copy of the code that sends a status**.
+
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
 the page around the docked radio was a second scroll on a phone. `chat.html` says `data-cb-app` (`inApp()` in `cb.js`,
 which is `inChat()` and more, held by `make-chat.py`), and the radio is the whole screen: on a wide window the three

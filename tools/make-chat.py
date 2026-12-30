@@ -455,6 +455,20 @@ if "this.chatAbout.textContent = aboutNow;" not in cb_code:
 if 'id="channel-descriptions"' not in (ROOT / "privacy.html").read_text():
     refuse("privacy.html has no #channel-descriptions saying what changing one keeps.")
 
+# You and your call, under the channels (Ryan, 2026-12-30): a shortcut that never says what it cannot know.
+strip = re.search(r"Radio\.prototype\.meMake = .*?(?=\n  Radio\.prototype\.appTo = )", cb_code, re.S)
+if not strip:
+    refuse("cb.js has no strip for you and your call under the chat's channels (meMake to appTo) for this tool to hold.")
+else:
+    strip = strip.group(0)
+    if re.search(r"\b[Mm]ute|[Mm]icrophone|\bOnline\b|setInterval|Date\.now", strip):
+        refuse("the strip under the chat's channels says something about a microphone, being online or time: the radio cannot tell "
+               "whether you are muted, Be seen here is room by room, and nothing on it is timed.")
+    if set(re.findall(r"call\('([^']+)'", strip)) != {"/cb/avatars"}:
+        refuse("the strip under the chat's channels must ask only for your avatars: a status is sent by setChatStatus and setAvailability.")
+    if "typeof this.chatStatusMine === 'string'" not in strip or "this.availInputs && this.availMine" not in strip:
+        refuse("the strip's menu must offer a status only once the street has said what you show now.")
+
 if problems:
     print("make-chat.py refused:")
     for p in problems:

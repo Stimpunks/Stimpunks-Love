@@ -397,7 +397,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=2eacfe4cef';
+    sheet.href = '/cb.css?v=6b566a6098';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);
@@ -883,7 +883,18 @@
   // from another: the radio has this room's and the World's.
   function openRoom() { return current ? current.room : null; }
 
-  window.loveCall = { Mover: Mover, open: open, leave: leave, isOpen: function () { return !!current; }, openRoom: openRoom, whoLine: whoLine, dockTo: dockTo, lineTo: lineTo,
+  // The call open in this page, as { tag, name, title }, or null.
+  function inPage() { return current && holding ? holding : null; }
+
+  // The keyboard on the call's window, ringed however it got there (the chat page's Show).
+  function focusCall() {
+    if (!current || !current.box) return false;
+    current.box.tabIndex = -1;
+    current.box.focus();
+    return true;
+  }
+
+  window.loveCall = { Mover: Mover, open: open, leave: leave, isOpen: function () { return !!current; }, openRoom: openRoom, current: inPage, focus: focusCall, whoLine: whoLine, dockTo: dockTo, lineTo: lineTo,
     // popOut: the radio's own window, where the radio is the whole window,
     // sends a call straight into a window of its own (cb.js, setCall).
     away: function () { return away; }, onAway: onAway, showAway: showAway, leaveAway: leaveAway, popOut: popOut,
