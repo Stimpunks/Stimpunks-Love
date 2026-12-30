@@ -6,7 +6,8 @@
                       you had not seen, which this marks seen
      { clear: true }  deletes the whole of it
    you.html asks when it opens and from inside listen() while it is in front
-   of you, and nowhere else. Nothing here is counted, and nobody but you is
+   of you; the chat page asks when Past notifications is opened under
+   Activity and on Look again; and nowhere else. Nothing here is counted, and nobody but you is
    ever sent your list. See noticeArchive in ../cb/lib.mjs. */
 import { readPass, forumReader, noticeArchive, forgetNotices, petKey, json, body, sameSite } from '../cb/lib.mjs';
 

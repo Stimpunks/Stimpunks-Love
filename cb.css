@@ -3047,6 +3047,8 @@ button.cb-ev-link {
 .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--events, .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--film,
 .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--now { display: none; }
 .cb-radio--you .cb-sec--you > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); }
+.cb-notice-box { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.cb-notice-box[hidden], .cb-notices[hidden] { display: none; }
 .cb-notices { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cb-notice { margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--cb-bar); }
 .cb-notice:last-child { border-bottom: 0; padding-bottom: 0; }

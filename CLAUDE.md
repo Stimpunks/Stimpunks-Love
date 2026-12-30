@@ -5708,7 +5708,11 @@ notification is said is one block, `noticeWords`, between `notice-words` markers
 change both, and keep everything it uses inside it (it shipped once reaching `placeOf` outside, which works in the worker
 and throws on Your page). `tools/check-notices.py` holds all of it and runs the block. **The friendly edits are keeping the
 words "so the archive reads well", an unread count, and filing everything that would have notified you with no device
-switched on**; Forget me, deleting the username and Clear my past notifications delete it.
+switched on**; Forget me, deleting the username and Clear my past notifications delete it. **It is also the last row under
+Activity on the chat page** (Ryan's go, 2026-12-30; `noticesOpen`), the same code drawing the same list, and there it is
+asked for only when the row is opened and on Look again, because **asking marks everything in it seen**: the friendly edit is
+asking ahead "so the row can have a dot", which puts away what nobody has read. A link in it goes through `noticeGo`, because
+the address may already be the channel it names, and then no `hashchange` comes.
 
 **THE MANIFEST'S DISPLAY IS `minimal-ui`, SO AN iPHONE NOTIFIES ONLY FROM iOS 26.** Ryan's call, 2026-10-20, when people
 began adding the street to their Docks and Home Screens. An iPhone or iPad notifies only as a Home Screen web app, and iOS

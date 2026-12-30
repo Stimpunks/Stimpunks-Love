@@ -25,6 +25,10 @@ checked here rather than remembered:
     factory between notice-words markers that cb.js carries character for
     character (indentation aside), so Your page says each one the way the
     notification did. Change both.
+  · ON THE CHAT PAGE ONLY WHEN IT IS OPENED (2026-12-30). Reading the list
+    marks it seen, so under Activity it is asked for on a press and never by
+    the radio listening, and it has no dot and no number of its own there. The
+    friendly edit is asking ahead "so the row can say something is new".
   · THE PAGE IS THE RADIO, DOCKED. you.html says data-cb-you and holds a
     data-cb-dock; cb.js docks it; cb.css keeps the parts about a room off it.
 """
@@ -163,6 +167,18 @@ else:
         problems.append("the Past notifications part asks the street for something other than /cb/notices.")
 if "function inYou()" not in cb or "if (inYou()) this.noticesTick();" not in cb:
     problems.append("cb.js does not dock the radio on Your page.")
+
+# Under Activity on the chat page too (Ryan, 2026-12-30). Asking marks everything in the list seen, so
+# there it is asked only when its row is opened and on Look again, never by the radio listening.
+k = code(cb)
+asks = [re.findall(r"Radio\.prototype\.(\w+) = function", k[:m.start()])[-1] for m in re.finditer(r"\.noticesTick\(", k)]
+if sorted(asks) != ["listen", "noticesMake", "noticesOpen"]:
+    problems.append(f"cb.js asks for past notifications from {', '.join(asks)}: asking marks them seen, so only listen() on Your page, making the list and opening its row may.")
+opens = [re.findall(r"Radio\.prototype\.(\w+) = function", k[:m.start()])[-1] for m in re.finditer(r"\.noticesOpen\(", k)]
+if opens != ["topAsk"] or "else if (w === 'notices') this.noticesOpen(again);" not in k:
+    problems.append("cb.js opens the chat page's Past notifications from somewhere other than its row under Activity.")
+if "['activity', 'unreads', 'mentions', 'replies', 'notices']" not in k:
+    problems.append("cb.js has no Past notifications as the last row under Activity.")
 
 # The page.
 you = read("you.html")

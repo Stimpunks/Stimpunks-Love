@@ -2823,7 +2823,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=f4be941cc7';
+    sheet.href = '/cb.css?v=d078f7ca4c';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5394,7 +5394,7 @@
         { key: 'dmtop', bare: true, rail: 'dms', name: 'Your direct messages', rooms: radio.dmBox ? [{ dm: '', name: 'Conversations' }] : [] },
         { key: 'asking', rail: 'dms', name: 'Asking', rooms: dms.filter(function (r) { return r.asking; }) },
         { key: 'dm', rail: 'dms', name: 'Direct messages', rooms: dms.filter(function (r) { return !r.asking; }) },
-        { key: 'act', bare: true, rail: 'act', name: 'Activity', rooms: tops(claimed ? ['activity', 'unreads', 'mentions', 'replies'] : ['unreads']) },
+        { key: 'act', bare: true, rail: 'act', name: 'Activity', rooms: tops(claimed ? ['activity', 'unreads', 'mentions', 'replies', 'notices'] : ['unreads']) },
         { key: 'files', bare: true, rail: 'files', name: 'Files', rooms: tops(claimed ? ['pictures', 'gifs', 'files'] : ['pictures', 'gifs']) },
         { key: 'from', rail: 'files', name: 'From', rooms: [{ from: 'all', tag: 'from|all', name: 'Everybody' }, { from: 'me', tag: 'from|me', name: 'Only me' }] },
         { key: 'todo', bare: true, rail: 'todo', name: 'To-dos', rooms: claimed ? tops(['todo', 'remind', 'saved', 'done']) : [] });
@@ -5489,7 +5489,7 @@
      radio's own file. A view is recorded once the change that made it is
      done (a microtask later), so opening a conversation from Events is one
      step and not three; walking the history replaces rather than pushes. */
-  var CHAT_VIEWS = /^(channel|events|all|dm|search|activity|unreads|mentions|replies|pictures|gifs|files|todo|remind|saved|done|drafts|sent)$/;
+  var CHAT_VIEWS = /^(channel|events|all|dm|search|activity|unreads|mentions|replies|notices|pictures|gifs|files|todo|remind|saved|done|drafts|sent)$/;
   var chatMemo = {}, chatWalking = false;
   function chatStepOf(s) {
     var x = s && typeof s === 'object' ? s.loveChat : null;
@@ -6742,7 +6742,7 @@
      at most, never a number, and which was picked is kept nowhere. */
   var RAIL = [['chans', 'Channels', 'Channels'], ['dms', 'DMs', 'Direct messages'], ['act', 'Activity', 'Activity'], ['files', 'Files', 'Files'], ['todo', 'To-dos', 'To-dos']];
   // Which list each row opened in the middle belongs to.
-  var TOP_RAIL = { drafts: 'chans', sent: 'chans', activity: 'act', unreads: 'act', mentions: 'act', replies: 'act',
+  var TOP_RAIL = { drafts: 'chans', sent: 'chans', activity: 'act', unreads: 'act', mentions: 'act', replies: 'act', notices: 'act',
     pictures: 'files', gifs: 'files', files: 'files', todo: 'todo', remind: 'todo', saved: 'todo', done: 'todo' };
   Radio.prototype.railMake = function () {
     var me = this, nav = this.railBox = el('nav', 'cb-rail');
@@ -6822,6 +6822,8 @@
     unreads: ['Unreads', 'What has been said since you last read it, on World and in the rooms you follow, a channel at a time. Nothing is marked as read until you press Mark as read or read the channel itself.'],
     mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
     replies: ['Replies to you', 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this, and kept nowhere. Replies in a conversation are in the conversation.'],
+    // Its own words, with a link to what is kept, are noticesMake's, the same as Your page's.
+    notices: ['Past notifications', ''],
     pictures: ['Pictures', 'Pictures on the channels you can hear, the newest first, while their messages are still there. Found when you open this, and kept nowhere. Pictures in a conversation stay in it.'],
     gifs: ['GIFs', 'GIFs on the channels you can hear, the newest first, while their messages are still there. Each is still until you press it.'],
     files: ['In the forums', 'Pictures and files on posts in the forums you can read, the newest first. Go to it opens the post.'],
@@ -6850,6 +6852,7 @@
     this.topMore.hidden = true;
     this.topMore.addEventListener('click', function () { if (me.topWhich === 'unreads') me.unreadMore(); else me.foundLoad(me.foundPage + 1); });
     this.unBox = el('div', 'cb-un-box');
+    this.noticeBox = el('div', 'cb-notice-box');
     // Every channel on this list at once, once there is more than one.
     this.unAll = el('button', 'cb-btn cb-ib-again', 'Mark everything as read');
     this.unAll.type = 'button';
@@ -6867,7 +6870,7 @@
     this.topUndo.type = 'button';
     this.topUndo.hidden = true;
     this.topUndo.addEventListener('click', function () { me.draftBack(); });
-    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.unAll, this.unBox, this.topNone, this.topMore, this.unLater, this.topAgain, this.newSec].forEach(function (x) { sec.appendChild(x); });
+    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.unAll, this.unBox, this.noticeBox, this.topNone, this.topMore, this.unLater, this.topAgain, this.newSec].forEach(function (x) { sec.appendChild(x); });
     // What is new, straight under the Unreads row: kept, so drawing the channels again moves nothing in it.
     this.newUnder = el('ul', 'cb-new-list cb-new-under');
     this.newUnder.hidden = true;
@@ -6880,6 +6883,7 @@
     else if (w === 'unreads') this.unreadAsk(again);
     else if (w === 'files') this.filesLoad();
     else if (w === 'activity') this.activityLoad();
+    else if (w === 'notices') this.noticesOpen(again);
     else if (w === 'todo' || w === 'done') this.todoLoad();
     else this.ibLoad(this.topWhich, again, this.topList, this.topNone);
   };
@@ -6910,6 +6914,8 @@
     this.todoClear.hidden = true;
     this.topList.classList.toggle('cb-file-grid', which === 'pictures' || which === 'gifs');
     this.topAbout.textContent = TOP_SAYS[which][1];
+    this.topAbout.hidden = !TOP_SAYS[which][1];
+    this.noticeBox.hidden = which !== 'notices';
     this.topSaid.textContent = '';
     this.topUndo.hidden = true;
     this.draftLast = null;
@@ -12720,13 +12726,18 @@
   /* notice-words:end */
 
   /* PAST NOTIFICATIONS, on Your page (Ryan's ask, 2026-10-25: "Desktop
-     notifications come and go."): everything your devices were told in the
-     last 30 days, newest first, said the way each notification said it
+     notifications come and go.") and, since 2026-12-30 (Ryan's go), under
+     Activity on the chat page, one list made by the same code in either:
+     everything your devices were told in the last 30 days, newest first, said the way each notification said it
      (noticeWords, above, which is the service worker's), with its words read
-     again by the server from wherever they still are. Asked when the page
-     opens and from listen() at most every NOTICE_EVERY, never on a timer of
-     its own. A new one is marked and never counted, and it stays marked for
-     as long as the page is open, although the server marks it seen at once.
+     again by the server from wherever they still are. On Your page
+     it is asked when the page opens and from listen() at most every
+     NOTICE_EVERY, never on a timer of its own. On the chat page it is asked
+     only when its row is opened and on Look again (noticesOpen), because
+     asking marks everything in it seen, and a list nobody has opened has not
+     been. A new one is marked and never counted, and it stays marked for as
+     long as Your page, or the row, is open, although the server marks it seen
+     at once.
      The list is not a live region, and it is redrawn only when it changes,
      with the keyboard kept on the notification it was on. */
   var NOTICE_EVERY = 60000;
@@ -12752,6 +12763,7 @@
     about.appendChild(more);
     sec.appendChild(about);
     var list = this.noticeList = el('ul', 'cb-notices');
+    list.setAttribute('aria-label', 'Past notifications');
     list.hidden = true;
     sec.appendChild(list);
     this.noticeNone = el('p', 'cb-quiet', 'Looking for your past notifications\u2026');
@@ -12761,8 +12773,12 @@
     clear.type = 'button';
     clear.hidden = true;
     row.appendChild(clear);
+    // With nothing in the list, the way to switch a device on.
+    this.noticeSet = plainButton('Open Notifications', function () { me.setsOpen('notify'); }, 'Open Notifications in Settings');
+    this.noticeSet.hidden = true;
+    row.appendChild(this.noticeSet);
     sec.appendChild(row);
-    var sure = el('div', 'cb-forget-sure');
+    var sure = this.noticeSure = el('div', 'cb-forget-sure');
     sure.hidden = true;
     sure.appendChild(el('p', null, 'This deletes every past notification kept for you, on every device. The notifications already on your devices stay there. It cannot be undone.'));
     var yes = el('button', 'cb-btn', 'Yes, clear them');
@@ -12792,6 +12808,36 @@
     });
     this.noticesTick(true);
   };
+  // The chat page's row, opened (again is Look again): what was new the last
+  // time it was open is not new now, and a half-asked Clear is put away.
+  Radio.prototype.noticesOpen = function (again) {
+    if (!this.noticeBox.firstChild) { this.noticesMake(this.noticeBox); return; }
+    if (!again) {
+      this.noticeFresh = {};
+      this.noticeSure.hidden = true;
+      this.noticeClear.hidden = !this.noticeList.firstChild;
+    }
+    this.noticeSaid.textContent = '';
+    this.noticesTick(true);
+  };
+  /* A past notification pressed on the chat page: what is on this page opens
+     here, under this list, rather than by loading the page again, which would
+     lose any drafts. The address may already be the one it goes to, because a
+     row of Activity leaves it alone, and then no hashchange comes. */
+  Radio.prototype.noticeGo = function (url, dm) {
+    if (url === '/#cb=props') { this.toProps(); return true; }
+    var m = /^\/chat\.html#(.+)$/.exec(url), at = m && m[1];
+    if (!at) return false;
+    if (at === 'cb=todos') { this.chatViewTop('todo'); this.topH.focus(); return true; }
+    if (at === 'cb=messages') { if (dm) this.dmTo(dm); else { this.chatAllMessages(); var all = this.dmSec.querySelector(':scope > .cb-h'); all.tabIndex = -1; all.focus(); } return true; }
+    var h = CHAT_HASH.exec(at), events = /^events(?:\/|$)/.test(at);
+    if (!events && (!h || !this.chatHas(h[1]))) { this.noticeSaid.textContent = 'That channel is not one you can listen to here now.'; return true; }
+    if (location.hash.slice(1) === at) chatTake(); else location.hash = at;
+    if (!events && !h[2]) { this.chatViewChannel(); this.chanH.focus(); }
+    // An event still there takes the keyboard once it is drawn; one that has gone leaves it on the heading.
+    if (events) { var eh = this.evSec.querySelector(':scope > .cb-h'); eh.tabIndex = -1; eh.focus(); }
+    return true;
+  };
   Radio.prototype.noticesTick = function (now) {
     var me = this;
     if (!this.noticeList) return;
@@ -12802,8 +12848,13 @@
       me.noticeAt = Date.now();
       if (r.status === 401) return me.lost();
       if (r.status === 200 && r.body && Array.isArray(r.body.notices)) return me.noticesShown(r.body.notices);
-      if (!me.noticeDrawn) me.noticeNone.textContent = 'Your past notifications could not be read just now. They are asked for again in a minute.';
-    }, function () { me.noticeAt = Date.now(); }).then(function () { me.noticeBusy = false; });
+      lost();
+    }, function () { me.noticeAt = Date.now(); lost(); }).then(function () { me.noticeBusy = false; });
+    // Asked for by a press, a list already there says it could not be read again.
+    function lost() {
+      var said = 'Your past notifications could not be read just now. ' + (inYou() ? 'They are asked for again in a minute.' : 'Look again in a moment.');
+      if (!me.noticeDrawn) me.noticeNone.textContent = said; else if (now) me.noticeSaid.textContent = said;
+    }
   };
   Radio.prototype.noticesShown = function (notices) {
     var me = this, say = noticeSays();
@@ -12829,6 +12880,10 @@
         var a = el('a', 'cb-notice__go', x.w.title);
         a.href = x.w.url;
         a.setAttribute('data-n', x.n);
+        if (inChat()) a.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (me.noticeGo(x.w.url, x.w.dm)) e.preventDefault();
+        });
         markNew(a, !!me.noticeFresh[x.n]);
         li.appendChild(a);
         if (x.w.body) li.appendChild(el('p', 'cb-notice__body', x.w.body));
@@ -12840,7 +12895,8 @@
         list.appendChild(li);
       });
       list.hidden = !said.length;
-      me.noticeClear.hidden = !said.length;
+      me.noticeClear.hidden = !said.length || !me.noticeSure.hidden;
+      me.noticeSet.hidden = !!said.length;
       me.noticeNone.hidden = !!said.length;
       me.noticeNone.textContent = said.length ? '' : 'Nothing yet. This keeps what your devices are told from now on, so a device has to be switched on under Notifications, in Settings, for anything to be here.';
       if (had) { var back = list.querySelector('[data-n="' + had + '"]'); if (back) back.focus(); }
@@ -15487,7 +15543,7 @@
      is switched on and made Normal for this page only, because that is what
      the press asked for; what it remembers between pages is left alone. */
   Radio.prototype.toProps = function () {
-    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
+    if (location.hash === '#cb=props') try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
     if (this.state.folded) this.setFolded(false, true);
     if (this.cramped()) this.setSize('normal', true);
     if (this.sets.pages.profile) this.setsOpen('profile'); else if (this.petsPanel.hidden) this.setPets(true);
@@ -19429,7 +19485,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=f4be941cc7';
+    sheet.href = '/cb.css?v=d078f7ca4c';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19939,7 +19995,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=f4be941cc7';
+    sheet.href = '/cb.css?v=d078f7ca4c';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20022,7 +20078,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=f4be941cc7';
+    sheet.href = '/cb.css?v=d078f7ca4c';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
