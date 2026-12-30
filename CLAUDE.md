@@ -5858,7 +5858,7 @@ inherits. **So a new font size in `cb.css` or a CB page's stylesheet is `calc(Np
 in `max(16px, …)`, and `tools/check-comfort.py` refuses the rest; the bar, the phone's tabs and a small call's bar are full and keep
 their size. A filtered box holds what is `position: fixed` in it, so a menu opened inside one is put right by where it landed.
 `check-contrast.py` measures every theme at each step of less colour and holds the list of themes that keep theirs, in `cb.css` and
-`call.js`. A new comfort setting goes in `EASE` too, or another tab writes the old one back. The friendly edits are **`zoom` on the
+`call.js`. A new comfort setting goes in `EASE` too, or another tab writes the old one back. **A button that opens a section says `aria-expanded`, and cb.css draws its arrow from that alone** (2026-12-29), so a new one needs nothing else, and one that acts at once must not say it. The friendly edits are **`zoom` on the
 radio "since it is one line"**, which breaks where it sits and how it drags, **Text size laid over the rooms**, which are not the
 CB's to resize, **less colour over a call "to be consistent"**, which is people's faces, and **a contrast slider**, which lands on
 pairs nobody measured.

@@ -565,6 +565,17 @@ a.cb-chat-bar[hidden] { display: none; }
   border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer;
 }
 .cb-btn:hover { border-color: var(--cb-steel); }
+/* A BUTTON THAT OPENS A SECTION UNDER IT (a request from our community,
+   2026-12-29: they looked like every other button) starts with the mark a part's
+   heading has, right while it is shut and down while it is open. It is read off
+   aria-expanded, which every one of them already says, so a new one is marked
+   the day it is added and a button that does something at once never is. The
+   mark is in the case's own link colour, so it is seen before the words are. The
+   icon buttons, which are pictures with no room beside them, keep their edge. */
+.cb-btn[aria-expanded]:not(.cb-ico):not(.cb-fico):not(.cb-icon-btn):not(.cb-tp)::before {
+  content: '\25BA'; content: '\25BA' / ''; display: inline-block; width: 1.35em; text-align: left; color: var(--cb-amber); font-size: .95em;
+}
+.cb-btn[aria-expanded="true"]:not(.cb-ico):not(.cb-fico):not(.cb-icon-btn):not(.cb-tp)::before { content: '\25BC'; content: '\25BC' / ''; }
 .cb-btn[aria-pressed="true"] { border-color: var(--cb-amber); }
 /* A call's Join button says Leave while you are in the call (cb.js, callShown), and keeps the
    amber edge a pressed button has, so it still stands out as the way you are in. */
@@ -629,8 +640,8 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-partfold__words { min-width: 0; overflow-wrap: anywhere; }
 .cb-radio select { max-width: 100%; }
 .cb-partfold:hover .cb-partfold__words { text-decoration: underline; text-underline-offset: 3px; }
-.cb-partfold__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
-.cb-partfold[aria-expanded="true"] .cb-partfold__mark::before { content: '\25BE'; content: '\25BE' / ''; }
+.cb-partfold__mark::before { content: '\25BA'; content: '\25BA' / ''; display: inline-block; width: 1em; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: calc(14px * var(--ease-text, 1)); letter-spacing: 0; color: var(--cb-amber); }
+.cb-partfold[aria-expanded="true"] .cb-partfold__mark::before { content: '\25BC'; content: '\25BC' / ''; }
 .cb-sec--folded > :not(.cb-h):not(.cb-divider) { display: none !important; }
 /* A PART'S SUBSECTIONS ARE BIGGER TOO (Ryan's ask, 2026-10-24: "we like big
    headings and breaking things into sections"): People, Calls going now, Your
@@ -2158,8 +2169,8 @@ button.cb-help-btn[hidden] { display: none; }
   background: none; border: 0; cursor: pointer;
 }
 .cb-pfsec__btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cb-pfsec__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; }
-.cb-pfsec__btn[aria-expanded="true"] .cb-pfsec__mark::before { content: '\25BE'; content: '\25BE' / ''; }
+.cb-pfsec__mark::before { content: '\25BA'; content: '\25BA' / ''; display: inline-block; width: 1em; color: var(--cb-amber); }
+.cb-pfsec__btn[aria-expanded="true"] .cb-pfsec__mark::before { content: '\25BC'; content: '\25BC' / ''; }
 .cb-pfsec__body { padding: 2px 0 12px; }
 .cb-acct p { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-acct__field { display: grid; gap: 4px; }

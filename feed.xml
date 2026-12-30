@@ -9,38 +9,45 @@
     <copyright>CC BY-SA 4.0</copyright>
     <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Buttons on the CB that open something say so</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-29-opens-here</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-opens-here</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. On the radio, Themes, Profile, the Glitter dial and the other buttons that open a section looked like every button that does something at once. They start with an arrow now, pointing right while the section is shut and down while it is open, and the headings that fold have the same arrow, larger than it was. A request from our community.</description>
+    </item>
+    <item>
       <title>Larger text on the CB, and more comfort settings</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-text-size</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-text-size</guid>
-      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. Somebody in our community needs a larger font in the chat, uses the browser’s zoom to get it, and pointed out that most people do not know about that. So Comfort on the radio has Text size now: A− and A+, from 90% to 200%, for every word on the radio, the chat page, the forums, Home, profiles, Tasks and the Office. The rooms are not touched. More, beside it, has some of what Discord offers under Accessibility: less colour, in steps down to greys; high contrast in one press; other people’s profiles in your own theme; and how fast the radio speaks. Four themes keep their colour whatever you choose, because we measured them in greys and their words could not be read. It is all kept in your own browser. How it works.</description>
+      <pubDate>Tue, 29 Dec 2026 11:59:00 GMT</pubDate>
+      <description>Somebody in our community needs a larger font in the chat, uses the browser’s zoom to get it, and pointed out that most people do not know about that. So Comfort on the radio has Text size now: A− and A+, from 90% to 200%, for every word on the radio, the chat page, the forums, Home, profiles, Tasks and the Office. The rooms are not touched. More, beside it, has some of what Discord offers under Accessibility: less colour, in steps down to greys; high contrast in one press; other people’s profiles in your own theme; and how fast the radio speaks. Four themes keep their colour whatever you choose, because we measured them in greys and their words could not be read. It is all kept in your own browser. How it works.</description>
     </item>
     <item>
       <title>The CB says less to a screen reader</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-screen-readers</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-screen-readers</guid>
-      <pubDate>Tue, 29 Dec 2026 11:59:00 GMT</pubDate>
+      <pubDate>Tue, 29 Dec 2026 11:58:00 GMT</pubDate>
       <description>We checked what the radio, the chat page and the forums hand to a screen reader, and it was far too much. The messages were set up so that anything drawn among them was announced. So a channel’s old messages were read out on every page, each new one came with the names of all its buttons, and opening React read out every emoji there is. A new message is one sentence now: who sent it, whose message it answers, and its words. Old messages are not read out. When you send one, it says Sent. If a lot arrived while you were away, it says there are several and reads the newest. There are ways past the messages by keyboard. Go to the message box is the first thing on the radio, and Skip past the messages is just before them. On a message, the up and down arrows go to the one before and the one after. The CB guide has all the keys. In the forums, each post’s heading is whose post it is, so you can go from post to post, and its buttons say whose post they are for. Headings inside a post no longer skip a level, and the lists of categories have names. The chat page’s tab says which channel you are on. A conversation is only ever Messages there, a search only Search and a staff channel only Staff, because a tab’s title goes into your browser’s history. The small triangles on the parts that fold are no longer read aloud. We tested this with what the browser tells a screen reader, not with one of us using it every day. If you do, the suggestion box is the place to tell us what is still wrong.</description>
     </item>
     <item>
       <title>Easier to press, and an address for changing your password</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-small-fixes</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-small-fixes</guid>
-      <pubDate>Tue, 29 Dec 2026 11:58:00 GMT</pubDate>
+      <pubDate>Tue, 29 Dec 2026 11:57:00 GMT</pubDate>
       <description>Folding headings are taller where they were too thin to press easily: the racks in Club Chronic, the Live Room, Laughingstock and several other rooms, and read more on the Pebble Board. Nothing that folds is under 24 pixels tall now. A password manager can take you straight to changing your CB password. There is a standard address they look for, and ours now opens Your page with Change my password ready. If you are not signed on, the page says how to get on.</description>
     </item>
     <item>
       <title>A check that high contrast mode keeps working</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-high-contrast-check</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-high-contrast-check</guid>
-      <pubDate>Tue, 29 Dec 2026 11:57:00 GMT</pubDate>
+      <pubDate>Tue, 29 Dec 2026 11:56:00 GMT</pubDate>
       <description>Every page is now tried in high contrast mode before a change goes out. A new check opens each one, and the radio, in a dark set of colours and a light one. It stops the change if a chosen button, a drawing, a colour sample or anything else that was there before has gone. It found two things we had missed, and both are fixed in that mode only. In the Faery Yurt, some small drawings far down the page were too pale to see: the things in the Regulation Nook, the wish bottle and the Moon Calendar’s moons. They have an outline now, and nothing else in Helen’s room has changed. On the CB, your own @name in a message has its box back.</description>
     </item>
     <item>
       <title>The street works in high contrast mode</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-high-contrast</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-high-contrast</guid>
-      <pubDate>Tue, 29 Dec 2026 11:56:00 GMT</pubDate>
+      <pubDate>Tue, 29 Dec 2026 11:55:00 GMT</pubDate>
       <description>Some people have their computer swap every site’s colours for a few strong ones of their own choosing. Windows calls it a contrast theme. We tried every page that way, with a dark set of colours and a light one. The words, links and headings were already readable, and the ring round whatever the keyboard is on was already there. These things were not, and now they are: You can see which button is chosen. The glitter dial, the radio’s buttons and tabs, the Arcade’s speeds, Stay Breezy’s fans and every other button that stays pressed show it in your own highlight colour. You can see where you are in a list. In the Teleport list, and the lists that open for a # or an @, the row the arrow keys are on is highlighted. A hidden spoiler is a bar again, not an empty space. Job markers no longer disappear. In about half the rooms the little drawing was close to your background colour. Every one has an outline now, and so do some other small drawings. Buttons that had lost their edges have them back, play buttons above all. Colour samples show their colours in the Bodymind Booth, the Foundry, the Kaleidoscope and the radio’s themes. Pale drawings keep the background they were drawn on, so they can be seen: Widdershins’ figures and Cloud Atlas’s small drawings among them. Nobody else will see any change. It reaches Helen’s rooms and the rooms other people made, as upkeep: their colours, drawings and words are as they were. We tested with Chrome’s own version of the mode and not yet on a Windows computer, so if something is hard to see on yours, please tell us in the suggestion box.</description>
     </item>
     <item>
