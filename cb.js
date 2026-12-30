@@ -1458,6 +1458,18 @@
     toChatBar.appendChild(barIcon('chat'));
     toChatBar.hidden = chat;
     name.appendChild(toChatBar);
+    /* SETTINGS ON THE BAR, WHERE IT FITS (Ryan's call, 2026-12-29): at Large and
+       Full on a window wide enough, on the chat page and on Your page. The bar
+       at Normal is full in every theme, so cb.css, which knows the size and the
+       window, is what shows it; Settings under You is always there. */
+    var cog = this.setsBarBtn = el('button', 'cb-tp cb-tp--icon cb-sets-bar');
+    cog.type = 'button';
+    cog.setAttribute('aria-label', 'Settings');
+    cog.title = 'Settings';
+    cog.setAttribute('aria-haspopup', 'dialog');
+    cog.appendChild(cogIcon());
+    cog.addEventListener('click', function () { me.setsOpen(); });
+    name.appendChild(cog);
     bar.appendChild(name);
 
     /* MOVE IS A GRIP AND THE SIZE IS MINUS AND PLUS (Ryan, 2026-10-17: Size then
@@ -2789,7 +2801,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=27f02f7777';
+    sheet.href = '/cb.css?v=2eacfe4cef';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -18108,7 +18120,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=27f02f7777';
+    sheet.href = '/cb.css?v=2eacfe4cef';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18615,7 +18627,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=27f02f7777';
+    sheet.href = '/cb.css?v=2eacfe4cef';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18698,7 +18710,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=27f02f7777';
+    sheet.href = '/cb.css?v=2eacfe4cef';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

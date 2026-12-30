@@ -694,6 +694,13 @@ a.cb-chat-bar[hidden] { display: none; }
    the one shown is filled, as every chosen thing on the radio is. */
 .cb-sets-btn { display: inline-flex; align-items: center; gap: 7px; }
 .cb-sets-btn__art { width: 18px; height: 18px; flex: none; }
+/* On the bar only where there is room for it (cb.js, setsBarBtn): Normal's bar
+   is full in every theme, and on a phone Large is no wider than Normal. */
+.cb-bar .cb-sets-bar { display: none; }
+.cb-radio--chat:not(.cb-radio--folded) .cb-bar .cb-sets-bar, .cb-radio--you:not(.cb-radio--folded) .cb-bar .cb-sets-bar { display: inline-grid; }
+@media (min-width: 480px) {
+  .cb-radio--large:not(.cb-radio--folded) .cb-bar .cb-sets-bar, .cb-radio--full:not(.cb-radio--folded) .cb-bar .cb-sets-bar { display: inline-grid; }
+}
 .cb-sets {
   width: min(96vw, 960px); max-width: none; height: min(90vh, 760px); height: min(90dvh, 760px); max-height: none; margin: auto; padding: 0; overflow: hidden;
   background: var(--cb-case); color: var(--cb-steel); border: 2px solid var(--cb-steel-2); border-radius: 12px;
