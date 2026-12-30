@@ -9,44 +9,24 @@
    "channel_id": "UCFNcY_a-jIigMo1DAjKqEfQ"
   }
  ],
- "set": "2026-12-29T12:26Z",
+ "set": "2026-12-30T12:25Z",
  "covered": {
   "farming-while-beige": {
    "long": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-29T12:26:00Z"
+     "2026-12-30T12:25:27Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T00:26:42Z",
-     "2026-12-29T12:26:00Z"
+     "2026-12-30T12:25:27Z"
     ]
    ]
   }
  },
  "log": [
-  {
-   "id": "bQRu69vHf58",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "How I Met the Bog Witch",
-   "published": "2026-11-29T20:37:16Z",
-   "state": "screen",
-   "runs": 296,
-   "channel": "Farming While Beige"
-  },
-  {
-   "id": "DIZKn6SMre0",
-   "source": "farming-while-beige",
-   "form": "long",
-   "title": "I Am Asking Michelle Cottrell to Adopt Me",
-   "published": "2026-11-30T03:40:17Z",
-   "state": "screen",
-   "runs": 278,
-   "channel": "Farming While Beige"
-  },
   {
    "id": "WxVviDDE_2E",
    "source": "farming-while-beige",
@@ -485,6 +465,16 @@
    "published": "2026-12-29T12:22:50Z",
    "state": "screen",
    "runs": 145,
+   "channel": "Farming While Beige"
+  },
+  {
+   "id": "Bu4VsmQcad4",
+   "source": "farming-while-beige",
+   "form": "short",
+   "title": "What’s $10K to someone with money?",
+   "published": "2026-12-29T18:50:51Z",
+   "state": "screen",
+   "runs": 100,
    "channel": "Farming While Beige"
   }
  ]
