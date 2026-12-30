@@ -3936,7 +3936,7 @@ def card_feed(p):
     # authoritative-looking in the meantime. So the machine on the card is
     # lettered with what is permanently true of it.
     rows = [
-        ("One wire", "per feed, off our own RSS"),
+        ("One wire", "per feed, off its own RSS"),
         ("A title", "a date, and where it goes"),
         ("Never", "the words themselves"),
         ("Set at", "a time, and it says which"),
@@ -3969,8 +3969,8 @@ def card_feed(p):
         f"on two metal legs and lit from inside, with a pale pool of its own light "
         f"on the floor beneath it. A nameboard across the top reads ARRIVALS, and "
         f"under it four machined rows, each a flap with a hairline seam across the "
-        f"middle of its letters and an amber cell on the left: ONE WIRE, per site, "
-        f"off their own feeds. A TITLE, a date, and where it goes. NEVER, the words "
+        f"middle of its letters and an amber cell on the left: ONE WIRE, per feed, "
+        f"off its own RSS. A TITLE, a date, and where it goes. NEVER, the words "
         f"themselves. SET AT, a time, and it says which. On a plate along the foot "
         f"of the board: THE BOARD IS NOT THE RAILWAY.",
     )

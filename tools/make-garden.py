@@ -75,12 +75,16 @@ WHAT IT REFUSES, and why each one is here:
 
 AND THE GARDEN NEXT DOOR IS NOT A BACK DOOR AROUND THE ROSTER. Autistic Realms
 and More Realms are Helen Edgar's own sites, so they cannot be beds: a bed is a
-site WE publish, and the only way to plant one of hers would have been to write
-it into data/arrivals.json, which would put it on The Feed as one of our wires
-and claim her work as ours in the one file this room may not invent anything in.
-They are through the ivy instead. The two refusals face each other -- a bed
-that is NOT on the roster is refused up there, a plot that IS on it is refused
-down here -- so no edit to this file can move a site across that line.
+site WE publish. They are through the ivy instead. The two refusals face each
+other -- a bed that is NOT on the roster is refused up there, a plot that IS on
+it is refused down here -- so no edit to this file can move a site across that
+line.
+
+THE FEED CARRIES BOTH OF HELEN'S SITES SINCE 2026-12-30 (Ryan's call), AND THAT
+DID NOT MAKE THEM BEDS. A wire that is somebody else's says `whose` in
+data/arrivals.json, The Feed prints that name on its board, and the roster here
+is every wire without one. A plot whose site is on the board with nobody named
+is refused, because that is the wire claiming her work as ours.
 
 THE LINE WAS A WOVEN FENCE FOR AN AFTERNOON AND HELEN ASKED FOR IVY AND STARS.
 Her call, 2026-09-22, on a drawing of her own gardens, and she was right about
@@ -612,7 +616,8 @@ problems = []
 
 # One bed per SITE: a wire that is a second feed of a site already on the
 # roster (`of`, the Brass Tacks Board's) is not a site we publish.
-order = [w["id"] for w in wires if not w.get("of")]
+# Nor is a wire that says `whose`: that site is somebody else's.
+order = [w["id"] for w in wires if not w.get("of") and not w.get("whose")]
 missing = [i for i in order if i not in beds]
 stray = [i for i in beds if i not in order]
 if missing:
@@ -713,8 +718,17 @@ for wid in order:
 # roster is refused because that is one of ours and belongs in a bed. Between
 # them there is no way to move a site across that line by editing this file, and
 # no way to put somebody else's site in our ground by editing the other one.
+for w in wires:
+    if w.get("whose") and w["id"] not in plots:
+        problems.append(
+            f"wire {w['id']!r} on The Feed is {w['whose']}'s and has no plot through the ivy, "
+            "so\n    this garden would leave it out without a word.")
 for pid, plot in plots.items():
     where = f"plot {pid!r}"
+    if any(w["host"] == plot.get("host") and not w.get("whose") for w in wires):
+        problems.append(
+            f"{where} is on The Feed's board in data/arrivals.json with nobody named as whose "
+            "it\n    is. Give that wire its `whose`, or it reads as a site of ours.")
     if pid in order:
         problems.append(
             f"{where} is on our own roster in data/arrivals.json, so it is a site we "
@@ -919,11 +933,10 @@ creds = [
     'so the generator refuses a bed with nobody on it.</p>',
     '    <p><b>The garden next door is Helen Edgar\u2019s and is not a bed.</b> '
     '<a href="https://autisticrealms.com/">Autistic Realms</a> and '
-    '<a href="https://morerealms.com/">More Realms</a> are hers, so the only way to plant '
-    'them would have been to write them into the roster above &mdash; which would put them '
-    'on <a href="the-feed.html">The Feed</a> as our own wires and claim her work as ours in '
-    'the one file this room is not allowed to invent anything in. They are through the ivy '
-    'instead, and the grammar inverts to say so before the words do: a bed shows its soil '
+    '<a href="https://morerealms.com/">More Realms</a> are hers, and a bed is a site we '
+    'publish. <a href="the-feed.html">The Feed</a> carries both, each with her name on its '
+    'board, and a wire with somebody else\u2019s name on it is not on the roster above. They '
+    'are through the ivy instead, and the grammar inverts to say so before the words do: a bed shows its soil '
     'and most of them show what is under it, and <b>a plot stops where the ivy runs</b>, '
     'because we do not get to draw the ground of somebody else\u2019s garden. Nothing over '
     'there casts a shadow either &mdash; the sun has not moved, the floor is past the ivy. '

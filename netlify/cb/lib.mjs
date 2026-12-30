@@ -6941,6 +6941,8 @@ const FEED_WIRES = [
   {"id": "love", "site": "Stimpunks.World", "host": "stimpunks.world", "feed": "https://stimpunks.world/feed.xml"},
   {"id": "brass", "site": "The Brass Tacks Board", "host": "stimpunks.world", "feed": "https://stimpunks.world/brass-tacks.xml"},
   {"id": "monotropic", "site": "Map of Monotropic Experiences", "host": "monotropicmap.org", "feed": "https://monotropicmap.org/feed.xml"},
+  {"id": "autisticrealms", "site": "Autistic Realms", "host": "autisticrealms.com", "feed": "https://autisticrealms.com/feed/"},
+  {"id": "morerealms", "site": "More Realms", "host": "morerealms.com", "feed": "https://morerealms.com/feed/"},
 ];
 /* feed-bot:the-feed:end */
 /* feed-bot:the-source:begin -- written by tools/make-the-source.py from data/the-source.json. Do not hand-edit. */

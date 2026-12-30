@@ -2892,9 +2892,11 @@ on, where both neighbours put their panels darker than their paper.
 
 **AND SOMEBODY ELSE'S GARDEN GOES THROUGH THE IVY, NEVER INTO A BED.** Autistic Realms and
 More Realms are **Helen Edgar's own sites**, and a bed is a site *we* publish. The only way to
-plant one of hers would have been to write it into `data/arrivals.json` — which would put it on
-The Feed as one of our wires and **claim her work as ours** in the one file this room may not
-invent anything in. So the two refusals in `make-garden.py` face each other: a bed that is *not*
+plant one of hers was to write it into `data/arrivals.json` as one of our wires and **claim her
+work as ours**. **The Feed has carried both since 2026-12-30 (Ryan's call), and each of those wires
+says `whose`**: `make-arrivals.py` prints her name on the board, `make-garden.py` counts only wires
+without one as the roster, and it refuses one of her sites on the board with nobody named. The
+friendly edit is dropping `whose` "since the note says it", which plants her site as our bed. So the two refusals in `make-garden.py` face each other: a bed that is *not*
 on the roster is refused, and a plot that *is* on it is refused. **A plot must name whose it is
 and must say what of it is already in this garden** — without that line the section is a list of
 a friend's websites on a page about ours; with it, it is the other half of every `with` line in

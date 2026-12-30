@@ -4,7 +4,7 @@
 
    IT IS THE FEED'S WORLD AND NOBODY ELSE'S (§27): a dark station concourse
    under girders, with a split-flap arrivals board standing on legs for every
-   site we run, down both sides of the hall. It is a MACHINE, not a document:
+   wire on the page, down both sides of the hall. It is a MACHINE, not a document:
    every board is lit from inside, through a mask, so the letters have a hard
    edge and the enamel between them stays dead, and each throws its own pool
    of light on the floor in front of it. THE FURNITURE IS DARKER THAN THE ROOM:
@@ -35,7 +35,7 @@
     build: function (kit) {
       var T = kit.THREE, at = kit.at, box = kit.box, cyl = kit.cyl;
       var M = function (a, b) { return new T.Matrix4().multiplyMatrices(a, b); };
-      var W = 18, D = 27, H = 7.5, back = -D;
+      var W = 18, D = 32, H = 7.5, back = -D;
       var LEFT = Math.PI / 2, RIGHT = -Math.PI / 2;
 
       // THE HALL'S OWN DARK, a little light off the girders, and one high
@@ -43,10 +43,10 @@
       kit.scene.background = kit.col('--fd-enamel');
       kit.scene.add(new T.HemisphereLight(kit.col('--fd-dim'), kit.col('--fd-split'), 0.9));
       var roof = new T.DirectionalLight(kit.col('--fd-dim'), 0.8);
-      roof.position.set(-4, 16, -6); roof.target.position.set(0, 0, -14);
+      roof.position.set(-4, 16, -8); roof.target.position.set(0, 0, -16);
       roof.castShadow = true;
       roof.shadow.mapSize.set(1024, 1024);
-      roof.shadow.camera.left = -14; roof.shadow.camera.right = 14; roof.shadow.camera.top = 18; roof.shadow.camera.bottom = -18;
+      roof.shadow.camera.left = -14; roof.shadow.camera.right = 14; roof.shadow.camera.top = 21; roof.shadow.camera.bottom = -21;
       roof.shadow.bias = -0.0006; roof.shadow.normalBias = 0.02;
       kit.scene.add(roof, roof.target);
 
@@ -86,13 +86,14 @@
       // the page's own running order, left side first and then the right. Each
       // stands on two girder legs over feet, with a deep carcass of enamel
       // behind its face, and its own light inside throws a pool on the floor
-      // in front of it. The face is the page's own board, lifted.
+      // in front of it. The face is the page's own board, lifted. A place for
+      // every wire in data/arrivals.json: a wire added there needs one here.
       var PW = 760, BW = 2.2, FOOT = 0.95;
       var SPOTS = [
         { x: -5.4, z: -4.0, ry: LEFT }, { x: -5.4, z: -9.0, ry: LEFT }, { x: -5.4, z: -14.0, ry: LEFT },
-        { x: -5.4, z: -19.0, ry: LEFT }, { x: -5.4, z: -24.0, ry: LEFT },
+        { x: -5.4, z: -19.0, ry: LEFT }, { x: -5.4, z: -24.0, ry: LEFT }, { x: -5.4, z: -29.0, ry: LEFT },
         { x: 5.4, z: -6.5, ry: RIGHT }, { x: 5.4, z: -11.5, ry: RIGHT }, { x: 5.4, z: -16.5, ry: RIGHT },
-        { x: 5.4, z: -21.5, ry: RIGHT }
+        { x: 5.4, z: -21.5, ry: RIGHT }, { x: 5.4, z: -26.5, ry: RIGHT }
       ];
       var stops = [{ name: 'just inside the concourse, under the girders, the boards standing down both sides', x: 0, z: -0.4, yaw: 0 }];
       SPOTS.forEach(function (sp, n) {

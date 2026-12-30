@@ -567,9 +567,9 @@ palette splits at the soil line the way a plant does, green above and pale below
 enforced rather than remembered. It was broken on purpose first, with a stem two pixels under and a
 leaf circle whose edge dipped below; it caught both.
 **And the garden next door is not a back door around that roster.** Autistic Realms and More
-Realms are Helen Edgar's own sites, so they cannot be beds &mdash; the only way to plant one would
-have been to write it into `data/arrivals.json`, which would put it on The Feed as one of *our*
-wires and claim her work as ours. They are through the ivy instead, and the two refusals now face
+Realms are Helen Edgar's own sites, so they cannot be beds. The Feed carries both since 2026-12-30,
+each wire saying `whose` in `data/arrivals.json` and naming her on its board, and the garden's roster
+is every wire without one. They are through the ivy instead, and the two refusals now face
 each other: a bed that is **not** on the roster is refused, a plot that **is** on it is refused,
 and no edit to the garden's own data file moves a site across. A plot must name whose it is and
 must say **what of it is already in this garden** &mdash; without that line the section is a list

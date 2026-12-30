@@ -49,6 +49,11 @@ WHAT THE ROOM IS CLAIMING, which is what this file is guarding:
     is refused in the room's own copy, with the negation window make-guild.py
     uses, so that the room can still SAY it does not rank anything.
 
+  · A WIRE THAT IS NOT OURS SAYS WHOSE IT IS, on the face of its board. Helen
+    Edgar's two sites went up on 2026-12-30 (Ryan's call), and a wire with
+    nobody's name on it reads as one of our sites. `whose` in the data is the
+    name; make-garden.py is what refuses one of Helen's sites without it.
+
   · EVERY ROW LANDS ON THE HOST ITS WIRE IS NAMED AFTER. Checked in the puller
     and checked again here, because the two tools are read by different people
     on different days and this one is the one that publishes.
@@ -154,6 +159,10 @@ def indicator(w):
             f"</li>"
         )
     feed_short = w["feed"].removeprefix("https://")
+    whose = ""
+    if w.get("whose"):
+        whose = (f'      <p class="indicator__also">This site is <b>{e(w["whose"])}</b>&rsquo;s own, '
+                 f'and not one of ours.</p>\n')
     second = ""
     if w.get("second"):
         second = (
@@ -167,6 +176,7 @@ def indicator(w):
         f'      <h2 class="indicator__name" id="wire-{e(w["id"])}">'
         f'<a href="{e(w["home"])}">{e(w["site"])}</a></h2>\n'
         f'      <p class="indicator__what">{e(w["note"])}</p>\n'
+        f'{whose}'
         f'    </div>\n'
         + (f'    <ol class="flaps">\n' + "\n".join(rows) + "\n    </ol>\n" if rows else
            f'    <p class="flaps flaps--empty">Nothing is pinned up on it just now.</p>\n')
@@ -196,6 +206,8 @@ def main():
             die(f"wire {w['id']} has no rows on it. Run tools/pull-arrivals.py.")
         if w.get("of") and not any(x["id"] == w["of"] and x["host"] == w["host"] for x in wires):
             die(f"wire {w['id']} says it is a second feed of {w['of']!r}, which is not a wire on the same host.")
+        if "whose" in w and not str(w["whose"]).strip():
+            die(f"wire {w['id']} says it is somebody else's and does not say whose.")
         if w.get("second") and not w.get("second_name"):
             die(f"wire {w['id']} names a second feed without saying what it is.")
         for it in w["items"]:
