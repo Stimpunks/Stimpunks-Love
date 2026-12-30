@@ -2448,6 +2448,8 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-note { flex: none; margin-left: 6px; font-size: calc(12px * var(--ease-text, 1)); letter-spacing: .04em; }
 .cb-chan-name { flex: 1 1 auto; min-width: 0; }
 .cb-chan--new .cb-chan-name { font-weight: 700; }
+/* A draft waiting, in words beside the name (draftMark). */
+.cb-chan-draft { font-style: italic; }
 .cb-chan > .cb-new { flex: none; align-self: center; }
 /* ARRANGING (My own order): Move up and Move down beside each channel, and a
    line in the readout's amber where a dragged channel will land, the pair a
@@ -2909,8 +2911,8 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-ev-card { display: grid; gap: 4px; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-ev-card > p { margin: 0; }
 .cb-ev-title { margin: 0; font-size: calc(16px * var(--ease-text, 1)); }
-.cb-ev-title:focus, .cb-sec--events > .cb-h:focus { outline: none; }
-.cb-ev-title:focus-visible, .cb-sec--events > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.cb-ev-title:focus, .cb-sec--events > .cb-h:focus, .cb-sec--tops > .cb-h:focus { outline: none; }
+.cb-ev-title:focus-visible, .cb-sec--events > .cb-h:focus-visible, .cb-sec--tops > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-ev-card .cb-ev-on { margin: 0 6px 0 0; }
 .cb-ev-acts { margin-top: 6px; }
 /* An event on now in a call: who is in it, and the ways in (evCallPart). */
@@ -2928,8 +2930,8 @@ button.cb-ev-link {
    the channels, so it has no button of its own to open it and no Close; the
    middle column scrolls it. */
 .cb-radio--chat .cb-ev-open, .cb-radio--chat .cb-sec--events .cb-foot-close { display: none; }
-.cb-radio--chat .cb-col--b > .cb-sec--events { flex: none; }
-.cb-radio--chat .cb-sec--events > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); }
+.cb-radio--chat .cb-col--b > .cb-sec--events, .cb-radio--chat .cb-col--b > .cb-sec--tops { flex: none; }
+.cb-radio--chat .cb-sec--events > .cb-h, .cb-radio--chat .cb-sec--tops > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); }
 
 /* YOUR PAGE (you.html; cb.js, inYou and noticesMake): the radio at Full,
    docked into the page as the chat page docks it, with nothing to move, size,

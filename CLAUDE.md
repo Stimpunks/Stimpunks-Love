@@ -5277,6 +5277,15 @@ rest; the call can only flip mute, so `setMic` asks first and answers with what 
 can tell somebody they are muted while they are heard), **loading 8x8's external_api.js**, **a green dot for online** (Be seen here is
 room by room), **how long you have been in the call**, and **a second copy of the code that sends a status**.
 
+**WHAT SOMEBODY HAS NOT SENT STAYS WHERE THEY WROTE IT, IN THE PAGE'S MEMORY AND NOWHERE ELSE.** Ryan's go, 2026-12-30, after
+Slack's drafts: one box serves every channel and one every conversation, and until then the words in it, and a picture, went with you
+into the next. `draftFor` in `cb.js`, called by `bandShown`, `dmOpen` and `dmShowInbox`, says whose the box is now and swaps what is in
+it (words, picture or GIF, reply). **Anything that finishes later than it began (a send, a redraw, a GIF being fetched) asks which draft
+it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. Mentions, All messages and
+Drafts are the short list above Information (`chatViewTop`, the view `top`); Unreads is not in it because its part is straight above the
+channels. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
+private words on a shared computer, **a number beside Drafts**, and **an icon rail as Slack has**, a fourth column repeating the bar.
+
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
 the page around the docked radio was a second scroll on a phone. `chat.html` says `data-cb-app` (`inApp()` in `cb.js`,
 which is `inChat()` and more, held by `make-chat.py`), and the radio is the whole screen: on a wide window the three

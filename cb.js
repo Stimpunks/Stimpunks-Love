@@ -1734,6 +1734,8 @@
        2026-10-27, after Discord's). See searchMake. */
     var searchSec = this.searchSec = chat ? part('cb-sec--search', 'Search', 1) : null;
     var chanSec = part('cb-sec--channel', 'Channel', 1);
+    // Mentions and Drafts, in the channel's place while one is picked (chatViewTop).
+    this.topSec = chat ? part('cb-sec--tops', 'Mentions', 1) : null;
     /* HAPPENING NOW (Ryan's proposal, 2026-10-27, once Watching together had
        gone to the foot of the radio): straight under the channel, what is
        going on in this room, and only this room: its call while somebody is
@@ -2252,6 +2254,8 @@
     /* REPLYING TO, between the picture waiting to go and the box. */
     var reB = this.reBar = reBar('cb-re-line', hint.cbIds, function () { me.replyStop(); say.focus(); });
     this.replying = null;
+    this.drafts = {};
+    this.draftNames = {};
     // In the form, hidden: a file input outside the document is one some
     // browsers will not open a picker for.
     form.appendChild(picFile);
@@ -2801,7 +2805,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b991cf29c3';
+    sheet.href = '/cb.css?v=05b2b437e2';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -4266,7 +4270,7 @@
     var m = (this.aired || []).filter(function (x) { return x.id === id; })[0];
     if (!m) return;
     if (this.editing) this.editStop();
-    this.replying = { id: id };
+    this.replying = { id: id, m: m };
     reOn(this.reBar, this.say, m);
     this.say.focus();
     this.reBar.scrollIntoView({ block: 'nearest' });
@@ -5325,12 +5329,11 @@
     (rooms || []).forEach(function (r) { if (!taken[r.tag] && !seen[r.tag] && !r.quiet) more.push(r); });
     var dms = [];
     if (radio && radio.dmBox) {
-      dms.push({ dm: '', name: 'All messages' });
       var b = radio.dmInboxBody, convs = b && Array.isArray(b.conversations) ? b.conversations : [];
       convs.forEach(function (c) { if (c && typeof c.handle === 'string') dms.push({ dm: c.handle, name: c.handle, asking: c.state === 'asking', state: c.state, t: c.last ? c.last.t : 0 }); });
       // Groups among them, whatever was said last first.
       dmGroups(b).forEach(function (c) { dms.push({ dm: c.handle, name: dmName(c.handle), asking: c.state === 'asking', state: c.state, group: c.group, t: c.t }); });
-      dms = dms.slice(0, 1).concat(dms.slice(1).sort(function (x, y) { return y.t - x.t; }));
+      dms.sort(function (x, y) { return y.t - x.t; });
     }
     var groups = [
       { key: 'information', name: 'Information', rooms: information },
@@ -5342,6 +5345,15 @@
     // After Community. With no order yet because the street could not be
     // reached, it is there with Look again and nothing under it.
     groups.splice(2, 0, { key: 'recent', name: 'Recently active', rooms: chatRecent(groups), again: !!(radio && radio.chatActLost && !radio.chatOrder) });
+    /* THE SHORT LIST, above Information (Ryan's go, 2026-12-30, after Slack's):
+       Mentions, All messages and, while there is one, Drafts, each opening in
+       the middle. Unreads is not among them, because its own part is straight
+       above the channels already. A dot at most, never a number. */
+    var top = [];
+    if (radio && forumPass(s.pass)) top.push({ top: 'mentions', tag: 'top|mentions', name: 'Mentions' });
+    if (radio && radio.dmBox) top.push({ dm: '', name: 'All messages' });
+    if (radio && radio.topSec && (radio.draftList().length || (radio.chatView === 'top' && radio.topWhich === 'drafts'))) top.push({ top: 'drafts', tag: 'top|drafts', name: 'Drafts' });
+    groups.unshift({ key: 'top', name: 'Shortcuts', rooms: top });
     return groups.filter(function (g) { return g.rooms.length || g.again; });
   }
 
@@ -5432,7 +5444,7 @@
      radio's own file. A view is recorded once the change that made it is
      done (a microtask later), so opening a conversation from Events is one
      step and not three; walking the history replaces rather than pushes. */
-  var CHAT_VIEWS = /^(channel|events|all|dm|search)$/;
+  var CHAT_VIEWS = /^(channel|events|all|dm|search|mentions|drafts)$/;
   var chatMemo = {}, chatWalking = false;
   function chatStepOf(s) {
     var x = s && typeof s === 'object' ? s.loveChat : null;
@@ -5442,6 +5454,7 @@
   function chatNowView() {
     var v = radio.chatView;
     if (v === 'dm') return radio.dmWith && !radio.dmTalk.hidden ? { view: 'dm', handle: radio.dmWith } : { view: 'all' };
+    if (v === 'top') return { view: radio.topWhich };
     return { view: v };
   }
   // What the step the tab is on says is in the middle.
@@ -5489,6 +5502,9 @@
     } else if (st && st.view === 'search' && radio.searchQ) {
       chatTake(false, true);
       radio.chatViewSearch();
+    } else if (st && (st.view === 'mentions' || st.view === 'drafts')) {
+      chatTake(false, true);
+      radio.chatViewTop(st.view);
     } else chatTake(false);
     radio.chatHistStep();
     // After chatHistStep's own microtask, which replaces rather than pushes.
@@ -5532,7 +5548,7 @@
     btn.focus();
     var v = chatNowView(), room = chatRoom();
     var says = v.view === 'dm' ? (isGroup(v.handle) ? 'The group ' : 'With ') + dmName(v.handle) : v.view === 'all' ? 'All messages' : v.view === 'events' ? 'Events'
-      : v.view === 'search' ? 'Search results' : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
+      : v.view === 'search' ? 'Search results' : v.view === 'mentions' ? 'Mentions' : v.view === 'drafts' ? 'Drafts' : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
     // Emptied first, so the same words twice are still said twice.
     this.histSaid.textContent = '';
     setTimeout(function () { if (radio === me) me.histSaid.textContent = 'Now showing ' + says + '.'; }, 50);
@@ -5563,6 +5579,7 @@
        Information, puts the list of events where the channel was, as tall as the
        column, with its address #events, and an event's #events/<id>. */
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
+    this.topMake();
     this.chatFolded = {};
     this.chatLinks = [];
     var t = this.chatToggle = el('button', 'cb-btn cb-chans-toggle');
@@ -5674,6 +5691,12 @@
       if (inApp()) me.appTo('chat');
       var narrow = !me.chatWide();
       if (narrow) me.chatOpen(false);
+      // Mentions and Drafts, which are not in the address either.
+      if (a.dataset.top) {
+        me.chatViewTop(a.dataset.top);
+        if (narrow) me.topH.focus();
+        return;
+      }
       // A conversation, or All messages, which are not in the address.
       if (a.dataset.dm != null) {
         e.preventDefault();
@@ -5685,7 +5708,7 @@
       // conversation, and otherwise nothing to go to.
       if (a.dataset.tag === chatRoom().tag && me.chatView !== 'events') {
         e.preventDefault();
-        if (me.chatView === 'dm' || me.chatView === 'search') { me.chatViewChannel(); if (narrow) me.chanH.focus(); }
+        if (me.chatView === 'dm' || me.chatView === 'search' || me.chatView === 'top') { me.chatViewChannel(); if (narrow) me.chanH.focus(); }
         return;
       }
       // Events, already open: back to the top of the list.
@@ -6588,6 +6611,7 @@
     this.chatHistStep();
     if (this.chatView === 'events') this.chatLeaveEvents();
     else if (this.chatView === 'search') this.searchLeave();
+    else if (this.chatView === 'top') this.topLeave();
     this.chatView = 'dm';
     this.chatChan.hidden = true;
     this.dmSec.hidden = false;
@@ -6599,6 +6623,7 @@
     this.chatHistStep();
     if (this.chatView === 'events') this.chatLeaveEvents();
     else if (this.chatView === 'search') this.searchLeave();
+    else if (this.chatView === 'top') this.topLeave();
     else {
       if (this.dmWith) this.dmShowInbox();
       this.setDm(false);
@@ -6616,6 +6641,7 @@
   Radio.prototype.chatViewEvents = function (id) {
     this.chatHistStep();
     if (this.chatView === 'search') this.searchLeave();
+    else if (this.chatView === 'top') this.topLeave();
     else if (this.chatView === 'dm') {
       if (this.dmWith) this.dmShowInbox();
       this.setDm(false);
@@ -6636,6 +6662,120 @@
     this.setEvents(false);
     this.evSec.hidden = true;
     this.chatView = 'channel';
+  };
+
+  /* MENTIONS AND DRAFTS, IN THE MIDDLE (Ryan's go, 2026-12-30): the short list
+     above Information opens each where the channel was, as Events opens, and
+     the channel goes on listening. MENTIONS is the Inbox's Mentions tab with
+     more room, drawn by the same function from the same answer: asked for when
+     it is opened and on Look again, and kept nowhere. DRAFTS is draftList,
+     out of this page's memory; it asks nothing and sends nothing. */
+  var TOP_SAYS = {
+    mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
+    drafts: ['Drafts', 'What you have written and not sent, on each channel and in each conversation. Drafts are kept only in this page, so they go when it closes or reloads, and nobody else ever sees them.']
+  };
+  Radio.prototype.topMake = function () {
+    var me = this, sec = this.topSec;
+    sec.hidden = true;
+    this.topH = sec.querySelector(':scope > .cb-h');
+    this.topH.id = 'cb-top-h';
+    this.topH.tabIndex = -1;
+    this.topAbout = el('p', 'cb-quiet cb-ib-about');
+    this.topList = el('ul', 'cb-ib-list');
+    this.topList.setAttribute('aria-labelledby', 'cb-top-h');
+    this.topNone = el('p', 'cb-quiet');
+    this.topAgain = el('button', 'cb-btn cb-ib-again', 'Look again');
+    this.topAgain.type = 'button';
+    this.topAgain.addEventListener('click', function () { me.ibLoad('mentions', true, me.topList, me.topNone); });
+    this.topSaid = el('p', 'cb-said');
+    this.topSaid.setAttribute('role', 'status');
+    this.topUndo = el('button', 'cb-btn cb-ib-again', 'Put it back');
+    this.topUndo.type = 'button';
+    this.topUndo.hidden = true;
+    this.topUndo.addEventListener('click', function () { me.draftBack(); });
+    [this.topAbout, this.topSaid, this.topUndo, this.topList, this.topNone, this.topAgain].forEach(function (x) { sec.appendChild(x); });
+  };
+  Radio.prototype.chatViewTop = function (which) {
+    var there = this.chatView === 'top' && this.topWhich === which;
+    if (!there) this.chatHistStep();
+    if (this.chatView === 'events') this.chatLeaveEvents();
+    else if (this.chatView === 'search') this.searchLeave();
+    else if (this.chatView === 'dm') { if (this.dmWith) this.dmShowInbox(); this.setDm(false); this.dmSec.hidden = true; }
+    this.chatView = 'top';
+    this.topWhich = which;
+    this.chatChan.hidden = true;
+    this.topSec.hidden = false;
+    this.topH.textContent = TOP_SAYS[which][0];
+    this.topAbout.textContent = TOP_SAYS[which][1];
+    this.topSaid.textContent = '';
+    this.topUndo.hidden = true;
+    this.draftLast = null;
+    this.topAgain.hidden = which !== 'mentions';
+    this.topList.textContent = '';
+    this.topNone.hidden = true;
+    if (which === 'mentions') this.ibLoad('mentions', false, this.topList, this.topNone);
+    else this.topDraw();
+    if (inApp()) this.appTo('chat');
+    this.chatShown();
+  };
+  Radio.prototype.topLeave = function () {
+    this.topSec.hidden = true;
+    this.chatView = 'channel';
+  };
+  // The drafts, drawn again whenever one is sent, deleted or put back.
+  Radio.prototype.topDraw = function () {
+    if (this.chatView !== 'top' || this.topWhich !== 'drafts') return;
+    var me = this, list = this.draftList();
+    this.topList.textContent = '';
+    list.forEach(function (x) {
+      var where = me.draftWhere(x.key), li = el('li', 'cb-msg cb-hit'), head = el('p', 'cb-head');
+      head.appendChild(el('span', 'cb-hit-where', where));
+      li.appendChild(head);
+      var words = String(x.d.text || '').trim();
+      li.appendChild(el('p', 'cb-text', words.length > 280 ? words.slice(0, 280) + '…' : words));
+      if (x.d.pic || x.d.gif) li.appendChild(el('p', 'cb-quiet', x.d.pic ? 'With a picture.' : 'With a GIF.'));
+      var acts = el('div', 'cb-ib-acts');
+      var go = el('button', 'cb-btn', 'Go on writing');
+      go.type = 'button';
+      go.setAttribute('aria-label', 'Go on writing: ' + where);
+      go.addEventListener('click', function () { me.draftOpen(x.key); });
+      var no = el('button', 'cb-btn', 'Delete');
+      no.type = 'button';
+      no.setAttribute('aria-label', 'Delete the draft: ' + where);
+      no.addEventListener('click', function () {
+        me.draftGone(x.key.charAt(0) === 'd', x.key);
+        me.draftLast = x;
+        me.topSaid.textContent = 'Deleted your draft.';
+        me.topUndo.hidden = false;
+        me.topUndo.setAttribute('aria-label', 'Put your draft back: ' + where);
+        me.topUndo.focus();
+      });
+      acts.appendChild(go);
+      acts.appendChild(no);
+      li.appendChild(acts);
+      me.topList.appendChild(li);
+    });
+    this.topNone.hidden = !!list.length;
+    this.topNone.textContent = 'Nothing written and not sent.';
+  };
+  Radio.prototype.draftBack = function () {
+    var x = this.draftLast;
+    this.draftLast = null;
+    this.topUndo.hidden = true;
+    if (!x) return;
+    if (x.key === this.sayFor) this.draftFill(false, x.d);
+    else this.drafts[x.key] = x.d;
+    this.topSaid.textContent = 'Your draft is back.';
+    this.topH.focus();
+    this.topDraw();
+    this.chatShown();
+  };
+  // Back to where it was being written, with the keyboard in the box.
+  Radio.prototype.draftOpen = function (key) {
+    if (key.charAt(0) === 'd') { this.dmOpen(this.draftWho(key)); return; }
+    var tag = key.slice(2);
+    this.draftGo = true;
+    if (tag === chatRoom().tag) this.chatViewChannel(); else chatGo(tag);
   };
 
   /* SEARCH, AFTER DISCORD'S (Ryan's ask, 2026-10-27). At the top of the
@@ -6838,7 +6978,7 @@
     var seen = {}, list = [];
     chatChannels(this.state).forEach(function (g) {
       g.rooms.forEach(function (r) {
-        if (r.dm != null || r.ev || !r.tag || seen[r.tag]) return;
+        if (r.dm != null || r.ev || r.top || !r.tag || seen[r.tag]) return;
         seen[r.tag] = true;
         list.push({ tag: r.tag, name: r.tag === WORLD_CALL ? 'World' : r.name || r.tag });
       });
@@ -7023,6 +7163,7 @@
     if (this.chatView === 'search') return;
     this.chatHistStep();
     if (this.chatView === 'events') this.chatLeaveEvents();
+    else if (this.chatView === 'top') this.topLeave();
     else if (this.chatView === 'dm') { if (this.dmWith) this.dmShowInbox(); this.setDm(false); this.dmSec.hidden = true; }
     this.chatView = 'search';
     this.chatChan.hidden = true;
@@ -7123,7 +7264,9 @@
     var sig = JSON.stringify(groups.map(function (g) { return [g.key + (g.again ? '|again' : ''), g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
     if (sig !== this.chatSig) { this.chatSig = sig; this.chatBuild(groups); }
     this.chatActSaid.textContent = this.chatOrder ? 'Newest first, as at ' + hhmm(new Date(this.chatOrder.at)) : 'The street could not be reached just now.';
-    var room = chatRoom(), tuned = room.tag, n = this.news, focus = null, dmView = this.chatView === 'dm', evView = this.chatView === 'events', with_ = this.dmWith || '';
+    var me = this, room = chatRoom(), tuned = room.tag, n = this.news, focus = null, dmView = this.chatView === 'dm', evView = this.chatView === 'events', topView = this.chatView === 'top', with_ = this.dmWith || '';
+    var drafted = {};
+    this.draftList().forEach(function (x) { drafted[x.key] = true; });
     var dmsNew = ((n && n.dms) || []).map(fold);
     this.chatDmSeen = this.chatLinks.filter(function (x) { return x.dm; }).map(function (x) { return fold(x.dm); });
     this.chatLinks.forEach(function (x) {
@@ -7131,10 +7274,16 @@
         if (evView) { x.a.setAttribute('aria-current', 'page'); focus = x.a; } else x.a.removeAttribute('aria-current');
         return;
       }
-      var on = x.dm != null ? dmView && fold(x.dm) === fold(with_) : !dmView && !evView && x.tag === tuned;
+      if (x.top) {
+        if (topView && me.topWhich === x.top) { x.a.setAttribute('aria-current', 'true'); focus = x.a; } else x.a.removeAttribute('aria-current');
+        return;
+      }
+      me.draftMark(x, !!drafted[x.dm != null ? 'd|' + fold(x.dm) : 'c|' + x.tag]);
+      var on = x.dm != null ? dmView && fold(x.dm) === fold(with_) : !dmView && !evView && !topView && x.tag === tuned;
       if (on) { x.a.setAttribute('aria-current', x.dm != null ? 'true' : 'page'); focus = focus || x.a; } else x.a.removeAttribute('aria-current');
       var t = x.dm == null && n && n.latest && n.latest[x.tag];
-      var fresh = x.dm != null ? !!x.dm && !on && dmsNew.indexOf(fold(x.dm)) >= 0 : !on && !!t && t > ((n.read && n.read[x.tag]) || 0);
+      // All messages has the dot while anybody at all has written.
+      var fresh = x.dm === '' ? !on && dmsNew.length > 0 : x.dm != null ? !on && dmsNew.indexOf(fold(x.dm)) >= 0 : !on && !!t && t > ((n.read && n.read[x.tag]) || 0);
       if (fresh !== x.a.classList.contains('cb-chan--new')) { markNew(x.a, fresh); x.a.classList.toggle('cb-chan--new', fresh); }
     });
     this.chatRove(focus);
@@ -7142,7 +7291,7 @@
     /* THE TAB SAYS WHAT IS IN THE MIDDLE (2026-12-29). A title goes into the
        browser's history, so a conversation is only Messages, a search only
        Search and a staff channel only Staff, never who, what for or which. */
-    document.title = (this.chatView === 'search' ? 'Search' : dmView ? 'Messages' : evView ? 'Events' : world ? 'World' :
+    document.title = (this.chatView === 'search' ? 'Search' : dmView ? 'Messages' : evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : world ? 'World' :
       room.locked || chatSpec().staff.some(function (x) { return x.tag === tuned; }) ? 'Staff' : room.name) + ' \u2014 ' + CHAT_TITLE;
     this.chanH.textContent = '';
     if (!world) { var hash = el('span', 'cb-chan-hash', '#'); hash.setAttribute('aria-hidden', 'true'); this.chanH.appendChild(hash); }
@@ -7158,12 +7307,26 @@
     }
     this.chatGoLink.href = room.path;
     this.chatGoLink.textContent = world ? 'Go to the World room' : room.forum ? 'Go to ' + room.name + ' in the forums' : 'Go to ' + room.name;
-    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'All messages') : world ? 'World' : '#' + room.name);
+    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'All messages') : world ? 'World' : '#' + room.name);
     if (this.chatAfterPick) {
       this.chatAfterPick = false;
       (evView ? this.evH : this.chanH).focus();
     }
+    // From Drafts, Go on writing: the box, once its channel is in the middle.
+    if (this.draftGo && this.chatView === 'channel') { this.draftGo = false; this.say.focus(); }
     this.chatCallers();
+  };
+  // "draft", in words, beside a channel or a conversation with one waiting.
+  Radio.prototype.draftMark = function (x, on) {
+    var note = x.a.querySelector(':scope > .cb-chan-draft');
+    if (on === !!note) return;
+    if (note) note.remove();
+    else {
+      note = el('span', 'cb-chan-note cb-chan-draft', ' draft');
+      x.a.insertBefore(note, x.a.querySelector(':scope > .cb-chan-call, :scope > .cb-new'));
+    }
+    // A conversation is named in full, so its name says it too.
+    if (x.label) { x.a.dataset.label = x.label + (on ? ', with a draft' : ''); markNew(x.a, !!x.a.querySelector(':scope > .cb-new')); }
   };
 
   /* WHO IS IN A CALL, wherever the radio names them (Ryan's calls,
@@ -7233,7 +7396,7 @@
     if (!inChat() || !this.chatLinks) return;
     var me = this;
     this.chatLinks.forEach(function (x) {
-      if (x.dm != null || x.ev) return;
+      if (x.dm != null || x.ev || x.top) return;
       var names = me.callersOf(x.tag);
       var sig = callSig(names);
       if (x.callSig === sig) return;
@@ -7274,8 +7437,9 @@
       var ul = el('ul', 'cb-chan-list');
       ul.id = 'cb-chans-' + g.key;
       b.setAttribute('aria-controls', ul.id);
-      h.appendChild(b);
-      wrap.appendChild(h);
+      // The short list at the top needs no heading, and does not fold.
+      if (g.key === 'top') ul.setAttribute('aria-label', g.name);
+      else { h.appendChild(b); wrap.appendChild(h); }
       g.rooms.forEach(function (r) {
         var li = el('li'), a;
         /* EVENTS, a list and no channel, so with no menu, and saying "on now"
@@ -7290,6 +7454,12 @@
           var note = me.chatEvNote = el('span', 'cb-chan-note', 'on now');
           note.hidden = true;
           a.appendChild(note);
+        } else if (r.top) {
+          a = el('button', 'cb-chan cb-chan--dm');
+          a.type = 'button';
+          a.dataset.tag = r.tag;
+          a.dataset.top = r.top;
+          a.appendChild(el('span', 'cb-chan-name', r.name));
         } else if (r.dm != null) {
           // A conversation is no address, so it is a button, and says whose.
           a = el('button', 'cb-chan cb-chan--dm');
@@ -7312,7 +7482,7 @@
         a.tabIndex = -1;
         li.appendChild(a);
         // A channel's own menu, beside it, and a conversation's (see chanMenu); All messages has none.
-        if (!r.ev && (r.dm == null || r.dm)) {
+        if (!r.ev && !r.top && (r.dm == null || r.dm)) {
           li.className = 'cb-chan-row';
           var mb0 = el('button', 'cb-btn cb-ico cb-chan-menu');
           mb0.type = 'button';
@@ -7342,7 +7512,7 @@
           });
         }
         ul.appendChild(li);
-        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm });
+        me.chatLinks.push(r.ev ? { tag: 'events', a: a, li: li, ev: true } : r.top ? { tag: r.tag, a: a, li: li, top: r.top } : { tag: a.dataset.tag, a: a, li: li, room: r, dm: r.dm, label: a.dataset.label });
       });
       wrap.appendChild(ul);
       if (g.key === 'recent') wrap.appendChild(me.chatActRow);
@@ -7380,6 +7550,7 @@
       });
       var fq = fold(q);
       if ('events'.indexOf(fq) >= 0) hit.events = true;
+      this.chatLinks.forEach(function (x) { if (x.top && x.top.indexOf(fq) >= 0) hit[x.tag] = true; });
       this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
       // A tag's name finds the channels under it: "pets" finds the Pets group whole.
       (this.chatGroupEls || []).forEach(function (g) {
@@ -10527,19 +10698,23 @@
      radio is tuned to, and shown still above the box with Gifbox's description
      in the description box, for its sender to change. Transmit sends it. */
   Radio.prototype.pickGif = function (g) {
-    var me = this, room = this.tunedRoom();
+    var me = this, room = this.tunedRoom(), key = this.sayFor;
     var box = this.picReady, img = this.picShown, line = this.picReadyLine;
     line.textContent = 'Getting the GIF ready…';
     box.hidden = false;
     call('/cb/gif', { body: { action: 'take', id: g.id, room: room || null } }, this.state.pass).then(function (r) {
       if (r.status === 401) return me.lost();
+      if (me.sayFor !== key) {
+        if (r.status === 200 && r.body.img) me.draftLate(key, 'gif', { img: r.body.img, vid: r.body.vid, id: g.id }, (g.about || g.title || '').slice(0, 280));
+        return;
+      }
       if (r.status !== 200 || !r.body.img) {
         line.textContent = why(r, 'That GIF could not be fetched from Gifbox just now.');
         if (!me.picture && !me.gifPicked) setTimeout(function () { if (!me.picture && !me.gifPicked) picGone(box, img); }, 4000);
         return;
       }
       me.picture = null;
-      me.gifPicked = { img: r.body.img, vid: r.body.vid };
+      me.gifPicked = { img: r.body.img, vid: r.body.vid, id: g.id };
       if (img.cbUrl) URL.revokeObjectURL(img.cbUrl);
       img.cbUrl = null;
       me.gifStill(g.id).then(function (url) { if (url) { img.src = url; img.hidden = false; } });
@@ -10548,7 +10723,7 @@
       me.pickerClose('channel');
       box.scrollIntoView({ block: 'nearest' });
       me.picAlt.focus({ preventScroll: true });
-    }).catch(function () { line.textContent = 'No signal: the GIF did not come through.'; });
+    }).catch(function () { if (me.sayFor === key) line.textContent = 'No signal: the GIF did not come through.'; });
   };
 
   /* A GIF ON THE CHANNEL MOVES ONLY WHEN SOMEBODY PRESSES IT, at every
@@ -12875,14 +13050,16 @@
   };
 
   // Asked when a tab is opened, and on Look again; never on a timer.
-  Radio.prototype.ibLoad = function (tab, again) {
+  // `list` and `quiet` are the chat page's Mentions, in the middle (chatViewTop).
+  Radio.prototype.ibLoad = function (tab, again, list, quiet) {
     var me = this, pass = this.state.pass;
     if (!forumPass(pass)) return;
-    var ul = this.ibPanes[tab + 'List'], none = this.ibPanes[tab + 'None'];
+    var ul = list || this.ibPanes[tab + 'List'], none = quiet || this.ibPanes[tab + 'None'];
     if (!ul.firstChild || again) { none.hidden = false; none.textContent = 'Looking…'; }
     call('/cb/inbox', { body: tab === 'mentions' ? { view: 'mentions' } : { view: 'saved' } }, pass).then(function (r) {
       if (r.status !== 200 || !r.body) { none.hidden = false; none.textContent = (r.body && typeof r.body.error === 'string' && r.body.error !== 'busy') ? r.body.error : 'The street could not be reached just now. Look again in a moment.'; return; }
-      if (tab === 'mentions') me.ibMentions(r.body);
+      if (list && (me.chatView !== 'top' || me.topWhich !== tab)) return;
+      if (tab === 'mentions') me.ibMentions(r.body, ul, none);
       else { me.ibSaved(r.body, 'saved'); me.ibSaved(r.body, 'remind'); }
     }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
   };
@@ -12905,8 +13082,8 @@
     return a;
   };
 
-  Radio.prototype.ibMentions = function (b) {
-    var me = this, ul = this.ibPanes.mentionsList, none = this.ibPanes.mentionsNone;
+  Radio.prototype.ibMentions = function (b, ul, none) {
+    var me = this;
     ul.textContent = '';
     (b.channel || []).forEach(function (x) {
       if (!x.message || typeof x.message.id !== 'string') return;
@@ -13464,7 +13641,8 @@
 
   Radio.prototype.dmShowInbox = function () {
     if (inChat()) this.chatHistStep();
-    this.dmReplyStop();
+    this.draftFor(true, null);
+    if (this.draftSaid) { this.dmTold(this.draftSaid.trim()); this.draftSaid = ''; }
     this.dmWith = null;
     this.dmTalk.hidden = true;
     this.dmInbox.hidden = false;
@@ -13611,8 +13789,9 @@
      heading, and the first answer drawn without reading every message out. */
   Radio.prototype.dmOpen = function (handle) {
     if (inChat()) { this.chatViewDm(); this.chatHistStep(); }
-    this.dmReplyStop();
     this.dmWith = String(handle);
+    this.draftNames['d|' + fold(handle)] = this.dmWith;
+    this.draftFor(true, 'd|' + fold(handle));
     this.dmStateSig = null;
     this.dmBlockState = null;
     this.dmHead.dataset.who = '';
@@ -13627,7 +13806,8 @@
     this.dmLcd.hidden = true;
     this.dmBlockRow.textContent = '';
     this.dmGoRow.open = false;
-    this.dmTold('');
+    this.dmTold(this.draftSaid || '');
+    this.draftSaid = '';
     this.dmInbox.hidden = true;
     this.dmTalk.hidden = false;
     if (this.dmBox.hidden) this.setDm(true); else this.dmTick();
@@ -14406,12 +14586,16 @@
     if (!/^image\//.test(file.type)) { this.dmTold('That is not a picture.'); return; }
     this.dmTold('');
     picPending(this.dmPicReady, this.dmPicShown, this.dmPicLine, file);
+    var key = this.dmFor;
     redraw(file).then(function (blob) {
+      blob.cbName = file.name;
+      if (me.dmFor !== key) { me.draftLate(key, 'pic', blob); return; }
       me.dmGifPicked = null;
       me.dmPicture = blob;
       picReady(me.dmPicReady, me.dmPicShown, me.dmPicLine, blob, file);
       me.dmPicAlt.focus({ preventScroll: true });
     }).catch(function () {
+      if (me.dmFor !== key) return;
       picFailed(me.dmPicReady, me.dmPicShown, me.dmPicLine, !!me.dmPicture);
       me.dmTold('The radio could not read that picture.');
     });
@@ -14428,13 +14612,17 @@
      with the handle in the body), sealed and bound to the two of you, and
      shown still above the box, pickGif's way. Send sends it. */
   Radio.prototype.dmPickGif = function (g) {
-    var me = this, who = this.dmWith;
+    var me = this, who = this.dmWith, key = this.dmFor;
     var box = this.dmPicReady, img = this.dmPicShown, line = this.dmPicLine;
     if (!who) return;
     line.textContent = 'Getting the GIF ready…';
     box.hidden = false;
     call('/cb/gif', { body: { action: 'take', id: g.id, with: who } }, this.state.pass).then(function (r) {
       if (r.status === 401) return me.lost();
+      if (me.dmFor !== key) {
+        if (r.status === 200 && r.body.img) me.draftLate(key, 'gif', { img: r.body.img, vid: r.body.vid, id: g.id, with: who }, (g.about || g.title || '').slice(0, 280));
+        return;
+      }
       if (r.status !== 200 || !r.body.img) {
         // Said under the box, where the conversation's other answers are, with no timer.
         if (me.dmPicture || me.dmGifPicked) line.textContent = ''; else picGone(box, img);
@@ -14442,7 +14630,7 @@
         return;
       }
       me.dmPicture = null;
-      me.dmGifPicked = { img: r.body.img, vid: r.body.vid, with: who };
+      me.dmGifPicked = { img: r.body.img, vid: r.body.vid, id: g.id, with: who };
       if (img.cbUrl) URL.revokeObjectURL(img.cbUrl);
       img.cbUrl = null;
       me.gifStill(g.id).then(function (url) { if (url) { img.src = url; img.hidden = false; } });
@@ -14452,6 +14640,7 @@
       box.scrollIntoView({ block: 'nearest' });
       me.dmPicAlt.focus({ preventScroll: true });
     }).catch(function () {
+      if (me.dmFor !== key) return;
       if (!me.dmPicture && !me.dmGifPicked) picGone(box, img);
       me.dmTold('No signal: the GIF did not come through.');
     });
@@ -14461,7 +14650,7 @@
   Radio.prototype.dmReplyStart = function (id) {
     var m = (this.dmNow || []).filter(function (x) { return x.id === id; })[0];
     if (!m || this.dmForm.hidden) return;
-    this.dmReplying = { id: id };
+    this.dmReplying = { id: id, m: m };
     reOn(this.dmReBar, this.dmSay, m);
     this.dmSay.focus();
     this.dmReBar.scrollIntoView({ block: 'nearest' });
@@ -14473,7 +14662,7 @@
   };
 
   Radio.prototype.dmSend = function () {
-    var me = this, say = this.dmSay, text = say.value, who = this.dmWith, picture = this.dmPicture, re = this.dmReplying, gif = this.dmGifPicked;
+    var me = this, say = this.dmSay, text = say.value, who = this.dmWith, key = this.dmFor, alt = this.dmPicAlt.value.trim(), picture = this.dmPicture, re = this.dmReplying, gif = this.dmGifPicked;
     if (!who) return;
     // A GIF is taken for one conversation and goes in no other.
     if (gif && gif.with !== who) { this.dmDropPicture(); gif = null; }
@@ -14486,17 +14675,15 @@
       if (up && up.status !== 200) return up;
       var body = { with: who, send: text };
       if (re) body.re = re.id;
-      if (up) { body.img = up.body.id; body.alt = me.dmPicAlt.value.trim(); }
-      else if (gif) { body.img = gif.img; body.gif = { vid: gif.vid }; body.alt = me.dmPicAlt.value.trim(); }
+      if (up) { body.img = up.body.id; body.alt = alt; }
+      else if (gif) { body.img = gif.img; body.gif = { vid: gif.vid }; body.alt = alt; }
       return call('/cb/dm', { body: body }, me.state.pass);
     }).then(function (r) {
       if (r.status === 401) return me.lost();
+      // Sent: gone from the conversation it was written in, whichever is open now.
+      if (r.status === 200 && r.body) me.draftGone(true, key);
       if (who !== me.dmWith && String(who).toLowerCase() !== String(me.dmWith || '').toLowerCase()) return;
       if (r.status === 200 && r.body) {
-        say.value = '';
-        me.grow(say);
-        if (picture || gif) me.dmDropPicture();
-        if (me.dmReplying === re) me.dmReplyStop();
         me.dmJustSent = true;
         me.dmDrawTalk(r.body);
         me.dmTold(r.body.asked ? 'Sent. It waits for ' + me.dmWith + ' to answer it.' : r.body.accepted ? 'Sent, which accepts what ' + me.dmWith + ' asked.' : '');
@@ -16299,12 +16486,16 @@
     if (!/^image\//.test(file.type)) { this.tell('That is not a picture.'); return; }
     this.tell('');
     picPending(this.picReady, this.picShown, this.picReadyLine, file);
+    var key = this.sayFor;
     redraw(file).then(function (blob) {
+      blob.cbName = file.name;
+      if (me.sayFor !== key) { me.draftLate(key, 'pic', blob); return; }
       me.gifPicked = null;
       me.picture = blob;
       picReady(me.picReady, me.picShown, me.picReadyLine, blob, file);
       me.picAlt.focus({ preventScroll: true });
     }).catch(function () {
+      if (me.sayFor !== key) return;
       picFailed(me.picReady, me.picShown, me.picReadyLine, !!me.picture);
       me.tell('The radio could not read that picture.');
     });
@@ -16335,24 +16526,21 @@
     if (room) b.room = room;
     var at = this.mentioned(text);
     if (at.length) b.at = at;
-    var re = this.replying;
+    var re = this.replying, key = this.sayFor, alt = this.picAlt.value.trim();
     if (re) b.re = re.id;
     var first = picture ? sendPicture(picture, room, this.state.pass) : Promise.resolve(null);
     first.then(function (up) {
       if (up && up.status === 401) return { status: 401 };
       if (up && up.status !== 200) return up;
-      if (up) { b.img = up.body.id; b.alt = me.picAlt.value.trim(); }
+      if (up) { b.img = up.body.id; b.alt = alt; }
       // A GIF was taken already, when it was picked (pickGif).
-      else if (gif) { b.img = gif.img; b.gif = { vid: gif.vid }; b.alt = me.picAlt.value.trim(); }
+      else if (gif) { b.img = gif.img; b.gif = { vid: gif.vid }; b.alt = alt; }
       return call('/cb/transmit', { body: b }, me.state.pass);
     }).then(function (r) {
       if (r.status === 401) return me.lost();
       if (r.status === 200) {
-        me.say.value = '';
-        me.atPicked = [];
-        me.grow();
-        if (picture || gif) me.dropPicture();
-        if (me.replying === re) me.replyStop();
+        // Gone from the box it was in, which may not be the one in front of you now.
+        me.draftGone(false, key);
         me.tell('');
         if (room === me.tunedRoom()) { me.showFrom(r.body.messages || [], true); me.readTick(r.body.messages || []); }
         return;
@@ -16677,17 +16865,108 @@
     this.retune();
   };
 
+  /* DRAFTS (Ryan's go, 2026-12-30, after Slack's). There is one message box for
+     the channels and one for conversations, and until this the words in it
+     followed you: half a message to one person was still in the box, picture
+     and all, when you opened the next. What is unsent stays where it was
+     written now: the words, a picture or a GIF with its description, and
+     which message it replies to. Each is kept under its channel ('c|' and the
+     tag) or its conversation ('d|' and the username, folded) in
+     `this.drafts`, IN THIS PAGE'S MEMORY AND NOWHERE ELSE, so it goes when the
+     page closes: kept in the browser, it would be somebody's private words
+     left on a shared computer, and kept by us it would be words nobody sent.
+     bandShown says which channel the box is for, and dmOpen and dmShowInbox
+     which conversation. Anything that finishes later than it began (a picture
+     being redrawn, a message going out) asks which draft it was for, never
+     what is in the box by then. tools/make-chat.py holds it. */
+  Radio.prototype.draftBox = function (dm) {
+    return dm
+      ? { key: 'dmFor', pic: 'dmPicture', gif: 'dmGifPicked', re: 'dmReplying', say: this.dmSay, alt: this.dmPicAlt, box: this.dmPicReady, img: this.dmPicShown, line: this.dmPicLine, bar: this.dmReBar }
+      : { key: 'sayFor', pic: 'picture', gif: 'gifPicked', re: 'replying', say: this.say, alt: this.picAlt, box: this.picReady, img: this.picShown, line: this.picReadyLine, bar: this.reBar };
+  };
+  // What is in a box now, as a draft, or null when there is nothing to keep.
+  Radio.prototype.draftIn = function (dm) {
+    var b = this.draftBox(dm);
+    if (!b.say || (!b.say.value.trim() && !this[b.pic] && !this[b.gif])) return null;
+    return { text: b.say.value, alt: b.alt.value, pic: this[b.pic], gif: this[b.gif], re: this[b.re], at: dm ? [] : (this.atPicked || []).slice() };
+  };
+  // A box emptied, and filled from a draft if there is one.
+  Radio.prototype.draftFill = function (dm, d) {
+    var me = this, b = this.draftBox(dm);
+    if (dm) { this.dmReplyStop(); this.dmDropPicture(); }
+    else { this.close(); this.replyStop(); this.dropPicture(); this.atPicked = d ? d.at || [] : []; }
+    b.say.value = d ? d.text || '' : '';
+    if (d) {
+      b.alt.value = d.alt || '';
+      if (d.pic) { this[b.pic] = d.pic; picReady(b.box, b.img, b.line, d.pic, { name: d.pic.cbName }); }
+      else if (d.gif) {
+        this[b.gif] = d.gif;
+        b.line.textContent = 'This is the GIF that will go with your message, from Gifbox, shown still. Nothing has gone yet.';
+        b.box.hidden = false;
+        this.gifStill(d.gif.id).then(function (url) { if (url && me[b.gif] === d.gif) { b.img.src = url; b.img.hidden = false; } });
+      }
+      if (d.re) { this[b.re] = d.re; reOn(b.bar, b.say, d.re.m); }
+    }
+    this.grow(b.say);
+  };
+  // The box is for another channel or conversation now; null is none.
+  Radio.prototype.draftFor = function (dm, key) {
+    var b = this.draftBox(dm), was = this[b.key];
+    if (was === key) return;
+    this[b.key] = key;
+    // The first time is where the radio started, with nothing written yet.
+    if (was === undefined && !dm) return;
+    var left = was ? this.draftIn(dm) : null, back = key ? this.drafts[key] : null;
+    if (left) this.drafts[was] = left;
+    if (back) delete this.drafts[key];
+    this.draftFill(dm, back);
+    this.draftSaid = (left ? 'What you were writing ' + this.draftWhere(was, true) + ' is kept there until this page closes. ' : '') +
+      (back ? 'What you were writing here is back in the message box.' : '');
+  };
+  // Where a draft is, in words: "on #The Den", or "to" somebody.
+  Radio.prototype.draftWhere = function (key, inLine) {
+    if (key.charAt(0) === 'd') return (inLine ? 'to ' : isGroup(this.draftWho(key)) ? 'To the group ' : 'To ') + dmName(this.draftWho(key));
+    var tag = key.slice(2);
+    return (inLine ? 'on ' : '') + (tag === WORLD_CALL ? 'World' : byTag[tag] ? '#' + byTag[tag].name : 'the channel you left');
+  };
+  // A conversation's username as its person writes it, for a folded key.
+  Radio.prototype.draftWho = function (key) { return (this.draftNames && this.draftNames[key]) || key.slice(2); };
+  // Sent or deleted: gone from the box if it is there, and from the drafts.
+  Radio.prototype.draftGone = function (dm, key) {
+    delete this.drafts[key];
+    if (this[this.draftBox(dm).key] === key) this.draftFill(dm, null);
+    if (inChat()) { this.chatShown(); this.topDraw(); }
+  };
+  // A picture or a GIF that was ready only after you had gone elsewhere.
+  Radio.prototype.draftLate = function (key, what, thing, alt) {
+    if (!key) return;
+    var d = this.drafts[key] || (this.drafts[key] = { text: '', alt: '', at: [], pic: null, gif: null, re: null });
+    d.pic = null; d.gif = null;
+    d[what] = thing;
+    if (alt != null) d.alt = alt;
+    if (inChat()) { this.chatShown(); this.topDraw(); }
+  };
+  /* Every draft that is not in front of you, the latest left first: what is
+     put by, and the channel's box while something else is in the middle. */
+  Radio.prototype.draftList = function () {
+    var me = this, out = Object.keys(this.drafts).map(function (k) { return { key: k, d: me.drafts[k] }; }).reverse();
+    var under = this.chatView && this.chatView !== 'channel' && this.sayFor ? this.draftIn(false) : null;
+    if (under) out.unshift({ key: this.sayFor, d: under });
+    return out;
+  };
+
   // A new channel: the log starts afresh, and what is on it already is not news.
+  // The message box is its channel's own already: draftFor, from bandShown.
   Radio.prototype.retune = function () {
     this.editing = null;
-    this.replyStop();
     this.log.textContent = '';
     this.seen = {};
     this.heard = false;
     this.log.hidden = true;
     this.quiet.textContent = 'Tuning in\u2026';
     this.quiet.hidden = false;
-    this.tell('');
+    this.tell(this.draftSaid || '');
+    this.draftSaid = '';
     this.tune();
   };
 
@@ -16726,6 +17005,7 @@
   Radio.prototype.bandShown = function () {
     var room = this.tunedRoom(), here = hereRoom();
     var name = here ? here.name : 'this room';
+    this.draftFor(false, 'c|' + (room || WORLD_CALL));
     // In the World room, World IS this room's channel, so there is one button.
     this.roomBtn.hidden = !!(rooms && rooms.length && !here) || worldHere();
     this.worldBtn.setAttribute('aria-pressed', String(!room));
@@ -18367,7 +18647,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b991cf29c3';
+    sheet.href = '/cb.css?v=05b2b437e2';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18874,7 +19154,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b991cf29c3';
+    sheet.href = '/cb.css?v=05b2b437e2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18957,7 +19237,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=b991cf29c3';
+    sheet.href = '/cb.css?v=05b2b437e2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

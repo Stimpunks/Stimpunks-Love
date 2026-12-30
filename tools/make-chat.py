@@ -486,6 +486,31 @@ else:
     if "typeof this.chatStatusMine === 'string'" not in strip or "this.availInputs && this.availMine" not in strip:
         refuse("the strip's menu must offer a status only once the street has said what you show now.")
 
+# Drafts and the short list (Ryan, 2026-12-30): unsent words stay where they were written, in this page's
+# memory and nowhere else, and never go with you into the next channel or conversation.
+drafts = re.search(r"Radio\.prototype\.draftBox = .*?(?=\n  Radio\.prototype\.retune = )", cb_code, re.S)
+tops = re.search(r"var TOP_SAYS = .*?(?=\n  var SEARCH_HAS = )", cb_code, re.S)
+if not drafts or not tops:
+    refuse("cb.js has no part for drafts (draftBox to retune) or for the short list (TOP_SAYS to SEARCH_HAS) for this tool to hold.")
+else:
+    held = drafts.group(0) + tops.group(0)
+    if re.search(r"localStorage|sessionStorage|indexedDB|\bsave\(|\bcall\(|\bfetch\(|history\.|location\.", held):
+        refuse("a draft is kept in the page's memory and nowhere else: not in the browser, where it would be left on a shared computer, "
+               "not in the address, and not on our server, which would be words nobody sent.")
+    if re.search(r"length \+|\+ [\w.()]*\.length", held):
+        refuse("the short list says there are drafts and never how many.")
+    for name, asks in (("bandShown", "this.draftFor(false, 'c|'"), ("dmOpen", "this.draftFor(true, 'd|'"), ("dmShowInbox", "this.draftFor(true, null)")):
+        fn = re.search(r"Radio\.prototype\." + name + r" = function.*?\n  \};", cb_code, re.S)
+        if not fn or asks not in fn.group(0):
+            refuse(f"cb.js: {name} must say whose the message box is now ({asks}…), or what is half-written follows you into the next one.")
+    for name, asks in (("transmit", "me.draftGone(false, key)"), ("dmSend", "me.draftGone(true, key)"), ("pickPicture", "if (me.sayFor !== key) { me.draftLate(key,"),
+                       ("dmPickPicture", "if (me.dmFor !== key) { me.draftLate(key,"), ("pickGif", "me.draftLate(key, 'gif'"), ("dmPickGif", "me.draftLate(key, 'gif'")):
+        fn = re.search(r"Radio\.prototype\." + name + r" = function.*?\n  \};", cb_code, re.S)
+        if not fn or asks not in fn.group(0):
+            refuse(f"cb.js: {name} finishes after it began, so it must ask which box it was for ({asks}), or it lands in somebody else's.")
+if 'id="drafts"' not in (ROOT / "privacy.html").read_text():
+    refuse("privacy.html has no #drafts saying where what you have not sent is kept.")
+
 if problems:
     print("make-chat.py refused:")
     for p in problems:
