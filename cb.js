@@ -6827,6 +6827,11 @@
     this.topMore.hidden = true;
     this.topMore.addEventListener('click', function () { if (me.topWhich === 'unreads') me.unreadMore(); else me.foundLoad(me.foundPage + 1); });
     this.unBox = el('div', 'cb-un-box');
+    // Every channel on this list at once, once there is more than one.
+    this.unAll = el('button', 'cb-btn cb-ib-again', 'Mark everything as read');
+    this.unAll.type = 'button';
+    this.unAll.hidden = true;
+    this.unAll.addEventListener('click', function () { me.unreadAll(); });
     this.unLater = el('p', 'cb-quiet', 'Something newer has been said since you opened this. Look again shows it.');
     this.unLater.hidden = true;
     this.todoForm = this.todoMake();
@@ -6839,7 +6844,7 @@
     this.topUndo.type = 'button';
     this.topUndo.hidden = true;
     this.topUndo.addEventListener('click', function () { me.draftBack(); });
-    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.unBox, this.topNone, this.topMore, this.unLater, this.topAgain, this.newSec].forEach(function (x) { sec.appendChild(x); });
+    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.unAll, this.unBox, this.topNone, this.topMore, this.unLater, this.topAgain, this.newSec].forEach(function (x) { sec.appendChild(x); });
     // What is new, straight under the Unreads row: kept, so drawing the channels again moves nothing in it.
     this.newUnder = el('ul', 'cb-new-list cb-new-under');
     this.newUnder.hidden = true;
@@ -6890,7 +6895,7 @@
     this.topMore.textContent = which === 'unreads' ? 'More channels' : 'More';
     this.unBox.textContent = '';
     this.unBox.hidden = which !== 'unreads';
-    this.unLater.hidden = true;
+    this.unLater.hidden = this.unAll.hidden = true;
     this.unSeen = {};
     this.newSec.hidden = which !== 'unreads';
     this.topList.textContent = '';
@@ -6912,7 +6917,8 @@
   var UNREAD_ROOMS = 8;     // channels at once; lib.mjs has the same number
   Radio.prototype.unreadAsk = function (again) {
     this.unWait = true;
-    this.topMore.hidden = this.unLater.hidden = true;
+    this.topSaid.textContent = '';
+    this.topMore.hidden = this.unLater.hidden = this.unAll.hidden = true;
     if (!this.unBox.firstChild) { this.topNone.hidden = false; this.topNone.textContent = 'Looking\u2026'; }
     if (!forumPass(this.state.pass)) { this.unreadLoad(); return; }
     if (again || !this.news) { this.newsAt = 0; this.newsTick(); return; }
@@ -6926,6 +6932,9 @@
     this.unBox.textContent = '';
     this.unSeen = {};
     this.unQueue = (this.newsTags || []).map(function (x) { return x.tag; });
+    // Each channel's newest as this list was made, for the ones still under More channels.
+    var at = this.unAt = {};
+    (this.newsTags || []).forEach(function (x) { at[x.tag] = x.t; });
     if (!this.unQueue.length) {
       // What the list under this says when nothing at all is new.
       this.topNone.hidden = !(this.newList.hidden === false);
@@ -6948,6 +6957,7 @@
       var first = null;
       r.body.channels.forEach(function (c) { var g = me.unreadGroup(c); first = first || g; me.unBox.appendChild(g); });
       me.topMore.hidden = !me.unQueue.length;
+      me.unAllShown();
       if (more && first) first.querySelector('.cb-un-fold').focus();
     }, function () { if (me.unRun === run) lost(); });
     function lost() {
@@ -7026,20 +7036,65 @@
       }
     }
     draw(c);
-    read.addEventListener('click', function () {
-      me.readUpTo({ ch: tag }, 'ch|' + tag, upto);
+    g.cbDone = function () {
       shut(true);
       read.disabled = true;
       read.textContent = 'Read';
       g.classList.add('cb-un--read');
+    };
+    read.addEventListener('click', function () {
+      me.readUpTo({ ch: tag }, 'ch|' + tag, upto);
+      g.cbDone();
+      me.unAllShown();
       me.tell('Marked ' + where + ' as read.');
       // On to the next channel not read yet, or the one before, or this list's name.
-      var left = Array.prototype.slice.call(me.unBox.querySelectorAll('.cb-un:not(.cb-un--read)'));
+      var left = me.unLeft();
       var next = left.filter(function (o) { return g.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING; })[0] || left[left.length - 1];
       var to = next ? next.querySelector('.cb-un-fold') : me.topMore.hidden ? me.topH : me.topMore;
       to.focus();
     });
     return g;
+  };
+  Radio.prototype.unLeft = function () {
+    return Array.prototype.slice.call(this.unBox.querySelectorAll('.cb-un:not(.cb-un--read)'));
+  };
+  Radio.prototype.unAllShown = function () {
+    this.unAll.hidden = this.unLeft().length < 2 && !this.unQueue.length;
+  };
+  /* Mark everything as read (Ryan's ask, 2026-12-30): every channel on this
+     list, the ones under More channels too, up to what it knew of when it was
+     drawn, so nothing said since is marked unseen. In one request, because
+     somebody following every room can have more than a minute allows one by
+     one. NEVER A CONVERSATION: its words are not on this list, and a message
+     to you alone should not be put away by a press about channels. */
+  Radio.prototype.unreadAll = function () {
+    var me = this, b = this.unAll, left = this.unLeft(), rest = this.unQueue, upto = {};
+    if (b.disabled) return;
+    left.forEach(function (g) { upto[g.dataset.room] = me.unSeen[g.dataset.room]; });
+    rest.forEach(function (tag) { upto[tag] = me.unAt[tag]; });
+    // A More channels still on its way would come back with nothing new in it.
+    var run = this.unRun = {};
+    b.disabled = true;
+    call('/cb/unread', { body: { all: upto } }, this.state.pass).then(function (r) {
+      b.disabled = false;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200) return failed();
+      var sent = me.readSent = me.readSent || {};
+      Object.keys(upto).forEach(function (tag) { sent['ch|' + tag] = Math.max(sent['ch|' + tag] || 0, upto[tag] || 0); });
+      if (me.unRun === run && me.chatView === 'top' && me.topWhich === 'unreads') {
+        left.forEach(function (g) { g.cbDone(); });
+        rest.forEach(function (tag) { me.unSeen[tag] = upto[tag]; });
+        me.unQueue = [];
+        me.topMore.hidden = b.hidden = true;
+        me.topH.focus();
+      }
+      me.newsShown();
+      me.tell('Marked every channel here as read' + (rest.length ? ', the ones under More channels too' : '') + '.' + (me.news && me.news.dms && me.news.dms.length ? ' Your messages stay marked until you open them.' : ''));
+    }, function () { b.disabled = false; failed(); });
+    function failed() {
+      if (me.unRun === run) { me.topMore.hidden = !me.unQueue.length; b.focus(); }
+      me.tell('That could not be marked just now. Nothing has changed.');
+    }
   };
   Radio.prototype.unreadEarlier = function (tag, draw, b) {
     var me = this;

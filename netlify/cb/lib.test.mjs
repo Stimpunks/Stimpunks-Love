@@ -5485,7 +5485,7 @@ test('Everything tells a device about every kind there is, World included, and a
 }));
 
 
-import { noteLatest, newFor, markRead, forgetReads } from './lib.mjs';
+import { noteLatest, newFor, markRead, markAllRead, forgetReads } from './lib.mjs';
 
 test('what is new to a claimed username is a mark worked out from what it read, and never counted', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
@@ -5513,6 +5513,13 @@ test('what is new to a claimed username is a mark worked out from what it read, 
   assert.equal((await markRead(ada, { ch: QUIET_ROOMS[0] }, now, s, now)).error, 'which', 'reading a room that keeps to itself was recorded');
   assert.equal((await markRead(ada, { ch: 'town-hall-board' }, now, s, now)).error, 'which', 'reading a room the username may not enter was recorded');
   assert.equal((await markRead(ada, { ch: 'the-den' }, now + 99999, s, now)).read, true);
+  // Everything at once: the same rules for each channel, never back, never past now, never a conversation.
+  const zed = { handle: 'Zed All', account: true, since: 5 };
+  assert.equal((await markAllRead({ handle: 'nobody' }, { [WORLD_CALL]: now }, s, now)).error, 'claim');
+  assert.equal((await markAllRead(zed, { [QUIET_ROOMS[0]]: now, 'town-hall-board': now, 'the-den': 'x' }, s, now)).error, 'which', 'nothing it may mark was marked');
+  await markRead(zed, { ch: 'the-den' }, now - 10, s, now);
+  assert.equal((await markAllRead(zed, { [WORLD_CALL]: now - 50, 'the-den': now - 500, 'the-green': now + 9999, [QUIET_ROOMS[0]]: now, 'town-hall-board': now }, s, now)).read, true);
+  assert.deepEqual((await newFor(zed, s, now)).read, { [WORLD_CALL]: now - 50, 'the-den': now - 10, 'the-green': now }, 'marking everything went back, past now, or somewhere it may not');
   assert.equal((await newFor(ada, s, now)).read['the-den'], now, 'a read time was kept from the future');
   // A conversation is new when the other person spoke last, after you read it.
   await setDmOpen(bex, true, s);

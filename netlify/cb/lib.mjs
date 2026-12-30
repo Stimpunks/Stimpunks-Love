@@ -5634,6 +5634,34 @@ export async function markRead(who, what, t, s = store(), now = Date.now()) {
   return out.error ? out : { read: true };
 }
 
+/* Mark everything as read, under Unreads on the chat page (Ryan's ask,
+   2026-12-30): every channel its page names, each up to the time it gives, in
+   one write. markRead's rules for each; a channel that fails them is passed
+   over, and a conversation is never among them. */
+export async function markAllRead(who, all, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  const to = {};
+  for (const [name, t] of Object.entries(plain(all)).slice(0, READS_ROOMS)) {
+    const tag = roomTag(name);
+    if (!tag || quietRoom(tag) || (tag !== WORLD_CALL && !roomAllows(who, tag))) continue;
+    if (typeof t === 'number' && isFinite(t)) to[tag] = Math.min(Math.floor(t), now);
+  }
+  if (!Object.keys(to).length) return { error: 'which' };
+  const dmLife = (await ruleOf(RULE_DM, s)).life;
+  const out = await updateDm(READS + dmKey(who.handle, who.since), (d) => readsDoc(d, now, dmLife), (was) => {
+    const ch = { ...was.ch };
+    let any = false;
+    for (const [tag, at] of Object.entries(to)) {
+      if ((ch[tag] || 0) >= at) continue;
+      if (!(tag in ch) && Object.keys(ch).length >= READS_ROOMS) return { error: 'full' };
+      ch[tag] = at;
+      any = true;
+    }
+    return any ? { ...was, ch } : null;
+  }, s);
+  return out.error ? out : { read: true };
+}
+
 /* Forget me, and deleting the username: the record of what was read. */
 export async function forgetReads(handle, since, s = store()) {
   await s.delete(READS + dmKey(handle, since));

@@ -20,7 +20,7 @@
    no, never how many. And `hush` (2026-11-13), the people you block and
    ignore, so your radio folds their messages away on every device: yours
    alone, and never anybody else's. */
-import { readPass, forumReader, newFor, markRead, chatStatusOf, availabilityHeard, remindersDue, petKey, json, body, sameSite } from '../cb/lib.mjs';
+import { readPass, forumReader, newFor, markRead, markAllRead, chatStatusOf, availabilityHeard, remindersDue, petKey, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it.
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
@@ -32,8 +32,8 @@ export default async (req) => {
   if (!forumReader(who)) return json(403, { error: 'Claim your username, under Account on this radio, and the radio marks what is new to you.' }, NOINDEX);
   const b = (await body(req)) || {};
   try {
-    if (b.read !== undefined) {
-      const r = await markRead(who, b.read, b.t);
+    if (b.read !== undefined || b.all !== undefined) {
+      const r = b.all !== undefined ? await markAllRead(who, b.all) : await markRead(who, b.read, b.t);
       if (r.error === 'full') return json(409, { error: 'full' }, NOINDEX);
       if (r.error) return json(400, { error: 'Which channel or conversation?' }, NOINDEX);
       return json(200, { read: true }, NOINDEX);

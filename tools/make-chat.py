@@ -555,6 +555,15 @@ else:
         refuse("unreadIn must answer a claimed username, for the channels it may hear, and never a room that keeps to itself.")
     if re.search(r"\.set(?:JSON)?\(|update\w+\(|markRead|count|total|console", v) or "older: fresh.length > shown.length" not in v:
         refuse("unreadIn writes, marks or counts something: looking at Unreads keeps nothing, and says there is more but never how much.")
+    # Mark everything as read (Ryan, 2026-12-30): a press, every channel on the list and never a conversation.
+    every = re.search(r"Radio\.prototype\.unreadAll = .*?\n  \};", u, re.S)
+    if (not every or "body: { all: upto }" not in every.group(0) or "upto[g.dataset.room] = me.unSeen[" not in every.group(0) or "upto[tag] = me.unAt[tag]" not in every.group(0)
+            or len(re.findall(r"\.unreadAll\(", cb_code)) != 1 or "this.unAll.addEventListener('click', function () { me.unreadAll(); });" not in cb_code):
+        refuse("Mark everything as read marks the channels on the list, up to what the list knew of, and only when it is pressed.")
+    both = re.search(r"export async function markAllRead\(.*?\n\}", _code(lib_src), re.S)
+    if (not both or "if (!forumReader(who)) return { error: 'claim' };" not in both.group(0) or re.search(r"\bdm:|was\.dm|console", both.group(0))
+            or "if (!tag || quietRoom(tag) || (tag !== WORLD_CALL && !roomAllows(who, tag))) continue;" not in both.group(0)):
+        refuse("markAllRead must hold markRead's rules for every channel, and never mark a conversation as read.")
     a, b = re.search(r"UNREAD_ROOMS = (\d+)", _code(lib_src)), re.search(r"UNREAD_ROOMS = (\d+)", cb_code)
     if not a or not b or a.group(1) != b.group(1):
         refuse("cb.js and lib.mjs disagree about UNREAD_ROOMS, so More channels would skip some.")

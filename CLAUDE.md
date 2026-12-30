@@ -5291,7 +5291,7 @@ when**; a reminder on one is a `{ todo }` entry in the Inbox's own list, never i
 a streak, an overdue colour, and a shared list, which is Tasks. **Unreads there is the messages themselves**, a channel at a time (`unreadIn`,
 `unreadAsk`; Ryan's go, the same day, after Slack's), drawn by `msgDraw`, the one drawing of a message, which the log uses too: **a message in
 Unreads carries `inRoom`, its own channel, so anything a message's buttons do asks `msgRoom(m)` and never `tunedRoom()`**. It is marked read on a
-press only, never counted, never refreshed by itself, and a conversation stays a link. The friendly edits there are Slack's "86 messages",
+press only (**Mark everything as read**, `unreadAll` and `markAllRead`, does every channel on the list in one request and never a conversation), never counted, never refreshed by itself, and a conversation stays a link. The friendly edits there are Slack's "86 messages",
 marking as read by scrolling, and a recommended order. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
 private words on a shared computer, **a number beside Drafts**.
 
