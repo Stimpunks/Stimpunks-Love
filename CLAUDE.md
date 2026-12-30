@@ -5269,9 +5269,12 @@ is ever behind it: your worn avatar (`meLoad`, one `/cb/avatars` when the chat o
 and availability, and, only while in a call (`loveCall.current()` or `away()`), which one with Show and Leave. **A status chosen in its menu
 is chosen on the part's own radio buttons** (`pick`), so one function sends it, and the choices are there only once the server has said what
 you show, or a choice could lay an empty line over yours. Its menu is `chanMenuPop`'s, held to the column's width because a call's window
-stands over the next one. `make-chat.py` holds it. **The friendly edits are a microphone button** (our frame does not
-ask whether you are muted, and a wrong one is worse than none; asked, it answers truly, tried in a real call on 2026-12-30,
-`DECISIONS.md`, and building one is Ryan's call), **a green dot for online** (Be seen here is
+stands over the next one. `make-chat.py` holds it. **Mute is there only while the call itself says whether you are
+muted** (Ryan's go, 2026-12-30, after a trial in a real call): `call.js` puts `jitsi_meet_external_api_id` on the call's address and
+speaks Jitsi's external API from our side, no script of 8x8's loaded, taking joining, leaving and your own mute and dropping the
+rest; the call can only flip mute, so `setMic` asks first and answers with what the call says after; a popped-out call's goes over
+`love-call`. **The friendly edits are showing Mute before the call has said, or changing it on the press "so it feels quicker"** (either
+can tell somebody they are muted while they are heard), **loading 8x8's external_api.js**, **a green dot for online** (Be seen here is
 room by room), **how long you have been in the call**, and **a second copy of the code that sends a status**.
 
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:

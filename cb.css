@@ -2718,6 +2718,10 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-me-call[hidden] { display: none; }
 .cb-me-call > .cb-btn { flex: 1 1 5em; min-height: 36px; }
 .cb-me-call__name { margin: 0; flex: 1 1 100%; min-width: 0; font-weight: 700; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.cb-me-call__mic { margin: 0; flex: 1 1 100%; font-size: calc(13px * var(--ease-text, 1)); }
+/* Kept in the page while empty, so a screen reader hears its first words. */
+.cb-me-call__mic:empty { margin-top: -6px; }
+.cb-me-call > .cb-me-mic { flex-basis: 100%; }
 .cb-me-said { margin: 0; padding: 0 8px; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-me-said:empty { display: none; }
 /* As wide as the column (meMenu), because a call's window stands over the one beside it. */

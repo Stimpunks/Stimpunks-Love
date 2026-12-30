@@ -397,7 +397,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=6b566a6098';
+    sheet.href = '/cb.css?v=b991cf29c3';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);
@@ -649,9 +649,11 @@
     unline();
     c.off();
     c.host.remove();
+    mic = null;
     if (isWindow) say();
     if (c.left) c.left(why);
     changed();
+    micShown();
   }
 
   /* A CALL OPENED OR LEFT ANYWHERE ON THE PAGE IS TOLD TO THE PAGE, as
@@ -663,6 +665,99 @@
     try { window.dispatchEvent(new CustomEvent('love-call')); } catch (e) {}
   }
 
+  /* ── YOUR MICROPHONE, AS THE CALL ITSELF SAYS IT IS ───────────────────────
+     Ryan's ask, 2026-12-30, for the chat page's strip (cb.js, meMake), after
+     trying it in a real call the same day. The call is 8x8's frame, so nothing
+     here touches a microphone: the page asks the frame whether you are muted
+     and to mute or unmute you, in the messages Jitsi's external API uses,
+     spoken from our side, so no script of 8x8's is loaded (love-embed.js does
+     the same with YouTube). MIC_ID on the end of the call's address is what
+     makes the frame speak; it says __ready__ until the page says it back.
+       · mic is true (on), false (muted), or null: NOT KNOWN, and then nothing
+         is shown or offered, because a wrong one is worse than none. It is
+         null until you have joined, and the first answer is asked for, since
+         the frame's first message says not muted before it has looked.
+       · the frame can only flip it, so setMic asks first, flips only if it
+         must, and answers with what the frame says after, never with what
+         was asked for.
+       · the frame says a good deal more (names, who came in). Everything but
+         joining, leaving and your own mute is dropped here, unread. */
+  var MIC_ID = 1, MIC_SCOPE = 'jitsi_meet_external_api_' + MIC_ID, MIC_FROM = 'https://8x8.vc', MIC_WAIT = 4000;
+  var mic = null, micAsks = {}, micSeq = 0, micWaits = [];
+  function micPost(method, params) {
+    var w = current && current.frame && current.frame.contentWindow;
+    if (w) w.postMessage(JSON.stringify({ postis: true, scope: MIC_SCOPE, method: method, params: params }), MIC_FROM);
+  }
+  function micShown() {
+    try { window.dispatchEvent(new CustomEvent('love-mic')); } catch (e) {}
+    var now = micNow();
+    micWaits = micWaits.filter(function (w) { return now === w.want ? w.done() : true; });
+  }
+  function micIs(on) {
+    if (mic === on) return;
+    mic = on;
+    if (isWindow) say();
+    micShown();
+  }
+  // Whether the frame says you are muted: true, false, or null if it does not answer.
+  function micAsk() {
+    return new Promise(function (done) {
+      var id = ++micSeq;
+      var over = setTimeout(function () { delete micAsks[id]; done(null); }, MIC_WAIT);
+      micAsks[id] = function (muted) { clearTimeout(over); delete micAsks[id]; done(typeof muted === 'boolean' ? muted : null); };
+      micPost('message', { type: 'request', id: id, data: { name: 'is-audio-muted' } });
+    });
+  }
+  function micLook() {
+    var c = current;
+    return micAsk().then(function (muted) {
+      if (current === c && c && c.joined) micIs(muted === null ? null : !muted);
+      return mic;
+    });
+  }
+  window.addEventListener('message', function (e) {
+    if (!current || !current.frame || e.source !== current.frame.contentWindow || e.origin !== MIC_FROM || typeof e.data !== 'string') return;
+    var m;
+    try { m = JSON.parse(e.data); } catch (x) { return; }
+    if (!m || m.scope !== MIC_SCOPE) return;
+    if (m.method === '__ready__') { micPost('__ready__', m.params); return; }
+    var p = m.params || {}, d = p.data || {};
+    if (p.type === 'response') { if (micAsks[p.id]) micAsks[p.id](p.result); return; }
+    if (d.name === 'video-conference-joined') { current.joined = true; micLook(); }
+    else if (d.name === 'video-conference-left') { current.joined = false; micIs(null); }
+    else if (d.name === 'audio-mute-status-changed' && current.joined && typeof d.muted === 'boolean') micIs(!d.muted);
+  });
+  // This page's call, or the one its own window holds, as that window last said.
+  function micNow() { return current ? mic : away && typeof away.mic === 'boolean' ? away.mic : null; }
+  // Resolves with micNow() once it is what was asked for, or after a wait whatever it is.
+  function micWait(want, ms) {
+    return new Promise(function (done) {
+      if (micNow() === want) { done(want); return; }
+      var w = { want: want, done: function () { clearTimeout(over); done(micNow()); return false; } };
+      var over = setTimeout(function () { micWaits = micWaits.filter(function (x) { return x !== w; }); done(micNow()); }, ms);
+      micWaits.push(w);
+    });
+  }
+  var micBusy = null;
+  function setMic(on) {
+    if (micBusy) return micBusy;
+    var go;
+    if (!current) {
+      if (!line || !away) return Promise.resolve(null);
+      line.postMessage({ mic: on, tag: away.tag });
+      go = micWait(on, MIC_WAIT * 2 + 1000);
+    } else {
+      var c = current;
+      go = micLook().then(function (now) {
+        if (now === null || now === on || current !== c) return now;
+        micPost('message', { type: 'event', data: { name: 'toggle-audio', data: [] } });
+        return micWait(on, MIC_WAIT);
+      });
+    }
+    micBusy = go.then(function (r) { micBusy = null; return r; });
+    return micBusy;
+  }
+
   /* ── The call's own window, and the line to it ─────────────────────────
      isWindow: this page is call-window.html. away: on any other page, the
      call a window of its own holds, as that window last said ({tag, name,
@@ -672,17 +767,19 @@
   function say() {
     if (!line || !isWindow) return;
     var r = current ? holding : null;
-    line.postMessage({ window: r ? { tag: r.tag, name: r.name, title: r.title || '' } : null });
+    line.postMessage({ window: r ? { tag: r.tag, name: r.name, title: r.title || '', mic: mic } : null });
   }
   function heard(r) {
     away = r && typeof r.tag === 'string' ? r : null;
     listeners.forEach(function (fn) { fn(away); });
+    micShown();
   }
   if (line) line.onmessage = function (e) {
     var d = e.data || {};
     if (isWindow) {
       if (d.ask) say();
       if (d.leave && current && current.room === d.leave) leave();
+      if (typeof d.mic === 'boolean' && current && current.room === d.tag) setMic(d.mic);
       return;
     }
     if ('window' in d) heard(d.window);
@@ -758,7 +855,7 @@
         if (room.with && typeof r.body.room === 'string') room = Object.assign({}, room, { tag: r.body.room });
         return new Promise(function (done) {
           withEmbed(function () {
-            var frame = window.loveEmbed && window.loveEmbed.frameUrl(r.body.src, room.title || 'The call in ' + room.name);
+            var frame = window.loveEmbed && window.loveEmbed.frameUrl(r.body.src + '&jitsi_meet_external_api_id=' + MIC_ID, room.title || 'The call in ' + room.name);
             if (!frame) { if (opts.whole) say(); done({ ok: false, said: 'The call could not be opened on this page.' }); return; }
             if (!opts.whole && away) { leaveAway(); hungUp = true; }
             leave('switch');
@@ -770,6 +867,7 @@
               pop: pass && !opts.whole && line && !room.with ? function () { return popOut(room); } : null
             });
             current.left = opts.left;
+            current.frame = frame;
             if (!opts.whole) guarding(true);
             holding = room;
             say();
@@ -894,7 +992,7 @@
     return true;
   }
 
-  window.loveCall = { Mover: Mover, open: open, leave: leave, isOpen: function () { return !!current; }, openRoom: openRoom, current: inPage, focus: focusCall, whoLine: whoLine, dockTo: dockTo, lineTo: lineTo,
+  window.loveCall = { Mover: Mover, open: open, leave: leave, isOpen: function () { return !!current; }, openRoom: openRoom, current: inPage, focus: focusCall, mic: micNow, setMic: setMic, whoLine: whoLine, dockTo: dockTo, lineTo: lineTo,
     // popOut: the radio's own window, where the radio is the whole window,
     // sends a call straight into a window of its own (cb.js, setCall).
     away: function () { return away; }, onAway: onAway, showAway: showAway, leaveAway: leaveAway, popOut: popOut,

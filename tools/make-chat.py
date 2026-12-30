@@ -461,9 +461,26 @@ if not strip:
     refuse("cb.js has no strip for you and your call under the chat's channels (meMake to appTo) for this tool to hold.")
 else:
     strip = strip.group(0)
-    if re.search(r"\b[Mm]ute|[Mm]icrophone|\bOnline\b|setInterval|Date\.now", strip):
-        refuse("the strip under the chat's channels says something about a microphone, being online or time: the radio cannot tell "
-               "whether you are muted, Be seen here is room by room, and nothing on it is timed.")
+    if re.search(r"\bOnline\b|setInterval|Date\.now|getUserMedia", strip):
+        refuse("the strip under the chat's channels says something about being online or time, or asks for a microphone itself: Be seen "
+               "here is room by room, nothing on it is timed, and the microphone is the call's.")
+    # Mute (Ryan, 2026-12-30): only what the call itself says, and nothing while it has not said.
+    if "typeof on === 'boolean'" not in strip or "b.hidden = !known" not in strip or "mic.hidden = true" not in strip:
+        refuse("the strip's mute button must be hidden until the call has said whether you are muted: a wrong one is worse than none.")
+    if "lc.setMic(want).then(function (on)" not in strip:
+        refuse("the strip must say what the call answers after Mute or Unmute, never what was pressed.")
+    call_js = (ROOT / "call.js").read_text()
+    mic = re.search(r"var MIC_ID = .*?(?=/\* .. The call's own window)", call_js, re.S)
+    if not mic:
+        refuse("call.js has no part that asks the call whether you are muted (MIC_ID).")
+    else:
+        mic = mic.group(0)
+        if "e.source !== current.frame.contentWindow || e.origin !== MIC_FROM" not in mic:
+            refuse("call.js must hear about mute only from the call's own frame, at 8x8's own address.")
+        if mic.count("'toggle-audio'") != 1 or not re.search(r"micLook\(\)\.then\(function \(now\) \{\s*if \(now === null \|\| now === on", mic):
+            refuse("call.js must ask whether you are muted before it flips mute: the call can only flip it, and a flip on a guess opens a microphone.")
+        if re.search(r"displayName|participant|getUserMedia|localStorage|fetch\(", mic):
+            refuse("call.js must take only joining, leaving and your own mute from the call's frame, and keep and send none of it.")
     if set(re.findall(r"call\('([^']+)'", strip)) != {"/cb/avatars"}:
         refuse("the strip under the chat's channels must ask only for your avatars: a status is sent by setChatStatus and setAvailability.")
     if "typeof this.chatStatusMine === 'string'" not in strip or "this.availInputs && this.availMine" not in strip:

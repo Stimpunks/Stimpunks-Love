@@ -2801,7 +2801,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=6b566a6098';
+    sheet.href = '/cb.css?v=b991cf29c3';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -6220,9 +6220,10 @@
      menu of them; and, only while you are in a call, which call and Show and
      Leave. It is a shortcut: Your status & availability and You are where
      they were, and a choice made here is made with those same buttons, so
-     there is one way a status is sent. It has no microphone button, because
-     the call is 8x8's frame and the radio cannot tell whether you are muted;
-     no dot for online, because Be seen here is room by room; and nothing
+     there is one way a status is sent. Mute (Ryan's ask, the same day) is
+     there only while the call itself says whether you are muted (call.js,
+     mic), and says what the call says, never what was pressed. There is no
+     dot for online, because Be seen here is room by room; and nothing
      about it is timed or counted. A phone has its You and Call tabs instead
      (cb.css). It stands beside the column rather than in it, so nothing in
      the column can take the keyboard underneath it. */
@@ -6235,6 +6236,15 @@
     c.hidden = true;
     this.meCallName = el('p', 'cb-me-call__name');
     c.appendChild(this.meCallName);
+    this.meMicSays = el('p', 'cb-me-call__mic');
+    // Said aloud whoever changed it: you here, you in the call, or a moderator.
+    this.meMicSays.setAttribute('role', 'status');
+    c.appendChild(this.meMicSays);
+    var mic = this.meMic = el('button', 'cb-btn cb-me-mic');
+    mic.type = 'button';
+    mic.hidden = true;
+    mic.addEventListener('click', function () { me.meMicPress(); });
+    c.appendChild(mic);
     var show = this.meCallGo = el('button', 'cb-btn', 'Show');
     show.type = 'button';
     show.setAttribute('aria-label', 'Show the call');
@@ -6271,6 +6281,7 @@
     parts.insertBefore(box, parts.querySelector('.cb-col--a').nextSibling);
     if (CHAT_WIDE && CHAT_WIDE.addEventListener) CHAT_WIDE.addEventListener('change', function () { me.chanMenuShut(false); me.meLoad(); });
     this.meShown();
+    window.addEventListener('love-mic', function () { me.meMicShown(); });
     this.meCallShown();
   };
 
@@ -6403,6 +6414,30 @@
     if (on) this.meCallName.title = this.meCallName.textContent = 'In a call: ' + (on.name || on.title || '');
     // Left from anywhere while the keyboard was here: it stays on the strip.
     else if (had) this.meBtn.focus();
+    this.meMicShown();
+  };
+  /* Your microphone, as the call says it is: nothing at all while it has not
+     said (before you join, or if it does not answer). */
+  Radio.prototype.meMicShown = function () {
+    var on = window.loveCall.mic(), known = typeof on === 'boolean', b = this.meMic;
+    if (!known && b.getRootNode().activeElement === b) (this.meCall.hidden ? this.meBtn : this.meCallGo).focus();
+    b.hidden = !known;
+    b.textContent = on ? 'Mute' : 'Unmute';
+    var says = !known ? '' : on ? 'Your microphone is on' : 'You are muted';
+    if (this.meMicSays.textContent === says) return;
+    this.meMicSays.textContent = says;
+    // An older answer must never stand under a newer state that says otherwise.
+    if (known) this.meTell('');
+  };
+  Radio.prototype.meMicPress = function () {
+    var me = this, lc = window.loveCall, want = !lc.mic();
+    this.meTell('');
+    lc.setMic(want).then(function (on) {
+      // Done as asked: the line above says so. Only what went otherwise is said here.
+      if (me.meCall.hidden || on === want) return;
+      me.meTell(on === null ? 'The call did not answer. Use the microphone button in the call itself.'
+        : (on ? 'The call says your microphone is still on.' : 'The call says you are still muted.') + ' Its own screen may say why.');
+    });
   };
   Radio.prototype.meCallShow = function () {
     var lc = window.loveCall;
@@ -18332,7 +18367,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=6b566a6098';
+    sheet.href = '/cb.css?v=b991cf29c3';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18839,7 +18874,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=6b566a6098';
+    sheet.href = '/cb.css?v=b991cf29c3';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18922,7 +18957,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=6b566a6098';
+    sheet.href = '/cb.css?v=b991cf29c3';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
