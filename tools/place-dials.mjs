@@ -12,6 +12,13 @@
 // writes data/dials.json, which make-dials reads; a page it never measured
 // gets the dock straight after its header.
 //
+// THE BOX THE DIAL STANDS IN COUNTS TOO (Ryan, 2026-12-30, after Plural Mural's
+// dial stood on the painted wall, shrank the mural and hung out of the wall's
+// foot). A box with a ground of its own grows to hold its dial (love.css's
+// .dial-dock), and a place where one still hangs out is refused. A row or a grid
+// is no place, because the dial becomes one of its items and stretches the rest.
+// A box that is a picture says data-dial="off" and takes no dial at all.
+//
 // A place is a SLOT, counted the same way here and in make-dials.py: walking
 // <main>'s top-level nodes, each element not inside a generator's
 // name:begin/name:end markers, and each begin marker, is a slot, and a run of
@@ -31,6 +38,7 @@ import os from 'node:os';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'data', 'dials.json');
 const W = 1280;
+const TABS = 4;    // pages measured side by side
 // What a place costs: every pixel left empty beside the dock, and DOWN of a
 // pixel for every pixel it stands down the page, so a little empty space near
 // the top beats none at the foot (Ryan: it should not end up at the end).
@@ -77,6 +85,7 @@ const probe = (below) => `(() => {
   const ground = el => { const cs = getComputedStyle(el); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0 || /^(IMG|SVG|CANVAS|IFRAME|VIDEO)$/i.test(el.tagName); };
   const score = () => {
     const r = dock.getBoundingClientRect(); if (getComputedStyle(dock).float === 'none') return null;
+    if (/flex|grid/.test(getComputedStyle(dock.parentElement).display) || dock.closest('[data-dial="off"]')) return null;
     // never inside a column too narrow for the dial and a column of words beside it
     if (dock.parentElement.getBoundingClientRect().width < 760) return null;
     const left = main.getBoundingClientRect().left;
@@ -89,6 +98,8 @@ const probe = (below) => `(() => {
       rects.push(b);
       if (b.right > r.left + 1 && b.left < r.right - 1 && b.bottom > r.top + 1 && b.top < r.bottom - 1) over++;
     }
+    for (let e = dock.parentElement; e && e !== main; e = e.parentElement)
+      if (ground(e) && e.getBoundingClientRect().bottom < r.bottom) over++;
     let empty = 0;
     for (let y = r.top + 4; y < r.bottom; y += 8)
       if (!rects.some(b => b.top <= y && b.bottom >= y && b.left < r.left - 4 && b.right > left + 4)) empty += 8;
@@ -112,14 +123,18 @@ const probe = (below) => `(() => {
 const port = 13100 + Math.floor(Math.random() * 400);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'place-dials-'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, `--window-size=${W},1000`, 'about:blank']);
-let list;
-for (let t = 0; t < 40 && !list; t++) { await new Promise(r => setTimeout(r, 250)); try { list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch (e) {} }
-const ws = new WebSocket(list.find(t => t.type === 'page').webSocketDebuggerUrl);
+const at = `http://127.0.0.1:${port}/json`;
+let up;
+for (let t = 0; t < 40 && !up; t++) { await new Promise(r => setTimeout(r, 250)); try { up = await (await fetch(at)).json(); } catch (e) {} }
+const tab = async () => {
+const target = await (await fetch(at + '/new?about:blank', { method: 'PUT' })).json();
+const ws = new WebSocket(target.webSocketDebuggerUrl);
 let id = 0; const wait = {};
 ws.onmessage = e => { const m = JSON.parse(e.data); if (wait[m.id]) { wait[m.id](m); delete wait[m.id]; } };
 await new Promise(r => ws.onopen = r);
 const send = (method, params) => new Promise(r => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
 await send('Page.enable');
+await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 // The slots are counted when parsing ends and before any of the page's own
 // scripts run, so what a script adds or takes away never shifts the count
 // (make-dials.py reads the markup, which has none of it).
@@ -148,23 +163,33 @@ document.addEventListener('readystatechange', () => {
   };
   window.__slots = []; walk(main, window.__slots, true);
 });` });
+return send;
+};
 
 const data = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 data._what = 'Where each dial dock stands: a slot in <main>, counted as tools/make-dials.py counts them. Written by tools/place-dials.mjs, which measures every place and keeps the one with the room\'s words beside the dial. Do not hand-edit; run it again instead.';
 data.at = data.at || {};
 const report = [];
-for (const f of pages) {
+const queue = [...pages];
+await Promise.all(Array.from({ length: Math.min(TABS, pages.length) }, async () => {
+const send = await tab();
+const measure = async (f) => {
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: 'file://' + path.join(ROOT, f) });
   await new Promise(r => setTimeout(r, 900));
   const r = await send('Runtime.evaluate', { expression: probe(BELOW[f] || ''), returnByValue: true });
-  const v = r.result.result && r.result.result.value;
+  return r.result.result && r.result.result.value;
+};
+for (let f; (f = queue.shift());) {
+  const v = await measure(f);
   if (!v || v.skip || v.slot === undefined) { report.push(`${f}: ${v ? v.skip : 'no answer'}`); continue; }
   data.at[f] = v.slot;
   report.push(`${f}: slot ${v.slot} of ${v.slots} (from ${v.first}), ${v.empty}px empty (${v.firstEmpty} at the first), ${v.top}px down of ${v.height}${v.over ? ', OVERLAPS' : ''}`);
 }
+}));
 const sorted = Object.fromEntries(Object.keys(data.at).sort().map(k => [k, data.at[k]]));
 fs.writeFileSync(OUT, JSON.stringify({ _what: data._what, at: sorted }, null, 1) + '\n');
-ws.close(); chrome.kill();
+chrome.kill();
 await new Promise(r => setTimeout(r, 500));
 try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5 }); } catch (e) {}
-console.log(report.join('\n'));
+console.log(report.sort().join('\n'));

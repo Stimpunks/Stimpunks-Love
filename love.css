@@ -5143,6 +5143,9 @@ html[data-intensity="max"]     .door:hover { transform: translateY(-6px) rotate(
    stage, a model) stacks it instead, at the right, with nothing beside it. */
 @media (min-width: 900px) {
   .dial-dock { float: right; width: min(340px, 38%); margin: 4px 0 20px 28px; }
+  /* A part of a room with a dial in it grows to hold it, so the dial never hangs
+     out of the foot of a card (2026-12-30). (0,0,0), so a room's own rule wins. */
+  :where(main section, main article, main div):where(:has(> .dial-dock)) { display: flow-root; }
 }
 
 /* I NEED A BODYMIND BREAK (2026-10-24), built into the box by love.js and

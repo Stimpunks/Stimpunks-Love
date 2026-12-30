@@ -7,13 +7,20 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>The dial is off Plural Mural’s wall</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-30-dial-off-the-wall</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-30-dial-off-the-wall</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. The glitter dial had been standing on the painted wall in Plural Mural, squeezing the mural and hanging out of the bottom of the wall. It stands on the road under the wall now, beside the words, and the mural has its whole wall back. In a handful of other rooms the dial had outgrown the card it stands in, and those cards now grow to hold it.</description>
+    </item>
     <item>
       <title>A settings cog on the CB’s bar, where it fits</title>
       <link>https://stimpunks.world/changelog.html#2026-12-29-settings-cog</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-29-settings-cog</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. The CB’s bar has a cog that opens Settings, at Large and Full, on the chat page and on Your page. At its usual size the bar is already full, so there Settings stays under You.</description>
+      <description>The CB’s bar has a cog that opens Settings, at Large and Full, on the chat page and on Your page. At its usual size the bar is already full, so there Settings stays under You.</description>
     </item>
     <item>
       <title>The CB has a Settings window</title>
