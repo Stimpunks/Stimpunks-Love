@@ -377,7 +377,8 @@
     });
     b.textContent = '';
     if (list.children.length) b.appendChild(list);
-    else b.appendChild(el('p', 'cb-quiet', 'Nothing new to you just now.' + (!all && !mine.length ? ' Follow a room, under Rooms you follow, and it shows up here when something is said there.' : '')));
+    else if (all || mine.length) b.appendChild(el('p', 'cb-quiet', 'Nothing new to you just now. You have read everything on World and in the rooms you follow.'));
+    else b.appendChild(words(el('p', 'cb-quiet'), ['Nothing new to you just now. World is marked here by itself; for more, ', jump(follow, 'follow a room'), ', and it shows up here when something is said there.']));
     if (n.asking) b.appendChild(el('p', 'hm-line', 'Somebody has written to you for the first time. It waits under Messages on the radio until you answer, accept or reject it.'));
   }
   function drawProps(r) {
@@ -424,7 +425,7 @@
     var b = brassCol.body, posts = (r.status === 200 && Array.isArray(r.body.posts)) ? r.body.posts.slice() : null;
     if (!posts) { quiet(b, 'The board could not be read just now.'); return; }
     posts.sort(function (x, y) { return (y.t || 0) - (x.t || 0); });
-    if (!posts.length) { quiet(b, 'Nothing is up on the board yet.'); return; }
+    if (!posts.length) { quiet(b, 'Nothing is up on the board yet. Notices from our moderators go here.'); return; }
     var list = el('ul', 'hm-list');
     posts.slice(0, LATEST_EACH).forEach(function (p) {
       if (typeof p.id !== 'string' || typeof p.title !== 'string') return;
@@ -438,7 +439,7 @@
     if (r.status === 403) { quiet(b, 'The forums are for claimed usernames. Claim yours under Account in the radio’s Settings.'); return; }
     var topics = (r.status === 200 && Array.isArray(r.body.topics)) ? r.body.topics : null;
     if (!topics) { quiet(b, 'The forums could not be read just now.'); return; }
-    if (!topics.length) { quiet(b, 'No topics yet.'); return; }
+    if (!topics.length) { quiet(b, 'No topics yet. Anybody can start one, and it shows up here.'); return; }
     var list = el('ul', 'hm-list');
     topics.slice(0, LATEST_EACH).forEach(function (t) {
       if (typeof t.id !== 'string' || typeof t.title !== 'string') return;
@@ -472,7 +473,7 @@
     var list = (r.status === 200 && Array.isArray(r.body.events)) ? r.body.events : null;
     if (!list) { quiet(b, 'Events could not be read just now.'); return; }
     b.textContent = '';
-    if (!list.length) b.appendChild(el('p', 'cb-quiet', 'Nothing is scheduled just now.'));
+    if (!list.length) b.appendChild(el('p', 'cb-quiet', 'Nothing is scheduled just now. Anybody can add something: a film to watch together, some quiet company while you work, a game. Press Schedule an event, on the page linked below.'));
     else {
       var ul = el('ul', 'hm-list');
       list.slice(0, EVENTS_SHOWN).forEach(function (e) {
@@ -524,7 +525,8 @@
         ul.appendChild(li);
       });
       b.appendChild(ul);
-    } else b.appendChild(el('p', 'cb-quiet', 'None yet. Pick one below, or press Follow this room on the radio in any room.'));
+    } else b.appendChild(words(el('p', 'cb-quiet'), ['None yet. Pick one below, or press Follow this room on the radio while you are in a room. Not sure where to begin? Look in on ',
+      link(chatHref('pets'), 'Pets'), ', ', link(chatHref('show-your-work'), 'Show Your Work'), ' or ', link(chatHref('coping'), 'Coping'), '. You can stop following any time.']));
     var add = el('div', 'hm-add');
     var lab = el('label', 'cb-lab', 'Follow a room');
     lab.htmlFor = 'hm-add-room';
@@ -583,7 +585,7 @@
         ul.appendChild(li);
       });
       b.appendChild(ul);
-    } else b.appendChild(el('p', 'cb-quiet', 'Nobody has pressed Be seen here just now.'));
+    } else b.appendChild(el('p', 'cb-quiet', 'Nobody is showing just now, though people may be about: only somebody who presses Be seen here is listed. It is on the radio, under In this channel. Press it and anybody signed on can see that you are around, and which room you are in, until you switch it off.'));
     var calls = (r.body.callHeard && Array.isArray(r.body.calls)) ? r.body.calls.map(function (t) { return { tag: t, name: roomName(t) }; }).filter(function (c) { return c.name; }) : [];
     if (calls.length) {
       var p = el('p', 'hm-line', 'A call is going on in ');
@@ -710,7 +712,7 @@
   }
   (function drawWelcome() {
     var b = welcome.body;
-    b.appendChild(el('p', null, 'The CB’s radio is the panel in the bottom right corner of your screen. If it is folded to a bar, press Switch on to open it. Here are some first things to do, in any order, or none of them.'));
+    b.appendChild(el('p', null, 'The CB’s radio is the panel in the bottom right corner of your screen. If it is folded to a bar, press Switch on to open it. The house on its bar brings you back here from any page. Here are some first things to do, in any order, or none of them.'));
     var card = el('button', 'hm-press', 'Fill in your profile card');
     card.type = 'button';
     card.setAttribute('aria-haspopup', 'dialog');
