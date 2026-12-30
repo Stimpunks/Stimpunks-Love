@@ -42,7 +42,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=4fef229eb2', '/tasks.css?v=134d5989f7'].forEach(function (href) {
+  ['/cb.css?v=744680c236', '/tasks.css?v=9e4e58c4a5'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -496,6 +496,10 @@
       if (beside && x + w > W - 8) x = Math.max(8, beside.left - w);
       lv.style.left = Math.max(8, Math.min(x, W - 8 - w)) + 'px';
       lv.style.top = Math.max(8, Math.min(y, H - 8 - h)) + 'px';
+      // Inside a box with less colour, fixed is held by that box: moved by however far off it landed.
+      var at0 = lv.getBoundingClientRect();
+      lv.style.left = 2 * parseFloat(lv.style.left) - at0.left + 'px';
+      lv.style.top = 2 * parseFloat(lv.style.top) - at0.top + 'px';
     }
     function level(list, x, y, depth, from) {
       var lv = el('div', 'tk-menu');

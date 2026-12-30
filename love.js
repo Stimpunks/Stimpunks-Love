@@ -1360,6 +1360,22 @@
     }
   }
 
+
+  /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
+     Comfort's text size and less colour, on <html>, where every shadow root the
+     CB draws in reads them. Out of love-cb, or what signing off kept. */
+  function comfortNow() {
+    var v = null, r = document.documentElement;
+    try { v = JSON.parse(localStorage.getItem('love-cb') || localStorage.getItem('love-cb-kept') || 'null'); } catch (e) { v = null; }
+    var t = v && v.text >= 90 && v.text <= 200 ? v.text / 100 : 1;
+    var c = v && { less: 'saturate(.6)', faint: 'saturate(.3)', none: 'saturate(0)' }[v.colour];
+    if (t !== 1) r.style.setProperty('--ease-text', String(t)); else r.style.removeProperty('--ease-text');
+    if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
+  }
+  comfortNow();
+  window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('love-cb') === 0) comfortNow(); });
+  /* comfort:end */
+
   /* ── The CB ──────────────────────────────────────────────────────────────
      Loads the radio, and only when somebody has already signed on at the
      Community Center: until then cb.js is not so much as downloaded, so a

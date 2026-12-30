@@ -117,7 +117,7 @@ def check_style():
     if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(", src):
         problems.append(f"{CSS.name}: it names a colour. The notice wears the radio's seven --cb-* and nothing else.")
     for name in set(re.findall(r"var\((--[\w-]+)", src)):
-        if not name.startswith("--cb-") and name not in OWN_VARS:
+        if not name.startswith("--cb-") and name != "--ease-text" and name not in OWN_VARS:  # Text size, no colour (check-comfort.py)
             problems.append(f"{CSS.name}: var({name}). The only colours are the radio's --cb-*, which check-contrast.py measures.")
     for bad in ("transition", "rotate", "skew", "matrix"):
         if bad in src:

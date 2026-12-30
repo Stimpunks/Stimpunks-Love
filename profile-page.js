@@ -60,7 +60,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=4fef229eb2', '/profile-page.css?v=4714ea22f5'].forEach(function (href) {
+  ['/cb.css?v=744680c236', '/profile-page.css?v=143bf2e4af'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -565,6 +565,8 @@
     sheet.appendChild(right);
     stage.appendChild(sheet);
     view.appendChild(stage);
+    var mineNow = cbState();
+    if (p && !b.mine && mineNow && (mineNow.plain || mineNow.colour)) p = LP.plain(p);
     LP.surround(stage, p);
     var card = LP.card(p || {}, {
       handle: whose, mark: mark, mine: !!b.mine, wearing: b.wearing, nameId: 'pp-name',

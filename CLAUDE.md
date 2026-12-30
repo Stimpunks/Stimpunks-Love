@@ -5850,6 +5850,19 @@ rule. `tools/check-heard.py` holds it. **The friendly edits are `role="log"` bac
 what arrived, a heading on every message, which buries the radio's own, and "Sent." left out, after which a screen reader is never told.
 A triangle or an arrow drawn by `content` takes an empty alternative after it (`content: '\25BE'; content: '\25BE' / '';`), or it is read out.
 
+**EVERY FONT SIZE ON THE CB IS MULTIPLIED BY `--ease-text`, AND LESS COLOUR IS A FILTER THAT IS NEVER OVER A CALL.** A request from
+our community, 2026-12-29, after Discord's Accessibility settings: Text size and, under More, Colour, High contrast, Profiles in
+my theme and how fast the radio speaks, in Comfort (`easeMake` in `cb.js`), kept in `love-cb` as `text`, `colour`, `plain` and
+`rate`. `comfortNow()`, one copy in `cb.js` and one in `love.js`, writes two custom properties on `<html>`, which every shadow root
+inherits. **So a new font size in `cb.css` or a CB page's stylesheet is `calc(Npx * var(--ease-text, 1))`**, a box somebody types
+in `max(16px, …)`, and `tools/check-comfort.py` refuses the rest; the bar, the phone's tabs and a small call's bar are full and keep
+their size. A filtered box holds what is `position: fixed` in it, so a menu opened inside one is put right by where it landed.
+`check-contrast.py` measures every theme at each step of less colour and holds the list of themes that keep theirs, in `cb.css` and
+`call.js`. A new comfort setting goes in `EASE` too, or another tab writes the old one back. The friendly edits are **`zoom` on the
+radio "since it is one line"**, which breaks where it sits and how it drags, **Text size laid over the rooms**, which are not the
+CB's to resize, **less colour over a call "to be consistent"**, which is people's faces, and **a contrast slider**, which lands on
+pairs nobody measured.
+
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation
 modes, and **Open in Chat** after it opens `chat.html#<the room you are in>` (World where the page is no room; not on

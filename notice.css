@@ -29,7 +29,7 @@
   padding: 10px 12px;
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
-  font: 15px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left;
 }
 
@@ -44,7 +44,7 @@
   padding: 5px 9px; border-radius: 6px;
   background: var(--cb-bar); color: var(--cb-steel);
   font-family: var(--cb-display, 'Bungee'), system-ui, sans-serif;
-  font-size: calc(13px * min(var(--cb-display-scale, 1), 1.1)); line-height: 1.2;
+  font-size: calc(13px * min(var(--ease-text, 1), 1.4) * min(var(--cb-display-scale, 1), 1.1)); line-height: 1.2;
   letter-spacing: var(--cb-display-track, .08em); text-transform: uppercase;
   white-space: nowrap;
 }
@@ -54,7 +54,7 @@
   order: 2; flex: 1 1 260px; min-width: 0;
   padding: 8px 12px; border-radius: 6px;
   background: var(--cb-lcd); color: var(--cb-amber);
-  font-size: 16px; overflow-wrap: anywhere;
+  font-size: calc(16px * var(--ease-text, 1)); overflow-wrap: anywhere;
 }
 .nt-words p { margin: 0; }
 .nt-words a { color: var(--cb-amber); text-underline-offset: 2px; }

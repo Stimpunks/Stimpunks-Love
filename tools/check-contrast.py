@@ -4636,6 +4636,32 @@ for fg, bg, what in CB_ROLES:
         fails.append((r, 7, sc[fg], sc[bg], f"cb, {CB_HIGH}: {what}"))
         print(f"FAIL  {r:5.2f} (need 7) body   {sc[fg]} on {sc[bg]}  — cb, {CB_HIGH}: {what}")
 
+# LESS COLOUR (2026-12-29, Colour under Comfort on the radio): a saturate() filter
+# over the CB, whose arithmetic is worked out here as a browser does it. Every
+# theme's pairs are measured again at each step the radio offers, words at 4.5 and
+# the focus ring on the bar, the one pair that carries no words, at 3. A theme
+# that fails keeps its colour, so cb.css and call.js must both name exactly those.
+def _less(h, k):
+    c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    grey = .213 * c[0] + .715 * c[1] + .072 * c[2]
+    return "#" + "".join(f"{round(min(255, max(0, grey + (x - grey) * k))):02X}" for x in c)
+
+
+_steps = [float(x) for x in re.findall(r"saturate\(([\d.]+)\)", (ROOT / "cb.js").read_text())]
+_themes = {n: k for k, n in re.findall(r"\['([a-z0-9]+)', '((?:[^'\\]|\\.)*)', '", (ROOT / "call.js").read_text())}
+_themes = {n.encode().decode("unicode_escape"): k for n, k in _themes.items()}
+_must = set()
+for _name, _sc in {**CB_SCHEMES, "Amber": dict(case=CB_CASE, bar=CB_BAR, steel=CB_STEEL, steel2=CB_STEEL2,
+                                               lcd=CB_LCD, amber=CB_AMBER, amber2=CB_AMBER2)}.items():
+    for _fg, _bg, _ in CB_ROLES:
+        if any(ratio(_less(_sc[_fg], _k), _less(_sc[_bg], _k)) < (3 if (_fg, _bg) == ("amber", "bar") else 4.5) for _k in _steps):
+            _must.add(_themes.get(_name, _name))
+_in_js = set(re.findall(r"'([a-z0-9]+)'", re.search(r"KEEPS_COLOUR = \[(.*?)\]", (ROOT / "call.js").read_text()).group(1)))
+_in_css = set(re.findall(r'data-scheme="([a-z0-9]+)"', re.search(r"([^\n]*)\{ --ease-colour: none; \}", (ROOT / "cb.css").read_text()).group(1)))
+if not _steps or not (_must == _in_js == _in_css):
+    print(f"FAIL  less colour: {sorted(_must)} cannot be read without their colour, but call.js keeps {sorted(_in_js)} and cb.css {sorted(_in_css)}.")
+    fails.append((0, 4.5, "", "", "cb: the themes that keep their colour"))
+
 print(f"\n{len(PAIRS)} pairs checked, {len(fails)} failing.")
 
 # EVERY COLOUR DECLARED IN :root IS EITHER MEASURED ABOVE OR NAMED BELOW WITH A

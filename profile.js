@@ -189,6 +189,11 @@
     node.setAttribute('data-pf-theme', theme);
   }
 
+  /* A PROFILE IN THE READER'S OWN THEME (Profiles in my theme, under Comfort on
+     the radio, 2026-12-29, after Discord's Sync profile themes): the same
+     profile with no theme or typeface of its own. A copy, never kept. */
+  function plain(p) { return Object.assign({}, p, { theme: '', face: '' }); }
+
   function faceOf(name) {
     for (var i = 0; i < FACES.length; i++) if (FACES[i][0] === name) return FACES[i];
     return FACES[0];
@@ -196,7 +201,7 @@
   function nameStyle(node, face, size) {
     var x = faceOf(face);
     node.style.fontFamily = "'" + x[0] + "', 'Atkinson Hyperlegible', system-ui, sans-serif";
-    node.style.fontSize = (size || 26) * x[1] + 'px';
+    node.style.fontSize = 'calc(' + (size || 26) * x[1] + 'px * var(--ease-text, 1))';
     node.style.letterSpacing = x[2] + 'em';
     node.style.textTransform = x[3];
     node.style.fontWeight = String(x[4]);
@@ -4819,7 +4824,7 @@
   function drawCard(c, p) { drawing(c.pfBanner, p && p.banner); c.classList.toggle('pf-card--banner', !c.pfBanner.hidden); }
 
   window.loveProfile = {
-    FACES: FACES, DECORATIONS: DECORATIONS, FRAMES: FRAMES, EFFECTS: EFFECTS, dress: dress, nameStyle: nameStyle, faceOf: faceOf,
+    FACES: FACES, DECORATIONS: DECORATIONS, FRAMES: FRAMES, EFFECTS: EFFECTS, dress: dress, plain: plain, nameStyle: nameStyle, faceOf: faceOf,
     drawing: drawing, decoration: decoration, decorationName: decorationName, frameName: frameName, effectName: effectName, effectCredit: effectCredit,
     card: card, drawCard: drawCard, surround: surround, listing: listing
   };

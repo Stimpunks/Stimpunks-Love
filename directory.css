@@ -18,7 +18,7 @@
 .dr {
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
-  font: 16px/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .dr :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -42,5 +42,5 @@
 
 @media (max-width: 759px) {
   .dr-view { padding: 14px 12px; }
-  .dr-q { font-size: 16px; }
+  .dr-q { font-size: calc(16px * var(--ease-text, 1)); }
 }

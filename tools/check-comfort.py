@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Hold Comfort's settings on the radio to reaching the whole of the CB.
+
+Text size (2026-12-29, a request from our community) is one custom property,
+--ease-text, that every font size on the CB is multiplied by. A size written
+without it looks right to whoever wrote it, at 100%, and stays small for the
+person who asked for larger. Refused here:
+
+  · A FONT SIZE WITHOUT --ease-text in cb.css or in the stylesheet of any page
+    drawn in the CB's clothes, but for what is named in FULL: the bar, the phone's
+    tabs and a small call's bar, which have no room, and drawings.
+  · A BOX SOMEBODY TYPES IN THAT CAN GO UNDER 16px, which makes an iPhone zoom.
+  · comfortNow() IN cb.js AND love.js SAYING DIFFERENT THINGS.
+  · A STEP THE RADIO OFFERS THAT comfortNow() WOULD NOT TAKE, or no way up to 200%.
+  · LESS COLOUR LAID OVER A CALL, whose box holds people's faces.
+  · A SETTING THAT ANOTHER TAB WOULD WRITE BACK (EASE), and the privacy page or
+    the guide not naming them.
+
+Which themes keep their colour is check-contrast.py's, which does the arithmetic.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SHEETS = ["cb", "forum", "tasks", "office", "home", "directory", "profile-page", "social", "join", "notice"]
+FULL = re.compile(r"\.cb-brand|\.cb-tp(?![\w-])|\.cb-bar |\.cb-app-tab|\.cb-call--(small|stamp)|\.cb-call-bar|\.pf-fx|\.cb-swatch")
+TYPED = re.compile(r"\.cb-say|\.fm-text|\.hm-pick|\.jn-in|\.of-text|\.tk-text")
+
+
+def main():
+    bad = []
+    for name in SHEETS:
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / f"{name}.css").read_text(), flags=re.S)
+        for sel, body in re.findall(r"([^{};]*)\{([^{}]*)\}", css):
+            sel = " ".join(sel.split())
+            for v in re.findall(r"(?<![\w-])font(?:-size)?\s*:\s*([^;}]*)", body):
+                size = v.split("/")[0]
+                if not re.search(r"[\d.](px|rem)\b", size):
+                    continue
+                if FULL.search(sel):
+                    continue
+                if "var(--ease-text, 1)" not in size:
+                    bad.append(f"{name}.css: {sel[:70]} has a font size that Text size does not change: {v.strip()[:60]}")
+                elif TYPED.search(sel) and "16px" in size and "max(16px," not in size:
+                    bad.append(f"{name}.css: {sel[:70]} can go under 16px, and an iPhone zooms into a box that does.")
+
+    cb, love = (ROOT / "cb.js").read_text(), (ROOT / "love.js").read_text()
+    parts = [re.search(r"/\* comfort:begin.*?comfort:end \*/", s, re.S) for s in (cb, love)]
+    if not all(parts) or parts[0].group(0) != parts[1].group(0):
+        bad.append("comfortNow() is not the same in cb.js and love.js.")
+    else:
+        lo, hi = map(int, re.search(r"v\.text >= (\d+) && v\.text <= (\d+)", parts[0].group(0)).groups())
+        steps = [int(x) for x in re.search(r"SIZES_TEXT = \[([^\]]*)\]", cb).group(1).split(",")]
+        if min(steps) < lo or max(steps) > hi or max(steps) < 200 or 100 not in steps:
+            bad.append(f"the text sizes {steps} are not within {lo} to {hi}, or do not reach 200%, or have no 100%.")
+        kinds = set(re.findall(r"(\w+): 'saturate", parts[0].group(0)))
+        offered = set(re.findall(r"\['(\w+)',", re.search(r"COLOURS = \[(.*?)\];", cb).group(1))) - {"full"}
+        if kinds != offered:
+            bad.append(f"Colour offers {sorted(offered)} and comfortNow() knows {sorted(kinds)}.")
+    ease = re.search(r"var EASE = \[([^\]]*)\]", cb)
+    if not ease or {"text", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
+        bad.append("EASE in cb.js does not name every comfort setting, so another tab writes an old one back.")
+
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "cb.css").read_text(), flags=re.S)
+    rule = re.search(r"([^{}]*)\{ filter: var\(--ease-colour, none\); \}", css)
+    if not rule:
+        bad.append("cb.css lays less colour over nothing.")
+    elif ".cb-call" in rule.group(1):
+        bad.append("cb.css lays less colour over a call, which is people's faces.")
+
+    for page, words in (("privacy.html", "how large you made its text"), ("cb-guide.html", 'id="text-size"')):
+        if words not in (ROOT / page).read_text():
+            bad.append(f"{page} no longer says: {words}")
+
+    if bad:
+        print("REFUSED\n  · " + "\n  · ".join(bad))
+        return 1
+    print("Text size reaches every word on the CB and its pages, and Comfort's settings agree everywhere.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

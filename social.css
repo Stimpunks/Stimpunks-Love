@@ -16,7 +16,7 @@
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
   padding: 6px 18px 18px;
-  font: 17px/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(17px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .sp :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -24,7 +24,7 @@
 .sp-year h2 {
   margin: 18px 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--cb-steel-2);
   font-family: var(--cb-display, 'Atkinson Hyperlegible'), system-ui, sans-serif;
-  font-size: calc(22px * min(var(--cb-display-scale, 1), 1.2)); letter-spacing: var(--cb-display-track, .02em);
+  font-size: calc(22px * min(var(--ease-text, 1), 1.4) * min(var(--cb-display-scale, 1), 1.2)); letter-spacing: var(--cb-display-track, .02em);
   color: var(--cb-steel);
 }
 .sp-list { list-style: none; margin: 0; padding: 0; }
@@ -35,5 +35,5 @@
 .sp-post p { margin: 0 0 8px; }
 .sp-fig { margin: 8px 0; }
 .sp-img { display: block; max-width: 100%; height: auto; border: 2px solid var(--cb-steel-2); border-radius: 6px; background: var(--cb-bar); }
-.sp-alt-by, .sp-when { font-size: 14px; color: var(--cb-amber-2); margin: 4px 0 0; }
+.sp-alt-by, .sp-when { font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); margin: 4px 0 0; }
 .sp-when a { color: var(--cb-amber-2); }

@@ -37,6 +37,21 @@
 :host([data-scheme="green"]) { --cb-case: var(--cb-green-case); --cb-bar: var(--cb-green-bar); --cb-steel: var(--cb-green-steel); --cb-steel-2: var(--cb-green-steel-2); --cb-lcd: var(--cb-green-lcd); --cb-amber: var(--cb-green-amber); --cb-amber-2: var(--cb-green-amber-2); }
 :host([data-scheme="red"]) { --cb-case: var(--cb-red-case); --cb-bar: var(--cb-red-bar); --cb-steel: var(--cb-red-steel); --cb-steel-2: var(--cb-red-steel-2); --cb-lcd: var(--cb-red-lcd); --cb-amber: var(--cb-red-amber); --cb-amber-2: var(--cb-red-amber-2); }
 :host([data-scheme="teal"]) { --cb-case: var(--cb-teal-case); --cb-bar: var(--cb-teal-bar); --cb-steel: var(--cb-teal-steel); --cb-steel-2: var(--cb-teal-steel-2); --cb-lcd: var(--cb-teal-lcd); --cb-amber: var(--cb-teal-amber); --cb-amber-2: var(--cb-teal-amber-2); }
+/* COMFORT'S SETTINGS (2026-12-29, after Discord's accessibility settings). Two
+   custom properties on <html>, written by comfortNow() in cb.js and love.js out
+   of love-cb, reach every shadow root the CB draws in.
+     --ease-text    how much larger or smaller every word is. EVERY FONT SIZE in
+                    this sheet and in the CB's pages' own is multiplied by it, but
+                    for the bar's, the tabs' and a small call's, which are full.
+                    tools/check-comfort.py refuses one written without it.
+     --ease-colour  less colour, a filter over the radio and the CB's pages. Not
+                    over a call, which is people's faces. A filtered box holds
+                    what is position: fixed inside it, so a menu that opens in
+                    one is put right by where it landed (cb.js, tasks.js).
+   FOUR THEMES KEEP THEIR COLOUR, because in greys their words cannot be read:
+   check-contrast.py works out which, and holds this list and call.js's to it. */
+.cb-radio, .cb-under, .fm, .tk, .of, .hm, .dr, .pp, .sp, .jn, dialog, :host([data-scheme]) .nt { filter: var(--ease-colour, none); }
+:host([data-scheme="redlight"]), :host([data-scheme="soldark"]), :host([data-scheme="lagoon"]), :host([data-scheme="shop"]) { --ease-colour: none; }
 /* THE LOW-STIMULATION MODES AS THEMES (2026-10-24, by request): the dial's four,
    on the radio alone. No drawing, no face of their own and nothing that moves,
    because a mode has none; their seven are the modes' own (love.css §2). */
@@ -410,7 +425,7 @@
   border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
   color: var(--cb-steel);
-  font: 15px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left;
   /* NEVER TALLER THAN THE WINDOW, less the gap it keeps from each edge (EDGE
      in cb.js). It is anchored by its bottom corner, so a radio that grew past
@@ -452,6 +467,8 @@
 .cb-bar { flex-wrap: wrap; }
 .cb-bar .cb-btn, .cb-tp { white-space: nowrap; }
 .cb-bar .cb-btn { padding-left: 8px; padding-right: 8px; }
+/* The bar is full, and so is a call's, so their words keep their size when Text size changes. */
+.cb-radio .cb-bar .cb-btn, .cb-call-bar .cb-btn { font-size: 13px; }
 /* On a 360px phone the widest names (Zelda's, Dig Dug's) were ten pixels over,
    so the spaces close up a little there and the row stays one row. */
 @media (max-width: 419px) { .cb-bar { gap: 6px; padding-left: 8px; } .cb-name { gap: 6px; } }
@@ -543,7 +560,7 @@ a.cb-chat-bar[hidden] { display: none; }
 
 .cb-btn {
   min-height: 44px; min-width: 44px; padding: 6px 11px;
-  font: 700 13px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .02em;
+  font: 700 calc(13px * var(--ease-text, 1))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .02em;
   color: var(--cb-steel); background: var(--cb-case);
   border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer;
 }
@@ -587,7 +604,7 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-sec.cb-sec--after { padding-top: 14px; border-top: 2px solid var(--cb-bar); }
 .cb-radio h2, .cb-radio h3 { margin: 0; }
 .cb-h {
-  font: 400 calc(12px * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Bungee'), system-ui, sans-serif;
+  font: 400 calc(12px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Bungee'), system-ui, sans-serif;
   letter-spacing: var(--cb-display-track, .1em); text-transform: var(--cb-display-case, none); color: var(--cb-steel-2);
 }
 /* THE PARTS' HEADINGS ARE BIGGER (Ryan's ask, 2026-10-19): 15px where they
@@ -596,7 +613,7 @@ a.cb-chat-bar[hidden] { display: none; }
    followed, up to 19px, so the room's name under Where you are (20px) stays
    the largest words on the radio. The forums' headings wear .cb-h too and
    keep their own sizes in forum.css. */
-.cb-sec > .cb-h { font-size: min(calc(18px * var(--cb-display-scale, 1)), 19px); }
+.cb-sec > .cb-h { font-size: min(calc(18px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(19px * min(var(--ease-text, 1), 1.4))); }
 /* A PART FOLDS UP (cb.js, part() and setPart; a request from our community,
    2026-10-29): its heading is a button wearing the heading's own face, size,
    case and colour, with Profile's mark saying which way it is, changed and
@@ -608,6 +625,9 @@ a.cb-chat-bar[hidden] { display: none; }
   font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left;
   background: none; border: 0; cursor: pointer;
 }
+/* A long heading breaks rather than run off a column at a large Text size, and headings, large already, grow no more than 1.4 times. */
+.cb-partfold__words { min-width: 0; overflow-wrap: anywhere; }
+.cb-radio select { max-width: 100%; }
 .cb-partfold:hover .cb-partfold__words { text-decoration: underline; text-underline-offset: 3px; }
 .cb-partfold__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
 .cb-partfold[aria-expanded="true"] .cb-partfold__mark::before { content: '\25BE'; content: '\25BE' / ''; }
@@ -616,7 +636,7 @@ a.cb-chat-bar[hidden] { display: none; }
    headings and breaking things into sections"): People, Calls going now, Your
    chat status, Seen here and the rest, a size over the radio's 15px words and
    under the room's name, still the largest words on the radio at 20px. */
-.cb-h3 { margin-top: 4px; font: 700 17px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .02em; color: var(--cb-steel); }
+.cb-h3 { margin-top: 4px; font: 700 calc(17px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .02em; color: var(--cb-steel); }
 /* A subsection: its heading and what is under it. One with nothing showing
    under its heading is not shown, so no heading stands over nothing. */
 .cb-sub { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
@@ -628,8 +648,8 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-sec > .cb-btn { justify-self: start; }
 /* WHERE YOU ARE: the room's name, the largest words on the radio, in the
    case's own steel. A page that is not a room says so, smaller. */
-.cb-here-name { font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--cb-steel); overflow-wrap: anywhere; }
-.cb-here-name--off { font-size: 16px; }
+.cb-here-name { font-size: calc(20px * var(--ease-text, 1)); font-weight: 700; line-height: 1.25; color: var(--cb-steel); overflow-wrap: anywhere; }
+.cb-here-name--off { font-size: calc(16px * var(--ease-text, 1)); }
 /* THE CALL BESIDE THE NAME (cb.js, headCall; Ryan's ask, 2026-11-01, after
    Element's): the room's or the channel's name, and Join the call at the end
    of its line, dropping under it when the name is long. The button is the
@@ -647,7 +667,7 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-head-call__art { width: 20px; height: 20px; flex: none; }
 .cb-head-call--in { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
 /* A part's heading in a row keeps the part heading's size. */
-.cb-sec > .cb-name-row > .cb-h { font-size: min(calc(18px * var(--cb-display-scale, 1)), 19px); }
+.cb-sec > .cb-name-row > .cb-h { font-size: min(calc(18px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(19px * min(var(--ease-text, 1), 1.4))); }
 /* I need a bodymind break, the Glitter dial and Open in Chat, in a row under
    the room's name. The dial's panel opens straight after its button, on a
    line of its own, so the keyboard meets it next; the level and the mode that
@@ -658,19 +678,27 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-dial > .cb-h3 { margin-top: 2px; }
 .cb-dial > .cb-dial-off { justify-self: start; }
 .cb-dial .cb-btn[aria-pressed="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
-.cb-dial-note { margin: 0; font-size: 13px; }
+/* TEXT SIZE, and Comfort's other settings, which open under their button. */
+.cb-ease { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.cb-ease__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cb-ease__name { font-weight: 700; }
+.cb-ease__size { min-width: 2.8em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cb-ease .cb-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.cb-ease .cb-btn[aria-pressed="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
+.cb-ease > p { margin: 0; }
+.cb-dial-note { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 a.cb-to-chat, a.cb-to-you { display: inline-flex; align-items: center; text-decoration: none; }
-.cb-who { font-size: 14px; }
+.cb-who { font-size: calc(14px * var(--ease-text, 1)); }
 /* World or this room: two buttons, the pressed one with the amber edge every
    pressed button on the radio has. */
 .cb-band { display: flex; gap: 8px; flex-wrap: wrap; }
 .cb-band-now {
-  margin: 0 0 6px; font-size: 13px; color: var(--cb-amber-2);
+  margin: 0 0 6px; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2);
   letter-spacing: .04em;
 }
 .cb-tag {
   display: inline-block; margin-left: 8px; padding: 0 5px;
-  font: 700 11px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .1em;
+  font: 700 calc(11px * var(--ease-text, 1))/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .1em;
   color: var(--cb-lcd); background: var(--cb-amber); border-radius: 2px;
   vertical-align: 1px;
 }
@@ -705,7 +733,7 @@ a.cb-to-chat, a.cb-to-you { display: inline-flex; align-items: center; text-deco
      readout's own padding and takes it back as its own, and nothing in it
      moves, while a ring round a message or its handle has room to show. */
   list-style: none; margin: -5px; padding: 5px;
-  max-height: min(42vh, 320px); overflow-y: auto;
+  max-height: min(42vh, calc(320px * var(--ease-text, 1))); overflow-y: auto;
   /* One column that can never be wider than the radio. An automatic column
      grows to the widest thing in it, and a picture's max-width: 100% does not
      count while that width is being worked out, so a 1600-pixel photo made the
@@ -729,7 +757,7 @@ a.cb-to-chat, a.cb-to-you { display: inline-flex; align-items: center; text-deco
    edge; the whole of it is still the button's name. */
 .cb-msg > .cb-re {
   grid-column: 1 / -1; grid-row: 1; justify-self: start; max-width: 100%; min-width: 0;
-  margin: 0; padding: 0; font: inherit; font-size: 13px; line-height: 1.35; text-align: left;
+  margin: 0; padding: 0; font: inherit; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.35; text-align: left;
   color: var(--cb-amber-2); background: none; border: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -740,11 +768,11 @@ button.cb-re { cursor: pointer; text-decoration: underline dotted; text-underlin
    it is hidden until pressed. Shown, the line moves under it, as Hide it again. */
 .cb-msg > .cb-hush {
   grid-column: 1 / -1; grid-row: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
-  margin: 0; font-size: 13px; color: var(--cb-amber-2);
+  margin: 0; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2);
 }
 .cb-msg.cb-msg--hushed > .cb-hush { grid-row: 1; }
 .cb-msg.cb-msg--hushed > :not(.cb-hush) { display: none !important; }
-.cb-hush__show { min-height: 32px; padding: 2px 10px; font-size: 13px; }
+.cb-hush__show { min-height: 32px; padding: 2px 10px; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-re__who { font-weight: 700; color: var(--cb-amber); }
 /* The message a quote was pressed on has the keyboard, and its edge says so:
    the readout's own amber, as the focus ring everywhere on the radio is. */
@@ -784,7 +812,7 @@ button.cb-re { cursor: pointer; text-decoration: underline dotted; text-underlin
   grid-column: 1 / -1; grid-row: 3; justify-self: end;
   display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px;
 }
-.cb-more-menu > .cb-btn { min-height: 32px; min-width: 0; padding: 2px 8px; font-size: 12px; }
+.cb-more-menu > .cb-btn { min-height: 32px; min-width: 0; padding: 2px 8px; font-size: calc(12px * var(--ease-text, 1)); }
 .cb-copy, .cb-copy-link { color: var(--cb-amber); background: var(--cb-lcd); border-color: var(--cb-amber-2); }
 .cb-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .cb-handle { font-weight: 700; }
@@ -795,9 +823,9 @@ button.cb-handle {
   font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px;
 }
-.cb-time { margin-left: auto; font-size: 13px; color: var(--cb-amber-2); }
+.cb-time { margin-left: auto; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 /* EDITED, after the time, in the time's own ink, so no pair is new. */
-.cb-edited { font-size: 13px; color: var(--cb-amber-2); }
+.cb-edited { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 /* EDIT: the words open in a box where they were, on the readout, so its
    hint is the readout's quiet amber rather than the case's steel, and the
    box is edged in that amber, the way the # list is, because steel was only
@@ -858,14 +886,14 @@ ol.cb-md-list { list-style: decimal; }
    time's quiet ink, so no pair here is one check-contrast.py has not measured.
    The bot's name is words, not a button, because it opens no profile. */
 .cb-feed__site { font-weight: 700; }
-.cb-feed__how { font-size: 13px; color: var(--cb-amber-2); }
+.cb-feed__how { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .cb-handle--bot { font-weight: 700; }
 /* HOSTING NOW, first under Watching together (it was in the readout under the
    log until 2026-10-19, where a host read as the newest message). In the
    case's own ink, as Who's online's lists are, and the Catch up button keeps
    the Take-off-the-air button's pair, which brings its own ground. */
 .cb-hosts { display: grid; gap: 4px; }
-.cb-beacons { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.cb-beacons { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-beacon { overflow-wrap: anywhere; }
 .cb-beacon .cb-tag { margin: 0 0 0 6px; }
 .cb-catch, .cb-now-go { margin-left: 8px; }
@@ -877,7 +905,7 @@ ol.cb-md-list { list-style: decimal; }
    seen, and who is in the call, in the radio's own steel on its case, the
    pair the name line above it already uses. */
 .cb-seen[aria-pressed="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
-.cb-seen-now { font-size: 14px; overflow-wrap: anywhere; }
+.cb-seen-now { font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-seen-now .cb-tag { margin-left: 4px; }
 /* WHO'S ONLINE: under Who's around, the teleporter's open edge when its panel
    is out. The lists are the seen lines' steel on the case, and each scrolls
@@ -902,10 +930,10 @@ ol.cb-md-list { list-style: decimal; }
 .cb-notify__body { display: contents; }
 .cb-online, .cb-online-calls { display: grid; gap: 4px; }
 .cb-online-calls { margin-top: 6px; }
-.cb-online-about { font-size: 13px; }
+.cb-online-about { font-size: calc(13px * var(--ease-text, 1)); }
 .cb-online-list {
   list-style: none; margin: 0; padding: 0; display: grid; gap: 4px;
-  max-height: 12em; overflow-y: auto; font-size: 14px; overflow-wrap: anywhere;
+  max-height: 12em; overflow-y: auto; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere;
 }
 .cb-online-list .cb-tag { margin-left: 4px; }
 /* A CHAT STATUS (Ryan's ask, 2026-10-24): an interaction badge, its shape and
@@ -914,7 +942,7 @@ ol.cb-md-list { list-style: decimal; }
    never alone: the shape and the words say it too. */
 .cb-chat {
   display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 0 7px 0 5px;
-  border-radius: 999px; font: 700 12px/1.6 'Atkinson Hyperlegible', system-ui, sans-serif;
+  border-radius: 999px; font: 700 calc(12px * var(--ease-text, 1))/1.6 'Atkinson Hyperlegible', system-ui, sans-serif;
   white-space: nowrap; vertical-align: baseline;
   /* In a low-stimulation mode its ground is the mode's plate, the same as the
      bar it sits on, so the mode's line draws its edge; --low-line is set only
@@ -930,7 +958,7 @@ ol.cb-md-list { list-style: decimal; }
 .cb-chatpick legend { padding: 0; margin-bottom: 2px; }
 /* Your status & availability: the chat status is the first thing under its heading. */
 .cb-sec--status > .cb-chatpick:first-of-type { margin-top: 0; }
-.cb-chatpick__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 32px; font-size: 14px; cursor: pointer; }
+.cb-chatpick__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 32px; font-size: calc(14px * var(--ease-text, 1)); cursor: pointer; }
 .cb-chatpick__row input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--cb-amber); cursor: pointer; }
 .cb-chatpick__row .cb-chat { margin-left: 0; }
 .cb-chatpick__none { font-weight: 700; }
@@ -953,7 +981,7 @@ ol.cb-md-list { list-style: decimal; }
   color: var(--cb-amber); background: var(--cb-lcd); border-color: var(--cb-amber-2);
 }
 a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
-.cb-quiet { color: var(--cb-amber-2); font-size: 14px; }
+.cb-quiet { color: var(--cb-amber-2); font-size: calc(14px * var(--ease-text, 1)); }
 /* A place in a film, "@34:12", as the sender typed it. A button, because it
    does something, sitting in the line like a word; amber on the readout like
    every other thing in it, so it brings no pair check-contrast.py has not
@@ -989,11 +1017,11 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-msg > .cb-rx { grid-column: 1 / -1; grid-row: 7; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
 .cb-msg > .cb-rx-pick { grid-column: 1 / -1; grid-row: 8; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
 .cb-rx__one, .cb-rx__pick {
-  font: inherit; font-size: 13px; line-height: 1.3; color: var(--cb-amber); background: var(--cb-lcd);
+  font: inherit; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.3; color: var(--cb-amber); background: var(--cb-lcd);
   border: 1px solid var(--cb-amber-2); border-radius: 999px; padding: 2px 9px; min-height: 28px; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
 }
-.cb-rx__pick { font-size: 17px; min-width: 36px; justify-content: center; }
+.cb-rx__pick { font-size: calc(17px * var(--ease-text, 1)); min-width: 36px; justify-content: center; }
 .cb-rx__one[aria-pressed="true"], .cb-rx__pick[aria-pressed="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
 .cb-rx__who { overflow-wrap: anywhere; }
 /* Every other emoji, under the quick row: the message box's emoji panel, on
@@ -1008,10 +1036,10 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-msg > .cb-unfurls { grid-column: 1 / -1; grid-row: 6; display: grid; gap: 6px; margin: 4px 0 0; min-width: 0; }
 .cb-unfurl { display: grid; gap: 3px; min-width: 0; padding: 6px 10px; border: 1px solid var(--cb-amber-2); border-left-width: 4px; border-radius: 6px; overflow-wrap: anywhere; }
 .cb-unfurl p { margin: 0; }
-.cb-unfurl__site, .cb-unfurl__note { font-size: 12px; color: var(--cb-amber-2); }
+.cb-unfurl__site, .cb-unfurl__note { font-size: calc(12px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .cb-unfurl__site { letter-spacing: .04em; }
 .cb-unfurl__title { font-weight: 700; }
-.cb-unfurl__about { font-size: 14px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
+.cb-unfurl__about { font-size: calc(14px * var(--ease-text, 1)); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
 .cb-unfurl__play { justify-self: start; text-align: left; margin-top: 2px; }
 .cb-unfurl__screen { position: relative; aspect-ratio: 16 / 9; margin-top: 2px; }
 .cb-unfurl__screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; }
@@ -1019,7 +1047,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 /* A STICKER: the pet on its own room's ground, drawn by animals.js, with its
    words under it in the log's amber, so nothing new is measured here. */
 .cb-sticker__art { display: block; width: 120px; height: auto; border-radius: 4px; }
-.cb-sticker figcaption { margin: 3px 0 0; font-size: 13px; line-height: 1.4; }
+.cb-sticker figcaption { margin: 3px 0 0; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.4; }
 .pf-panel-tab .cb-pets__list { margin: 0 0 8px; }
 /* SOMEBODY'S AVATARS, in their profile: the one they wear first and large
    enough to see its details, the rest smaller beside it. Each is a button that
@@ -1031,48 +1059,48 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-peek__open { display: block; width: 100%; padding: 0; line-height: 0; cursor: zoom-in; background: none; border: 2px solid var(--cb-steel-2); border-radius: 6px; overflow: hidden; }
 .cb-peek__open:hover { border-color: var(--cb-amber); }
 .cb-peek__art { display: block; width: 100%; height: auto; }
-.cb-peek__cap { display: grid; gap: 2px; font-size: 13px; line-height: 1.4; }
+.cb-peek__cap { display: grid; gap: 2px; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.4; }
 .cb-peek__cap span { overflow-wrap: anywhere; }
 .cb-peek__name { font-weight: 700; }
-.cb-peek__av--first .cb-peek__cap { font-size: 14px; }
-.cb-peek__note { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+.cb-peek__av--first .cb-peek__cap { font-size: calc(14px * var(--ease-text, 1)); }
+.cb-peek__note { grid-column: 1 / -1; margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-stickers { margin: 8px 0 0; }
-.cb-stickers p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; }
+.cb-stickers p { margin: 0 0 6px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-stickers__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .cb-stickers__pick {
   display: grid; justify-items: center; gap: 4px; padding: 6px; min-width: 96px;
-  font: inherit; font-size: 13px; color: var(--cb-steel); background: var(--cb-case);
+  font: inherit; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-steel); background: var(--cb-case);
   border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer;
 }
 .cb-stickers__art { display: block; width: 80px; height: auto; }
 /* THE GIF TRAY: stills only, in the radio's own case, and nothing in it moves. */
 .cb-gifs { margin: 8px 0 0; display: grid; gap: 6px; }
-.cb-gifs p { margin: 0; font-size: 14px; line-height: 1.45; }
+.cb-gifs p { margin: 0; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-gifs__find .cb-row { flex-wrap: nowrap; }
 .cb-gifs__q { flex: 1 1 auto; min-width: 0; }
 .cb-gifs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto; }
 .cb-gifs__pick {
   display: grid; gap: 4px; width: 100%; padding: 4px; text-align: left;
-  font: inherit; font-size: 12px; line-height: 1.3; color: var(--cb-steel); background: var(--cb-case);
+  font: inherit; font-size: calc(12px * var(--ease-text, 1)); line-height: 1.3; color: var(--cb-steel); background: var(--cb-case);
   border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer;
 }
 .cb-gifs__still { display: block; width: 100%; height: 84px; object-fit: contain; background: var(--cb-lcd); border-radius: 3px; }
 .cb-gifs__cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cb-gifs__more { justify-self: start; }
-.cb-gifs__credit { font-size: 13px; }
+.cb-gifs__credit { font-size: calc(13px * var(--ease-text, 1)); }
 .cb-pets__show { margin: 10px 0 0; }
-.cb-pets__show p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; }
+.cb-pets__show p { margin: 6px 0 0; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-msg > .cb-picture { grid-column: 1 / -1; grid-row: 5; margin: 4px 0 0; min-width: 0; max-width: 100%; }
 .cb-picture-img { display: block; width: auto; max-width: 100%; max-height: 180px; height: auto; border: 1px solid var(--cb-amber-2); border-radius: 3px; background: var(--cb-lcd); }
 .cb-picture-open { display: block; max-width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 3px; }
-.cb-picture-under { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 4px 0 0; font-size: 13px; }
-.cb-picture-alt, .cb-picture-gone { margin: 0; font-size: 13px; color: var(--cb-amber-2); overflow-wrap: anywhere; min-width: 0; }
+.cb-picture-under { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 4px 0 0; font-size: calc(13px * var(--ease-text, 1)); }
+.cb-picture-alt, .cb-picture-gone { margin: 0; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); overflow-wrap: anywhere; min-width: 0; }
 .cb-picture-dl { color: var(--cb-amber); }
 /* A GIF on the channel: its still, with a plate saying it plays, until pressed. */
 .cb-picture-open.cb-gif { position: relative; cursor: pointer; }
 .cb-gif-badge {
   position: absolute; left: 6px; bottom: 6px; padding: 1px 6px;
-  font: 700 12px/1.4 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em;
+  font: 700 calc(12px * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em;
   color: var(--cb-lcd); background: var(--cb-amber); border-radius: 3px;
 }
 .cb-gif--on .cb-gif-badge { display: none; }
@@ -1082,7 +1110,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
   max-width: min(96vw, 1640px); max-height: 94vh; padding: 12px; box-sizing: border-box;
   background: var(--cb-case); color: var(--cb-amber);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
-  font: 15px/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(15px * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 .cb-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
 .cb-lightbox :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -1108,7 +1136,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .pf-dialog {
   width: min(96vw, 960px); max-width: none; max-height: 94vh; padding: 0; box-sizing: border-box;
   background: transparent; border: 0; color: var(--cb-steel); overflow: visible;
-  font: 15px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 .pf-dialog::backdrop { background: rgba(0, 0, 0, .78); }
 .pf-dialog :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -1145,7 +1173,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .pf-pronouns { color: var(--cb-amber-2); }
 /* The tagline, one line of the person's own under their name (2026-10-23). */
 .pf-tagline { margin: 0; color: var(--cb-steel); overflow-wrap: anywhere; }
-.pf-sub { margin: 8px 0 0; font: 700 17px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em; color: var(--cb-steel); }
+.pf-sub { margin: 8px 0 0; font: 700 calc(17px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em; color: var(--cb-steel); }
 .pf-panel, .pf-links {
   margin: 0; padding: 10px 12px; overflow-wrap: anywhere;
   background: var(--cb-lcd); color: var(--cb-amber);
@@ -1165,7 +1193,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .pf-tabs { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 14px; border-bottom: 2px solid var(--cb-steel-2); }
 .pf-tab {
   min-height: 44px; margin: 0 0 -2px; padding: 6px 2px; cursor: pointer;
-  font: 700 15px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
+  font: 700 calc(15px * var(--ease-text, 1))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
   background: none; border: 0; border-bottom: 3px solid transparent;
 }
 .pf-tab:hover { border-bottom-color: var(--cb-steel-2); }
@@ -1181,18 +1209,18 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
    each prop a box ruled in amber-2, its words first and who wrote it under
    them. No number anywhere: the friendly edit is a count on the tab. */
 .pf-props > * { margin: 0 0 10px; }
-.pf-props__h { display: block; margin: 0 0 8px; font: 700 17px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-amber); }
+.pf-props__h { display: block; margin: 0 0 8px; font: 700 calc(17px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-amber); }
 .pf-props__list { list-style: none; padding: 0; display: grid; gap: 10px; }
 .pf-prop { padding: 8px 10px; border: 1px solid var(--cb-amber-2); border-radius: 6px; overflow-wrap: anywhere; }
 .pf-prop__words { display: grid; gap: 6px; }
 .pf-prop__words > * { margin: 0; }
-.pf-prop__from { margin: 6px 0 0; font-size: 13px; color: var(--cb-amber-2); }
+.pf-prop__from { margin: 6px 0 0; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .pf-prop__from .cb-tag { margin-left: 6px; }
 .pf-prop .cb-acct__row { margin: 8px 0 0; }
 .pf-props__say { display: block; width: 100%; box-sizing: border-box; resize: vertical; }
-.pf-props__hint { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--cb-amber-2); }
+.pf-props__hint { margin: 6px 0 0; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.45; color: var(--cb-amber-2); }
 .pf-props__give .cb-acct__row { margin: 8px 0 0; }
-.pf-props__more { font-size: 13px; }
+.pf-props__more { font-size: calc(13px * var(--ease-text, 1)); }
 .pf-props__said { margin: 8px 0 0; }
 
 /* Editing your own: the choices in your radio's own clothes, and the card
@@ -1200,8 +1228,8 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
    scrolls. */
 .pf-sheet--edit { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
 .pf-editor { display: grid; gap: 10px; align-content: start; padding: 18px; border-right: 2px solid var(--cb-steel-2); }
-.pf-edit__h { margin: 0; font: 700 20px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel); }
-.pf-edit__sub { margin: 10px 0 0; font: 700 17px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em; color: var(--cb-steel); }
+.pf-edit__h { margin: 0; font: 700 calc(20px * var(--ease-text, 1))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel); }
+.pf-edit__sub { margin: 10px 0 0; font: 700 calc(17px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .04em; color: var(--cb-steel); }
 .pf-editor .cb-hint { margin: 0; }
 /* A link in the editor, the directory's in its hint: amber on the case, as on
    the radio, never the browser's own blue. */
@@ -1240,7 +1268,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-dir-words { display: grid; gap: 4px; min-width: 0; }
 .cb-dir-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; color: var(--cb-steel); }
 .cb-dir-line .cb-tag { margin-left: 0; }
-.cb-dir-line .cb-dir-name { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+.cb-dir-line .cb-dir-name { font-weight: 700; font-size: calc(17px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-dir-tagline { margin: 0; color: var(--cb-steel); overflow-wrap: anywhere; }
 .cb-dir-row .pf-plate { margin: 2px 0 0; }
 
@@ -1779,7 +1807,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 @keyframes cb-mo-hd-bloom { 0%, 5% { opacity: 0; transform: scale(.3); } 8% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes cb-mo-hd-burst { 0%, 5% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 7.5% { opacity: .95; transform: translate(-50%, -50%) scale(1); } 9.5% { opacity: .85; } 13% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); } 100% { opacity: 0; } }
 /* An effect after somebody's work says whose, at the foot of the card. */
-.pf-credit { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--cb-amber-2); }
+.pf-credit { margin: 6px 0 0; font-size: calc(12.5px * var(--ease-text, 1)); line-height: 1.4; color: var(--cb-amber-2); }
 
 @media (max-width: 720px) {
   .pf-dialog { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
@@ -1819,15 +1847,15 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 }
 .cb-radio--large .cb-pic-preview { max-height: 320px; }
 .cb-radio--full .cb-pic-preview { max-height: 360px; }
-.cb-pic-line { margin: 0; font-size: 13px; }
+.cb-pic-line { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 /* REPLYING TO, above the message box while a reply is being written, the
    picture box's line and button in the case's own type. */
 .cb-re-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
-.cb-re-line { margin: 0; font-size: 13px; flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
+.cb-re-line { margin: 0; font-size: calc(13px * var(--ease-text, 1)); flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
 .cb-re-no { min-height: 36px; }
 .cb-pic-drop { justify-self: start; min-height: 36px; }
 
-.cb-lab { display: block; font-size: 13px; margin-bottom: 4px; }
+.cb-lab { display: block; font-size: calc(13px * var(--ease-text, 1)); margin-bottom: 4px; }
 .cb-row { display: flex; gap: 8px; }
 /* The buttons keep their own width and the text box gives way. Firefox lets a
    flex item shrink below its label, so with Picture beside Transmit both were
@@ -1835,7 +1863,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-row > .cb-btn { flex: none; }
 .cb-say {
   flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 6px 10px;
-  font: 15px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
   color: var(--cb-amber); background: var(--cb-lcd);
   border: 2px solid var(--cb-steel-2); border-radius: 6px;
 }
@@ -1852,13 +1880,13 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
   min-height: 44px; padding: 10px; border-radius: 3px; cursor: pointer;
   color: var(--cb-amber);
 }
-.cb-opt__tag { font-size: 13px; color: var(--cb-amber-2); overflow-wrap: anywhere; text-align: right; }
+.cb-opt__tag { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); overflow-wrap: anywhere; text-align: right; }
 /* An emoji offered after a :, the device's own or ours, before its name. */
-.cb-opt__emoji { flex: none; font-size: 22px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.cb-opt__emoji { flex: none; font-size: calc(22px * var(--ease-text, 1)); line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
 .cb-opt__emoji + .cb-opt__name { flex: 1 1 auto; }
 /* Where a room found by its description was found: the page's own words, on a
    line of their own under the name, in the tag's pair so nothing is unmeasured. */
-.cb-opt__why { display: block; margin-top: 2px; font-size: 13px; color: var(--cb-amber-2); }
+.cb-opt__why { display: block; margin-top: 2px; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .cb-opt[aria-selected="true"] { color: var(--cb-lcd); background: var(--cb-amber); }
 .cb-opt[aria-selected="true"] .cb-opt__tag,
 .cb-opt[aria-selected="true"] .cb-opt__why { color: var(--cb-lcd); }
@@ -1869,7 +1897,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
    log's amber, so a sentence that appears there is noticed. */
 /* The guest bar's sign-on: the front desk's two boxes, the width of the panel. */
 .cb-guest-in { display: block; width: 100%; margin-bottom: 8px; }
-.cb-said { font-size: 14px; padding-left: 8px; border-left: 3px solid var(--cb-amber); }
+.cb-said { font-size: calc(14px * var(--ease-text, 1)); padding-left: 8px; border-left: 3px solid var(--cb-amber); }
 /* THE MESSAGE BOX is a textarea: it grows as you type (cb.js) to about eight
    lines, and can be dragged taller than that, never wider than the radio. */
 .cb-say--msg { display: block; width: 100%; resize: vertical; max-height: 60vh; overflow-y: auto; }
@@ -1877,7 +1905,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
    set any smaller the moment it is tapped, and a message box starts four
    lines tall (cb.js), because Return makes a new line there. */
 @media (hover: none) and (pointer: coarse) {
-  .cb-say { font-size: 16px; }
+  .cb-say { font-size: max(16px, calc(16px * var(--ease-text, 1))); }
 }
 .cb-send-row { justify-content: flex-end; margin-top: 8px; }
 /* THE MESSAGE BOX AS A FIELD (Ryan's ask, 2026-11-06, after Stoat's): the
@@ -1924,7 +1952,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-picker { margin: 8px 0 0; padding: 8px; display: grid; gap: 8px; background: var(--cb-case); border: 2px solid var(--cb-steel-2); border-radius: 8px; }
 .cb-picker__tabs { display: flex; gap: 6px; }
 .cb-picker__tab {
-  min-height: 36px; padding: 4px 14px; font: 700 14px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif;
+  min-height: 36px; padding: 4px 14px; font: 700 calc(14px * var(--ease-text, 1))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif;
   color: var(--cb-steel); background: var(--cb-case); border: 2px solid var(--cb-steel-2); border-radius: 999px; cursor: pointer;
 }
 .cb-picker__tab[aria-selected="true"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
@@ -1936,30 +1964,30 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-emoji__q { flex: 1 1 auto; min-height: 40px; }
 .cb-emoji__add { flex: none; }
 .cb-emoji__new { display: grid; gap: 6px; padding: 8px; border: 2px dashed var(--cb-steel-2); border-radius: 6px; }
-.cb-emoji__new p { margin: 0; font-size: 13px; line-height: 1.45; }
-.cb-check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; }
+.cb-emoji__new p { margin: 0; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.45; }
+.cb-check { display: flex; gap: 8px; align-items: flex-start; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.4; }
 .cb-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
 .cb-emoji__jump { display: flex; flex-wrap: wrap; gap: 2px; }
 .cb-emoji__go {
-  min-width: 36px; min-height: 36px; padding: 0; display: inline-grid; place-items: center; font-size: 20px; line-height: 1;
+  min-width: 36px; min-height: 36px; padding: 0; display: inline-grid; place-items: center; font-size: calc(20px * var(--ease-text, 1)); line-height: 1;
   color: var(--cb-steel); background: var(--cb-case); border: 1px solid transparent; border-radius: 4px; cursor: pointer;
 }
 .cb-emoji__go:hover { border-color: var(--cb-steel-2); }
-.cb-emoji__ours { font: 700 15px/1 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-lcd); background: var(--cb-amber); border-radius: 4px; padding: 3px 6px; }
+.cb-emoji__ours { font: 700 calc(15px * var(--ease-text, 1))/1 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-lcd); background: var(--cb-amber); border-radius: 4px; padding: 3px 6px; }
 .cb-emoji__grid { max-height: 300px; overflow-y: auto; padding: 2px; }
-.cb-emoji__h { margin: 6px 0 4px; font-size: 13px; font-weight: 700; color: var(--cb-steel); }
+.cb-emoji__h { margin: 6px 0 4px; font-size: calc(13px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-steel); }
 .cb-emoji__set { display: flex; flex-wrap: wrap; gap: 2px; }
 .cb-emoji__pick {
-  width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; font-size: 26px; line-height: 1;
+  width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; font-size: calc(26px * var(--ease-text, 1)); line-height: 1;
   background: var(--cb-case); border: 1px solid transparent; border-radius: 4px; cursor: pointer;
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }
 .cb-emoji__pick:hover, .cb-emoji__pick:focus { border-color: var(--cb-amber); }
 .cb-emoji__none { margin: 0; }
 .cb-emoji__foot { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 6px; border-top: 1px solid var(--cb-steel-2); }
-.cb-emoji__big { font-size: 32px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
-.cb-emoji__name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
-.cb-emoji__from { font-size: 13px; color: var(--cb-amber-2); }
+.cb-emoji__big { font-size: calc(32px * var(--ease-text, 1)); line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.cb-emoji__name { font-weight: 700; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
+.cb-emoji__from { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .cb-emoji__down { justify-self: start; min-height: 36px; }
 .cb-emoji__said:empty { display: none; }
 /* OUR OWN EMOJI, as pictures: the height of a line in a message, larger in the picker. */
@@ -1971,7 +1999,7 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
    tengwa with a mark over it and a bar under it needs the height, and in the
    message's own ink, so it brings no colour nobody measured. */
 .cb-tengwar { font-family: 'Alcarin Tengwar', serif; font-size: 1.7em; line-height: 1.7; }
-.cb-hint { margin: 4px 0 0; font-size: 12px; color: var(--cb-steel); }
+.cb-hint { margin: 4px 0 0; font-size: calc(12px * var(--ease-text, 1)); color: var(--cb-steel); }
 /* HELP UNDER ITS OWN NAME (cb.js, helpFold): what the box needs every time
    in sight, and a button saying what else there is, which opens it in place
    under it. The button is a link's amber on the case, the pair every link on
@@ -1992,11 +2020,11 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-said-row { display: flex; align-items: flex-start; gap: 6px; }
 .cb-said-row > .cb-said { flex: 1 1 auto; min-width: 0; margin: 0; }
 .cb-said-row:has(> .cb-said:empty) { display: none; }
-.cb-said-off { flex: none; min-width: 32px; min-height: 32px; padding: 0 8px; font-size: 18px; line-height: 1; }
+.cb-said-off { flex: none; min-width: 32px; min-height: 32px; padding: 0 8px; font-size: calc(18px * var(--ease-text, 1)); line-height: 1; }
 /* On the chat page, the band under the channel's name is gone once Follow has moved beside Join the call. */
 .cb-radio--chat .cb-sec--channel > .cb-band { display: none; }
 .cb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.cb-norms { font-size: 13px; }
+.cb-norms { font-size: calc(13px * var(--ease-text, 1)); }
 
 /* THE PETS TRAY, under the tools, in the radio's own clothes. Each pet is drawn
    by animals.js in its own room's inks, which inherit into this shadow root:
@@ -2010,15 +2038,15 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-notify__kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .cb-notify__kind { text-align: left; }
 .cb-notify__rooms { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.cb-notify__unfollow { min-height: 36px; padding: 4px 8px; font-size: 12px; }
-.cb-pets__h { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+.cb-notify__unfollow { min-height: 36px; padding: 4px 8px; font-size: calc(12px * var(--ease-text, 1)); }
+.cb-pets__h { margin: 0 0 6px; font-size: calc(17px * var(--ease-text, 1)); font-weight: 700; }
 .cb-pets__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cb-pet { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; }
 .cb-pet__art { display: block; width: 84px; height: auto; }
 .cb-pet__words p { margin: 0 0 3px; }
 .cb-pet__name { font-weight: 700; overflow-wrap: anywhere; }
-.cb-pet__about { font-size: 14px; line-height: 1.4; }
-.cb-pets__where { margin: 10px 0 8px; font-size: 13px; line-height: 1.45; }
+.cb-pet__about { font-size: calc(14px * var(--ease-text, 1)); line-height: 1.4; }
+.cb-pets__where { margin: 10px 0 8px; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.45; }
 /* YOUR AVATARS, in the tray above the pets. Each is drawn by avatar.js on its
    own ground -- the booth's curtain, or the Den's wall for the stand -- so,
    like a pet, it is a picture with nothing of the radio's set on it. */
@@ -2029,7 +2057,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-avatar__words p { margin: 0 0 3px; }
 .cb-avatar__words .cb-acct__row { margin: 6px 0 0; }
 .cb-avatar__words a.cb-btn { text-decoration: none; display: inline-block; }
-.cb-avatar__worn { font-size: 13px; font-weight: 700; color: var(--cb-amber); }
+.cb-avatar__worn { font-size: calc(13px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-amber); }
 /* THE AVATAR ON WHO'S ONLINE: the head and shoulders, round, beside the
    name, at the size of the line it is on. */
 .cb-online-face { display: inline-block; width: 28px; height: 28px; margin: 0 6px 0 0; vertical-align: middle; line-height: 0; }
@@ -2042,25 +2070,25 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-badge { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; align-items: start; }
 .cb-badge__art { display: block; width: 36px; height: 36px; color: var(--cb-amber); }
 .cb-badge__name { font-weight: 700; overflow-wrap: anywhere; }
-.cb-badge__for { margin: 2px 0 0; font-size: 13px; line-height: 1.4; }
-.cb-jobs { margin: 0 0 8px; font-size: 14px; }
+.cb-badge__for { margin: 2px 0 0; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.4; }
+.cb-jobs { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-jobs > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .cb-jobs__list { margin: 4px 0 0; padding-left: 18px; line-height: 1.45; }
 .cb-jobs__list li { margin: 0 0 3px; overflow-wrap: anywhere; }
-.cb-jobs__room { font-size: 13px; }
+.cb-jobs__room { font-size: calc(13px * var(--ease-text, 1)); }
 /* THE BATTLE JACKET, in your Profile and in somebody's profile, drawn by
    patches.js in its own denim with every patch in its own room's inks, so
    nothing of the radio's is set on it; its words are the radio's own. */
 .cb-jacket { margin: 0 0 8px; }
 .cb-jacket__art { display: block; width: min(100%, 260px); height: auto; }
-.cb-jacket__on { margin: 6px 0 8px; font-size: 14px; line-height: 1.45; }
+.cb-jacket__on { margin: 6px 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 /* The patches on a jacket in a profile, one by one: the patch, its name, and
    the room it came from. */
 .cb-patchlist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
 .cb-patchlist__one { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 2px 12px; align-items: center; }
 .cb-patchlist__art { grid-row: span 2; justify-self: center; display: block; width: auto; height: auto; max-width: 72px; max-height: 64px; }
 .cb-patchlist__name { align-self: end; font-weight: 700; overflow-wrap: anywhere; }
-.cb-patchlist__from { align-self: start; font-size: 14px; overflow-wrap: anywhere; }
+.cb-patchlist__from { align-self: start; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 /* A patch as a sticker is its own size, up to a sticker's width. */
 .cb-sticker__patch { width: auto; max-width: 140px; height: auto; max-height: 120px; }
 /* A whole jacket as a sticker is a little larger, so its patches can be told
@@ -2078,13 +2106,13 @@ button.cb-help-btn[hidden] { display: none; }
 /* YOUR PROPS, in Profile, on the case: the words in the case's steel and who
    wrote each in its quiet amber-2, each prop ruled off like a message. */
 .cb-props { margin: 8px 0 0; }
-.cb-props__about { margin: 0 0 6px; font-size: 14px; line-height: 1.45; }
-.cb-props__sub { margin: 10px 0 6px; font-size: 14px; font-weight: 700; }
+.cb-props__about { margin: 0 0 6px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
+.cb-props__sub { margin: 10px 0 6px; font-size: calc(14px * var(--ease-text, 1)); font-weight: 700; }
 .cb-props__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cb-prop { padding: 8px 10px; border: 1px solid var(--cb-steel-2); border-radius: 6px; overflow-wrap: anywhere; }
-.cb-prop .pf-prop__words { display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.cb-prop .pf-prop__words { display: grid; gap: 6px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-prop .pf-prop__words > * { margin: 0; }
-.cb-prop .pf-prop__from { margin: 6px 0 0; font-size: 13px; color: var(--cb-amber-2); }
+.cb-prop .pf-prop__from { margin: 6px 0 0; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .cb-prop .pf-prop__from .cb-tag { margin-left: 6px; }
 .cb-prop .cb-acct__row { margin: 8px 0 0; }
 /* YOUR PROFILE SETS, in Profile under the card: each a button in the
@@ -2092,7 +2120,7 @@ button.cb-help-btn[hidden] { display: none; }
    theme's case like a nameplate, so its words stay at whatever contrast the
    reader chose for their radio. The one on the card is ringed in amber. */
 .cb-pfsets-box > .cb-pets__h { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--cb-steel-2); }
-.cb-pfsets__about { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.cb-pfsets__about { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-pfsets { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 12px; }
 .cb-pfset { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 10px; align-items: start; }
 .cb-pfset__wear { display: grid; gap: 4px; width: 150px; padding: 6px; text-align: left; }
@@ -2100,10 +2128,10 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-pfset__swatch { display: block; height: 22px; overflow: hidden; border-radius: 3px; background: var(--cb-case); border: 1px solid var(--cb-steel-2); }
 .cb-pfset__swatch svg { display: block; width: 100%; height: 100%; }
 .cb-pfset__swatch--plain { border-bottom: 6px solid var(--cb-amber); }
-.cb-pfset__name { font-size: 14px; overflow-wrap: anywhere; }
-.cb-pfset__on { font-size: 12px; color: var(--cb-amber); }
-.cb-pfset__what { margin: 0 0 4px; font-size: 13px; line-height: 1.4; }
-.cb-pfset__more > summary { cursor: pointer; padding: 4px 0; font-size: 13px; font-weight: 700; }
+.cb-pfset__name { font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
+.cb-pfset__on { font-size: calc(12px * var(--ease-text, 1)); color: var(--cb-amber); }
+.cb-pfset__what { margin: 0 0 4px; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.4; }
+.cb-pfset__more > summary { cursor: pointer; padding: 4px 0; font-size: calc(13px * var(--ease-text, 1)); font-weight: 700; }
 .cb-pfset__more .cb-acct__row, .cb-pfset__more .cb-acct__form { margin: 6px 0; }
 .cb-pfset__more .cb-acct__form .cb-btn { margin: 6px 8px 0 0; }
 .cb-pfsets__new { margin: 6px 0 0; }
@@ -2113,7 +2141,7 @@ button.cb-help-btn[hidden] { display: none; }
   .cb-pfset__wear { width: 100%; }
 }
 .cb-forget-sure { margin: 8px 0 0; }
-.cb-forget-sure p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.cb-forget-sure p { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-forget-sure .cb-btn { margin: 0 8px 6px 0; }
 .cb-radio--small .cb-pets { display: none; }
 .cb-pets .cb-pets__h ~ .cb-pets__h { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--cb-steel-2); }
@@ -2126,14 +2154,14 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-pets .cb-pfsec__h { margin: 0; }
 .cb-pfsec__btn {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 4px 0;
-  font: inherit; font-size: 17px; font-weight: 700; color: inherit; text-align: left;
+  font: inherit; font-size: calc(17px * var(--ease-text, 1)); font-weight: 700; color: inherit; text-align: left;
   background: none; border: 0; cursor: pointer;
 }
 .cb-pfsec__btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cb-pfsec__mark::before { content: '\25B8'; content: '\25B8' / ''; display: inline-block; width: 1em; }
 .cb-pfsec__btn[aria-expanded="true"] .cb-pfsec__mark::before { content: '\25BE'; content: '\25BE' / ''; }
 .cb-pfsec__body { padding: 2px 0 12px; }
-.cb-acct p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.cb-acct p { margin: 0 0 8px; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; }
 .cb-acct__field { display: grid; gap: 4px; }
 .cb-acct__field .cb-say { width: 100%; }
 .cb-acct__row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2156,7 +2184,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-screen .cb-say { width: 100%; }
 .cb-screen .cb-hint { margin: 0; }
 .cb-radio--small .cb-screen { display: none; }
-.cb-acct__code { font-family: ui-monospace, Menlo, monospace; font-size: 20px; letter-spacing: .08em; user-select: all; overflow-wrap: anywhere; }
+.cb-acct__code { font-family: ui-monospace, Menlo, monospace; font-size: calc(20px * var(--ease-text, 1)); letter-spacing: .08em; user-select: all; overflow-wrap: anywhere; }
 .cb-acct__said:empty { display: none; }
 
 /* SMALL: the bar and the newest message, and nothing else. It is the same log
@@ -2280,7 +2308,7 @@ button.cb-help-btn[hidden] { display: none; }
    radio's bar, with where it is in the bar's own quieter words. cb.js puts
    it where the radio was. */
 .cb-radio--away { width: auto; max-width: calc(100vw - 16px); }
-.cb-away-where { font-size: 13px; color: var(--cb-steel); }
+.cb-away-where { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-steel); }
 .cb-away-said { margin: 8px; }
 .cb-away-said[hidden] { display: none; }
 
@@ -2305,11 +2333,11 @@ button.cb-help-btn[hidden] { display: none; }
 /* Its call is beside the channel's name there (cb-chan-top), so the room's name row has nothing to show. */
 .cb-radio--chat .cb-name-row:not(.cb-chan-top) { display: none; }
 /* The channel's own head: its name is the part's heading, a size up. */
-.cb-radio--chat .cb-chan-top > .cb-h { font-size: min(calc(19px * var(--cb-display-scale, 1)), 24px); overflow-wrap: anywhere; }
+.cb-radio--chat .cb-chan-top > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); overflow-wrap: anywhere; }
 .cb-radio--chat .cb-chan-top > .cb-h:focus { outline: none; }
 .cb-radio--chat .cb-chan-top > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-chan-hash { margin-right: .15em; }
-.cb-chat-head { display: grid; gap: 2px; font-size: 14px; }
+.cb-chat-head { display: grid; gap: 2px; font-size: calc(14px * var(--ease-text, 1)); }
 /* What the room is about, which can be a paragraph: three lines at most here,
    and all of it to a screen reader, which is never clamped. */
 .cb-chat-about {
@@ -2332,7 +2360,7 @@ button.cb-help-btn[hidden] { display: none; }
 /* The order of the channels under tags, and Sort again beside it. */
 .cb-chans-sort { flex: 1 1 9em; }
 .cb-chans-again { flex: none; }
-.cb-chans-sorted { margin: 0; font-size: 13px; }
+.cb-chans-sorted { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-chans-sorted:empty { display: none; }
 /* Under Recently active: when it was taken, and Look again. */
 .cb-chans-act { align-items: center; justify-content: space-between; padding: 0 4px; }
@@ -2343,7 +2371,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-h { margin: 0; }
 .cb-chan-fold {
   display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; padding: 2px 4px;
-  font: 700 15px/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  font: 700 calc(15px * var(--ease-text, 1))/1.2 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
   color: var(--cb-steel); background: none; border: 0; border-radius: 4px; cursor: pointer; text-align: left;
 }
 .cb-chan-fold::before { content: '\25BE'; content: '\25BE' / ''; display: inline-block; width: 1em; text-align: center; }
@@ -2356,11 +2384,11 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-radio .cb-chan {
   display: flex; align-items: baseline; gap: 2px; width: 100%; min-height: 32px; padding: 5px 8px; border: 0; border-radius: 6px;
   color: var(--cb-steel); background: none; text-decoration: none; text-align: left; cursor: pointer;
-  overflow-wrap: anywhere; font: 15px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
+  overflow-wrap: anywhere; font: calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 .cb-radio .cb-chan:hover { background: var(--cb-bar); }
 .cb-radio .cb-chan[aria-current] { background: var(--cb-lcd); color: var(--cb-amber); }
-.cb-chan-note { flex: none; margin-left: 6px; font-size: 12px; letter-spacing: .04em; }
+.cb-chan-note { flex: none; margin-left: 6px; font-size: calc(12px * var(--ease-text, 1)); letter-spacing: .04em; }
 .cb-chan-name { flex: 1 1 auto; min-width: 0; }
 .cb-chan--new .cb-chan-name { font-weight: 700; }
 .cb-chan > .cb-new { flex: none; align-self: center; }
@@ -2391,7 +2419,7 @@ button.cb-help-btn[hidden] { display: none; }
   flex: 1 1 100%; list-style: none; margin: 0 0 4px 22px; padding: 0 0 0 10px;
   border-left: 2px solid var(--cb-steel-2); display: grid; gap: 1px;
 }
-.cb-chan-callers > .cb-call-person { color: var(--cb-steel); font: 14px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.cb-chan-callers > .cb-call-person { color: var(--cb-steel); font: calc(14px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; }
 /* Delete my messages asks under its conversation, the row's whole width. */
 .cb-chan-row > .cb-chan-sure { flex: 1 1 100%; margin: 2px 0 6px; }
 .cb-radio .cb-chan-menu {
@@ -2402,7 +2430,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-row--menu > .cb-chan-menu, .cb-chan-row > .cb-chan[aria-current] + .cb-chan-menu { opacity: 1; }
 .cb-radio .cb-chan-menu:hover, .cb-radio .cb-chan-menu[aria-expanded="true"] { border-color: var(--cb-steel); }
 @media (hover: none), (pointer: coarse) { .cb-radio .cb-chan-menu { opacity: 1; } }
-.cb-chans-said { margin: 0; font-size: 13px; }
+.cb-chans-said { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-chans-said:empty { display: none; }
 .cb-chan-pop {
   position: fixed; z-index: 120; min-width: 13em; max-width: min(20em, calc(100vw - 16px));
@@ -2412,7 +2440,7 @@ button.cb-help-btn[hidden] { display: none; }
 }
 .cb-radio .cb-chan-pop__item {
   display: block; width: 100%; min-height: 32px; padding: 5px 10px; text-align: left; cursor: pointer;
-  font: 15px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
+  font: calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
   background: none; border: 0; border-radius: 5px;
 }
 .cb-radio .cb-chan-pop__item:hover, .cb-radio .cb-chan-pop__item:focus { background: var(--cb-bar); }
@@ -2420,7 +2448,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-pop__line { height: 1px; margin: 4px 6px; background: var(--cb-steel-2); }
 .cb-chan-list > li.cb-chan-arr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; cursor: grab; }
 .cb-chan-arr > .cb-chan { flex: 1 1 auto; min-width: 0; }
-.cb-radio .cb-chan-move { flex: none; min-width: 32px; min-height: 32px; padding: 0; font-size: 15px; line-height: 1; }
+.cb-radio .cb-chan-move { flex: none; min-width: 32px; min-height: 32px; padding: 0; font-size: calc(15px * var(--ease-text, 1)); line-height: 1; }
 .cb-chan-drop-before { box-shadow: inset 0 3px 0 var(--cb-amber); }
 .cb-chan-drop-after { box-shadow: inset 0 -3px 0 var(--cb-amber); }
 /* MESSAGES IN THE MIDDLE (cb.js, chatViewDm): the Messages part stands after
@@ -2441,7 +2469,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-search-form .cb-lab { margin: 0; }
 .cb-search-row { align-items: center; }
 .cb-search-words { flex: 1 1 14em; min-width: 0; }
-.cb-search-hint { margin: 0; font-size: 13px; }
+.cb-search-hint { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-search-said:empty { display: none; }
 .cb-search-filters { display: grid; gap: 8px 12px; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); align-items: end; }
 .cb-search-filters[hidden], .cb-search-res[hidden] { display: none; }
@@ -2449,7 +2477,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-search-field > .cb-say { width: 100%; }
 .cb-search-has { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .cb-search-has > legend { padding: 0; }
-.cb-search-check { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; min-height: 32px; }
+.cb-search-check { display: inline-flex; align-items: center; gap: 4px; font-size: calc(14px * var(--ease-text, 1)); min-height: 32px; }
 .cb-search-clear { justify-self: start; }
 .cb-search-res { display: grid; gap: 6px; }
 .cb-search-how { margin: 0; }
@@ -2511,7 +2539,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
    the chat page's own rules above, and after them, so these win. The middle
    column's rules are the wide chat page's, again, so they hold on a phone. */
 .cb-big-btn, .cb-big-dim { display: none; }
-.cb-radio--chat .cb-big-btn { display: inline-flex; }
+.cb-radio--chat .cb-big-btn { display: inline-flex; align-items: center; }
 .cb-radio--chat.cb-radio--big, .cb-radio--chat.cb-radio--big.cb-radio--full:not(.cb-radio--folded) {
   position: fixed; z-index: 88; top: 12px; bottom: 12px; left: 12px; right: 12px;
   width: min(calc(100% - 24px), 72rem); height: auto; min-height: 0; max-height: none; margin: 0 auto;
@@ -2732,6 +2760,12 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
     .cb-sec--channel > .cb-chat-head:not(.cb-chat-head--editing), .cb-sec--channel > .cb-band, .cb-forum-line, .cb-world-line, .cb-tx .cb-help { display: none; }
     .cb-set:has(textarea:focus, input:focus) ~ .cb-app-tabs { display: none; }
   }
+  /* AT 150% AND OVER (Text size, under Comfort) the same lines step aside, and
+     the box to write in is about two lines and scrolls, so the larger words go
+     to the messages. */
+  .cb-radio--app.cb-radio--bigtext .cb-sec--channel > .cb-chat-head:not(.cb-chat-head--editing), .cb-radio--app.cb-radio--bigtext .cb-forum-line,
+  .cb-radio--app.cb-radio--bigtext .cb-world-line, .cb-radio--app.cb-radio--bigtext .cb-tx .cb-help { display: none; }
+  .cb-radio--app.cb-radio--bigtext .cb-say--msg { max-height: 3.6em; }
   /* The tabs, the width of the screen, clear of a phone's home bar. */
   .cb-app-tabs {
     display: flex; flex: none; gap: 2px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
@@ -2764,9 +2798,9 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-ev-form .cb-hint, .cb-ev-zone { margin: 0; }
 .cb-ev-away { display: grid; gap: 4px; }
 .cb-ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.cb-ev-card { display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.cb-ev-card { display: grid; gap: 4px; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-ev-card > p { margin: 0; }
-.cb-ev-title { margin: 0; font-size: 16px; }
+.cb-ev-title { margin: 0; font-size: calc(16px * var(--ease-text, 1)); }
 .cb-ev-title:focus, .cb-sec--events > .cb-h:focus { outline: none; }
 .cb-ev-title:focus-visible, .cb-sec--events > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-ev-card .cb-ev-on { margin: 0 6px 0 0; }
@@ -2777,7 +2811,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-ev-join { margin-top: 2px; }
 .cb-ev-join a.cb-btn { color: var(--cb-steel); text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
 .cb-ev-ask { flex: 1 1 100%; margin: 0; }
-.cb-ev-now { margin: 0; font-size: 14px; }
+.cb-ev-now { margin: 0; font-size: calc(14px * var(--ease-text, 1)); }
 button.cb-ev-link {
   font: inherit; color: var(--cb-amber); background: none; border: 0; padding: 0; margin: 0;
   text-decoration: underline; cursor: pointer; text-align: left;
@@ -2787,7 +2821,7 @@ button.cb-ev-link {
    middle column scrolls it. */
 .cb-radio--chat .cb-ev-open, .cb-radio--chat .cb-sec--events .cb-foot-close { display: none; }
 .cb-radio--chat .cb-col--b > .cb-sec--events { flex: none; }
-.cb-radio--chat .cb-sec--events > .cb-h { font-size: min(calc(19px * var(--cb-display-scale, 1)), 24px); }
+.cb-radio--chat .cb-sec--events > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); }
 
 /* YOUR PAGE (you.html; cb.js, inYou and noticesMake): the radio at Full,
    docked into the page as the chat page docks it, with nothing to move, size,
@@ -2806,13 +2840,13 @@ button.cb-ev-link {
 .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--here, .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--around,
 .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--events, .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--film,
 .cb-radio--you.cb-radio--full .cb-set--parts .cb-sec--now { display: none; }
-.cb-radio--you .cb-sec--you > .cb-h { font-size: min(calc(19px * var(--cb-display-scale, 1)), 24px); }
+.cb-radio--you .cb-sec--you > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); }
 .cb-notices { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cb-notice { margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--cb-bar); }
 .cb-notice:last-child { border-bottom: 0; padding-bottom: 0; }
 .cb-notice__go { font-weight: 700; overflow-wrap: anywhere; }
-.cb-notice__body { margin: 4px 0 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
-.cb-notice__when { margin: 4px 0 0; font-size: 13px; color: var(--cb-amber-2); }
+.cb-notice__body { margin: 4px 0 0; font-size: calc(14px * var(--ease-text, 1)); line-height: 1.45; overflow-wrap: anywhere; }
+.cb-notice__when { margin: 4px 0 0; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 @media (min-width: 1000px) {
   .cb-radio--you.cb-radio--full:not(.cb-radio--folded) { height: calc(100vh - 24px); height: calc(100dvh - 24px); min-height: 34rem; }
   .cb-radio--you.cb-radio--full:not(.cb-radio--folded) .cb-set--parts {
@@ -2833,7 +2867,7 @@ button.cb-ev-link {
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
-  font: 15px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left;
+  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left;
 }
 .cb-call *, .cb-call *::before, .cb-call *::after { box-sizing: border-box; }
 .cb-call p { margin: 0; }
@@ -2903,7 +2937,7 @@ button.cb-ev-link {
    2026-11-01): who is hosting here, with Catch up and Follow, and the place a
    call stands in, in the radio's clothes on the room's page. */
 :host(.cb-under-host) { display: block; }
-.cb-under { margin: 12px 0; color: var(--cb-steel); font: 15px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left; }
+.cb-under { margin: 12px 0; color: var(--cb-steel); font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left; }
 .cb-under :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-strip {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; box-sizing: border-box; max-width: 760px;
@@ -2912,10 +2946,10 @@ button.cb-ev-link {
 .cb-strip-line { margin: 0; flex: 1 1 18rem; }
 .cb-strip-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .cb-strip-btns .cb-catch { margin-left: 0; }
-.cb-strip-said { margin: 0; flex: 1 0 100%; font-size: 14px; }
+.cb-strip-said { margin: 0; flex: 1 0 100%; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-strip + .cb-call-place { margin-top: 12px; }
 .cb-call-place { max-width: 100%; }
-.cb-call-note { flex: none; padding: 4px 12px; font-size: 13px; }
+.cb-call-note { flex: none; padding: 4px 12px; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-call-screen { flex: 1 1 auto; min-height: 0; aspect-ratio: 16 / 10; background: #000; border-radius: 0 0 8px 8px; overflow: hidden; }
 .cb-call-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
 .cb-call--large { width: calc(100vw - 16px); height: calc(100vh - 16px); height: calc(100dvh - 16px); }
@@ -3006,10 +3040,10 @@ body.cb-callwin--film { --cb-callwin-top: min(62vh, calc((100vw - var(--cb-callw
    Nothing on the street dresses it, because it is the radio's. */
 body.cb-callwin, body.cb-cbwin {
   margin: 0; min-height: 100vh; background: var(--cb-case); color: var(--cb-steel);
-  font: 16px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(16px * var(--ease-text, 1))/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 .cb-callwin__main { max-width: 40em; padding: 24px 16px; }
-.cb-callwin__h { margin: 0 0 10px; font: 400 20px/1.25 'Bungee', system-ui, sans-serif; letter-spacing: .06em; color: var(--cb-steel); }
+.cb-callwin__h { margin: 0 0 10px; font: 400 calc(20px * var(--ease-text, 1))/1.25 'Bungee', system-ui, sans-serif; letter-spacing: .06em; color: var(--cb-steel); }
 .cb-callwin__said, .cb-callwin__more { margin: 0 0 10px; }
 body.cb-callwin a, body.cb-cbwin a { color: var(--cb-amber); }
 body.cb-callwin :focus-visible, body.cb-cbwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -3021,7 +3055,7 @@ body.cb-callwin :focus-visible, body.cb-cbwin :focus-visible { outline: 3px soli
 html:has(> body.cb-appwin) { height: 100%; overflow: hidden; }
 body.cb-appwin {
   margin: 0; height: 100%; overflow: hidden; overflow: clip; background: var(--cb-case); color: var(--cb-steel);
-  font: 16px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(16px * var(--ease-text, 1))/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 /* The dock is the screen and has the case's ground of its own, so a
    low-stimulation mode finds it already a ground and covers nothing new. */
@@ -3044,9 +3078,9 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 
 /* TAKE TO THE FORUMS: the box under the readout, on the case in its own words'
    steel, the pair every line on the case already uses. */
-.cb-forum-line, .cb-world-line { font-size: 13px; }
+.cb-forum-line, .cb-world-line { font-size: calc(13px * var(--ease-text, 1)); }
 .cb-forum-pick { display: grid; gap: 8px; padding: 8px 10px; border: 2px solid var(--cb-steel-2); border-radius: 6px; }
-.cb-forum-pick__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 14em; overflow-y: auto; font-size: 14px; }
+.cb-forum-pick__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 14em; overflow-y: auto; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-forum-pick__row { display: flex; gap: 8px; align-items: flex-start; overflow-wrap: anywhere; cursor: pointer; }
 .cb-forum-pick__row input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--cb-amber); }
 
@@ -3065,13 +3099,13 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .cb-dm-to { flex: 1 1 auto; min-width: 0; }
 .cb-dm-start .cb-btn { flex: none; }
 .cb-dm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 16em; overflow-y: auto; }
-.cb-dm-row { display: grid; gap: 2px; justify-items: start; font-size: 14px; overflow-wrap: anywhere; }
-.cb-dm-peek { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.cb-dm-row { display: grid; gap: 2px; justify-items: start; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
+.cb-dm-peek { margin: 0; font-size: calc(13px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-dm-back { justify-self: start; }
 .cb-dm-with { margin: 2px 0 0; }
 .cb-dm-with:focus { outline: none; }
 .cb-dm-with:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
-.cb-dm-state p { margin: 0 0 6px; font-size: 14px; }
+.cb-dm-state p { margin: 0 0 6px; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-dm-log > .cb-dm-msg { min-width: 0; }
 /* A CONVERSATION'S MESSAGE IS THE CHANNEL'S (.cb-msg, 2026-10-20): the same
    line with React and the dots on it, the same rows under it. A question
@@ -3079,22 +3113,22 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .cb-dm-msg > .cb-dm-sure { grid-column: 1 / -1; grid-row: 9; }
 /* A picture in a conversation (2026-10-19): the channel's picture, at its edge. */
 .cb-dm-msg > .cb-picture { margin: 4px 0 0; min-width: 0; max-width: 100%; }
-.cb-dm-sure .cb-btn, .cb-dm-edit .cb-btn { min-height: 32px; min-width: 0; padding: 2px 8px; font-size: 12px; }
+.cb-dm-sure .cb-btn, .cb-dm-edit .cb-btn { min-height: 32px; min-width: 0; padding: 2px 8px; font-size: calc(12px * var(--ease-text, 1)); }
 .cb-dm-sure { margin: 4px 0 0; }
 .cb-dm-sure .cb-say, .cb-dm-edit .cb-say { border-color: var(--cb-amber-2); }
 .cb-dm-block { display: grid; gap: 6px; justify-items: start; }
 /* Disappearing messages (2026-10-29): the choices under the box, and a line
    above the messages while they are on. */
-.cb-dm-go-sum { cursor: pointer; font-size: 14px; }
+.cb-dm-go-sum { cursor: pointer; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-dm-go-in { display: grid; gap: 4px; justify-items: start; margin: 4px 0 0; }
-.cb-dm-go-about { margin: 0; font-size: 13px; }
-.cb-dm-go-note { margin: 0; font-size: 14px; }
+.cb-dm-go-about { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
+.cb-dm-go-note { margin: 0; font-size: calc(14px * var(--ease-text, 1)); }
 .cb-dm-block .cb-forget-sure { margin: 0; }
 /* Groups (2026-12-26): who to ask, who is in it, and its own controls. */
 .cb-dm-asks { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 6px; }
 .cb-dm-asks__list { list-style: none; margin: 0; padding: 0; max-height: 12em; overflow-y: auto; }
 .cb-dm-asks__list:empty { display: none; }
-.cb-dm-asks__who { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; overflow-wrap: anywhere; }
+.cb-dm-asks__who { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: calc(14px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-dm-asks__who input { width: 18px; height: 18px; flex: none; accent-color: var(--cb-amber); }
 .cb-dm-in { overflow-wrap: anywhere; }
 .cb-dm-go-in > .cb-dm-start, .cb-dm-go-in > .cb-dm-list { justify-self: stretch; }

@@ -302,6 +302,10 @@
     ['loz', 'The Legend of Zelda', 'game', 'The Legend of Zelda, Nintendo\u2019s game. The Legend of Zelda is a trade mark of Nintendo, and the drawing is ours: the overworld\u2019s trees, rocks and water, and nobody and no symbol from the game', 'moves'],
     ['mordor', 'Shadow of Mordor', 'game', 'Middle-earth: Shadow of Mordor, Monolith Productions\u2019 game of 2014 for Warner Bros. Middle-earth is J. R. R. Tolkien\u2019s, and the drawing is ours: rune medallions after the game\u2019s runes, gold rings with marks glowing in them, made up here and copying no rune of the game\u2019s and no letter of Tolkien\u2019s, and black mountains over lava with ash drifting', 'moves']
   ];
+  // The themes that keep their colour whatever Colour under Comfort says, because
+  // in greys their words cannot be read: cb.css has the same list, and
+  // tools/check-contrast.py works it out and holds both to it.
+  var KEEPS_COLOUR = ['redlight', 'soldark', 'lagoon', 'shop'];
   function known(k) { return SCHEMES.some(function (x) { return x[0] === k && k !== 'auto'; }); }
   /* A THEME'S DRAWING MOVES at MAX GLITTER by itself, and at any other setting
      once somebody has pressed Let my theme move, the candles' rule behind the
@@ -393,7 +397,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4fef229eb2';
+    sheet.href = '/cb.css?v=744680c236';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);
@@ -883,7 +887,7 @@
     // popOut: the radio's own window, where the radio is the whole window,
     // sends a call straight into a window of its own (cb.js, setCall).
     away: function () { return away; }, onAway: onAway, showAway: showAway, leaveAway: leaveAway, popOut: popOut,
-    schemes: SCHEMES, schemeFor: schemeFor, dress: dress, redress: redress,
+    schemes: SCHEMES, schemeFor: schemeFor, keepsColour: KEEPS_COLOUR, dress: dress, redress: redress,
     // The grip, minus and plus, for the radio's bar as well as a call's.
     barIcon: barIcon,
     // love-embed.js, loaded once on the first press that needs it (the CB's link cards too).

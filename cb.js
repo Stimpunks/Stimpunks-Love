@@ -358,8 +358,15 @@
   window.addEventListener('storage', function (e) {
     if (e.key !== KEY || !radio) return;
     var st = load();
+    // Comfort's settings follow from the tab they were changed in, so this one
+    // neither shows an old size nor writes it back.
+    if (st && sameName(st.handle, radio.state.handle)) {
+      EASE.forEach(function (k) { if (k in st) radio.state[k] = st[k]; else delete radio.state[k]; });
+      radio.easeShown();
+    }
     if (st && sameName(st.handle, radio.state.handle) && passVersion(st.pass) > passVersion(radio.state.pass)) radio.adoptPass(st);
   });
+  var EASE = ['text', 'colour', 'rate', 'plain'];
   function save(v) {
     try {
       // The chat page and Your page leave the radio on every other page as they found it.
@@ -376,7 +383,22 @@
       localStorage.setItem(KEY, JSON.stringify(v));
     } catch (e) { /* private window */ }
   }
-  function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ } }
+  function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ } comfortNow(); }
+
+  /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
+     Comfort's text size and less colour, on <html>, where every shadow root the
+     CB draws in reads them. Out of love-cb, or what signing off kept. */
+  function comfortNow() {
+    var v = null, r = document.documentElement;
+    try { v = JSON.parse(localStorage.getItem('love-cb') || localStorage.getItem('love-cb-kept') || 'null'); } catch (e) { v = null; }
+    var t = v && v.text >= 90 && v.text <= 200 ? v.text / 100 : 1;
+    var c = v && { less: 'saturate(.6)', faint: 'saturate(.3)', none: 'saturate(0)' }[v.colour];
+    if (t !== 1) r.style.setProperty('--ease-text', String(t)); else r.style.removeProperty('--ease-text');
+    if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
+  }
+  comfortNow();
+  window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('love-cb') === 0) comfortNow(); });
+  /* comfort:end */
 
   /* Redraw a picture on a canvas: at most 1600 pixels on its long side, the
      right way up, on white, as a JPEG. Nothing the camera wrote into the file
@@ -1794,6 +1816,7 @@
     dialPanel.hidden = true;
     comfortRow.appendChild(dialPanel);
     comfortSec.appendChild(comfortRow);
+    this.easeMake(comfortSec);
     /* OPEN IN CHAT, after the dial (the same request): the chat page with the
        room you are in picked, or World where this page is no room. Not on
        the chat page, and not in a room that keeps to itself, whose name the
@@ -2776,7 +2799,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4fef229eb2';
+    sheet.href = '/cb.css?v=744680c236';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -3130,7 +3153,7 @@
   };
   Radio.prototype.readOver = function () {
     if (!this.reading) return;
-    this.reading.textContent = 'Read aloud';
+    this.reading.textContent = this.reading === this.tryBtn ? 'Hear it' : 'Read aloud';
     this.reading = null;
   };
 
@@ -3158,6 +3181,7 @@
       var u = new SpeechSynthesisUtterance(text), over = false;
       u.voice = voice;
       u.lang = voice.lang;
+      u.rate = me.state.rate || 1;
       function done(e) {
         if (over || me.gen !== gen) return;
         over = true;
@@ -3173,7 +3197,7 @@
       u.onerror = done;
       // Some browsers drop onend now and then; a message is never so long that
       // the queue should stall on it.
-      me.airTimer = setTimeout(done, 4000 + text.length * 120);
+      me.airTimer = setTimeout(done, 4000 + text.length * 120 / Math.min(1, u.rate));
       window.speechSynthesis.speak(u);
     });
   };
@@ -3291,6 +3315,7 @@
     if (!quiet) save(this.state);
     lc.redress(choice);
     this.schemeShown();
+    this.easeShown();
     this.drawArt();
     if (!quiet) {
       var now = lc.schemeFor(choice), c = this.schemeChoices, x = c[choice];
@@ -7405,6 +7430,10 @@
     else { var fr = pop.from.getBoundingClientRect(); px = fr.right - box.width; py = fr.bottom + 2; if (py + box.height > vh - 8) py = fr.top - box.height - 2; }
     pop.style.left = Math.max(8, Math.min(px, vw - box.width - 8)) + 'px';
     pop.style.top = Math.max(8, Math.min(py, vh - box.height - 8)) + 'px';
+    // Inside a box with less colour, fixed is held by that box: moved by however far off it landed.
+    var at0 = pop.getBoundingClientRect();
+    pop.style.left = 2 * parseFloat(pop.style.left) - at0.left + 'px';
+    pop.style.top = 2 * parseFloat(pop.style.top) - at0.top + 'px';
     items[0].focus();
     // A press anywhere else, or the page scrolling or resizing, puts it away.
     this.chanAway = function (e) {
@@ -8407,6 +8436,8 @@
         var p = rs[0].status === 200 && rs[0].body ? rs[0].body.profile : null;
         var av = rs[1].status === 200 && rs[1].body ? rs[1].body : null;
         var whose = (rs[0].body && rs[0].body.handle) || handle;
+        // In the reader's own theme and plain letters, if they asked for that.
+        if (p && !mineP && (me.state.plain || me.state.colour)) p = window.loveProfile.plain(p);
         window.loveProfile.surround(stage, p);
         left.textContent = '';
         var card = window.loveProfile.card(p || {}, {
@@ -16583,6 +16614,155 @@
     this.dialOff.hidden = !low;
   };
 
+  /* COMFORT'S OWN SETTINGS (a request from our community, 2026-12-29, for larger
+     text in the chat without knowing the browser's zoom, and for some of what
+     Discord's Accessibility settings have). TEXT SIZE is out in the open,
+     because it is the one asked for; the rest open under More:
+       · LESS COLOUR, Discord's saturation slider in four steps. Four themes keep
+         theirs, since they cannot be read without it (cb.css), and say so.
+       · HIGH CONTRAST, the theme of that name under one press, and back.
+       · HOW FAST THE RADIO SPEAKS, for Speak new messages aloud and Read aloud.
+       · PROFILES IN MY THEME: nobody's card in colours or a typeface you did
+         not choose. On by itself while there is less colour.
+     What Discord has and this does not need: GIFs wait for a press, stickers
+     never move, and the Glitter dial holds motion. All of it is this browser's,
+     in love-cb, over the CB and its pages and never over a room. */
+  var SIZES_TEXT = [90, 100, 110, 125, 150, 175, 200];
+  var COLOURS = [['full', 'All of it'], ['less', 'Less'], ['faint', 'Faint'], ['none', 'None, in greys']];
+  var RATES = [[0.75, 'Slower'], [1, 'Usual'], [1.25, 'Faster'], [1.6, 'Fastest']];
+  Radio.prototype.easeMake = function (into) {
+    var me = this, box = el('div', 'cb-ease');
+    // One row, name and all, so Comfort does not push the channel down.
+    var row = el('div', 'cb-ease__row');
+    row.setAttribute('role', 'group');
+    var name = el('span', 'cb-ease__name', 'Text size');
+    name.id = 'cb-text-size';
+    row.setAttribute('aria-labelledby', name.id);
+    row.appendChild(name);
+    function button(words, press, name) {
+      var b = el('button', 'cb-btn', words);
+      b.type = 'button';
+      if (name) b.setAttribute('aria-label', name);
+      b.addEventListener('click', function () { press(b); });
+      return b;
+    }
+    this.textLess = button('A\u2212', function (b) { me.setText(-1, b); }, 'Smaller text');
+    this.textMore = button('A+', function (b) { me.setText(1, b); }, 'Larger text');
+    this.textNow = el('span', 'cb-ease__size');
+    this.textNow.setAttribute('role', 'status');
+    this.textUsual = button('Back to 100%', function (b) { me.setText(0, me.textMore); me.textMore.focus({ preventScroll: true }); });
+    [this.textLess, this.textNow, this.textMore].forEach(function (x) { row.appendChild(x); });
+    box.appendChild(row);
+    var more = this.easeBtn = button('More', function () { me.easeOpen(me.easePanel.hidden); }, 'More comfort settings');
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', 'cb-ease');
+    row.appendChild(more);
+    row.appendChild(this.textUsual);
+    var p = this.easePanel = el('div', 'cb-ease');
+    p.id = 'cb-ease';
+    p.hidden = true;
+    function choices(title, list, cls, press) {
+      p.appendChild(el('h3', 'cb-h3', title));
+      var r = el('div', 'cb-ease__row');
+      r.setAttribute('role', 'group');
+      r.setAttribute('aria-label', title);
+      list.forEach(function (x) {
+        var b = button(x[1], function () { press(x[0]); });
+        b.classList.add(cls);
+        b.dataset.k = String(x[0]);
+        r.appendChild(b);
+      });
+      p.appendChild(r);
+      return r;
+    }
+    choices('Colour', COLOURS, 'cb-ease-colour', function (k) { me.setEase('colour', k === 'full' ? null : k); });
+    this.colourNote = el('p', 'cb-hint');
+    p.appendChild(this.colourNote);
+    p.appendChild(el('h3', 'cb-h3', 'Contrast'));
+    this.highBtn = button('', function () { me.setHigh(me.state.scheme !== 'high'); });
+    p.appendChild(this.highBtn);
+    p.appendChild(el('h3', 'cb-h3', 'Other people\u2019s profiles'));
+    this.plainBtn = button('', function () { me.setEase('plain', me.state.plain ? null : true); });
+    p.appendChild(this.plainBtn);
+    p.appendChild(el('p', 'cb-hint', 'On, every profile opens in your theme\u2019s colours and plain letters, whatever theme and typeface its owner chose.'));
+    if (VOICE) {
+      var vr = choices('How fast the radio speaks', RATES, 'cb-ease-rate', function (k) { me.setEase('rate', k === 1 ? null : k); });
+      this.tryBtn = button('Hear it', function () {
+        if (me.reading === me.tryBtn) { me.hush(); return; }
+        if (!localVoice()) { me.easeSaid.textContent = 'This device has no voice of its own to read with, so nothing will be spoken.'; return; }
+        me.hush();
+        me.reading = me.tryBtn;
+        me.tryBtn.textContent = 'Stop';
+        me.air = [{ read: true, text: 'This is how fast the radio reads a message to you.' }];
+        me.transmitNext();
+      });
+      vr.appendChild(this.tryBtn);
+      p.appendChild(el('p', 'cb-hint', 'For Speak new messages aloud, under Your radio, and Read aloud, under a message\u2019s three dots.'));
+    }
+    p.appendChild(el('p', 'cb-hint', 'GIFs here wait until you press them and stickers never move. The Glitter dial, above, holds everything else that moves.'));
+    this.easeSaid = el('p', 'cb-said');
+    this.easeSaid.setAttribute('role', 'status');
+    p.appendChild(this.easeSaid);
+    p.appendChild(this.footClose('Close comfort settings', function () { me.easeOpen(false); }, more));
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); me.easeOpen(false); more.focus(); }
+    });
+    box.appendChild(p);
+    into.appendChild(box);
+    this.easeShown();
+  };
+  Radio.prototype.easeOpen = function (open) {
+    this.easePanel.hidden = !open;
+    this.easeBtn.setAttribute('aria-expanded', String(open));
+    if (open) { this.easeSaid.textContent = ''; this.easeShown(); }
+    this.place();
+  };
+  Radio.prototype.setEase = function (k, v) {
+    if (v == null) delete this.state[k]; else this.state[k] = v;
+    save(this.state);
+    comfortNow();
+    this.easeShown();
+    if (this.place) this.place();
+  };
+  /* The words above the button grow too, so whatever scrolls is moved by as much
+     and the button stays under the finger that is pressing it again. */
+  Radio.prototype.setText = function (step, b) {
+    var now = SIZES_TEXT.indexOf(this.state.text || 100), to = step ? now + step : SIZES_TEXT.indexOf(100);
+    if (to < 0 || to >= SIZES_TEXT.length) return;
+    var was = b.getBoundingClientRect().top;
+    this.setEase('text', SIZES_TEXT[to] === 100 ? null : SIZES_TEXT[to]);
+    for (var n = b.parentNode; n && n.nodeType === 1; n = n.parentNode) {
+      if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) {
+        n.scrollTop += b.getBoundingClientRect().top - was;
+        break;
+      }
+    }
+  };
+  Radio.prototype.setHigh = function (on) {
+    if (on) { this.state.before = this.state.scheme || 'auto'; this.setScheme('high'); }
+    else { var back = this.state.before || 'auto'; delete this.state.before; this.setScheme(back); }
+    this.easeShown();
+  };
+  Radio.prototype.easeShown = function () {
+    if (!this.textNow) return;
+    var s = this.state, t = s.text || 100, c = s.colour || 'full', rate = s.rate || 1, lc = window.loveCall;
+    this.textNow.textContent = t + '%';
+    this.box.classList.toggle('cb-radio--bigtext', t >= 150);
+    this.textLess.setAttribute('aria-disabled', String(t <= SIZES_TEXT[0]));
+    this.textMore.setAttribute('aria-disabled', String(t >= SIZES_TEXT[SIZES_TEXT.length - 1]));
+    this.textUsual.hidden = t === 100;
+    this.easePanel.querySelectorAll('.cb-ease-colour').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === c)); });
+    this.easePanel.querySelectorAll('.cb-ease-rate').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.k) === rate)); });
+    var look = lc && lc.schemeFor ? lc.schemeFor(s.scheme) : '', keeps = lc && lc.keepsColour && lc.keepsColour.indexOf(look) >= 0;
+    this.colourNote.textContent = keeps && c !== 'full'
+      ? 'Your theme cannot be read without its colour, so it is keeping it. Another theme, under Your radio, will have less.'
+      : 'Over the radio and the CB\u2019s pages, pictures and films in them included. Never over a call or a room.';
+    this.highBtn.setAttribute('aria-pressed', String(s.scheme === 'high'));
+    this.highBtn.textContent = 'High contrast: ' + (s.scheme === 'high' ? 'on' : 'off');
+    this.plainBtn.setAttribute('aria-pressed', String(!!s.plain));
+    this.plainBtn.textContent = 'Profiles in my theme: ' + (s.plain ? 'on' : 'off');
+  };
+
   // The room a page is, for being seen in: only once the street's list says so.
   function presentRoom() {
     var here = rooms && hereRoom();
@@ -17824,7 +18004,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4fef229eb2';
+    sheet.href = '/cb.css?v=744680c236';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -18328,7 +18508,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4fef229eb2';
+    sheet.href = '/cb.css?v=744680c236';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -18411,7 +18591,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=4fef229eb2';
+    sheet.href = '/cb.css?v=744680c236';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

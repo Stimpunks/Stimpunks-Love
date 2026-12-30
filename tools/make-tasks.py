@@ -516,7 +516,7 @@ def check_css():
     for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|(?<![-\w])(?:white|black|red|blue|green|yellow|gray|grey)(?![-\w])", css):
         problems.append(f"{CSS.name}: {m.group(0)}. Tasks wear the CB's seven colours, var(--cb-*), and nothing else.")
     for m in re.finditer(r"var\(--([a-z0-9-]+)", css):
-        if not m.group(1).startswith("cb-"):
+        if not m.group(1).startswith("cb-") and m.group(1) != "ease-text":  # Text size, no colour (check-comfort.py)
             problems.append(f"{CSS.name}: var(--{m.group(1)}). Tasks wear the CB's own tokens and nothing else.")
 
 

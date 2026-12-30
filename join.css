@@ -16,7 +16,7 @@
 .jn {
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
-  font: 16px/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .jn :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -27,7 +27,7 @@
 .jn-name { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--cb-steel); }
 
 .jn-view { display: grid; gap: 14px; padding: 18px; max-width: 36em; }
-.jn-h { margin: 0; font-size: 20px; color: var(--cb-steel-2); }
+.jn-h { margin: 0; font-size: calc(20px * var(--ease-text, 1)); color: var(--cb-steel-2); }
 .jn-h:focus { outline: none; }
 .jn-form { display: grid; gap: 14px; }
 .jn-field { display: grid; gap: 2px; }
@@ -41,7 +41,7 @@
 
 @media (max-width: 759px) {
   .jn-view { padding: 14px 12px; }
-  .jn-in { font-size: 16px; }
+  .jn-in { font-size: max(16px, calc(16px * var(--ease-text, 1))); }
 }
 
 /* Home, after joining: a link dressed as the radio's button, standing on its own line. */

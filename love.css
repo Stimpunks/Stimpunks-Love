@@ -5225,6 +5225,10 @@ html[data-low="red"] {
   --low-filter: grayscale(1) brightness(.5) sepia(1) hue-rotate(-50deg) saturate(5); color-scheme: dark;
 }
 
+/* A mode is already few colours, and Red Light is no light but red, so the CB's
+   less colour (cb.css, --ease-colour) stands aside while one is on. */
+html[data-low] { --ease-colour: none !important; }
+
 /* EVERY CB COLOUR, every theme's included, and the bodymind break's and the
    fractal window's frames, pointed at the mode's six. Custom properties
    inherit into a shadow root, so the radio, the guest bar, the forums, the
