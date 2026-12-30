@@ -1460,6 +1460,17 @@
     toChatBar.appendChild(barIcon('chat'));
     toChatBar.hidden = chat;
     name.appendChild(toChatBar);
+    /* THE FORUMS, on the chat page's bar (Ryan's ask, 2026-12-30), where a
+       line under the channel's name used to take a row from the messages.
+       Everywhere else the bar is full and the line stays. */
+    if (chat) {
+      var toForums = el('a', 'cb-tp cb-tp--icon cb-chat-bar');
+      toForums.href = '/forum.html';
+      toForums.setAttribute('aria-label', 'Forums');
+      toForums.title = 'Forums: for what needs longer than a channel';
+      toForums.appendChild(barIcon('forums'));
+      name.appendChild(toForums);
+    }
     /* SETTINGS ON THE BAR, WHERE IT FITS (Ryan's call, 2026-12-29): at Large and
        Full on a window wide enough, on the chat page and on Your page. The bar
        at Normal is full in every theme, so cb.css, which knows the size and the
@@ -1904,25 +1915,27 @@
     chanSec.appendChild(band);
     /* THE FORUMS (Ryan, 2026-10-18): for what needs longer than the channel's
        day, for claimed usernames. A link, and Take to the forums under a
-       message's More; the radio never sends anything to them itself. */
+       message's More; the radio never sends anything to them itself. On the
+       chat page it is an icon on the bar instead (2026-12-30). */
     var forumLine = el('p', 'cb-quiet cb-forum-line');
     forumLine.appendChild(document.createTextNode('For what needs longer than two weeks: '));
     var forumLink = el('a', null, 'the forums');
     forumLink.href = '/forum.html';
     forumLine.appendChild(forumLink);
     forumLine.appendChild(document.createTextNode(forumPass(state.pass) ? '.' : ', for claimed usernames.'));
-    chanSec.appendChild(forumLine);
+    if (!chat) chanSec.appendChild(forumLine);
     /* THE WORLD ROOM, beside it (Ryan, 2026-10-19): every room on one page,
        with which are active now and which have a call going. Left off in the
-       World room itself, which is where it would send you. */
-    if (!worldHere()) {
+       World room itself, which is where it would send you. On the chat page
+       it is under Who's around, so the messages have its row (2026-12-30). */
+    if (chat || !worldHere()) {
       var worldLine = el('p', 'cb-quiet cb-world-line');
       worldLine.appendChild(document.createTextNode('For a list of active rooms and calls: '));
       var worldLink = el('a', null, 'the World room');
       worldLink.href = '/' + WORLD_CALL + '.html';
       worldLine.appendChild(worldLink);
       worldLine.appendChild(document.createTextNode('.'));
-      chanSec.appendChild(worldLine);
+      if (!chat) chanSec.appendChild(worldLine);
     }
     /* WHO'S ONLINE, under Who's around. Ryan, 2026-10-07: "Folks are
        wanting to know who's around and are having a hard time connecting right
@@ -1960,6 +1973,7 @@
     aroundRow.appendChild(wcall);
     aroundRow.appendChild(showWin);
     aroundSec.appendChild(aroundRow);
+    if (chat && worldLine) aroundSec.appendChild(worldLine);
     var online = this.online = el('div', 'cb-online');
     online.id = 'cb-online';
     online.hidden = true;
@@ -2809,7 +2823,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1bb36d08b2';
+    sheet.href = '/cb.css?v=f4be941cc7';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5771,6 +5785,9 @@
     /* MORE (Ryan's ask, 2026-10-27): what the room is about is one line here,
        and More, beside the way into the room, shows the rest, only while
        there is more to show. A screen reader reads it all, clamped or not.
+       Since 2026-12-30 all of it is on one line where there is room, and a
+       moderator's Edit description is under More, so More is always there for
+       a moderator.
        A new channel starts at one line again. See chatAboutFit. */
     var more = this.chatAboutMore = el('button', 'cb-help-btn cb-chat-more', 'More');
     more.type = 'button';
@@ -5784,6 +5801,7 @@
       more.setAttribute('aria-expanded', String(open));
       more.textContent = open ? 'Less' : 'More';
       more.setAttribute('aria-label', (open ? 'Less' : 'More') + ' of what the room is about');
+      me.chatAboutFit();
     });
     go.appendChild(more);
     /* EDIT, for a moderator (Ryan's ask, 2026-12-26): the line becomes a box
@@ -5811,11 +5829,16 @@
     this.chatOpen(false);
   };
 
-  // More is there only while the line is cut short, or open.
+  // More is there only while the line is cut short, or open, or for a
+  // moderator, whose Edit description it shows. With no line there is no More,
+  // and Edit stands by itself.
   Radio.prototype.chatAboutFit = function () {
-    var a = this.chatAbout, more = this.chatAboutMore;
-    if (!more || a.classList.contains('cb-chat-about--open')) return;
-    more.hidden = a.hidden || a.scrollHeight <= a.clientHeight + 1;
+    var a = this.chatAbout, more = this.chatAboutMore, base = !!this.state.base;
+    if (!more) return;
+    var open = a.classList.contains('cb-chat-about--open');
+    this.chatAboutBtn.hidden = !base || !(open || a.hidden);
+    if (open) return;
+    more.hidden = a.hidden || (!base && a.scrollHeight <= a.clientHeight + 1);
   };
 
   /* What is under a channel's name: a moderator's words where there are some,
@@ -7264,6 +7287,7 @@
     box.autocomplete = 'off';
     box.spellcheck = false;
     box.maxLength = 400;
+    box.placeholder = 'Search the channels';
     box.setAttribute('enterkeyhint', 'search');
     box.setAttribute('aria-describedby', 'cb-search-hint-more');
     var go = el('button', 'cb-btn', 'Search');
@@ -7298,12 +7322,14 @@
     hint.classList.add('cb-search-hint');
     form.appendChild(lab);
     form.appendChild(row);
-    form.appendChild(hint);
 
-    /* FILTERS, as fields: the same filters as the typed ones, in words. */
+    /* FILTERS, as fields: the same filters as the typed ones, in words. How
+       to search, which is about typing them, is first in here since
+       2026-12-30, and the box is one row, so the messages have the rest. */
     var fl = this.searchFilters = el('div', 'cb-search-filters');
     fl.id = 'cb-search-filters';
     fl.hidden = true;
+    fl.appendChild(hint);
     function field(id, words, input) {
       var f = el('div', 'cb-search-field');
       var l = el('label', 'cb-lab', words);
@@ -7723,15 +7749,17 @@
     this.chanH.appendChild(document.createTextNode(world ? 'World' : room.name));
     var aboutNow = chatAboutNow(room);
     if (this.chatAboutForm && this.chatAboutForm.cbTag !== tuned) this.chatAboutShut();
-    this.chatAboutBtn.hidden = !this.state.base;
     if (aboutNow !== this.chatAbout.textContent) {
       this.chatAbout.textContent = aboutNow;
       this.chatAbout.hidden = !aboutNow;
       if (this.chatAbout.classList.contains('cb-chat-about--open')) this.chatAboutMore.click();
-      this.chatAboutFit();
     }
+    this.chatAboutFit();
     this.chatGoLink.href = room.path;
-    this.chatGoLink.textContent = world ? 'Go to the World room' : room.forum ? 'Go to ' + room.name + ' in the forums' : 'Go to ' + room.name;
+    // Short, because the name is right above it; a screen reader hears which.
+    var goWords = room.forum ? 'Go to the category' : 'Go to the room';
+    this.chatGoLink.textContent = goWords;
+    this.chatGoLink.setAttribute('aria-label', goWords + ': ' + (world ? 'World' : room.name));
     this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? this.topH.textContent : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'Conversations') : world ? 'World' : '#' + room.name);
     if (this.chatAfterPick) {
       this.chatAfterPick = false;
@@ -19401,7 +19429,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1bb36d08b2';
+    sheet.href = '/cb.css?v=f4be941cc7';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19911,7 +19939,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1bb36d08b2';
+    sheet.href = '/cb.css?v=f4be941cc7';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19994,7 +20022,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1bb36d08b2';
+    sheet.href = '/cb.css?v=f4be941cc7';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

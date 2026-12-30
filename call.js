@@ -75,6 +75,10 @@
     } else if (kind === 'chat') {
       // A speech bubble, the chat page's own (2026-10-30), as on its Chat tab.
       add('path', { d: 'M3.5 4.5h13v9H9.5l-4 3.2v-3.2h-2z', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linejoin': 'round' });
+    } else if (kind === 'forums') {
+      // Two bubbles, one answering the other: the forums, on the chat page's bar (2026-12-30).
+      add('path', { d: 'M13 6.5V3H2.5v8.5H4v2.8l2.6-2.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      add('path', { d: 'M8 8h9.5v6.5H16v2.8l-3-2.8H8z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
     } else if (kind === 'fold') {
       // Fold away (2026-10-30, the word made room for Chat): folding down onto a line.
       add('path', { d: 'M5 6.5l5 5 5-5M4 15.5h12', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -397,7 +401,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1bb36d08b2';
+    sheet.href = '/cb.css?v=f4be941cc7';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);

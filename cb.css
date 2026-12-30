@@ -2395,8 +2395,12 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-radio--chat .cb-chan-top > .cb-h:focus { outline: none; }
 .cb-radio--chat .cb-chan-top > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-chan-hash { margin-right: .15em; }
-.cb-chat-head { display: grid; gap: 2px; font-size: calc(14px * var(--ease-text, 1)); }
-/* What the room is about, which can be a paragraph: three lines at most here,
+.cb-chat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: calc(14px * var(--ease-text, 1)); }
+.cb-chat-head > .cb-chat-about { flex: 1 1 11rem; min-width: 0; }
+.cb-chat-head > .cb-chat-about--open, .cb-chat-head > .cb-chat-aboutform { flex: 1 1 100%; }
+.cb-chat-head > .cb-chat-go { flex: none; max-width: 100%; }
+/* What the room is about, which can be a paragraph: one line at most here,
+   beside the way into the room (2026-12-30),
    and all of it to a screen reader, which is never clamped. */
 .cb-chat-about {
   overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1;
@@ -2599,7 +2603,8 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-search-form .cb-lab { margin: 0; }
 .cb-search-row { align-items: center; }
 .cb-search-words { flex: 1 1 14em; min-width: 0; }
-.cb-search-hint { margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
+.cb-search-words::placeholder { color: var(--cb-amber-2); opacity: 1; }
+.cb-search-hint { grid-column: 1 / -1; margin: 0; font-size: calc(13px * var(--ease-text, 1)); }
 .cb-search-said:empty { display: none; }
 .cb-search-filters { display: grid; gap: 8px 12px; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); align-items: end; }
 .cb-search-filters[hidden], .cb-search-res[hidden] { display: none; }
@@ -2623,6 +2628,15 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: 700; text-deco
 .cb-search-more { display: block; margin: 10px auto 0; }
 .cb-search-more[hidden] { display: none; }
 @media (min-width: 1000px) {
+  /* ONE ROW (Ryan's ask, 2026-12-30): on a wide window the heading and the
+     box's label are for a screen reader, and the box and its buttons say the
+     rest, so the messages have their height. The part is positioned, so the
+     two are never placed against the column (the band of nothing, once). */
+  .cb-radio--chat .cb-sec--search { position: relative; }
+  .cb-radio--chat .cb-search-words { flex-basis: 9em; }
+  .cb-radio--chat .cb-sec--search > .cb-h, .cb-radio--chat .cb-search-form > .cb-lab {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
   .cb-radio--chat .cb-col--b > .cb-sec--search { flex: none; }
   .cb-radio--chat .cb-col--b > .cb-sec--search.cb-sec--searching { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
   .cb-radio--chat .cb-sec--searching > * { flex: none; }

@@ -5263,6 +5263,12 @@ edits are a second chat in a file of its own** (two copies of the message log, w
 layout into `love-cb`**, and **listening to every channel at once for live dots**: the dots are Unreads', which asks
 nothing new, and a listen per channel would tell us where everybody is reading.
 
+**THE TOP OF THE CHAT'S MIDDLE IS KEPT TO THREE ROWS, BECAUSE EVERY ROW THERE IS A ROW OF MESSAGES.** Ryan's ask, 2026-12-30: on a wide
+window Search is one row (its heading and label for a screen reader, `How to search` first under Filters), the channel's name has its buttons
+beside it, and what it is for shares a line with Go to the room and More, a moderator's Edit description under More (`chatAboutFit`). Forums is
+an icon on the chat page's bar and the World room's line is under Who's around; elsewhere the radio's bar is full, so both lines stay under the
+channel. The friendly edit is one more helpful line under the channel's name.
+
 **THE STRIP UNDER THE CHAT'S CHANNELS IS A SHORTCUT, AND IT NEVER SAYS WHAT IT CANNOT KNOW.** Ryan's ask and choice, 2026-12-30, after
 Discord's: `meMake` in `cb.js`, on the chat page's wide window, a grid row of its own under column a (`.cb-me`), so nothing in the column
 is ever behind it: your worn avatar (`meLoad`, one `/cb/avatars` when the chat opens and on `love-avatars`), your username, your chat status
