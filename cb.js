@@ -1444,6 +1444,8 @@
     ib.setAttribute('aria-expanded', 'false');
     ib.setAttribute('aria-controls', 'cb-ib-panel');
     ib.addEventListener('click', function () { me.setInbox(me.ibPanel.hidden); });
+    // The chat page's list has the Inbox in it, by name (Ryan, 2026-12-30).
+    ib.hidden = chat;
     name.appendChild(ib);
     /* CHAT (Ryan's proposal, 2026-10-30): a speech bubble beside the Inbox
        that opens the chat page on this room's channel, or on World where the
@@ -1664,8 +1666,10 @@
        2026-10-24: under the whole list of channels, it took a lot of scrolling
        to reach), and what is about the channel picked and who is around stand
        on the right, after the channel, the way chat lays them out. See
-       chatMake. Unreads is made first there, so the groove is under it. */
-    var newSec = this.newSec = chat ? part('cb-sec--new', 'Unreads', 0) : null;
+       chatMake. Unreads was a part of its own above them until 2026-12-30;
+       it is the first row of the list's Inbox now, and what the part held is
+       in the middle when that row is opened (chatViewTop). */
+    var newSec = this.newSec = chat ? el('div', 'cb-top-new') : null;
     var chansSec = chat ? part('cb-sec--chans', 'Channels', 0) : null;
     /* ON YOUR PAGE You is the wide column, Past notifications beside it, and
        Unreads, Messages and Your radio after them. Where you are, the channel,
@@ -2805,7 +2809,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a52079a5b';
+    sheet.href = '/cb.css?v=b1910a8d9b';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -3771,7 +3775,7 @@
     this.set.hidden = folded;
     this.sizer.hidden = folded;
     this.tpBtn.hidden = folded;
-    this.ibBtn.hidden = folded;
+    this.ibBtn.hidden = folded || inChat();
     this.breakBarBtn.hidden = !folded;
     if (folded && !this.tpPanel.hidden) this.setTeleport(false);
     if (folded && !this.ibPanel.hidden) this.setInbox(false);
@@ -4355,7 +4359,7 @@
     btn.setAttribute('aria-label', (shown ? 'Hide ' : 'Show ') + 'this message from somebody you ' + (kind === 'blocked' ? 'blocked' : 'ignore'));
   };
   /* Ignore, block, stop ignoring or unblock somebody, from a profile, a
-     message's three dots or the lists under All messages. The answer is your
+     message's three dots or the lists under Conversations. The answer is your
      conversations, which carry both lists. */
   Radio.prototype.hushCall = function (body, done, tellIt) {
     var me = this;
@@ -4498,7 +4502,7 @@
       ig.type = 'button';
       ig.setAttribute('aria-label', 'Ignore ' + m.handle + ': fold their messages away for you, and they are not told');
       ig.addEventListener('click', function () {
-        me.hushCall({ ignore: m.handle }, m.handle + ' is ignored. Their messages are folded away for you, with Show it on each, and nothing they say notifies you. They are not told. Stop ignoring them from their profile or under All messages.')
+        me.hushCall({ ignore: m.handle }, m.handle + ' is ignored. Their messages are folded away for you, with Show it on each, and nothing they say notifies you. They are not told. Stop ignoring them from their profile or under Conversations.')
           // The dots fold away with the message, so the keyboard goes to its Show it.
           .then(function (r) { var b = r && li.querySelector(':scope > .cb-hush .cb-hush__show'); if (b) b.focus(); });
       });
@@ -5345,15 +5349,18 @@
     // After Community. With no order yet because the street could not be
     // reached, it is there with Look again and nothing under it.
     groups.splice(2, 0, { key: 'recent', name: 'Recently active', rooms: chatRecent(groups), again: !!(radio && radio.chatActLost && !radio.chatOrder) });
-    /* THE SHORT LIST, above Information (Ryan's go, 2026-12-30, after Slack's):
-       Mentions, All messages and, while there is one, Drafts, each opening in
-       the middle. Unreads is not among them, because its own part is straight
-       above the channels already. A dot at most, never a number. */
-    var top = [];
-    if (radio && forumPass(s.pass)) top.push({ top: 'mentions', tag: 'top|mentions', name: 'Mentions' });
-    if (radio && radio.dmBox) top.push({ dm: '', name: 'All messages' });
-    if (radio && radio.topSec && (radio.draftList().length || (radio.chatView === 'top' && radio.topWhich === 'drafts'))) top.push({ top: 'drafts', tag: 'top|drafts', name: 'Drafts' });
-    groups.unshift({ key: 'top', name: 'Shortcuts', rooms: top });
+    /* THE INBOX AND THE OUTBOX, above Information (Ryan's ask, 2026-12-30), in
+       place of the bar's tray and the Unreads part, on this page only: each
+       row opens in the middle (chatViewTop). What is new is listed straight
+       under Unreads as well (newsShown), so it is still one press away. A dot
+       at most, never a number. */
+    if (radio && radio.topSec) {
+      var tops = function (list) { return list.map(function (k) { return { top: k, tag: 'top|' + k, name: TOP_SAYS[k][0] }; }); };
+      groups.unshift(
+        { key: 'inbox', name: 'Inbox', rooms: tops(forumPass(s.pass) ? ['unreads', 'mentions', 'replies', 'saved', 'remind'] : ['unreads'])
+          .concat(radio.dmBox ? [{ dm: '', name: 'Conversations' }] : []) },
+        { key: 'outbox', name: 'Outbox', rooms: tops(['drafts', 'sent']) });
+    }
     return groups.filter(function (g) { return g.rooms.length || g.again; });
   }
 
@@ -5433,18 +5440,18 @@
 
   /* BACK AND FORWARD THROUGH THE CHAT PAGE (Ryan's ask, 2026-10-29). A
      channel and Events are already in the address, so going to one is a step
-     in the tab's history. A conversation, All messages and a search's results
+     in the tab's history. A conversation, Conversations and a search's results
      are never in the address, which goes into the browser's history: so each
      is a step with the same address as the channel under it, and the step
      holds a key and which kind of view it is (loveChat), never a name or a
      word. Who the conversation was with is kept in this page's memory
      (chatMemo) and goes when it closes, so a step back to a conversation
-     after a reload is All messages, and to a search whose words have gone,
+     after a reload is Conversations, and to a search whose words have gone,
      the channel. steps.js's rule for tasks, the office and the forums, in the
      radio's own file. A view is recorded once the change that made it is
      done (a microtask later), so opening a conversation from Events is one
      step and not three; walking the history replaces rather than pushes. */
-  var CHAT_VIEWS = /^(channel|events|all|dm|search|mentions|drafts)$/;
+  var CHAT_VIEWS = /^(channel|events|all|dm|search|unreads|mentions|replies|saved|remind|drafts|sent)$/;
   var chatMemo = {}, chatWalking = false;
   function chatStepOf(s) {
     var x = s && typeof s === 'object' ? s.loveChat : null;
@@ -5502,7 +5509,7 @@
     } else if (st && st.view === 'search' && radio.searchQ) {
       chatTake(false, true);
       radio.chatViewSearch();
-    } else if (st && (st.view === 'mentions' || st.view === 'drafts')) {
+    } else if (st && TOP_SAYS[st.view]) {
       chatTake(false, true);
       radio.chatViewTop(st.view);
     } else chatTake(false);
@@ -5547,8 +5554,8 @@
     if (!btn) { this.histSaid.textContent = ''; return; }
     btn.focus();
     var v = chatNowView(), room = chatRoom();
-    var says = v.view === 'dm' ? (isGroup(v.handle) ? 'The group ' : 'With ') + dmName(v.handle) : v.view === 'all' ? 'All messages' : v.view === 'events' ? 'Events'
-      : v.view === 'search' ? 'Search results' : v.view === 'mentions' ? 'Mentions' : v.view === 'drafts' ? 'Drafts' : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
+    var says = v.view === 'dm' ? (isGroup(v.handle) ? 'The group ' : 'With ') + dmName(v.handle) : v.view === 'all' ? 'Conversations' : v.view === 'events' ? 'Events'
+      : v.view === 'search' ? 'Search results' : TOP_SAYS[v.view] ? TOP_SAYS[v.view][0] : room.tag === WORLD_CALL ? 'World' : '#' + room.name;
     // Emptied first, so the same words twice are still said twice.
     this.histSaid.textContent = '';
     setTimeout(function () { if (radio === me) me.histSaid.textContent = 'Now showing ' + says + '.'; }, 50);
@@ -5570,7 +5577,7 @@
        the room a channel has): on the chat page your conversations are listed
        with the channels, and the one picked takes the channel's place in the
        middle. The Messages part stands there, after the channel, shown only
-       while a conversation or All messages is picked, and the right-hand
+       while a conversation or Conversations is picked, and the right-hand
        column has no Messages of its own. See chatViewDm. */
     this.chatChan = chanSec;
     this.chatView = 'channel';
@@ -5581,6 +5588,8 @@
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
     this.topMake();
     this.chatFolded = {};
+    // Whether the Inbox and the Outbox are folded is remembered; the other groups open afresh.
+    (Array.isArray(this.state.chatShut) ? this.state.chatShut : []).forEach(function (k) { if (k === 'inbox' || k === 'outbox') me.chatFolded[k] = true; });
     this.chatLinks = [];
     var t = this.chatToggle = el('button', 'cb-btn cb-chans-toggle');
     t.type = 'button';
@@ -5697,7 +5706,7 @@
         if (narrow) me.topH.focus();
         return;
       }
-      // A conversation, or All messages, which are not in the address.
+      // A conversation, or Conversations, which are not in the address.
       if (a.dataset.dm != null) {
         e.preventDefault();
         if (a.dataset.dm) me.dmOpen(a.dataset.dm);
@@ -6596,7 +6605,7 @@
     this.chatFilmDraw();
   };
 
-  /* A conversation, or All messages, in the middle: the channel steps out of
+  /* A conversation, or Conversations, in the middle: the channel steps out of
      the way and the Messages part takes its place. The channel's radio goes
      on listening, as it does with Messages open anywhere, and its messages are
      not counted as read while you are not looking at them (readTick). */
@@ -6664,15 +6673,21 @@
     this.chatView = 'channel';
   };
 
-  /* MENTIONS AND DRAFTS, IN THE MIDDLE (Ryan's go, 2026-12-30): the short list
-     above Information opens each where the channel was, as Events opens, and
-     the channel goes on listening. MENTIONS is the Inbox's Mentions tab with
-     more room, drawn by the same function from the same answer: asked for when
-     it is opened and on Look again, and kept nowhere. DRAFTS is draftList,
-     out of this page's memory; it asks nothing and sends nothing. */
+  /* THE INBOX'S AND THE OUTBOX'S ROWS, IN THE MIDDLE (Ryan's asks, 2026-12-30):
+     each opens where the channel was, as Events opens, and the channel goes on
+     listening. The Inbox's are its tray's tabs elsewhere, drawn by the same
+     functions from the same answers, asked for when a row is opened and on Look
+     again; Unreads is the part's own list, words and Follow every room. DRAFTS
+     is draftList, out of this page's memory; it asks nothing and sends nothing.
+     SENT is a search for what you have said (sentLoad), and keeps nothing. */
   var TOP_SAYS = {
+    unreads: ['Unreads', 'What has been said since you last read it, on World, in the rooms you follow and in your conversations.'],
     mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
-    drafts: ['Drafts', 'What you have written and not sent, on each channel and in each conversation. Drafts are kept only in this page, so they go when it closes or reloads, and nobody else ever sees them.']
+    replies: ['Replies to you', 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this, and kept nowhere. Replies in a conversation are in the conversation.'],
+    saved: ['Bookmarks', 'Messages you bookmarked, under a message’s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'],
+    remind: ['Reminders', 'Messages you asked to be reminded about, under a message’s three dots, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'],
+    drafts: ['Drafts', 'What you have written and not sent, on each channel and in each conversation. Drafts are kept only in this page, so they go when it closes or reloads, and nobody else ever sees them.'],
+    sent: ['Sent', 'What you have said on the channels you can hear, the newest first, while it is still there. Worked out when you open this, and kept nowhere. What you have said to somebody in a conversation is in the conversation.']
   };
   Radio.prototype.topMake = function () {
     var me = this, sec = this.topSec;
@@ -6686,14 +6701,40 @@
     this.topNone = el('p', 'cb-quiet');
     this.topAgain = el('button', 'cb-btn cb-ib-again', 'Look again');
     this.topAgain.type = 'button';
-    this.topAgain.addEventListener('click', function () { me.ibLoad('mentions', true, me.topList, me.topNone); });
+    this.topAgain.addEventListener('click', function () { me.topAsk(true); });
+    this.topMore = el('button', 'cb-btn cb-ib-again', 'More');
+    this.topMore.type = 'button';
+    this.topMore.hidden = true;
+    this.topMore.addEventListener('click', function () { me.sentLoad(me.sentPage + 1); });
     this.topSaid = el('p', 'cb-said');
     this.topSaid.setAttribute('role', 'status');
     this.topUndo = el('button', 'cb-btn cb-ib-again', 'Put it back');
     this.topUndo.type = 'button';
     this.topUndo.hidden = true;
     this.topUndo.addEventListener('click', function () { me.draftBack(); });
-    [this.topAbout, this.topSaid, this.topUndo, this.topList, this.topNone, this.topAgain].forEach(function (x) { sec.appendChild(x); });
+    [this.topAbout, this.topSaid, this.topUndo, this.topList, this.newSec, this.topNone, this.topMore, this.topAgain].forEach(function (x) { sec.appendChild(x); });
+    // What is new, straight under the Unreads row: kept, so drawing the channels again moves nothing in it.
+    this.newUnder = el('ul', 'cb-new-list cb-new-under');
+    this.newUnder.hidden = true;
+    this.newUnder.setAttribute('aria-label', 'Something new');
+  };
+  // Asked when a row is opened and on Look again, never on a timer.
+  Radio.prototype.topAsk = function (again) {
+    if (this.topWhich === 'sent') this.sentLoad(0);
+    else this.ibLoad(this.topWhich, again, this.topList, this.topNone);
+  };
+  /* The dots on the Inbox: Unreads while something is new, Reminders while one
+     has come due, and the heading for either while it is folded. */
+  Radio.prototype.topMarks = function () {
+    var me = this, due = !!(this.news && this.news.due), any = !!this.newsAny;
+    (this.chatLinks || []).forEach(function (x) {
+      if (!x.top) return;
+      var on = x.top === 'unreads' ? any : x.top === 'remind' ? due : false;
+      markNew(x.a, on);
+      x.a.classList.toggle('cb-chan--new', on);
+      if (x.top === 'drafts') me.draftMark(x, me.draftList().length > 0, ' unsent');
+    });
+    (this.chatGroupEls || []).forEach(function (g) { if (g.key === 'inbox') markNew(g.button, (any || due) && !!me.chatFolded.inbox); });
   };
   Radio.prototype.chatViewTop = function (which) {
     var there = this.chatView === 'top' && this.topWhich === which;
@@ -6710,11 +6751,13 @@
     this.topSaid.textContent = '';
     this.topUndo.hidden = true;
     this.draftLast = null;
-    this.topAgain.hidden = which !== 'mentions';
+    this.topAgain.hidden = which === 'drafts' || which === 'unreads';
+    this.topMore.hidden = true;
+    this.newSec.hidden = which !== 'unreads';
     this.topList.textContent = '';
     this.topNone.hidden = true;
-    if (which === 'mentions') this.ibLoad('mentions', false, this.topList, this.topNone);
-    else this.topDraw();
+    if (which === 'drafts') this.topDraw();
+    else if (which !== 'unreads') this.topAsk(false);
     if (inApp()) this.appTo('chat');
     this.chatShown();
   };
@@ -7282,10 +7325,11 @@
       var on = x.dm != null ? dmView && fold(x.dm) === fold(with_) : !dmView && !evView && !topView && x.tag === tuned;
       if (on) { x.a.setAttribute('aria-current', x.dm != null ? 'true' : 'page'); focus = focus || x.a; } else x.a.removeAttribute('aria-current');
       var t = x.dm == null && n && n.latest && n.latest[x.tag];
-      // All messages has the dot while anybody at all has written.
-      var fresh = x.dm === '' ? !on && dmsNew.length > 0 : x.dm != null ? !on && dmsNew.indexOf(fold(x.dm)) >= 0 : !on && !!t && t > ((n.read && n.read[x.tag]) || 0);
+      // Conversations has the dot while anybody at all has written.
+      var fresh = x.dm === '' ? !on && dmsNew.length > 0 : x.dm != null ? !on && dmsNew.indexOf(fold(x.dm)) >= 0 : !on && !!t && t > me.readTo(x.tag);
       if (fresh !== x.a.classList.contains('cb-chan--new')) { markNew(x.a, fresh); x.a.classList.toggle('cb-chan--new', fresh); }
     });
+    this.topMarks();
     this.chatRove(focus);
     var world = tuned === WORLD_CALL;
     /* THE TAB SAYS WHAT IS IN THE MIDDLE (2026-12-29). A title goes into the
@@ -7307,7 +7351,7 @@
     }
     this.chatGoLink.href = room.path;
     this.chatGoLink.textContent = world ? 'Go to the World room' : room.forum ? 'Go to ' + room.name + ' in the forums' : 'Go to ' + room.name;
-    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'All messages') : world ? 'World' : '#' + room.name);
+    this.chatToggle.textContent = 'Channels: ' + (evView ? 'Events' : topView ? TOP_SAYS[this.topWhich][0] : dmView ? (with_ ? (isGroup(with_) ? 'the group ' : 'messages with ') + dmName(with_) : 'Conversations') : world ? 'World' : '#' + room.name);
     if (this.chatAfterPick) {
       this.chatAfterPick = false;
       (evView ? this.evH : this.chanH).focus();
@@ -7317,12 +7361,12 @@
     this.chatCallers();
   };
   // "draft", in words, beside a channel or a conversation with one waiting.
-  Radio.prototype.draftMark = function (x, on) {
+  Radio.prototype.draftMark = function (x, on, words) {
     var note = x.a.querySelector(':scope > .cb-chan-draft');
     if (on === !!note) return;
     if (note) note.remove();
     else {
-      note = el('span', 'cb-chan-note cb-chan-draft', ' draft');
+      note = el('span', 'cb-chan-note cb-chan-draft', words || ' draft');
       x.a.insertBefore(note, x.a.querySelector(':scope > .cb-chan-call, :scope > .cb-new'));
     }
     // A conversation is named in full, so its name says it too.
@@ -7425,6 +7469,8 @@
     var on = this.box.getRootNode().activeElement, keep = on && on.classList && on.classList.contains('cb-chan') ? on.dataset.tag : null;
     // A room under several tags has a link in each: come back to the same one.
     var keepIn = keep && on.closest('.cb-chan-list') ? on.closest('.cb-chan-list').id : '';
+    // What is new under Unreads is moved, not drawn again, so the keyboard goes back to it.
+    var under = on && this.newUnder.contains(on) ? on : null;
     this.chatDmAll = null;
     box.textContent = '';
     this.chatLinks = [];
@@ -7437,9 +7483,8 @@
       var ul = el('ul', 'cb-chan-list');
       ul.id = 'cb-chans-' + g.key;
       b.setAttribute('aria-controls', ul.id);
-      // The short list at the top needs no heading, and does not fold.
-      if (g.key === 'top') ul.setAttribute('aria-label', g.name);
-      else { h.appendChild(b); wrap.appendChild(h); }
+      h.appendChild(b);
+      wrap.appendChild(h);
       g.rooms.forEach(function (r) {
         var li = el('li'), a;
         /* EVENTS, a list and no channel, so with no menu, and saying "on now"
@@ -7481,7 +7526,8 @@
         }
         a.tabIndex = -1;
         li.appendChild(a);
-        // A channel's own menu, beside it, and a conversation's (see chanMenu); All messages has none.
+        if (r.top === 'unreads') li.appendChild(me.newUnder);
+        // A channel's own menu, beside it, and a conversation's (see chanMenu); Conversations has none.
         if (!r.ev && !r.top && (r.dm == null || r.dm)) {
           li.className = 'cb-chan-row';
           var mb0 = el('button', 'cb-btn cb-ico cb-chan-menu');
@@ -7522,6 +7568,11 @@
       if (me.chatArranging && chatSortable(g.key)) me.chatDrags(ge);
       b.addEventListener('click', function () {
         me.chatFolded[g.key] = !me.chatFolded[g.key];
+        if (g.key === 'inbox' || g.key === 'outbox') {
+          me.state.chatShut = ['inbox', 'outbox'].filter(function (k) { return me.chatFolded[k]; });
+          save(me.state);
+        }
+        me.topMarks();
         me.chatFilter();
       });
     });
@@ -7533,6 +7584,7 @@
       var again = (keepIn && box.querySelector('#' + CSS.escape(keepIn) + ' ' + sel)) || box.querySelector(sel);
       if (again) again.focus();
     }
+    if (under) under.focus();
   };
 
   /* What the box finds, in each group's own order. A folded group opens
@@ -7550,8 +7602,8 @@
       });
       var fq = fold(q);
       if ('events'.indexOf(fq) >= 0) hit.events = true;
-      this.chatLinks.forEach(function (x) { if (x.top && x.top.indexOf(fq) >= 0) hit[x.tag] = true; });
-      this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'all messages').indexOf(fq) >= 0) hit[x.tag] = true; });
+      this.chatLinks.forEach(function (x) { if (x.top && fold(TOP_SAYS[x.top][0]).indexOf(fq) >= 0) hit[x.tag] = true; });
+      this.chatLinks.forEach(function (x) { if (x.dm != null && fold(x.dm ? x.room.name : 'conversations').indexOf(fq) >= 0) hit[x.tag] = true; });
       // A tag's name finds the channels under it: "pets" finds the Pets group whole.
       (this.chatGroupEls || []).forEach(function (g) {
         if (g.key.indexOf('tag-') !== 0 || fold(g.name).indexOf(fq) < 0) return;
@@ -8932,7 +8984,7 @@
               var blk = btn('Block ' + whose, function () { sure.hidden = false; blk.hidden = true; no.focus(); });
               var sure = el('div', 'cb-forget-sure');
               sure.hidden = true;
-              sure.appendChild(el('p', null, 'Blocking ' + whose + ' does everything Ignore does, and stops them messaging you or giving you props, and you them, and deletes your conversation for both of you. They are not told. You can unblock them here or under All messages.'));
+              sure.appendChild(el('p', null, 'Blocking ' + whose + ' does everything Ignore does, and stops them messaging you or giving you props, and you them, and deletes your conversation for both of you. They are not told. You can unblock them here or under Conversations.'));
               var yes = el('button', 'cb-btn', 'Yes, block ' + whose);
               yes.type = 'button';
               var no = el('button', 'cb-btn', 'Not now');
@@ -12746,6 +12798,14 @@
     call('/cb/unread', { body: { read: what, t: newest } }, this.state.pass).catch(function () { /* the next look asks again */ });
   };
 
+  /* How far you have read a channel: what the street says, or what this page
+     has told it since, whichever is later. As the page opens, the street's
+     answer can be from just before the page's own report reached it. */
+  Radio.prototype.readTo = function (tag) {
+    var n = this.news, sent = this.readSent || {};
+    return Math.max((n && n.read && n.read[tag]) || 0, sent['ch|' + tag] || 0);
+  };
+
   // This page's room, if it is one Unreads and Follow can name.
   function followable() {
     var here = hereRoom();
@@ -12817,9 +12877,11 @@
     if (inChat()) this.chatShown();
     var me = this, n = this.news, claimed = forumPass(this.state.pass);
     var tuned = this.tunedRoom() || WORLD_CALL, here = followable();
+    // On the chat page the channel picked is not being read while something else is in the middle.
+    var covered = inChat() && !!this.chatView && this.chatView !== 'channel';
     function fresh(tag) {
       var t = n && n.latest && n.latest[tag];
-      return !!t && t > ((n.read && n.read[tag]) || 0) && tag !== tuned;
+      return !!t && t > me.readTo(tag) && (tag !== tuned || covered);
     }
     markNew(this.worldBtn, fresh(WORLD_CALL));
     markNew(this.roomBtn, !!here && fresh(here.tag));
@@ -12839,18 +12901,19 @@
     markNew(this.ibBtn, items.length > 0 || !!(n && n.due));
     this.newsAny = items.length > 0;
     this.foldMarks();
+    if (inChat() && this.newUnder) this.topMarks();
     if (this.ibTabs) markNew(this.ibTabs.remind, !!(n && n.due));
     var sig = JSON.stringify([claimed, items.map(function (x) { return x.key; }), here && here.tag, follow.length > 0, all]);
     if (sig === this.newSig) return;
     this.newSig = sig;
-    var hint = follow.length || all ? '' : 'Follow a room, with Follow this room under Channel, and it is listed here whenever something new is said there; or follow every room, below.';
+    var hint = follow.length || all ? '' : 'Follow a room, with ' + (inChat() ? 'Follow beside a channel\u2019s name' : 'Follow this room under Channel') + ', and it is listed here whenever something new is said there; or follow every room, below.';
     var none = !claimed
       ? 'Claim your username, under Account, and the radio marks what is new to you and lists it here.'
       : items.length ? hint : 'Nothing new in World, ' + (all ? 'any room' : 'the rooms you follow') + ' or your messages.' + (hint ? ' ' + hint : '');
     /* The same list, drawn in the Unreads part and in the Inbox's Unreads tab
        from the one set of items, so the two can never disagree. */
     var at = this.box.getRootNode().activeElement;
-    [[this.newList, this.newNone], [this.ibNewList, this.ibNewNone]].forEach(function (pair) {
+    [[this.newList, this.newNone], [this.ibNewList, this.ibNewNone], [this.newUnder, null]].forEach(function (pair) {
       var ul = pair[0], said = pair[1];
       if (!ul) return;
       var keep = at && ul.contains(at) ? at.dataset.newKey : null;
@@ -12872,6 +12935,7 @@
           b.addEventListener('click', function () {
             if (inInbox) me.setInbox(false);
             if (x.world) me.setBand('world');
+            else if (x.room && inChat()) chatGo(x.room.tag);
             else if (x.room) me.setBand('room');
             else { me.setDm(true); me.dmOpen(x.dm); }
           });
@@ -12882,8 +12946,8 @@
       });
       ul.hidden = !items.length;
       // The Follow every room button is under the Unreads part, not in the Inbox.
-      said.textContent = inInbox ? none.replace('every room, below.', 'every room, under Unreads on the radio.') : none;
-      said.hidden = !none;
+      if (said) said.textContent = inInbox ? none.replace('every room, below.', 'every room, under Unreads on the radio.') : none;
+      if (said) said.hidden = !none;
       if (keep) { var again = ul.querySelector('[data-new-key="' + CSS.escape(keep) + '"]'); if (again) again.focus(); }
     });
   };
@@ -13066,6 +13130,7 @@
       if (list && (me.chatView !== 'top' || me.topWhich !== tab)) return;
       if (tab === 'mentions') me.ibMentions(r.body, ul, none);
       else if (tab === 'replies') me.ibReplies(r.body, ul, none);
+      else if (list) me.ibSaved(r.body, tab, ul, none, me.topSaid, me.topH);
       else { me.ibSaved(r.body, 'saved'); me.ibSaved(r.body, 'remind'); }
     }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
   };
@@ -13105,6 +13170,34 @@
     none.hidden = !!ul.firstChild;
     none.textContent = 'Nobody has replied to a message of yours that is still on a channel you can hear.';
   };
+  /* SENT: a search for your own name (searchChannels), a page at a time, so it
+     is every channel you can hear and never a conversation or a room that
+     keeps to itself. Nothing says how many. */
+  Radio.prototype.sentLoad = function (page) {
+    var me = this, ul = this.topList, none = this.topNone;
+    if (this.sentBusy) return;
+    this.sentBusy = true;
+    if (!page) { ul.textContent = ''; none.hidden = false; none.textContent = 'Looking…'; }
+    this.topMore.hidden = true;
+    call('/cb/search', { body: { from: [this.state.handle], order: 'new', page: page } }, this.state.pass).then(function (r) {
+      if (me.chatView !== 'top' || me.topWhich !== 'sent') return;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200 || !r.body || !Array.isArray(r.body.results)) {
+        none.hidden = false;
+        none.textContent = r.status === 429 ? 'That was a lot of looking at once. Wait a minute and look again.' : 'The street could not be reached just now. Look again in a moment.';
+        me.topMore.hidden = !page;
+        return;
+      }
+      me.sentPage = page;
+      var first = null;
+      r.body.results.forEach(function (x) { if (x.message && typeof x.message.id === 'string') { var li = me.ibHit(x); first = first || li; ul.appendChild(li); } });
+      none.hidden = !!ul.firstChild;
+      none.textContent = 'Nothing of yours is on a channel you can hear.';
+      me.topMore.hidden = !r.body.more;
+      if (page && first) { var go = first.querySelector('.cb-hit-jump'); if (go) go.focus(); }
+    }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; })
+      .then(function () { me.sentBusy = false; });
+  };
   Radio.prototype.ibMentions = function (b, ul, none) {
     var me = this;
     ul.textContent = '';
@@ -13131,8 +13224,13 @@
     none.textContent = 'Nobody has @mentioned you on a channel you can hear, or in the forums, in what is there now.';
   };
 
-  Radio.prototype.ibSaved = function (b, which) {
-    var me = this, ul = this.ibPanes[which + 'List'], none = this.ibPanes[which + 'None'];
+  // In the tray's own tab, or where the chat page's middle says.
+  Radio.prototype.ibSaved = function (b, which, ul, none, said, back) {
+    var me = this;
+    ul = ul || this.ibPanes[which + 'List'];
+    none = none || this.ibPanes[which + 'None'];
+    said = said || this.ibSaid;
+    back = back || this.ibTabs[which];
     var list = which === 'saved' ? b.saved : b.remind;
     this.savedIds = {};
     (b.saved || []).forEach(function (x) { me.savedIds[(x.room || WORLD_CALL) + '/' + x.id] = true; });
@@ -13161,16 +13259,16 @@
       off.addEventListener('click', function () {
         var body = which === 'saved' ? { save: { room: x.room, id: x.id }, on: false } : { done: x.r };
         call('/cb/inbox', { body: body }, me.state.pass).then(function (r) {
-          if (r.status !== 200) { me.ibSaid.textContent = (r.body && typeof r.body.error === 'string' && r.body.error !== 'busy') ? r.body.error : 'That did not work just now.'; return; }
+          if (r.status !== 200) { said.textContent = (r.body && typeof r.body.error === 'string' && r.body.error !== 'busy') ? r.body.error : 'That did not work just now.'; return; }
           var next = li.nextElementSibling || li.previousElementSibling;
           li.remove();
           if (which === 'saved') delete me.savedIds[(x.room || WORLD_CALL) + '/' + x.id];
-          me.ibSaid.textContent = which === 'saved' ? 'Bookmark removed.' : x.come ? 'Done.' : 'Reminder cancelled.';
+          said.textContent = which === 'saved' ? 'Bookmark removed.' : x.come ? 'Done.' : 'Reminder cancelled.';
           none.hidden = !!ul.firstChild;
           var btn = next && next.querySelector('.cb-ib-acts button, .cb-ib-acts a');
-          (btn || me.ibTabs[which]).focus();
-          if (which === 'remind' && me.news) { me.news.due = false; me.newsAt = 0; }
-        }, function () { me.ibSaid.textContent = 'The street could not be reached just now.'; });
+          (btn || back).focus();
+          if (which === 'remind' && me.news) { me.news.due = false; me.newsAt = 0; me.newsShown(); }
+        }, function () { said.textContent = 'The street could not be reached just now.'; });
       });
       acts.appendChild(off);
       li.appendChild(acts);
@@ -13404,7 +13502,7 @@
     // ONE CONVERSATION: who with, where it stands, its messages, and the box.
     var talk = this.dmTalk = el('div', 'cb-dm-talk');
     talk.hidden = true;
-    var back = el('button', 'cb-btn cb-dm-back', 'All messages');
+    var back = el('button', 'cb-btn cb-dm-back', 'Conversations');
     back.type = 'button';
     talk.appendChild(back);
     var head = this.dmHead = el('h3', 'cb-h3 cb-dm-with');
@@ -13929,7 +14027,7 @@
     if (b.group) { this.groupState(b); return; }
     box.textContent = '';
     if (b.can === 'blocked') {
-      box.appendChild(el('p', null, 'You have blocked ' + who + '. Unblock them under All messages, and you can write to each other again.'));
+      box.appendChild(el('p', null, 'You have blocked ' + who + '. Unblock them under Conversations, and you can write to each other again.'));
       return;
     }
     if (b.can === 'closed') {
@@ -14325,7 +14423,7 @@
     b.type = 'button';
     var sure = el('div', 'cb-forget-sure');
     sure.hidden = true;
-    sure.appendChild(el('p', null, 'This stops ' + who + ' writing to you, and you to them, deletes your conversation for both of you, and folds their messages away for you on every channel. They are not told: if they try to write, they are told you are not taking messages from them. Report anything first, if you want the moderators to see it. You can unblock them from All messages.'));
+    sure.appendChild(el('p', null, 'This stops ' + who + ' writing to you, and you to them, deletes your conversation for both of you, and folds their messages away for you on every channel. They are not told: if they try to write, they are told you are not taking messages from them. Report anything first, if you want the moderators to see it. You can unblock them from Conversations.'));
     var y = el('button', 'cb-btn', 'Yes, block ' + who);
     y.type = 'button';
     var n = el('button', 'cb-btn', 'Not now');
@@ -15137,8 +15235,8 @@
       }
       markNew(f.btn, on);
     }
-    // The app's Channels tab, while Unreads has something and it is not shown.
-    if (this.appTabs) markNew(this.appTabs.chans, !!this.newsAny && this.appPane !== 'chans');
+    // The app's Channels tab, while the Inbox there has something new or due and it is not shown.
+    if (this.appTabs) markNew(this.appTabs.chans, (!!this.newsAny || !!(this.news && this.news.due)) && this.appPane !== 'chans');
   };
 
   /* PROFILE'S SECTIONS ARE FOLDED UP (Ryan's ask, 2026-10-19: the tray was so
@@ -18668,7 +18766,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a52079a5b';
+    sheet.href = '/cb.css?v=b1910a8d9b';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19175,7 +19273,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a52079a5b';
+    sheet.href = '/cb.css?v=b1910a8d9b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19258,7 +19356,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a52079a5b';
+    sheet.href = '/cb.css?v=b1910a8d9b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

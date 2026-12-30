@@ -2454,7 +2454,7 @@ in conversations; a reply's quote of them says neither who nor what (`drawRe`); 
 `lib.mjs` stops every notification their words would cause** (tellDevices, notifyForum, notifyProps, notifyDm,
 notifyDmCall): a new notifier from a person asks it too. Ignore stops there; Block also refuses DMs both ways (as it
 always did) and props (`giveProp` answers 'closed'). Ignore and Block are on a profile, Ignore under a message's three
-dots, both lists under All messages. **The forums fold the same people** (`hushIt` in `forum.js`): every forums
+dots, both lists under Conversations. **The forums fold the same people** (`hushIt` in `forum.js`): every forums
 answer carries the reader's lists as `me.hush` (`hushFor`), the radio fires `love-hush` when they change, and a post, a
 message copied from the CB into one, a reply's line and a search or Mentions match fold or name nobody. **The friendly edits are telling the other person "so they know why", naming them
 on the folded line, a count of who ignores somebody, a moderator's view of anybody's lists, and taking an ignored
@@ -5281,9 +5281,10 @@ room by room), **how long you have been in the call**, and **a second copy of th
 Slack's drafts: one box serves every channel and one every conversation, and until then the words in it, and a picture, went with you
 into the next. `draftFor` in `cb.js`, called by `bandShown`, `dmOpen` and `dmShowInbox`, says whose the box is now and swaps what is in
 it (words, picture or GIF, reply). **Anything that finishes later than it began (a send, a redraw, a GIF being fetched) asks which draft
-it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. Mentions, All messages and
-Drafts are the short list above Information (`chatViewTop`, the view `top`); Unreads is not in it because its part is straight above the
-channels. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
+it was for**, never what is in the box by then, and a new way to put something in a message box needs the same. **The Inbox and
+the Outbox are the first two groups of the chat page's list** (Ryan's ask, the same day: Unreads, Mentions, Replies to you, Bookmarks, Reminders
+and Conversations; Drafts and Sent), each row opening in the middle (`chatViewTop`, the view `top`), what is new listed straight under
+Unreads (`newUnder`), and that page has no tray and no Unreads part. Sent is a search for your own name (`sentLoad`), never a record. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
 private words on a shared computer, **a number beside Drafts**, and **an icon rail as Slack has**, a fourth column repeating the bar.
 
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
@@ -5411,9 +5412,9 @@ rung", which is a record kept of two people, and a ring that starts on.
 
 **BACK AND FORWARD ON THE CHAT PAGE ARE THE TAB'S HISTORY, AND A STEP HOLDS NO NAME.** Ryan's ask, 2026-10-29: two
 arrows on the chat page's bar (`histGo`, `histShown`), and every view in the middle a step. A channel and Events are steps
-by their `#`; a conversation, All messages and a search's results are pushed by `chatHistStep` with the channel's address
+by their `#`; a conversation, Conversations and a search's results are pushed by `chatHistStep` with the channel's address
 and `loveChat` (a key and the view's kind) in `history.state`, **never the handle or the words**, which are in `chatMemo`,
-this page's memory, so after a reload a conversation step is All messages (steps.js's rule, in cb.js). A view is recorded a
+this page's memory, so after a reload a conversation step is Conversations (steps.js's rule, in cb.js). A view is recorded a
 microtask after the change, so one press is one step; `chatWalk` (popstate and hashchange) restores and replaces, never
 pushes, and `chatTake(first, keep)` changes the channel under a conversation without closing it. Each arrow is pressable
 only while the step that way is on this page (`navigation.entries()`). **Its first build named the method `chatStep`**,

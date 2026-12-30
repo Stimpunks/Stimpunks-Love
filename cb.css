@@ -2449,6 +2449,10 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-note { flex: none; margin-left: 6px; font-size: calc(12px * var(--ease-text, 1)); letter-spacing: .04em; }
 .cb-chan-name { flex: 1 1 auto; min-width: 0; }
 .cb-chan--new .cb-chan-name { font-weight: 700; }
+/* What is new, straight under the Unreads row (newsShown). */
+.cb-new-under { padding: 2px 8px 6px; }
+.cb-new-under[hidden], .cb-top-new[hidden] { display: none; }
+.cb-top-new { display: grid; gap: 8px; justify-items: start; }
 /* A draft waiting, in words beside the name (draftMark). */
 .cb-chan-draft { font-style: italic; }
 .cb-chan > .cb-new { flex: none; align-self: center; }

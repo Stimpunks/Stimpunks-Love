@@ -508,6 +508,17 @@ else:
         fn = re.search(r"Radio\.prototype\." + name + r" = function.*?\n  \};", cb_code, re.S)
         if not fn or asks not in fn.group(0):
             refuse(f"cb.js: {name} finishes after it began, so it must ask which box it was for ({asks}), or it lands in somebody else's.")
+# The Inbox and the Outbox at the top of the channel list (Ryan, 2026-12-30), in place of the bar's tray there.
+if "ib.hidden = chat;" not in cb_code or "this.ibBtn.hidden = folded || inChat();" not in cb_code:
+    refuse("cb.js shows the Inbox's tray on the chat page's bar, where its rows are in the channel list already: one place, not two.")
+if "{ key: 'inbox', name: 'Inbox'" not in cb_code or "{ key: 'outbox', name: 'Outbox'" not in cb_code:
+    refuse("cb.js no longer lists the Inbox and the Outbox at the top of the chat page's channels, and the tray is off its bar, so nothing opens them.")
+sent = re.search(r"Radio\.prototype\.sentLoad = function.*?\n  \};", cb_code, re.S)
+if not sent or "call('/cb/search', { body: { from: [this.state.handle], order: 'new', page: page } }" not in sent.group(0) or re.search(r"\btotal\b|localStorage|\bsave\(|setInterval", sent.group(0)):
+    refuse("Sent must be a search for the reader's own name on the channels they can hear, asked when it is opened, and never kept nor counted.")
+asked = [re.findall(r"Radio\.prototype\.(\w+) = function", cb_code[:m.start()])[-1] for m in re.finditer(r"\.(?:topAsk|sentLoad)\(", cb_code)]
+if not set(asked) <= {"topMake", "topAsk", "chatViewTop"}:
+    refuse(f"cb.js asks for a row of the Inbox or the Outbox from {', '.join(sorted(set(asked)))}: only when it is opened and on a press.")
 if 'id="drafts"' not in (ROOT / "privacy.html").read_text():
     refuse("privacy.html has no #drafts saying where what you have not sent is kept.")
 
