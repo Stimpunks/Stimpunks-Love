@@ -1,8 +1,10 @@
 /* The radio's Inbox, after Discord's (a request from our community,
-   2026-10-29): its Mentions, Bookmarks and Reminders, for a claimed username.
+   2026-10-29): its Mentions, Replies to you, Bookmarks and Reminders, for a claimed username.
    Unreads is /cb/unread's. A POST with a pass:
      { view: 'mentions' }              { channel, forum }: where you have been
                                        @mentioned, worked out now, kept nowhere
+     { view: 'replies' }               { replies }: messages answering yours,
+                                       worked out now, kept nowhere
      {} or { view: 'saved' }           { saved, remind }: your bookmarks and
                                        reminders, each read off its channel now
      { save: { room, id }, on }        bookmark a message, or take it off (on
@@ -10,7 +12,7 @@
      { remind: { room, id }, due }     remind me about a message at due
      { done: r }                       a reminder done with, or taken back
    room is a room's tag, or world. See the Inbox in ../cb/lib.mjs. */
-import { readPass, forumReader, inboxMentions, inboxSaved, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
+import { readPass, forumReader, inboxMentions, inboxReplies, inboxSaved, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it.
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
@@ -34,6 +36,7 @@ export default async (req) => {
     else if (b.remind) r = await remindMe(who, room(b.remind), b.remind.id, b.due);
     else if (b.done !== undefined) r = await reminderDone(who, b.done);
     else if (b.view === 'mentions') r = await inboxMentions(who);
+    else if (b.view === 'replies') r = await inboxReplies(who);
     else r = await inboxSaved(who);
     if (r && r.error) return json(r.error === 'full' ? 409 : 400, { error: SAID[r.error] || 'Which message?' }, NOINDEX);
     return json(200, r, NOINDEX);

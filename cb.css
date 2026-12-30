@@ -552,6 +552,7 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-ib-list > .cb-hit > * + * { margin-top: 4px; }
 .cb-ib-due { margin: 0; font-weight: 700; }
 .cb-ib-due--now { padding-left: 8px; border-left: 3px solid var(--cb-amber); }
+.cb-ib-yours { margin: 0; overflow-wrap: anywhere; }
 .cb-ib-title { margin: 0; font-weight: 700; }
 .cb-ib-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .cb-ib-again { justify-self: start; }

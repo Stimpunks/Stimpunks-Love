@@ -5559,7 +5559,7 @@ test('a channel gone quiet by its own keep is not new, though LATEST still remem
   assert.equal(n.latest['covenstead'], now - 2 * day, 'a channel kept longer lost its newest time');
 }));
 
-import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
+import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, inboxReplies, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
 
 test('the Inbox keeps pointers and times, never words, and a reminder is told once', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
@@ -5606,6 +5606,22 @@ test('the Inbox keeps pointers and times, never words, and a reminder is told on
   await forgetInbox('Ada', 11, s);
   assert.deepEqual(await inboxSaved(ada, s, now), { saved: [], remind: [] }, 'Forget me left the Inbox');
   assert.deepEqual(PUSH_ON, ['reminders']);
+}));
+
+test('Replies to you lists what answers your messages, from channels you can hear, and keeps nothing', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada] = await twoPeople(s);
+  const now = Date.now(), at = (id, handle, more) => ({ id, handle, text: id, t: now - 5000 + Number(id.slice(1)), claimed: true, ...more });
+  await updateChannel((l) => [...l, at('m1', 'Ada'), at('m2', 'Bex', { re: 'm1' }), at('m3', 'Ada', { re: 'm1' }), at('m4', 'Bex', { re: 'm2' }), at('m5', 'Bex')], s);
+  await updateRoomTalk('the-den', (l) => [...l, at('m6', 'Ada'), at('m7', 'Bex', { re: 'm6' })], s);
+  await updateRoomTalk(QUIET_ROOMS[0], (l) => [...l, at('m8', 'Ada'), at('m9', 'Bex', { re: 'm8' })], s);
+  const before = [...(await s.list({ prefix: '' })).blobs].map((b) => b.key).sort();
+  const got = (await inboxReplies(ada, s, now)).replies;
+  assert.deepEqual(got.map((x) => [x.room, x.message.id, x.to.id]), [['the-den', 'm7', 'm6'], [WORLD_CALL, 'm2', 'm1']], 'Replies to you listed the wrong messages');
+  assert.deepEqual([...(await s.list({ prefix: '' })).blobs].map((b) => b.key).sort(), before, 'Replies to you kept something');
+  assert.equal(await inboxReplies({ role: 'mobile', handle: 'Ada', roles: new Set() }, s, now), null, 'an unclaimed handle was shown replies');
+  await updateChannel((l) => l.filter((m) => m.id !== 'm1'), s);
+  assert.deepEqual((await inboxReplies(ada, s, now)).replies.map((x) => x.message.id), ['m7'], 'a reply to a message that has gone was still listed');
 }));
 
 for (const etagOnRead of [true, false]) {

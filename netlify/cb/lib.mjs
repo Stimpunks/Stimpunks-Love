@@ -5607,9 +5607,9 @@ export async function forgetReads(handle, since, s = store()) {
 /* ── THE INBOX: bookmarks and reminders (a request from our community,
    2026-10-29, after Discord's Inbox, and Ryan's calls the same day) ──────
 
-   The radio's Inbox drops down from an icon on its bar with four tabs:
+   The radio's Inbox drops down from an icon on its bar with five tabs:
    Unreads (the marks above, drawn again), Mentions (inboxMentions, below),
-   Bookmarks and Reminders. Only the last two keep anything, and this is it.
+   Replies to you (inboxReplies), Bookmarks and Reminders. Only the last two keep anything, and this is it.
 
    A BOOKMARK IS A POINTER AND NEVER A COPY (Ryan's call): which channel and
    which message, and nothing else, not even when it was made. Its words are
@@ -5774,6 +5774,30 @@ export async function inboxMentions(who, s = store(), now = Date.now()) {
   let forum = [];
   try { forum = await forumMentions(who, s, now); } catch (e) { forum = []; }
   return { channel, forum };
+}
+
+/* Replies to you (Ryan's ask, 2026-12-30): messages by somebody else that
+   answer one of yours, on the channels you can hear, under Search's rules, so
+   never a room that keeps to itself. A message says which one it answers and
+   nothing else of it, so whose it answered is read off the channel now, by
+   canEdit's rule, as a reply's notification is: once yours has gone, the
+   reply is no longer listed. Worked out when the tab is opened and kept
+   nowhere, inboxMentions' rule. `to` is your own message, for its first words. */
+export async function inboxReplies(who, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return null;
+  const me = foldHandle(who.handle), tags = [WORLD_CALL], found = [];
+  for (const b of (await s.list({ prefix: ROOM_TALK })).blobs || []) tags.push(b.key.slice(ROOM_TALK.length));
+  for (const tag of [...new Set(tags)]) {
+    const world = tag === WORLD_CALL;
+    if (!world && (!roomTag(tag) || quietRoom(tag) || !roomAllows(who, tag) || staffShut(tag))) continue;
+    const said = (world ? await readChannel(s, now) : await readRoomTalk(tag, s, now)).messages;
+    const mine = new Map(said.filter((m) => canEdit(who, m)).map((m) => [m.id, m]));
+    said.forEach((m, i) => {
+      if (m.re && mine.has(m.re) && foldHandle(m.handle) !== me) found.push({ tag, m, to: mine.get(m.re), back: said.length - 1 - i });
+    });
+  }
+  found.sort((a, b) => b.m.t - a.m.t || a.tag.localeCompare(b.tag));
+  return { replies: found.slice(0, SEARCH_PAGE).map((r) => ({ room: r.tag, back: r.back, message: shape([r.m])[0], to: shape([r.to])[0] })) };
 }
 
 /* Forget me, and deleting the username: the bookmarks and reminders, and the index's line. */

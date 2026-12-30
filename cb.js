@@ -2805,7 +2805,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=05b2b437e2';
+    sheet.href = '/cb.css?v=9a52079a5b';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -12892,7 +12892,7 @@
 
      A request from our community, 2026-10-29, after Discord's Inbox, and Ryan's
      calls the same day. It drops down from the tray on the bar, as the
-     teleporter does, with four tabs (the ARIA tabs pattern, arrows between
+     teleporter does, with five tabs (the ARIA tabs pattern, arrows between
      them):
 
      · UNREADS is the Unreads part's list, drawn again from the same items by
@@ -12901,6 +12901,10 @@
        and in the forums, by somebody else: worked out by the server when the
        tab is opened and kept nowhere (inboxMentions in lib.mjs), so it is
        never a list kept against anybody, and a message gone is gone from it.
+     · REPLIES TO YOU (Ryan's ask, 2026-12-30) is what answers a message of
+       yours on the channels you can hear, by somebody else, with the first
+       words of yours. Worked out and kept nowhere, as Mentions is
+       (inboxReplies). A conversation's replies are in the conversation.
      · BOOKMARKS are pointers you keep, each read off its channel when the tab
        is opened, so a message taken off or past its time says it has gone.
      · REMINDERS are bookmarks with a time you chose. One that has come due is
@@ -12913,7 +12917,7 @@
      friendly edits are a number on the tray, a time beside each bookmark, the
      words copied into a bookmark "so it survives", and listening for mentions
      while the Inbox is shut. */
-  var IB_TABS = [['unreads', 'Unreads'], ['mentions', 'Mentions'], ['saved', 'Bookmarks'], ['remind', 'Reminders']];
+  var IB_TABS = [['unreads', 'Unreads'], ['mentions', 'Mentions'], ['replies', 'Replies to you'], ['saved', 'Bookmarks'], ['remind', 'Reminders']];
   // When Remind me can be for: minutes ahead, or a function of now.
   var REMIND_WHEN = [
     ['In 20 minutes', function (d) { return d.getTime() + 20 * 60000; }],
@@ -12987,10 +12991,11 @@
     this.ibPanes.unreads.appendChild(this.ibNewList);
     this.ibPanes.unreads.appendChild(this.ibNewNone);
     // The other three are each a line saying how it stands, a list and Look again.
-    ['mentions', 'saved', 'remind'].forEach(function (k) {
+    ['mentions', 'replies', 'saved', 'remind'].forEach(function (k) {
       var pane = me.ibPanes[k];
       pane.appendChild(el('p', 'cb-quiet cb-ib-about', k === 'mentions'
         ? 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this tab and kept nowhere.'
+        : k === 'replies' ? 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this tab and kept nowhere. Replies in a conversation are in the conversation.'
         : k === 'saved'
           ? 'Messages you bookmarked, under a message’s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'
           : 'Messages you asked to be reminded about, under a message’s three dots, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'));
@@ -13056,10 +13061,11 @@
     if (!forumPass(pass)) return;
     var ul = list || this.ibPanes[tab + 'List'], none = quiet || this.ibPanes[tab + 'None'];
     if (!ul.firstChild || again) { none.hidden = false; none.textContent = 'Looking…'; }
-    call('/cb/inbox', { body: tab === 'mentions' ? { view: 'mentions' } : { view: 'saved' } }, pass).then(function (r) {
+    call('/cb/inbox', { body: { view: tab === 'mentions' || tab === 'replies' ? tab : 'saved' } }, pass).then(function (r) {
       if (r.status !== 200 || !r.body) { none.hidden = false; none.textContent = (r.body && typeof r.body.error === 'string' && r.body.error !== 'busy') ? r.body.error : 'The street could not be reached just now. Look again in a moment.'; return; }
       if (list && (me.chatView !== 'top' || me.topWhich !== tab)) return;
       if (tab === 'mentions') me.ibMentions(r.body, ul, none);
+      else if (tab === 'replies') me.ibReplies(r.body, ul, none);
       else { me.ibSaved(r.body, 'saved'); me.ibSaved(r.body, 'remind'); }
     }, function () { none.hidden = false; none.textContent = 'The street could not be reached just now. Look again in a moment.'; });
   };
@@ -13082,14 +13088,29 @@
     return a;
   };
 
+  /* One message in Mentions or Replies to you. From somebody you ignore or
+     block it is folded away, as it is on its channel, with Show it. */
+  Radio.prototype.ibHit = function (x) {
+    var li = this.hitLi(x.message, inboxWhere(x.room));
+    if (x.to) li.insertBefore(el('p', 'cb-quiet cb-ib-yours', 'Replying to you: ' + reWords(x.to)), li.children[1] || null);
+    li.appendChild(this.ibGo(x));
+    li.cbHandle = saidOf(x.message) || x.message.handle;
+    this.hushLi(li);
+    return li;
+  };
+  Radio.prototype.ibReplies = function (b, ul, none) {
+    var me = this;
+    ul.textContent = '';
+    (b.replies || []).forEach(function (x) { if (x.message && typeof x.message.id === 'string') ul.appendChild(me.ibHit(x)); });
+    none.hidden = !!ul.firstChild;
+    none.textContent = 'Nobody has replied to a message of yours that is still on a channel you can hear.';
+  };
   Radio.prototype.ibMentions = function (b, ul, none) {
     var me = this;
     ul.textContent = '';
     (b.channel || []).forEach(function (x) {
       if (!x.message || typeof x.message.id !== 'string') return;
-      var li = me.hitLi(x.message, inboxWhere(x.room));
-      li.appendChild(me.ibGo(x));
-      ul.appendChild(li);
+      ul.appendChild(me.ibHit(x));
     });
     (b.forum || []).forEach(function (f) {
       if (!f || typeof f.id !== 'string' || !f.match) return;
@@ -18647,7 +18668,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=05b2b437e2';
+    sheet.href = '/cb.css?v=9a52079a5b';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19154,7 +19175,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=05b2b437e2';
+    sheet.href = '/cb.css?v=9a52079a5b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19237,7 +19258,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=05b2b437e2';
+    sheet.href = '/cb.css?v=9a52079a5b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
