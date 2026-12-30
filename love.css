@@ -5147,6 +5147,12 @@ html[data-intensity="max"]     .door:hover { transform: translateY(-6px) rotate(
      out of the foot of a card (2026-12-30). (0,0,0), so a room's own rule wins. */
   :where(main section, main article, main div):where(:has(> .dial-dock)) { display: flow-root; }
 }
+/* A room whose own things would cover the dial in a narrower window says
+   data-dial="late" on its <body>, and there the dial has a row to itself until
+   the window is wide enough to stand beside them (2026-12-30). */
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-dial="late"] .dial-dock { float: none; width: min(440px, 100%); margin: 18px 0 22px; }
+}
 
 /* I NEED A BODYMIND BREAK (2026-10-24), built into the box by love.js and
    opening bodymind-break.js's calm screen. In the dial's own clothes, a whole
