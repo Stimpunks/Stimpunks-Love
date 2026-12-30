@@ -5,6 +5,10 @@
                                        @mentioned, worked out now, kept nowhere
      { view: 'replies' }               { replies }: messages answering yours,
                                        worked out now, kept nowhere
+     { view: 'unread', rooms, all }    { channels }: what is new on up to
+                                       UNREAD_ROOMS channels, in full, or
+                                       further back with all (unreadIn). The
+                                       names are kept nowhere
      {} or { view: 'saved' }           { saved, remind }: your bookmarks and
                                        reminders, each read off its channel now
      { save: { room, id }, on }        bookmark a message, or take it off (on
@@ -19,7 +23,7 @@
      { todo: { id, due } }             remind me about it
      { todo: { id, gone: true } | { cleared: true } }   delete it, or every ticked one
    room is a room's tag, or world. See the Inbox in ../cb/lib.mjs. */
-import { readPass, forumReader, inboxMentions, inboxReplies, inboxSaved, listTodos, addTodo, setTodo, dropTodos, remindTodo, forumFiles, TODO_MAX, TODO_KEEP, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
+import { readPass, forumReader, inboxMentions, inboxReplies, unreadIn, inboxSaved, listTodos, addTodo, setTodo, dropTodos, remindTodo, forumFiles, TODO_MAX, TODO_KEEP, bookmark, remindMe, reminderDone, WORLD_CALL, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it.
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow, noarchive' };
@@ -57,6 +61,7 @@ export default async (req) => {
     } else if (b.view === 'todos') r = await listTodos(who);
     else if (b.view === 'files') r = { files: await forumFiles(who, b.mine === true) };
     else if (b.view === 'mentions') r = await inboxMentions(who);
+    else if (b.view === 'unread') r = await unreadIn(who, b.rooms, b.all === true);
     else if (b.view === 'replies') r = await inboxReplies(who);
     else r = await inboxSaved(who);
     if (r && r.error) return json(r.error === 'full' || r.error === 'todos' ? 409 : r.error === 'shut' ? 503 : 400, { error: SAID[r.error] || 'Which message?' }, NOINDEX);

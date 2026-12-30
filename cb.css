@@ -2453,6 +2453,28 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-new-under { padding: 2px 8px 6px; }
 .cb-new-under[hidden], .cb-top-new[hidden] { display: none; }
 .cb-top-new { display: grid; gap: 8px; justify-items: start; }
+/* UNREADS IN FULL (cb.js, unreadGroup): each channel's name and buttons on a
+   bar that stays at the top while its messages go by under it, on the case's
+   own ground, and the messages on the readout, as on the channel. */
+.cb-un-box { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.cb-un-box[hidden], .cb-un-body[hidden], .cb-un-list[hidden], .cb-un-earlier[hidden] { display: none; }
+.cb-un { min-width: 0; }
+.cb-un-top {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 0;
+  background: var(--cb-case); border-bottom: 1px solid var(--cb-steel-2);
+}
+.cb-un-h { flex: 1 1 9em; min-width: 0; margin: 0; }
+.cb-un-fold { min-height: 44px; text-transform: none; letter-spacing: 0; font-size: calc(17px * var(--ease-text, 1)); color: var(--cb-steel); overflow-wrap: anywhere; }
+.cb-un-read:disabled { opacity: 1; border-color: transparent; background: none; cursor: default; }
+.cb-un-body { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+.cb-un-earlier { justify-self: start; }
+.cb-un-list {
+  position: relative; list-style: none; margin: 0; padding: 10px; display: grid; gap: 9px; grid-template-columns: minmax(0, 1fr); align-content: start;
+  color: var(--cb-amber); background: var(--cb-lcd); border-radius: 6px;
+}
+.cb-un-list > li { scroll-margin-top: 7rem; }
+.cb-un-day { display: flex; align-items: center; gap: 10px; font-size: calc(13px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-amber-2); }
+.cb-un-day::before, .cb-un-day::after { content: ''; content: '' / ''; flex: 1 1 0; border-top: 1px solid var(--cb-amber-2); }
 /* THE RAIL (cb.js, railMake; Ryan's ask, 2026-12-30, after Slack's): five
    buttons down the far left on a wide window, over the first column's own
    space, and a row over the lists on a phone's Channels tab. The bar's ground

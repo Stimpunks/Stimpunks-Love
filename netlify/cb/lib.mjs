@@ -5574,6 +5574,39 @@ export async function newFor(who, s = store(), now = Date.now()) {
   return { latest, read: r.ch, dms, groups, asking, hush: hushOf(set) };
 }
 
+/* UNREADS IN FULL, on the chat page (Ryan's ask, 2026-12-30, after Slack's):
+   what has been said on each channel named since you last read it, oldest
+   first, the latest UNREAD_SHOWN of it, or the latest WINDOW when Show earlier
+   asks. The page names the channels, because which rooms you follow is kept in
+   your browser and not here, and the names are used for this answer and kept
+   nowhere. Only a channel you may hear, never one that keeps to itself, and
+   never a conversation. Nothing is marked read by looking: that is markRead's,
+   on a press. NOTHING IS COUNTED: `older` says there is more, never how much.
+   `upto` is how far Mark as read reads to: the newest message here, or the
+   channel's own time when what was new has gone. That time is read before the
+   channel is, so a message arriving between the two is never marked unseen. */
+export const UNREAD_ROOMS = 8;     // channels in one answer
+export const UNREAD_SHOWN = 10;    // messages of each at first
+export async function unreadIn(who, rooms, all = false, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return null;
+  const latest = plain((await s.get(LATEST, { type: 'json' }) || {}).latest);
+  const read = readsDoc(await s.get(READS + dmKey(who.handle, who.since), { type: 'json' }), now).ch;
+  const n = all === true ? WINDOW : UNREAD_SHOWN;
+  const tags = [...new Set((Array.isArray(rooms) ? rooms : []).slice(0, UNREAD_ROOMS).map((t) => roomTag(t)).filter(Boolean))]
+    .filter((tag) => !quietRoom(tag) && (tag === WORLD_CALL || roomAllows(who, tag)) && !staffShut(tag));
+  return { channels: await Promise.all(tags.map(async (tag) => {
+    const said = (tag === WORLD_CALL ? await readChannel(s, now) : await readRoomTalk(tag, s, now)).messages;
+    const from = Math.max(read[tag] || 0, now - LIFE);
+    const fresh = said.filter((m) => m.t > from), shown = fresh.slice(-n);
+    const ids = new Set(shown.map((m) => m.id)), to = new Set(shown.map((m) => m.re).filter((id) => id && !ids.has(id)));
+    return {
+      room: tag, older: fresh.length > shown.length,
+      upto: Math.max(shown.length ? shown[shown.length - 1].t : 0, typeof latest[tag] === 'number' ? latest[tag] : 0),
+      messages: shape(shown), quoted: shape(said.filter((m) => to.has(m.id))),
+    };
+  })) };
+}
+
 /* You have read a channel (`ch`, a room's tag or WORLD_CALL) or a conversation
    (`dm`, the other person's handle) up to `t`, which never goes past now and
    never back. Never a room that keeps to itself, or one you may not enter. */

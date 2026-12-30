@@ -5559,7 +5559,7 @@ test('a channel gone quiet by its own keep is not new, though LATEST still remem
   assert.equal(n.latest['covenstead'], now - 2 * day, 'a channel kept longer lost its newest time');
 }));
 
-import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, inboxReplies, listTodos, addTodo, setTodo, dropTodos, remindTodo, TODO_MAX, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
+import { bookmark, remindMe, reminderDone, remindersDue, inboxSaved, inboxMentions, inboxReplies, unreadIn, UNREAD_SHOWN, listTodos, addTodo, setTodo, dropTodos, remindTodo, TODO_MAX, tellReminders, forgetInbox, PUSH_ON } from './lib.mjs';
 
 test('the Inbox keeps pointers and times, never words, and a reminder is told once', () => withPasswords(async () => {
   const s = memoryStore({ etagOnRead: true });
@@ -5664,6 +5664,30 @@ test('Files finds stills and GIFs apart', () => withPasswords(async () => {
   assert.deepEqual(await ids('still'), ['m1']);
   assert.deepEqual(await ids('gif'), ['m2']);
   assert.deepEqual(await ids('picture'), ['m2', 'm1']);
+}));
+
+test('Unreads in full: only what is new, only where you may hear, oldest first, and nothing kept or marked', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const [ada] = await twoPeople(s);
+  const now = Date.now(), at = (id, handle, more) => ({ id, handle, text: id, t: now - 50000 + Number(id.slice(1)), claimed: true, ...more });
+  await updateChannel((l) => [...l, at('m1', 'Ada'), at('m2', 'Bex'), at('m3', 'Bex', { re: 'm1' }), at('m4', 'Cat', { re: 'm3' })], s);
+  await updateRoomTalk('the-den', (l) => [...l, ...Array.from({ length: UNREAD_SHOWN + 3 }, (_, i) => at('m' + (10 + i), 'Bex'))], s);
+  await updateRoomTalk(QUIET_ROOMS[0], (l) => [...l, at('m90', 'Bex')], s);
+  await noteLatest('the-green', now - 100, s, now);
+  await markRead(ada, { ch: WORLD_CALL }, now - 50000 + 2, s, now);
+  const keys = async () => JSON.stringify(await Promise.all((await s.list({ prefix: '' })).blobs.map(async (b) => [b.key, await s.get(b.key)])));
+  const before = await keys(), staff = Object.keys(MOD_ROOMS)[0];
+  const got = (await unreadIn(ada, [WORLD_CALL, 'the-den', 'the-green', QUIET_ROOMS[0], staff, 'the-den', 'NOT A ROOM', 7], false, s, now)).channels;
+  assert.deepEqual(got.map((c) => c.room), [WORLD_CALL, 'the-den', 'the-green'], 'Unreads answered for the wrong channels');
+  assert.deepEqual(got[0].messages.map((m) => m.id), ['m3', 'm4'], 'Unreads showed what was read, or missed what was not');
+  assert.deepEqual(got[0].quoted.map((m) => m.id), ['m1'], 'what a new reply answers was not sent with it');
+  assert.equal(got[0].upto, now - 50000 + 4);
+  assert.deepEqual([got[0].older, got[1].older, got[1].messages.length], [false, true, UNREAD_SHOWN]);
+  assert.equal(got[1].messages[UNREAD_SHOWN - 1].id, 'm' + (10 + UNREAD_SHOWN + 2), 'the latest were not the ones shown');
+  assert.deepEqual([got[2].messages.length, got[2].upto], [0, now - 100], 'a channel whose new message has gone cannot be marked read');
+  assert.equal((await unreadIn(ada, ['the-den'], true, s, now)).channels[0].messages.length, UNREAD_SHOWN + 3);
+  assert.equal(await keys(), before, 'looking at Unreads kept something, or marked something read');
+  assert.equal(await unreadIn({ role: 'mobile', handle: 'Ada', roles: new Set() }, [WORLD_CALL], false, s, now), null, 'an unclaimed handle was shown Unreads');
 }));
 
 test('Replies to you lists what answers your messages, from channels you can hear, and keeps nothing', () => withPasswords(async () => {

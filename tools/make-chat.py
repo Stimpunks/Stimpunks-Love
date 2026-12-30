@@ -493,7 +493,8 @@ tops = re.search(r"var TOP_SAYS = .*?(?=\n  var SEARCH_HAS = )", cb_code, re.S)
 if not drafts or not tops:
     refuse("cb.js has no part for drafts (draftBox to retune) or for the short list (TOP_SAYS to SEARCH_HAS) for this tool to hold.")
 else:
-    held = drafts.group(0) + tops.group(0)
+    # Unreads in full stands among the rows and does ask the server: held on its own, below.
+    held = drafts.group(0) + re.sub(r"Radio\.prototype\.unreadAsk = .*?(?=Radio\.prototype\.topLeave = )", "", tops.group(0), flags=re.S)
     if re.search(r"localStorage|sessionStorage|indexedDB|\bsave\(|\bcall\(|\bfetch\(|history\.|location\.", held):
         refuse("a draft is kept in the page's memory and nowhere else: not in the browser, where it would be left on a shared computer, "
                "not in the address, and not on our server, which would be words nobody sent.")
@@ -535,6 +536,28 @@ if not found or "call('/cb/search', { body: q }" not in found.group(0) or re.sea
 asked = [re.findall(r"Radio\.prototype\.(\w+) = function", cb_code[:m.start()])[-1] for m in re.finditer(r"\.(?:topAsk|foundLoad|filesLoad|activityLoad)\(", cb_code)]
 if not set(asked) <= {"topMake", "topAsk", "chatViewTop"}:
     refuse(f"cb.js asks for one of the rail's rows from {', '.join(sorted(set(asked)))}: only when it is opened and on a press.")
+
+# UNREADS IN FULL (Ryan, 2026-12-30): marked as read on a press and never by looking, never counted, never on a timer.
+unread = re.search(r"Radio\.prototype\.unreadAsk = .*?(?=Radio\.prototype\.topLeave = )", cb_code, re.S)
+serve = re.search(r"export async function unreadIn\(.*?\n\}", _code(lib_src), re.S)
+if not unread or not serve:
+    refuse("Unreads in full has no part in cb.js (unreadAsk to topLeave) or lib.mjs (unreadIn) for this tool to hold.")
+else:
+    u, v = unread.group(0), serve.group(0)
+    marks = [m.start() for m in re.finditer(r"readUpTo\(", u)]
+    if len(marks) != 1 or "read.addEventListener('click', function () {" not in u[max(0, marks[0] - 90):marks[0]] or re.search(r"IntersectionObserver|'scroll'|readTick", u):
+        refuse("Unreads marks a channel as read only when Mark as read is pressed, never by scrolling past it or opening the list.")
+    if re.search(r"setInterval|setTimeout|localStorage|\bsave\(|\.length\s*\+|\+\s*[\w.]+\.length|\btotal\b|\bcount\b", u):
+        refuse("Unreads counts, keeps or refreshes itself: there is more or there is not, and nothing moves under somebody reading.")
+    if re.search(r"\bdm\w*\(|/cb/dm", u) or "x.dm" in u:
+        refuse("a conversation is a link under Unreads and its words never come up there by themselves.")
+    if "if (!forumReader(who)) return null;" not in v or "!quietRoom(tag) && (tag === WORLD_CALL || roomAllows(who, tag)) && !staffShut(tag)" not in v:
+        refuse("unreadIn must answer a claimed username, for the channels it may hear, and never a room that keeps to itself.")
+    if re.search(r"\.set(?:JSON)?\(|update\w+\(|markRead|count|total|console", v) or "older: fresh.length > shown.length" not in v:
+        refuse("unreadIn writes, marks or counts something: looking at Unreads keeps nothing, and says there is more but never how much.")
+    a, b = re.search(r"UNREAD_ROOMS = (\d+)", _code(lib_src)), re.search(r"UNREAD_ROOMS = (\d+)", cb_code)
+    if not a or not b or a.group(1) != b.group(1):
+        refuse("cb.js and lib.mjs disagree about UNREAD_ROOMS, so More channels would skip some.")
 
 # TO-DOS (Ryan, 2026-12-30): one person's, sealed, and never a scoreboard.
 todo = re.search(r"const TODOS = 'todos/';.*?(?=export async function inboxMentions)", _code(lib_src), re.S)

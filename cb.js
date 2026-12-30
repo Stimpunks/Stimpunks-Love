@@ -2809,7 +2809,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1c3c2b1aea';
+    sheet.href = '/cb.css?v=1bb36d08b2';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -3918,6 +3918,77 @@
      already at the bottom, or when you have just transmitted yourself. Anybody
      scrolled up stays where they are; the screen reader still hears what
      arrives, because that is hear()'s job and not the scroll bar's. */
+  /* ONE MESSAGE, whole: its name, words, pictures, cards, reactions and what
+     can be done with it. The log draws with it, and so does Unreads on the
+     chat page, whose messages say which channel they are on (`inRoom`, null
+     for World), because the radio may be tuned to another. `list` is what a
+     reply's quote is looked for in, and `log` the list it is drawn in. */
+  Radio.prototype.msgDraw = function (m, list, log) {
+    var me = this;
+    var bot = saidByBot(m);
+    var li = el('li', 'cb-msg' + (m.base ? ' cb-msg--base' : '') + (bot ? ' cb-msg--bot' : ''));
+    li.dataset.id = m.id;
+    var head = el('p', 'cb-head');
+    var who;
+    if (bot) {
+      // A room's feed bot (runFeedBot in lib.mjs) is nobody, so its name opens no profile.
+      who = el('span', 'cb-handle cb-handle--bot', m.handle);
+    } else {
+      who = el('button', 'cb-handle', m.handle);
+      who.type = 'button';
+      who.setAttribute('aria-haspopup', 'dialog');
+      (function (h, b, mk) { b.addEventListener('click', function () { me.peek(h, b, mk); }); })(m.handle, who, m);
+    }
+    head.appendChild(who);
+    if (m.base) head.appendChild(el('span', 'cb-tag', 'BASE'));
+    if (bot) head.appendChild(el('span', 'cb-tag', 'BOT'));
+    var when = el('time', 'cb-time', clock(m.t));
+    when.dateTime = new Date(m.t).toISOString();
+    head.appendChild(when);
+    li.appendChild(head);
+    // A reply says what it answers above the name, first in the markup too,
+    // so it is read in that order.
+    this.drawRe(li, m, list, log, RE_GONE);
+    var said = el('div', 'cb-text' + (bot ? ' cb-feed' : ''));
+    said.cbRaw = m.text || '';
+    said.cbAt = m.at || [];
+    said.cbRoles = m.roles || [];
+    if (m.joined) li.appendChild(this.joinedCard(said, m));
+    else if (m.topic) li.appendChild(this.topicCard(said, m));
+    else if (bot) li.appendChild(feedCard(said, m.feed));
+    else {
+      li.appendChild(md(said, m.text));
+      this.markAt(said, said.cbAt, said.cbRoles);
+    }
+    this.markEdited(li, m);
+    if (m.img) li.appendChild(this.picture_(m));
+    if (m.sticker) li.appendChild(sticker(m.sticker));
+    if (m.avatar) li.appendChild(avatarSticker(m.avatar));
+    if (m.chimera) li.appendChild(chimeraSticker(m.chimera));
+    if (m.patch) li.appendChild(patchSticker(m.patch));
+    if (m.jacket) li.appendChild(jacketSticker(m.jacket));
+    /* REACTIONS: who pressed what, by handle and never how many. Not read out
+       as they change, because a reaction landing is not a message. */
+    var rx = el('div', 'cb-rx');
+    li.appendChild(rx);
+    this.drawReactions(li, m, m.inRoom === undefined ? undefined : function (e) { me.reactIn(m, li, e); });
+    this.drawUnfurls(li, m);
+    /* Drawn on the message's own name-and-time line by cb.css, but kept
+       AFTER the words in the markup, so "React" or "More" is not read in
+       front of every message. Two icons, a smiley for React
+       and three dots for More, which holds Copy and Take off (a proposal
+       Ryan brought, 2026-10-17: a row of words on every message was a lot to
+       look at). cb.css shows them while a message is pointed at or has the
+       keyboard in it, and always where nothing can point. */
+    this.drawActs(li, m);
+    // A welcome or a topic folds away for somebody who ignores or blocks who it names.
+    li.cbHandle = saidOf(m) || (bot ? '' : m.handle);
+    this.hushLi(li);
+    return li;
+  };
+  // The channel a message is on: its own, in Unreads, and otherwise the one the radio is tuned to.
+  Radio.prototype.msgRoom = function (m) { return m.inRoom !== undefined ? m.inRoom : this.tunedRoom(); };
+
   Radio.prototype.show = function (messages, mine) {
     var me = this, want = {}, i, added = 0;
     /* NOT BEFORE THE RADIO KNOWS WHO YOU IGNORE AND BLOCK (2026-11-13): on a
@@ -3988,66 +4059,8 @@
         continue;
       }
       this.seen[m.id] = true;
-      var bot = saidByBot(m);
-      var li = el('li', 'cb-msg' + (m.base ? ' cb-msg--base' : '') + (bot ? ' cb-msg--bot' : ''));
-      li.dataset.id = m.id;
-      var head = el('p', 'cb-head');
-      var who;
-      if (bot) {
-        // A room's feed bot (runFeedBot in lib.mjs) is nobody, so its name opens no profile.
-        who = el('span', 'cb-handle cb-handle--bot', m.handle);
-      } else {
-        who = el('button', 'cb-handle', m.handle);
-        who.type = 'button';
-        who.setAttribute('aria-haspopup', 'dialog');
-        (function (h, b, mk) { b.addEventListener('click', function () { me.peek(h, b, mk); }); })(m.handle, who, m);
-      }
-      head.appendChild(who);
-      if (m.base) head.appendChild(el('span', 'cb-tag', 'BASE'));
-      if (bot) head.appendChild(el('span', 'cb-tag', 'BOT'));
-      var when = el('time', 'cb-time', clock(m.t));
-      when.dateTime = new Date(m.t).toISOString();
-      head.appendChild(when);
-      li.appendChild(head);
-      // A reply says what it answers above the name, first in the markup too,
-      // so it is read in that order.
-      this.drawRe(li, m, messages, this.log, RE_GONE);
-      var said = el('div', 'cb-text' + (bot ? ' cb-feed' : ''));
-      said.cbRaw = m.text || '';
-      said.cbAt = m.at || [];
-      said.cbRoles = m.roles || [];
-      if (m.joined) li.appendChild(this.joinedCard(said, m));
-      else if (m.topic) li.appendChild(this.topicCard(said, m));
-      else if (bot) li.appendChild(feedCard(said, m.feed));
-      else {
-        li.appendChild(md(said, m.text));
-        this.markAt(said, said.cbAt, said.cbRoles);
-      }
-      this.markEdited(li, m);
-      if (m.img) li.appendChild(this.picture_(m));
-      if (m.sticker) li.appendChild(sticker(m.sticker));
-      if (m.avatar) li.appendChild(avatarSticker(m.avatar));
-      if (m.chimera) li.appendChild(chimeraSticker(m.chimera));
-      if (m.patch) li.appendChild(patchSticker(m.patch));
-      if (m.jacket) li.appendChild(jacketSticker(m.jacket));
-      /* REACTIONS: who pressed what, by handle and never how many. Not read out
-         as they change, because a reaction landing is not a message. */
-      var rx = el('div', 'cb-rx');
-      li.appendChild(rx);
-      this.drawReactions(li, m);
-      this.drawUnfurls(li, m);
+      var bot = saidByBot(m), li = this.msgDraw(m, messages, this.log);
       added++;
-      /* Drawn on the message's own name-and-time line by cb.css, but kept
-         AFTER the words in the markup, so "React" or "More" is not read in
-         front of every message. Two icons, a smiley for React
-         and three dots for More, which holds Copy and Take off (a proposal
-         Ryan brought, 2026-10-17: a row of words on every message was a lot to
-         look at). cb.css shows them while a message is pointed at or has the
-         keyboard in it, and always where nothing can point. */
-      this.drawActs(li, m);
-      // A welcome or a topic folds away for somebody who ignores or blocks who it names.
-      li.cbHandle = saidOf(m) || (bot ? '' : m.handle);
-      this.hushLi(li);
       this.log.insertBefore(li, pos);
       if (news && !(mine && m.handle === this.state.handle) && !this.hushOf(li.cbHandle)) this.speak(li);
       if (news && fold(m.handle) !== fold(this.state.handle) && !this.hushOf(li.cbHandle)) arrived.push(li);
@@ -4249,8 +4262,10 @@
     if (was) was.remove();
     if (old) old.remove();
     var acts = el('div', 'cb-acts');
-    acts.appendChild(this.reactBtn(m, li));
-    acts.appendChild(this.replyBtn(m, function () { me.replyStart(m.id); }));
+    var away = m.inRoom !== undefined;
+    acts.appendChild(this.reactBtn(m, li, away ? function (e) { me.reactIn(m, li, e); } : undefined));
+    // From Unreads, a reply is written on the message's own channel.
+    acts.appendChild(this.replyBtn(m, function () { if (away) me.goThen(m, function () { me.replyStart(m.id); }); else me.replyStart(m.id); }));
     var more = this.moreFor(m, li);
     if (more) acts.appendChild(more.btn);
     li.appendChild(acts);
@@ -4329,7 +4344,7 @@
     if (same) return;
     // Every message already drawn folds or unfolds, and the next listen draws the quotes again.
     var me = this;
-    [this.log, this.dmLog].forEach(function (log) {
+    [this.log, this.dmLog].concat(Array.prototype.slice.call(this.box.querySelectorAll('.cb-un-list'))).forEach(function (log) {
       if (!log) return;
       Array.prototype.forEach.call(log.querySelectorAll(':scope > li'), function (li) { me.hushLi(li); });
     });
@@ -4416,6 +4431,8 @@
      notification of props makes it. */
   Radio.prototype.reJump = function (log, id) {
     var li = log.querySelector(':scope > li[data-id="' + CSS.escape(id) + '"]');
+    // In Unreads, what a reply answers is usually read already: it is on its channel.
+    if (!li && log.cbIn !== undefined) { this.goThen({ id: id, inRoom: log.cbIn }); return; }
     if (!li) return;
     if (log === this.log && this.state.size === 'small') this.setSize('normal', true);
     this.reveal(li);
@@ -4488,7 +4505,7 @@
       var ed = el('button', 'cb-btn cb-edit-btn', 'Edit');
       ed.type = 'button';
       ed.setAttribute('aria-label', 'Edit your message ' + sentAt(m.t));
-      ed.addEventListener('click', function () { me.editStart(m.id); });
+      ed.addEventListener('click', function () { if (m.inRoom !== undefined) me.goThen(m, function () { me.editStart(m.id); }); else me.editStart(m.id); });
       items.push(ed);
     }
     /* TAKE TO THE FORUMS, for a claimed username, on a message with words in
@@ -4519,7 +4536,7 @@
       off.setAttribute('aria-label', yours
         ? 'Take your message ' + sentAt(m.t) + ' off the air'
         : 'Take ' + m.handle + '\u2019s message ' + sentAt(m.t) + ' off the air');
-      off.addEventListener('click', function () { me.moderate({ remove: m.id }, yours); });
+      off.addEventListener('click', function () { if (m.inRoom !== undefined) me.takeOffIn(m, li, yours); else me.moderate({ remove: m.id }, yours); });
       items.push(off);
     }
     if (!items.length) return null;
@@ -4531,7 +4548,8 @@
      same interface), each with its own items. */
   Radio.prototype.moreMenu = function (m, li, items) {
     var box = el('div', 'cb-more-menu');
-    box.id = 'cb-more-' + m.id;
+    // Unreads can hold a message the channel's own log holds too.
+    box.id = 'cb-more-' + (m.inRoom !== undefined ? 'un-' : '') + m.id;
     box.hidden = true;
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'More for ' + m.handle + '\u2019s message');
@@ -4590,7 +4608,7 @@
     var me = this, b = el('button', 'cb-btn cb-forum', 'Take to the forums');
     b.type = 'button';
     b.setAttribute('aria-label', 'Take ' + m.handle + '\u2019s message ' + sentAt(m.t) + ', and others, to a new forum topic');
-    b.addEventListener('click', function () { me.pickForForum(m.id); });
+    b.addEventListener('click', function () { if (m.inRoom !== undefined) me.goThen(m, function () { me.pickForForum(m.id); }); else me.pickForForum(m.id); });
     return b;
   };
   Radio.prototype.pickForForum = function (first) {
@@ -4667,7 +4685,7 @@
 
   Radio.prototype.linkBtn = function (m) {
     var me = this, b = el('button', 'cb-btn cb-copy-link', 'Copy link');
-    var url = chatUrl(this.tunedRoom() || WORLD_CALL) + '/m/' + m.id;
+    var url = chatUrl(this.msgRoom(m) || WORLD_CALL) + '/m/' + m.id;
     b.type = 'button';
     b.setAttribute('aria-label', 'Copy a link to ' + m.handle + '\u2019s message ' + sentAt(m.t));
     b.addEventListener('click', function () {
@@ -6778,7 +6796,7 @@
      sealed, and nobody else's (todoLoad). */
   var TOP_SAYS = {
     activity: ['All', 'Where somebody has @mentioned you or replied to you, the newest first, while the messages are still there. Worked out when you open this, and kept nowhere.'],
-    unreads: ['Unreads', 'What has been said since you last read it, on World, in the rooms you follow and in your conversations.'],
+    unreads: ['Unreads', 'What has been said since you last read it, on World and in the rooms you follow, a channel at a time. Nothing is marked as read until you press Mark as read or read the channel itself.'],
     mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
     replies: ['Replies to you', 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this, and kept nowhere. Replies in a conversation are in the conversation.'],
     pictures: ['Pictures', 'Pictures on the channels you can hear, the newest first, while their messages are still there. Found when you open this, and kept nowhere. Pictures in a conversation stay in it.'],
@@ -6807,7 +6825,10 @@
     this.topMore = el('button', 'cb-btn cb-ib-again', 'More');
     this.topMore.type = 'button';
     this.topMore.hidden = true;
-    this.topMore.addEventListener('click', function () { me.foundLoad(me.foundPage + 1); });
+    this.topMore.addEventListener('click', function () { if (me.topWhich === 'unreads') me.unreadMore(); else me.foundLoad(me.foundPage + 1); });
+    this.unBox = el('div', 'cb-un-box');
+    this.unLater = el('p', 'cb-quiet', 'Something newer has been said since you opened this. Look again shows it.');
+    this.unLater.hidden = true;
     this.todoForm = this.todoMake();
     this.todoClear = el('button', 'cb-btn cb-ib-again', 'Clear the ticked ones');
     this.todoClear.type = 'button';
@@ -6818,7 +6839,7 @@
     this.topUndo.type = 'button';
     this.topUndo.hidden = true;
     this.topUndo.addEventListener('click', function () { me.draftBack(); });
-    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.newSec, this.topNone, this.topMore, this.topAgain].forEach(function (x) { sec.appendChild(x); });
+    [this.topAbout, this.todoForm, this.topSaid, this.topUndo, this.todoClear, this.topList, this.unBox, this.topNone, this.topMore, this.unLater, this.topAgain, this.newSec].forEach(function (x) { sec.appendChild(x); });
     // What is new, straight under the Unreads row: kept, so drawing the channels again moves nothing in it.
     this.newUnder = el('ul', 'cb-new-list cb-new-under');
     this.newUnder.hidden = true;
@@ -6828,6 +6849,7 @@
   Radio.prototype.topAsk = function (again) {
     var w = this.topWhich;
     if (w === 'sent' || w === 'pictures' || w === 'gifs') this.foundLoad(0);
+    else if (w === 'unreads') this.unreadAsk(again);
     else if (w === 'files') this.filesLoad();
     else if (w === 'activity') this.activityLoad();
     else if (w === 'todo' || w === 'done') this.todoLoad();
@@ -6863,15 +6885,204 @@
     this.topSaid.textContent = '';
     this.topUndo.hidden = true;
     this.draftLast = null;
-    this.topAgain.hidden = which === 'drafts' || which === 'unreads';
+    this.topAgain.hidden = which === 'drafts';
     this.topMore.hidden = true;
+    this.topMore.textContent = which === 'unreads' ? 'More channels' : 'More';
+    this.unBox.textContent = '';
+    this.unBox.hidden = which !== 'unreads';
+    this.unLater.hidden = true;
+    this.unSeen = {};
     this.newSec.hidden = which !== 'unreads';
     this.topList.textContent = '';
     this.topNone.hidden = true;
     if (which === 'drafts') this.topDraw();
-    else if (which !== 'unreads') this.topAsk(false);
+    else this.topAsk(false);
     if (inApp()) this.appTo('chat');
     this.chatShown();
+  };
+  /* UNREADS IN FULL (Ryan's ask, 2026-12-30, after Slack's): the messages
+     themselves, a channel at a time, each drawn as its channel draws it
+     (msgDraw), so everything on it works from here. Which channels is Unreads'
+     own list (newsShown), the one with the newest message first; the words are
+     asked for when the row is opened and on Look again, never on a timer, so
+     nothing moves under somebody reading. NOTHING IS MARKED READ BY SCROLLING:
+     Mark as read does it, or reading the channel. Nothing is counted: there is
+     more, or there is not. Your conversations stay links under it, because
+     private words should not come up on a screen by themselves. */
+  var UNREAD_ROOMS = 8;     // channels at once; lib.mjs has the same number
+  Radio.prototype.unreadAsk = function (again) {
+    this.unWait = true;
+    this.topMore.hidden = this.unLater.hidden = true;
+    if (!this.unBox.firstChild) { this.topNone.hidden = false; this.topNone.textContent = 'Looking\u2026'; }
+    if (!forumPass(this.state.pass)) { this.unreadLoad(); return; }
+    if (again || !this.news) { this.newsAt = 0; this.newsTick(); return; }
+    // Worked out again now the channel is covered by this list.
+    this.newsShown();
+    this.unreadLoad();
+  };
+  Radio.prototype.unreadLoad = function () {
+    if (!this.unWait) return;
+    this.unWait = false;
+    this.unBox.textContent = '';
+    this.unSeen = {};
+    this.unQueue = (this.newsTags || []).map(function (x) { return x.tag; });
+    if (!this.unQueue.length) {
+      // What the list under this says when nothing at all is new.
+      this.topNone.hidden = !(this.newList.hidden === false);
+      this.topNone.textContent = 'Nothing new on World or in ' + (this.state.followAll ? 'any room.' : 'the rooms you follow.');
+      return;
+    }
+    this.topNone.hidden = false;
+    this.topNone.textContent = 'Looking\u2026';
+    this.unreadMore();
+  };
+  Radio.prototype.unreadMore = function () {
+    var me = this, ask = this.unQueue.slice(0, UNREAD_ROOMS), more = !!this.unBox.firstChild, run = this.unRun = {};
+    this.topMore.hidden = true;
+    call('/cb/inbox', { body: { view: 'unread', rooms: ask } }, this.state.pass).then(function (r) {
+      if (me.unRun !== run || me.chatView !== 'top' || me.topWhich !== 'unreads') return;
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200 || !r.body || !Array.isArray(r.body.channels)) return lost();
+      me.unQueue = me.unQueue.slice(ask.length);
+      me.topNone.hidden = true;
+      var first = null;
+      r.body.channels.forEach(function (c) { var g = me.unreadGroup(c); first = first || g; me.unBox.appendChild(g); });
+      me.topMore.hidden = !me.unQueue.length;
+      if (more && first) first.querySelector('.cb-un-fold').focus();
+    }, function () { if (me.unRun === run) lost(); });
+    function lost() {
+      me.topNone.hidden = false;
+      me.topNone.textContent = 'The street could not be reached just now. Look again in a moment.';
+      me.topMore.hidden = !more;
+    }
+  };
+  // One channel: its name, which folds it, Mark as read and the way there, over what is new on it.
+  Radio.prototype.unreadGroup = function (c) {
+    var me = this, tag = c.room, where = inboxWhere(tag), g = el('section', 'cb-un');
+    g.dataset.room = tag;
+    var top = el('div', 'cb-un-top'), h = el('h3', 'cb-un-h'), fold_ = el('button', 'cb-chan-fold cb-un-fold');
+    fold_.type = 'button';
+    fold_.id = 'cb-un-h-' + tag;
+    fold_.textContent = where;
+    fold_.setAttribute('aria-expanded', 'true');
+    h.appendChild(fold_);
+    top.appendChild(h);
+    g.setAttribute('aria-labelledby', fold_.id);
+    var read = el('button', 'cb-btn cb-un-read', 'Mark as read');
+    read.type = 'button';
+    read.setAttribute('aria-label', 'Mark ' + where + ' as read');
+    var go = el('button', 'cb-btn', 'Go to it');
+    go.type = 'button';
+    go.setAttribute('aria-label', 'Go to ' + where);
+    go.addEventListener('click', function () { if (tag === chatRoom().tag) me.chatViewChannel(); else chatGo(tag); });
+    top.appendChild(read);
+    top.appendChild(go);
+    g.appendChild(top);
+    var body = el('div', 'cb-un-body');
+    body.id = 'cb-un-' + tag;
+    fold_.setAttribute('aria-controls', body.id);
+    fold_.addEventListener('click', function () { shut(!body.hidden); });
+    function shut(yes) { body.hidden = yes; fold_.setAttribute('aria-expanded', String(!yes)); }
+    var earlier = el('button', 'cb-btn cb-un-earlier', 'Show earlier');
+    earlier.type = 'button';
+    earlier.setAttribute('aria-label', 'Show earlier messages in ' + where);
+    earlier.addEventListener('click', function () { me.unreadEarlier(tag, draw, earlier); });
+    var gone = el('p', 'cb-quiet', 'What was new here has gone from the channel.');
+    var ul = el('ul', 'cb-un-list');
+    ul.setAttribute('role', 'list');
+    ul.setAttribute('aria-labelledby', fold_.id);
+    ul.cbIn = tag === WORLD_CALL ? null : tag;
+    msgKeys(ul);
+    body.appendChild(earlier);
+    body.appendChild(gone);
+    body.appendChild(ul);
+    g.appendChild(body);
+    var upto = 0;
+    function draw(x, wide) {
+      upto = Math.max(upto, x.upto || 0);
+      me.unSeen[tag] = upto;
+      // Further back than this is the channel's own Earlier messages.
+      earlier.hidden = !x.older || wide;
+      gone.hidden = !!x.messages.length;
+      ul.hidden = !x.messages.length;
+      ul.textContent = '';
+      var list = (x.quoted || []).concat(x.messages), day = '';
+      x.messages.forEach(function (m) {
+        if (typeof m.id !== 'string') return;
+        m.inRoom = ul.cbIn;
+        var d = new Date(m.t).toDateString();
+        if (d !== day) {
+          day = d;
+          var n = daysAgo(m.t), line = el('li', 'cb-un-day');
+          line.appendChild(el('span', null, n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : new Date(m.t).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })));
+          ul.appendChild(line);
+        }
+        ul.appendChild(me.msgDraw(m, list, ul));
+      });
+      if (x.older && wide) {
+        var w = el('li', 'cb-un-day');
+        w.appendChild(el('span', null, 'There is more before this, on the channel'));
+        ul.insertBefore(w, ul.firstChild);
+      }
+    }
+    draw(c);
+    read.addEventListener('click', function () {
+      me.readUpTo({ ch: tag }, 'ch|' + tag, upto);
+      shut(true);
+      read.disabled = true;
+      read.textContent = 'Read';
+      g.classList.add('cb-un--read');
+      me.tell('Marked ' + where + ' as read.');
+      // On to the next channel not read yet, or the one before, or this list's name.
+      var left = Array.prototype.slice.call(me.unBox.querySelectorAll('.cb-un:not(.cb-un--read)'));
+      var next = left.filter(function (o) { return g.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING; })[0] || left[left.length - 1];
+      var to = next ? next.querySelector('.cb-un-fold') : me.topMore.hidden ? me.topH : me.topMore;
+      to.focus();
+    });
+    return g;
+  };
+  Radio.prototype.unreadEarlier = function (tag, draw, b) {
+    var me = this;
+    if (b.disabled) return;
+    b.disabled = true;
+    call('/cb/inbox', { body: { view: 'unread', rooms: [tag], all: true } }, this.state.pass).then(function (r) {
+      b.disabled = false;
+      if (r.status === 401) return me.lost();
+      var c = r.status === 200 && r.body && r.body.channels && r.body.channels[0];
+      if (!c) { me.tell('The street could not be reached just now.'); return; }
+      draw(c, true);
+      var first = me.unBox.querySelector('.cb-un[data-room="' + CSS.escape(tag) + '"] .cb-un-list > li[data-id]');
+      if (first) { first.tabIndex = -1; first.focus(); }
+    }, function () { b.disabled = false; me.tell('The street could not be reached just now.'); });
+  };
+  // On to the message's own channel, and then something there: a reply, an edit.
+  Radio.prototype.goThen = function (m, then) {
+    this.searchJump({ room: m.inRoom || WORLD_CALL, back: 0, message: m, far: true, then: then });
+  };
+  // A reaction pressed in Unreads, on the channel the message is on.
+  Radio.prototype.reactIn = function (m, li, emoji) {
+    var me = this, b = { id: m.id, emoji: emoji };
+    if (m.inRoom) b.room = m.inRoom;
+    call('/cb/react', { body: b }, this.state.pass).then(function (r) {
+      if (r.status === 401) return me.lost();
+      var now = r.body && Array.isArray(r.body.messages) && r.body.messages.filter(function (x) { return x.id === m.id; })[0];
+      if (now) { m.reactions = now.reactions; me.drawReactions(li, m, function (e) { me.reactIn(m, li, e); }); }
+      if (r.status === 200) return;
+      me.tell(r.status === 429 ? 'Easy on the reactions: too many in a minute. Try again shortly.' : why(r, 'That reaction did not go out. Try again.'));
+    }).catch(function () { me.tell('No signal. That reaction did not go out.'); });
+  };
+  Radio.prototype.takeOffIn = function (m, li, own) {
+    var me = this, b = { remove: m.id };
+    if (m.inRoom) b.room = m.inRoom;
+    call('/cb/moderate', { body: b }, this.state.pass).then(function (r) {
+      if (r.status === 401) return me.lost();
+      if (r.status !== 200) { me.tell(why(r, 'That did not work.')); return; }
+      var next = li.nextElementSibling || li.previousElementSibling || me.topH;
+      li.remove();
+      next.tabIndex = -1;
+      next.focus();
+      me.tell(own ? 'Your message is off the air.' : 'Taken off the air.');
+    }).catch(function () { me.tell('No signal.'); });
   };
   Radio.prototype.topLeave = function () {
     this.topSec.hidden = true;
@@ -7362,7 +7573,7 @@
      where they were, a press of Search's box away. */
   Radio.prototype.searchJump = function (x) {
     var tag = x.room === WORLD_CALL ? WORLD_CALL : x.room;
-    this.jumpTo = { room: tag === WORLD_CALL ? null : tag, id: x.message.id, pages: Math.max(1, Math.ceil(((x.back || 0) + 1) / WINDOW)), tries: 0 };
+    this.jumpTo = { room: tag === WORLD_CALL ? null : tag, id: x.message.id, pages: Math.max(1, Math.ceil(((x.back || 0) + 1) / WINDOW)), tries: 0, far: !!x.far, then: x.then };
     if (tag === chatRoom().tag) {
       this.chatViewChannel();
       if (this.msgLi(x.message.id)) { this.jumpLand(); return; }
@@ -7379,6 +7590,7 @@
     if (this.msgLi(j.id)) {
       this.jumpTo = null;
       this.reJump(this.log, j.id);
+      if (j.then) j.then();
       return;
     }
     // Messages sent since the search pushed it further back: once more, a page further.
@@ -11209,7 +11421,7 @@
          shuts the set, and the server checks it again. */
       var all = el('div', 'cb-emoji cb-rx__all');
       pick.appendChild(all);
-      me.emojiPanel(all, 'rx-' + m.id, function (words) {
+      me.emojiPanel(all, 'rx-' + (m.inRoom !== undefined ? 'un-' : '') + m.id, function (words) {
         pick.remove(); b.setAttribute('aria-expanded', 'false'); b.focus();
         send(words);
       }, true);
@@ -12565,11 +12777,16 @@
       // Who you ignore and block rides on this ask too, so another device's choice reaches here.
       if (r.status === 200 && r.body && r.body.hush) me.setHush(r.body.hush);
       else me.hushGaveUp();
+      if (r.status === 200 && me.news) me.unreadLoad();
       // Your own chat status rides on this ask, so another device's choice reaches here.
       if (r.status === 200 && r.body && typeof r.body.chat === 'string') me.chatStatusKnown(r.body.chat, asked);
       // So does your availability.
       if (r.status === 200 && r.body && typeof r.body.avail === 'string') me.availKnown(r.body, asked);
-    }, function () { me.newsAt = Date.now(); me.hushGaveUp(); }).then(function () { me.newsBusy = false; });
+    }, function () { me.newsAt = Date.now(); me.hushGaveUp(); }).then(function () {
+      me.newsBusy = false;
+      // Unreads was waiting for this ask, and it did not come.
+      if (me.unWait) { me.unWait = false; me.topNone.hidden = false; me.topNone.textContent = 'The street could not be reached just now. Look again in a moment.'; }
+    });
   };
   /* The first ask did not say who you hide: the channel is drawn rather than
      held, and the next ask, half a minute on, folds anybody it names. */
@@ -13022,6 +13239,12 @@
     // The Inbox is marked while anything here is new, or a reminder has come due.
     markNew(this.ibBtn, items.length > 0 || !!(n && n.due));
     this.newsAny = items.length > 0;
+    // The channels among them, the newest message first, for Unreads in full on the chat page.
+    this.newsTags = items.filter(function (x) { return !x.dm; }).map(function (x) { var tag = x.world ? WORLD_CALL : x.room.tag; return { tag: tag, t: n.latest[tag] }; })
+      .sort(function (a, b) { return b.t - a.t; });
+    if (this.unLater && this.chatView === 'top' && this.topWhich === 'unreads' && !this.unWait && this.unQueue) {
+      this.unLater.hidden = !this.newsTags.some(function (x) { return me.unQueue.indexOf(x.tag) < 0 && x.t > (me.unSeen[x.tag] || 0); });
+    }
     this.foldMarks();
     if (inChat() && this.newUnder) this.topMarks();
     if (this.ibTabs) markNew(this.ibTabs.remind, !!(n && n.due));
@@ -13040,8 +13263,10 @@
       if (!ul) return;
       var keep = at && ul.contains(at) ? at.dataset.newKey : null;
       var inInbox = ul === me.ibNewList;
+      // Under Unreads in full, only your conversations are links: the channels are there themselves.
+      var list = inChat() && ul === me.newList ? items.filter(function (x) { return x.dm; }) : items;
       ul.textContent = '';
-      items.forEach(function (x) {
+      list.forEach(function (x) {
         var li = el('li'), b;
         if (x.room && !(here && x.room.tag === here.tag)) {
           b = el('a', 'cb-room');
@@ -13066,7 +13291,7 @@
         li.appendChild(b);
         ul.appendChild(li);
       });
-      ul.hidden = !items.length;
+      ul.hidden = !list.length;
       // The Follow every room button is under the Unreads part, not in the Inbox.
       if (said) said.textContent = inInbox ? none.replace('every room, below.', 'every room, under Unreads on the radio.') : none;
       if (said) said.hidden = !none;
@@ -13530,7 +13755,7 @@
   };
   // Under a message's three dots, beside Bookmark: the message itself goes on your list, as where it is.
   Radio.prototype.todoBtn = function (m) {
-    var me = this, tag = this.tunedRoom() || WORLD_CALL, b = el('button', 'cb-btn', 'Add to my to-dos');
+    var me = this, tag = this.msgRoom(m) || WORLD_CALL, b = el('button', 'cb-btn', 'Add to my to-dos');
     b.type = 'button';
     b.addEventListener('click', function () {
       call('/cb/inbox', { body: { todo: { room: tag, msg: m.id } } }, me.state.pass).then(function (r) {
@@ -13637,7 +13862,7 @@
      claimed username, anywhere but a room that keeps to itself. Bookmark says
      which way it means, by what it says; Remind me opens its times. */
   Radio.prototype.saveBtn = function (m) {
-    var me = this, tag = this.tunedRoom() || WORLD_CALL;
+    var me = this, tag = this.msgRoom(m) || WORLD_CALL;
     var on = !!(this.savedIds && this.savedIds[tag + '/' + m.id]);
     var b = el('button', 'cb-btn cb-save-btn', on ? 'Remove bookmark' : 'Bookmark');
     b.type = 'button';
@@ -13655,7 +13880,7 @@
     return b;
   };
   Radio.prototype.remindBtn = function (m, li) {
-    var me = this, tag = this.tunedRoom() || WORLD_CALL;
+    var me = this, tag = this.msgRoom(m) || WORLD_CALL;
     var b = el('button', 'cb-btn cb-remind-btn', 'Remind me');
     b.type = 'button';
     b.setAttribute('aria-expanded', 'false');
@@ -19121,7 +19346,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1c3c2b1aea';
+    sheet.href = '/cb.css?v=1bb36d08b2';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19366,7 +19591,10 @@
   Radio.prototype.tell = function (s) {
     // While Settings covers the radio, it is said there, where the press was.
     if (this.sets && this.sets.box.open) { this.sets.said.textContent = s; return; }
-    this.said.textContent = s;
+    // On the chat page, with Unreads or another list where the channel was, it is said over that list.
+    var over = this.chatView === 'top' && !!this.topSaid;
+    if (this.topSaid) this.topSaid.textContent = over ? s : '';
+    this.said.textContent = over ? '' : s;
     if (this.filmSaid) this.filmSaid.textContent = '';
     if (this.newsSaid) this.newsSaid.textContent = '';
   };
@@ -19628,7 +19856,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1c3c2b1aea';
+    sheet.href = '/cb.css?v=1bb36d08b2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -19711,7 +19939,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=1c3c2b1aea';
+    sheet.href = '/cb.css?v=1bb36d08b2';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

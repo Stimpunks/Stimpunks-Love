@@ -5288,7 +5288,11 @@ rail (`railShown`, `TOP_RAIL`), so Back does too; on a phone it is a row over th
 `TOP_RAIL` and `CHAT_VIEWS`. Sent, Pictures and GIFs are searches (`foundLoad`), never a record. **To-dos (`TODOS` in `lib.mjs`) are one
 person's**, sealed with the DM key through `updateDm(…, true)`, words or a pointer to a message and whether it is ticked, **nothing about
 when**; a reminder on one is a `{ todo }` entry in the Inbox's own list, never its words. The friendly edits there are a number on the rail,
-a streak, an overdue colour, and a shared list, which is Tasks. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
+a streak, an overdue colour, and a shared list, which is Tasks. **Unreads there is the messages themselves**, a channel at a time (`unreadIn`,
+`unreadAsk`; Ryan's go, the same day, after Slack's), drawn by `msgDraw`, the one drawing of a message, which the log uses too: **a message in
+Unreads carries `inRoom`, its own channel, so anything a message's buttons do asks `msgRoom(m)` and never `tunedRoom()`**. It is marked read on a
+press only, never counted, never refreshed by itself, and a conversation stays a link. The friendly edits there are Slack's "86 messages",
+marking as read by scrolling, and a recommended order. `make-chat.py` holds all of it. The friendly edits are **drafts kept in `love-cb` "so they survive a reload"**, which leaves
 private words on a shared computer, **a number beside Drafts**.
 
 **THE CHAT PAGE IS AN APP, WITH NO PAGE ROUND THE RADIO.** Ryan's ask and call, 2026-10-30, after Discord's mobile app:
