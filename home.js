@@ -301,6 +301,11 @@
   function roomName(tag) { return tag === WORLD ? 'World' : (byTag[tag] ? byTag[tag].name : null); }
   function chatHref(tag) { return '/chat.html#' + tag; }
 
+  /* Somebody the joining page has just sent here finds New here? first, and
+     everybody else finds a link to it at the top. The address says which, so
+     nothing about anybody being new is kept. */
+  var newcomer = location.hash === '#getting-started';
+
   /* ── The parts, top to bottom ─────────────────────────────────────────── */
 
   var head = el('div', 'cb-bar hm-bar');
@@ -327,11 +332,12 @@
   var welcome = part('getting-started', 'New here?');
   var grid = el('div', 'hm-grid');
   [news, events, follow, around].forEach(function (p) { grid.appendChild(p.sec); });
+  if (newcomer) view.appendChild(welcome.sec);
   view.appendChild(latest.sec);
   view.appendChild(grid);
   view.appendChild(places.sec);
   var grid2 = el('div', 'hm-grid');
-  [jobs, give, wander, welcome].forEach(function (p) { grid2.appendChild(p.sec); });
+  (newcomer ? [jobs, give, wander] : [jobs, give, wander, welcome]).forEach(function (p) { grid2.appendChild(p.sec); });
   view.appendChild(grid2);
 
   /* New to you: /cb/unread's marks, the radio's Unreads in a page. Asked with
@@ -687,12 +693,50 @@
     return out;
   }
 
-  /* New here? The Community Center's first steps, and the guide. */
+  /* New here? A few first steps, each a press away (Ryan's ask, 2026-12-30).
+     Nothing marks one done and nothing says how many are left: a welcome with
+     a progress bar on it is a scoreboard. */
+  function jump(p, text) {
+    var a = link('#' + p.sec.getAttribute('aria-labelledby'), text);
+    // Home is in a shadow root, where the browser finds no # of its own.
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var h = p.sec.querySelector('.hm-h');
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
+      p.sec.scrollIntoView({ block: 'start' });
+    });
+    return a;
+  }
   (function drawWelcome() {
     var b = welcome.body;
-    b.appendChild(words(el('p'), ['The Community Center has ', link('/community-center.html#getting-started', 'Getting started'),
-      ', the first steps for everybody new, and ', link('/cb-guide.html', 'the CB guide'), ' says what every part of the radio does. ',
-      link('/forum.html#/c/introductions', 'Introductions'), ' in the forums is where people say hello.']));
+    b.appendChild(el('p', null, 'The CB’s radio is the panel in the bottom right corner of your screen. If it is folded to a bar, press Switch on to open it. Here are some first things to do, in any order, or none of them.'));
+    var card = el('button', 'hm-press', 'Fill in your profile card');
+    card.type = 'button';
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', function () {
+      if (window.loveRadioEditCard) window.loveRadioEditCard(card);
+      else say('Your profile card is under Profile, in Settings on the radio.');
+    });
+    var ul = el('ul', 'hm-list');
+    [[link('/forum.html#/c/introductions', 'Say hello in Introductions'), 'In the forums, saying as much or as little about yourself as you like.'],
+      [link('/chat.html#world', 'Say something on World'), 'The channel the whole street shares. Reading along without saying anything is fine too.'],
+      [card, 'Your pronouns, a line about you and a look you like, for anybody who presses your name.'],
+      [jump(follow, 'Follow a room you like'), 'Home and the radio then mark it when something is said there.'],
+      [jump(jobs, 'Do a first job'), 'A short errand that sends you into a room to find something. Nothing is scored.'],
+      [link('/forum.html#/c/help-desk', 'Stuck? Ask in the Help desk'), 'No question is too small.'],
+    ].forEach(function (s) {
+      var li = el('li', 'hm-entry');
+      s[0].classList.add('hm-entry__title');
+      li.appendChild(s[0]);
+      li.appendChild(el('span', 'hm-entry__line', s[1]));
+      ul.appendChild(li);
+    });
+    b.appendChild(ul);
+    b.appendChild(words(el('p', 'hm-more'), [link('/community-center.html#what-next', 'More to do, at the Community Center'),
+      ' · ', link('/cb-guide.html', 'What every part of the radio does')]));
+    // Everybody but a newcomer finds it from the top of the page.
+    if (!newcomer) said.insertAdjacentElement('afterend', words(el('p', 'hm-line'), [jump(welcome, 'New here? Some first steps')]));
   }());
 
   /* ── Loading ──────────────────────────────────────────────────────────── */

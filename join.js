@@ -247,7 +247,7 @@
       view.appendChild(el('p', null, 'The radio is in the bottom right corner of the screen, and it rides along on every page of the street until you sign off. The house at its top left takes you Home from any page.'));
       /* Home first (2026-10-27): the community dashboard, where a new member
          lands, with what is new, what is coming up and where everything is. */
-      var homeGo = link('/home.html', 'Go Home: what is on the street');
+      var homeGo = link('/home.html#getting-started', 'Go Home: first steps, and what is on the street');
       homeGo.className = 'cb-btn jn-home';
       view.appendChild(homeGo);
       var next = el('p');

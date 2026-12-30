@@ -19,6 +19,9 @@ page. This checks what a friendly edit could break without anything noticing:
     seven --cb-*, and nothing in it moves; every drawing in home.js takes its
     inks from home.css's classes, never from a fill or a stroke of its own,
     and every place on it has a drawing.
+  · NEW HERE? COMES FIRST FOR A NEWCOMER, by the # the joining page puts in
+    the address and nothing kept (Ryan, 2026-12-30); everybody else has a link
+    to it at the top. Its steps have no ticks and no progress.
   · THE BAR'S HOUSE. The radio's bar links to /home.html, named Home, the
     Mover leaves a link alone so the house can be pressed, and the guest bar,
     which has no Home behind it, still says CB.
@@ -109,8 +112,13 @@ if "'cb-brand', 'CB'" not in GUEST.read_text():
     problems.append("guest.js: the guest bar has no Home behind it, so it keeps CB.")
 if "if (e.target.closest('a[href]')) return;" not in CALL.read_text():
     problems.append("call.js: the Mover drags by a link, so the radio's Home cannot be pressed with a pointer.")
-if "'/home.html'" not in JOIN.read_text():
-    problems.append("join.js: the joining page no longer sends a new member Home.")
+if "'/home.html#getting-started'" not in JOIN.read_text():
+    problems.append("join.js: the joining page no longer sends a new member Home with New here? first (/home.html#getting-started).")
+# New here? comes first for somebody the joining page sent, by the address
+# alone, and has a link at the top for everybody else.
+if ("var newcomer = location.hash === '#getting-started';" not in js
+        or "if (newcomer) view.appendChild(welcome.sec);" not in js or "jump(welcome," not in js):
+    problems.append("home.js: New here? is no longer first for somebody arriving from the joining page, or has no link at the top for everybody else.")
 
 # The page and the words about it.
 page = PAGE.read_text()
