@@ -90,7 +90,7 @@
    "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q"
   }
  ],
- "set": "2026-12-29T12:21Z",
+ "set": "2026-12-30T12:20Z",
  "log": [
   {
    "id": "nPeqb7so9L4",
@@ -151,16 +151,6 @@
    "state": "screen",
    "runs": 77,
    "channel": "Tina Huang"
-  },
-  {
-   "id": "c23zV72oegc",
-   "source": "ai-labs",
-   "form": "long",
-   "title": "Anthropic Says You Don't Need Agents Anymore (Do This Now)",
-   "published": "2026-11-29T15:00:27Z",
-   "state": "screen",
-   "runs": 889,
-   "channel": "AI LABS"
   },
   {
    "id": "lF2SJeaDHFI",
@@ -280,6 +270,16 @@
    "published": "2026-12-27T15:00:22Z",
    "state": "screen",
    "runs": 962,
+   "channel": "AI LABS"
+  },
+  {
+   "id": "4y21druPUZo",
+   "source": "ai-labs",
+   "form": "long",
+   "title": "Claude Code's Creator Stopped Using It Like This",
+   "published": "2026-12-29T16:39:04Z",
+   "state": "screen",
+   "runs": 829,
    "channel": "AI LABS"
   },
   {
@@ -503,14 +503,14 @@
    "channel": "Matt Wolfe"
   },
   {
-   "id": "3RthLAVII2E",
-   "source": "nate-b-jones",
-   "form": "long",
-   "title": "Stop Hitting Try Again on Weird AI Answers (Do This Instead)",
-   "published": "2026-11-29T17:00:16Z",
+   "id": "JvNhxEwfWo4",
+   "source": "matt-wolfe",
+   "form": "short",
+   "title": "Why I have mixed feelings about Anthropic...",
+   "published": "2026-12-29T19:04:50Z",
    "state": "screen",
-   "runs": 990,
-   "channel": "AI News & Strategy Daily | Nate B Jones"
+   "runs": 87,
+   "channel": "Matt Wolfe"
   },
   {
    "id": "GHqxg1NWgZE",
@@ -650,6 +650,16 @@
    "published": "2026-12-27T17:00:10Z",
    "state": "screen",
    "runs": 1013,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "zoQIBh8mDkA",
+   "source": "nate-b-jones",
+   "form": "long",
+   "title": "I Tested Sonnet 5.6 vs Opus 5.6: How To Know When to Use Each Model",
+   "published": "2026-12-29T15:00:13Z",
+   "state": "screen",
+   "runs": 1202,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -800,6 +810,16 @@
    "published": "2026-12-28T15:00:33Z",
    "state": "screen",
    "runs": 57,
+   "channel": "AI News & Strategy Daily | Nate B Jones"
+  },
+  {
+   "id": "CsP_Ae7h3UU",
+   "source": "nate-b-jones",
+   "form": "short",
+   "title": "Does Claude Desktop have a secret spyware module? #privacy #tech",
+   "published": "2026-12-30T02:00:37Z",
+   "state": "screen",
+   "runs": 134,
    "channel": "AI News & Strategy Daily | Nate B Jones"
   },
   {
@@ -970,6 +990,16 @@
    "published": "2026-12-29T00:20:40Z",
    "state": "screen",
    "runs": 1320,
+   "channel": "Theo - t3․gg"
+  },
+  {
+   "id": "y5oHwVreTn8",
+   "source": "theo",
+   "form": "long",
+   "title": "Claude gave up. I didn't.",
+   "published": "2026-12-29T21:42:57Z",
+   "state": "screen",
+   "runs": 1498,
    "channel": "Theo - t3․gg"
   },
   {
@@ -1336,20 +1366,10 @@
    "id": "r-36rTcO_h4",
    "source": "riley-brown",
    "form": "long",
-   "title": "I Combined Claude, ChatGPT & Gemini (and Finally Solved Video Editing)",
+   "title": "I Combined Claude, ChatGPT & Gemini (Best Al Video Editing Setup EVER)",
    "published": "2026-12-28T20:19:34Z",
    "state": "screen",
    "runs": 2378,
-   "channel": "Riley Brown"
-  },
-  {
-   "id": "xU3WIlGhcqs",
-   "source": "riley-brown",
-   "form": "short",
-   "title": "Introducing v2.video, the GitHub for agentic video editing.",
-   "published": "2026-11-29T19:08:26Z",
-   "state": "screen",
-   "runs": 177,
    "channel": "Riley Brown"
   },
   {
@@ -1411,16 +1431,6 @@
    "state": "screen",
    "runs": 161,
    "channel": "Riley Brown"
-  },
-  {
-   "id": "T8IReVFl-lM",
-   "source": "nate-herk",
-   "form": "long",
-   "title": "I Gave Claude 100 Real Freelance Jobs (It Earned $12,564)",
-   "published": "2026-11-29T16:06:14Z",
-   "state": "screen",
-   "runs": 643,
-   "channel": "Nate Herk | AI Automation"
   },
   {
    "id": "8FZPXup49MQ",
@@ -1703,13 +1713,13 @@
    "channel": "Nate Herk | AI Automation"
   },
   {
-   "id": "oiGL80JVD80",
+   "id": "koGxM6asj0U",
    "source": "nate-herk",
-   "form": "short",
-   "title": "I Gave Claude 100 Real Freelance Jobs",
-   "published": "2026-11-29T16:25:43Z",
+   "form": "long",
+   "title": "These 5 Claude Skills Are the New SEO",
+   "published": "2026-12-29T17:55:37Z",
    "state": "screen",
-   "runs": 76,
+   "runs": 1212,
    "channel": "Nate Herk | AI Automation"
   },
   {
@@ -2011,16 +2021,6 @@
    "state": "screen",
    "runs": 40,
    "channel": "Nate Herk | AI Automation"
-  },
-  {
-   "id": "N-vO8lhdxS4",
-   "source": "chase-ai",
-   "form": "long",
-   "title": "Seriously, Watch This Before You Design Anything With Claude Again",
-   "published": "2026-11-29T22:23:53Z",
-   "state": "screen",
-   "runs": 627,
-   "channel": "Chase AI"
   },
   {
    "id": "uoRNXp77Vwc",
@@ -2783,6 +2783,56 @@
    "channel": "Greg Isenberg"
   },
   {
+   "id": "WT8ZdDHtS_8",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Start this agency in 2027",
+   "published": "2026-12-29T17:23:09Z",
+   "state": "screen",
+   "runs": 64,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "9bsJENyY1uk",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Marketing Engineering is the most in demand marketing job",
+   "published": "2026-12-29T22:30:04Z",
+   "state": "screen",
+   "runs": 30,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "BVEaHSNR7eE",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Use AI Agents to scale your UGC marketing",
+   "published": "2026-12-30T00:00:23Z",
+   "state": "screen",
+   "runs": 50,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "eX_L63VC_-M",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "My AI Agent runs my Google Search Ads",
+   "published": "2026-12-30T02:00:29Z",
+   "state": "screen",
+   "runs": 38,
+   "channel": "Greg Isenberg"
+  },
+  {
+   "id": "EuJ8WNFwaXE",
+   "source": "greg-isenberg",
+   "form": "short",
+   "title": "Best thing we've done is adding our agent to slack",
+   "published": "2026-12-30T03:00:09Z",
+   "state": "screen",
+   "runs": 57,
+   "channel": "Greg Isenberg"
+  },
+  {
    "id": "qDpU-JsDfz4",
    "source": "two-minute-papers",
    "form": "long",
@@ -3188,13 +3238,13 @@
    "long": [
     [
      "2026-03-24T16:30:17Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-07-15T15:05:22Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3202,13 +3252,13 @@
    "long": [
     [
      "2026-08-28T15:00:37Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3216,13 +3266,13 @@
    "long": [
     [
      "2026-08-13T01:53:16Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T13:22:25Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3230,13 +3280,13 @@
    "long": [
     [
      "2026-09-10T14:00:12Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-12T03:00:11Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3244,13 +3294,13 @@
    "long": [
     [
      "2026-08-24T13:00:39Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T23:55:25Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3258,13 +3308,13 @@
    "long": [
     [
      "2026-09-09T16:00:20Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-06T15:03:46Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3272,13 +3322,13 @@
    "long": [
     [
      "2026-09-07T13:00:19Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2023-01-19T16:00:17Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3286,13 +3336,13 @@
    "long": [
     [
      "2026-07-29T13:45:37Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-01-21T16:15:13Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3300,13 +3350,13 @@
    "long": [
     [
      "2026-08-26T20:02:16Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-01-05T04:52:36Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3314,13 +3364,13 @@
    "long": [
     [
      "2026-09-19T12:57:24Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-07-11T17:00:36Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3328,13 +3378,13 @@
    "long": [
     [
      "2026-09-09T16:50:27Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T20:30:11Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3342,13 +3392,13 @@
    "long": [
     [
      "2026-08-21T20:10:35Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-01-02T18:35:48Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3356,13 +3406,13 @@
    "long": [
     [
      "2026-08-28T09:44:44Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-29T14:12:16Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   },
@@ -3370,13 +3420,13 @@
    "long": [
     [
      "2026-09-23T01:33:56Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T03:00:26Z",
-     "2026-12-29T12:21:13Z"
+     "2026-12-30T12:20:12Z"
     ]
    ]
   }
