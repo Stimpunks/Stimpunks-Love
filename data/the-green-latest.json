@@ -68,8 +68,24 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-30T12:22Z",
+ "set": "2026-12-31T12:23Z",
  "latest": [
+  {
+   "id": "BcZSCK9nrfs",
+   "title": "Veridia: Why Did This Solarpunk City Never Fall?",
+   "channel": "Sanctuary Soundscapes",
+   "published": "2026-12-30T23:00:14Z",
+   "runs": 183,
+   "search": "solarpunk"
+  },
+  {
+   "id": "s_L6gV681z4",
+   "title": "Why Green Buildings Sometimes Fail Their Occupants",
+   "channel": "SYNKTECT",
+   "published": "2026-12-30T20:29:52Z",
+   "runs": 528,
+   "search": "green-building"
+  },
   {
    "id": "JKCNKjZSoeE",
    "title": "Low-maintenance urban green space for La Piadineria",
@@ -159,20 +175,20 @@
    "search": "urban-forests"
   },
   {
+   "id": "4BVvR2UauLU",
+   "title": "A Solarpunk Future: Nature, Clean Tech & Hands-On Living",
+   "channel": "Alex Jurj",
+   "published": "2026-12-28T12:48:49Z",
+   "runs": 606,
+   "search": "solarpunk"
+  },
+  {
    "id": "G9n-7AGFHjU",
    "title": "SUSTAINABLE REAL ESTATE DEVELOPMENT | Green Building Code, BERDE, LEED, EDGE and Property Valuation",
    "channel": "Appraiser Rodel Revilla",
    "published": "2026-12-28T00:28:48Z",
    "runs": 555,
    "search": "green-building"
-  },
-  {
-   "id": "xoa0XOf0bm8",
-   "title": "What is Solarpunk? - 3D Explainer",
-   "channel": "Solarpunky",
-   "published": "2026-12-27T20:52:36Z",
-   "runs": 791,
-   "search": "solarpunk"
   },
   {
    "id": "P2ZemTb1bic",
@@ -207,70 +223,16 @@
    "search": "green-building"
   },
   {
-   "id": "9eRA09J-F_w",
-   "title": "FloraLink: Solarpunk Defense",
-   "channel": "DwiCoders",
-   "published": "2026-12-25T23:33:40Z",
-   "runs": 10,
-   "search": "solarpunk"
-  },
-  {
    "id": "uESZYBpgtPE",
    "title": "Urban Farming",
    "channel": "Sow America",
    "published": "2026-12-25T06:19:14Z",
    "runs": 563,
    "search": "urban-farms"
-  },
-  {
-   "id": "5EqK181Qh0o",
-   "title": "Which Green Building Certification Fits Your Property? | EBI Consulting",
-   "channel": "EBIConsulting",
-   "published": "2026-12-24T17:14:09Z",
-   "runs": 90,
-   "search": "green-building"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "oan8osZ5-mc",
-   "search": "green-spaces",
-   "title": "Why Urban Green Spaces Secretly Control Your Brain",
-   "channel": "economy",
-   "published": "2026-12-23T13:00:20Z",
-   "runs": 2599,
-   "state": "door",
-   "why": "no embedding"
-  },
-  {
-   "id": "W7MWHA97SO4",
-   "search": "green-spaces",
-   "title": "Baltimore Green Space | 2026 Greater Baltimore Climate Summit",
-   "channel": "Claude C Thornton Foundation",
-   "published": "2026-12-24T05:57:42Z",
-   "runs": 268,
-   "state": "screen"
-  },
-  {
-   "id": "_b7lokHgN0A",
-   "search": "green-spaces",
-   "title": "GIS-Based Assessment Of Blue-Green Space Depletion Along Logistics Corridors In Coastal Cities ...",
-   "channel": "INTERNATIONAL ACADEMIC PUBLICATIONS",
-   "published": "2026-12-24T08:02:50Z",
-   "runs": 974,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "5LWBOvQVvtk",
-   "search": "green-spaces",
-   "title": "Housing crisis? Lack of green space? Here is Seoul's solution",
-   "channel": "스브스뉴스 SUBUSUNEWS",
-   "published": "2026-12-24T10:00:16Z",
-   "runs": 603,
-   "state": "screen"
-  },
   {
    "id": "KYmWH6Z73kg",
    "search": "green-spaces",
@@ -281,12 +243,30 @@
    "state": "screen"
   },
   {
+   "id": "ESH2lD1BZ9M",
+   "search": "green-spaces",
+   "title": "Small green space# terrace garden.",
+   "channel": "Terrace Eco Hub",
+   "published": "2026-12-25T21:00:27Z",
+   "runs": 15,
+   "state": "screen"
+  },
+  {
    "id": "F4Ur_XAZk1E",
    "search": "green-spaces",
    "title": "Is this the best Green Space in MEXICO CITY? | Parque Bicentenario 4K 🇲🇽🌳",
    "channel": "The Globe on Foot",
    "published": "2026-12-27T14:00:08Z",
    "runs": 3808,
+   "state": "screen"
+  },
+  {
+   "id": "lWYu4Q2WI9E",
+   "search": "green-spaces",
+   "title": "Why Nature Lowers Stress: The Biology of Green Spaces",
+   "channel": "Writive & Co",
+   "published": "2026-12-27T15:00:32Z",
+   "runs": 358,
    "state": "screen"
   },
   {
@@ -326,52 +306,6 @@
    "state": "screen"
   },
   {
-   "id": "kNR9ExthuHs",
-   "search": "green-building",
-   "title": "Green Building Technologies in Rwanda: Lessons from Global Leaders | THE EDI GreenTech Ltd",
-   "channel": "The EDI GreenTech",
-   "published": "2026-12-23T15:58:51Z",
-   "runs": 304,
-   "state": "screen"
-  },
-  {
-   "id": "GHESNdv8YPQ",
-   "search": "green-building",
-   "title": "Which Green Building Certification Fits Your Property? | EBI Consulting",
-   "channel": "EBIConsulting",
-   "published": "2026-12-23T21:47:45Z",
-   "runs": 90,
-   "state": "screen"
-  },
-  {
-   "id": "_m_CwjxmN3g",
-   "search": "green-building",
-   "title": "Seismic Retrofitting and Green Building Transformation at İnönü University Campus: GreenRetrofit-AI",
-   "channel": "M³ LAB RESEARCH GROUP — INONU UNIVERSITY",
-   "published": "2026-12-24T01:01:10Z",
-   "runs": 163,
-   "state": "screen"
-  },
-  {
-   "id": "fCAV1-t9xTs",
-   "search": "green-building",
-   "title": "The GREEN BUILDING Trap: What Builders Won't Tell You! | TKMP #122",
-   "channel": "Kishen Milaney",
-   "published": "2026-12-24T04:27:39Z",
-   "runs": 3749,
-   "state": "screen"
-  },
-  {
-   "id": "cZWSm5s35B4",
-   "search": "green-building",
-   "title": "Systems Thinking in Green Building | Butterfly Effect & LEED Basics (Episode 2)",
-   "channel": "Green Buildings & Sustainability",
-   "published": "2026-12-24T07:43:20Z",
-   "runs": 263,
-   "state": "door",
-   "why": "no embedding"
-  },
-  {
    "id": "5EqK181Qh0o",
    "search": "green-building",
    "title": "Which Green Building Certification Fits Your Property? | EBI Consulting",
@@ -399,6 +333,15 @@
    "state": "screen"
   },
   {
+   "id": "s_L6gV681z4",
+   "search": "green-building",
+   "title": "Why Green Buildings Sometimes Fail Their Occupants",
+   "channel": "SYNKTECT",
+   "published": "2026-12-30T20:29:52Z",
+   "runs": 528,
+   "state": "screen"
+  },
+  {
    "id": "OjoKF9pV5jc",
    "search": "urban-forests",
    "title": "Narsapur Urban Forest 🌳 | Hyderabad Deggara Nature Escape | Miles and memories",
@@ -414,6 +357,15 @@
    "channel": "Ngefans sama bang gondrong",
    "published": "2026-12-25T12:02:52Z",
    "runs": 1617,
+   "state": "screen"
+  },
+  {
+   "id": "3TleyzhnS4I",
+   "search": "urban-forests",
+   "title": "Seharian di Urban Forest Cipete: Christmas Market, Makan Vietnam, Kolam Ikan",
+   "channel": "Mumus Diary",
+   "published": "2026-12-26T09:53:02Z",
+   "runs": 1277,
    "state": "screen"
   },
   {
@@ -471,33 +423,6 @@
    "state": "screen"
   },
   {
-   "id": "RHCv_RuMC4I",
-   "search": "edibles",
-   "title": "Building a Hurricane & Predator-Proof Chicken Coop in My Florida Food Forest! 🐔🔨 (Part 1)",
-   "channel": "EatYourBackyard",
-   "published": "2026-12-23T17:15:16Z",
-   "runs": 266,
-   "state": "screen"
-  },
-  {
-   "id": "nPPLLvR7V6U",
-   "search": "edibles",
-   "title": "Inside Adelaide's Secret Public Food Forest - A Mediterranean Wonderland - Christmas Special",
-   "channel": "Southern Sustenance",
-   "published": "2026-12-23T20:30:20Z",
-   "runs": 1359,
-   "state": "screen"
-  },
-  {
-   "id": "HLMeNbet0aY",
-   "search": "edibles",
-   "title": "She Turned a Blank Lawn Into a Thriving Florida Food Forest (Full Property Tour)",
-   "channel": "Jon's Tropical Paradise",
-   "published": "2026-12-24T12:00:13Z",
-   "runs": 7592,
-   "state": "screen"
-  },
-  {
    "id": "VDiS_bFZVzQ",
    "search": "edibles",
    "title": "We built a FOOD FOREST in our CHICKEN RUN",
@@ -550,83 +475,6 @@
    "published": "2026-12-30T02:37:54Z",
    "runs": 481,
    "state": "screen"
-  },
-  {
-   "id": "WsSvNlEWuHM",
-   "search": "solarpunk",
-   "title": "solarpunk first time playing this game look great",
-   "channel": "stephengaming94",
-   "published": "2026-12-23T13:00:15Z",
-   "runs": 2291,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "Gt3cf3bKvmg",
-   "search": "solarpunk",
-   "title": "The Future They Showed Us - Solarpunk Blender Animation",
-   "channel": "Kouri",
-   "published": "2026-12-23T14:08:33Z",
-   "runs": 35,
-   "state": "screen"
-  },
-  {
-   "id": "IegM-MwtMKQ",
-   "search": "solarpunk",
-   "title": "Solarpunk time again |Solarpunk| ⭒✧⭒Streamed December 19, 2026⭒✧⭒",
-   "channel": "Novalin Vods",
-   "published": "2026-12-23T17:11:33Z",
-   "runs": 9930,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "r4xhsO7oLVA",
-   "search": "solarpunk",
-   "title": "Update on my Solarpunk Projects!",
-   "channel": "Pinpin - Solar Punk",
-   "published": "2026-12-23T17:50:53Z",
-   "runs": 315,
-   "state": "screen"
-  },
-  {
-   "id": "Q0xEqysXaK4",
-   "search": "solarpunk",
-   "title": "Starting a proper Greenhouse & home build! | Solarpunk Gameplay #3",
-   "channel": "313VeeGaming",
-   "published": "2026-12-23T20:00:21Z",
-   "runs": 4016,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "sEEl6nlYnkE",
-   "search": "solarpunk",
-   "title": "Solarpunk Deep Focus Mix",
-   "channel": "solarpunksongs",
-   "published": "2026-12-23T22:32:48Z",
-   "runs": 3600,
-   "state": "left",
-   "why": "filed under Music"
-  },
-  {
-   "id": "n6IvYSplTf0",
-   "search": "solarpunk",
-   "title": "Engineer Solarpunk Solutions with AI",
-   "channel": "Techledgr",
-   "published": "2026-12-24T02:56:40Z",
-   "runs": 197,
-   "state": "screen"
-  },
-  {
-   "id": "xqnzhKwch50",
-   "search": "solarpunk",
-   "title": "What If Minecraft Was in the Sky? | Solarpunk",
-   "channel": "Locked N Lounge",
-   "published": "2026-12-24T08:00:16Z",
-   "runs": 3768,
-   "state": "left",
-   "why": "filed under Gaming"
   },
   {
    "id": "gBTC9fJelbM",
@@ -804,6 +652,35 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "WnWxVNlrdEo",
+   "search": "solarpunk",
+   "title": "Infinite Solarpunk Metropolis 🌿 | 12-Hour Live AI Cityscapes & Future Worlds",
+   "channel": "Cosmic Architect",
+   "published": "2026-12-27T05:38:52Z",
+   "runs": 42530,
+   "state": "screen"
+  },
+  {
+   "id": "jlZlcdfeY4o",
+   "search": "solarpunk",
+   "title": "Smart Crafting Table - Solar Punk Let's Play Episode 27 Cloud Sail Update",
+   "channel": "BumBleBee",
+   "published": "2026-12-27T12:00:16Z",
+   "runs": 2059,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "3jRImDDlxwE",
+   "search": "solarpunk",
+   "title": "Touring New Saffron City, A Solarpunk inspired City | Chill Pokopia Tour | #Pokopia #CozyTour",
+   "channel": "somnus / dain",
+   "published": "2026-12-27T16:00:11Z",
+   "runs": 1327,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "mzDd8-OSPzY",
    "search": "solarpunk",
    "title": "Searching for a solarpunk dreamie on Granola!",
@@ -833,12 +710,41 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "4BVvR2UauLU",
+   "search": "solarpunk",
+   "title": "A Solarpunk Future: Nature, Clean Tech & Hands-On Living",
+   "channel": "Alex Jurj",
+   "published": "2026-12-28T12:48:49Z",
+   "runs": 606,
+   "state": "screen"
+  },
+  {
+   "id": "cG6nPAGpSBs",
+   "search": "solarpunk",
+   "title": "Solarpunk - Island Hopping - S2-E05",
+   "channel": "FurbabyChaos",
+   "published": "2026-12-28T13:00:04Z",
+   "runs": 4751,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "sT3jPeROpiA",
    "search": "solarpunk",
    "title": "Going back to Solarpunk Part 3 || VOD",
    "channel": "GrannyTato",
    "published": "2026-12-28T20:00:10Z",
    "runs": 11549,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "LEu8-NK8Ui8",
+   "search": "solarpunk",
+   "title": "Solarpunk #1 First Wood, Iron and many more No Commentary",
+   "channel": "Bauzxd",
+   "published": "2026-12-28T22:29:12Z",
+   "runs": 1438,
    "state": "left",
    "why": "filed under Gaming"
   },
@@ -873,6 +779,36 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "GJjxltSSGWE",
+   "search": "solarpunk",
+   "title": "Visiting Cloudsail for the first time! | Solarpunk Gameplay #7",
+   "channel": "313VeeGaming",
+   "published": "2026-12-29T20:00:30Z",
+   "runs": 5216,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "cT1RVJ0sgds",
+   "search": "solarpunk",
+   "title": "Infinite Solarpunk Metropolis 🌿 | Live AI Cityscapes & Future Worlds",
+   "channel": "Cosmic Architect",
+   "published": "2026-12-30T01:54:07Z",
+   "runs": 42598,
+   "state": "left",
+   "why": "filed under Music"
+  },
+  {
+   "id": "WdyNlH8CWV8",
+   "search": "solarpunk",
+   "title": "A Cozy Exploring Tale of Building Our Greenhouse | Solarpunk Part 6",
+   "channel": "Blue Green Coffee Bean Gaming",
+   "published": "2026-12-30T03:01:43Z",
+   "runs": 9390,
+   "state": "door",
+   "why": "no embedding"
+  },
+  {
    "id": "bKKgWfxuNyc",
    "search": "solarpunk",
    "title": "Inside a Solarpunk City in 2050 (4K 3D Short Film)",
@@ -890,6 +826,54 @@
    "runs": 2192,
    "state": "left",
    "why": "filed under Gaming"
+  },
+  {
+   "id": "xPRsGGVCPqU",
+   "search": "solarpunk",
+   "title": "Setting up drills & completing trades with Cloudsail! | Solarpunk Gameplay #8",
+   "channel": "313VeeGaming",
+   "published": "2026-12-30T20:00:04Z",
+   "runs": 4144,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "BcZSCK9nrfs",
+   "search": "solarpunk",
+   "title": "Veridia: Why Did This Solarpunk City Never Fall?",
+   "channel": "Sanctuary Soundscapes",
+   "published": "2026-12-30T23:00:14Z",
+   "runs": 183,
+   "state": "screen"
+  },
+  {
+   "id": "GrIrL-Y7R4I",
+   "search": "solarpunk",
+   "title": "Our First Chicken & More Automation - Solarpunk - 05",
+   "channel": "Long",
+   "published": "2026-12-31T00:00:09Z",
+   "runs": 3319,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "hV0mEXKk5c4",
+   "search": "solarpunk",
+   "title": "Solarpunk Gameplay, Lets Play, Walkthrough Single Player Fun Episode 6",
+   "channel": "ArmyMomStrong",
+   "published": "2026-12-31T12:00:10Z",
+   "runs": 2017,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "cCsQ1aWmVTY",
+   "search": "renewable-energy",
+   "title": "Harvey First Community Solar A Good Neighbor",
+   "channel": "Harvey First Solar",
+   "published": "2026-12-24T17:35:30Z",
+   "runs": 91,
+   "state": "screen"
   },
   {
    "id": "4GMk8aWSvh0",
@@ -916,6 +900,15 @@
    "channel": "Herholdt's Group",
    "published": "2026-12-26T07:00:21Z",
    "runs": 1410,
+   "state": "screen"
+  },
+  {
+   "id": "5b862cAfHVk",
+   "search": "renewable-energy",
+   "title": "COMMUNITY SOLAR GARDENS: HOW RENTERS & APARTMENTS GET CLEAN SOLAR SAVINGS WITH ZERO ROOFTOP PANELS",
+   "channel": "M.J Arthur explains",
+   "published": "2026-12-26T08:32:58Z",
+   "runs": 64,
    "state": "screen"
   },
   {
