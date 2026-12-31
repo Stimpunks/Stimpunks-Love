@@ -320,13 +320,13 @@
   said.setAttribute('role', 'status');
   view.appendChild(said);
 
-  var news = part('new', 'New to you', 'World, the rooms you follow and your conversations, wherever something was said since you last read it there. A dot says something is new and never how much.');
+  var news = part('new', 'New to you', 'Where something was said since you last read it.');
   var latest = part('latest', 'Latest on the street');
   var events = part('events', 'Coming up', 'Events on World and in the rooms you can go into, the soonest first.');
-  var follow = part('follow', 'Rooms you follow', 'Following a room puts it on New to you whenever something is said there. Kept in this browser only.');
-  var around = part('around', 'Who’s around', 'People who pressed Be seen here, and where, and the rooms whose call has somebody in it.');
+  var follow = part('follow', 'Rooms you follow', 'Each shows under New to you when something is said there. Kept in this browser only.');
+  var around = part('around', 'Who’s around', 'People who pressed Be seen here, and calls going on.');
   var places = part('places', 'Places on the CB');
-  var jobs = part('jobs', 'Jobs to start with', 'From the Adventurer’s Guild, near the start of the street. Each sends you to a marker in a room, and nothing is scored.');
+  var jobs = part('jobs', 'Jobs to start with', 'Short errands from the Adventurer’s Guild. Nothing is scored.');
   var give = part('ask-and-give', 'Ways to ask and give');
   var wander = part('wander', 'Somewhere to start');
   var welcome = part('getting-started', 'New here?');
@@ -525,8 +525,8 @@
         ul.appendChild(li);
       });
       b.appendChild(ul);
-    } else b.appendChild(words(el('p', 'cb-quiet'), ['None yet. Pick one below, or press Follow this room on the radio while you are in a room. Not sure where to begin? Look in on ',
-      link(chatHref('pets'), 'Pets'), ', ', link(chatHref('show-your-work'), 'Show Your Work'), ' or ', link(chatHref('coping'), 'Coping'), '. You can stop following any time.']));
+    } else b.appendChild(words(el('p', 'cb-quiet'), ['None yet. Pick one below, or start with ',
+      link(chatHref('pets'), 'Pets'), ', ', link(chatHref('show-your-work'), 'Show Your Work'), ' or ', link(chatHref('coping'), 'Coping'), '.']));
     var add = el('div', 'hm-add');
     var lab = el('label', 'cb-lab', 'Follow a room');
     lab.htmlFor = 'hm-add-room';
@@ -585,7 +585,7 @@
         ul.appendChild(li);
       });
       b.appendChild(ul);
-    } else b.appendChild(el('p', 'cb-quiet', 'Nobody is showing just now, though people may be about: only somebody who presses Be seen here is listed. It is on the radio, under In this channel. Press it and anybody signed on can see that you are around, and which room you are in, until you switch it off.'));
+    } else b.appendChild(el('p', 'cb-quiet', 'Nobody is showing just now, though people may be about. Press Be seen here on the radio, and anybody signed on can see which room you are in until you switch it off.'));
     var calls = (r.body.callHeard && Array.isArray(r.body.calls)) ? r.body.calls.map(function (t) { return { tag: t, name: roomName(t) }; }).filter(function (c) { return c.name; }) : [];
     if (calls.length) {
       var p = el('p', 'hm-line', 'A call is going on in ');
