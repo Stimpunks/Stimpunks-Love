@@ -42,7 +42,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=65d1502e8c', '/tasks.css?v=9e4e58c4a5'].forEach(function (href) {
+  ['/cb.css?v=94fcb2c2d9', '/tasks.css?v=14c0273ccd'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -54,11 +54,9 @@
   var box = el('div', 'tk');
   root.appendChild(box);
 
+  // The way between the CB's apps, the way out, the break and the dial (apps.js), then this app's own bar.
+  box.appendChild(window.loveApps.bar('tasks'));
   var bar = el('div', 'cb-bar tk-bar');
-  var brand = el('p', 'tk-name');
-  brand.appendChild(el('span', 'cb-brand', 'CB'));
-  brand.appendChild(document.createTextNode(' Tasks'));
-  bar.appendChild(brand);
   var nav = el('nav', 'tk-nav');
   nav.setAttribute('aria-label', 'Tasks');
   var navList = el('a', 'cb-btn tk-navlink', 'List'); navList.href = '#/';
@@ -74,15 +72,7 @@
   var inboxCount = el('span', 'tk-n tk-unread');
   inboxCount.hidden = true;
   navInbox.appendChild(inboxCount);
-  // The office, Tasks' other half for the same people (Ryan's ask, 2026-10-21),
-  // set a little apart, because it is another page; the office's bar has Tasks
-  // and the forums' has both.
-  var navOffice = el('a', 'cb-btn tk-navlink tk-navlink--other', 'Office'); navOffice.href = '/office.html#/dashboard';
-  // And the moderators' desk (Ryan's ask, 2026-12-31): everybody who can open Tasks is a moderator.
-  var navDesk = el('a', 'cb-btn tk-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard';
-  // And the forums, where the team's documents and the rest of the conversation are.
-  var navForums = el('a', 'cb-btn tk-navlink', 'Forums'); navForums.href = '/forum.html#/';
-  nav.appendChild(navList); nav.appendChild(navBoard); nav.appendChild(navTime); nav.appendChild(navFeed); nav.appendChild(navRecur); nav.appendChild(navTpl); nav.appendChild(navSnip); nav.appendChild(navNew); nav.appendChild(navInbox); nav.appendChild(navOffice); nav.appendChild(navDesk); nav.appendChild(navForums);
+  nav.appendChild(navList); nav.appendChild(navBoard); nav.appendChild(navTime); nav.appendChild(navFeed); nav.appendChild(navRecur); nav.appendChild(navTpl); nav.appendChild(navSnip); nav.appendChild(navNew); nav.appendChild(navInbox);
   function setUnread(n) {
     inboxCount.textContent = n ? ' ' + n : '';
     inboxCount.hidden = !n;
@@ -102,6 +92,7 @@
   var said = el('p', 'tk-said');
   said.setAttribute('role', 'status');
   box.appendChild(said);
+  window.loveApps.about(box);
   function say(t) { said.textContent = ''; setTimeout(function () { said.textContent = t || ''; }, 30); }
 
   mount.textContent = '';

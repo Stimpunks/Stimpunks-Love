@@ -37,6 +37,9 @@ say the setting: a bare icon is a control you have to hunt for.
 WHAT HAS NONE, ON PURPOSE:
   · the call's window, the radio's window and the chat app (tools/windows.py),
     which are windows and the whole screen, not rooms;
+  · and the CB's other apps have the box and no nav line: their switch is in
+    the bar apps.js draws, so only the box is written here, between the same
+    markers;
   · NO_DIAL, each with its reason: a room whose own published words give one.
 """
 import re
@@ -57,6 +60,26 @@ BLOCK = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
 SAYS = re.compile(r"<!-- dial:says (.*?) -->", re.S)
 
 
+def box(fine):
+    """The dial's box, folded: a popover, the same everywhere."""
+    return [
+        '<div class="dial" id="dial" popover role="group" aria-label="Glitter dial">',
+        '  <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>',
+        '  <div class="dial__row" role="group" aria-labelledby="dial-label">',
+        '    <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>',
+        '    <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>',
+        '    <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>',
+        "  </div>",
+        '  <p class="dial__note" aria-live="polite"></p>',
+        f'  <p class="dial__fine">{fine}</p>',
+        "</div>",
+    ]
+
+
+# What a CB app has between the markers: the box alone.
+BOX = "\n  ".join([BEGIN, *box(FINE), END])
+
+
 def nav(back, fine, quiet, pad):
     """The nav line: the room's way back, the switch, the box, and the break."""
     rows = [
@@ -64,16 +87,7 @@ def nav(back, fine, quiet, pad):
         '<div class="navline">',
         f"  {back}",
         '  <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>',
-        '  <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">',
-        '    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>',
-        '    <div class="dial__row" role="group" aria-labelledby="dial-label">',
-        '      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>',
-        '      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>',
-        '      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>',
-        "    </div>",
-        '    <p class="dial__note" aria-live="polite"></p>',
-        f'    <p class="dial__fine">{fine}</p>',
-        "  </div>",
+        *("  " + row for row in box(fine)),
     ]
     if not quiet:
         rows.append('  <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>')
@@ -111,9 +125,17 @@ def place(src):
 def main():
     problems, written = [], 0
     for p in sorted(ROOT.glob("*.html")):
+        src = p.read_text()
+        if p.name in windows.APPS and p.name != windows.RADIO_APP:
+            new, n = BLOCK.subn(lambda m: BOX, src)
+            if n != 1:
+                problems.append(f"{p.name} is one of the CB's apps and has no dial markers for the box its bar opens.")
+            elif new != src:
+                p.write_text(new)
+                written += 1
+            continue
         if windows.no_signoff(p.name) or p.name in NO_DIAL:
             continue
-        src = p.read_text()
         if p.name == OPEN_DIAL:
             if 'class="dial"' not in src or BEGIN in src:
                 problems.append(f"{p.name} keeps its dial open in the masthead, and it is not there.")
@@ -131,7 +153,7 @@ def main():
         print("REFUSING:\n  " + "\n  ".join(problems))
         return 1
     print(f"dials: every room has one in its nav line, beside the way back ({written} rewritten); the front page "
-          "keeps its own open, and there is none in the windows or the chat app"
+          "keeps its own open, the CB's apps have theirs in their bar, and there is none in the windows or the chat"
           + (f", or {', '.join(sorted(NO_DIAL))}" if NO_DIAL else ""))
     return 0
 

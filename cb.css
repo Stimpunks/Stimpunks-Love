@@ -3288,7 +3288,45 @@ body.cb-appwin [data-cb-dock] > p { max-width: 40em; margin: 0; padding: 24px 16
 body.cb-appwin a { color: var(--cb-amber); }
 body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 
-@media print { .cb-radio, .cb-call { display: none; } }
+/* THE CB'S APPS (apps.js; Ryan's ask, 2026-12-31): the way between Chat, the
+   forums, Tasks, the Office and the Desk, the same on all five, and in the four
+   that are pages of their own the way back to the street, the bodymind break
+   and the Glitter dial beside it. It stays at the top of the window while the
+   app scrolls; on a phone the switcher alone does, and the rest scrolls away
+   under it. The radio's buttons on the radio's bar, so no pair here is new, and
+   the app you are in is marked by the fill the chat's pressed buttons wear and
+   by aria-current. Each app's own bar comes under it, and nothing moves. */
+.cb-apps { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cb-radio .cb-apps__link, .cb-apps-bar .cb-apps__link { display: inline-flex; align-items: center; min-height: 36px; box-sizing: border-box; color: var(--cb-steel); text-decoration: none; }
+.cb-apps__link[hidden] { display: none !important; }
+.cb-radio .cb-apps__link[aria-current="page"], .cb-apps-bar .cb-apps__link[aria-current="page"] { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
+.cb-apps-bar {
+  position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
+  padding: 8px 12px; background: var(--cb-bar); color: var(--cb-steel); border-bottom: 2px solid var(--cb-steel-2);
+}
+.cb-apps-bar .cb-btn { min-height: 36px; white-space: nowrap; }
+.cb-apps-more { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-apps__short { display: none; }
+.cb-apps-about { padding: 14px 18px 96px; font-size: calc(14px * var(--ease-text, 1)); }
+@media (max-width: 759px) {
+  .cb-apps-bar { display: contents; }
+  .cb-apps-bar > .cb-apps { position: sticky; top: 0; z-index: 15; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-steel-2); }
+  .cb-apps-bar > .cb-apps > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 6px; }
+  .cb-apps-more { padding: 6px 8px 0; background: var(--cb-bar); }
+  .cb-apps__long { display: none; }
+  .cb-apps__short { display: inline; }
+  .cb-apps-about { padding: 14px 12px 96px; }
+}
+/* In the chat: on the bar where it is wide, over the lists on a phone. */
+.cb-apps--row { display: none; }
+@media (min-width: 1000px) { .cb-chat-forums { display: none; } }
+@media (max-width: 999.98px) {
+  .cb-apps--bar { display: none; }
+  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }
+  .cb-apps--row > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 6px; }
+}
+
+@media print { .cb-radio, .cb-call, .cb-apps-bar, .cb-apps-about { display: none; } }
 
 /* TAKE TO THE FORUMS: the box under the readout, on the case in its own words'
    steel, the pair every line on the case already uses. */

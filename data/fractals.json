@@ -622,20 +622,6 @@
         "--yellow"
       ]
     },
-    "forum.html": {
-      "kind": "julia",
-      "c": [
-        0.285,
-        0.01
-      ],
-      "orbit": 0.018,
-      "ground": "--ink",
-      "inks": [
-        "--cyan",
-        "--green",
-        "--yellow"
-      ]
-    },
     "home.html": {
       "kind": "julia",
       "c": [
@@ -662,48 +648,6 @@
         "--pink",
         "--yellow",
         "--cyan"
-      ]
-    },
-    "tasks.html": {
-      "kind": "julia",
-      "c": [
-        -0.70176,
-        -0.3842
-      ],
-      "orbit": 0.014,
-      "ground": "--ink",
-      "inks": [
-        "--green",
-        "--cyan",
-        "--pink"
-      ]
-    },
-    "office.html": {
-      "kind": "julia",
-      "c": [
-        -0.62,
-        0.43
-      ],
-      "orbit": 0.016,
-      "ground": "--ink",
-      "inks": [
-        "--violet",
-        "--cyan",
-        "--chalk"
-      ]
-    },
-    "desk.html": {
-      "kind": "julia",
-      "c": [
-        -0.4,
-        0.6
-      ],
-      "orbit": 0.016,
-      "ground": "--ink",
-      "inks": [
-        "--yellow",
-        "--violet",
-        "--green"
       ]
     },
     "social.html": {

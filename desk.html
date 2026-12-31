@@ -25,12 +25,13 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Stimpunks.World — what changed on the street">
 <link rel="stylesheet" href="love.css">
+<link rel="stylesheet" href="apps.css">
 <script>var d=document.documentElement,v=matchMedia('(prefers-reduced-motion: reduce)').matches?'gentle':'regular';try{var s=localStorage.getItem('love-intensity');if(s==='gentle'||s==='regular'||s==='max'){v=s;}var l=localStorage.getItem('love-low');if(l==='warm'||l==='cool'||l==='green'||l==='red'){d.setAttribute('data-low',l);v='gentle';}}catch(e){}d.setAttribute('data-intensity',v);</script>
 <!-- structured-data:begin -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/desk.html#webpage","url":"https://stimpunks.world/desk.html","name":"The Desk — Stimpunks.World","description":"The moderators’ desk, for our moderators and administrators: a dashboard of what is waiting, calls for a moderator, reported messages, every username, invites and the notice, and, for administrators, roles and how long the channels and the forums keep things. Not public.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
 <!-- structured-data:end -->
 </head>
-<body class="room-plain" id="top" data-cb="mods" data-cb-role="moderator" data-cb-channel="town-hall-moderators">
+<body class="room-plain cb-apppage" id="top" data-cb="mods" data-cb-role="moderator" data-cb-channel="town-hall-moderators">
 <!-- THE DESK. What our moderators work with, moved here from the Moderators'
      room (Ryan's ask, 2026-12-31), where it had grown to nine tools down one
      column. The CB's, as tasks and the office are, so the page is paperwork
@@ -48,42 +49,29 @@
      See privacy.html#desk and tools/check-desk.py. -->
 <a class="skip" href="#main">Skip to the content</a>
 
-<main id="main" class="wrap" style="padding-bottom:56px;max-width:1180px;">
+<main id="main" class="cb-apppage__main">
 
   <!-- dial:begin -->
-  <div class="navline">
-    <a class="backlink" href="town-hall-moderators.html#md-desk-h">← BACK TO THE MODERATORS’ ROOM</a>
-    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
-    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+  <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+    <div class="dial__row" role="group" aria-labelledby="dial-label">
+      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
     </div>
-    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    <p class="dial__note" aria-live="polite"></p>
+    <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
   </div>
   <!-- dial:end -->
 
-  <h1>The Desk</h1>
-  <p class="lede">What our moderators work with. <strong>Only our moderators and administrators can open it</strong>, signed on to the CB with a claimed username. <a href="privacy.html#desk">What the desk keeps</a> &middot; <a href="cb-guide.html#base">What moderators can do</a>.</p>
-
+  <h1 class="cb-apppage__h">The Desk</h1>
   <div data-desk>
     <p>Opening the desk&hellip;</p>
     <noscript><p>The desk needs JavaScript, and the CB, to be opened at all.</p></noscript>
   </div>
+  <p data-app-about>What our moderators work with. <strong>Only our moderators and administrators can open it</strong>, signed on to the CB with a claimed username. <a href="privacy.html#desk">What the desk keeps</a> &middot; <a href="cb-guide.html#base">What moderators can do</a>.</p>
 
 </main>
-
-<!-- signoff:begin -->
-<footer class="signoff">
-  <p class="signoff__line"><a href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a> &middot; <a href="map.html#at-desk">Where am I?</a> &middot; <a href="about.html">About</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="mission.html">Mission</a> &middot; <a href="design.html">How it’s made</a> &middot; <a href="your-room.html">Your Room</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="feed.xml">Feed</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street. <a href="https://www.netlify.com/">This site is powered by Netlify</a>.</p>
-  <p class="signoff__fx" hidden><button type="button" class="signoff__fx-btn" data-fx="{&quot;kind&quot;:&quot;julia&quot;,&quot;c&quot;:[-0.4,0.6],&quot;orbit&quot;:0.016,&quot;ground&quot;:&quot;--ink&quot;,&quot;inks&quot;:[&quot;--yellow&quot;,&quot;--violet&quot;,&quot;--green&quot;]}" aria-describedby="signoff-fx-about">Switch on the fractal window</button> <span id="signoff-fx-about">A slow fractal in this room’s own colours, drawn in your browser in a window of its own. It is not synced to any music, it never flashes at any speed, and it runs until you switch it off or leave the room.</span></p>
-</footer>
-<!-- signoff:end -->
 
 <template id="desk-parts">
   <section class="dk-part" data-part="modcalls" aria-labelledby="dk-modcalls-h" hidden>
@@ -266,6 +254,7 @@
 </template>
 
 <script src="call.js" defer></script>
+<script src="apps.js" defer></script>
 <script src="markdown.js" defer></script>
 <script src="notice.js" defer></script>
 <script src="desk.js" defer></script>

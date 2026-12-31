@@ -43,7 +43,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=65d1502e8c', '/office.css?v=55726a15fd'].forEach(function (href) {
+  ['/cb.css?v=94fcb2c2d9', '/office.css?v=b7a9b3b3f1'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -55,11 +55,9 @@
   var box = el('div', 'of');
   root.appendChild(box);
 
+  // The way between the CB's apps, the way out, the break and the dial (apps.js), then this app's own bar.
+  box.appendChild(window.loveApps.bar('office'));
   var bar = el('div', 'cb-bar of-bar');
-  var brand = el('p', 'of-name');
-  brand.appendChild(el('span', 'cb-brand', 'CB'));
-  brand.appendChild(document.createTextNode(' Office'));
-  bar.appendChild(brand);
   var nav = el('nav', 'of-nav');
   nav.setAttribute('aria-label', 'The office');
   var navDash = el('a', 'cb-btn of-navlink', 'Dashboard'); navDash.href = '#/dashboard';
@@ -70,15 +68,7 @@
   var navMailings = el('a', 'cb-btn of-navlink', 'Mailings'); navMailings.href = '#/mailings';
   // Posts to our five networks (2026-11-02), in place of Buffer.
   var navPosts = el('a', 'cb-btn of-navlink', 'Posts'); navPosts.href = '#/posts';
-  // Tasks, the office's other half for the same people (Ryan's ask, 2026-10-21),
-  // set a little apart, because it is another page; Tasks' bar has Office and
-  // the forums' has both.
-  var navTasks = el('a', 'cb-btn of-navlink of-navlink--other', 'Tasks'); navTasks.href = '/tasks.html#/';
-  // And the moderators' desk (Ryan's ask, 2026-12-31): everybody who can open the office is a moderator.
-  var navDesk = el('a', 'cb-btn of-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard';
-  // And the forums, where the team's documents and the rest of the conversation are.
-  var navForums = el('a', 'cb-btn of-navlink', 'Forums'); navForums.href = '/forum.html#/';
-  [navDash, navFeed, navContacts, navGrants, navCases, navMailings, navPosts, navTasks, navDesk, navForums].forEach(function (a) { nav.appendChild(a); });
+  [navDash, navFeed, navContacts, navGrants, navCases, navMailings, navPosts].forEach(function (a) { nav.appendChild(a); });
   bar.appendChild(nav);
   box.appendChild(bar);
 
@@ -93,6 +83,7 @@
   var said = el('p', 'of-said');
   said.setAttribute('role', 'status');
   box.appendChild(said);
+  window.loveApps.about(box);
   function say(t) { said.textContent = ''; setTimeout(function () { said.textContent = t || ''; }, 30); }
 
   mount.textContent = '';

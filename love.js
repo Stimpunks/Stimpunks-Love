@@ -61,7 +61,10 @@
      role, so each wears its room's own way back; a button's keys are given to
      them here. Whether it was open is not kept: every page starts folded. */
   function navLine(box) {
-    var tog = document.querySelector('.dial-tog');
+    // In the CB's apps, which have no nav line, the switch is a button in
+    // the bar apps.js makes, and the box stays by it as the page scrolls.
+    var inBar = window.loveApps && window.loveApps.dial;
+    var tog = document.querySelector('.dial-tog') || inBar;
     var brk = document.querySelector('.dial-break');
     function press(a, fn) {
       a.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
@@ -86,20 +89,26 @@
     function put() {
       var t = tog.getBoundingClientRect(), wide = document.documentElement.clientWidth;
       var left = Math.max(10, Math.min(t.left, wide - box.offsetWidth - 10));
-      box.style.left = (left + window.scrollX) + 'px';
-      box.style.top = (t.bottom + window.scrollY + 6) + 'px';
+      box.style.left = (left + (inBar ? 0 : window.scrollX)) + 'px';
+      box.style.top = (t.bottom + (inBar ? 0 : window.scrollY) + 6) + 'px';
     }
     // A press on the switch while it is open puts it away before the click
     // arrives, and the click would open it again.
     var was = false;
     tog.addEventListener('pointerdown', function () { was = open(); });
-    press(tog, function () {
+    function turn() {
       var shut = was || open();
       was = false;
       if (shut) { if (open()) box.hidePopover(); return; }
+      // So that closing the box gives the keyboard back to its switch.
+      if (inBar) tog.focus();
       box.showPopover();
       put();
-    });
+      // The box is a long way from that bar in the page, so the keyboard goes to it.
+      if (inBar) (box.querySelector('.dial__btn[aria-pressed="true"]') || box.querySelector('.dial__btn')).focus({ preventScroll: true });
+    }
+    if (inBar) { box.style.position = 'fixed'; tog.addEventListener('click', turn); }
+    else press(tog, turn);
     box.addEventListener('toggle', function () { tog.setAttribute('aria-expanded', String(open())); });
     window.addEventListener('resize', function () { if (open()) put(); });
     named();
@@ -330,7 +339,7 @@
     btn.addEventListener('click', function () {
       // The break's own window opens over everything, and the box is over the page too.
       if (box.hidePopover && box.matches(':popover-open')) box.hidePopover();
-      takeBreak(box.hasAttribute('popover') ? document.querySelector('.dial-tog') || btn : btn);
+      takeBreak(box.hasAttribute('popover') ? document.querySelector('.dial-tog') || (window.loveApps && window.loveApps.dial) || btn : btn);
     });
     box.appendChild(btn);
   }
@@ -1703,7 +1712,9 @@
     }
     document.addEventListener('click', function (ev) {
       if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      // The apps' way back is inside a shadow root, where only the path says what was pressed.
+      var at = ev.composedPath ? ev.composedPath()[0] : ev.target;
+      var a = at && at.closest ? at.closest('a[href]') : null;
       if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
       var u;
       try { u = new URL(a.href); } catch (e) { return; }

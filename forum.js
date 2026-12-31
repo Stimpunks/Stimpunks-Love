@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=65d1502e8c', '/forum.css?v=db08db0627'].forEach(function (href) {
+  ['/cb.css?v=94fcb2c2d9', '/forum.css?v=1ecf336fdc'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -94,25 +94,16 @@
   var box = el('div', 'fm');
   root.appendChild(box);
 
+  // The way between the CB's apps, the way out, the break and the dial (apps.js), then this app's own bar.
+  box.appendChild(window.loveApps.bar('forum'));
   var bar = el('div', 'cb-bar fm-bar');
-  var brand = el('p', 'fm-name');
-  brand.appendChild(el('span', 'cb-brand', 'CB'));
-  brand.appendChild(document.createTextNode(' Forums'));
-  bar.appendChild(brand);
   var nav = el('nav', 'fm-nav');
   nav.setAttribute('aria-label', 'The forums');
   var navHome = el('a', 'cb-btn fm-navlink', 'Categories'); navHome.href = '#/';
   var navLatest = el('a', 'cb-btn fm-navlink', 'Latest'); navLatest.href = '#/latest';
   var navAt = el('a', 'cb-btn fm-navlink', 'Mentions'); navAt.href = '#/mentions';
   var navNew = el('a', 'cb-btn fm-navlink', 'New topic'); navNew.href = '#/new';
-  // Tasks and the office, a press away for the directors, board members and administrators who
-  // can open them (Ryan's ask, 2026-10-21), set a little apart because they are
-  // other pages, and shown only once the server says this pass reaches them.
-  var navTasks = el('a', 'cb-btn fm-navlink fm-navlink--other', 'Tasks'); navTasks.href = '/tasks.html#/'; navTasks.hidden = true;
-  var navOffice = el('a', 'cb-btn fm-navlink', 'Office'); navOffice.href = '/office.html#/dashboard'; navOffice.hidden = true;
-  // And the desk, for any moderator (Ryan's ask, 2026-12-31), once the server says this pass is one's.
-  var navDesk = el('a', 'cb-btn fm-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard'; navDesk.hidden = true;
-  [navHome, navLatest, navAt, navNew, navTasks, navOffice, navDesk].forEach(function (a) { nav.appendChild(a); });
+  [navHome, navLatest, navAt, navNew].forEach(function (a) { nav.appendChild(a); });
   bar.appendChild(nav);
   var find = el('form', 'fm-find');
   find.setAttribute('role', 'search');
@@ -180,6 +171,7 @@
   opts.appendChild(forget);
   opts.appendChild(el('p', 'cb-quiet fm-opts__why', 'Both are kept in this browser only. What is new to you is worked out here, from the topics you have opened, and never sent to us.'));
   box.appendChild(opts);
+  window.loveApps.about(box);
   box.appendChild(trimFoot);
 
   mount.textContent = '';
@@ -2075,11 +2067,8 @@
     if (r.body.cats) cats = r.body.cats;
     if (r.body.me) me = r.body.me;
     if (r.body.takes) takes = r.body.takes;
-    navTasks.hidden = !(me && me.tasks);
-    navOffice.hidden = !(me && me.office);
-    navDesk.hidden = !(me && me.mod);
-    // The first of the other pages shown stands a little apart.
-    navDesk.classList.toggle('fm-navlink--other', navTasks.hidden && navOffice.hidden);
+    // The switcher offers what the server says this pass reaches.
+    window.loveApps.know(me);
     placeRadio(here || null);
     navNew.hidden = !cats.some(function (c) { return c.start; });
     // New topic starts in the category you are in, where you can start one.

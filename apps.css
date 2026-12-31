@@ -1,0 +1,22 @@
+/* =============================================================================
+   The page behind Tasks, the Office, the Desk and the forums, which are apps
+   with no page round them (Ryan's ask, 2026-12-31). Everything seen is in each
+   app's own shadow root, in cb.css and its own sheet; this is only the ground
+   behind it. The page scrolls, as the chat's does not: these are lists and
+   documents, and going back one step puts the page where it was (steps.js).
+   ============================================================================= */
+/* The switcher stays at the top of the window, so whatever is brought into view stops under it. */
+html:has(> body.cb-apppage) { scroll-padding-top: calc(64px * var(--ease-text, 1)); background: var(--cb-case); }
+body.cb-apppage {
+  margin: 0; background: var(--cb-case); color: var(--cb-steel);
+  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+/* Before the app is up, or with no script: the page's own few words. */
+.cb-apppage__main > p, .cb-apppage__main > div > p, .cb-apppage__main noscript p { max-width: 40em; margin: 0; padding: 16px; }
+/* Each app's own heading is on its views; the page's is for a screen reader. */
+.cb-apppage__h {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+body.cb-apppage a { color: var(--cb-amber); }
+body.cb-apppage :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }

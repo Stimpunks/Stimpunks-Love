@@ -16,7 +16,7 @@
 .dk [hidden] { display: none !important; }
 .dk {
   background: var(--cb-case); color: var(--cb-steel);
-  border: 2px solid var(--cb-steel-2); border-radius: 10px;
+  min-height: 100vh; min-height: 100dvh;
   font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
@@ -26,6 +26,7 @@
 .dk a { color: var(--cb-amber); }
 .dk p { margin: 0; }
 .dk h2, .dk h3, .dk h4 { margin: 0; color: var(--cb-steel); }
+.dk > .dk-frame > .dk-main { max-width: 1240px; }
 .dk h2 {
   font: 400 calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Atkinson Hyperlegible'), 'Atkinson Hyperlegible', system-ui, sans-serif;
   letter-spacing: var(--cb-display-track, 0); text-transform: var(--cb-display-case, none);
@@ -35,8 +36,6 @@
 .dk code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; }
 .dk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.dk-bar { display: flex; align-items: center; padding: 8px 12px; border-radius: 8px 8px 0 0; cursor: default; user-select: auto; touch-action: auto; }
-.dk-name { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 700; color: var(--cb-steel); }
 .dk-shut { display: grid; gap: 12px; padding: 18px; max-width: 46em; }
 
 /* THE MENU, down the side, and on a narrow window a button that opens it over

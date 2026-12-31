@@ -5365,6 +5365,18 @@ friendly edits are the page's heading and footer back "so it explains itself" (t
 explanation is the dock's text for anybody not signed on), and a tab remembered in `love-cb`, which `CHAT_OWN` exists
 to keep the chat page from writing.
 
+**THE FORUMS, TASKS, THE OFFICE AND THE DESK ARE APPS TOO, AND `apps.js` IS THE ONE WAY BETWEEN ALL FIVE.** Ryan's ask, 2026-12-31,
+after asking whether the chat could be a Mac app: the page came off the four, and Chat, Forums, Tasks, Office, Desk is one switcher, drawn by
+`window.loveApps` in each app's shadow root and twice in the chat's radio (on the bar where it is wide, over the rail on a phone). A new app is
+an entry in `apps.js` and in `APPS` in `tools/windows.py`, which `tools/check-apps.py` holds together. It offers only what a pass reaches
+(`love-cb`'s roles, or `know(me)` from the forums' server), the page keeping quiet and never the lock. **The bar carries what the nav line did**:
+the way back to the street, the bodymind break and the Glitter dial, whose box `make-dials.py` still writes on the page and `love.js` opens from
+`loveApps.dial`. **The four still scroll as pages**, because `steps.js` goes back by how far down the page was; `apps.css` is only the ground
+behind them, and `scroll-padding-top` keeps what is brought into view out from under the switcher. One Dock app holds all five, because Safari
+gives every Dock app its own storage and its own sign-on. The friendly edits are **links of an app's own to the others on its bar**, **the
+heading and sign-off back "so it explains itself"** (each page's one line is at the app's foot), and **the break or the dial dropped "since the
+radio has them"**, which leaves somebody not signed on with neither. No notification sounds: that is open in `DECISIONS.md`.
+
 **WHAT A CHANNEL SAYS IT IS FOR IS ITS ROOM'S WORDS UNTIL A MODERATOR CHANGES IT ON THE CHAT PAGE.** Ryan's ask, 2026-12-26:
 **Edit description** under the channel's name (`chatAboutEdit` in `cb.js`), `setChannelAbout` and `channelAbouts` in
 `lib.mjs`, `/cb/channel-about`, one sealed blob (`channel-about`) of words by room tag, sent with `/cb/rooms` once a page and

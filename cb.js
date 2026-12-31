@@ -1465,12 +1465,21 @@
        line under the channel's name used to take a row from the messages.
        Everywhere else the bar is full and the line stays. */
     if (chat) {
-      var toForums = el('a', 'cb-tp cb-tp--icon cb-chat-bar');
+      var toForums = el('a', 'cb-tp cb-tp--icon cb-chat-bar cb-chat-forums');
       toForums.href = '/forum.html';
       toForums.setAttribute('aria-label', 'Forums');
       toForums.title = 'Forums: for what needs longer than a channel';
       toForums.appendChild(barIcon('forums'));
       name.appendChild(toForums);
+      /* THE CB'S APPS (apps.js; Ryan's ask, 2026-12-31): the switcher Tasks,
+         the Office, the Desk and the forums have, on a wide window where the
+         bar has room for it, in the place of the icon above. On a phone the
+         bar is full, so it heads the Channels tab instead (railMake). */
+      if (window.loveApps) {
+        var apps = window.loveApps.nav('chat');
+        apps.classList.add('cb-apps--bar');
+        name.appendChild(apps);
+      }
     }
     /* SETTINGS ON THE BAR, WHERE IT FITS (Ryan's call, 2026-12-29): at Large and
        Full on a window wide enough, on the chat page and on Your page. The bar
@@ -2847,7 +2856,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=65d1502e8c';
+    sheet.href = '/cb.css?v=94fcb2c2d9';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -6964,6 +6973,12 @@
     });
     var parts = this.box.querySelector('.cb-set--parts');
     parts.insertBefore(nav, parts.querySelector('.cb-col--a'));
+    // The CB's apps, over the lists on a phone; on a wide window they are on the bar.
+    if (window.loveApps) {
+      var apps = window.loveApps.nav('chat');
+      apps.classList.add('cb-apps--row');
+      parts.insertBefore(apps, nav);
+    }
     this.railShown();
   };
   Radio.prototype.railPick = function (k) {
@@ -19790,7 +19805,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=65d1502e8c';
+    sheet.href = '/cb.css?v=94fcb2c2d9';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20300,7 +20315,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=65d1502e8c';
+    sheet.href = '/cb.css?v=94fcb2c2d9';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20383,7 +20398,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=65d1502e8c';
+    sheet.href = '/cb.css?v=94fcb2c2d9';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

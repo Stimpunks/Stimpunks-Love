@@ -54,7 +54,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=65d1502e8c', '/desk.css?v=43cba60817'].forEach(function (href) {
+  ['/cb.css?v=94fcb2c2d9', '/desk.css?v=1f7a683900'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -87,12 +87,8 @@
     }).observe(document.body, { childList: true });
   }());
 
-  var bar = el('div', null, 'cb-bar dk-bar');
-  var brand = el('p', null, 'dk-name');
-  brand.appendChild(el('span', 'CB', 'cb-brand'));
-  brand.appendChild(document.createTextNode(' Desk'));
-  bar.appendChild(brand);
-  box.appendChild(bar);
+  // The way between the CB's apps, the way out, the break and the dial (apps.js).
+  box.appendChild(window.loveApps.bar('desk'));
   mount.textContent = '';
   mount.appendChild(host);
 
@@ -107,6 +103,7 @@
     call0.appendChild(reach); call0.appendChild(document.createTextNode('.'));
     shut.appendChild(call0);
     box.appendChild(shut);
+    window.loveApps.about(box);
     return;
   }
 
@@ -139,6 +136,7 @@
   frame.appendChild(side);
   frame.appendChild(main);
   box.appendChild(frame);
+  window.loveApps.about(box);
 
   var dash = el('section', null, 'dk-part');
   dash.setAttribute('data-part', 'dashboard');
@@ -170,10 +168,7 @@
     menuList.appendChild(ul);
   });
   var also = el('ul', null, 'dk-links dk-links--also');
-  [['The Moderators\u2019 room', '/town-hall-moderators.html'], ['Its channel, in the chat', '/chat.html#town-hall-moderators'], ['The forums', '/forum.html#/'],
-    // Tasks and the office are for the directors, the board and administrators (TASK_SEE in lib.mjs).
-    ['Tasks', '/tasks.html#/', true], ['The office', '/office.html#/dashboard', true]].forEach(function (x) {
-    if (x[2] && !['director', 'board', 'administrator'].some(function (r) { return (me.roles || []).indexOf(r) >= 0; })) return;
+  [['The Moderators\u2019 room', '/town-hall-moderators.html'], ['Its channel, in the chat', '/chat.html#town-hall-moderators']].forEach(function (x) {
     var li = el('li'), a = el('a', x[0], 'dk-link'); a.href = x[1]; li.appendChild(a); also.appendChild(li);
   });
   menuList.appendChild(also);

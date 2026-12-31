@@ -25,12 +25,13 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Stimpunks.World — what changed on the street">
 <link rel="stylesheet" href="love.css">
+<link rel="stylesheet" href="apps.css">
 <script>var d=document.documentElement,v=matchMedia('(prefers-reduced-motion: reduce)').matches?'gentle':'regular';try{var s=localStorage.getItem('love-intensity');if(s==='gentle'||s==='regular'||s==='max'){v=s;}var l=localStorage.getItem('love-low');if(l==='warm'||l==='cool'||l==='green'||l==='red'){d.setAttribute('data-low',l);v='gentle';}}catch(e){}d.setAttribute('data-intensity',v);</script>
 <!-- structured-data:begin -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/forum.html#webpage","url":"https://stimpunks.world/forum.html","name":"The forums — Stimpunks.World","description":"The CB’s forums: topics in categories for conversations that need longer than two weeks, after Discourse, for claimed usernames on the CB. A wiki of how-tos, introductions, events, announcements, mutual aid, pets, props and gratitude, infodumps, education, nature, AI, our teams, and areas for staff with the team’s documents, field guide, notes, meeting minutes and templates. Markdown with tables, pictures and files in the words or below them, @mentions, link previews, reactions, and chats copied in from the CB.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
 <!-- structured-data:end -->
 </head>
-<body class="room-plain" id="top">
+<body class="room-plain cb-apppage" id="top">
 <!-- THE FORUMS. Not a room with a world of its own: the CB's, as the CB guide
      is, so the page is paperwork and the forums inside it wear the reader's
      own CB theme, in a shadow root forum.js draws, the radio's precedent.
@@ -44,44 +45,32 @@
      tools/make-forum.py, which holds all of it. -->
 <a class="skip" href="#main">Skip to the content</a>
 
-<main id="main" class="wrap" style="padding-bottom:56px;max-width:1180px;">
+<main id="main" class="cb-apppage__main">
 
   <!-- dial:begin -->
-  <div class="navline">
-    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
-    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
-    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+  <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+    <div class="dial__row" role="group" aria-labelledby="dial-label">
+      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
     </div>
-    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    <p class="dial__note" aria-live="polite"></p>
+    <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
   </div>
   <!-- dial:end -->
 
-  <h1>The forums</h1>
-  <p class="lede">For conversations that need longer than the CB&rsquo;s two weeks. <strong>Only claimed usernames on the CB can read them</strong>, and nothing about who reads what is kept. <a href="privacy.html#forums">What the forums keep</a> &middot; <a href="cb-guide.html#forums">How they work</a>.</p>
-
+  <h1 class="cb-apppage__h">The forums</h1>
   <div data-forum>
     <p>Opening the forums&hellip;</p>
     <noscript><p>The forums need JavaScript, and the CB, to be read at all. <a href="community-center.html">The Community Center</a> says how to get on the CB.</p></noscript>
   </div>
+  <p data-app-about>For conversations that need longer than the CB&rsquo;s two weeks. <strong>Only claimed usernames on the CB can read them</strong>, and nothing about who reads what is kept. <a href="privacy.html#forums">What the forums keep</a> &middot; <a href="cb-guide.html#forums">How they work</a>.</p>
 
 </main>
 
-<!-- signoff:begin -->
-<footer class="signoff">
-  <p class="signoff__line"><a href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a> &middot; <a href="map.html#at-forum">Where am I?</a> &middot; <a href="about.html">About</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="mission.html">Mission</a> &middot; <a href="design.html">How it’s made</a> &middot; <a href="your-room.html">Your Room</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="feed.xml">Feed</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street. <a href="https://www.netlify.com/">This site is powered by Netlify</a>.</p>
-  <p class="signoff__fx" hidden><button type="button" class="signoff__fx-btn" data-fx="{&quot;kind&quot;:&quot;julia&quot;,&quot;c&quot;:[0.285,0.01],&quot;orbit&quot;:0.018,&quot;ground&quot;:&quot;--ink&quot;,&quot;inks&quot;:[&quot;--cyan&quot;,&quot;--green&quot;,&quot;--yellow&quot;]}" aria-describedby="signoff-fx-about">Switch on the fractal window</button> <span id="signoff-fx-about">A slow fractal in this room’s own colours, drawn in your browser in a window of its own. It is not synced to any music, it never flashes at any speed, and it runs until you switch it off or leave the room.</span></p>
-</footer>
-<!-- signoff:end -->
-
 <script src="call.js" defer></script>
+<script src="apps.js" defer></script>
 <script src="love-embed.js" defer></script>
 <script src="steps.js" defer></script>
 <script src="markdown.js" defer></script>

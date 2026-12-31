@@ -16,7 +16,7 @@
 .of, .of *, .of *::before, .of *::after { box-sizing: border-box; }
 .of {
   background: var(--cb-case); color: var(--cb-steel);
-  border: 2px solid var(--cb-steel-2); border-radius: 10px;
+  min-height: 100vh; min-height: 100dvh;
   font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
@@ -24,16 +24,15 @@
 .of a { color: var(--cb-amber); }
 .of p { margin: 0; }
 .of h2, .of h3 { margin: 0; }
+/* On a very wide window what is read keeps to its middle; the bars and the ground go edge to edge. */
+.of > :not(.cb-apps-bar):not(.of-bar):not(.of-peek):not(.of-tip) { width: 100%; max-width: 1500px; margin-inline: auto; }
 
-/* THE BAR: the radio's, across the top. */
-.of-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px 8px 0 0; cursor: default; user-select: auto; touch-action: auto; }
-.of-name { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--cb-steel); margin-right: auto; }
+/* THE APP'S OWN BAR, the radio's, under the switcher (apps.js). */
+.of-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 0; cursor: default; user-select: auto; touch-action: auto; }
 .of-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .of-navlink { display: inline-flex; align-items: center; text-decoration: none; }
 .of .of-navlink { color: var(--cb-steel); }
 .of-navlink[aria-current] { border-color: var(--cb-amber); }
-/* Tasks, another page, a little apart from the office's own parts. */
-.of-navlink--other { margin-left: 10px; }
 
 /* BACK ONE STEP, or the view's own way up, above it: steps.js fills it. */
 .of-back { padding: 14px 18px 0; }

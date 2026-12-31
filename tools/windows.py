@@ -45,9 +45,19 @@ the Map, whose radio fills the whole screen, so that a phone scrolls only the
 part of the chat it is in and never a page round it. Like a window it has no
 sign-off (make-signoff.py) and so no fractal switch (fractals.py): every link in
 one would leave the chat, and a footer under the screen is the page's scroll
-back again. Its job marker was never there (make-guild.py names it)."""
+back again. Its job marker was never there (make-guild.py names it).
 
-APPS = {"chat.html"}
+SINCE 2026-12-31 THE FORUMS, TASKS, THE OFFICE AND THE DESK ARE APPS TOO (Ryan's
+ask), with one switcher between all five, apps.js, which tools/check-apps.py
+holds to this list. Those four still scroll as pages do, and they keep the
+Glitter dial and the bodymind break in their bar: make-dials.py leaves the
+dial's box on each. The chat has both on the radio."""
+
+APPS = {"chat.html", "forum.html", "tasks.html", "office.html", "desk.html"}
+
+
+# The one app whose dial is the radio's, because the radio is all of it.
+RADIO_APP = "chat.html"
 
 
 def no_signoff(name):
