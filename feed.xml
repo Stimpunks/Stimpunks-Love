@@ -7,13 +7,20 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>A waving hand in the quick row</title>
+      <link>https://stimpunks.world/changelog.html#2026-12-31-waving-hand</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-31-waving-hand</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. 👋 is in the quick row that React opens on the CB and in the forums, after the hundred points. Ryan’s ask. It shows who pressed it, like every other reaction, and never how many.</description>
+    </item>
     <item>
       <title>The tags in chat start shut, under a line</title>
       <link>https://stimpunks.world/changelog.html#2026-12-30-chat-tags-shut</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2026-12-30-chat-tags-shut</guid>
       <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <description>HOW LOUD DO YOU WANT IT? Gentle Regular MAX GLITTER Starts wherever your device says. Nothing moves, flashes, or plays until you say so. On the chat page, the list of channels goes on a long way once it reaches the rooms under their tags, from Music down, and all of it open at once could be overwhelming. There is a line before the tags now, and they start shut (Ryan’s ask). Press one to open it, and it stays open the next time you come. A shut tag has a dot when something under it is new to you, and a small camera while a call is going in one of its rooms. Going to a channel that is only under tags opens the first tag it is under, and Find a channel still looks in all of them. Which tags you left open is kept in your browser and never sent to us, as the privacy page says.</description>
+      <description>On the chat page, the list of channels goes on a long way once it reaches the rooms under their tags, from Music down, and all of it open at once could be overwhelming. There is a line before the tags now, and they start shut (Ryan’s ask). Press one to open it, and it stays open the next time you come. A shut tag has a dot when something under it is new to you, and a small camera while a call is going in one of its rooms. Going to a channel that is only under tags opens the first tag it is under, and Find a channel still looks in all of them. Which tags you left open is kept in your browser and never sent to us, as the privacy page says.</description>
     </item>
     <item>
       <title>Drafts and Sent are under Outbox</title>
