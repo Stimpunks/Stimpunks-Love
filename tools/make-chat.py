@@ -408,6 +408,14 @@ asks = [re.findall(r"Radio\.prototype\.(\w+) = function", cb[:m.start()])[-1] fo
 if sorted(set(asks)) != ["chatActTake", "chatSortAsk", "chatWait"]:
     refuse(f"cb.js asks for the order by activity from {', '.join(sorted(set(asks))) or 'nowhere'}: only when the page opens (chatWait) and on a press "
            "(chatActTake, chatSortAsk), or channels move out from under somebody's pointer.")
+# THE TAGS START SHUT, UNDER A LINE (Ryan, 2026-12-30), and a shut one still says something is new.
+shut = re.search(r"Radio\.prototype\.chatShut = .*?\n  \};", cb, re.S)
+if not shut or "return key !== this.chatTuned.key && (this.state.chatTags || []).indexOf(key) < 0;" not in shut.group(0):
+    refuse("cb.js: chatShut must keep a tag shut until somebody opens it or goes to a channel under it.")
+if "me.chatRule = el('hr', 'cb-chan-rule')" not in cb:
+    refuse("cb.js no longer draws the line before the tags on the chat page.")
+if "markNew(g.button, shut && !!g.ul.querySelector('.cb-chan--new'));" not in cb:
+    refuse("cb.js: a shut group on the chat page must have the dot while a channel in it has something new, or shutting it hides that.")
 own = re.search(r"export const CHAT_ORDER_GROUPS.*?export async function forgetChatOrder\(.*?\n\}", lib_src, re.S)
 if not own:
     refuse("lib.mjs has no part for My own order (CHAT_ORDER_GROUPS to forgetChatOrder) for this tool to hold.")

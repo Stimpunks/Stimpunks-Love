@@ -144,7 +144,8 @@
      ten channels, newest message first, 2026-12-26), Interests (the forums'
      categories under Interests, Ryan's ask, 2026-12-26), Staff (the Town Hall's
      private rooms and the forums' locked categories, each listed only for the
-     people who can go in) and every other room under each of its tags (Ryan's
+     people who can go in), and then, under a line and shut until opened
+     (chatShut, 2026-12-30), every other room under each of its tags (Ryan's
      ask, 2026-10-24, out of data/room-tags.json), A to Z unless the reader
      chooses Recently active or Most active (chatSorted). It
      is the same radio, so a channel there is the room's own channel, as This
@@ -2823,7 +2824,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=d078f7ca4c';
+    sheet.href = '/cb.css?v=55086ddb19';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5215,6 +5216,50 @@
   }
   // The groups whose channels can be put in an order: every tag's, and More rooms.
   function chatSortable(key) { return key === 'more' || key.indexOf('tag-') === 0; }
+
+  /* THE GROUPS UNDER TAGS START SHUT, UNDER A LINE (Ryan's ask, 2026-12-30:
+     there are many, and all of them open at once was overwhelming). The groups
+     before the line start open, as they did. A tag you open stays open when
+     you come back: which ones is love-cb's chatTags, in this browser and never
+     sent. The group with the channel you went to opens by itself when that
+     channel is in none of the lists above the line, and that is not kept.
+     The friendly edit is a number of channels beside a shut tag. */
+  Radio.prototype.chatShut = function (key) {
+    if (!chatSortable(key)) return !!this.chatFolded[key];
+    return key !== this.chatTuned.key && (this.state.chatTags || []).indexOf(key) < 0;
+  };
+  Radio.prototype.chatTurn = function (key) {
+    if (!chatSortable(key)) { this.chatFolded[key] = !this.chatFolded[key]; return; }
+    var open = this.chatShut(key), list = (this.state.chatTags || []).filter(function (k) { return k !== key; });
+    if (open) list.push(key);
+    else if (this.chatTuned.key === key) this.chatTuned.key = '';
+    if (list.length) this.state.chatTags = list; else delete this.state.chatTags;
+    save(this.state);
+  };
+  // The channel picked has changed: open the first tag it is under, if nothing above the line has it.
+  Radio.prototype.chatToTag = function () {
+    var me = this, tuned = chatRoom().tag, t = this.chatTuned;
+    if (t.tag === tuned || !(this.chatGroupEls || []).length) return;
+    var has = this.chatGroupEls.filter(function (g) { return me.chatLinks.some(function (x) { return x.room && x.dm == null && x.tag === tuned && g.ul.contains(x.li); }); });
+    t.key = '';
+    // Not listed yet: the forums' rooms and the staff rooms arrive after the rest.
+    if (!has.length) return;
+    t.tag = tuned;
+    if (!has.some(function (g) { return !chatSortable(g.key) || !me.chatShut(g.key); })) t.key = has[0].key;
+  };
+  // A shut group's heading says when something in it is new, or a call is going.
+  Radio.prototype.chatMarks = function () {
+    (this.chatGroupEls || []).forEach(function (g) {
+      var shut = g.ul.hidden, note = g.button.querySelector(':scope > .cb-chan-call'), call = shut && !!g.ul.querySelector('.cb-chan-call');
+      if (call && !note) {
+        note = el('span', 'cb-chan-call');
+        note.appendChild(appIcon('call'));
+        note.appendChild(el('span', 'sr', ', a call going'));
+        g.button.insertBefore(note, g.button.querySelector(':scope > .cb-new'));
+      } else if (!call && note) note.remove();
+      markNew(g.button, shut && !!g.ul.querySelector('.cb-chan--new'));
+    });
+  };
   // A to Z the way a library files titles: a leading The, A or An is passed
   // over, so The Den is with the Ds and The forums' categories stay together.
   function chatNameKey(r) { return String(r.name || r.tag).replace(/^(?:the|an?)\s+/i, ''); }
@@ -5626,6 +5671,8 @@
     if (this.evSec) { chanSec.parentNode.insertBefore(this.evSec, chanSec.nextSibling); this.evSec.hidden = true; }
     this.topMake();
     this.chatFolded = {};
+    if (!Array.isArray(this.state.chatTags)) delete this.state.chatTags;
+    this.chatTuned = { tag: null, key: '' };
     this.rail = 'chans';
     this.chatLinks = [];
     var t = this.chatToggle = el('button', 'cb-btn cb-chans-toggle');
@@ -6037,7 +6084,7 @@
     this.chatArranging = on;
     this.chatArrangeBtn.textContent = on ? 'Done arranging' : 'Arrange';
     this.chatSec.classList.toggle('cb-sec--arranging', on);
-    if (on) this.chatSortSaid.textContent = 'Move up and Move down are beside each channel under a tag. On a channel, Alt and \u2191 or \u2193 moves it too, and so does dragging it. Every move is kept.';
+    if (on) this.chatSortSaid.textContent = 'Open a tag, and Move up and Move down are beside each channel under it. On a channel, Alt and \u2191 or \u2193 moves it too, and so does dragging it. Every move is kept.';
     else this.chatSortTold(true);
     this.chatSig = null;
     this.chatShown();
@@ -7717,6 +7764,7 @@
     var groups = chatChannels(this.state);
     var sig = JSON.stringify(groups.map(function (g) { return [g.key + (g.again ? '|again' : ''), g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
     if (sig !== this.chatSig) { this.chatSig = sig; this.chatBuild(groups); }
+    else if (this.chatTuned.tag !== chatRoom().tag) this.chatFilter();
     this.chatActSaid.textContent = this.chatOrder ? 'Newest first, as at ' + hhmm(new Date(this.chatOrder.at)) : 'The street could not be reached just now.';
     var me = this, room = chatRoom(), tuned = room.tag, n = this.news, focus = null, dmView = this.chatView === 'dm', evView = this.chatView === 'events', topView = this.chatView === 'top', with_ = this.dmWith || '';
     var drafted = {};
@@ -7877,6 +7925,7 @@
       ul.setAttribute('aria-label', 'In the call in ' + label);
       me.callFolk(ul, names, 'chan|' + x.tag, x.a.tabIndex === 0 ? 0 : -1);
     });
+    this.chatMarks();
   };
 
   Radio.prototype.chatBuild = function (groups) {
@@ -7890,7 +7939,10 @@
     box.textContent = '';
     this.chatLinks = [];
     this.chatGroupEls = [];
+    this.chatRule = null;
     groups.forEach(function (g) {
+      // The line before the tags, which come after every other group in the list.
+      if (!me.chatRule && chatSortable(g.key)) box.appendChild(me.chatRule = el('hr', 'cb-chan-rule'));
       var wrap = el('div', 'cb-chan-group');
       var h = el('h3', 'cb-h3 cb-chan-h');
       var b = el('button', 'cb-chan-fold', g.name);
@@ -7989,7 +8041,7 @@
       me.chatGroupEls.push(ge);
       if (me.chatArranging && chatSortable(g.key)) me.chatDrags(ge);
       b.addEventListener('click', function () {
-        me.chatFolded[g.key] = !me.chatFolded[g.key];
+        me.chatTurn(g.key);
         me.chatFilter();
       });
     });
@@ -8027,6 +8079,8 @@
         me.chatLinks.forEach(function (x) { if (g.ul.contains(x.li)) hit[x.tag] = true; });
       });
     }
+    this.chatToTag();
+    if (this.chatRule) this.chatRule.hidden = !!hit || this.rail !== 'chans';
     (this.chatGroupEls || []).forEach(function (g) {
       var shown = 0;
       me.chatLinks.forEach(function (x) {
@@ -8037,12 +8091,13 @@
       any = any || shown > 0;
       // While something is being looked for, every list is; otherwise only the one the rail is on.
       g.wrap.hidden = hit ? !shown : g.rail !== me.rail;
-      var open = !!hit || !me.chatFolded[g.key];
+      var open = !!hit || !me.chatShut(g.key);
       g.ul.hidden = !open;
       if (g.key === 'recent') me.chatActRow.hidden = !open || !!hit;
       g.button.setAttribute('aria-expanded', String(open));
       g.button.disabled = !!hit;
     });
+    this.chatMarks();
     this.chatNone.hidden = !hit || any;
     this.chatNone.textContent = hit && !any ? 'No channel’s name, its tags, or what its room is about, has ' + (q.split(/\s+/).length > 1 ? 'those words' : 'that word') + '.' : '';
     this.chatRove();
@@ -19485,7 +19540,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=d078f7ca4c';
+    sheet.href = '/cb.css?v=55086ddb19';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -19995,7 +20050,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=d078f7ca4c';
+    sheet.href = '/cb.css?v=55086ddb19';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20078,7 +20133,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=d078f7ca4c';
+    sheet.href = '/cb.css?v=55086ddb19';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

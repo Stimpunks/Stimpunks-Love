@@ -5373,6 +5373,14 @@ the room's page are untouched; it is written with `textContent`. `tools/make-cha
 **who changed it and when**, a record kept against a person that `privacy.html#channel-descriptions` says is not kept, and
 **Markdown in it "so it can have links"**, which is Ryan's call first.
 
+**THE TAGS ON THE CHAT PAGE START SHUT, UNDER A LINE, AND THE GROUPS ABOVE IT START OPEN.** Ryan's ask, 2026-12-30: many tags
+open at once was overwhelming. `chatShut`, `chatTurn` and `chatToTag` in `cb.js`: a tag somebody opens is kept in `love-cb` as
+`chatTags`, never sent; the first tag holding the channel you went to opens by itself when nothing above the line has that
+channel, which is not kept; and a shut group's heading carries the dot and the call's camera (`chatMarks`), so shutting one hides
+neither. `make-chat.py` holds it. **A new group goes above the line unless it is a tag**, and what is a tag is `chatSortable`. The
+friendly edits are **a number of channels beside a shut tag**, and **opening every tag with something new in it**, which is most
+of them, all open again.
+
 **THE CHANNELS UNDER TAGS ARE A TO Z, OR IN AN ORDER BY ACTIVITY TAKEN ONLY WHEN ASKED.** Ryan's ask, 2026-10-24:
 `chatSorted` in `cb.js` puts every tag group and More rooms A to Z (a leading The, A or An passed over), or by the
 order the reader chose in **Sort the channels under tags** (kept in `love-cb` as `chatSort`): **Recently active**, newest
