@@ -2096,7 +2096,6 @@
       view.textContent = '';
       var h = heading(2, 'Categories');
       view.appendChild(h);
-      view.appendChild(el('p', 'fm-lede', 'Topics in categories, for conversations that need longer than two weeks. Everything here is for claimed usernames on the CB, and nothing about who reads anything is kept.'));
       var groups = [];
       r.body.home.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
       groups.forEach(function (g) {
@@ -2447,7 +2446,7 @@
     var lab = el('span', 'fm-export__lab', 'Save a copy of this topic:');
     lab.id = 'fm-export-lab';
     row.appendChild(lab);
-    var hint = el('p', 'cb-quiet fm-hint fm-export__hint', 'Made in your browser from what you can read here. PDF opens your browser’s print dialog: choose Save as PDF there. Files attached to a post are named in the copy and saved with their own buttons.');
+    var hint = el('p', 'cb-quiet fm-hint fm-export__hint', 'Made in your browser. For a PDF, choose Save as PDF in the print dialog. Files on a post are only named in the copy.');
     hint.id = 'fm-export-hint';
     var opts = function () {
       return {
@@ -2646,7 +2645,7 @@
       view.textContent = '';
       var h = heading(2, 'Mentions');
       view.appendChild(h);
-      view.appendChild(quiet('Topics where somebody else has @mentioned you, in posts or in messages copied from the CB, the latest first. Our server works this out from the posts each time you look, and keeps nothing about it.'));
+      view.appendChild(quiet('Topics where somebody else has @mentioned you, the latest first. No list of them is kept.'));
       if (!r.body.results.length) { view.appendChild(quiet('Nobody has @mentioned you in a topic you can read.')); return h; }
       var ul = el('ul', 'fm-rows');
       r.body.results.forEach(function (x) {
