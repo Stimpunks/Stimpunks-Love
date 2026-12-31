@@ -2524,8 +2524,12 @@
     var h = heading(2, 'Templates');
     view.appendChild(h);
     view.appendChild(el('p', 'tk-shown', templates.length + (templates.length === 1 ? ' template' : ' templates')));
-    view.appendChild(el('p', null, 'A template is a task to start from: choose it under Start from a template when you make a new task. Its name and description can hold ' + fillWords()
-      + ', which you replace in the form. The office fills them itself when a form names a template, as the Join form does for each new community member’s onboarding task.'));
+    view.appendChild(window.loveFormat.help({ p: 'tk', id: 'tk-tpls-about', name: 'About templates',
+      short: 'Tasks to start from: choose one under Start from a template when you make a new task.',
+      more: [
+        'A template’s name and description can hold ' + fillWords() + ', which you replace in the form.',
+        'The office fills them itself when a form names a template, as the Join form does for each new community member’s onboarding task.'
+      ] }));
     var row = el('p', 'tk-row');
     var make = el('a', 'cb-btn tk-small', 'New template'); make.href = '#/templates/new';
     row.appendChild(make);
@@ -2731,8 +2735,15 @@
     var h = heading(2, 'Snippets');
     view.appendChild(h);
     view.appendChild(el('p', 'tk-shown', list.length + (list.length === 1 ? ' snippet' : ' snippets')));
-    view.appendChild(el('p', null, 'A snippet is words you put into a box by typing ! and part of its name: in a task’s description or a comment, in the office’s notes, descriptions and comments, and in the forums. Put a checklist with a line for every director in one, and anybody can add it to a task for everybody to tick. A snippet is the team’s: anybody on Tasks can change or delete it, and changing it changes nothing it was already put into.'));
-    view.appendChild(el('p', null, 'A snippet can hold fill-ins, filled when it goes into a box: {directors}, {board} and {administrators} become a checkbox line for everybody who holds that role then, {me} your username, and {today} the day. What goes in is plain words, so a task keeps the names it was made with. A snippet holding {directors}, {board} or {administrators} is offered in Tasks and the office only, never in the forums.'));
+    view.appendChild(window.loveFormat.help({ p: 'tk', id: 'tk-snips-about', name: 'About snippets',
+      short: 'Words you put into a box by typing ! and part of a snippet’s name. Anybody on Tasks can change or delete one.',
+      more: [
+        'They go into a task’s description or a comment, the office’s notes, descriptions and comments, and the forums.',
+        'Put a checklist with a line for every director in one, and anybody can add it to a task for everybody to tick.',
+        '{directors}, {board} and {administrators} become a checkbox line for everybody who holds that role when the snippet goes in. A snippet holding one is offered in Tasks and the office only, never in the forums.',
+        '{me} becomes your username, and {today} the day.',
+        'What goes in is plain words, so a task keeps the names it was made with, and changing a snippet changes nothing it was already put into.'
+      ] }));
     var row = el('p', 'tk-row');
     var make = el('a', 'cb-btn tk-small', 'New snippet'); make.href = '#/snippets/new';
     row.appendChild(make);

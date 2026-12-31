@@ -2028,7 +2028,7 @@
     var intro = el('p', null, 'The map on ');
     var wall = el('a', null, 'the Community Center’s wall'); wall.href = '/community-center.html#member-map';
     intro.appendChild(wall);
-    intro.appendChild(document.createTextNode(' and on stimpunks.org shows each place and how many of us are there, never a name. Somebody goes on it from their join request. The ones brought from our Google map belong to no join request, so one of those is taken off a place here, when somebody asks.'));
+    intro.appendChild(document.createTextNode(' and on stimpunks.org: how many of us are in each place, never a name. Here you take off one brought from our Google map, when they ask.'));
     view.appendChild(intro);
     if (!places.length) { view.appendChild(quiet('Nobody is on the map yet.')); return h; }
     var box = el('div', 'of-tablebox');
@@ -3277,15 +3277,12 @@
     if (c.stopped) out.push(c.stopped + ' stopped');
     return out.join(' · ') || 'nobody left in it';
   }
-  function fillInList() {
-    var ul = el('ul', 'of-theirs');
-    settings.fillIns.forEach(function (k) {
-      var li = el('li');
-      li.appendChild(el('code', null, '{' + k + '}'));
-      li.appendChild(document.createTextNode(' ' + (FILL_WORDS[k] || '')));
-      ul.appendChild(li);
-    });
-    return ul;
+  /* The fill-ins by name in the short line, and what each becomes behind the
+     button (2026-12-31): the list was taller than the words it is for. */
+  function fillInHelp(id, lead) {
+    return window.loveFormat.help({ p: 'of', id: id, name: 'What each fill-in means',
+      short: lead + ' ' + andWords(settings.fillIns.map(function (k) { return '{' + k + '}'; })) + ' are filled in for each person.',
+      more: settings.fillIns.map(function (k) { return '{' + k + '}: ' + (FILL_WORDS[k] || ''); }) });
   }
 
   function templatesView() {
@@ -3302,8 +3299,7 @@
     var h = heading(2, 'Templates');
     view.appendChild(h);
     view.appendChild(mailingLinks('templates'));
-    view.appendChild(el('p', null, 'A template is the subject and words of a mailing. These fill-ins are filled in for each person:'));
-    view.appendChild(fillInList());
+    view.appendChild(fillInHelp('of-fills-about', 'A template is the subject and words of a mailing.'));
     var add = el('p', 'of-row'); var a = el('a', 'cb-btn of-small', 'New template'); a.href = '#/templates/new'; add.appendChild(a);
     view.appendChild(add);
     if (!list.length) { view.appendChild(quiet('No templates yet.')); return h; }
@@ -3394,11 +3390,7 @@
     var text = el('textarea', 'cb-say of-text'); text.rows = 12; text.maxLength = settings.templateBodyMax; text.value = t ? t.body : '';
     field('of-tbody', 'Words', text);
     text.setAttribute('aria-describedby', 'of-tbody-hint');
-    var hint = el('div', 'cb-quiet of-hint');
-    hint.id = 'of-tbody-hint';
-    hint.appendChild(el('p', null, 'Plain text, sent as written, with these fill-ins filled in for each person:'));
-    hint.appendChild(fillInList());
-    form.appendChild(hint);
+    form.appendChild(fillInHelp('of-tbody-hint', 'Plain text, sent as written.'));
     var row = el('div', 'of-row');
     var go = el('button', 'cb-btn', t ? 'Save' : 'Add the template'); go.type = 'submit';
     var cancel = step.leave(el('a', 'cb-btn', 'Cancel')); cancel.href = t ? '#/templates/' + t.id : '#/templates';
@@ -3451,7 +3443,7 @@
     var h = heading(2, 'Mailings');
     view.appendChild(h);
     view.appendChild(mailingLinks('mailings'));
-    view.appendChild(el('p', null, 'An email from a template to everybody at one stage of a grant pipeline, one email to each person, sent from the team mailbox within ten minutes of being sent here. Each is filed on its contact once the team mailbox sees it go.'));
+    view.appendChild(el('p', null, 'One email to each person at a stage of a grant pipeline, from a template. The team mailbox sends them within ten minutes.'));
     if (!list.length) { view.appendChild(quiet('No mailings yet.')); return h; }
     var ul = el('ul', 'of-theirs');
     list.forEach(function (m) {
@@ -3556,7 +3548,7 @@
     step.up('#/mailings', '← All mailings');
     var h = heading(2, 'A new mailing');
     view.appendChild(h);
-    view.appendChild(el('p', null, 'An email from a template to everybody at one stage of a grant pipeline. You see every email, filled in, and who is left out, before anything is sent.'));
+    view.appendChild(el('p', null, 'You see every email, filled in, and who is left out, before anything is sent.'));
     if (!templates.length) {
       var p = el('p'); p.appendChild(document.createTextNode('There are no templates yet. '));
       var ta = el('a', null, 'Write one first'); ta.href = '#/templates/new'; p.appendChild(ta);
@@ -3578,7 +3570,7 @@
     var since = field('of-nsince', 'Submitted since', el('input', 'cb-say of-input'));
     since.type = 'date';
     since.setAttribute('aria-describedby', 'of-nsince-hint');
-    var sinceHint = el('p', 'cb-quiet of-hint', 'Optional. A stage holds everybody who ever reached it, so a date here narrows it to the requests submitted on or after that day. Empty is everybody.');
+    var sinceHint = el('p', 'cb-quiet of-hint', 'Optional: only requests submitted on or after this day. Empty is everybody who ever reached the stage.');
     sinceHint.id = 'of-nsince-hint';
     since.parentNode.appendChild(sinceHint);
     var thisYear = el('button', 'cb-btn of-small', 'This year'); thisYear.type = 'button';
@@ -4052,8 +4044,8 @@
     var nets = so.networks, byKey = {};
     nets.forEach(function (n) { byKey[n.key] = n; });
     var auto = nets.filter(function (n) { return n.how === 'api'; }), hand = nets.filter(function (n) { return n.how === 'hand'; });
-    view.appendChild(el('p', null, 'One post to our networks, in ' + so.max + ' characters or fewer, because Bluesky takes ' + so.max + ' and the others take more. '
-      + andNames(auto) + (auto.length > 1 ? ' are' : ' is') + ' posted by the office.' + (hand.length ? ' ' + andNames(hand) + (hand.length > 1 ? ' are' : ' is') + ' posted by hand: the office copies the words and opens each one, and whoever posts there says so here.' : '')));
+    view.appendChild(el('p', null, 'One post to our networks, in ' + so.max + ' characters or fewer. '
+      + (auto.length ? 'The office posts to ' + andNames(auto) + '. ' : '') + (hand.length ? andNames(hand) + (hand.length > 1 ? ' are' : ' is') + ' posted by hand.' : '')));
     view.appendChild(metaPanel(so, told));
 
     var form = el('form', 'of-form of-social');
