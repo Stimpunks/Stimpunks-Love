@@ -6795,6 +6795,7 @@
     var me = this, nav = this.railBox = el('nav', 'cb-rail');
     nav.setAttribute('aria-label', 'The chat\u2019s lists');
     this.railBtns = {};
+    this.railPlaces = {};
     RAIL.forEach(function (t) {
       var b = me.railBtns[t[0]] = el('button', 'cb-rail__btn');
       b.type = 'button';
@@ -6809,6 +6810,8 @@
     this.railShown();
   };
   Radio.prototype.railPick = function (k) {
+    var turned = k !== this.rail;
+    if (turned) this.railLeft();
     if (this.chatFind.value) this.chatFind.value = '';
     this.rail = k;
     if (this.chatWide()) {
@@ -6818,15 +6821,29 @@
     }
     this.railShown();
     this.chatFilter();
+    if (turned) this.railBack();
+  };
+  /* EACH LIST KEEPS ITS PLACE (Ryan's ask, 2026-12-31): the lists share one
+     column, so how far down one was is kept as the rail leaves it, in this
+     page's memory and nowhere else, and put back as the rail returns. What Find
+     a channel shows is not the list, and a column out of sight has no place. */
+  Radio.prototype.railLeft = function () {
+    var col = this.chatSec.closest('.cb-col');
+    if (col && col.clientHeight && !this.chatFind.value) this.railPlaces[this.rail] = col.scrollTop;
+  };
+  Radio.prototype.railBack = function () {
+    var col = this.chatSec.closest('.cb-col');
+    if (col && !this.chatFind.value) col.scrollTop = this.railPlaces[this.rail] || 0;
   };
   Radio.prototype.railShown = function () {
     if (!this.railBtns) return;
     // What is in the middle has changed: its list is the one beside it. A search is every list's.
     var v = this.chatView, at = v + '|' + (v === 'top' ? this.topWhich : '');
+    var turned = false;
     if (at !== this.railAt) {
       this.railAt = at;
       var to = v === 'top' ? TOP_RAIL[this.topWhich] : v === 'dm' ? 'dms' : v === 'search' ? '' : 'chans';
-      if (to && to !== this.rail) { this.rail = to; this.chatFilter(); }
+      if (to && to !== this.rail) { turned = true; this.railLeft(); this.rail = to; this.chatFilter(); }
     }
     var n = this.news, dot = { dms: !!(n && n.dms && n.dms.length), act: !!this.newsAny, todo: !!(n && n.due) }, now = this.rail;
     for (var k in this.railBtns) {
@@ -6837,6 +6854,7 @@
     var name = RAIL.filter(function (t) { return t[0] === now; })[0][2];
     var h = this.chatSec.querySelector(':scope > .cb-h');
     if (h.textContent !== name) { h.textContent = name; this.chatGroupsBox.setAttribute('aria-label', name); }
+    if (turned) this.railBack();
   };
   function railIcon(kind) {
     if (kind === 'chans') return appIcon('chans');
