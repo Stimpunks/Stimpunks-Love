@@ -13848,15 +13848,11 @@
     this.ibNewNone = el('p', 'cb-quiet');
     this.ibPanes.unreads.appendChild(this.ibNewList);
     this.ibPanes.unreads.appendChild(this.ibNewNone);
-    // The other three are each a line saying how it stands, a list and Look again.
+    // The others are each a line saying how it stands, a list and Look again. The line is the
+    // chat page's own for the same list (TOP_SAYS), so there is one copy of it (2026-12-31).
     ['mentions', 'replies', 'saved', 'remind'].forEach(function (k) {
       var pane = me.ibPanes[k];
-      pane.appendChild(el('p', 'cb-quiet cb-ib-about', k === 'mentions'
-        ? 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this tab and kept nowhere.'
-        : k === 'replies' ? 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this tab and kept nowhere. Replies in a conversation are in the conversation.'
-        : k === 'saved'
-          ? 'Messages you bookmarked, under a message’s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'
-          : 'Messages you asked to be reminded about, under a message’s three dots, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'));
+      pane.appendChild(el('p', 'cb-quiet cb-ib-about', TOP_SAYS[k][1]));
       var ul = el('ul', 'cb-ib-list');
       ul.setAttribute('aria-live', 'off');
       pane.appendChild(ul);
