@@ -6104,7 +6104,8 @@ worked out each time and kept nowhere, and a part it could not read is `null`, s
 it, but for the reports' words and the list of everybody, which wait for a button of their own. **No username goes into the
 address.** **The desk has no channel**: its `<body>` says `data-cb-channel="town-hall-moderators"`, `make-sitemap.py` writes
 that as `channel` in `cb-rooms.json`, and `channelOf` in `cb.js` makes the radio there that room's, so any list of channels
-must leave out a room with `channel`; `MOD_ROOMS` still locks `#desk`. **A report notifies the moderators who switched `reports` on (`notifyReport`, Ryan's go, the same day), and its
+must leave out a room with `channel`; the forums' bar has Desk only when `/cb/forum`'s `me.mod` says so, and Tasks' and the
+office's always, since everybody who opens those is a moderator; `MOD_ROOMS` still locks `#desk`. **A report notifies the moderators who switched `reports` on (`notifyReport`, Ryan's go, the same day), and its
 payload is `{ kind: 'report' }` alone**, never sent to the two people in it. The friendly edits are who or what on that notification "so
 we know if it is urgent", a list of what moderators did
 lately (a record of moderation kept against people), who called or reported on the dashboard "to save a press", and the

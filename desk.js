@@ -170,7 +170,10 @@
     menuList.appendChild(ul);
   });
   var also = el('ul', null, 'dk-links dk-links--also');
-  [['The Moderators\u2019 room', '/town-hall-moderators.html'], ['Its channel, in the chat', '/chat.html#town-hall-moderators']].forEach(function (x) {
+  [['The Moderators\u2019 room', '/town-hall-moderators.html'], ['Its channel, in the chat', '/chat.html#town-hall-moderators'], ['The forums', '/forum.html#/'],
+    // Tasks and the office are for the directors, the board and administrators (TASK_SEE in lib.mjs).
+    ['Tasks', '/tasks.html#/', true], ['The office', '/office.html#/dashboard', true]].forEach(function (x) {
+    if (x[2] && !['director', 'board', 'administrator'].some(function (r) { return (me.roles || []).indexOf(r) >= 0; })) return;
     var li = el('li'), a = el('a', x[0], 'dk-link'); a.href = x[1]; li.appendChild(a); also.appendChild(li);
   });
   menuList.appendChild(also);

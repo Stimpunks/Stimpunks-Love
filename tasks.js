@@ -78,9 +78,11 @@
   // set a little apart, because it is another page; the office's bar has Tasks
   // and the forums' has both.
   var navOffice = el('a', 'cb-btn tk-navlink tk-navlink--other', 'Office'); navOffice.href = '/office.html#/dashboard';
+  // And the moderators' desk (Ryan's ask, 2026-12-31): everybody who can open Tasks is a moderator.
+  var navDesk = el('a', 'cb-btn tk-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard';
   // And the forums, where the team's documents and the rest of the conversation are.
   var navForums = el('a', 'cb-btn tk-navlink', 'Forums'); navForums.href = '/forum.html#/';
-  nav.appendChild(navList); nav.appendChild(navBoard); nav.appendChild(navTime); nav.appendChild(navFeed); nav.appendChild(navRecur); nav.appendChild(navTpl); nav.appendChild(navSnip); nav.appendChild(navNew); nav.appendChild(navInbox); nav.appendChild(navOffice); nav.appendChild(navForums);
+  nav.appendChild(navList); nav.appendChild(navBoard); nav.appendChild(navTime); nav.appendChild(navFeed); nav.appendChild(navRecur); nav.appendChild(navTpl); nav.appendChild(navSnip); nav.appendChild(navNew); nav.appendChild(navInbox); nav.appendChild(navOffice); nav.appendChild(navDesk); nav.appendChild(navForums);
   function setUnread(n) {
     inboxCount.textContent = n ? ' ' + n : '';
     inboxCount.hidden = !n;

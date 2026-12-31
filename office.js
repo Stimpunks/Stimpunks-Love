@@ -74,9 +74,11 @@
   // set a little apart, because it is another page; Tasks' bar has Office and
   // the forums' has both.
   var navTasks = el('a', 'cb-btn of-navlink of-navlink--other', 'Tasks'); navTasks.href = '/tasks.html#/';
+  // And the moderators' desk (Ryan's ask, 2026-12-31): everybody who can open the office is a moderator.
+  var navDesk = el('a', 'cb-btn of-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard';
   // And the forums, where the team's documents and the rest of the conversation are.
   var navForums = el('a', 'cb-btn of-navlink', 'Forums'); navForums.href = '/forum.html#/';
-  [navDash, navFeed, navContacts, navGrants, navCases, navMailings, navPosts, navTasks, navForums].forEach(function (a) { nav.appendChild(a); });
+  [navDash, navFeed, navContacts, navGrants, navCases, navMailings, navPosts, navTasks, navDesk, navForums].forEach(function (a) { nav.appendChild(a); });
   bar.appendChild(nav);
   box.appendChild(bar);
 

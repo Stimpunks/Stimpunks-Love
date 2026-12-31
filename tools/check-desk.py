@@ -116,6 +116,13 @@ need(set(re.findall(r"var\((--[\w-]+)", css)) <= {"--cb-case", "--cb-bar", "--cb
 m = re.search(r"animation|transition|transform(?!:?\s*var\(--cb-display|-)|@keyframes", re.sub(r"text-transform", "", css))
 need(not m, f"desk.css: {m and m.group(0)}. Nothing on the desk moves.")
 
+# The bars that link here (Ryan's ask, 2026-12-31). The forums are everybody's, so theirs waits for the server.
+for f in ("forum.js", "tasks.js", "office.js"):
+    need("navDesk.href = '/desk.html#/dashboard'" in code((ROOT / f).read_text()), f"{f}: its bar no longer links the desk.")
+fj = code((ROOT / "forum.js").read_text())
+need("navDesk.hidden = true;" in fj and "navDesk.hidden = !(me && me.mod);" in fj, "forum.js: the desk is offered to somebody the server has not said is a moderator.")
+need("mod: who.role === 'base'" in (ROOT / "netlify/functions/cb-forum.mjs").read_text(), "cb-forum.mjs: me.mod is not the base's alone.")
+
 # The room it came from, and the privacy page.
 need("desk.js" not in room and 'href="desk.html"' in room, "town-hall-moderators.html: a tool is back in the room, or it does not link the desk.")
 need('<h2 id="desk"' in priv, "privacy.html: no section on the desk.")

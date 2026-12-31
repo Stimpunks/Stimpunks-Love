@@ -110,7 +110,9 @@
   // other pages, and shown only once the server says this pass reaches them.
   var navTasks = el('a', 'cb-btn fm-navlink fm-navlink--other', 'Tasks'); navTasks.href = '/tasks.html#/'; navTasks.hidden = true;
   var navOffice = el('a', 'cb-btn fm-navlink', 'Office'); navOffice.href = '/office.html#/dashboard'; navOffice.hidden = true;
-  [navHome, navLatest, navAt, navNew, navTasks, navOffice].forEach(function (a) { nav.appendChild(a); });
+  // And the desk, for any moderator (Ryan's ask, 2026-12-31), once the server says this pass is one's.
+  var navDesk = el('a', 'cb-btn fm-navlink', 'Desk'); navDesk.href = '/desk.html#/dashboard'; navDesk.hidden = true;
+  [navHome, navLatest, navAt, navNew, navTasks, navOffice, navDesk].forEach(function (a) { nav.appendChild(a); });
   bar.appendChild(nav);
   var find = el('form', 'fm-find');
   find.setAttribute('role', 'search');
@@ -2054,6 +2056,9 @@
     if (r.body.takes) takes = r.body.takes;
     navTasks.hidden = !(me && me.tasks);
     navOffice.hidden = !(me && me.office);
+    navDesk.hidden = !(me && me.mod);
+    // The first of the other pages shown stands a little apart.
+    navDesk.classList.toggle('fm-navlink--other', navTasks.hidden && navOffice.hidden);
     placeRadio(here || null);
     navNew.hidden = !cats.some(function (c) { return c.start; });
     // New topic starts in the category you are in, where you can start one.
