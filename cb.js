@@ -7043,21 +7043,21 @@
      GIFS are searches (foundLoad) and keep nothing. TO-DOS are the server's,
      sealed, and nobody else's (todoLoad). */
   var TOP_SAYS = {
-    activity: ['All', 'Where somebody has @mentioned you or replied to you, the newest first, while the messages are still there. Worked out when you open this, and kept nowhere.'],
-    unreads: ['Unreads', 'What has been said since you last read it, on World and in the rooms you follow, a channel at a time. Nothing is marked as read until you press Mark as read or read the channel itself.'],
-    mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels you can hear and in the forums, while the messages are still there. Worked out when you open this, and kept nowhere.'],
-    replies: ['Replies to you', 'What somebody else has said in reply to a message of yours, on the channels you can hear, while both are still there. Worked out when you open this, and kept nowhere. Replies in a conversation are in the conversation.'],
+    activity: ['All', 'Where somebody has @mentioned you or replied to you, the newest first. Kept nowhere.'],
+    unreads: ['Unreads', 'What you have not read, a channel at a time. Nothing here is marked as read until you press Mark as read.'],
+    mentions: ['Mentions', 'Where somebody has @mentioned you, or a role you hold, on the channels and in the forums. Kept nowhere.'],
+    replies: ['Replies to you', 'What somebody else has said in reply to you on the channels. Kept nowhere.'],
     // Its own words, with a link to what is kept, are noticesMake's, the same as Your page's.
     notices: ['Past notifications', ''],
-    pictures: ['Pictures', 'Pictures on the channels you can hear, the newest first, while their messages are still there. Found when you open this, and kept nowhere. Pictures in a conversation stay in it.'],
-    gifs: ['GIFs', 'GIFs on the channels you can hear, the newest first, while their messages are still there. Each is still until you press it.'],
-    files: ['In the forums', 'Pictures and files on posts in the forums you can read, the newest first. Go to it opens the post.'],
-    todo: ['To do', 'Your own list. Nobody else can see it, our moderators included. Add to my to-dos, under a message\u2019s three dots, puts a message on it.'],
-    remind: ['Reminders', 'Messages and to-dos you asked to be reminded about, soonest first. When one comes due it is marked here, and your devices are told if they notify you.'],
-    saved: ['Bookmarks', 'Messages you bookmarked, under a message\u2019s three dots. A bookmark is only where the message is: when the message goes, so do its words here.'],
+    pictures: ['Pictures', 'Pictures on the channels you can hear, the newest first. Kept nowhere. Any in a conversation stay in it.'],
+    gifs: ['GIFs', 'GIFs on the channels you can hear, the newest first. Each is still until you press it.'],
+    files: ['In the forums', 'Pictures and files on posts in the forums you can read, the newest first.'],
+    todo: ['To do', 'Nobody else can see it, our moderators included. A message\u2019s three dots can put it here.'],
+    remind: ['Reminders', 'What you asked to be reminded about, soonest first. Your devices are told too, if they notify you.'],
+    saved: ['Bookmarks', 'Messages you bookmarked. When a message goes from its channel, its words go from here.'],
     done: ['Done', 'What you have ticked. Untick one to put it back, or clear them all.'],
-    drafts: ['Drafts', 'What you have written and not sent, on each channel and in each conversation. Drafts are kept only in this page, so they go when it closes or reloads, and nobody else ever sees them.'],
-    sent: ['Sent', 'What you have said on the channels you can hear, the newest first, while it is still there. Worked out when you open this, and kept nowhere. What you have said to somebody in a conversation is in the conversation.']
+    drafts: ['Drafts', 'What you have not sent. Nobody else sees it, and it goes when this page closes or reloads.'],
+    sent: ['Sent', 'What you have said on the channels you can hear, the newest first. Kept nowhere.']
   };
   Radio.prototype.topMake = function () {
     var me = this, sec = this.topSec;
@@ -14804,8 +14804,8 @@
     this.dmOpenBtn.setAttribute('aria-pressed', String(!!b.open));
     this.dmOpenBtn.textContent = 'Let people message me: ' + (b.open ? 'on' : 'off');
     this.dmOpenNow.textContent = b.open
-      ? 'Anybody with a claimed username can ask to message you. Their first message waits here until you answer it, accept it or reject it.'
-      : 'Nobody new can message you. Conversations already going go on, and you can still write to people who take messages.';
+      ? 'Anybody with a claimed username can ask to message you. Their first message waits for your yes.'
+      : 'Nobody new can message you. Conversations already going go on, and you can still start one.';
     var convs = Array.isArray(b.conversations) ? b.conversations : [];
     var blocked = Array.isArray(b.blocked) ? b.blocked : [];
     var ignored = Array.isArray(b.ignored) ? b.ignored : [];
@@ -14860,7 +14860,7 @@
       .sort(function (x, y) { return (y.last ? y.last.t : y.t) - (x.last ? x.last.t : x.t); });
     box.appendChild(el('h3', 'cb-h3', 'Conversations'));
     if (!rest.length) {
-      box.appendChild(el('p', 'cb-seen-now', 'None going. To write to somebody, press their name on Who’s online or their handle on the channel and choose Message, or type their username above.'));
+      box.appendChild(el('p', 'cb-seen-now', 'None going. Press somebody’s name and choose Message, or type their username above.'));
     } else {
       var ul = el('ul', 'cb-dm-list');
       rest.forEach(function (c) {
@@ -15481,7 +15481,7 @@
   // Start a group, folded under Write to a username.
   Radio.prototype.groupMake = function (inbox) {
     var me = this, d = dmFold('cb-dm-go cb-dm-new', 'Start a group'), f = el('form', 'cb-dm-start');
-    f.appendChild(el('p', 'cb-seen-now', 'Up to ten people, you included. Each person you ask is shown who is in it and joins only if they say yes. They read what is said after they join, and nothing from before.'));
+    f.appendChild(el('p', 'cb-seen-now', 'Up to ten people. Each joins only if they say yes, and reads only what is said after that.'));
     var pick = groupPick('cb-dm-group-who', 'Who to ask');
     f.appendChild(pick.box);
     var lab = el('label', 'cb-lab', 'A name for it, if you like');
