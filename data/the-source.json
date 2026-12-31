@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-30T12:16Z",
+  "set": "2026-12-31T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "love",
@@ -439,67 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "Unreads on the chat page shows the messages, a channel at a time",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/95463de7bb504d5da4614fdb75c9e22d051f22c7",
-          "date": "2026-12-30T11:21:14Z",
-          "sha": "95463de",
+          "title": "The emoji picker shows an emoji's name when you point at it",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ddb0e2316ad225c9291071a49bc610f6be5f4893",
+          "date": "2026-12-31T12:05:31Z",
+          "sha": "ddb0e23",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "One Home on the chat page: the rail's first button is Channels",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/dba1ec9d189d9a410fb92c4f20d32ce17829de7d",
-          "date": "2026-12-30T10:32:11Z",
-          "sha": "dba1ec9",
+          "title": "A waving hand in the quick row of reactions",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/38ed6b1adf54650ce2efeefdf27523dc7ea3a854",
+          "date": "2026-12-31T08:48:11Z",
+          "sha": "38ed6b1",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "A rail down the side of the chat, with Files and To-dos",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/e2178bb77c38419ec9fff36391f28a8b83b275b7",
-          "date": "2026-12-30T10:18:33Z",
-          "sha": "e2178bb",
+          "title": "The tags on the chat page start shut, under a line",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/dcfb9e9ee23ac950445dc931492328832213424d",
+          "date": "2026-12-31T03:18:25Z",
+          "sha": "dcfb9e9",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "An Inbox and an Outbox at the top of the chat's channels",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/87c0c7bf770473e913f7a74ea2a9d4d4e6ec2f4c",
-          "date": "2026-12-30T09:42:55Z",
-          "sha": "87c0c7b",
+          "title": "Drafts and Sent are under an Outbox heading on the chat page",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/cf5e67d3575e2f363c2304a60ba64a003a76a9a9",
+          "date": "2026-12-30T23:29:08Z",
+          "sha": "cf5e67d",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Replies to you, a tab in the CB's Inbox",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/294ae70f856205ff3bdca8ceb9263f0008570fc6",
-          "date": "2026-12-30T09:19:49Z",
-          "sha": "294ae70",
+          "title": "Tasks and the office no longer name EspoCRM",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/fcd04f5a5ba9cc5cc61374228b9e4c76a24ca29c",
+          "date": "2026-12-30T18:18:15Z",
+          "sha": "fcd04f5",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Unsent words stay where they were written, and a short list above the…",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/982521dac9030aa92580039a86072d18dfc2b4fa",
-          "date": "2026-12-30T09:03:57Z",
-          "sha": "982521d",
+          "title": "A patch at the Community Library: Libraries Are Social Infrastructure",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/01910c70862d519b7b8f6ded94b1be23815dd7b1",
+          "date": "2026-12-30T17:56:33Z",
+          "sha": "01910c7",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     },
     {
       "id": "garden",
@@ -568,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-30T12:16Z"
+      "read": "2026-12-31T12:16Z"
     }
   ]
 }
