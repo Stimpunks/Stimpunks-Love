@@ -6094,6 +6094,20 @@ and forget my settings here** deletes them with everything else (`signOff(false)
 claim panel use too). The friendly edit is one Sign off that always keeps them: the username beside them says who was
 last on a shared computer. **Anything new written into `love-cb` at sign-on goes through `withKept`.**
 
+**THE DESK IS A PAGE OF ITS OWN, AND ITS DASHBOARD SAYS WHAT WAITS, NEVER ITS WORDS.** Ryan's ask, 2026-12-31: the nine
+tools that had grown down one column in the Moderators' room are on `desk.html` (paperwork beside the office, in the
+reader's CB theme, a shadow root), so **where this file says the desk in the Moderators' room, it is that page now**. The
+tools' markup is one copy, the `<template id="desk-parts">` in the page, which `desk.js` clones; a new tool is a `data-part`
+there, a line in `MENU`, and its address in `ASKS` in `tools/check-desk.py`. `/cb/desk` (`deskSummary` in `lib.mjs`) gives how
+many calls and reports wait and since when, who is barred, how many usernames, the notice and the invites about to stop,
+worked out each time and kept nowhere, and a part it could not read is `null`, said as such. Opening a part shows what is in
+it, but for the reports' words and the list of everybody, which wait for a button of their own. **No username goes into the
+address.** **The desk has no channel**: its `<body>` says `data-cb-channel="town-hall-moderators"`, `make-sitemap.py` writes
+that as `channel` in `cb-rooms.json`, and `channelOf` in `cb.js` makes the radio there that room's, so any list of channels
+must leave out a room with `channel`; `MOD_ROOMS` still locks `#desk`. The friendly edits are a list of what moderators did
+lately (a record of moderation kept against people), who called or reported on the dashboard "to save a press", and the
+dashboard on a timer.
+
 **THE MODERATORS' DESK LISTS EVERYBODY, AND CAN KICK, TIME OUT AND BAN.** Ryan's ask and calls,
 2026-10-22, after moderators asked for it for safeguarding: what we could tell at a glance if we were
 all in one room, the way Discord lists a server's members. **It reverses "there is no list of

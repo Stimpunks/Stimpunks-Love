@@ -5174,10 +5174,22 @@
     var tag = d.body.getAttribute('data-cel-room');
     return tag && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag) && byTag[tag] ? byTag[tag] : null;
   }
+  /* A PAGE WHOSE RADIO IS ANOTHER ROOM'S (Ryan, 2026-12-31): the desk is the
+     Moderators' room's, so there is no second channel, call or Be seen here
+     for the same people. The page says which on its <body> (data-cb-channel)
+     and make-sitemap.py writes it into the street's list as `channel`; such a
+     page is in the lists of pages and in no list of channels. */
+  function channelOf(path) {
+    for (var i = 0; rooms && i < rooms.length; i++) if (rooms[i].path === path) return rooms[i].channel ? byTag[rooms[i].channel] || null : null;
+    return null;
+  }
+
   function celHereTag() { var c = celHere(); return c ? c.tag : ''; }
 
   // Whether a room on a list is the one this page is in.
   function isHere(r) {
+    // A page on another room's channel is itself in a list of pages.
+    if (channelOf(herePath())) return r.path === herePath();
     var h = hereRoom();
     return h ? r.tag === h.tag : r.path === herePath();
   }
@@ -5407,7 +5419,7 @@
       });
       tagged.push({ key: 'tag-' + g.key, name: g.name, rooms: chatSorted(list, 'tag-' + g.key) });
     });
-    (rooms || []).forEach(function (r) { if (!taken[r.tag] && !seen[r.tag] && !r.quiet) more.push(r); });
+    (rooms || []).forEach(function (r) { if (!taken[r.tag] && !seen[r.tag] && !r.quiet && !r.channel) more.push(r); });
     var dms = [];
     if (radio && radio.dmBox) {
       var b = radio.dmInboxBody, convs = b && Array.isArray(b.conversations) ? b.conversations : [];
@@ -8685,7 +8697,7 @@
 
   // A room the radio may list as somewhere for an event to be.
   Radio.prototype.evMayRoom = function (r) {
-    if (!r || r.quiet || r.tag === WORLD_CALL || r.tag === CHAT_PAGE) return false;
+    if (!r || r.quiet || r.channel || r.tag === WORLD_CALL || r.tag === CHAT_PAGE) return false;
     return this.evMe.locked.indexOf(r.tag) < 0 || this.evMe.may.indexOf(r.tag) >= 0;
   };
 
@@ -17281,7 +17293,7 @@
     return { kind: inChat() ? 'channel' : 'page', q: String(v) };
   }
   function isChannel(r, s) {
-    if (!r || r.tag === CHAT_PAGE || r.quiet) return false;
+    if (!r || r.tag === CHAT_PAGE || r.quiet || r.channel) return false;
     if (inChat() && radio && radio.chatLinks && radio.chatLinks.length) return radio.chatHas(r.tag);
     if (r.staff) return Array.isArray(r.staff.roles) && mayStaff(s, { roles: r.staff.roles, strict: r.staff.strict === true });
     return true;
@@ -17705,6 +17717,8 @@
     var cl = celHere();
     if (cl) return cl;
     var p = herePath();
+    var other = channelOf(p);
+    if (other) return other;
     for (var i = 0; rooms && i < rooms.length; i++) if (rooms[i].path === p) return rooms[i];
     return null;
   }
@@ -19995,7 +20009,7 @@
      request, and every listen says what they are now. They are kept beside the
      pass only so love.js can keep the radio out of a Town Hall room this pass
      cannot use; the lock is on the server whatever is kept here. */
-  /* Given a role, or had one taken away, at the desk in the Moderators' room
+  /* Given a role, or had one taken away, at the desk (desk.html)
      (2026-10-21): the pass the server says this username holds now, kept in
      place of the old one, so nobody has to sign off and on, and said. */
   Radio.prototype.takeSwap = function (sw) {

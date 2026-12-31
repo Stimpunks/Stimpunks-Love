@@ -192,7 +192,7 @@ fridge.js             The Fridge of Sighs: reads the door and the drawer, puts u
 stair.js              Count Me In: reads the stair, takes a step by number or by the lift with a CB pass
 shelter.js            Rescue A Cat and Rescue A Dog: looks, rescues and adopts with a CB pass; keeps the ones you rescued in love-rescues
 animals.js            Every cat and dog, drawn: the shelters and the CB's Profile both draw from here
-desk.js               The moderators' desk in the Moderators' room: look up one username, reset it, delete it or clear its card
+desk.html, .js, .css  The moderators' desk (/desk): a dashboard, calls and reports, people, invites, the notice, roles and how long things keep
 netlify/functions/    The CB's functions: sign on, listen, transmit, moderate, the hourly sweep, and the
                       chalkboard's read, write and rub-out, Pando Calrissian's tree and its fence, the Fridge of Sighs' door, Count Me In's stair, Rescue A Cat's shelter,
                       and the Slake's: be seen at a place, say something there, leave, and the base station's

@@ -102,7 +102,7 @@ INVITES = ROOT / "netlify" / "functions" / "cb-invites.mjs"
 FUNCS = ROOT / "netlify" / "functions"
 DESK = ROOT / "desk.js"
 PRIVACY = ROOT / "privacy.html"
-MODS = ROOT / "town-hall-moderators.html"
+MODS = ROOT / "desk.html"
 
 problems = []
 
@@ -335,8 +335,8 @@ def main():
     if re.search(r"offline", re.sub(r"/\*.*?\*/", " ", desk, flags=re.S), re.I):
         problems.append(f"{DESK.name}: calls somebody offline. Seen means they pressed Be seen here; everybody "
                         "else may be on the CB too.")
-    if 'id="md-desk"' not in MODS.read_text() or "desk.js" not in MODS.read_text():
-        problems.append(f"{MODS.name}: the moderators' desk is not in the Moderators' room.")
+    if 'id="dk-desk"' not in MODS.read_text() or "desk.js" not in MODS.read_text():
+        problems.append(f"{MODS.name}: the desk has lost its part for one username.")
     priv = PRIVACY.read_text()
     for want in ('id="accounts"', 'id="invites"', 'id="recovery-email"', "Nothing records who joined with which invite", "shown to nobody but you",
                  'id="directory"', 'id="bars"', "nothing records who looked", "not which moderator did it, not why",

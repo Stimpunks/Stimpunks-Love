@@ -66,8 +66,8 @@ What that shape rules out, and what it does not:
   a version, a lock that holds for fifteen minutes after five wrong passwords,
   an email address only if its owner gave one (sealed, and shown to nobody but
   them), and, only while a moderator has timed it out or banned it, until when.
-  Moderators, and nobody else, see a list of every username at the desk in the
-  Moderators' room (since 2026-10-22). **Signing on as a username without its
+  Moderators, and nobody else, see a list of every username at the desk
+(desk.html) (since 2026-10-22). **Signing on as a username without its
   password or recovery code, signing on or using a pass while it is timed out
   or banned, getting a message marked BASE that should not be, seeing the
   moderators' list without the base, or reaching a Town Hall room your roles do

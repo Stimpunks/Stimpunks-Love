@@ -1,8 +1,8 @@
 /* =============================================================================
    The notice: one line from our moderators along the top of the street's
    front page, the Community Center, Home, the forums and the office's dashboard.
-   Ryan's ask, 2026-10-23: put up, changed and taken down from the desk in the
-   Moderators' room, with some sparkle and a fanfare at MAX GLITTER.
+   Ryan's ask, 2026-10-23: put up, changed and taken down from the desk
+   (desk.html), with some sparkle and a fanfare at MAX GLITTER.
 
    IT ASKS /cb/notice ONCE A PAGE, and the request carries nothing of anybody's:
    no pass, no cookie, nothing typed. The answer is the words, read into nodes

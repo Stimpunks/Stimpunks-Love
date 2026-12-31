@@ -1,0 +1,138 @@
+/* =============================================================================
+   The desk, inside its own shadow root beside cb.css (desk.js).
+
+   THE CB'S CLOTHES AND NONE OF ITS OWN, as tasks' and the office's: every
+   colour here is one of the radio's seven, var(--cb-*), which cb.css lays over
+   with whichever theme the reader has on, so the desk wears every theme the
+   radio does and brings no pair check-contrast.py has not already measured.
+   Words on the case in --cb-steel, quiet lines in --cb-amber-2, links and the
+   focus ring in --cb-amber. tools/check-desk.py refuses a literal colour here.
+   Every sentence stays in Atkinson Hyperlegible.
+
+   NOTHING HERE MOVES. No transition, no animation, no transform.
+   ============================================================================= */
+:host { display: block; }
+.dk, .dk *, .dk *::before, .dk *::after { box-sizing: border-box; }
+.dk [hidden] { display: none !important; }
+.dk {
+  background: var(--cb-case); color: var(--cb-steel);
+  border: 2px solid var(--cb-steel-2); border-radius: 10px;
+  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  text-align: left; overflow-wrap: anywhere;
+}
+.dk :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.dk h2:focus { outline: none; }
+.dk h2:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 4px; }
+.dk a { color: var(--cb-amber); }
+.dk p { margin: 0; }
+.dk h2, .dk h3, .dk h4 { margin: 0; color: var(--cb-steel); }
+.dk h2 {
+  font: 400 calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Atkinson Hyperlegible'), 'Atkinson Hyperlegible', system-ui, sans-serif;
+  letter-spacing: var(--cb-display-track, 0); text-transform: var(--cb-display-case, none);
+}
+.dk h3 { font-size: calc(18px * var(--ease-text, 1)); }
+.dk h4 { font-size: calc(16px * var(--ease-text, 1)); }
+.dk code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; }
+.dk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.dk-bar { display: flex; align-items: center; padding: 8px 12px; border-radius: 8px 8px 0 0; cursor: default; user-select: auto; touch-action: auto; }
+.dk-name { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 700; color: var(--cb-steel); }
+.dk-shut { display: grid; gap: 12px; padding: 18px; max-width: 46em; }
+
+/* THE MENU, down the side, and on a narrow window a button that opens it over
+   the part. The open part is marked by an edge and by aria-current, never by
+   its colour alone. */
+.dk-frame { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: stretch; }
+.dk-side { padding: 14px 10px 18px; border-right: 2px solid var(--cb-bar); }
+.dk .dk-menu { display: none; }
+.dk-group { padding: 12px 10px 2px; font-size: calc(14px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-amber-2); }
+.dk-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.dk-links--also { margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--cb-bar); }
+.dk .dk-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 10px;
+  color: var(--cb-steel); text-decoration: none; border: 2px solid transparent; border-radius: 6px;
+}
+.dk .dk-link:hover { border-color: var(--cb-steel-2); }
+.dk .dk-link[aria-current] { border-color: var(--cb-amber); font-weight: 700; }
+.dk .dk-links--also .dk-link { color: var(--cb-amber); text-decoration: underline; text-underline-offset: 3px; }
+/* How many wait: the readout's own pair, amber on its black. */
+.dk-n { flex: none; min-width: 26px; padding: 1px 7px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cb-amber); background: var(--cb-lcd); border: 2px solid var(--cb-amber); border-radius: 13px; font-size: calc(14px * var(--ease-text, 1)); }
+
+.dk-main { min-width: 0; padding: 18px 20px 20px; }
+.dk-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.dk-part > h3 { margin-top: 8px; }
+.dk-lead, .dk-fine, .dk-how p { max-width: 46em; }
+.dk-fine { color: var(--cb-amber-2); }
+.dk-said { min-height: 1.55em; font-weight: 700; }
+
+/* HOW IT WORKS, folded under each tool. */
+.dk-how { padding: 4px 12px; border: 2px solid var(--cb-bar); border-radius: 8px; }
+.dk-how > summary { min-height: 40px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+.dk-how > p { margin: 0 0 12px; }
+
+/* THE DASHBOARD: a card for each thing, the ones with something waiting edged in amber. */
+.dk-dash { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.dk-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px; border: 2px solid var(--cb-steel-2); border-radius: 8px; }
+.dk-card--wants { border-color: var(--cb-amber); }
+.dk-card--wide { grid-column: 1 / -1; }
+.dk-card__go { margin-top: auto; padding-top: 6px; }
+.dk p.dk-card__go { margin-top: auto; }
+.dk-big { font-size: calc(32px * min(var(--ease-text, 1), 1.4)); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dk-barred { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+/* THE TOOLS. */
+.dk-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.dk-tool > p, .dk-tool div > p { max-width: 60em; }
+.dk-tool p:has(> .cb-btn), .dk-card p:has(> .cb-btn), .dk-part > p:has(> .cb-btn) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dk-tool p:has(> .dk-in) > .dk-lab:not(.dk-lab--inline) { flex-basis: 100%; }
+.dk-tool > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.dk-tool > div:empty { display: none; }
+.dk .cb-btn { font-size: calc(15px * var(--ease-text, 1)); }
+.dk .cb-btn:disabled { opacity: .55; cursor: default; }
+.dk-lab { display: block; margin: 0 0 4px; font-weight: 700; }
+.dk .dk-in { flex: 0 1 auto; width: min(100%, 20em); font-size: max(16px, calc(16px * var(--ease-text, 1))); }
+.dk .dk-in--wide { width: min(100%, 40em); }
+.dk select.dk-in { width: auto; max-width: 100%; }
+.dk .dk-lab--inline { margin: 0; }
+.dk-desk__code { font: 700 calc(22px * var(--ease-text, 1))/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .08em; user-select: all; }
+/* Asking once more. */
+.dk-sure { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border: 2px solid var(--cb-amber); border-radius: 6px; }
+.dk-sure > p { flex: 1 1 100%; }
+.dk-notice-slot { min-width: 0; }
+
+.dk-invites, .dk-roles, .dk-reports, .dk-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.dk-invite, .dk-role, .dk-report { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; border: 2px solid var(--cb-steel-2); border-radius: 8px; }
+.dk-invite--done, .dk-role--fixed { border-style: dashed; }
+.dk-invite__note, .dk-role__name { font-weight: 700; }
+.dk-invite__about, .dk-role__about, .dk-report__who { font-size: calc(15px * var(--ease-text, 1)); }
+.dk .dk-invite__link { width: min(100%, 40em); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.dk-roles__checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.dk-role__check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.dk-role__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--cb-amber); }
+.dk-role__check:has(input:disabled) { cursor: not-allowed; }
+.dk-roles__add { display: grid; gap: 10px; margin: 0; padding: 10px 14px 14px; min-width: 0; border: 2px solid var(--cb-steel-2); border-radius: 8px; }
+.dk-roles__add legend { padding: 0 6px; font-weight: 700; }
+.dk-people { gap: 0; }
+.dk-people__part { display: grid; gap: 6px; }
+.dk-people__count { font-weight: 700; }
+.dk-person { padding: 4px 0; border-top: 2px solid var(--cb-bar); }
+.dk-person__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.dk .dk-person__name { min-height: 44px; padding: 4px 0; font: inherit; font-weight: 700; color: var(--cb-amber); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.dk-person__marks { font-size: calc(15px * var(--ease-text, 1)); }
+.dk .cb-btn.dk-small { margin-left: auto; padding: 4px 12px; }
+.dk-report__words { white-space: pre-wrap; padding-left: 12px; border-left: 3px solid var(--cb-steel-2); }
+.dk-report__img { display: block; max-width: 100%; max-height: 60vh; height: auto; }
+
+@media (max-width: 899px) {
+  .dk-frame { grid-template-columns: minmax(0, 1fr); }
+  .dk-side { padding: 10px 12px; border-right: 0; border-bottom: 2px solid var(--cb-bar); }
+  .dk .dk-menu { display: block; width: 100%; text-align: left; font-size: calc(16px * var(--ease-text, 1)); }
+  .dk-menu-list { display: none; }
+  .dk-menu-list--open { display: block; padding-top: 6px; }
+  .dk-main { padding: 14px 12px 16px; }
+}
+/* High contrast mode: the open part's edge is the visitor's own highlight, and a link's is not drawn. */
+@media (forced-colors: active) {
+  .dk .dk-link { border-color: Canvas; }
+  .dk .dk-link[aria-current] { border-color: Highlight; }
+}

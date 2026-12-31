@@ -2,7 +2,7 @@
    the forums and the office's dashboard. GET, with no pass, is the notice up
    now, for anybody: { notice: { text, ast } }, or { notice: null } when there
    is none, and nothing about who put it up. POST, with a moderator's pass,
-   from the desk in the Moderators' room:
+   from the desk (desk.html):
      { action: 'look' }            the notice, and who put it up or took it down last, and when
      { action: 'preview', text }   how the words will set
      { action: 'set', text }       put it up, replacing the one up now

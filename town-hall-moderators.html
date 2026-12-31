@@ -108,15 +108,7 @@
     <ol>
 <!-- md-toc:begin -->
       <li><a href="#md-what-h">What the base looks after</a></li>
-      <li><a href="#md-notice-h">The desk: the notice</a></li>
-      <li><a href="#md-invites-h">The desk: invites</a></li>
-      <li><a href="#md-roles-h">The desk: roles</a></li>
-      <li><a href="#md-chan-h">The desk: channels</a></li>
-      <li><a href="#md-fkeep-h">The desk: the forums&rsquo; keeps</a></li>
-      <li><a href="#md-everybody-h">The desk: everybody</a></li>
-      <li><a href="#md-desk-h">The desk: usernames</a></li>
-      <li><a href="#md-modcalls-h">The desk: calls for a moderator</a></li>
-      <li><a href="#md-reports-h">The desk: reported messages</a></li>
+      <li><a href="#md-desk-h">The desk</a></li>
       <li><a href="#md-call-h">Talking</a></li>
       <li><a href="#md-why-h">Why the street&rsquo;s own light</a></li>
       <li><a href="#md-credits-h">Whose words</a></li>
@@ -134,156 +126,10 @@
     </ul>
   </section>
 
-  <section class="md-part" aria-labelledby="md-notice-h">
-    <h2 id="md-notice-h">The desk: the notice</h2>
-    <p><strong>One line along the top of the street&rsquo;s front page, the Community Center, Home, the forums and the office&rsquo;s dashboard</strong>, for everybody who opens them, signed on or not (since 23 October 2026). Put one up here, change it, or take it down; each page shows it the next time it is opened. There is one notice at a time, and a new one replaces the old: <a href="brass-tacks-board.html">the Brass Tacks Board</a> is where notices are kept.</p>
-    <p><strong>Up to 280 characters on one line</strong>, the Markdown counted: <code>**bold**</code>, <code>*italic*</code> and links written <code>[the words](https://the.address/)</code>, with no heading, list or quote. A link off the street says where it goes after it. At MAX GLITTER it sparkles, and a fanfare plays once when it arrives, with no sound, because nothing on the street sounds until somebody presses something; below MAX nothing on it moves. The pages are told the words and nothing else. The desk shows which moderator put it up or took it down last, and when, and nothing records who reads it.</p>
-    <p><strong>Anybody can put the notice away</strong>, and their own browser keeps it away until a new notice goes up. <strong>Changing even a letter makes a new notice</strong>, which comes back for everybody who put the old one away, so fix a typo soon or leave it. Nothing tells us who put one away. The drawings here are previews: their <b>Put it away</b> hides only that drawing, and remembers nothing.</p>
-    <div class="md-call md-desk" id="md-notice" hidden>
-      <div id="md-notice-now"></div>
-      <p><label class="md-desk__lab" for="md-notice-words">The notice</label>
-      <input class="md-desk__in md-desk__in--wide" id="md-notice-words" type="text" maxlength="280" autocomplete="off"></p>
-      <p><button type="button" id="md-notice-look">Show how it will look</button> <button type="button" id="md-notice-set">Put it up</button> <button type="button" id="md-notice-clear">Take it down</button></p>
-      <div id="md-notice-preview"></div>
-      <p class="md-call__said" id="md-notice-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-notice-off">The notice opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-invites-h">
-    <h2 id="md-invites-h">The desk: invites</h2>
-    <p><strong>Everybody joins the CB with an invite.</strong> The starter password was retired on 21 October 2026, and every username on the CB is claimed now, with a password of its own. Make an invite here and share its link: it opens <a href="join.html">the joining page</a> with the code filled in, where somebody chooses a username and a password of their own, and an email address for recovery if they want one. The code works typed into that page too.</p>
-    <p><strong>An invite can be for one person or for many</strong>, and runs out after a day, a week, a month, or never. One for a group, or for the join form on the Stimpunks Community page, is one with no limit; make a new one now and then, and delete the old. A note says what an invite is for, so the next moderator knows. <strong>Nothing records who joined with which invite</strong>: an invite counts how many times it has been used, and that is all. Deleting one stops it at once, and the usernames made with it stay. A new moderator needs one too (since 28 October 2026): they join, and then an administrator puts them on the list below.</p>
-    <div class="md-call md-desk" id="md-invites" hidden>
-      <p><label class="md-desk__lab" for="md-invites-note">What it is for (a note, seen only here)</label>
-      <input class="md-desk__in md-desk__in--wide" id="md-invites-note" type="text" maxlength="80" autocomplete="off"></p>
-      <p><label class="md-desk__lab" for="md-invites-most">How many people may join with it</label>
-      <select class="md-desk__in" id="md-invites-most">
-        <option value="1" selected>One person</option>
-        <option value="5">5 people</option>
-        <option value="10">10 people</option>
-        <option value="25">25 people</option>
-        <option value="50">50 people</option>
-        <option value="100">100 people</option>
-        <option value="0">No limit</option>
-      </select></p>
-      <p><label class="md-desk__lab" for="md-invites-days">When it runs out</label>
-      <select class="md-desk__in" id="md-invites-days">
-        <option value="1">After a day</option>
-        <option value="7" selected>After a week</option>
-        <option value="30">After 30 days</option>
-        <option value="0">Never, until it is deleted</option>
-      </select></p>
-      <p><button type="button" id="md-invites-make">Make the invite</button> <button type="button" id="md-invites-load">Show the invites</button></p>
-      <div id="md-invites-list"></div>
-      <p class="md-call__said" id="md-invites-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-invites-off">The invites open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-roles-h">
-    <h2 id="md-roles-h">The desk: roles</h2>
-    <p><strong>Who is a moderator, and who also holds a role, is changed here by our administrators</strong> (since 21 October 2026). Being on the list makes somebody a <b>moderator</b>: to make somebody a moderator and nothing more, put them on the list with nothing else ticked. Moderator opens the moderation tools on the CB, this room and its desk, and the Moderators, Team Docs and Back Office Operations forum categories. <b>Board</b> opens the Board room and Executive Session, with their channels, calls and forum categories, and Tasks and the office; <b>director</b> the Directors&rsquo; room, the Board room, Tasks and the office; <b>administrator</b> every private room except Executive Session, and Tasks, the office and this list. <strong>Only a username somebody has joined with goes on the list</strong>: a new moderator joins with an invite first. A name on the list from before that nobody has claimed cannot be claimed with an invite: take it off, let them join, and give the roles back.</p>
-    <p><strong>A few names are on the break-glass list</strong>, kept in the site&rsquo;s settings rather than here, so nobody can be locked out of this desk: it shows them, and cannot change them. <strong>Board is given or taken only by somebody on the board or on the break-glass list</strong>, because Executive Session is the board without staff, and nobody can be left without an administrator. Each name keeps who changed it last and when, and nothing more. A change reaches every page within half a minute, and the person&rsquo;s radio picks up their new pass by itself the next time it listens.</p>
-    <div class="md-call md-desk" id="md-roles" hidden>
-      <p><button type="button" id="md-roles-load">Show the roles</button></p>
-      <div id="md-roles-list"></div>
-      <fieldset class="md-roles__add">
-        <legend>Add a moderator, or change somebody&rsquo;s roles</legend>
-        <p><label class="md-desk__lab" for="md-roles-name">A username</label>
-        <input class="md-desk__in" id="md-roles-name" type="text" maxlength="24" autocomplete="off" spellcheck="false"></p>
-        <p class="md-roles__checks" id="md-roles-checks"></p>
-        <p><button type="button" id="md-roles-add">Put them on the list as a moderator</button></p>
-      </fieldset>
-      <p class="md-call__said" id="md-roles-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-roles-off">The roles open for an administrator, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-chan-h">
-    <h2 id="md-chan-h">The desk: channels</h2>
-    <p><strong>How many messages each channel keeps, and for how long, is set here by our administrators</strong> (since 25 October 2026): World, any room&rsquo;s channel, every channel not set otherwise (the Slake&rsquo;s places too), and direct messages, each on its own. Unless somebody sets it otherwise, a channel keeps its latest 100 messages, each for two weeks from when it was sent. The radio says what each channel keeps, under <b>In this channel</b>, so nobody has to take a page&rsquo;s word for it.</p>
-    <p><strong>A longer time reaches only messages sent after it is set</strong>, because everything else was said under the time it was sent under; a channel&rsquo;s whole history is kept longer only when everybody who wrote in it has said yes, which is a change to the code rather than to this desk. <strong>A shorter time, or fewer messages, reaches everything at once</strong>: what no longer fits is deleted. Each channel set keeps who changed it last and when, and nothing more. A change reaches every radio within half a minute.</p>
-    <div class="md-call md-desk" id="md-chan" hidden>
-      <p><button type="button" id="md-chan-load">Show the channels</button></p>
-      <div id="md-chan-list"></div>
-      <fieldset class="md-roles__add">
-        <legend>Set a room&rsquo;s channel</legend>
-        <p><label class="md-desk__lab" for="md-chan-room">A room</label>
-        <select class="md-desk__in" id="md-chan-room"></select></p>
-        <p class="md-roles__checks" id="md-chan-new"></p>
-        <p><button type="button" id="md-chan-add">Set it</button></p>
-      </fieldset>
-      <p class="md-call__said" id="md-chan-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-chan-off">The channels open for an administrator, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-fkeep-h">
-    <h2 id="md-fkeep-h">The desk: the forums&rsquo; keeps</h2>
-    <p><strong>How long each category of <a href="forum.html">the forums</a> keeps a topic after its last post is set here by our administrators</strong> (since 28 October 2026), as the channels&rsquo; time is above: a week, three months, six months or for good. A category nobody has set keeps what it opened with, and a category inside another keeps what that one keeps. <strong>The Wiki, Team Docs and Grantmaking keep their pages for good, and Coping keeps a topic a week</strong>, so none of them is set here. Every category&rsquo;s page says what it keeps, so nobody has to take this page&rsquo;s word for it.</p>
-    <p><strong>A longer keep reaches only what is posted after it is set</strong>: every post remembers how long its category kept topics when it was written, and a topic is never kept longer than the shortest of those, so a topic already there keeps the time it was started under. Keeping a whole category&rsquo;s topics longer needs everybody who posted in it to say yes, which is a change to the code rather than to this desk. <strong>A shorter keep reaches every topic at once</strong>: a topic whose last post is older than it is deleted now, with everything in it, unless a moderator has pinned it. Each category set keeps who changed it last and when, and nothing more.</p>
-    <div class="md-call md-desk" id="md-fkeep" hidden>
-      <p><button type="button" id="md-fkeep-load">Show the categories</button></p>
-      <div id="md-fkeep-list"></div>
-      <p class="md-call__said" id="md-fkeep-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-fkeep-off">The forums&rsquo; keeps open for an administrator, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-everybody-h">
-    <h2 id="md-everybody-h">The desk: everybody</h2>
-    <p><strong>Every username on the CB, how many there are, and who is seen in a room now</strong>, so that we know what we could tell at a glance if we were all in one room together. Moderators asked for it for safeguarding, and it is Ryan&rsquo;s call of 22 October 2026, which reverses the street&rsquo;s old rule that there was no list of everybody. It is here and nowhere else: the street&rsquo;s rule against counting people is about its public surfaces, and this is not one.</p>
-    <p><strong>Seen means they pressed Be seen here</strong>, by the same rules as Who&rsquo;s online on the radio: a room that keeps to itself is never named, and somebody seen only there is not shown as seen. So <strong>everybody else may be on the CB too</strong>, unseen; the list never says anybody is offline. A name opens their profile, the one anybody signed on can open from the channel; <b>At the desk</b> looks them up below. The list says nothing else about anybody: not when they joined, not their email address, not their roles beyond moderator, and nothing records who looked.</p>
-    <div class="md-call md-desk" id="md-everybody" hidden>
-      <p><button type="button" id="md-everybody-load">Show everybody</button></p>
-      <p><label class="md-desk__lab" for="md-everybody-filter">Find a name in the list</label>
-      <input class="md-desk__in" id="md-everybody-filter" type="search" maxlength="24" autocomplete="off" spellcheck="false"></p>
-      <div id="md-everybody-list"></div>
-      <p class="md-call__said" id="md-everybody-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-everybody-off">The list opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
   <section class="md-part" aria-labelledby="md-desk-h">
-    <h2 id="md-desk-h">The desk: usernames</h2>
-    <p>Everybody on the CB has claimed their username, with a password of their own. When somebody has lost their password and their recovery code, and has no email address on their username or the reset code never came, a moderator can give them a way back in from here. Look up the one you were asked about by name, or from the list above. <strong>The desk never shows anybody&rsquo;s email address.</strong></p>
-    <p><strong>Before a reset, make sure who you are talking to</strong>, on Stoat or in a call, the way you would before giving anybody a key. A reset code is good for a day, signs the username off everywhere, and is shown to you once: pass it on privately. Deleting a username deletes its password and its pets, and anybody can claim the name afterwards.</p>
-    <p><strong>Kick, time out and ban</strong> (since 22 October 2026) each sign the username off every device at once. <b>Kick</b> is only that: they can sign straight back on with their own password. <b>Time out</b> keeps them off the CB for ten minutes, an hour, a day or a week, and <b>ban</b> until a moderator lifts it; while either holds, nothing that needs signing on works for them, reading included. Signing on, they are told a moderator timed them out and for how much longer, or banned them, and where to reach us; nobody else who tries the name learns anything. <strong>Nothing records who did it or why</strong>, only until when, so tell them why yourself if you can, and tell the other moderators. A ban holds the name, not the person: with another invite they could join under another name. Their messages stay until their two weeks are up, so take off any that need to go.</p>
-    <p><strong>A profile card that breaks <a href="https://stimpunks.org/covenant/">our covenant</a> can be cleared on its own.</strong> Look the username up and clear its card: the card and its nameplate on Who&rsquo;s online go, and the username, its password, pets, avatars, jobs and patches stay, so they can fill in a new one. Nothing tells them it was cleared, and nothing is kept about it, so tell them why yourself if you can.</p>
-    <div class="md-call md-desk" id="md-desk" hidden>
-      <p><label class="md-desk__lab" for="md-desk-name">A username</label>
-      <input class="md-desk__in" id="md-desk-name" type="text" maxlength="24" autocomplete="off" spellcheck="false">
-      <button type="button" id="md-desk-find">Look it up</button></p>
-      <div id="md-desk-found"></div>
-      <p class="md-call__said" id="md-desk-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-desk-off">The desk opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
-    <p><strong>Your own password.</strong> The moderators&rsquo; shared password signs nobody on and claims nothing now: every moderator knows it, so while it did, any of us could sign on as any other, or claim another&rsquo;s name. If your username on the list is not claimed yet, an administrator takes it off, you join with an invite, and they put it back. <strong>The desk does not reset, delete, kick, time out or ban a moderator&rsquo;s username, or clear its card</strong>, because a reset code would let one of us sign on as another, roles and all, so keep your recovery code, and give an email address for recovery if you like. If you lose both, Ryan or Helen can move you back.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-modcalls-h">
-    <h2 id="md-modcalls-h">The desk: calls for a moderator</h2>
-    <p>Anybody signed on can call <b>@moderator</b>, on a channel or in a forum post, and it tells every moderator who switched on <b>When somebody @mentions me</b>. <strong>When somebody who is not a moderator calls, a note comes here as well</strong>, so a call made while none of us was listening is still waiting: who called, when, where, linked, and the words they called with, as they were then. Nothing comes from a room that keeps to itself, which tells nobody, and our own calls to each other leave no note.</p>
-    <p>Close a note once somebody has answered the call, and it is deleted; nothing says who closed it, and one nobody closes goes after thirty days. A note stays if its caller takes the message off or deletes their username, because it was said to us.</p>
-    <div class="md-call md-desk" id="md-modcalls" hidden>
-      <p><button type="button" id="md-modcalls-load">Show the calls</button></p>
-      <div id="md-modcalls-list"></div>
-      <p class="md-call__said" id="md-modcalls-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-modcalls-off">The calls open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
-  </section>
-
-  <section class="md-part" aria-labelledby="md-reports-h">
-    <h2 id="md-reports-h">The desk: reported messages</h2>
-    <p>Direct messages on the CB are between two people with claimed usernames, or the people in a group, and <strong>no moderator can read them</strong>. When one of them reports a message somebody else sent, a copy comes here: its words, its picture if it had one, who sent it and when, who reported it, and their note if they wrote one. A picture stays behind <b>Show the picture</b> until you press it. <strong>Nothing else about the conversation comes with it</strong>, and the person reported is not told.</p>
-    <p>Close a report once you have dealt with it, and it is deleted; one nobody closes goes after thirty days. A report stays even if either of them deletes their username. What happens next is <a href="https://stimpunks.org/covenant/">our covenant</a>&rsquo;s and the desk&rsquo;s above, which can look the username up: nothing here reaches into anybody&rsquo;s messages, and the message itself goes from their conversation two weeks after it was sent, whatever happens to the report.</p>
-    <div class="md-call md-desk" id="md-reports" hidden>
-      <p><button type="button" id="md-reports-load">Show the reports</button></p>
-      <div id="md-reports-list"></div>
-      <p class="md-call__said" id="md-reports-said" role="status"></p>
-    </div>
-    <p class="md-call__fine" id="md-reports-off">The reports open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <h2 id="md-desk-h">The desk</h2>
+    <p><strong>What our moderators work with has a page of its own: <a href="desk.html">the desk</a>.</strong> Calls for a moderator, reported messages, every username, invites and the notice are there for any moderator, and roles, channels and the forums&rsquo; keeps for our administrators. It opens for a moderator signed on as the base, and the server refuses everybody else. Its radio is on this room&rsquo;s channel.</p>
+    <p>Until 31 December 2026 the desk was in here, part under part. What the street keeps for it has not changed: <a href="privacy.html#desk">what the desk keeps</a>.</p>
   </section>
 
   <section class="md-part" aria-labelledby="md-call-h">
@@ -361,8 +207,6 @@
 
 <script src="love.js" defer></script>
 <script src="callroom.js" defer></script>
-<script src="notice.js" defer></script>
-<script src="desk.js" defer></script>
 <script src="quest.js" defer></script>
 </body>
 </html>

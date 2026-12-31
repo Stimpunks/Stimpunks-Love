@@ -1,4 +1,4 @@
-/* Roles, at the desk in the Moderators' room (Ryan's ask and calls,
+/* Roles, at the desk (desk.html) (Ryan's ask and calls,
    2026-10-21): administrators give somebody roles, change them, or take them
    off the list. CB_MODS in Netlify's settings is only the break-glass list
    now, which the desk shows and cannot change. A base pass holding the

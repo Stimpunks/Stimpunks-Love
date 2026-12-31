@@ -246,8 +246,10 @@ mods = lib_rolemap(lib, "MOD_ROOMS")
 strict = set(lib_array(lib, "STRICT_ROOMS"))
 quiet = set(lib_array(lib, "QUIET_ROOMS"))
 staff = []
+# A page whose radio is another room's (`channel`, make-sitemap.py) has no channel to list.
+borrowed = {r["tag"] for r in rooms if "channel" in r}
 for t, roles in mods.items():
-    if t in quiet:
+    if t in quiet or t in borrowed:
         continue
     if t not in order:
         refuse(f"MOD_ROOMS names {t}, and cb-rooms.json has no such room, so the chat would drop it.")
@@ -261,7 +263,7 @@ staff.sort(key=lambda x: order[x["tag"]])
 # make-sitemap.py writes it from each page's <body>, because off this page the
 # radio has no other list (Ryan's ask, 2026-10-28). The two must be one list, or
 # the teleporter offers a channel this page would not, or the other way round.
-said = {r["tag"]: r["staff"] for r in rooms if "staff" in r}
+said = {r["tag"]: r["staff"] for r in rooms if "staff" in r and "channel" not in r}
 held = {x["tag"]: {"roles": sorted(x["roles"]), "strict": x["strict"]} for x in staff}
 for t in sorted(set(said) | set(held)):
     a = said.get(t)

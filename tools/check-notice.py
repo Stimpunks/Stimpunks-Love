@@ -3,7 +3,7 @@
 
 Ryan's ask, 2026-10-23: a public notice along the top of the street's front
 page, the Community Center, Home, the forums and the office's dashboard, put up from
-the desk in the Moderators' room, with sparkle and a fanfare at MAX GLITTER.
+the desk (desk.html), with sparkle and a fanfare at MAX GLITTER.
 lib.test.mjs tests what the server does. This checks what a friendly edit could
 break without a test noticing:
 
@@ -38,7 +38,7 @@ CSS = ROOT / "notice.css"
 LIB = ROOT / "netlify" / "cb" / "lib.mjs"
 FN = ROOT / "netlify" / "functions" / "cb-notice.mjs"
 DESK = ROOT / "desk.js"
-ROOM = ROOT / "town-hall-moderators.html"
+ROOM = ROOT / "desk.html"
 PRIVACY = ROOT / "privacy.html"
 # The pages with a slot of their own, and the apps that draw one inside theirs.
 SLOTS = ("index.html", "community-center.html", "home.html")
@@ -147,7 +147,7 @@ def check_server():
     if "includes('\\n')" not in clean or "ast[0].t === 'p'" not in clean:
         problems.append(f"{LIB.name}: cleanNotice no longer keeps a notice to one line and one paragraph.")
     m = re.search(r"export const NOTICE_MAX = (\d+);", lib)
-    desk_max = re.search(r'id="md-notice-words"[^>]*maxlength="(\d+)"|maxlength="(\d+)"[^>]*id="md-notice-words"', ROOM.read_text())
+    desk_max = re.search(r'id="dk-notice-words"[^>]*maxlength="(\d+)"|maxlength="(\d+)"[^>]*id="dk-notice-words"', ROOM.read_text())
     if not m or not desk_max or (desk_max.group(1) or desk_max.group(2)) != m.group(1):
         problems.append(f"{ROOM.name}: the desk's box must take NOTICE_MAX characters, as lib.mjs counts them.")
     if not re.search(r"export const NOTICE_FIRST = Object\.freeze\(\{ text: '[^']+', by: null, t: null \}\);", lib):
@@ -194,7 +194,7 @@ def check_pages():
         problems.append("office.js: the notice belongs on the dashboard.")
     room = ROOM.read_text()
     at = [room.find(f'<script src="{s}" defer></script>') for s in ("notice.js", "desk.js")]
-    if 'id="md-notice"' not in room or 'id="md-notice-off"' not in room or min(at) < 0 or at[0] > at[1]:
+    if 'id="dk-notice"' not in room or 'id="dk-notice-off"' not in room or min(at) < 0 or at[0] > at[1]:
         problems.append(f"{ROOM.name}: the desk's notice part, or notice.js before desk.js, is missing.")
     if "'/cb/notice'" not in code_of(DESK):
         problems.append(f"{DESK.name}: the desk no longer puts the notice up.")

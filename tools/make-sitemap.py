@@ -221,6 +221,9 @@ ORDER = ["index.html",
          # The office, contacts and then grant requests and cases, moved from
          # EspoCRM. The CB's, for directors, board members and administrators, beside tasks.
          "office.html",
+         # The desk, what our moderators work with (2026-12-31), moved out of the
+         # Moderators' room. The CB's, beside the office.
+         "desk.html",
          # Stimpunks Social, our short posts, moved here from wordpress.com and
          # posted here from the office (2026-11-02). Paperwork, in the reader's
          # own CB theme, so it stands beside the office that posts to it.
@@ -428,6 +431,7 @@ lines += [
     "- The CB's forums, for claimed usernames on the CB (nothing in them is public): https://stimpunks.world/forum.html",
     "- Tasks, the team's to-do list, for its directors, board members and administrators (nothing in it is public): https://stimpunks.world/tasks.html",
     "- The Office, the people and organisations Stimpunks is in touch with, for its directors, board members and administrators (nothing in it is public): https://stimpunks.world/office.html",
+    "- The Desk, what the CB's moderators and administrators work with (nothing in it is public): https://stimpunks.world/desk.html",
     "",
     "## For agents",
     "",
@@ -470,8 +474,16 @@ for p in pages:
     # the pages to it.
     if re.search(r'\bdata-cb="mods"', p["body"]):
         roles = (re.search(r'\bdata-cb-role="([^"]*)"', p["body"]) or [None, "moderator"])[1].split()
+        # A page whose radio is another room's (the desk's is the Moderators' room's):
+        # in the teleporter's pages, and never a channel of its own.
+        other = re.search(r'\bdata-cb-channel="([a-z0-9-]+)"', p["body"])
+        if other:
+            room["channel"] = other.group(1)
         room["staff"] = {"roles": roles, "strict": bool(re.search(r"\bdata-cb-strict\b", p["body"]))}
     rooms.append(room)
+for r in rooms:
+    if "channel" in r and r["channel"] not in {x["tag"] for x in rooms if "channel" not in x}:
+        raise SystemExit(f"REFUSING: {r['path']} says its radio is #{r['channel']}'s, which is no room with a channel.")
 if len({r["tag"] for r in rooms}) != len(rooms):
     raise SystemExit("REFUSING: two pages give the CB the same #tag.")
 (ROOT / "cb-rooms.json").write_text(json.dumps(

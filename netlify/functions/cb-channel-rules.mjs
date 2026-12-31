@@ -1,5 +1,4 @@
-/* How many messages each channel keeps, and for how long, at the desk in the
-   Moderators' room (Ryan's ask and calls, 2026-10-25). A base pass holding
+/* How many messages each channel keeps, and for how long, at the desk (desk.html) (Ryan's ask and calls, 2026-10-25). A base pass holding
    the administrator role, POST:
      { action: 'list' }                         every channel set, with who changed it last, and the defaults
      { action: 'set', name, keep, days }        name: world, every, dm, or a room's tag; days 0 is for good

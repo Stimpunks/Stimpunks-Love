@@ -121,9 +121,10 @@ STRICT = array("STRICT_ROOMS")
 # tool's: the cabin behind the door marked E is held to MOD_ROOMS by
 # tools/make-secret-cabin.py, which refuses its pages if they disagree. Every
 # other name in MOD_ROOMS still has to be a room here, but for the office's and
-# Tasks' rooms (2026-10-26), which tools/make-tasks.py holds to TASK_SEE.
+# Tasks' rooms (2026-10-26), which tools/make-tasks.py holds to TASK_SEE, and the
+# desk's (2026-12-31), which tools/check-desk.py holds.
 QUIET = array("QUIET_ROOMS")
-ELSEWHERE = {"office", "tasks"}
+ELSEWHERE = {"office", "tasks", "desk"}
 data = json.loads(DATA.read_text())
 rooms = data["rooms"]
 

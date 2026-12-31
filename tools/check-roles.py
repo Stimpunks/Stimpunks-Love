@@ -2,7 +2,7 @@
 """Hold the roles kept with the CB to their word.
 
 Ryan's ask and calls, 2026-10-21: the roles become a small system that
-administrators provision at the desk in the Moderators' room, CB_MODS in
+administrators provision at the desk (desk.html), CB_MODS in
 Netlify's settings shrinks to the break-glass list, and what follows is checked
 here rather than remembered:
 
@@ -96,9 +96,9 @@ if "me.takeSwap(r.body.swap)" not in cb or "sent === me.state.pass" not in cb:
 dk = code((ROOT / "desk.js").read_text())
 if "(me.roles || []).indexOf('administrator') < 0" not in dk or "fetch('/cb/roles'" not in dk:
     problems.append("desk.js: the roles part is not for administrators, or does not talk to /cb/roles.")
-page = (ROOT / "town-hall-moderators.html").read_text()
-if 'id="md-roles"' not in page or 'id="md-roles-off"' not in page:
-    problems.append("town-hall-moderators.html: no roles part on the desk.")
+page = (ROOT / "desk.html").read_text()
+if 'id="dk-roles"' not in page or 'id="dk-roles-off"' not in page:
+    problems.append("desk.html: no roles part on the desk.")
 # Sealed at rest under CB_STAFF_KEY by name at the store (2026-10-25), and the
 # function shut without the key; the privacy page says so.
 _staff = re.search(r"const STAFF_SEALED = \[(.*?)\];\n", LIB.read_text(), re.S)

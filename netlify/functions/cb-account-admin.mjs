@@ -1,4 +1,4 @@
-/* The moderators' desk, in the Moderators' room: the directory of every
+/* The moderators' desk (desk.html), its People part: the directory of every
    username, and one username looked up by name, to give a reset code, delete,
    clear its profile card, kick, time out, ban, or lift a time out or a ban.
    Only a base pass. The reset code is shown to the moderator once, to pass on

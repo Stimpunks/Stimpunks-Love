@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEETS = ["cb", "forum", "tasks", "office", "home", "directory", "profile-page", "social", "join", "notice"]
+SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice"]
 FULL = re.compile(r"\.cb-brand|\.cb-tp(?![\w-])|\.cb-bar |\.cb-app-tab|\.cb-call--(small|stamp)|\.cb-call-bar|\.pf-fx|\.cb-swatch")
 TYPED = re.compile(r"\.cb-say|\.fm-text|\.hm-pick|\.jn-in|\.of-text|\.tk-text")
 

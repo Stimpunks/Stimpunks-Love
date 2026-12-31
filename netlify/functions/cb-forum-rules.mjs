@@ -1,5 +1,4 @@
-/* How long each category of the forums keeps a topic, at the desk in the
-   Moderators' room (Ryan's ask, 2026-10-28, after the channels'). A base pass
+/* How long each category of the forums keeps a topic, at the desk (desk.html) (Ryan's ask, 2026-10-28, after the channels'). A base pass
    holding the administrator role, POST:
      { action: 'list' }                   every category, what data/forum.json keeps it for, and what the desk set
      { action: 'set', slug, keep }        keep: one of FORUM_KEEPS

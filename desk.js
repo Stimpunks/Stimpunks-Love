@@ -1,47 +1,323 @@
 /* =============================================================================
-   The moderators' desk in the Moderators' room: make and delete invites; look
-   up one username by name, give it a reset code, delete it, or clear its
-   profile card; read the direct messages people have reported, and close
-   them; and read the calls for a moderator members made (2026-10-23), and
-   close them. Ryan's calls, 2026-09-30: accounts with no email, recovery codes, and
-   moderators able to reset or delete, here; 2026-10-18, clearing one card that
-   breaks the covenant without deleting the username it is on; and 2026-10-21,
-   invites in place of the starter password, which the desk makes and deletes.
-   An invite counts its uses and never says who used it. And the same day,
-   roles: an administrator gives and takes them here (/cb/roles). And on
-   2026-10-23, the notice along the top of the street's front
-   page, the Community Center, Home, the forums and the office's dashboard (/cb/notice).
+   The moderators' desk, on a page of its own (desk.html). Ryan's ask,
+   2026-12-31, of the nine tools that had grown down one column in the
+   Moderators' room: a dashboard, a menu down the side, and the CB's clothes.
+
+   ITS TOOLS, as each was asked for: usernames, to look one up by name, give it
+   a reset code, delete it or clear its profile card (2026-09-30 and
+   2026-10-18); reported direct messages (2026-10-18); invites and roles
+   (2026-10-21); everybody, and kick, time out and ban (2026-10-22); calls for a
+   moderator and the notice (2026-10-23); how long each channel keeps
+   (2026-10-25); and how long each category of the forums keeps (2026-10-28).
+   Usernames and everybody are one part here, People.
 
    IT OPENS ONLY FOR A BASE PASS, and the server refuses anybody else whatever
    this page shows: this file is the page keeping quiet, never the lock. It
-   reads love-cb and never writes it.
+   reads love-cb and never writes it, and keeps nothing in the browser. Roles,
+   channels and the forums' keeps are an administrator's, and are not in
+   anybody else's menu.
 
-   EVERYBODY (Ryan's ask and call, 2026-10-22, reversing "there is no list of
-   everybody", after moderators asked for it for safeguarding): every username,
-   how many there are, and who is seen in a room now by Be seen here's rules,
-   fetched when a moderator presses for it and never on arrival. A name opens
-   its profile, as a handle on the channel does. Kick, time out and ban came
-   the same day, on the username looked up. A reset code is shown once, to be
-   passed on privately after the moderator has made sure who they are talking
-   to; the server keeps only its hash. Every destructive press asks once more.
+   THE DASHBOARD SAYS WHAT WAITS AND SINCE WHEN (/cb/desk, deskSummary in
+   lib.mjs): how many calls and reports, never their words; who is timed out or
+   banned; how many usernames; the notice; and the invites about to stop. It is
+   asked for when it is opened, on Look again, and after a call or a report is
+   closed, never on a timer. OPENING A PART IS A PRESS, and shows what is in it,
+   but for two: the reports' words and the list of everybody wait for their own
+   button, so neither is on a screen because somebody went past it. Numbers are
+   fine here (Ryan's call, 2026-10-22: the rule against counting people is
+   about the street's public surfaces).
+
+   NO USERNAME IS EVER IN THE ADDRESS, which goes into the browser's history:
+   it says which part of the desk, and nothing else.
+
+   A reset code is shown once, to be passed on privately after the moderator
+   has made sure who they are talking to; the server keeps only its hash. Every
+   destructive press asks once more. An invite counts its uses and never says
+   who used it. The friendly edit is a list of what moderators did lately: a
+   record of moderation kept against people. tools/check-desk.py holds this.
    ============================================================================= */
 (function () {
   'use strict';
 
-  var desk = document.getElementById('md-desk');
-  var off = document.getElementById('md-desk-off');
-  if (!desk) return;
+  var mount = document.querySelector('[data-desk]');
+  var parts = document.getElementById('desk-parts');
+  if (!mount || !parts) return;
   var me = null;
   try { me = JSON.parse(localStorage.getItem('love-cb') || 'null'); } catch (e) {}
-  // A base pass from the moderators' password is good only for claiming now.
-  if (!me || !me.pass || !/^cb2\.base\./.test(me.pass)) return;
-  desk.hidden = false;
-  if (off) off.hidden = true;
 
-  var nameBox = document.getElementById('md-desk-name');
-  var find = document.getElementById('md-desk-find');
-  var found = document.getElementById('md-desk-found');
-  var said = document.getElementById('md-desk-said');
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function button(text) { var b = el('button', text, 'cb-btn'); b.type = 'button'; return b; }
+
+  /* ── The box, in the reader's own CB theme, as the office's is ─────────── */
+
+  var host = el('div', null, 'dk-mount');
+  var root = host.attachShadow({ mode: 'open' });
+  var waiting = 2;
+  host.style.visibility = 'hidden';
+  ['/cb.css?v=55086ddb19', '/desk.css?v=43cba60817'].forEach(function (href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    function ready() { if (--waiting === 0) host.style.visibility = ''; }
+    l.addEventListener('load', ready);
+    l.addEventListener('error', ready);
+    root.appendChild(l);
+  });
+  function $(id) { return root.getElementById(id); }
+  var box = el('div', null, 'dk');
+  root.appendChild(box);
+  function dressNow() {
+    var lc = window.loveCall, r = document.querySelector('.cb-host'), look;
+    if (r && r.getAttribute('data-scheme')) look = r.getAttribute('data-scheme');
+    else if (lc && lc.schemeFor) look = lc.schemeFor((me && me.scheme) || 'auto');
+    if (look) host.setAttribute('data-scheme', look);
+    host.setAttribute('data-motion', 'off');
+  }
+  dressNow();
+  // The radio arrives after the desk, and its theme can change while the desk is open.
+  (function () {
+    var watched = null, dress = new MutationObserver(dressNow);
+    new MutationObserver(function () {
+      var r = document.querySelector('.cb-host');
+      if (r === watched) return;
+      dress.disconnect();
+      watched = r;
+      if (r) dress.observe(r, { attributes: true, attributeFilter: ['data-scheme'] });
+      dressNow();
+    }).observe(document.body, { childList: true });
+  }());
+
+  var bar = el('div', null, 'cb-bar dk-bar');
+  var brand = el('p', null, 'dk-name');
+  brand.appendChild(el('span', 'CB', 'cb-brand'));
+  brand.appendChild(document.createTextNode(' Desk'));
+  bar.appendChild(brand);
+  box.appendChild(bar);
+  mount.textContent = '';
+  mount.appendChild(host);
+
+  if (!me || !me.pass || !/^cb2\.base\./.test(me.pass)) {
+    var shut = el('div', null, 'dk-shut');
+    shut.appendChild(el('h2', 'Sign on as a moderator to open the desk'));
+    shut.appendChild(el('p', me && me.pass
+      ? 'You are signed on, and not as a moderator. The desk is for usernames on our moderators\u2019 list, with two-step sign-in set up.'
+      : 'The desk is for our moderators. Sign on to the CB with your own username and password, from the bar in the corner of your screen, and open this page again.'));
+    var call0 = el('p', 'To reach a moderator, call @moderator on any channel, or ');
+    var reach = el('a', 'reach us privately'); reach.href = 'https://stimpunks.org/contact/';
+    call0.appendChild(reach); call0.appendChild(document.createTextNode('.'));
+    shut.appendChild(call0);
+    box.appendChild(shut);
+    return;
+  }
+
+  /* ── The menu, and which part is open ──────────────────────────────────── */
+
+  var admin = (me.roles || []).indexOf('administrator') >= 0;
+  // [the address, its words, its part in the template, the button that shows what is in it]
+  var MENU = [
+    [null, [['dashboard', 'Dashboard', 'dashboard']]],
+    ['Needs a moderator', [['calls', 'Calls for a moderator', 'modcalls', 'dk-modcalls-load'], ['reports', 'Reported messages', 'reports']]],
+    ['Members', [['people', 'People', 'people'], ['invites', 'Invites', 'invites', 'dk-invites-load']]],
+    ['The street', [['notice', 'The notice', 'notice']]],
+    ['Administrators', [['roles', 'Roles', 'roles', 'dk-roles-load'], ['channels', 'Channels', 'chan', 'dk-chan-load'], ['forums', 'The forums\u2019 keeps', 'fkeep', 'dk-fkeep-load']]],
+  ];
+  var frame = el('div', null, 'dk-frame');
+  var side = el('nav', null, 'dk-side');
+  side.setAttribute('aria-label', 'The desk');
+  var menuBtn = button('Menu');
+  menuBtn.classList.add('dk-menu');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-controls', 'dk-menu-list');
+  var menuList = el('div', null, 'dk-menu-list');
+  menuList.id = 'dk-menu-list';
+  function menuOpen(on) { menuBtn.setAttribute('aria-expanded', String(on)); menuList.classList.toggle('dk-menu-list--open', on); }
+  menuBtn.addEventListener('click', function () { menuOpen(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  side.appendChild(menuBtn);
+  side.appendChild(menuList);
+  var main = el('div', null, 'dk-main');
+  main.appendChild(document.importNode(parts.content, true));
+  frame.appendChild(side);
+  frame.appendChild(main);
+  box.appendChild(frame);
+
+  var dash = el('section', null, 'dk-part');
+  dash.setAttribute('data-part', 'dashboard');
+  dash.setAttribute('aria-labelledby', 'dk-dash-h');
+  var dashH = el('h2', 'Dashboard'); dashH.id = 'dk-dash-h'; dashH.tabIndex = -1;
+  dash.appendChild(dashH);
+  main.insertBefore(dash, main.firstChild);
+
+  var VIEWS = {};
+  MENU.forEach(function (g, n) {
+    if (g[0] === 'Administrators' && !admin) return;
+    var ul = el('ul', null, 'dk-links');
+    if (g[0]) {
+      var h = el('p', g[0], 'dk-group'); h.id = 'dk-group-' + n;
+      menuList.appendChild(h);
+      ul.setAttribute('aria-labelledby', h.id);
+    }
+    g[1].forEach(function (v) {
+      var li = el('li'), a = el('a', null, 'dk-link');
+      a.href = '#/' + v[0];
+      a.appendChild(el('span', v[1]));
+      var mark = el('span', null, 'dk-n'); mark.hidden = true;
+      a.appendChild(mark);
+      // On a phone the menu shuts behind you, even when the part is the one already open.
+      a.addEventListener('click', function () { menuOpen(false); });
+      li.appendChild(a); ul.appendChild(li);
+      VIEWS[v[0]] = { name: v[1], part: main.querySelector('[data-part="' + v[2] + '"]'), load: v[3] ? $(v[3]) : null, link: a, mark: mark };
+    });
+    menuList.appendChild(ul);
+  });
+  var also = el('ul', null, 'dk-links dk-links--also');
+  [['The Moderators\u2019 room', '/town-hall-moderators.html'], ['Its channel, in the chat', '/chat.html#town-hall-moderators']].forEach(function (x) {
+    var li = el('li'), a = el('a', x[0], 'dk-link'); a.href = x[1]; li.appendChild(a); also.appendChild(li);
+  });
+  menuList.appendChild(also);
+
+  var open = null;
+  function route(arriving) {
+    var key = (/^#\/([a-z]+)$/.exec(location.hash) || [])[1];
+    // The page's own # (Back to top, Skip to the content) is no part of the desk.
+    if (!key && open && location.hash && location.hash.indexOf('#/') !== 0) return;
+    if (!key || !Object.prototype.hasOwnProperty.call(VIEWS, key)) key = 'dashboard';
+    var v = VIEWS[key], again = open === key;
+    open = key;
+    Object.keys(VIEWS).forEach(function (k) {
+      VIEWS[k].part.hidden = k !== key;
+      if (k === key) VIEWS[k].link.setAttribute('aria-current', 'page'); else VIEWS[k].link.removeAttribute('aria-current');
+    });
+    menuBtn.textContent = 'Menu: ' + v.name;
+    menuOpen(false);
+    if (key === 'dashboard') glance();
+    else if (v.load && !v.shown) { v.shown = true; v.load.click(); }
+    if (arriving || again) return;
+    // The keyboard goes to the part's heading, and the part comes into view if its top is above the window.
+    var h = v.part.querySelector('h2');
+    h.focus({ preventScroll: true });
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+  }
+  function go(key) {
+    if (location.hash === '#/' + key) { route(false); return; }
+    location.hash = '#/' + key;
+    route(false);
+  }
+
+  /* ── The dashboard ─────────────────────────────────────────────────────── */
+
+  var dashSaid = el('p', null, 'dk-said'); dashSaid.setAttribute('role', 'status');
+  var dashBody = el('div', null, 'dk-dash');
+  var again = button('Look again');
+  again.addEventListener('click', function () { glance(true); });
+  var dashRow = el('p'); dashRow.appendChild(again);
+  dash.appendChild(dashBody); dash.appendChild(dashRow); dash.appendChild(dashSaid);
+
+  function moment(t) {
+    try { return new Date(t).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function linkP(text, key) {
+    var p = el('p', null, 'dk-card__go'), a = el('a', text); a.href = '#/' + key; p.appendChild(a); return p;
+  }
+  function card(title, wants) {
+    var c = el('section', null, 'dk-card' + (wants ? ' dk-card--wants' : ''));
+    c.appendChild(el('h3', title));
+    dashBody.appendChild(c);
+    return c;
+  }
+  var LOST = 'This could not be read just now, so something may be waiting.';
+  function waits(title, d, one, many, none, key, open) {
+    var c = card(title, !!(d && d.count));
+    if (!d) c.appendChild(el('p', LOST));
+    else if (!d.count) c.appendChild(el('p', none));
+    else {
+      c.appendChild(el('p', String(d.count), 'dk-big'));
+      c.appendChild(el('p', (d.count === 1 ? one + ', since ' : many + ', the oldest since ') + moment(d.oldest) + '.'));
+    }
+    c.appendChild(linkP(open, key));
+  }
+  function marks(b) {
+    [['calls', b.calls], ['reports', b.reports]].forEach(function (x) {
+      var m = VIEWS[x[0]].mark, n = x[1] ? x[1].count : 0;
+      m.textContent = ''; m.hidden = !n;
+      if (n) { m.appendChild(document.createTextNode(String(n))); m.appendChild(el('span', ' waiting', 'dk-sr')); }
+    });
+  }
+  function drawDash(b) {
+    dashBody.textContent = '';
+    marks(b);
+    waits('Calls for a moderator', b.calls, 'One call is waiting', 'Calls are waiting', 'Nobody is waiting on a call.', 'calls', 'Open the calls');
+    waits('Reported messages', b.reports, 'One report is waiting', 'Reports are waiting', 'Nothing has been reported.', 'reports', 'Open the reports');
+    var c = card('Timed out or banned');
+    if (!b.people) c.appendChild(el('p', 'This could not be read just now.'));
+    else if (!b.people.barred.length) c.appendChild(el('p', 'Nobody is, just now.'));
+    else {
+      var ul = el('ul', null, 'dk-barred');
+      b.people.barred.forEach(function (x) {
+        var li = el('li'), at = button(x.handle);
+        at.setAttribute('aria-label', 'Look up ' + x.handle);
+        at.addEventListener('click', function () { lookAt(x.handle); });
+        li.appendChild(at);
+        li.appendChild(document.createTextNode(' ' + barSaid(x.bar)));
+        ul.appendChild(li);
+      });
+      c.appendChild(ul);
+    }
+    c.appendChild(linkP('Look somebody up', 'people'));
+    c = card('Usernames');
+    if (!b.people) c.appendChild(el('p', 'This could not be read just now.'));
+    else {
+      c.appendChild(el('p', String(b.people.count), 'dk-big'));
+      c.appendChild(el('p', 'on the CB, and ' + b.people.seen + ' of them seen in a room now. The others may be on too, without pressing Be seen here.'));
+    }
+    c.appendChild(linkP('Open people', 'people'));
+    c = card('Invites');
+    if (!b.invites) c.appendChild(el('p', 'This could not be read just now.'));
+    else {
+      c.appendChild(el('p', String(b.invites.open), 'dk-big'));
+      c.appendChild(el('p', b.invites.open === 1 ? 'invite works.' : 'invites work.'));
+      b.invites.soon.forEach(function (v) { c.appendChild(el('p', (v.note ? '\u201c' + v.note + '\u201d' : 'One with no note') + ' runs out on ' + moment(v.until) + '.')); });
+    }
+    c.appendChild(linkP('Open the invites', 'invites'));
+    c = card('The notice');
+    c.classList.add('dk-card--wide');
+    if (!b.notice) c.appendChild(el('p', 'This could not be read just now.'));
+    else {
+      var by = b.notice.by ? b.notice.by + ' on ' + moment(b.notice.t) : '';
+      if (b.notice.notice) {
+        c.appendChild(el('p', by ? 'Up now, put up by ' + by + ':' : 'Up now:'));
+        var slot = el('div', null, 'dk-notice-slot');
+        c.appendChild(slot);
+        if (window.loveNotice) window.loveNotice.draw(slot, b.notice.notice);
+      } else c.appendChild(el('p', 'There is no notice up' + (by ? ': ' + by.replace(' on ', ' took the last one down on ') : '') + '.'));
+    }
+    c.appendChild(linkP('Change the notice', 'notice'));
+  }
+  var asked = 0;
+  function glance(told) {
+    var mine = ++asked;
+    if (!dashBody.firstChild || told) dashSaid.textContent = 'Looking\u2026';
+    fetch('/cb/desk', {
+      method: 'POST', credentials: 'omit', cache: 'no-store',
+      headers: { 'accept': 'application/json', 'content-type': 'application/json', 'authorization': 'Bearer ' + me.pass },
+      body: '{}',
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; });
+    }).then(function (r) {
+      if (mine !== asked) return;
+      if (r.status !== 200) { dashSaid.textContent = why(r, 'The desk could not be read just now.'); return; }
+      drawDash(r.body);
+      dashSaid.textContent = told ? 'That is as things stand now.' : '';
+    }, function () { if (mine === asked) dashSaid.textContent = 'The desk could not be reached just now.'; });
+  }
+
+  /* ── People: one username ──────────────────────────────────────────────── */
+
+  $('dk-desk').hidden = false;
+  $('dk-desk-off').hidden = true;
+  var nameBox = $('dk-desk-name');
+  var find = $('dk-desk-find');
+  var found = $('dk-desk-found');
+  var said = $('dk-desk-said');
   function say(t) { said.textContent = t; }
 
   function call(send) {
@@ -59,12 +335,9 @@
     return otherwise;
   }
 
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
-  function button(text) { var b = el('button', text); b.type = 'button'; return b; }
-
   /* Ask once more: a sentence, a yes and a no, the keyboard on the no. */
   function confirmThen(sentence, yesText, act) {
-    var box = el('div');
+    var box = el('div', null, 'dk-sure');
     box.appendChild(el('p', sentence));
     var yes = button(yesText), no = button('Not now');
     box.appendChild(yes); box.appendChild(no);
@@ -126,9 +399,9 @@
       lift = button(a.bar.until === 0 ? 'Lift the ban on ' + a.handle : 'Lift ' + a.handle + '\u2019s time out');
       off.appendChild(lift);
     } else {
-      var lab = el('label', 'For', 'md-desk__lab md-desk__lab--inline');
-      span = el('select', null, 'md-desk__in');
-      span.id = 'md-desk-span';
+      var lab = el('label', 'For', 'dk-lab dk-lab--inline');
+      span = el('select', null, 'cb-say dk-in');
+      span.id = 'dk-desk-span';
       lab.htmlFor = span.id;
       SPANS.forEach(function (x) { var o = el('option', x[1]); o.value = x[0]; if (x[0] === '1d') o.selected = true; span.appendChild(o); });
       timeout = button('Time out ' + a.handle);
@@ -167,7 +440,7 @@
             if (r.status !== 200) { say(why(r, 'That did not work. Nothing was changed.')); return; }
             say('');
             found.appendChild(el('p', 'The reset code for ' + a.handle + ', shown once. Pass it on privately. It works at the Community Center, under "Forgotten the password", until this time tomorrow:'));
-            var code = el('p', r.body.code, 'md-desk__code');
+            var code = el('p', r.body.code, 'dk-desk__code');
             found.appendChild(code);
           }, function () { say('The desk could not be reached. Nothing was changed.'); });
         });
@@ -213,6 +486,13 @@
       show(handle, r.body);
     }, function () { say('The desk could not be reached just now.'); });
   }
+  // Look one up from anywhere else on the desk: a call, a report, the dashboard, the list.
+  function lookAt(handle) {
+    nameBox.value = handle;
+    if (open !== 'people') go('people');
+    lookUp();
+    nameBox.focus();
+  }
   find.addEventListener('click', function () { lookUp(); });
   nameBox.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lookUp(); } });
 
@@ -221,14 +501,14 @@
      here, so everybody else may be on the CB too, and the list says so rather
      than calling them offline. Fetched on a press, never on arrival; the
      filter narrows what is drawn and sends nothing. A name opens its profile;
-     At the desk looks it up below, where everything that acts on it is. */
+     Look up brings it to the top of the part, where everything that acts on it is. */
   (function () {
-    var box = document.getElementById('md-everybody');
-    var pOff = document.getElementById('md-everybody-off');
-    var load = document.getElementById('md-everybody-load');
-    var list = document.getElementById('md-everybody-list');
-    var pSaid = document.getElementById('md-everybody-said');
-    var filter = document.getElementById('md-everybody-filter');
+    var box = $('dk-everybody');
+    var pOff = $('dk-everybody-off');
+    var load = $('dk-everybody-load');
+    var list = $('dk-everybody-list');
+    var pSaid = $('dk-everybody-said');
+    var filter = $('dk-everybody-filter');
     if (!box || !load || !list || !filter) return;
     box.hidden = false;
     if (pOff) pOff.hidden = true;
@@ -251,11 +531,11 @@
       return rooms.map(function (t) { return '#' + (names[t] || t); }).join(', ');
     }
     function row(p) {
-      var li = el('li', null, 'md-person');
+      var li = el('li', null, 'dk-person');
       li.dataset.name = p.handle.toLowerCase();
-      var line = el('p', null, 'md-person__line');
+      var line = el('p', null, 'dk-person__line');
       var who = button(p.handle);
-      who.className = 'md-person__name';
+      who.className = 'dk-person__name';
       who.setAttribute('aria-label', 'Open ' + p.handle + '’s profile');
       who.addEventListener('click', function () {
         if (window.loveRadioPeek) window.loveRadioPeek(p.handle, who, { base: !!p.mod, claimed: !p.mod });
@@ -266,22 +546,22 @@
       if (p.mod) marks.push('Moderator');
       if (p.bar) marks.push(p.bar.until === 0 ? 'Banned' : 'Timed out');
       if (p.rooms.length) marks.push('Seen in ' + roomsSaid(p.rooms));
-      if (marks.length) line.appendChild(el('span', marks.join('. ') + '.', 'md-person__marks'));
+      if (marks.length) line.appendChild(el('span', marks.join('. ') + '.', 'dk-person__marks'));
       if (!p.mod) {
-        var desk = button('At the desk');
-        desk.className = 'md-person__desk';
-        desk.setAttribute('aria-label', 'Look ' + p.handle + ' up at the desk');
-        desk.addEventListener('click', function () { nameBox.value = p.handle; lookUp(); nameBox.focus(); });
+        var desk = button('Look up');
+        desk.className = 'cb-btn dk-small';
+        desk.setAttribute('aria-label', 'Look up ' + p.handle);
+        desk.addEventListener('click', function () { lookAt(p.handle); });
         line.appendChild(desk);
       }
       li.appendChild(line);
       return li;
     }
     function part(title, people, none) {
-      var wrap = el('div', null, 'md-people__part');
-      wrap.appendChild(el('h3', title, 'md-people__h'));
-      if (!people.length) { wrap.appendChild(el('p', none, 'md-call__fine')); return wrap; }
-      var ul = el('ul', null, 'md-people');
+      var wrap = el('div', null, 'dk-people__part');
+      wrap.appendChild(el('h4', title, 'dk-people__h'));
+      if (!people.length) { wrap.appendChild(el('p', none, 'dk-fine')); return wrap; }
+      var ul = el('ul', null, 'dk-people');
       people.forEach(function (p) { ul.appendChild(row(p)); });
       wrap.appendChild(ul);
       return wrap;
@@ -291,7 +571,7 @@
       var people = b.people || [];
       var seen = people.filter(function (p) { return p.rooms.length; });
       var rest = people.filter(function (p) { return !p.rooms.length; });
-      list.appendChild(el('p', b.count + (b.count === 1 ? ' username' : ' usernames') + ' on the CB. ' + b.seen + ' of them seen in a room now.', 'md-people__count'));
+      list.appendChild(el('p', b.count + (b.count === 1 ? ' username' : ' usernames') + ' on the CB. ' + b.seen + ' of them seen in a room now.', 'dk-people__count'));
       list.appendChild(part('Seen in a room now (' + seen.length + ')', seen, 'Nobody has pressed Be seen here anywhere just now.'));
       list.appendChild(part('Everybody else (' + rest.length + ')', rest, 'Everybody is seen somewhere just now.'));
       narrow();
@@ -299,7 +579,7 @@
     }
     function narrow() {
       var q = filter.value.trim().toLowerCase(), shown = 0, all = 0;
-      Array.prototype.forEach.call(list.querySelectorAll('.md-person'), function (li) {
+      Array.prototype.forEach.call(list.querySelectorAll('.dk-person'), function (li) {
         all++;
         var on = !q || li.dataset.name.indexOf(q) >= 0;
         li.hidden = !on;
@@ -323,16 +603,15 @@
   /* INVITES (Ryan's brief, 2026-10-21): make one with a note, how many people
      may join with it and when it runs out; see every one with its link and how
      many times it has been used; delete one, which asks once more. The list is
-     fetched when a moderator presses for it, or after making one, never on
-     arrival. Nothing here says who joined with which invite, because nothing
+     fetched when a moderator opens the part, or after making one. Nothing here says who joined with which invite, because nothing
      anywhere knows. */
   (function () {
-    var box = document.getElementById('md-invites');
-    var iOff = document.getElementById('md-invites-off');
-    var list = document.getElementById('md-invites-list');
-    var iSaid = document.getElementById('md-invites-said');
-    var make = document.getElementById('md-invites-make');
-    var load = document.getElementById('md-invites-load');
+    var box = $('dk-invites');
+    var iOff = $('dk-invites-off');
+    var list = $('dk-invites-list');
+    var iSaid = $('dk-invites-said');
+    var make = $('dk-invites-make');
+    var load = $('dk-invites-load');
     if (!box || !list || !make || !load) return;
     box.hidden = false;
     if (iOff) iOff.hidden = true;
@@ -353,18 +632,18 @@
     function draw(invites, made) {
       list.textContent = '';
       if (!invites.length) { list.appendChild(el('p', 'There are no invites. Make one above.')); return null; }
-      var ul = el('ul', null, 'md-invites'), first = null;
+      var ul = el('ul', null, 'dk-invites'), first = null;
       invites.forEach(function (v) {
-        var li = el('li', null, 'md-invite' + (v.state === 'open' ? '' : ' md-invite--done'));
-        li.appendChild(el('p', v.note || 'No note', 'md-invite__note'));
+        var li = el('li', null, 'dk-invite' + (v.state === 'open' ? '' : ' dk-invite--done'));
+        li.appendChild(el('p', v.note || 'No note', 'dk-invite__note'));
         var uses = v.most ? 'Used ' + v.used + ' of ' + v.most + (v.most === 1 ? ' time' : ' times') : 'Used ' + v.used + (v.used === 1 ? ' time' : ' times') + ', no limit';
         var ends = v.until ? (v.state === 'ended' ? 'Ran out on ' + day(v.until) : 'Runs out on ' + day(v.until)) : 'Never runs out';
         var state = v.state === 'open' ? 'Works.' : v.state === 'used' ? 'Used up: it lets nobody else in.' : 'Ran out: it lets nobody else in.';
-        li.appendChild(el('p', state + ' ' + uses + '. ' + ends + '. Made by ' + v.by + ' on ' + day(v.made) + '. The code is ' + v.code + '.', 'md-invite__about'));
-        var lab = el('label', 'Its link', 'md-desk__lab');
-        var id = 'md-invite-' + v.id;
+        li.appendChild(el('p', state + ' ' + uses + '. ' + ends + '. Made by ' + v.by + ' on ' + day(v.made) + '. The code is ' + v.code + '.', 'dk-invite__about'));
+        var lab = el('label', 'Its link', 'dk-lab');
+        var id = 'dk-invite-' + v.id;
         lab.htmlFor = id;
-        var input = el('input', null, 'md-desk__in md-invite__link');
+        var input = el('input', null, 'cb-say dk-in dk-invite__link');
         input.id = id; input.type = 'text'; input.readOnly = true; input.value = linkOf(v.code);
         input.addEventListener('focus', function () { input.select(); });
         li.appendChild(lab); li.appendChild(input);
@@ -378,7 +657,7 @@
           else { input.focus(); iSay('The link is selected: copy it from there.'); }
         });
         del.addEventListener('click', function () {
-          var ask = el('div');
+          var ask = el('div', null, 'dk-sure');
           ask.appendChild(el('p', 'This stops the invite working at once. The usernames made with it stay. It cannot be undone.'));
           var yes = button('Delete it'), no = button('Not now');
           ask.appendChild(yes); ask.appendChild(no);
@@ -411,9 +690,9 @@
       }, function () { iSay('The desk could not be reached just now.'); });
     });
     make.addEventListener('click', function () {
-      var note = document.getElementById('md-invites-note');
-      var most = Number(document.getElementById('md-invites-most').value);
-      var days = Number(document.getElementById('md-invites-days').value);
+      var note = $('dk-invites-note');
+      var most = Number($('dk-invites-most').value);
+      var days = Number($('dk-invites-days').value);
       iSay('Making it…');
       make.disabled = true;
       inviteCall({ make: { note: note.value, most: most, days: days } }).then(function (r) {
@@ -435,15 +714,15 @@
      asks once more, because it replaces what every visitor sees; Take it down
      asks once more. notice.js draws both, as the pages do. */
   (function () {
-    var box = document.getElementById('md-notice');
-    var nOff = document.getElementById('md-notice-off');
-    var now = document.getElementById('md-notice-now');
-    var words = document.getElementById('md-notice-words');
-    var look = document.getElementById('md-notice-look');
-    var set = document.getElementById('md-notice-set');
-    var clear = document.getElementById('md-notice-clear');
-    var shown = document.getElementById('md-notice-preview');
-    var nSaid = document.getElementById('md-notice-said');
+    var box = $('dk-notice');
+    var nOff = $('dk-notice-off');
+    var now = $('dk-notice-now');
+    var words = $('dk-notice-words');
+    var look = $('dk-notice-look');
+    var set = $('dk-notice-set');
+    var clear = $('dk-notice-clear');
+    var shown = $('dk-notice-preview');
+    var nSaid = $('dk-notice-said');
     if (!box || !now || !words || !look || !set || !clear || !shown || !window.loveNotice) return;
     box.hidden = false;
     if (nOff) nOff.hidden = true;
@@ -465,8 +744,8 @@
       now.textContent = '';
       var who = b.by ? b.by + ' on ' + day(b.t) : null;
       if (b.notice) {
-        now.appendChild(el('p', 'Up now, ' + (who ? 'put up by ' + who : 'the first notice, which came with the site') + ':', 'md-desk__lab'));
-        var slot = el('div', null, 'md-notice-slot');
+        now.appendChild(el('p', 'Up now, ' + (who ? 'put up by ' + who : 'the first notice, which came with the site') + ':', 'dk-lab'));
+        var slot = el('div', null, 'dk-notice-slot');
         now.appendChild(slot);
         window.loveNotice.draw(slot, b.notice);
         words.value = b.notice.text;
@@ -489,8 +768,8 @@
       noticeCall({ action: 'preview', text: text }).then(function (r) {
         shown.textContent = '';
         if (r.status !== 200) { nSay(why(r, 'That could not be set just now.')); return; }
-        shown.appendChild(el('p', 'It will look like this:', 'md-desk__lab'));
-        var slot = el('div', null, 'md-notice-slot');
+        shown.appendChild(el('p', 'It will look like this:', 'dk-lab'));
+        var slot = el('div', null, 'dk-notice-slot');
         shown.appendChild(slot);
         window.loveNotice.draw(slot, r.body.notice);
         nSay('');
@@ -498,7 +777,7 @@
       }, function () { nSay('The desk could not be reached just now.'); });
     }
     function ask(sentence, yesText, act) {
-      var q = el('div');
+      var q = el('div', null, 'dk-sure');
       q.appendChild(el('p', sentence));
       var yes = button(yesText), no = button('Not now');
       q.appendChild(yes); q.appendChild(no);
@@ -551,14 +830,13 @@
   /* A MEMBER'S CALL FOR A MODERATOR (Ryan's call, 2026-10-23): somebody who
      is not a moderator called @moderator, and the server left a note here
      (noteModCall in netlify/cb/lib.mjs): who, when, where, linked, and the
-     words, drawn as plain text. Fetched when a moderator presses Show the
-     calls, never on arrival. Closing one asks once more, because it deletes it. */
+     words, drawn as plain text. Fetched when a moderator opens the part. Closing one asks once more, because it deletes it. */
   (function () {
-    var box = document.getElementById('md-modcalls');
-    var cOff = document.getElementById('md-modcalls-off');
-    var load = document.getElementById('md-modcalls-load');
-    var list = document.getElementById('md-modcalls-list');
-    var cSaid = document.getElementById('md-modcalls-said');
+    var box = $('dk-modcalls');
+    var cOff = $('dk-modcalls-off');
+    var load = $('dk-modcalls-load');
+    var list = $('dk-modcalls-list');
+    var cSaid = $('dk-modcalls-said');
     if (!box || !load) return;
     box.hidden = false;
     if (cOff) cOff.hidden = true;
@@ -578,24 +856,24 @@
     function draw(calls) {
       list.textContent = '';
       if (!calls.length) { list.appendChild(el('p', 'Nobody is waiting on a call.')); return; }
-      var ul = el('ul', null, 'md-reports');
+      var ul = el('ul', null, 'dk-reports');
       calls.forEach(function (c) {
-        var li = el('li', null, 'md-report');
-        var who = el('p', null, 'md-report__who');
+        var li = el('li', null, 'dk-report');
+        var who = el('p', null, 'dk-report__who');
         who.appendChild(document.createTextNode(c.by + ' called @moderator on ' + at(c.t) + ', in '));
         var place = c.place && typeof c.place.path === 'string' && /^\/[a-z0-9-]+\.html(#[A-Za-z0-9_\/-]*)?$/.test(c.place.path) ? c.place : null;
         if (place) { var a = el('a', place.name); a.href = place.path; who.appendChild(a); }
         else who.appendChild(document.createTextNode(c.place && c.place.name ? c.place.name : 'a place that has gone'));
         who.appendChild(document.createTextNode(':'));
         li.appendChild(who);
-        if (c.text) li.appendChild(el('p', c.text, 'md-report__words'));
+        if (c.text) li.appendChild(el('p', c.text, 'dk-report__words'));
         var row = el('p');
-        var look = button('Look ' + c.by + ' up at the desk'), close = button('Close this call');
+        var look = button('Look up ' + c.by), close = button('Close this call');
         row.appendChild(look); row.appendChild(close);
         li.appendChild(row);
-        look.addEventListener('click', function () { nameBox.value = c.by; lookUp(); nameBox.focus(); });
+        look.addEventListener('click', function () { lookAt(c.by); });
         close.addEventListener('click', function () {
-          var sure = el('div');
+          var sure = el('div', null, 'dk-sure');
           sure.appendChild(el('p', 'This deletes the note. Nothing else changes, and nobody is told. It cannot be undone.'));
           var yes = button('Close it'), no = button('Not now');
           sure.appendChild(yes); sure.appendChild(no);
@@ -608,6 +886,7 @@
               if (x.status !== 200) { cSay(why(x, 'That did not work. Nothing was closed.')); return; }
               draw(x.body.calls || []);
               cSay('Closed and deleted.');
+              glance();
               load.focus();
             }, function () { cSay('The desk could not be reached. Nothing was closed.'); });
           });
@@ -627,11 +906,11 @@
     });
   }());
 
-  var reports = document.getElementById('md-reports');
-  var rOff = document.getElementById('md-reports-off');
-  var rLoad = document.getElementById('md-reports-load');
-  var rList = document.getElementById('md-reports-list');
-  var rSaid = document.getElementById('md-reports-said');
+  var reports = $('dk-reports');
+  var rOff = $('dk-reports-off');
+  var rLoad = $('dk-reports-load');
+  var rList = $('dk-reports-list');
+  var rSaid = $('dk-reports-said');
   if (!reports || !rLoad) return;
   reports.hidden = false;
   if (rOff) rOff.hidden = true;
@@ -651,13 +930,13 @@
   function drawReports(list) {
     rList.textContent = '';
     if (!list.length) { rList.appendChild(el('p', 'Nothing has been reported.')); return; }
-    var ul = el('ul', null, 'md-reports');
+    var ul = el('ul', null, 'dk-reports');
     list.forEach(function (r) {
-      var li = el('li', null, 'md-report');
-      li.appendChild(el('p', r.of + ' sent this to ' + r.by + ' on ' + when(r.sent) + ', and ' + r.by + ' reported it on ' + when(r.t) + ':', 'md-report__who'));
-      if (r.text) li.appendChild(el('p', r.text, 'md-report__words'));
+      var li = el('li', null, 'dk-report');
+      li.appendChild(el('p', r.of + ' sent this to ' + r.by + ' on ' + when(r.sent) + ', and ' + r.by + ' reported it on ' + when(r.t) + ':', 'dk-report__who'));
+      if (r.text) li.appendChild(el('p', r.text, 'dk-report__words'));
       if (r.img) {
-        var pic = el('p', null, 'md-report__pic');
+        var pic = el('p', null, 'dk-report__pic');
         var show = button('Show the picture ' + r.of + ' sent');
         pic.appendChild(show);
         li.appendChild(pic);
@@ -670,7 +949,7 @@
           }).then(function (x) { return x.ok ? x.blob() : null; }).then(function (b) {
             if (!b) { pic.textContent = 'That picture is not on the desk any more.'; return; }
             var img = document.createElement('img');
-            img.className = 'md-report__img';
+            img.className = 'dk-report__img';
             img.src = URL.createObjectURL(b);
             img.alt = r.alt ? r.of + '\u2019s description: ' + r.alt : r.of + ' sent it with no description.';
             pic.textContent = '';
@@ -678,14 +957,14 @@
           }, function () { show.disabled = false; rSay('The desk could not be reached just now.'); });
         });
       }
-      if (r.note) li.appendChild(el('p', r.by + '\u2019s note: ' + r.note, 'md-report__note'));
+      if (r.note) li.appendChild(el('p', r.by + '\u2019s note: ' + r.note, 'dk-report__note'));
       var row = el('p');
-      var look = button('Look ' + r.of + ' up at the desk'), close = button('Close this report');
+      var look = button('Look up ' + r.of), close = button('Close this report');
       row.appendChild(look); row.appendChild(close);
       li.appendChild(row);
-      look.addEventListener('click', function () { nameBox.value = r.of; lookUp(); nameBox.focus(); });
+      look.addEventListener('click', function () { lookAt(r.of); });
       close.addEventListener('click', function () {
-        var box = el('div');
+        var box = el('div', null, 'dk-sure');
         box.appendChild(el('p', 'This deletes the report. Nothing else changes, and nobody is told. It cannot be undone.'));
         var yes = button('Close it'), no = button('Not now');
         box.appendChild(yes); box.appendChild(no);
@@ -698,6 +977,7 @@
             if (x.status !== 200) { rSay(why(x, 'That did not work. Nothing was closed.')); return; }
             drawReports(x.body.reports || []);
             rSay('Closed and deleted.');
+            glance();
             rLoad.focus();
           }, function () { rSay('The desk could not be reached. Nothing was closed.'); });
         });
@@ -721,18 +1001,17 @@
      somebody on the list or takes them off it. The break-glass list is shown
      and cannot be changed here. Board is given or taken only by somebody on
      the board or the break-glass list, which the server decides; the page
-     only says so. Fetched when an administrator presses for it, never on
-     arrival. Taking somebody off, taking away administrator and changing board
+     only says so. Fetched when an administrator opens the part. Taking somebody off, taking away administrator and changing board
      ask once more. */
   (function () {
-    var box = document.getElementById('md-roles');
-    var rOff = document.getElementById('md-roles-off');
-    var list = document.getElementById('md-roles-list');
-    var rSaid = document.getElementById('md-roles-said');
-    var load = document.getElementById('md-roles-load');
-    var name = document.getElementById('md-roles-name');
-    var checks = document.getElementById('md-roles-checks');
-    var add = document.getElementById('md-roles-add');
+    var box = $('dk-roles');
+    var rOff = $('dk-roles-off');
+    var list = $('dk-roles-list');
+    var rSaid = $('dk-roles-said');
+    var load = $('dk-roles-load');
+    var name = $('dk-roles-name');
+    var checks = $('dk-roles-checks');
+    var add = $('dk-roles-add');
     if (!box || !list || !load || !add) return;
     if ((me.roles || []).indexOf('administrator') < 0) return;
     box.hidden = false;
@@ -761,14 +1040,14 @@
     // who may not give it.
     function boxes(into, idBase, on) {
       into.textContent = '';
-      var always = el('label', null, 'md-role__check md-role__check--always');
+      var always = el('label', null, 'dk-role__check dk-role__check--always');
       var m = el('input');
       m.type = 'checkbox'; m.value = 'moderator'; m.id = idBase + '-moderator'; m.checked = true; m.disabled = true;
       always.title = 'Being on the list makes somebody a moderator. Take them off the list to end it.';
       always.appendChild(m); always.appendChild(document.createTextNode('Moderator'));
       into.appendChild(always);
       GIVEN.forEach(function (g) {
-        var lab = el('label', null, 'md-role__check');
+        var lab = el('label', null, 'dk-role__check');
         var c = el('input');
         c.type = 'checkbox'; c.value = g[0]; c.id = idBase + '-' + g[0]; c.checked = on.indexOf(g[0]) >= 0;
         if (g[0] === 'board' && !mayBoard) { c.disabled = true; lab.title = 'Only somebody on the board, or on the break-glass list, can give or take away board.'; }
@@ -790,7 +1069,7 @@
     }
     // Ask once more before something that takes a key away.
     function sure(into, sentence, yesText, act, back) {
-      var ask = el('div');
+      var ask = el('div', null, 'dk-sure');
       ask.appendChild(el('p', sentence));
       var yes = button(yesText), no = button('Not now');
       ask.appendChild(yes); ask.appendChild(no);
@@ -802,19 +1081,19 @@
     function draw(b) {
       people = b.people || [];
       if (typeof b.mayBoard === 'boolean') mayBoard = b.mayBoard;
-      boxes(checks, 'md-roles-new', []);
+      boxes(checks, 'dk-roles-new', []);
       list.textContent = '';
-      if (!mayBoard) list.appendChild(el('p', 'Board is greyed out for you: only somebody on the board, or on the break-glass list, can give or take it away.', 'md-call__fine'));
-      var ul = el('ul', null, 'md-roles');
+      if (!mayBoard) list.appendChild(el('p', 'Board is greyed out for you: only somebody on the board, or on the break-glass list, can give or take it away.', 'dk-fine'));
+      var ul = el('ul', null, 'dk-roles');
       people.forEach(function (x, i) {
-        var li = el('li', null, 'md-role' + (x.fixed ? ' md-role--fixed' : ''));
-        li.appendChild(el('p', x.handle, 'md-role__name'));
+        var li = el('li', null, 'dk-role' + (x.fixed ? ' dk-role--fixed' : ''));
+        li.appendChild(el('p', x.handle, 'dk-role__name'));
         var about = x.fixed ? 'On the break-glass list, in the site’s settings: the desk cannot change it. ' + words(x.roles)
           : (x.claimed ? 'Claimed.' : 'Not claimed yet, so no invite can claim it: take it off the list, let them join with an invite, and give it back.') + (x.by ? ' Changed last by ' + x.by + (x.t ? ' on ' + day(x.t) : '') + '.' : '');
-        li.appendChild(el('p', about, 'md-role__about'));
+        li.appendChild(el('p', about, 'dk-role__about'));
         if (!x.fixed) {
-          var row = el('p', null, 'md-roles__checks');
-          boxes(row, 'md-role-' + i, x.roles);
+          var row = el('p', null, 'dk-roles__checks');
+          boxes(row, 'dk-role-' + i, x.roles);
           li.appendChild(row);
           var tools = el('p');
           var save = button('Save ' + x.handle + '’s roles'), off = button('Take ' + x.handle + ' off the list');
@@ -846,7 +1125,7 @@
         draw(r.body);
       }, function () { rSay('The desk could not be reached just now.'); });
     });
-    boxes(checks, 'md-roles-new', []);
+    boxes(checks, 'dk-roles-new', []);
     add.addEventListener('click', function () {
       var h = name.value.trim();
       if (!h) { rSay('Type the username first.'); name.focus(); return; }
@@ -862,17 +1141,16 @@
      otherwise, World, direct messages and any room. A longer time reaches only
      what is sent after it, which the server decides by stamping each message
      as it is sent; a shorter time or fewer messages reaches everything at
-     once, so those ask once more. Fetched when an administrator presses for
-     it, never on arrival. */
+     once, so those ask once more. Fetched when an administrator opens the part. */
   (function () {
-    var box = document.getElementById('md-chan');
-    var cOff = document.getElementById('md-chan-off');
-    var list = document.getElementById('md-chan-list');
-    var cSaid = document.getElementById('md-chan-said');
-    var load = document.getElementById('md-chan-load');
-    var pick = document.getElementById('md-chan-room');
-    var fresh = document.getElementById('md-chan-new');
-    var add = document.getElementById('md-chan-add');
+    var box = $('dk-chan');
+    var cOff = $('dk-chan-off');
+    var list = $('dk-chan-list');
+    var cSaid = $('dk-chan-said');
+    var load = $('dk-chan-load');
+    var pick = $('dk-chan-room');
+    var fresh = $('dk-chan-new');
+    var add = $('dk-chan-add');
     if (!box || !list || !load || !add || !pick) return;
     if ((me.roles || []).indexOf('administrator') < 0) return;
     box.hidden = false;
@@ -902,10 +1180,10 @@
     // Two choosers, how many and how long, with a label each.
     function choosers(into, idBase, r) {
       into.textContent = '';
-      var a = el('label', 'How many', 'md-desk__lab'), k = el('select', null, 'md-desk__in');
+      var a = el('label', 'How many', 'dk-lab'), k = el('select', null, 'cb-say dk-in');
       k.id = idBase + '-keep'; a.htmlFor = k.id;
       keeps.forEach(function (n) { var o = el('option', n + ' messages'); o.value = String(n); o.selected = n === r.keep; k.appendChild(o); });
-      var b = el('label', 'For how long', 'md-desk__lab'), d = el('select', null, 'md-desk__in');
+      var b = el('label', 'For how long', 'dk-lab'), d = el('select', null, 'cb-say dk-in');
       d.id = idBase + '-days'; b.htmlFor = d.id;
       days.forEach(function (n) { var o = el('option', n === 0 ? 'For good' : 'Each for ' + FOR[n]); o.value = String(n); o.selected = n === r.days; d.appendChild(o); });
       var p1 = el('span'), p2 = el('span');
@@ -923,7 +1201,7 @@
       }, function () { cSay('The desk could not be reached. Nothing was changed.'); });
     }
     function sure(into, sentence, yesText, act, back) {
-      var ask = el('div');
+      var ask = el('div', null, 'dk-sure');
       ask.appendChild(el('p', sentence));
       var yes = button(yesText), no = button('Not now');
       ask.appendChild(yes); ask.appendChild(no);
@@ -943,11 +1221,11 @@
     }
     function row(ul, name, label, about) {
       var set = rules[name], r = set || follows(name);
-      var li = el('li', null, 'md-role');
-      li.appendChild(el('p', label, 'md-role__name'));
-      li.appendChild(el('p', (about ? about + ' ' : '') + (set ? says(r) + (set.by ? ' Set by ' + set.by + (set.t ? ' on ' + day(set.t) : '') + '.' : '') : 'Not set on its own: ' + says(r)), 'md-role__about'));
-      var line = el('p', null, 'md-roles__checks');
-      var read = choosers(line, 'md-chan-' + name, r);
+      var li = el('li', null, 'dk-role');
+      li.appendChild(el('p', label, 'dk-role__name'));
+      li.appendChild(el('p', (about ? about + ' ' : '') + (set ? says(r) + (set.by ? ' Set by ' + set.by + (set.t ? ' on ' + day(set.t) : '') + '.' : '') : 'Not set on its own: ' + says(r)), 'dk-role__about'));
+      var line = el('p', null, 'dk-roles__checks');
+      var read = choosers(line, 'dk-chan-' + name, r);
       li.appendChild(line);
       var tools = el('p');
       var save = button('Save ' + label);
@@ -977,7 +1255,7 @@
       if (Array.isArray(b.keeps)) keeps = b.keeps;
       if (Array.isArray(b.days)) days = b.days;
       list.textContent = '';
-      var ul = el('ul', null, 'md-roles');
+      var ul = el('ul', null, 'dk-roles');
       FIXED.forEach(function (f) { row(ul, f[0], f[1], f[2]); });
       Object.keys(rules).filter(function (n) { return !FIXED.some(function (f) { return f[0] === n; }); }).sort().forEach(function (n) {
         row(ul, n, names[n] ? '#' + names[n] : '#' + n, null);
@@ -985,11 +1263,11 @@
       list.appendChild(ul);
       load.textContent = 'Show them again';
     }
-    var readNew = choosers(fresh, 'md-chan-new', defaults);
+    var readNew = choosers(fresh, 'dk-chan-new', defaults);
     // The rooms by name, from the street's own list; a room that keeps to itself is never on it.
     fetch('/cb-rooms.json', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
       (j.rooms || []).forEach(function (x) {
-        if (!x || !x.tag || x.tag === 'world') return;
+        if (!x || !x.tag || x.tag === 'world' || x.channel) return;
         names[x.tag] = x.name;
         var o = el('option', x.name); o.value = x.tag; pick.appendChild(o);
       });
@@ -1018,13 +1296,13 @@
      written and a topic goes at the shortest of them, so a longer keep reaches
      only what is posted after it; a shorter one deletes at once, so it asks
      once more. A wiki, Coping and a subcategory are not the desk's, and say
-     why. Fetched when an administrator presses for it, never on arrival. */
+     why. Fetched when an administrator opens the part. */
   (function () {
-    var box = document.getElementById('md-fkeep');
-    var fOff = document.getElementById('md-fkeep-off');
-    var list = document.getElementById('md-fkeep-list');
-    var fSaid = document.getElementById('md-fkeep-said');
-    var load = document.getElementById('md-fkeep-load');
+    var box = $('dk-fkeep');
+    var fOff = $('dk-fkeep-off');
+    var list = $('dk-fkeep-list');
+    var fSaid = $('dk-fkeep-said');
+    var load = $('dk-fkeep-load');
     if (!box || !list || !load) return;
     if ((me.roles || []).indexOf('administrator') < 0) return;
     box.hidden = false;
@@ -1062,7 +1340,7 @@
       }, function () { fSay('The desk could not be reached. Nothing was changed.'); });
     }
     function sure(into, sentence, yesText, act, back) {
-      var ask = el('div');
+      var ask = el('div', null, 'dk-sure');
       ask.appendChild(el('p', sentence));
       var yes = button(yesText), no = button('Not now');
       ask.appendChild(yes); ask.appendChild(no);
@@ -1073,17 +1351,17 @@
     }
     function row(ul, c) {
       var set = rules[c.slug], now = set ? set.keep : c.keep;
-      var li = el('li', null, 'md-role' + (c.fixed ? ' md-role--fixed' : ''));
-      li.appendChild(el('p', c.name + (c.group ? ' (' + c.group + ')' : ''), 'md-role__name'));
+      var li = el('li', null, 'dk-role' + (c.fixed ? ' dk-role--fixed' : ''));
+      li.appendChild(el('p', c.name + (c.group ? ' (' + c.group + ')' : ''), 'dk-role__name'));
       if (c.fixed) {
-        li.appendChild(el('p', says(c.keep) + ' ' + c.fixed, 'md-role__about'));
+        li.appendChild(el('p', says(c.keep) + ' ' + c.fixed, 'dk-role__about'));
         ul.appendChild(li);
         return;
       }
-      li.appendChild(el('p', set ? says(now) + (set.by ? ' Set by ' + set.by + (set.t ? ' on ' + day(set.t) : '') + '.' : '') + ' It opened with: ' + WORDS[c.keep] + '.' : 'Not set here: ' + says(now), 'md-role__about'));
-      var line = el('p', null, 'md-roles__checks');
-      var lab = el('label', 'For how long', 'md-desk__lab'), pick = el('select', null, 'md-desk__in');
-      pick.id = 'md-fkeep-' + c.slug; lab.htmlFor = pick.id;
+      li.appendChild(el('p', set ? says(now) + (set.by ? ' Set by ' + set.by + (set.t ? ' on ' + day(set.t) : '') + '.' : '') + ' It opened with: ' + WORDS[c.keep] + '.' : 'Not set here: ' + says(now), 'dk-role__about'));
+      var line = el('p', null, 'dk-roles__checks');
+      var lab = el('label', 'For how long', 'dk-lab'), pick = el('select', null, 'cb-say dk-in');
+      pick.id = 'dk-fkeep-' + c.slug; lab.htmlFor = pick.id;
       keeps.forEach(function (k) { var o = el('option', k === 'never' ? 'For good' : WORDS[k].charAt(0).toUpperCase() + WORDS[k].slice(1) + ' after the last post'); o.value = k; o.selected = k === now; pick.appendChild(o); });
       var sp = el('span'); sp.appendChild(lab); sp.appendChild(pick); line.appendChild(sp);
       li.appendChild(line);
@@ -1113,7 +1391,7 @@
       if (Array.isArray(b.keeps)) keeps = b.keeps;
       if (Array.isArray(b.cats)) cats = b.cats;
       list.textContent = '';
-      var ul = el('ul', null, 'md-roles');
+      var ul = el('ul', null, 'dk-roles');
       cats.forEach(function (c) { row(ul, c); });
       list.appendChild(ul);
       load.textContent = 'Show them again';
@@ -1127,4 +1405,7 @@
       }, function () { fSay('The desk could not be reached just now.'); });
     });
   }());
+
+  window.addEventListener('hashchange', function () { route(false); });
+  route(true);
 }());

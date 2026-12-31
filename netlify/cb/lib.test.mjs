@@ -1617,7 +1617,9 @@ test('each private room takes its own role, an administrator takes them all, and
     // The cabin behind the door marked E: administrators, and no other role.
     'the-secret-cabin': ['Ryan'], 'lydtyss': ['Ryan'],
     // Tasks and the Office: their readers, TASK_SEE's roles and an administrator.
-    'office': ['Ryan', 'Chelsea', 'Becky'], 'tasks': ['Ryan', 'Chelsea', 'Becky'] };
+    'office': ['Ryan', 'Chelsea', 'Becky'], 'tasks': ['Ryan', 'Chelsea', 'Becky'],
+    // The desk: any moderator, though its page's radio is the Moderators' room's.
+    'desk': ['Ryan', 'Chelsea', 'Becky', 'Sam'] };
   for (const room of rooms) {
     const who = [admin, director, boardie, plainMod].filter((w) => roomAllows(w, room)).map((w) => w.handle);
     assert.deepEqual(who, want[room], room);
@@ -10729,4 +10731,49 @@ import { setChannelAbout, channelAbouts, ABOUT_MAX } from './lib.mjs';
       for (const r of all) if (r.status === 'fulfilled') assert.equal(kept[r.value.room], r.value.about, 'a saved description is missing'); else assert.equal(r.reason.message, 'busy');
     }
   });
+}
+
+/* ── The desk's dashboard (2026-12-31) ── */
+{
+  const { deskSummary, DESK_SOON } = await import('./lib.mjs');
+
+  test('the desk\'s dashboard says what waits and since when, never its words, and only to a moderator', () => withPasswords(async () => {
+    const was = process.env.CB_STAFF_KEY;
+    process.env.CB_STAFF_KEY = Buffer.alloc(32, 9).toString('base64url');
+    try {
+    const s = memoryStore({ etagOnRead: true });
+    const mods = readMods('{"Iris":[]}');
+    const mod = { role: 'base', handle: 'Iris', roles: new Set(['moderator']), account: true };
+    const [ada, bex] = await twoPeople(s);
+    const now = Date.now();
+    const none = await deskSummary(mod, s, now, mods);
+    assert.deepEqual([none.calls, none.reports], [{ count: 0, oldest: null }, { count: 0, oldest: null }]);
+    await setDmOpen(bex, true, s);
+    const id = (await sendDm(ada, 'Bex', 'unkindwords', s)).sent.id;
+    await reportDm(bex, 'Ada', id, 'unkindnote', s);
+    await noteModCall({ role: 'mobile', handle: 'Zed', account: 1, roles: new Set() }, { id: 'm1', handle: 'Zed', text: '@moderator unkindcall', t: now, roles: ['moderator'] }, { room: 'the-den' }, '', s, now);
+    await makeInvite(mod, { note: 'Soon', most: 1, days: 1 }, s, now);
+    await makeInvite(mod, { note: 'Later', most: 1, days: 30 }, s, now);
+    await makeInvite(mod, { note: 'Never', most: 0, days: 0 }, s, now);
+    await barAccount('Ada', 0, s);
+    const d = await deskSummary(mod, s, now + 5, mods);
+    assert.deepEqual(Object.keys(d).sort(), ['calls', 'invites', 'notice', 'people', 'reports']);
+    assert.deepEqual(d.calls, { count: 1, oldest: now });
+    assert.equal(d.reports.count, 1);
+    assert.deepEqual(d.people.barred, [{ handle: 'Ada', bar: { until: 0 } }]);
+    assert.equal(d.people.count, 2);
+    assert.deepEqual([d.invites.open, d.invites.soon.map((i) => i.note)], [3, ['Soon']]);
+    assert.ok(DESK_SOON > 0);
+    assert.ok(!/unkind|Zed|Bex/.test(JSON.stringify(d)), 'the dashboard carries somebody\'s words, or who called or reported');
+    for (const who of [null, ada, { role: 'mobile', handle: 'Iris', roles: new Set() }]) assert.equal(await deskSummary(who, s, now, mods), null);
+    // A part that cannot be read is null, never "nothing waits".
+    const broken = new Proxy(s, { get: (t, k) => (k === 'get' ? async (key, o) => { if (key === 'mod-calls') throw new Error('down'); return t.get(key, o); } : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
+    const half = await deskSummary(mod, broken, now, mods);
+    assert.equal(half.calls, null);
+    assert.equal(half.reports.count, 1);
+    // Without the staff key the calls are shut, and the dashboard cannot say nobody called.
+    delete process.env.CB_STAFF_KEY;
+    assert.equal((await deskSummary(mod, s, now, mods)).calls, null);
+    } finally { if (was === undefined) delete process.env.CB_STAFF_KEY; else process.env.CB_STAFF_KEY = was; }
+  }));
 }

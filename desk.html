@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Desk — Stimpunks.World</title>
+<meta name="description" content="The moderators’ desk, for our moderators and administrators: a dashboard of what is waiting, calls for a moderator, reported messages, every username, invites and the notice, and, for administrators, roles and how long the channels and the forums keep things. Not public.">
+<link rel="canonical" href="https://stimpunks.world/desk.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#15121f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stimpunks.World">
+<meta property="og:title" content="The Desk — Stimpunks.World">
+<meta property="og:description" content="What our moderators work with, on one page: what is waiting, the people on the CB, invites, the notice and the settings.">
+<meta property="og:url" content="https://stimpunks.world/desk.html">
+<meta property="og:image" content="https://stimpunks.world/og/desk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark indigo card, deliberately quiet. Small cyan capitals reading stimpunks.world above a short pink rule, then “The Desk” in yellow block capitals, and the line: What our moderators work with, on one page: what is waiting, the people on the CB, invites, the notice and the settings.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Stimpunks.World — what changed on the street">
+<link rel="stylesheet" href="love.css">
+<script>var d=document.documentElement,v=matchMedia('(prefers-reduced-motion: reduce)').matches?'gentle':'regular';try{var s=localStorage.getItem('love-intensity');if(s==='gentle'||s==='regular'||s==='max'){v=s;}var l=localStorage.getItem('love-low');if(l==='warm'||l==='cool'||l==='green'||l==='red'){d.setAttribute('data-low',l);v='gentle';}}catch(e){}d.setAttribute('data-intensity',v);</script>
+<!-- structured-data:begin -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/desk.html#webpage","url":"https://stimpunks.world/desk.html","name":"The Desk — Stimpunks.World","description":"The moderators’ desk, for our moderators and administrators: a dashboard of what is waiting, calls for a moderator, reported messages, every username, invites and the notice, and, for administrators, roles and how long the channels and the forums keep things. Not public.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
+<!-- structured-data:end -->
+</head>
+<body class="room-plain" id="top" data-cb="mods" data-cb-role="moderator" data-cb-channel="town-hall-moderators">
+<!-- THE DESK. What our moderators work with, moved here from the Moderators'
+     room (Ryan's ask, 2026-12-31), where it had grown to nine tools down one
+     column. The CB's, as tasks and the office are, so the page is paperwork
+     and the desk inside it wears the reader's own CB theme, in a shadow root
+     desk.js draws.
+       · IT OPENS ONLY FOR A BASE PASS, and roles, channels and the forums'
+         keeps only for an administrator. The server decides both, whatever
+         this page shows; desk.js is the page keeping quiet, never the lock.
+       · THE TOOLS' MARKUP IS THE <template> BELOW, one copy, which desk.js
+         clones into the shadow root. Nothing in it is drawn for anybody else.
+       · ITS RADIO IS THE MODERATORS' ROOM'S (data-cb-channel): the desk has no
+         channel, call or Be seen here of its own to split people between.
+       · call.js COMES BEFORE love.js, so the desk can wear the radio's themes,
+         and notice.js before desk.js, which previews the notice with it.
+     See privacy.html#desk and tools/check-desk.py. -->
+<a class="skip" href="#main">Skip to the content</a>
+
+<main id="main" class="wrap" style="padding-bottom:56px;max-width:1180px;">
+
+  <a class="backlink" href="town-hall-moderators.html#md-desk-h">← BACK TO THE MODERATORS’ ROOM</a>
+
+  <h1>The Desk</h1>
+  <p class="lede">What our moderators work with. <strong>Only our moderators and administrators can open it</strong>, signed on to the CB with a claimed username. <a href="privacy.html#desk">What the desk keeps</a> &middot; <a href="cb-guide.html#base">What moderators can do</a>.</p>
+
+  <div data-desk>
+    <p>Opening the desk&hellip;</p>
+    <noscript><p>The desk needs JavaScript, and the CB, to be opened at all.</p></noscript>
+  </div>
+
+  <!-- dial:begin -->
+  <div class="dial-dock">
+    <div class="dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+  </div>
+  <!-- dial:end -->
+
+</main>
+
+<!-- signoff:begin -->
+<footer class="signoff">
+  <p class="signoff__line"><a href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a> &middot; <a href="map.html#at-desk">Where am I?</a> &middot; <a href="about.html">About</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="mission.html">Mission</a> &middot; <a href="design.html">How it’s made</a> &middot; <a href="your-room.html">Your Room</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="feed.xml">Feed</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street. <a href="https://www.netlify.com/">This site is powered by Netlify</a>.</p>
+  <p class="signoff__fx" hidden><button type="button" class="signoff__fx-btn" data-fx="{&quot;kind&quot;:&quot;julia&quot;,&quot;c&quot;:[-0.4,0.6],&quot;orbit&quot;:0.016,&quot;ground&quot;:&quot;--ink&quot;,&quot;inks&quot;:[&quot;--yellow&quot;,&quot;--violet&quot;,&quot;--green&quot;]}" aria-describedby="signoff-fx-about">Switch on the fractal window</button> <span id="signoff-fx-about">A slow fractal in this room’s own colours, drawn in your browser in a window of its own. It is not synced to any music, it never flashes at any speed, and it runs until you switch it off or leave the room.</span></p>
+</footer>
+<!-- signoff:end -->
+
+<template id="desk-parts">
+  <section class="dk-part" data-part="modcalls" aria-labelledby="dk-modcalls-h" hidden>
+    <h2 id="dk-modcalls-h" tabindex="-1">Calls for a moderator</h2>
+    <p class="dk-lead">Somebody who is not a moderator called <b>@moderator</b>. Close a call once somebody has answered it.</p>
+    <div class="dk-tool" id="dk-modcalls" hidden>
+      <p><button type="button" class="cb-btn" id="dk-modcalls-load">Show the calls</button></p>
+      <div id="dk-modcalls-list"></div>
+      <p class="dk-said" id="dk-modcalls-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-modcalls-off">The calls open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p>Anybody signed on can call <b>@moderator</b>, on a channel or in a forum post, and it tells every moderator who switched on <b>When somebody @mentions me</b>. <strong>When somebody who is not a moderator calls, a note comes here as well</strong>, so a call made while none of us was listening is still waiting: who called, when, where, linked, and the words they called with, as they were then. Nothing comes from a room that keeps to itself, which tells nobody, and our own calls to each other leave no note.</p>
+      <p>Close a note once somebody has answered the call, and it is deleted; nothing says who closed it, and one nobody closes goes after thirty days. A note stays if its caller takes the message off or deletes their username, because it was said to us.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="reports" aria-labelledby="dk-reports-h" hidden>
+    <h2 id="dk-reports-h" tabindex="-1">Reported messages</h2>
+    <p class="dk-lead">Direct messages somebody in the conversation reported to us. Close a report once you have dealt with it.</p>
+    <div class="dk-tool" id="dk-reports" hidden>
+      <p><button type="button" class="cb-btn" id="dk-reports-load">Show the reports</button></p>
+      <div id="dk-reports-list"></div>
+      <p class="dk-said" id="dk-reports-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-reports-off">The reports open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p>Direct messages on the CB are between two people with claimed usernames, or the people in a group, and <strong>no moderator can read them</strong>. When one of them reports a message somebody else sent, a copy comes here: its words, its picture if it had one, who sent it and when, who reported it, and their note if they wrote one. A picture stays behind <b>Show the picture</b> until you press it. <strong>Nothing else about the conversation comes with it</strong>, and the person reported is not told.</p>
+      <p>Close a report once you have dealt with it, and it is deleted; one nobody closes goes after thirty days. A report stays even if either of them deletes their username. What happens next is <a href="https://stimpunks.org/covenant/">our covenant</a>&rsquo;s and ours: <a href="#/people">People</a> can look the username up, and nothing here reaches into anybody&rsquo;s messages, and the message itself goes from their conversation two weeks after it was sent, whatever happens to the report.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="people" aria-labelledby="dk-people-h" hidden>
+    <h2 id="dk-people-h" tabindex="-1">People</h2>
+    <p class="dk-lead">Look somebody up to give them a way back in, clear a profile card, kick, time out or ban them. <strong>Before a reset, make sure who you are talking to.</strong></p>
+    <h3 id="dk-desk-h">Look up a username</h3>
+    <div class="dk-tool" id="dk-desk" hidden>
+      <p><label class="dk-lab" for="dk-desk-name">A username</label>
+      <input class="cb-say dk-in" id="dk-desk-name" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      <button type="button" class="cb-btn" id="dk-desk-find">Look it up</button></p>
+      <div id="dk-desk-found"></div>
+      <p class="dk-said" id="dk-desk-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-desk-off">The desk opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How the desk acts on a username</summary>
+      <p>Everybody on the CB has claimed their username, with a password of their own. When somebody has lost their password and their recovery code, and has no email address on their username or the reset code never came, a moderator can give them a way back in from here. Look up the one you were asked about by name, or from the list of everybody. <strong>The desk never shows anybody&rsquo;s email address.</strong></p>
+      <p><strong>Before a reset, make sure who you are talking to</strong>, on Stoat or in a call, the way you would before giving anybody a key. A reset code is good for a day, signs the username off everywhere, and is shown to you once: pass it on privately. Deleting a username deletes its password and its pets, and anybody can claim the name afterwards.</p>
+      <p><strong>Kick, time out and ban</strong> (since 22 October 2026) each sign the username off every device at once. <b>Kick</b> is only that: they can sign straight back on with their own password. <b>Time out</b> keeps them off the CB for ten minutes, an hour, a day or a week, and <b>ban</b> until a moderator lifts it; while either holds, nothing that needs signing on works for them, reading included. Signing on, they are told a moderator timed them out and for how much longer, or banned them, and where to reach us; nobody else who tries the name learns anything. <strong>Nothing records who did it or why</strong>, only until when, so tell them why yourself if you can, and tell the other moderators. A ban holds the name, not the person: with another invite they could join under another name. Their messages stay until their two weeks are up, so take off any that need to go.</p>
+      <p><strong>A profile card that breaks <a href="https://stimpunks.org/covenant/">our covenant</a> can be cleared on its own.</strong> Look the username up and clear its card: the card and its nameplate on Who&rsquo;s online go, and the username, its password, pets, avatars, jobs and patches stay, so they can fill in a new one. Nothing tells them it was cleared, and nothing is kept about it, so tell them why yourself if you can.</p>
+      <p><strong>Your own password.</strong> The moderators&rsquo; shared password signs nobody on and claims nothing now: every moderator knows it, so while it did, any of us could sign on as any other, or claim another&rsquo;s name. If your username on the list is not claimed yet, an administrator takes it off, you join with an invite, and they put it back. <strong>The desk does not reset, delete, kick, time out or ban a moderator&rsquo;s username, or clear its card</strong>, because a reset code would let one of us sign on as another, roles and all, so keep your recovery code, and give an email address for recovery if you like. If you lose both, Ryan or Helen can move you back.</p>
+    </details>
+    <h3 id="dk-everybody-h">Everybody</h3>
+    <div class="dk-tool" id="dk-everybody" hidden>
+      <p><button type="button" class="cb-btn" id="dk-everybody-load">Show everybody</button></p>
+      <p><label class="dk-lab" for="dk-everybody-filter">Find a name in the list</label>
+      <input class="cb-say dk-in" id="dk-everybody-filter" type="search" maxlength="24" autocomplete="off" spellcheck="false"></p>
+      <div id="dk-everybody-list"></div>
+      <p class="dk-said" id="dk-everybody-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-everybody-off">The list opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How the list works</summary>
+      <p><strong>Every username on the CB, how many there are, and who is seen in a room now</strong>, so that we know what we could tell at a glance if we were all in one room together. Moderators asked for it for safeguarding, and it is Ryan&rsquo;s call of 22 October 2026, which reverses the street&rsquo;s old rule that there was no list of everybody. It is here and nowhere else: the street&rsquo;s rule against counting people is about its public surfaces, and this is not one.</p>
+      <p><strong>Seen means they pressed Be seen here</strong>, by the same rules as Who&rsquo;s online on the radio: a room that keeps to itself is never named, and somebody seen only there is not shown as seen. So <strong>everybody else may be on the CB too</strong>, unseen; the list never says anybody is offline. A name opens their profile, the one anybody signed on can open from the channel; <b>Look up</b> brings them to the top of this page, where everything that acts on a username is. The list says nothing else about anybody: not when they joined, not their email address, not their roles beyond moderator, and nothing records who looked.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="invites" aria-labelledby="dk-invites-h" hidden>
+    <h2 id="dk-invites-h" tabindex="-1">Invites</h2>
+    <p class="dk-lead">Everybody joins the CB with an invite. Make one, share its link, and delete the ones that have done their work.</p>
+    <div class="dk-tool" id="dk-invites" hidden>
+      <p><label class="dk-lab" for="dk-invites-note">What it is for (a note, seen only here)</label>
+      <input class="cb-say dk-in dk-in--wide" id="dk-invites-note" type="text" maxlength="80" autocomplete="off"></p>
+      <p><label class="dk-lab" for="dk-invites-most">How many people may join with it</label>
+      <select class="cb-say dk-in" id="dk-invites-most">
+        <option value="1" selected>One person</option>
+        <option value="5">5 people</option>
+        <option value="10">10 people</option>
+        <option value="25">25 people</option>
+        <option value="50">50 people</option>
+        <option value="100">100 people</option>
+        <option value="0">No limit</option>
+      </select></p>
+      <p><label class="dk-lab" for="dk-invites-days">When it runs out</label>
+      <select class="cb-say dk-in" id="dk-invites-days">
+        <option value="1">After a day</option>
+        <option value="7" selected>After a week</option>
+        <option value="30">After 30 days</option>
+        <option value="0">Never, until it is deleted</option>
+      </select></p>
+      <p><button type="button" class="cb-btn" id="dk-invites-make">Make the invite</button> <button type="button" class="cb-btn" id="dk-invites-load">Show the invites</button></p>
+      <div id="dk-invites-list"></div>
+      <p class="dk-said" id="dk-invites-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-invites-off">The invites open for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p><strong>Everybody joins the CB with an invite.</strong> The starter password was retired on 21 October 2026, and every username on the CB is claimed now, with a password of its own. Make an invite here and share its link: it opens <a href="/join.html">the joining page</a> with the code filled in, where somebody chooses a username and a password of their own, and an email address for recovery if they want one. The code works typed into that page too.</p>
+      <p><strong>An invite can be for one person or for many</strong>, and runs out after a day, a week, a month, or never. One for a group, or for the join form on the Stimpunks Community page, is one with no limit; make a new one now and then, and delete the old. A note says what an invite is for, so the next moderator knows. <strong>Nothing records who joined with which invite</strong>: an invite counts how many times it has been used, and that is all. Deleting one stops it at once, and the usernames made with it stay. A new moderator needs one too (since 28 October 2026): they join, and then an administrator puts them on the list in <a href="#/roles">Roles</a>.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="notice" aria-labelledby="dk-notice-h" hidden>
+    <h2 id="dk-notice-h" tabindex="-1">The notice</h2>
+    <p class="dk-lead">One line along the top of the street&rsquo;s front page, the Community Center, Home, the forums and the office&rsquo;s dashboard, for everybody. Put one up, change it or take it down.</p>
+    <div class="dk-tool" id="dk-notice" hidden>
+      <div id="dk-notice-now"></div>
+      <p><label class="dk-lab" for="dk-notice-words">The notice</label>
+      <input class="cb-say dk-in dk-in--wide" id="dk-notice-words" type="text" maxlength="280" autocomplete="off"></p>
+      <p><button type="button" class="cb-btn" id="dk-notice-look">Show how it will look</button> <button type="button" class="cb-btn" id="dk-notice-set">Put it up</button> <button type="button" class="cb-btn" id="dk-notice-clear">Take it down</button></p>
+      <div id="dk-notice-preview"></div>
+      <p class="dk-said" id="dk-notice-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-notice-off">The notice opens for a moderator signed on as the base, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p><strong>One line along the top of the street&rsquo;s front page, the Community Center, Home, the forums and the office&rsquo;s dashboard</strong>, for everybody who opens them, signed on or not (since 23 October 2026). Put one up here, change it, or take it down; each page shows it the next time it is opened. There is one notice at a time, and a new one replaces the old: <a href="/brass-tacks-board.html">the Brass Tacks Board</a> is where notices are kept.</p>
+      <p><strong>Up to 280 characters on one line</strong>, the Markdown counted: <code>**bold**</code>, <code>*italic*</code> and links written <code>[the words](https://the.address/)</code>, with no heading, list or quote. A link off the street says where it goes after it. At MAX GLITTER it sparkles, and a fanfare plays once when it arrives, with no sound, because nothing on the street sounds until somebody presses something; below MAX nothing on it moves. The pages are told the words and nothing else. The desk shows which moderator put it up or took it down last, and when, and nothing records who reads it.</p>
+      <p><strong>Anybody can put the notice away</strong>, and their own browser keeps it away until a new notice goes up. <strong>Changing even a letter makes a new notice</strong>, which comes back for everybody who put the old one away, so fix a typo soon or leave it. Nothing tells us who put one away. The drawings here are previews: their <b>Put it away</b> hides only that drawing, and remembers nothing.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="roles" aria-labelledby="dk-roles-h" hidden>
+    <h2 id="dk-roles-h" tabindex="-1">Roles</h2>
+    <p class="dk-lead">Who is a moderator, and who else holds a role. A change reaches every page within half a minute.</p>
+    <div class="dk-tool" id="dk-roles" hidden>
+      <p><button type="button" class="cb-btn" id="dk-roles-load">Show the roles</button></p>
+      <div id="dk-roles-list"></div>
+      <fieldset class="dk-roles__add">
+        <legend>Add a moderator, or change somebody&rsquo;s roles</legend>
+        <p><label class="dk-lab" for="dk-roles-name">A username</label>
+        <input class="cb-say dk-in" id="dk-roles-name" type="text" maxlength="24" autocomplete="off" spellcheck="false"></p>
+        <p class="dk-roles__checks" id="dk-roles-checks"></p>
+        <p><button type="button" class="cb-btn" id="dk-roles-add">Put them on the list as a moderator</button></p>
+      </fieldset>
+      <p class="dk-said" id="dk-roles-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-roles-off">The roles open for an administrator, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p><strong>Who is a moderator, and who also holds a role, is changed here by our administrators</strong> (since 21 October 2026). Being on the list makes somebody a <b>moderator</b>: to make somebody a moderator and nothing more, put them on the list with nothing else ticked. Moderator opens the moderation tools on the CB, this desk, the Moderators&rsquo; room, and the Moderators, Team Docs and Back Office Operations forum categories. <b>Board</b> opens the Board room and Executive Session, with their channels, calls and forum categories, and Tasks and the office; <b>director</b> the Directors&rsquo; room, the Board room, Tasks and the office; <b>administrator</b> every private room except Executive Session, and Tasks, the office and this list. <strong>Only a username somebody has joined with goes on the list</strong>: a new moderator joins with an invite first. A name on the list from before that nobody has claimed cannot be claimed with an invite: take it off, let them join, and give the roles back.</p>
+      <p><strong>A few names are on the break-glass list</strong>, kept in the site&rsquo;s settings rather than here, so nobody can be locked out of this desk: it shows them, and cannot change them. <strong>Board is given or taken only by somebody on the board or on the break-glass list</strong>, because Executive Session is the board without staff, and nobody can be left without an administrator. Each name keeps who changed it last and when, and nothing more. A change reaches every page within half a minute, and the person&rsquo;s radio picks up their new pass by itself the next time it listens.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="chan" aria-labelledby="dk-chan-h" hidden>
+    <h2 id="dk-chan-h" tabindex="-1">Channels</h2>
+    <p class="dk-lead">How many messages each channel keeps, and for how long. A shorter time or fewer messages deletes what no longer fits, at once.</p>
+    <div class="dk-tool" id="dk-chan" hidden>
+      <p><button type="button" class="cb-btn" id="dk-chan-load">Show the channels</button></p>
+      <div id="dk-chan-list"></div>
+      <fieldset class="dk-roles__add">
+        <legend>Set a room&rsquo;s channel</legend>
+        <p><label class="dk-lab" for="dk-chan-room">A room</label>
+        <select class="cb-say dk-in" id="dk-chan-room"></select></p>
+        <p class="dk-roles__checks" id="dk-chan-new"></p>
+        <p><button type="button" class="cb-btn" id="dk-chan-add">Set it</button></p>
+      </fieldset>
+      <p class="dk-said" id="dk-chan-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-chan-off">The channels open for an administrator, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p><strong>How many messages each channel keeps, and for how long, is set here by our administrators</strong> (since 25 October 2026): World, any room&rsquo;s channel, every channel not set otherwise (the Slake&rsquo;s places too), and direct messages, each on its own. Unless somebody sets it otherwise, a channel keeps its latest 100 messages, each for two weeks from when it was sent. The radio says what each channel keeps, under <b>In this channel</b>, so nobody has to take a page&rsquo;s word for it.</p>
+      <p><strong>A longer time reaches only messages sent after it is set</strong>, because everything else was said under the time it was sent under; a channel&rsquo;s whole history is kept longer only when everybody who wrote in it has said yes, which is a change to the code rather than to this desk. <strong>A shorter time, or fewer messages, reaches everything at once</strong>: what no longer fits is deleted. Each channel set keeps who changed it last and when, and nothing more. A change reaches every radio within half a minute.</p>
+    </details>
+  </section>
+  <section class="dk-part" data-part="fkeep" aria-labelledby="dk-fkeep-h" hidden>
+    <h2 id="dk-fkeep-h" tabindex="-1">The forums&rsquo; keeps</h2>
+    <p class="dk-lead">How long each category of the forums keeps a topic after its last post. A shorter keep deletes older topics, at once.</p>
+    <div class="dk-tool" id="dk-fkeep" hidden>
+      <p><button type="button" class="cb-btn" id="dk-fkeep-load">Show the categories</button></p>
+      <div id="dk-fkeep-list"></div>
+      <p class="dk-said" id="dk-fkeep-said" role="status"></p>
+    </div>
+    <p class="dk-fine" id="dk-fkeep-off">The forums&rsquo; keeps open for an administrator, and the server refuses everybody else whatever this page shows.</p>
+    <details class="dk-how">
+      <summary>How this works</summary>
+      <p><strong>How long each category of <a href="/forum.html">the forums</a> keeps a topic after its last post is set here by our administrators</strong> (since 28 October 2026), as the channels&rsquo; time is in <a href="#/channels">Channels</a>: a week, three months, six months or for good. A category nobody has set keeps what it opened with, and a category inside another keeps what that one keeps. <strong>The Wiki, Team Docs and Grantmaking keep their pages for good, and Coping keeps a topic a week</strong>, so none of them is set here. Every category&rsquo;s page says what it keeps, so nobody has to take this page&rsquo;s word for it.</p>
+      <p><strong>A longer keep reaches only what is posted after it is set</strong>: every post remembers how long its category kept topics when it was written, and a topic is never kept longer than the shortest of those, so a topic already there keeps the time it was started under. Keeping a whole category&rsquo;s topics longer needs everybody who posted in it to say yes, which is a change to the code rather than to this desk. <strong>A shorter keep reaches every topic at once</strong>: a topic whose last post is older than it is deleted now, with everything in it, unless a moderator has pinned it. Each category set keeps who changed it last and when, and nothing more.</p>
+    </details>
+  </section>
+</template>
+
+<script src="call.js" defer></script>
+<script src="markdown.js" defer></script>
+<script src="notice.js" defer></script>
+<script src="desk.js" defer></script>
+<script src="love.js" defer></script>
+</body>
+</html>

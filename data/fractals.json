@@ -692,6 +692,20 @@
         "--chalk"
       ]
     },
+    "desk.html": {
+      "kind": "julia",
+      "c": [
+        -0.4,
+        0.6
+      ],
+      "orbit": 0.016,
+      "ground": "--ink",
+      "inks": [
+        "--yellow",
+        "--violet",
+        "--green"
+      ]
+    },
     "social.html": {
       "kind": "julia",
       "c": [

@@ -1109,6 +1109,19 @@
    }
   },
   {
+   "tag": "desk",
+   "name": "The Desk",
+   "path": "/desk.html",
+   "about": "The moderators’ desk, for our moderators and administrators: a dashboard of what is waiting, calls for a moderator, reported messages, every username, invites and the notice, and, for administrators, roles and how long the channels and the forums keep things. Not public.",
+   "channel": "town-hall-moderators",
+   "staff": {
+    "roles": [
+     "moderator"
+    ],
+    "strict": false
+   }
+  },
+  {
    "tag": "social",
    "name": "Stimpunks Social",
    "path": "/social.html",

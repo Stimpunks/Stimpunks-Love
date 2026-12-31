@@ -572,7 +572,7 @@ export function onAir(m, now = Date.now(), life = LIFE) {
 function stored(data) { return data && Array.isArray(data.messages) ? data.messages : []; }
 
 /* ── How many messages each channel keeps, and for how long ──────────────
-   PROVISIONED AT THE DESK IN THE MODERATORS' ROOM (Ryan's ask and calls,
+   PROVISIONED AT THE DESK (Ryan's ask and calls,
    2026-10-25): an administrator sets, for World, for any room's channel, for
    every channel not set otherwise, and for direct messages, how many messages
    it keeps (KEEP_CHOICES) and for how long (LIFE_CHOICES, in days, 0 for
@@ -6106,7 +6106,7 @@ export async function closeReport(who, id, s = store(), now = Date.now()) {
 
    Ryan's call, 2026-10-23, the day role mentions came: when somebody who is not
    a moderator calls @moderator, on a channel or in a forum post, a note goes on
-   the desk in the Moderators' room, so a call made while no moderator was
+   the desk, so a call made while no moderator was
    listening is still there to be answered. A note is who called, when, where
    (a channel's room, or the forum topic and post) and the words they called
    with, as they were then; only a call the server kept (roleMentions), and an
@@ -6726,6 +6726,11 @@ export const MOD_ROOMS = {
      the Town Hall's. */
   'office': ['director', 'board'],
   'tasks': ['director', 'board'],
+  /* THE DESK HAS NO CHANNEL OF ITS OWN (2026-12-31): the radio on desk.html is
+     the Moderators' room's (data-cb-channel on its <body>), so there is no
+     second one to follow. It is locked here all the same, so nobody can make
+     an open channel under its name. */
+  'desk': ['moderator'],
   /* A room that keeps to itself (QUIET_ROOMS, below) can be locked as well, and
      the cabin behind the door marked E is: Ryan, 2026-10-07, "Restrict the CB in
      the cabin to admins." Its door and its inside take the administrator role
@@ -7507,7 +7512,7 @@ function same(a, b) {
 
    SINCE 2026-10-21 CB_MODS IS ONLY THE BREAK-GLASS LIST (Ryan's call: Ryan
    and Helen), and everybody else's roles are kept with the CB (`roles`, below)
-   and changed by administrators at the desk in the Moderators' room. The two
+   and changed by administrators at the desk (desk.html). The two
    are read together (readMods): a break-glass entry is `fixed`, cannot be
    changed or removed from the desk, and wins over a stored one that folds
    alike. If CB_MODS cannot be read, nothing works, as before; if the stored
@@ -7731,7 +7736,7 @@ export function isMod(handle, mods = readMods()) {
 /* ── Roles kept with the CB, changed at the desk ─────────────────────────
 
    Ryan's ask and calls, 2026-10-21: the roles become a small system that
-   administrators provision in the Moderators' room. One blob, `roles`, holds
+   administrators provision at the desk. One blob, `roles`, holds
    each person's username, roles, and who changed them last and when (Ryan's
    call: that much, and no history). It is read by loadMods at most every
    MODS_FRESH per function instance, so a change reaches every request within
@@ -7839,7 +7844,7 @@ export async function setRoles(who, handle, roles, s = store(), now = Date.now()
 /* Ryan's calls, 2026-09-30: a Profile on the CB where you can claim your
    username and set your own password; no email; a recovery code shown once
    when you claim; moderators can reset a password, delete an account or
-   clear its profile card, in the Moderators' room. Claiming was optional
+   clear its profile card, at the desk. Claiming was optional
    then, and only possible while signed on with the community password.
 
    SINCE 2026-10-21 EVERYBODY CLAIMS, AND AN EMAIL ADDRESS IS OPTIONAL. Ryan's
@@ -8595,6 +8600,44 @@ export async function accountDirectory(who, s = store(), now = Date.now(), mods)
   return { people, count: people.length, seen: people.filter((p) => p.rooms.length).length };
 }
 
+/* ── The desk's dashboard ─────────────────────────────────────────────
+
+   Ryan's ask, 2026-12-31: the desk has a page of its own (desk.html), and its
+   dashboard says what needs a moderator before anybody presses anything. It is
+   worked out from what the desk's own tools already show each time it is
+   asked for, and nothing is kept for it.
+
+   IT SAYS THAT SOMETHING WAITS AND SINCE WHEN, NEVER ITS WORDS: how many calls
+   and reports there are and when the oldest came, not who sent one or what it
+   says, which stay behind their own tools. Who is timed out or banned now, how
+   many usernames there are and how many are seen (accountDirectory's numbers,
+   by its rules), the notice, and the invites that still work and stop within
+   DESK_SOON. A part that cannot be read is null, and the page says so rather
+   than saying nothing waits. The friendly edit is a list of what moderators did
+   lately: that is a record of moderation kept against people, which
+   privacy.html says is not kept. */
+export const DESK_SOON = 3 * 24 * 60 * 60 * 1000;
+export async function deskSummary(who, s = store(), now = Date.now(), mods) {
+  if (!who || who.role !== 'base') return null;
+  if (mods === undefined) mods = await loadMods();
+  const part = async (fn) => { try { return await fn(); } catch (e) { return null; } };
+  const waits = (list) => (list ? { count: list.length, oldest: list.length ? Math.min(...list.map((x) => x.t)) : null } : null);
+  const [calls, reports, people, notice, invites] = await Promise.all([
+    part(async () => waits(staffReady() ? await readModCalls(who, s, now) : null)),
+    part(async () => waits(dmReady() ? await readReports(who, s, now) : null)),
+    part(async () => {
+      const d = await accountDirectory(who, s, now, mods);
+      return { count: d.count, seen: d.seen, barred: d.people.filter((p) => p.bar).map((p) => ({ handle: p.handle, bar: p.bar })) };
+    }),
+    part(async () => { const d = await readNotice(s); return { notice: shapeNotice(d), by: d.by, t: d.t }; }),
+    part(async () => {
+      const open = (await listInvites(who, s, now)).invites.filter((i) => i.state === 'open');
+      return { open: open.length, soon: open.filter((i) => i.until && i.until - now <= DESK_SOON).map((i) => ({ note: i.note, until: i.until })) };
+    }),
+  ]);
+  return { calls, reports, people, notice, invites };
+}
+
 /* What a radio is told about its own pass: which of the rooms that need a role
    it may go into, so the page can keep quiet in the others. */
 export function rolesOf(who) { return who && who.roles ? [...who.roles].sort() : []; }
@@ -8712,7 +8755,7 @@ async function readAcctOutbox(s, now) {
 /* ── Invites ───────────────────────────────────────────────────────────────
 
    Ryan's brief, 2026-10-21: the starter password becomes an invite code
-   system. A moderator makes an invite at the desk in the Moderators' room and
+   system. A moderator makes an invite at the desk (desk.html) and
    shares its link, join.html#invite=<code>, which opens the joining page with
    the code filled in; there a newcomer chooses their username and a password
    of their own, and is on the CB with a claimed username from their first
@@ -9368,7 +9411,7 @@ ${items}
 
    Ryan's ask, 2026-10-23: a public notice along the top of the street's front
    page, the Community Center, the forums and the office's dashboard, put up
-   from the desk in the Moderators' room, with sparkle and a fanfare at MAX
+   from the desk, with sparkle and a fanfare at MAX
    GLITTER (notice.js and notice.css draw it). The Brass Tacks Board is where
    notices are kept; this is one line for everybody, at the top, for as long as
    a moderator leaves it up.
@@ -10526,7 +10569,7 @@ export function forumEditor(who, cat) {
 }
 
 /* ── How long each category keeps a topic, set at the desk ──────────────
-   PROVISIONED AT THE DESK IN THE MODERATORS' ROOM (Ryan's ask, 2026-10-28,
+   PROVISIONED AT THE DESK (Ryan's ask, 2026-10-28,
    "like what we added for chat"): an administrator sets how long a category
    keeps a topic after its last post, from FORUM_KEEPS, for any category that
    stands on its own; a subcategory, and every year of one, keeps what its top

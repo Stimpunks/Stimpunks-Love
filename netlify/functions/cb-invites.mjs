@@ -1,4 +1,4 @@
-/* Invites, at the desk in the Moderators' room. Only a base pass. Ryan's
+/* Invites, at the desk (desk.html). Only a base pass. Ryan's
    brief, 2026-10-21: moderators make and delete invite codes, and share their
    links. POST, JSON:
      {}                                  every invite, newest first

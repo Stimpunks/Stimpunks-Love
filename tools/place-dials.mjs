@@ -50,7 +50,7 @@ const BELOW = { 'cel-street.html': '[data-cel-full]', 'paper-street.html': '[dat
 // The paperwork that is an app drawn by its script once you are signed on: the
 // app comes first and the dial stands after it, at the end, because a dial
 // above it would push the whole app down a screen.
-const APPS = ['forum.html', 'tasks.html', 'office.html', 'profile.html', 'directory.html', 'you.html'];
+const APPS = ['forum.html', 'tasks.html', 'office.html', 'desk.html', 'profile.html', 'directory.html', 'you.html'];
 for (const f of APPS) BELOW[f] = 'END';
 
 const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
