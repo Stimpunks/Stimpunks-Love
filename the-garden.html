@@ -45,7 +45,23 @@
 <main id="main" class="wrap" style="padding-bottom:52px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes or plays until you say so &mdash; and out here the only thing that moves at all is the leaf shadow.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">through the gate in the wall &middot; midday &middot; one bed per site we publish</p>
   </div>
 
@@ -395,18 +411,6 @@
       <h2 id="why-the-garden-is-off-the-street" style="margin-top:0;">Why the garden is off the street</h2>
       <p class="gd-note">None of it was planned as a system. It accumulated, the way a garden does, and then we went back and named what had grown &mdash; which is also the honest account of this street. The difference is that every bed out here belongs to a site that had to leave: an idea gets big enough that a page cannot hold it, somebody builds it somewhere of its own, and what stays behind is a label saying where it went.</p>
       <p class="gd-note" style="margin-bottom:0;">The gate at the bottom of the hedge is the one you came in by. <a href="index.html">The street is back through there</a>, and it is a great deal louder than this.</p>
-    </div>
-    <div style="flex:0 1 340px;">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes or plays until you say so &mdash; and out here the only thing that moves at all is the leaf shadow.</p>
-      </div>
     </div>
   </section>
 

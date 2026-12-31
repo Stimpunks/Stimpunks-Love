@@ -47,7 +47,23 @@
        hand-edit between the markers. -->
   <!-- portal:begin -->
   <div class="mnd-top">
-    <a class="backlink" href="faery-yurt.html#a-midsummer-nights-dream">&larr; back through the honeysuckle into the yurt</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#a-midsummer-nights-dream">&larr; back through the honeysuckle into the yurt</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the stars twinkle slowly and the glow-worms, once you have lit them, breathe. Nothing else in the room moves, at any setting.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="mnd-top__note">midsummer’s eve · a wood near Athens, or near anywhere</p>
   </div>
 
@@ -60,18 +76,7 @@
     <div class="mnd-press" data-mnd-press data-say-worms-on="The glow-worms light, one after another, small green lamps all through the thyme." data-say-worms-off="The glow-worms go dark again, and the bank is lit only by the sky." data-say-flower="The juice of the little flower goes on your own eyelids, and nobody else’s. The first thing you see when you open them is {thing}, and you are devoted to it." data-say-herb="The other herb takes the charm off. You see as you saw before, and a bank is only a bank, which is quite enough." data-say-herb-none="There is no charm on you to take off." data-say-puck="Puck is gone and back before the words are out. Forty minutes, he said. On a web page it takes no time at all." hidden><div class="mnd-row"><button type="button" class="mnd-btn" data-mnd-worms aria-pressed="false">Light the glow-worms</button><button type="button" class="mnd-btn" data-mnd-flower>Squeeze the little flower</button><button type="button" class="mnd-btn" data-mnd-herb>Use the other herb</button><button type="button" class="mnd-btn" data-mnd-puck>Send Puck round the earth</button></div><ul class="mnd-things" data-mnd-things hidden><li>the wild thyme</li><li>one particular oxlip</li><li>the new moon</li><li>a glow-worm</li><li>the woodbine</li><li>a musk-rose</li><li>the nodding violet</li><li>a wall with a chink in it</li><li>the moonshine in a lantern</li><li>a very small hedgehog</li><li>the dew on a cowslip</li><li>an acorn cup</li></ul></div><p class="mnd-said" data-mnd-said aria-live="polite"></p>
   </header>
 
-  <section class="mnd-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the stars twinkle slowly and the glow-worms, once you have lit them, breathe. Nothing else in the room moves, at any setting.</p>
-    </div>
-  </section>
+  <!-- dial:says Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the stars twinkle slowly and the glow-worms, once you have lit them, breathe. Nothing else in the room moves, at any setting. -->
 
   <section class="mnd-part" aria-labelledby="i-know-a-bank">
     <h2 id="i-know-a-bank">I know a bank</h2>

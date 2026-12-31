@@ -50,7 +50,23 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:860px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <h1>Join the CB</h1>
   <p class="lede">Somebody has invited you onto <strong>the CB</strong>, the street&rsquo;s radio, where our community talks: on World, in every room, in calls and in <a href="forum.html">the forums</a>. Here you choose a <strong>username</strong> and a <strong>password of your own</strong>, and then you are on, on every page of the street. <a href="cb-guide.html">The CB guide</a> &middot; <a href="community-center.html#cb-norms">The house norms</a> &middot; <a href="privacy.html#accounts">What we keep</a>.</p>
@@ -61,21 +77,6 @@
   </div>
 
   <h2 id="what-joining-is">What joining is</h2>
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
   <ul>
     <li><strong>An invite</strong> is a code a moderator made for you, or for a group you are in. Its link fills it in. Some are for one person and some for several, and each runs out after a while: if yours has, ask whoever gave it to you for another. Nothing records who joined with which invite.</li>
     <li><strong>Your username</strong> is whatever you type, up to 24 characters, and it is yours: only your password signs on as it. Everybody on the CB sees it beside what you say. Moderators join with an invite too, and an administrator gives them their roles afterwards.</li>

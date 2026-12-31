@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="cpc-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="cpc-trail">On the street &middot; a classroom, with its garden doors open</p>
   </div>
 
@@ -246,21 +262,6 @@
 
   <section class="cpc-part" aria-labelledby="cpc-places-h">
     <h2 id="cpc-places-h">Five places in one room</h2>
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
     <p>Cavendish Space zones a room into places, so that anybody can move to the one that fits how they are right now. The cave, the campfire and the watering hole are David Thornburg&rsquo;s primordial learning spaces; the library and the habitat complete them. In a classroom of thirty they share one floor, and moving between them is a skill, never a misbehaviour. A place is somewhere you go, not something you are.</p>
     <ul class="cpc-places">
       <li class="cpc-pl--cave"><h3>The cave</h3><p>The sensory cave in the far corner, the den under the round table and the tent in the garden, for being alone, quiet and low. Headphones on the rail beside the cave.</p></li>

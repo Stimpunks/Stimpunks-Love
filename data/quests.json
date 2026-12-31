@@ -1732,7 +1732,7 @@
    "hints": [
     "It is not behind a shopfront. There is a gate in the wall between two of them, down past the noticeboard.",
     "Through the gate is the garden, where every bed is one of the other sites we publish.",
-    "Right at the foot of the garden, on the path below the hedge and the dial."
+    "Right at the foot of the garden, on the path below the hedge."
    ],
    "learned": "A glossary exists to give somebody a word for an experience that usually goes unnamed, and a tool that can route them from the experience to the word is doing that job one step earlier. What it must never do is stand in for the page at the other end, which is why that room says out loud that it can be wrong and links the ethics pages where we hold the line."
   },
@@ -1784,7 +1784,7 @@
    "hints": [
     "It is a storefront on the street, not behind another room.",
     "The marker is on the wall of the shaft like everything else in there — keep going down past the engravings, the presses and the trail.",
-    "Right at the foot of the page, under the dial."
+    "Right at the foot of the page."
    ],
    "ask": {
     "question": "Seven recordings of one song, and our own glossary entry prints the whole lyric. How many lines of it are printed in this room? One word.",
@@ -1820,7 +1820,7 @@
    "hints": [
     "It is a storefront on the street, not behind another room — although there is also a back stair up to it from this board.",
     "The room explains its own number in a section of its own. The answer is a header name, and it is printed in bold there.",
-    "Right at the foot of the page, under the dial."
+    "Right at the foot of the page."
    ],
    "ask": {
     "question": "Room 429 is named after 429 Too Many Requests. What is the header a server sends alongside it to say when to come back? One word, hyphen and all.",
@@ -1853,7 +1853,7 @@
    "hints": [
     "A shopfront on the street, between the save room and the empty one.",
     "The room has a short section about its own display face, under the bench and the proof.",
-    "Right at the foot of the page, under the dial."
+    "Right at the foot of the page."
    ],
    "ask": {
     "question": "This room is set in a stencil, and it says a stencil letter is not a mark. What is it instead? One word.",
@@ -1886,7 +1886,7 @@
    "hints": [
     "Not behind a door. It is linked from the front page, in the paragraph under the loudness dial.",
     "The page has a section called Where Danny came from, and the answer is in the paragraph that begins with the word pun.",
-    "Right at the foot of the page, under the dial."
+    "Right at the foot of the page."
    ],
    "ask": {
     "question": "Danny the Street is named after a drag performer whose stage surname is French for “the street”. What is that surname? Two words or one, either is fine.",
@@ -2093,7 +2093,7 @@
    "hints": [
     "On the street itself, in the row of shopfronts — the one with a neon sign in the window.",
     "Josh Blue’s lines are in the spotlight near the top of the room, under his name.",
-    "Right at the foot of the room, under the dial, where a set list would be taped down."
+    "Right at the foot of the room, where a set list would be taped down."
    ],
    "ask": {
     "question": "A server asked Josh Blue’s friend what he would have. The friend guessed Josh would be talking with somebody. Who?",
@@ -2128,7 +2128,7 @@
    "hints": [
     "On the street itself, in the row of shopfronts — the one with a row of warm bulbs in its awning.",
     "It is on the first rack, between Screen One and Screen Two, and the film is the one about monotropism.",
-    "Right at the foot of the picture house, under the dial, where somebody left them on a seat."
+    "Right at the foot of the picture house, where somebody left them on a seat."
    ],
    "ask": {
     "question": "The monotropism film on the rack says focused autistic attention is like something in space, with a pull you cannot easily get out of. What?",

@@ -47,7 +47,23 @@
        hand-edit between the markers. -->
   <!-- portal:begin -->
   <div class="avl-top">
-    <a class="backlink" href="faery-yurt.html#avalon">&larr; back up the bank to the yurt</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#avalon">&larr; back up the bank to the yurt</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves at any setting: the boat and the arm in the lake each change at a press.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="avl-top__note">the isle of apples · across the water, in the mist</p>
   </div>
 
@@ -60,18 +76,7 @@
     <div class="avl-press" data-avl-press data-say-row1="You push off from the reeds. The water is so still that the boat seems to hang between two skies." data-say-row2="Further out, the mist closes in behind and the shore is gone. Ahead, the hill is a shape and nothing more." data-say-row3="The boat grounds on the isle. There are apple trees along the shore, and the blossom is coming down on the water like snow that has changed its mind." data-say-back="You row back the way you came, and the isle goes into the mist behind you." data-say-sword-on="The sword turns over once in the air. An arm in a white sleeve comes up out of the lake, catches it by the hilt, shakes it three times, and draws it under." data-say-sword-off="The water is flat again, as if nothing had happened." hidden><div class="avl-row"><button type="button" class="avl-btn" data-avl-row>Cast off</button><button type="button" class="avl-btn" data-avl-sword aria-pressed="false">Give the sword back to the lake</button></div></div><p class="avl-said" data-avl-said aria-live="polite"></p>
   </header>
 
-  <section class="avl-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves at any setting: the boat and the arm in the lake each change at a press.</p>
-    </div>
-  </section>
+  <!-- dial:says Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves at any setting: the boat and the arm in the lake each change at a press. -->
 
   <section class="avl-part" aria-labelledby="the-island-valley">
     <h2 id="the-island-valley">The island-valley</h2>

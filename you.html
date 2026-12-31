@@ -50,19 +50,11 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:1600px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
-
-  <h1>You</h1>
-  <p class="lede">The radio&rsquo;s <b>You</b> part on a page of its own: your profile and your account, and beside them <b>your past notifications</b>, everything the CB&rsquo;s notifications told your devices in the last 30 days, with your unreads and your messages after them. <strong>For you alone</strong>, signed on to the CB. It is the radio, so everything the radio does it does here. <a href="cb-guide.html#you">How it works</a> &middot; <a href="privacy.html#notification-archive">What it keeps</a>.</p>
-
-  <div data-cb-dock style="margin-top:24px;">
-    <p>Your page opens here for anybody signed on to the CB in this browser. Not on the CB yet? It is by invite: <a href="community-center.html#getting-started">Getting started</a> says how to ask for one, and an invite&rsquo;s link brings you to <a href="join.html">Join the CB</a>, where you choose a username and a password of your own. Forgotten your password? <a href="community-center.html#cb-recover-box">The front desk</a> can get you back in.</p>
-    <noscript><p>Your page is the CB&rsquo;s, and it needs JavaScript to be read at all.</p></noscript>
-  </div>
-
   <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
       <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
       <div class="dial__row" role="group" aria-labelledby="dial-label">
         <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
@@ -72,8 +64,17 @@
       <p class="dial__note" aria-live="polite"></p>
       <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
     </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
   </div>
   <!-- dial:end -->
+
+  <h1>You</h1>
+  <p class="lede">The radio&rsquo;s <b>You</b> part on a page of its own: your profile and your account, and beside them <b>your past notifications</b>, everything the CB&rsquo;s notifications told your devices in the last 30 days, with your unreads and your messages after them. <strong>For you alone</strong>, signed on to the CB. It is the radio, so everything the radio does it does here. <a href="cb-guide.html#you">How it works</a> &middot; <a href="privacy.html#notification-archive">What it keeps</a>.</p>
+
+  <div data-cb-dock style="margin-top:24px;">
+    <p>Your page opens here for anybody signed on to the CB in this browser. Not on the CB yet? It is by invite: <a href="community-center.html#getting-started">Getting started</a> says how to ask for one, and an invite&rsquo;s link brings you to <a href="join.html">Join the CB</a>, where you choose a username and a password of your own. Forgotten your password? <a href="community-center.html#cb-recover-box">The front desk</a> can get you back in.</p>
+    <noscript><p>Your page is the CB&rsquo;s, and it needs JavaScript to be read at all.</p></noscript>
+  </div>
 
 </main>
 

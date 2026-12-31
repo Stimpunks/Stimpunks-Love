@@ -5132,27 +5132,35 @@ html[data-intensity="max"]     .door:hover { transform: translateY(-6px) rotate(
   margin-top: 9px; padding-top: 9px; font-size: 12px; color: var(--chalk);
   border-top: 1px solid var(--ink-3);
 }
-/* THE DIAL'S DOCK (2026-11-04): where tools/make-dials.py stands the dial in a
-   room that had none, straight after the room's header, at the right and at
-   the dial's own measure. Layout and nothing else: the dial brings its own
-   clothes, and the room its own ground round it. */
-.dial-dock { margin: 18px 0 22px; }
-.dial-dock .dial { width: 100%; }
-/* On a wide screen it floats at the right, so the room's first words run down
-   beside it rather than leaving a gap; a page whose next thing is wide (a
-   stage, a model) stacks it instead, at the right, with nothing beside it. */
-@media (min-width: 900px) {
-  .dial-dock { float: right; width: min(340px, 38%); margin: 4px 0 20px 28px; }
-  /* A part of a room with a dial in it grows to hold it, so the dial never hangs
-     out of the foot of a card (2026-12-30). (0,0,0), so a room's own rule wins. */
-  :where(main section, main article, main div):where(:has(> .dial-dock)) { display: flow-root; }
+/* THE DIAL IN THE NAV LINE (Ryan, 2026-12-31): the box took room out of every
+   page's layout and stuck out in every room's colours, so it folds into the
+   line with the way back. tools/make-dials.py writes the line: the way back,
+   the switch, the box, and Bodymind break. The switch and the break are links
+   made buttons, so they wear whatever the room gives its way back and need no
+   rule of a room's own; here is their layout and nothing else. The box is a
+   popover, over the page and clipped by nothing, placed under its switch by
+   love.js in the page rather than the window, so it scrolls with the line it
+   belongs to. Its words are set back to its own, because it stands inside a
+   room's top line. The front page keeps its dial open, in the masthead. */
+.navline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; min-width: 0; }
+.navline > a { flex: 0 0 auto; max-width: 100%; }
+/* On a phone the way back has the first row and the other two share the second. */
+@media (max-width: 559px) { .navline > a:first-child { flex-basis: 100%; } .navline { column-gap: 18px; } }
+.dial-tog::after { font: 700 13px/1 system-ui, sans-serif; letter-spacing: 0; content: ' \25BE'; content: ' \25BE' / ''; }
+.dial-tog[aria-expanded="true"]::after { content: ' \25B4'; content: ' \25B4' / ''; }
+@media (scripting: none) { .dial-tog, .dial-break { display: none; } }
+.dial[popover] {
+  position: absolute; inset: auto; margin: 0; width: min(400px, calc(100vw - 20px)); overflow: visible;
+  color: #fff; font: 400 14px/1.45 var(--sans); letter-spacing: normal; text-transform: none; text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
 }
-/* A room whose own things would cover the dial in a narrower window says
-   data-dial="late" on its <body>, and there the dial has a row to itself until
-   the window is wide enough to stand beside them (2026-12-30). */
-@media (min-width: 900px) and (max-width: 1199px) {
-  [data-dial="late"] .dial-dock { float: none; width: min(440px, 100%); margin: 18px 0 22px; }
-}
+/* A room's own paragraph rules do not reach the words in the box. */
+.dial[popover] p { max-width: none; font-family: 'Atkinson Hyperlegible', var(--sans); font-style: normal; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-indent: 0; text-shadow: none; }
+.dial[popover] .dial__label { margin: 0; font-family: 'Bungee', var(--sans); font-size: 13px; letter-spacing: 1px; color: var(--yellow); }
+.dial[popover] .dial__note { margin: 11px 0 0; font-size: 13.5px; color: #fff; }
+.dial[popover] .dial__fine { margin: 9px 0 0; font-size: 12px; color: var(--chalk); }
+.dial[popover] .dial__low-label { margin: 0; font-weight: 700; font-size: 13px; color: #fff; }
+.dial[popover] .dial__walk-label { margin: 0 0 7px; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--chalk); }
 
 /* I NEED A BODYMIND BREAK (2026-10-24), built into the box by love.js and
    opening bodymind-break.js's calm screen. In the dial's own clothes, a whole
@@ -9651,7 +9659,7 @@ html[data-intensity="max"] body[data-moon="full"] .crown-light { fill: var(--tal
 @media (forced-colors: active) {
   .yurt-invite__arch { forced-color-adjust: none; background: var(--hearth); }
   /* and her small drawings get an outline round them (§4). */
-  .egg svg, .resident__open svg, .yurt-wish__art, .yurt-mooncal__day svg { filter: var(--fc-edge); }
+  .egg svg, .resident__open svg, .yurt-wish__art, .yurt-mooncal__day svg, .yurt-stim__img { filter: var(--fc-edge); }
 }
 
 
@@ -13239,7 +13247,6 @@ html[data-intensity="max"] .guild-spark { animation: gu-rise 2.1s ease-out forwa
    .pavement and .masthead__dial outright. Every room ends in its own voice. */
 .guild-desk { display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; border-top: 2px solid var(--gu-ink); margin-top: 46px; padding-top: 24px; }
 .guild-desk__half { flex: 1 1 300px; min-width: 0; }
-.guild-desk__half .dial { max-width: 380px; }
 
 /* THE WAY UP TO ROOM 429, and it is the one thing in this room that is allowed
    to be a door rather than a form. It stays inside the guild's own rules --
@@ -13623,7 +13630,6 @@ html[data-intensity="max"] .guild-spark { animation: gu-rise 2.1s ease-out forwa
 .concourse__col { flex: 1 1 330px; min-width: 0; }
 .concourse__col p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
 .concourse__col p:last-child { margin-bottom: 0; }
-.concourse__col--dial { flex: 0 1 340px; }
 
 /* ── The board settling ─────────────────────────────────────────────────────
    scaleY only. No opacity anywhere in either keyframe: a flap that faded in
@@ -14350,9 +14356,7 @@ html[data-intensity="gentle"] .zb-leaf { transform: none; }
 /* ── The foot ────────────────────────────────────────────────────────────── */
 .zb-foot { display: flex; flex-wrap: wrap; gap: 24px 30px; align-items: flex-start; }
 .zb-foot__who { flex: 1 1 380px; }
-.zb-foot__dial { flex: 0 1 340px; min-width: 0; }
 /* On the narrowest phones the dial's row of three is wider than the leaf, so it wraps. */
-.zb-foot__dial .dial__row { flex-wrap: wrap; }
 
 /* MAX is the lamp moving, and it is the only ambient thing in this room. A
    low sun crossing a desk is slow, and nothing flashes: this is a 90-second
@@ -14956,7 +14960,6 @@ html[data-intensity="max"] .room-checkpoint .glow {
 .hc-desk__half { flex: 1 1 300px; min-width: 0; }
 .hc-desk__half h2 { font-size: 21px; }
 .hc-desk__half .hc-note { margin: 14px 0 0; font-size: 15px; line-height: 1.62; max-width: 62ch; }
-.hc-desk__half .dial { max-width: 380px; }
 
 /* The job marker lying on the floor of this room. §4 supplies the behaviour and
    the panel borrows this room's ink and ground, so opening it cannot introduce
@@ -15546,7 +15549,6 @@ html[data-intensity="max"] .room-foundry .glow { animation: fo-motes 21s linear 
 }
 
 /* The dial, at the end of the road, where every room keeps it. */
-.dn-desk { margin: 40px 0 0; max-width: 460px; }
 
 /* DANNY THE STREET, WALKED INTO ON PAPER STREET (walk-danny-the-street.js,
    Ryan's ask, 2026-11-04). Paper Street's stage takes the road's clothes while
@@ -16392,7 +16394,6 @@ html[data-intensity="max"] .room-foundry .glow { animation: fo-motes 21s linear 
 .fg-list li { margin: 0 0 10px; }
 .fg-note { color: var(--fg-dim); font-size: 15px; margin: 34px 0 0; }
 .room-fog code { font-size: .92em; }
-.fg-dial { max-width: 400px; margin: 40px 0 0; }
 
 
 /* §40 ── ROOM: Dead Tired Society (a shopfront on the street) ────────────────
@@ -16752,7 +16753,6 @@ html[data-intensity="max"] .dts-dust circle:nth-child(5) { animation-duration: 1
 
 .ls-thanks { border-top: 1px solid var(--ls-edge); padding-top: 30px; }
 .laughingstock .ls-further { font-size: 15px; color: var(--ls-dim); }
-.ls-dialbox { max-width: 380px; }
 .laughingstock .quest { margin-top: 44px; }
 
 /* The water on the stool, sparkling at MAX only. A translate and a fade, never
@@ -16927,7 +16927,6 @@ html[data-intensity="max"] .ls-fizz circle:nth-child(4) { animation-duration: 3.
 
 .lph-thanks { border-top: 1px solid var(--lph-brass); padding-top: 30px; }
 .picture-house .lph-further { font-size: 15px; color: var(--lph-dim); }
-.lph-dialbox { max-width: 380px; }
 .picture-house .quest { margin-top: 44px; }
 
 /* The popcorn, at MAX only: four kernels hopping, a translate and nothing else. */
@@ -19727,7 +19726,6 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 .cl-gap:focus-visible { outline-offset: 4px; }
 
 .room-library .quest { margin-top: 40px; }
-.cl-dial { max-width: 400px; margin-top: 34px; }
 
 @media (max-width: 640px) {
   .cl-lintel { font-size: 16px; letter-spacing: .24em; padding: 7px 16px 5px; }
@@ -19830,7 +19828,6 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 .lsp-end:focus-visible { outline-offset: 4px; }
 
 .room-lspace .quest { margin-top: 40px; }
-.lsp-dial { max-width: 400px; margin-top: 34px; }
 
 /* L-SPACE, WALKED INTO ON PAPER STREET (walk-l-space.js, round one,
    2026-11-04). Paper Street's stage takes the space's clothes while you are in
@@ -19921,7 +19918,6 @@ html:not([data-intensity="max"]) .pm-hold { display: none; }
 .ook-return { margin-top: 20px; font-style: italic; }
 
 .room-oook .quest { margin-top: 44px; }
-.ook-dial { max-width: 400px; margin-top: 34px; }
 
 @media (max-width: 640px) {
   .ook-topline .backlink:last-child { margin-left: 0; }
@@ -28266,7 +28262,6 @@ a.th-door__way:hover { border-color: var(--th-sun); color: var(--th-text); }
    it as the laptop is (Ryan, 2026-10-25: at the top and left it read as the
    page's first thing). Where it sits is the maker's artifact's, moved there;
    centring it beats the importer's own inline margin, hence !important. */
-.room-sandbox main > div:has(> .dial) { margin-left: auto !important; margin-right: auto !important; }
 .room-sandbox .sbs-list-h { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 1.6rem 0 .6rem; }
 .room-sandbox .sbs-signed, .room-sandbox .sbs-signon { font-weight: 500; }
 .room-sandbox .sbs-board .sbs-said:empty { margin: 0; }
@@ -30395,14 +30390,9 @@ html[data-intensity="max"] .cmc-rain { animation: cmc-rain 1.2s linear infinite;
 }
 .src-part { margin: 64px 0 0; max-width: 72ch; }
 .src-part p { font-size: 17px; line-height: 1.66; }
-.src-part--dial {
-  display: grid; gap: 26px; max-width: none;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: start;
-}
 @media (max-width: 760px) {
   .pool { padding: 18px 18px 40px; }
   .pool--far { margin-left: 0; }
-  .src-part--dial { grid-template-columns: 1fr; }
 }
 
 /* THE SOURCE, WALKED UP ON PAPER STREET (walk-the-source.js, Ryan's ask,
@@ -35282,7 +35272,6 @@ body.room-secret-garden::before { content: ""; position: fixed; inset: 0; z-inde
 .sgd-btn { font: inherit; font-size: 17px; color: var(--sgd-ink); background: var(--sgd-brick-2); border: 1px solid var(--sgd-key); border-radius: 3px; padding: 8px 14px; cursor: pointer; }
 .sgd-btn[aria-pressed="true"] { color: var(--sgd-key); border-width: 2px; padding: 7px 13px; }
 .sgd-said { min-height: 1.6em; margin: 6px 0 0; color: var(--sgd-ink-2); font-style: italic; }
-.sgd-dialbox { margin: 30px 0; }
 .sgd-part { position: relative; margin: 34px 0; padding: 28px 30px 26px 44px; background: var(--sgd-door); color: var(--sgd-door-ink); border: 2px solid var(--sgd-earth); border-radius: 4px; }
 .sgd-part::before, .sgd-part::after { content: ""; position: absolute; left: -2px; width: 30px; height: 12px; background: var(--sgd-earth); border-radius: 0 6px 6px 0; }
 .sgd-part::before { top: 26px; } .sgd-part::after { bottom: 26px; }
@@ -35341,7 +35330,6 @@ body.room-midsummer::before { content: ""; position: fixed; left: 0; right: 0; b
 .mnd-btn { font: inherit; font-size: 18px; color: var(--mnd-ink); background: var(--mnd-bower); border: 1px solid var(--mnd-thyme); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
 .mnd-btn[aria-pressed="true"] { color: var(--mnd-glow); border-color: var(--mnd-glow); }
 .mnd-said { min-height: 1.6em; margin: 6px 0 0; color: var(--mnd-ink-2); font-style: italic; }
-.mnd-dialbox { margin: 30px 0; }
 .mnd-part { margin: 36px 0; padding: 30px 30px 26px; background: var(--mnd-bower); border: 1px solid var(--mnd-thyme); border-radius: 36px 36px 8px 8px; }
 .mnd h2 { margin: 0 0 14px; font-family: 'Macondo', 'EB Garamond', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.14; color: var(--mnd-moon); }
 .mnd-part > p { max-width: 64ch; }
@@ -35399,7 +35387,6 @@ body.room-avalon { background: var(--avl-mist); color: var(--avl-ink); font-fami
 .avl-btn { font: inherit; font-size: 17px; color: var(--avl-ink); background: var(--avl-isle); border: 1px solid var(--avl-ink); border-radius: 2px; padding: 8px 16px; cursor: pointer; }
 .avl-btn[aria-pressed="true"] { color: var(--avl-apple); border-color: var(--avl-apple); }
 .avl-said { min-height: 1.6em; margin: 6px 0 0; color: var(--avl-ink-2); font-style: italic; }
-.avl-dialbox { margin: 30px 0; }
 .avl-part { position: relative; margin: 34px 0 52px; padding: 28px 30px 26px; background: var(--avl-isle); border-bottom: 3px solid var(--avl-deep); }
 .avl-part::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 3px); height: 18px; background: linear-gradient(180deg, var(--avl-isle), transparent); opacity: .8; pointer-events: none; }
 .avl h2 { margin: 0 0 14px; font-family: 'Marcellus SC', 'Cardo', Georgia, serif; font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.16; letter-spacing: .03em; color: var(--avl-ink); }
@@ -35450,7 +35437,6 @@ body.room-midwinter { background: var(--mdw-night); color: var(--mdw-snow); font
 .mdw-btn { font: inherit; font-size: 17.5px; color: var(--mdw-snow); background: var(--mdw-drift); border: 1px solid var(--mdw-frost); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
 .mdw-btn[aria-pressed="true"] { color: var(--mdw-lantern); border-color: var(--mdw-lantern); }
 .mdw-said { min-height: 1.6em; margin: 8px 0 0; color: var(--mdw-ink-2); font-style: italic; }
-.mdw-dialbox { margin: 30px 0; }
 .mdw__when { font-style: italic; color: var(--mdw-ink-2); margin: 0 0 12px; }
 .mdw__stage { margin: 0 0 14px; border: 1px solid var(--mdw-frost); border-top: 7px solid var(--mdw-snow); border-radius: 14px 14px 6px 6px; overflow: hidden; background: var(--hearth); }
 .mdw__scene { display: block; width: 100%; height: auto; }
@@ -35521,7 +35507,6 @@ body.room-star-window { background: var(--stw-sky); color: var(--stw-ink); font-
 .stw-btn { font: inherit; font-size: 17.5px; color: var(--stw-ink); background: var(--stw-panel); border: 1px solid var(--stw-line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
 .stw-btn[aria-pressed="true"] { color: var(--stw-gold); border-color: var(--stw-gold); }
 .stw-said { min-height: 1.6em; margin: 8px 0 0; color: var(--stw-ink-2); font-style: italic; }
-.stw-dialbox { margin: 30px 0; }
 .stw { text-align: center; }
 .stw .stw-quote { margin-left: auto; margin-right: auto; text-align: left; }
 .stw__sky { display: block; width: 100%; max-width: 660px; height: auto; margin: 14px auto 8px; }
@@ -35589,7 +35574,6 @@ body.room-kaleidoscope { background: var(--kld-velvet); color: var(--kld-ink); f
 .kld-btn { font: inherit; font-size: 17.5px; color: var(--kld-ink); background: var(--kld-panel); border: 1px solid var(--kld-tube); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
 .kld-btn[aria-pressed="true"] { color: var(--kld-brass); border-color: var(--kld-brass); }
 .kld-said { min-height: 1.6em; margin: 8px 0 0; color: var(--kld-ink-2); font-style: italic; }
-.kld-dialbox { margin: 30px 0; }
 .kld { margin: 10px 0 0; }
 .kld__bench { display: grid; grid-template-columns: minmax(240px, 480px) minmax(220px, 1fr); gap: 24px; align-items: start; }
 .kld__glass { display: block; width: 100%; height: auto; border-radius: 50%; border: 8px solid var(--kld-tube); background: var(--hearth); touch-action: none; cursor: crosshair; }
@@ -35708,7 +35692,6 @@ html[data-intensity="max"] .spt-art__star--3 { animation-duration: 8s; animation
 .spt-so { padding: 14px 18px; border-left: 4px solid var(--spt-mid); font-size: 20px; }
 .spt-pretend ul { margin: 0; padding-left: 22px; }
 .spt-pretend li { margin-bottom: 8px; max-width: 70ch; }
-.spt-dialbox { margin: 30px 0; }
 /* Walked into on Paper Street (walk-space-time.js): a round deck in the deep field, her page at its far
    side in a rim of near light, and the music, the films, the pictures and the research lifted off her
    page onto four boards. A lifted board wears the page's body class on a div, so the body's ink and face
@@ -35853,7 +35836,6 @@ html[data-intensity="max"] .cla-art__drift--1 { animation-duration: 58s; animati
 .cla-summit__art { width: 100%; height: auto; border-radius: 16px; background: var(--cla-sky-2); }
 .cla-summit__go { margin: 12px 0 4px; font-size: 21px; font-weight: 700; }
 .cla-summit__down { margin: 0; font-size: 17px; }
-.cla-dialbox { margin: 30px 0; }
 /* Walked into on Paper Street (walk-cloud-atlas.js): six layers of cloud going up to a snowy summit, her
    page under the peak in a rim of cloud, and the stories, the reading, the atlas and the film lifted off
    her page onto four boards, each a cloud with its shade along its foot. A lifted board wears the page's
@@ -35992,7 +35974,6 @@ html[data-intensity="max"] .lhd-art__star--2 { animation: lhd-star 11s ease-in-o
 .lhd-end__art { display: block; width: 120px; height: auto; border-radius: 12px; border: 1px solid var(--lhd-line); }
 .lhd-end__go { margin: 10px 0 4px; font-size: 20px; font-weight: 700; }
 .lhd-end__says { margin: 0; font-size: 17.5px; }
-.lhd-dialbox { margin: 30px 0; }
 /* Walked into on Paper Street (walk-the-left-hand-of-darkness.js): a sheet of ice from the night at the yurt's
    door to the day at the cabin, her page on the ice at the light end, and seven parts of her page lifted
    onto boards beside the tracks. A lifted board wears the page's body class on a div, so the body's face is
@@ -36115,7 +36096,6 @@ body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); fo
 .hzc-waylist { list-style: none; margin: 0; padding: 0; }
 .hzc-waylist li { margin-bottom: 12px; font-size: 21px; }
 .hzc-way__says { display: block; font-size: 17px; color: var(--hzc-ink-2); }
-.hzc-dialbox { margin: 30px 0; }
 /* Walked into on Paper Street (walk-horizons-cafe.js): a long bright room, windows of drawn peaks down
    both sides, the page at the far end, and the poster wall, the boards, the tables and the real views
    lifted off the page onto boards between armchairs and plants. A lifted board wears the page's body
@@ -36270,7 +36250,6 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-waylist { list-style: none; margin: 0; padding: 0; }
 .csg-waylist li { margin-bottom: 12px; font-size: 21px; }
 .csg-way__says { display: block; font-size: 17px; color: var(--csg-ink-2); }
-.csg-dialbox { margin: 30px 0; }
 /* Walked into on Cel Street and Paper Street (cel-in- and walk-community-showground.js): every stand is lifted off
    the page into its marquee's doorway. A lifted stand wears the page's body class on a div, so the body's ink and
    face are said again here, and a long one scrolls in a frame of its own. */
@@ -36409,7 +36388,6 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
   .job__hint[open] { padding-left: 10px; }
   .hand, .guild-rules { padding: 16px 14px; }
   .hand__in { flex: 1 1 100%; }
-  .guild-desk__half .dial { max-width: none; }
 }
 
 /* The Garden (§28). The beds are flex rows that wrap on their own, which means
@@ -36573,7 +36551,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
     text-shadow: none !important;
   }
   body { font-size: 11pt; }
-  .sparkle, .glow, .grain, .marquee, .dial, .bunting, .floor, .fringe,
+  .sparkle, .glow, .grain, .marquee, .dial, .dial-tog, .dial-break, .bunting, .floor, .fringe,
   .niche__glass, .seam, .votive__candles, .gd-dapple { display: none !important; }
   .door, .panel, .card, .qcard, .toy, .rules, .keeps, .niche, .votive, .gloria { border: 1pt solid #000 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
   a { color: #000 !important; text-decoration: underline; }
@@ -36597,7 +36575,6 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
   .room-zine .wrap { width: 100% !important; padding: 0 !important; }
   .room-zine main { padding-bottom: 0 !important; }
   .room-zine .ransom { margin: 4px 0 0 !important; }
-  .zine-dialwrap { display: none !important; }
   .zine-footrow { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; }
   .zine-footrow > section { flex: none !important; }
   .zine-glossary a[href^="http"]::after { content: none; }

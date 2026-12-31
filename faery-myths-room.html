@@ -40,7 +40,23 @@
 <main id="main" class="myth">
 
   <div class="myth-top">
-    <a class="backlink" href="faery-yurt.html#myths">&larr; back through the arch into the yurt</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#myths">&larr; back through the arch into the yurt</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. In here MAX makes the amber glow and the amethyst glint; nothing else moves, and the sun over the stones only moves when you press a season.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="myth-top__note">off the Faery Yurt &middot; through the Alchemist&rsquo;s Arch &middot; lit through stone</p>
   </div>
 
@@ -105,19 +121,6 @@
     <p class="myth-tagline">Old stones, old kings, and the folk who live under the hill.</p>
     <p class="myth-lede">Come through the arch. The amethyst and the amber set in it light this room, and nothing in here is a flame. It is where I keep the stories this island has told itself for a very long time: the stones on Salisbury Plain, Arthur and Merlin, the boggarts and hobs and the black dog in the lane, and the old books that wrote them down. Where a story is a story, and where something is known, I try to say which.</p>
   </header>
-
-  <section>
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. In here MAX makes the amber glow and the amethyst glint; nothing else moves, and the sun over the stones only moves when you press a season.</p>
-    </div>
-  </section>
 
   <section>
     <h2 id="stonehenge">The Stones</h2>

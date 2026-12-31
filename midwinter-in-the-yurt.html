@@ -47,7 +47,23 @@
        Never hand-edit between the markers. -->
   <!-- midwinter:begin -->
   <div class="mdw-top">
-    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back to the yurt and its map</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back to the yurt and its map</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the snow in the picture falls and its stars and lights twinkle slowly; at Regular the snow falls once you press Let it snow; at Gentle nothing moves. The snow globe is shaken only when you press it.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="mdw-top__note">the longest night · and the light coming back</p>
   </div>
   <header class="mdw-head">
@@ -66,18 +82,7 @@
     <p class="mdw-said" data-mdw-said aria-live="polite"></p>
   </section>
 
-  <section class="mdw-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the snow in the picture falls and its stars and lights twinkle slowly; at Regular the snow falls once you press Let it snow; at Gentle nothing moves. The snow globe is shaken only when you press it.</p>
-    </div>
-  </section>
+  <!-- dial:says Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the snow in the picture falls and its stars and lights twinkle slowly; at Regular the snow falls once you press Let it snow; at Gentle nothing moves. The snow globe is shaken only when you press it. -->
   <div class="mdw-parts">
     <section class="mdw-card mdw__part" aria-labelledby="the-longest-night"><h2 id="the-longest-night">The longest night</h2>
     <p>Midwinter is the winter solstice, on or about 21 December in the northern half of the world: the shortest day and the longest night of the year. After it the light comes back, slowly at first.</p>

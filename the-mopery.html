@@ -51,7 +51,23 @@
 <main id="main" class="wrap">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:8px;">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is candles guttering and a sign on a bracket.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p style="margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mop-dim);">second-hand &middot; open late &middot; mind the step</p>
   </div>
 
@@ -863,18 +879,6 @@
     <div style="flex:1 1 320px;">
       <h2 id="who-made-the-noise-in-here">Who made the noise in here</h2>
       <p class="mop-foot" style="margin-top:0;border:0;padding:0;">The novels belong to the people who wrote them and the notes on them are ours. <strong>&ldquo;Paint It, Black&rdquo; is Mick Jagger and Keith Richards&rsquo;</strong>, 1966; the cello arrangement everything else is answering is <strong>Danny Elfman and Chris Bacon&rsquo;s</strong>, for Netflix. Nothing musical is hosted here. <strong>The Raven</strong> is Poe&rsquo;s and out of copyright; the manuscript facsimile stays at the Library of Congress. It is all collected in the <a href="liner-notes.html">liner notes</a>.</p>
-    </div>
-    <div style="flex:0 1 340px;">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is candles guttering and a sign on a bracket.</p>
-      </div>
     </div>
   </section>
 

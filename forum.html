@@ -46,19 +46,11 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:1180px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
-
-  <h1>The forums</h1>
-  <p class="lede">For conversations that need longer than the CB&rsquo;s two weeks. <strong>Only claimed usernames on the CB can read them</strong>, and nothing about who reads what is kept. <a href="privacy.html#forums">What the forums keep</a> &middot; <a href="cb-guide.html#forums">How they work</a>.</p>
-
-  <div data-forum>
-    <p>Opening the forums&hellip;</p>
-    <noscript><p>The forums need JavaScript, and the CB, to be read at all. <a href="community-center.html">The Community Center</a> says how to get on the CB.</p></noscript>
-  </div>
-
   <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
       <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
       <div class="dial__row" role="group" aria-labelledby="dial-label">
         <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
@@ -68,8 +60,17 @@
       <p class="dial__note" aria-live="polite"></p>
       <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
     </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
   </div>
   <!-- dial:end -->
+
+  <h1>The forums</h1>
+  <p class="lede">For conversations that need longer than the CB&rsquo;s two weeks. <strong>Only claimed usernames on the CB can read them</strong>, and nothing about who reads what is kept. <a href="privacy.html#forums">What the forums keep</a> &middot; <a href="cb-guide.html#forums">How they work</a>.</p>
+
+  <div data-forum>
+    <p>Opening the forums&hellip;</p>
+    <noscript><p>The forums need JavaScript, and the CB, to be read at all. <a href="community-center.html">The Community Center</a> says how to get on the CB.</p></noscript>
+  </div>
 
 </main>
 

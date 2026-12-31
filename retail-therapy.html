@@ -54,7 +54,23 @@
   <svg width="0" height="0" class="rth-sprite" aria-hidden="true" focusable="false"><symbol id="i-cup" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15h20v9a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM28 18h3a4 4 0 0 1 0 8h-3M14 6c0 3 3 3 3 6M21 6c0 3 3 3 3 6"/></symbol><symbol id="i-shirt" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-8 5 3 7 4-2v18h14V16l4 2 3-7-8-5c-1 3-3 4-6 4s-5-1-6-4z"/></symbol><symbol id="i-cart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h5l4 17h18l4-12H12"/><circle cx="17" cy="32" r="2.5"/><circle cx="29" cy="32" r="2.5"/></symbol><symbol id="i-fountain" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32h24M11 32v-7h18v7M20 25V9M20 9c-5 0-8 4-9 9M20 9c5 0 8 4 9 9"/></symbol><symbol id="i-window" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="8" r="4"/><path d="M14 34l2-20h8l2 20zM12 18h16"/></symbol><symbol id="i-registers" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="17" width="26" height="15" rx="2"/><path d="M11 17v-7h12v7M12 24h4M19 24h4M26 24h3"/></symbol><symbol id="i-fitting" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h26M10 7c3 6-3 12 0 18s-1 6 0 9M17 7c3 6-3 12 0 18s-1 6 0 9M30 7v27"/></symbol><symbol id="i-access" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="7" r="2.5"/><path d="M15 12v10h10l4 9M15 16h9"/><path d="M12 19a8 8 0 1 0 11 10"/></symbol><symbol id="i-toys" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="22" r="3.5"/><circle cx="20" cy="10" r="4"/><circle cx="10" cy="28" r="4"/><circle cx="30" cy="28" r="4"/><path d="M20 14v4.5M13.5 26l3.5-2M26.5 26l-3.5-2"/></symbol><symbol id="i-service" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 29h22M12 29c0-6 3-11 8-11s8 5 8 11M20 18v-4M17 14h6M7 33h26"/></symbol><symbol id="i-thrift" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9a3 3 0 1 1 3 3c0 2 0 2-1 3L6 26h28L21 15"/></symbol><symbol id="i-books" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32V10h6v22M14 32V14h6v18M21 32l5-20 6 1.5-5 20M6 32h28"/></symbol><symbol id="i-gift" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="17" width="24" height="15"/><path d="M6 12h28v5H6zM20 12v20M20 12c-2-6-8-6-8-2s8 2 8 2M20 12c2-6 8-6 8-2s-8 2-8 2"/></symbol><symbol id="i-samples" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23h13v10H9zM9 23l6-6h13l-6 6M22 33l6-6V17M18 20V6"/></symbol><symbol id="i-stockroom" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13l14-6 14 6v16l-14 6-14-6zM6 13l14 6 14-6M20 19v16"/></symbol></svg>
 
   <div class="rth-topline">
-    <a class="backlink" href="excursions.html">&larr; back to Excursions</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="excursions.html">&larr; back to Excursions</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="rth-trail">Stimpunks.World &middot; Excursions &middot; Infodumplings, Thursday 5 November 2026</p>
   </div>
 
@@ -131,21 +147,6 @@
     <p><strong>This shop is virtual, and virtual is real.</strong> For some of us it is the world we get to be out in, and everybody in here is really here. Everything on the shelves is hypothetical: nothing in here costs actual money, and nothing costs actual <a href="https://stimpunks.org/glossary/spoon-theory/">spoons</a>. (The one exception is <a href="#stimpunks-shop">the Stimpunks shop</a> by the front door, which is clearly signed and easy to walk past.) Every shelf holds a question instead of a product, and every one of them is optional and just for fun: take as many or as few as you like, or none.</p>
     <p><strong>There are two ways through.</strong> With the lights low, every question is laid out in one list, in the order we’ll go through them together. With the lights off, the shop has closed for the night and you hunt for them: go from department to department and look in places, and the question hidden there turns up where you looked. Nothing makes a sound, nothing jumps out, and the shop counts nothing you find.</p>
   </header>
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
   <section class="rth-come" aria-labelledby="come-h">
     <h2 id="come-h">Come as you are</h2>
     <p>No dress code, no membership card and no fee at the door. Pajamas, hoodies, blankets, costumes, camera off, lying down: all of it is shopping attire here. There are no expectations of you and no judgements about you.</p>

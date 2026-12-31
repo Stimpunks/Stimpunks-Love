@@ -49,7 +49,23 @@
 <main id="main" class="dn-road">
 
   <div class="dn-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. This road has no ambient layer at any setting: the lamp is on at Gentle because it is the light in here rather than an effect, and nothing else moves, because nothing on a street at four in the morning does.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="dn-topline__note">the street is named after somebody</p>
   </div>
 
@@ -180,19 +196,6 @@
     </ul>
     <p class="dn-note"><b>Rights.</b> Danny the Street, the Doom Patrol, the Men from N.O.W.H.E.R.E. and the Bureau of Normalcy are DC Comics&rsquo;. The <i>Doom Patrol</i> television series is Warner Bros. Discovery&rsquo;s. We claim none of it, reproduce none of it, and name it here for the same reason we name everything else: attribution is a licence rather than a house style, and the cheapest thing on any page.</p>
   </section>
-
-  <div class="dn-desk">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. This road has no ambient layer at any setting: the lamp is on at Gentle because it is the light in here rather than an effect, and nothing else moves, because nothing on a street at four in the morning does.</p>
-    </div>
-  </div>
 
   <!-- The job board's marker for this room. Written by tools/make-guild.py out
        of data/quests.json; the same file writes the entry on

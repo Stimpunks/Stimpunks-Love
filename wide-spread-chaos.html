@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="wsc-topline">
-    <a class="backlink" href="natures-contribution.html">&larr; back to the stile</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="natures-contribution.html">&larr; back to the stile</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in the garden, nothing moves even then, wind or no wind.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="wsc-trail">Nature&rsquo;s Contribution &middot; east of the stile &middot; a windy day</p>
   </div>
 
@@ -49,21 +65,6 @@
     <h1>Wide-Spread Chaos Gardens</h1>
     <p class="wsc-sub">Food and flowers from seed thrown on a windy day and left to come up how it likes, with a bench in the middle of it.</p>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in the garden, nothing moves even then, wind or no wind.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <p class="wsc-lede">It is a bright, clear day with a wind blowing across the garden from the left, and <strong>everything in it leans the same way</strong>: the stems, the flowers on top of them, the grass, and the seed still in the air. There is no cloud anywhere and nothing in a row. Nobody decided where any of it would go: a mix of seed was thrown into the wind, what came up came up where it landed, and what did best this year is what gets thrown again next year.</p>
 

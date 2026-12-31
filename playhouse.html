@@ -36,7 +36,23 @@
 
 <main id="main" class="wrap" style="padding-bottom:40px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <header style="display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between;">
     <div style="flex:1 1 420px;">
@@ -167,7 +183,7 @@
       </button>
     </li>
     <li>
-      <button type="button" class="toy toy--lilac" data-toy="info" data-dumps="[{&quot;subject&quot;: &quot;Esmx the Porkypine&quot;, &quot;parts&quot;: [&quot;Esmx is our porcupine. Stimpunks commissioned them and holds the rights; Kaya Oldaker drew them, and that stays true however many times anybody redraws the quills.&quot;, &quot;Porcupines are not aggressive and cannot fire a quill at anybody, which is the part everybody gets wrong. The quills are for being left alone with.&quot;, &quot;This is the point of the mascot rather than a fact that came with it: a defended animal is not a hostile one, and being hard to approach is not the same as being unwilling.&quot;]}, {&quot;subject&quot;: &quot;pebbling&quot;, &quot;parts&quot;: [&quot;Pebbling is sending somebody a small thing because it made you think of them. A link, a picture, a fact about crows.&quot;, &quot;The locution is Amythest Schaber’s. We documented it in 2022 and Helen Edgar wrote it up at Autistic Realms in 2023, and it is named for the gentoo penguin, who brings a stone.&quot;, &quot;What makes it pebbling rather than trading is that nothing is owed back. There is no tally, which is why the cabinet in our arcade does not keep one.&quot;]}, {&quot;subject&quot;: &quot;the word stimpunk&quot;, &quot;parts&quot;: [&quot;A stimpunk is somebody who stims in public and does not apologise for the room it takes up. It is our word and it is on our glossary.&quot;, &quot;The punk half is doing the ordinary thing loudly on purpose, in a world that would rather you did it where nobody can see.&quot;, &quot;Which is roughly the argument this entire website is: you can have the volume and the access at the same time, and the dial in the corner is us proving it.&quot;]}]">
+      <button type="button" class="toy toy--lilac" data-toy="info" data-dumps="[{&quot;subject&quot;: &quot;Esmx the Porkypine&quot;, &quot;parts&quot;: [&quot;Esmx is our porcupine. Stimpunks commissioned them and holds the rights; Kaya Oldaker drew them, and that stays true however many times anybody redraws the quills.&quot;, &quot;Porcupines are not aggressive and cannot fire a quill at anybody, which is the part everybody gets wrong. The quills are for being left alone with.&quot;, &quot;This is the point of the mascot rather than a fact that came with it: a defended animal is not a hostile one, and being hard to approach is not the same as being unwilling.&quot;]}, {&quot;subject&quot;: &quot;pebbling&quot;, &quot;parts&quot;: [&quot;Pebbling is sending somebody a small thing because it made you think of them. A link, a picture, a fact about crows.&quot;, &quot;The locution is Amythest Schaber’s. We documented it in 2022 and Helen Edgar wrote it up at Autistic Realms in 2023, and it is named for the gentoo penguin, who brings a stone.&quot;, &quot;What makes it pebbling rather than trading is that nothing is owed back. There is no tally, which is why the cabinet in our arcade does not keep one.&quot;]}, {&quot;subject&quot;: &quot;the word stimpunk&quot;, &quot;parts&quot;: [&quot;A stimpunk is somebody who stims in public and does not apologise for the room it takes up. It is our word and it is on our glossary.&quot;, &quot;The punk half is doing the ordinary thing loudly on purpose, in a world that would rather you did it where nobody can see.&quot;, &quot;Which is roughly the argument this entire website is: you can have the volume and the access at the same time, and the dial at the top of the page is us proving it.&quot;]}]">
         <strong>THE INFODUMP</strong>
         <span class="toy__what">Press it and it tells you about a thing. Press it again and it tells you more about that thing. When it runs out of that thing it starts on the next one, because that is also what happens.</span>
         <span class="toy__said" aria-hidden="true" hidden></span>
@@ -193,17 +209,6 @@
         <p>A voice identifies you as surely as a face does, so this keeps the same promises the <a href="polaroids.html">polaroid wall</a> makes: you say how you want to be named or stay anonymous, the room says whose yell it was out loud, your recording carries no onward licence, and one message takes it down without a conversation.</p>
         <p style="margin:0;">Send it through the <a href="https://stimpunks.org/contact/">Stimpunks contact page</a> or in our <a href="https://stimpunks.org/community/">community</a>.</p>
       </section>
-
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-      </div>
     </div>
   </div>
 

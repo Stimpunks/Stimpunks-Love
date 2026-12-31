@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="lbw-topline">
-    <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this burrow, the fox breathes in its sleep only at MAX GLITTER, and a fidget squashes only when you press it, and never at Gentle.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="lbw-trail">pitch 07 &middot; under the roots &middot; in the wood</p>
   </div>
 
@@ -95,21 +111,6 @@
 
   <section class="lbw-part lbw-coffee" aria-labelledby="lbw-coffee-h">
     <h2 id="lbw-coffee-h">The coffee machine</h2>
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this burrow, the fox breathes in its sleep only at MAX GLITTER, and a fidget squashes only when you press it, and never at Gentle.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
     <p>On the ledge by the mouth, a coffee machine with a grinder on top, a shelf of beans in jars, and <strong>lots of cups</strong> hanging on hooks under it, no two alike. <strong>Help yourself.</strong> Pick a bean, grind it fresh, pour a cup, and take it back to the cushions: nothing is for sale in here and nobody is keeping a tally of cups. The beans come from all over, and each jar says where it grew, how it is roasted and how strong it is, one to ten, which is the burrow&rsquo;s own scale and nobody&rsquo;s standard. The tasting words are ours, the way a bag of beans describes itself.</p>
     <!-- lbw:coffee:begin -->
     <ul class="lbw-beans">

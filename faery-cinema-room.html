@@ -40,7 +40,23 @@
 <main id="main" class="cin">
 
   <div class="cin-top">
-    <a class="backlink" href="faery-yurt.html#cinema">&larr; back into the yurt</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#cinema">&larr; back into the yurt</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. In here MAX turns the reels on the projector; nothing else moves unless you ask it to, below, and the light from the box never flickers.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="cin-top__note">off the Faery Yurt &middot; through the cinema door &middot; house lights down</p>
   </div>
 
@@ -123,16 +139,6 @@
   </header>
 
   <section>
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. In here MAX turns the reels on the projector; nothing else moves unless you ask it to, below, and the light from the box never flickers.</p>
-    </div>
     <!-- Join the Faeries and Grow a garden, the yurt's two switches, as in the
          Reading Room and the Music Room: yurt-garden.js finds the box by its
          data attribute. Hidden with no script, because without one they would

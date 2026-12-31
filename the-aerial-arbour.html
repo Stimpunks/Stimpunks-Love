@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="aar-topline">
-    <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this tent, only the silks, the hoop and the pole sway, and only at MAX GLITTER. The fairy lights stay steady at every setting.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="aar-trail">pitch 06 &middot; under the canvas &middot; beside a tree</p>
   </div>
 
@@ -129,21 +145,6 @@
     <p>The brief is Rowena&rsquo;s, passed on by Helen Edgar on 2026-11-05: a round circus tent near a tree, with ropes and rope ladders, aerial poles, aerial hoops and aerial silks hanging inside it from a tree inside it, and a tightrope; a hammock and beanbags to chill out on, very cosy, fairy lights inside it; deep purples, pinks and silver, dark pink and dark blue or teal; like the Faery Yurt next door, but more colourful. On 2026-11-09 Helen asked for soft fluffy blankets on the floor and more cushions and beanbags. The name is Helen&rsquo;s pick from a few of ours: aerial for everything that hangs off the tree, and an arbour for the shelter of its branches. It is Rowena&rsquo;s to change. The drawing and the words here were written for this room, and nobody is drawn in it. The photographs are Rowena&rsquo;s and their photographer&rsquo;s, not under this site&rsquo;s licence, and come down whenever either of them asks.</p>
     <p>The name and the headings are set in <strong>Emilys Candy</strong>, by Neapolitan, and every word that is read in <strong>Quattrocento Sans</strong>, by Impallari Type, both under the SIL Open Font License 1.1, read off their own records in Google Fonts&rsquo; repository.</p>
   </section>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this tent, only the silks, the hoop and the pole sway, and only at MAX GLITTER. The fairy lights stay steady at every setting.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <!-- quest:aar-ribbon:begin -->
   <details class="quest" data-quest="aar-ribbon" data-code="ARBOUR" data-accept="abirch|abirchtree|asilverbirch|atree|birch|birchtree|silverbirch|thebirch|thebirchtree|thesilverbirch|thetree|tree">

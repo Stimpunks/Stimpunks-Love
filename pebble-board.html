@@ -39,7 +39,23 @@
 
 <main id="main" class="wrap" style="padding-bottom:52px;">
 
-  <a class="backlink" href="index.html">&larr; back to the street</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Gentle takes the scatter out of the cards and leaves every one of them, and everything written on them, exactly where it was.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <!-- THE FIXTURE. Everything from .pb-board to the rack belongs to the street
        and stays put across every edition; the paper inside .pb-cork is the
@@ -645,17 +661,6 @@
     <p style="margin-top:12px;">We share our soul <a href="https://stimpunks.org/glossary/samefood/">samefoods</a>. We share our <a href="https://stimpunks.org/glossary/special-interest/">SpIns</a>. We share our fandom. We share artifacts of our <a href="https://stimpunks.org/glossary/constructionism/">constructionism</a>. We share joy, sorrow, anger and pride, the silly and the serious, our truth and our lived experience. We share to remember and we share to forget. We share to cope, and to make a community out of it. This is show-and-tell.</p>
     <p style="margin-top:12px;">The board rotates when there is a new gathering, not on a clock. Nothing here plays until you press it, and every label says how long it runs before you do.</p>
   </section>
-
-  <div class="dial" style="margin:34px 0 0;max-width:420px;">
-    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-    <div class="dial__row" role="group" aria-labelledby="dial-label">
-      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-    </div>
-    <p class="dial__note" aria-live="polite"></p>
-    <p class="dial__fine">Gentle takes the scatter out of the cards and leaves every one of them, and everything written on them, exactly where it was.</p>
-  </div>
 
 
   <!-- The job board's marker for this room. Written by

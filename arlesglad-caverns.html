@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:48px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="index.html">&uarr; back up to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&uarr; back up to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">under the street &middot; lift and stair &middot; hold the rail</p>
   </div>
 
@@ -72,21 +88,6 @@
   </div>
 
   <section class="cav-ledge">
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
     <h2 id="what-is-down-here">What is down here</h2>
     <ul>
       <li><strong>The deeper you go, the steadier it gets.</strong> A cave keeps its weather out. At the real Carlsbad Caverns, the <a href="https://www.nps.gov/cave/learn/nature/weather.htm">National Park Service measures</a> the Big Room at an average of 56&deg;F (13&deg;C), moving a little with the seasons, and the lowest point at a constant <!-- frosty:temp:begin -->68&deg;F (20&deg;C)<!-- frosty:temp:end --> with the air close to saturated all year. So everything down here needs something to hold still: a cellar, a crop that grows in the dark, a light that only shows without one, warm water that holds you up, and a room at the bottom that is simply the steady part.</li>

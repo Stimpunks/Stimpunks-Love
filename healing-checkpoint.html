@@ -54,7 +54,22 @@
 <main id="main" class="hc-room">
 
   <div class="hc-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. In here it moves the steam over the water and nothing else &mdash; the light in the floor is on at every setting, because it is the room rather than an effect.</p>
+      </div>
+    </div>
+    <!-- dial:end -->
     <p class="hc-topline__note">a door on the street &middot; and a stair up from the guild</p>
   </div>
 
@@ -311,18 +326,6 @@ I do not know when. That is not a no forever, and it is not a yes with a date on
       <h2 id="who-made-this-quiet">Who made this quiet</h2>
       <p class="hc-note">The appreciation at the top is built out of <a href="https://stimpunks.org/glossary/rest/">our own Rest entry</a>, and the people quoted there are quoted here by name: <b>Fergus Murray</b>, <b>Tricia Hersey</b> and <b>The Nap Ministry</b>. <b>Kristina Daniele</b>&rsquo;s poem and the <a href="https://affecttheverb.com/disabledandhere">Disabled And Here</a> illustrations by <b>Jonathan Soren Davidson</b> and <b>Campbell Royales</b> are on that page and are deliberately not copied onto this one. The trope is <a href="https://tvtropes.org/pmwiki/pmwiki.php/Main/HealingCheckpoint">TV Tropes&rsquo;</a> name for a thing games have always had. This room sets <b>Quicksand</b> and <b>Rubik</b>, both under the SIL Open Font License, credited with everything else in the <a href="liner-notes.html">liner notes</a>.</p>
       <p class="hc-note"><a href="index.html">The street</a> &middot; <a href="adventurers-guild.html">The Adventurer&rsquo;s Guild</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="changelog.html">Changelog</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street.</p>
-    </div>
-    <div class="hc-desk__half">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. In here it moves the steam over the water and nothing else &mdash; the light in the floor is on at every setting, because it is the room rather than an effect.</p>
-      </div>
     </div>
   </div>
 

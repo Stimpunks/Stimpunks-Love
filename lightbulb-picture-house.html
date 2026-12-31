@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="lph-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the popcorn in the second row, popping. The bulbs never flicker.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="lph-trail">on the street &middot; every screening relaxed &middot; house lights up &middot; captions on</p>
   </div>
 
@@ -965,19 +981,6 @@
     <p><strong>Every film belongs to the people who made it</strong>, named on its card wherever the film&rsquo;s own description names them, and to the channel that published it. None of them is affiliated with Stimpunks and none of them endorses us. <strong>Nothing here is hosted by us</strong>: every film is on YouTube, and nothing reaches YouTube until you press play. Every playlist here is ours, on <a href="https://www.youtube.com/@stimpunks">our own channel</a>. <strong>The words on the rack are ours</strong>, written from the films themselves rather than from their titles.</p>
     <p><strong>The name is borrowed from a film</strong>, <a href="https://www.youtube.com/watch?v=3O6hy-usIug">Lightbulb Moments: Being Autistic</a>, by Thriving Autistic, which is on Screen One and on the rack.</p>
     <p class="lph-further">The name over the door is Limelight, by Nicole Fally and Sorkin Type, an Art Deco face of the kind cut into a picture house&rsquo;s fascia; everything you read is Outfit, by Smartsheet Inc and Rodrigo Fuenzalida. Both under the SIL Open Font License. More in the <a href="liner-notes.html#lightbulb-picture-house">liner notes</a>.</p>
-  </section>
-
-  <section class="lph-part lph-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the popcorn in the second row, popping. The bulbs never flicker.</p>
-    </div>
   </section>
 
   <!-- The job board's marker for this room. Written by

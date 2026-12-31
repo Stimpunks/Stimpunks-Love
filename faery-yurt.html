@@ -45,7 +45,23 @@
   </div>
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:8px;">
-    <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen&rsquo;s call, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like and it stays down. In here MAX lights the fairy lights and turns the record, turns Gibbles&rsquo; wheel, brings one moth to the lantern under the crown, flutters the wings in the basket by the door, silvers the lights on the night of a full moon, makes the amber and amethyst glow in the Alchemist&rsquo;s Arch, and at midwinter lets the snow fall past the crown; nothing else in the yurt moves unless you ask it to, below.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p style="margin:0;font-size:14px;color:var(--tallow-3);">pitch 01 &middot; the door is a flap and it is open</p>
   </div>
 
@@ -132,16 +148,6 @@
   </section>
 
   <section>
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen&rsquo;s call, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like and it stays down. In here MAX lights the fairy lights and turns the record, turns Gibbles&rsquo; wheel, brings one moth to the lantern under the crown, flutters the wings in the basket by the door, silvers the lights on the night of a full moon, makes the amber and amethyst glow in the Alchemist&rsquo;s Arch, and at midwinter lets the snow fall past the crown; nothing else in the yurt moves unless you ask it to, below.</p>
-    </div>
     <!-- Join the Faeries and Grow a garden, Helen's ask, 2026-10-14: two switches,
          off until pressed and then at every setting, written by yurt-garden.js.
          Hidden with no script, because without one they would do nothing. -->

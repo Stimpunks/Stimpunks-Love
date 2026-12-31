@@ -35,7 +35,23 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:840px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <h1>Architecture</h1>
   <p class="lede">Stimpunks.World is a directory of static files that Netlify serves as they are, deployed by a push to <code>main</code>. The CB&rsquo;s functions and one storage area are the only parts that run on a server. This page is the code and the hosting; <a href="design.html">How this site is made</a> is the why. <strong>Last updated 2026-10-04.</strong></p>
@@ -70,21 +86,6 @@
     <p class="arch-link"><span aria-hidden="true">↓ </span>only after a press</p>
     <div class="arch-box"><p><strong>Third parties</strong>youtube-nocookie.com, open.spotify.com, embed.music.apple.com, embed.tidal.com and videopress.com for players; 8x8.vc for calls, the only thing given the camera and microphone; the band&rsquo;s own site for The Small Hours&rsquo; audio.</p></div>
   </figure>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <h2 id="hosting">Hosting and deploy</h2>
   <p>Netlify serves the repository root as it is, and a push to <code>main</code> is a deploy: live in a minute or two, with no staging step and no review. There is no bundler. One thing is done to the files on their way out: <code>tools/split-css.mjs</code> cuts <code>love.css</code> into a base and a part for each page, so somebody walking into a room downloads that room&rsquo;s styles and not the whole street&rsquo;s. In a room the CB&rsquo;s theme colours come last, at the foot of the page, so it draws without waiting for them. The two 3D streets draw every room, so they and the two pop-out windows get the whole of it, without its comments. Everything else goes out exactly as it is in the repository. If the tool is unsure of anything it changes nothing.</p>

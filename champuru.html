@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="chp-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in the lane, nothing moves even then.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="chp-trail">Stimpunks.World &middot; a lane off the street &middot; a table in the shade</p>
   </div>
 
@@ -49,21 +65,6 @@
     <h1>Champuru</h1>
     <p class="chp-sub">Mediterranean and Okinawan cooking, and what comes of mixing the two on one plate.</p>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in the lane, nothing moves even then.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <p class="chp-lede">Both shores have this lane. A whitewashed wall stands in full sun on one side, and on the other a wall of coral stone under a red-tiled eave stands in shade, with bougainvillea over the top of both and a strip of sea at the end. The table is set in the shade, and <strong>no sun lands on it at all</strong>: everything at the table is lit by the sunlit wall across the lane, so every lit face looks towards that wall, every shadow is soft and falls away from it, and the shade itself is the colour of the sky.</p>
 

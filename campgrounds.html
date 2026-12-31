@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:48px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this field, nothing moves even then.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">off the street &middot; past the treeline &middot; no gate, no bell</p>
   </div>
 
@@ -531,18 +547,6 @@
       <h2 id="why-there-is-a-field-at-all">WHY THERE IS A FIELD AT ALL</h2>
       <p style="margin:0 0 12px;color:var(--lichen);"><a href="danny-the-street.html">Danny the Street</a> rearranges themselves for whoever needs sheltering, and for some of us that shape is not a street. A row of lit storefronts is a wonderful place to be and an exhausting place to live, and a site that only had one of those would be telling its own quiet people that the loud room is the only room.</p>
       <p style="margin:0;color:var(--lichen);">So the street kept its doors and grew an edge. Out here the type is bigger, the ground is cold, and there is exactly one thing to read at a time. <a href="index.html">The street is still there</a> when you want it.</p>
-    </div>
-    <div style="flex:0 1 340px;">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this field, nothing moves even then.</p>
-      </div>
     </div>
   </section>
 

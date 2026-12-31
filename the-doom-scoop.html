@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="ds-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. The news does enough of that, and the loudest thing in the room is whichever scoop you put on.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="ds-trail">on the street &middot; after closing &middot; the cabinet light is on</p>
   </div>
 
@@ -2261,19 +2277,6 @@
     <h2 id="ds-whose-h">Whose this all is</h2>
     <p><strong>The sources are Ryan Boren&rsquo;s</strong>, in his groups and his order: the independent news, the late-night shows and the YouTubers he watches. <strong>Every video is its channel&rsquo;s</strong>, every headline is written by whoever posted it, and every scoop names the channel it is on. None of these channels, shows or sites is affiliated with Stimpunks, and none of them endorses us; a source being in the cabinet is not Stimpunks vouching for everything on it. The full list, with links, is in the <a href="liner-notes.html#doom-scoop">liner notes</a>.</p>
     <p class="ds-further">The room&rsquo;s name is lettered in Leckerli One, by Gesine Todt, and everything else is Onest, by Dmitri Voloshin and Andrey Kudryavtsev, both under the SIL Open Font License.</p>
-  </section>
-
-  <section class="ds-part ds-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. The news does enough of that, and the loudest thing in the room is whichever scoop you put on.</p>
-    </div>
   </section>
 
   <!-- The job board's marker for this room. Written by

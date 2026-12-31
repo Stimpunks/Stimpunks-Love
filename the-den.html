@@ -40,7 +40,23 @@
 <main id="main" class="den">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:10px;">
-    <a class="backlink" href="jungle-room.html">&larr; back through the leaves</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="jungle-room.html">&larr; back through the leaves</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the waterfall.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="den-note" style="margin:0;">off the Jungle Room &middot; through the back &middot; mind the carpet</p>
   </div>
 
@@ -328,18 +344,6 @@
     <div style="flex:1 1 320px;">
       <h2 id="who-made-this-noise">Who made this noise</h2>
       <p class="den-note">The songs are Elvis Presley&rsquo;s recordings and the songwriters&rsquo; compositions; the writers are named on every cut above and again in the <a href="liner-notes.html">liner notes</a>. Neither the Presley estate, Graceland, RCA nor any of the writers is affiliated with Stimpunks and none of them endorses us. The track list, the session dates and the album attributions came off the two albums&rsquo; own articles; every video id was resolved against YouTube and then checked on its own watch page before it went in. <strong>Nothing here is hosted by us.</strong> The room around them is ours: <a href="https://stimpunks.org/">Stimpunks Foundation</a>, CC BY-SA 4.0.</p>
-    </div>
-    <div style="flex:0 1 340px;">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the waterfall.</p>
-      </div>
     </div>
   </section>
 

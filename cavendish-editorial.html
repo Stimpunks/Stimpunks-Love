@@ -34,13 +34,29 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/cavendish-editorial.html#webpage","url":"https://stimpunks.world/cavendish-editorial.html","name":"The Editorial Room — Stimpunks.World","description":"Behind the Editorial door at Cavendish Coworking: a designer’s light table in a dark studio, where words and design are checked before they go out into the world, the Watering Hole’s waterhole, otter and jelly cams laid on the glass like film, and a call for everybody on the CB.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
 <!-- structured-data:end -->
 </head>
-<body data-dial="late" class="edroom" id="top">
+<body class="edroom" id="top">
 <a class="skip" href="#main">Skip to the Editorial Room</a>
 
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="cavendish-coworking.html#door-editorial">&larr; back through the Editorial door</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="cavendish-coworking.html#door-editorial">&larr; back through the Editorial door</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">the lamps are off &middot; the table is on</p>
   </div>
 
@@ -101,21 +117,6 @@
       </svg>
     </div>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
 <!-- ed-lede:begin -->
   <p class="lede">The Editorial meeting is where we work on the Stimpunks website and print materials — writing, editing, and designing for publication. Whether you’re a writer, editor, designer, or someone who just cares deeply about how we communicate, join us.</p>

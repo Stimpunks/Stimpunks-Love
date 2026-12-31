@@ -44,7 +44,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="es-topline">
-    <a class="backlink" href="town-hall.html#door-executive-session">&larr; back to the Town Hall</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="town-hall.html#door-executive-session">&larr; back to the Town Hall</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="es-trail">through a door off the rotunda &middot; after everybody else has gone</p>
   </div>
 
@@ -92,21 +108,6 @@
   <p class="es-lede">For those with the board role only.</p>
 
   <section class="es-part" aria-labelledby="es-what-h">
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
     <h2 id="es-what-h">What an executive session is</h2>
     <p><strong>It is the board meeting without staff.</strong> A board closes the door for part of its meeting to talk through what cannot be talked through with everybody there: a review of the chief executive&rsquo;s work, what staff are paid, a concern about somebody&rsquo;s conduct, a conversation with the auditor. Sometimes the chief executive is asked to stay for part of it, and sometimes an adviser is asked in for one item.</p>
     <p><a href="https://boardsource.org/resources/executive-sessions/">BoardSource&rsquo;s guide to executive sessions</a>, which this room is built on, recommends:</p>

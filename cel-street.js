@@ -3754,7 +3754,7 @@ function start() {
   // hidden are left out. It is drawn only in a headset, and only on a press
   // of its tiles does it change. A room that says reader: false has none.
   var READ_SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, SVG: 1, svg: 1, BUTTON: 1, INPUT: 1, SELECT: 1, TEXTAREA: 1, LABEL: 1, IFRAME: 1, VIDEO: 1, AUDIO: 1, CANVAS: 1, NAV: 1, FOOTER: 1, FORM: 1, DIALOG: 1 };
-  var READ_OUT = '.dial-dock, .dial, .signoff, .quest, .skip, .hlink, .cozy, [hidden], [aria-hidden="true"], [data-cb-dock], .backlink, .cb-host';
+  var READ_OUT = '.navline, .dial, .signoff, .quest, .skip, .hlink, .cozy, [hidden], [aria-hidden="true"], [data-cb-dock], .backlink, .cb-host';
   var READ_HELD = 'A photograph hangs here on the room’s own page, and is shown only there.';
   // The photographs whose consent records say yes to this board ('headset' in
   // data/polaroids.json), written here by tools/make-cel-street.py. Do not

@@ -40,7 +40,23 @@
 <main id="main" class="lgh">
 
   <div class="lgh-top">
-    <a class="backlink" href="faery-yurt.html#looking-glass">&larr; back through the glass into the yurt</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#looking-glass">&larr; back through the glass into the yurt</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. In here MAX lets the candles in the glass glint, slowly. Everything on the mantelpiece works the same at every setting, and nothing in here ever flashes.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="lgh-top__note">off the Faery Yurt &middot; through the looking-glass &middot; everything the other way round</p>
   </div>
 
@@ -96,19 +112,6 @@
       <p class="lgh-lede">There is a looking-glass hanging in my yurt where the other rooms have wooden doors, and this is the other side of it. Everything you could see from the yurt is in here, back to front: the lattice, the lights, the candle. My yurt reads pale on dark; in here the glass gives it back dark on pale.</p>
     </div>
   </header>
-
-  <section>
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. In here MAX lets the candles in the glass glint, slowly. Everything on the mantelpiece works the same at every setting, and nothing in here ever flashes.</p>
-    </div>
-  </section>
 
   <section>
     <h2 id="the-other-way-round">The other way round</h2>

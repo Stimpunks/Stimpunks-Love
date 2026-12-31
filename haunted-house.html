@@ -42,7 +42,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="hh-topline">
-    <a class="backlink" href="the-outskirts.html">&larr; back to the road</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-outskirts.html">&larr; back to the road</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this house nothing moves at any setting, MAX GLITTER included, because the work lights are on, steadily, behind the set.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="hh-trail">past the last streetlight &middot; turning 09 &middot; the warehouse at the end &middot; the work lights left on behind the set</p>
   </div>
 
@@ -65,21 +81,6 @@
   <!-- hh:set:end -->
     <figcaption class="hh-front__words">The front of a house, standing inside a dark warehouse: a gable and walls made of painted plywood sheets, with timber props holding it up at both ends. Light comes through the thin seams where the sheets meet, round the edges of the door and under it, between the boards nailed over two windows and a round attic window, and through a cellar grating low in the wall. Nothing else is lit. Three painted steps lead up to the door, and on them is a pumpkin with a carved face that nobody has lit.</figcaption>
   </figure>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in this house nothing moves at any setting, MAX GLITTER included, because the work lights are on, steadily, behind the set.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <section class="hh-lede">
 <!-- hh:lede:begin -->

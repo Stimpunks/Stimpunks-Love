@@ -45,7 +45,23 @@
        data/cloud-atlas.json. Never hand-edit between the markers. -->
   <!-- cloud-atlas:begin -->
   <div class="cla-top">
-    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back down to the yurt and its map</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back down to the yurt and its map</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side and its stars twinkle. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="cla-top__note">nothing plays until you press</p>
   </div>
   <header class="cla-head">
@@ -170,18 +186,7 @@
     </div>
   </section>
 
-  <section class="cla-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side and its stars twinkle. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it.</p>
-    </div>
-  </section>
+  <!-- dial:says Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. At MAX the layers of cloud in the drawing at the top drift slowly from side to side and its stars twinkle. Nothing else in the room moves by itself, at any setting; a film moves once you have pressed it. -->
   <section class="cla-card cla-credits" aria-labelledby="cla-credits">
     <h2 id="cla-credits">Whose all this is</h2>
     <p>This room is Helen Edgar’s, asked for on 16 December 2026, on the way from her yurt up to David Gray-Hammond’s cabin. Cloud Atlas is David Mitchell’s novel, first published in 2004, and it is his: no line of it is printed here, and every sentence about it is ours. Stimpunks is not connected with David Mitchell, his publishers or the makers of the film. The drawing, the pictures, the quotations, the films and the music were chosen for Helen by Claude and checked that day; they are hers to swap. Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#cloud-atlas">the liner notes</a>.</p>

@@ -35,13 +35,29 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stimpunks.world/#website","name":"Stimpunks.World","url":"https://stimpunks.world/","description":"Queer without fear. Interdependent and here. Divergent and proud. Living out loud. One street, no two rooms alike, a garden through the gate in the wall, a campground past the treeline, and a dial that lets you decide how loud it gets. A Stimpunks Foundation site.","inLanguage":"en","publisher":{"@id":"https://stimpunks.org/#org"},"license":"https://creativecommons.org/licenses/by-sa/4.0/"},{"@type":"Organization","@id":"https://stimpunks.org/#org","name":"Stimpunks Foundation","url":"https://stimpunks.org/"},{"@type":"WebPage","@id":"https://stimpunks.world/fantasy-fancy-dress.html#webpage","url":"https://stimpunks.world/fantasy-fancy-dress.html","name":"Fantasy Fancy Dress — Stimpunks.World","description":"Through the curtain at the back of the Dopamine Dress-Up Den: a fancy dress shop for your bodymind. Faery wings in every size and colour, animal ears, tails and paws, bead necklaces, rings and bracelets, onesies, tiger, bear, dragon and unicorn dress-up suits and a onesie after one of your chimeras, and for Halloween bat wings, wolf ears, face paint and fangs, a staff, a broom or a lantern to hold, and mummy, skeleton, ghost, pumpkin, bat, clown, pirate and vampire suits, each saying how it feels and how it comes off. Bring your bodymind through from the Den, or meet somebody drawn at random, and take it back to the Den to keep.","inLanguage":"en","isPartOf":{"@id":"https://stimpunks.world/#website"},"publisher":{"@id":"https://stimpunks.org/#org"}}]}</script>
 <!-- structured-data:end -->
 </head>
-<body data-dial="late" class="fancy-dress" id="top">
+<body class="fancy-dress" id="top">
 <a class="skip" href="#main">Skip to the fitting</a>
 
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="ffd-topline">
-    <a class="backlink" href="dopamine-dress-up-den.html">&larr; back through the curtain to the Dress-Up Den</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="dopamine-dress-up-den.html">&larr; back through the curtain to the Dress-Up Den</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="ffd-trail">on the street &middot; the dopamine dress-up den &middot; through the curtain at the back</p>
   </div>
 
@@ -64,21 +80,6 @@
   <p class="ffd-lede">Behind the Dopamine Dress-Up Den, through a curtain, is a shop for dressing up: faery wings from small to enormous, animal ears on soft bands, tails, paws, bead necklaces, rings and bracelets, onesies, tiger, bear, dragon and unicorn suits, a onesie made after one of your <a href="chimera-obscura.html">chimeras</a>, and for Halloween, face paint and fangs, a staff, a broom, a wand, a lantern or a treat bucket to hold, and mummy, skeleton, ghost, pumpkin, bat, clown, pirate and vampire suits. <strong>Everything in here needs somebody to wear it</strong>, so it goes on a bodymind, the one you drew at <a href="bodymind-booth.html">the Bodymind Booth</a> and brought through, and never on the Dress-Up Den&rsquo;s valet stand. Every piece comes in every print and colourway the Dress-Up Den has, all black included, and <strong>nothing has to go with anything</strong>: a tiger suit with moth wings and bunny ears is a look.</p>
 
   <section class="ffd-fitting" aria-labelledby="ffd-fit-h" id="the-fitting">
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
     <h2 id="ffd-fit-h">The fitting</h2>
     <div class="ffd-fit">
       <div class="ffd-mirror-wrap">

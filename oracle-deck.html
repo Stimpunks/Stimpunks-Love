@@ -44,7 +44,23 @@
 <main id="main" class="wrap">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:8px;">
-    <a class="backlink" href="the-mopery.html">&larr; back to the Mopery</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-mopery.html">&larr; back to the Mopery</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. There is no ambient layer in this room at any setting: thirteen rectangles on a plain ground do not need one, and a deck that moved while you were reading it would be a different and much worse object.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <a class="backlink" href="index.html">the street &rarr;</a>
   </div>
 
@@ -203,19 +219,6 @@
   <section>
     <h2 id="where-the-pictures-came-from">Where the pictures came from</h2>
     <p class="orc-foot" style="margin-top:0;border:0;padding:0;">Every plate is a public domain work in the <a href="https://www.metmuseum.org/about-the-met/policies-and-documents/open-access">Metropolitan Museum of Art&rsquo;s Open Access collection</a>, which releases images of public domain works under CC0. One collection rather than thirteen scrapbook sources, because that is what lets this page make a single rights statement somebody could actually check &mdash; and the build refuses a plate whose object page is anywhere else. CC0 asks for nothing; Dürer, Mellan, Piranesi, Meryon, Goya, Redon and Bresdin are named on every card anyway, which is this street&rsquo;s habit and not their requirement. The card names, the questions and the notes are ours. It is all collected in the <a href="liner-notes.html">liner notes</a>.</p>
-  </section>
-
-  <section style="max-width:420px;">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. There is no ambient layer in this room at any setting: thirteen rectangles on a plain ground do not need one, and a deck that moved while you were reading it would be a different and much worse object.</p>
-    </div>
   </section>
 
 

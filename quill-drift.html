@@ -45,7 +45,23 @@
 
 <main id="main" class="wrap" style="padding-bottom:20px;">
 
-  <a class="backlink" href="arcade.html">&larr; BACK TO THE ARCADE</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="arcade.html">&larr; BACK TO THE ARCADE</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and nothing in this room makes a sound at all.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <header>
     <p class="arc-eyebrow">A CABINET IN THE ARCADE &middot; ONE PLAYER &middot; NO HIGH SCORES</p>
@@ -201,17 +217,6 @@
         <p>These do different jobs. The <strong>dial</strong> governs the room &mdash; the glow behind the cabinets, the marquee bulbs. Each cabinet has its own <strong>speed knob</strong>, and the player holds that.</p>
         <p style="margin-bottom:0;"><small>The dial picks the knob&rsquo;s starting position &mdash; Slow if you arrived on Gentle &mdash; and then stops having an opinion. All three speeds are here at every dial setting. A Gentle that quietly handed you a different game would be the &ldquo;lite version&rdquo; mistake with a joystick on it.</small></p>
       </section>
-
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and nothing in this room makes a sound at all.</p>
-    </div>
   </div>
 
 

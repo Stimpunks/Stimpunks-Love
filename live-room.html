@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="lvr-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. The red lamp stays lit and stays still, and the loudest thing in the room is whichever session you put on.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="lvr-trail">on the street &middot; the control room &middot; the red light is on</p>
   </div>
 
@@ -1607,19 +1623,6 @@
     <p><strong>The month under the desk is each studio&rsquo;s own channel</strong>, read every morning, and its titles are the channels&rsquo; own, as written.</p>
     <p>Every strip on the desk names the channel its video is on. Some are the show&rsquo;s own; the others are on channels that collect recordings, and two of those say in their own descriptions that the recording is not theirs. None of these artists, labels or channels is affiliated with Stimpunks, and none of them endorses us. The full list, with links, is in the <a href="liner-notes.html#live-room">liner notes</a>.</p>
     <p class="lvr-further">The room&rsquo;s name is written on masking tape in Just Another Hand, by Astigmatic, under the Apache License 2.0; everything else is B612, by Nicolas Chauveau, Thomas Paillot, Jonathan Favre-Lamarine and Jean-Luc Vinot, under the SIL Open Font License &mdash; a face drawn for the displays in an aircraft&rsquo;s cockpit, which is the nearest thing to the legend on a desk.</p>
-  </section>
-
-  <section class="lvr-part lvr-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. The red lamp stays lit and stays still, and the loudest thing in the room is whichever session you put on.</p>
-    </div>
   </section>
 
   <!-- The job board's marker for this room. Written by

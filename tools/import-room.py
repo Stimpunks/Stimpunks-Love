@@ -747,20 +747,6 @@ FORBID = {"img", "picture", "source", "iframe", "frame", "frameset", "object", "
           "video", "track", "form", "base", "portal", "applet"}
 COLOUR_ATTRS = {"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color", "bgcolor"}
 
-DIAL = """<div style="max-width:400px;margin:34px 0 0;">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>"""
-
-
 def between(text, begin, end):
     i = text.find(begin)
     j = text.find(end, i + 1) if i != -1 else -1
@@ -883,15 +869,13 @@ def main():
         problems.append(f"The description is {len(desc)} characters. Under 200: it is the door's blurb and "
                         "the share card's line, and a card that does not fit is refused.")
 
-    drop, dial_at, styles, scripts, gfonts = [], None, [], [], set()
+    drop, styles, scripts, gfonts = [], [], [], set()
     for n in nodes:
         if n.tag == "#root":
             continue
         if "data-preview-only" in n.attrs:
             if not any(n.inside(d) for d in drop):
                 drop.append(n)
-                if dial_at is None and n.inside(main_el) and n.tag not in ("script", "style"):
-                    dial_at = n
             continue
         if any(n.inside(d) for d in drop):
             continue
@@ -1151,7 +1135,7 @@ def main():
     for d in drop:
         if d.inside(main_el) and d is not main_el:
             main_edits = [e for e in main_edits if not (d.start <= e[0] < d.end)]
-            main_edits.append((d.start, d.end, DIAL if d is dial_at else ""))
+            main_edits.append((d.start, d.end, ""))
     inner = apply(src[main_el.open_end:main_el.close_start],
                   [(s - main_el.open_end, e - main_el.open_end, r) for s, e, r in main_edits])
     main_open = next(r for s, e, r in edits if s == main_el.start)
@@ -1206,13 +1190,12 @@ def main():
             "whole when they send a new version: change the artifact and import it again, never the lines "
             "between. The quest markers, the sign-off and everything in <head> are the street's. -->",
             main_open,
+            # tools/make-dials.py stands the Glitter dial beside it on the next run of check-all.sh
             '  <a class="backlink" href="index.html">&larr; back to the street</a>',
             f"<!-- import:{slug}:begin -->",
             inner.strip("\n"),
             f"<!-- import:{slug}:end -->",
         ]
-        if dial_at is None:
-            head.append("  " + DIAL)
         if quests:
             head.append(quests)
         head += [

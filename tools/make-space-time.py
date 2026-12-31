@@ -175,19 +175,9 @@ def facts(lines, where):
 
 
 def dial(words):
+    # tools/make-dials.py stands the dial in the nav line, with these words in it.
     return f"""
-  <section class="spt-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">{esc(words)}</p>
-    </div>
-  </section>"""
+  <!-- dial:says {esc(words)} -->"""
 
 
 def body():

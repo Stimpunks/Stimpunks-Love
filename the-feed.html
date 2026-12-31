@@ -40,7 +40,23 @@
 <main id="main" class="concourse">
 
   <div class="concourse__top">
-    <a class="backlink" href="index.html">&larr; back out to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back out to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes or plays until you say so &mdash; and in here, MAX GLITTER is a board that riffles before it settles.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="hall__where">Off the street &middot; one wire per feed &middot; nothing in here is live</p>
   </div>
 
@@ -241,18 +257,6 @@
       <h2 id="what-moves-in-here">What moves in here</h2>
       <p>At <b>Gentle</b> the boards are simply already showing their words, which is what a board does for almost all of its life. At <b>Regular</b> each row settles once as the page arrives &mdash; one flap, downward, and then still. At <b>MAX GLITTER</b> they riffle on the way to settling, the way a real board runs through half the alphabet before it finds the letter it wants.</p>
       <p class="hall__note"><b>Nothing in here flashes, strobes or pulses at any setting</b>, and nothing makes a sound. The words on every row are identical at all three: the dial takes away the clatter, never the arrivals.</p>
-    </div>
-    <div class="concourse__col concourse__col--dial">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes or plays until you say so &mdash; and in here, MAX GLITTER is a board that riffles before it settles.</p>
-      </div>
     </div>
   </section>
 

@@ -45,7 +45,23 @@
        data/horizons-cafe.json. Never hand-edit between the markers. -->
   <!-- horizons-cafe:begin -->
   <div class="hzc-top">
-    <a class="backlink" href="the-mountain-cabin.html">&larr; back through the door into David’s cabin</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-mountain-cabin.html">&larr; back through the door into David’s cabin</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Nothing in this room moves at any setting, so the dial changes only the rest of the street for you.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="hzc-top__note">nothing here is for sale on this page · every poster goes to Horizons</p>
   </div>
   <header class="hzc-head">
@@ -208,18 +224,7 @@
     </ul>
   </section>
 
-  <section class="hzc-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Nothing in this room moves at any setting, so the dial changes only the rest of the street for you.</p>
-    </div>
-  </section>
+  <!-- dial:says Nothing in this room moves at any setting, so the dial changes only the rest of the street for you. -->
   <section class="hzc-card hzc-credits" aria-labelledby="hzc-credits">
     <h2 id="hzc-credits">Whose all this is</h2>
     <p>This annexe was asked for by Helen Edgar on 16 December 2026, for David Gray-Hammond, whose cabin it opens off. It is his to keep, change or send back. Everything on the posters, the boards and the tables is NeuroHub Horizons’, the work of NeuroHub Connect CIC, made in partnership with Helen’s Autistic Realms. The words about each thing are ours, from what Horizons’ own pages said on the day they were read. Every photograph&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#horizons-cafe">the liner notes</a>.</p>

@@ -51,6 +51,61 @@
     document.addEventListener('love-intensity', show);
     breakButton(box);
     walkButtons(box);
+    navLine(box);
+  }
+
+  /* THE DIAL IN THE NAV LINE (Ryan, 2026-12-31). In every room the box is a
+     popover folded behind a word beside the way back, "Glitter dial: Regular",
+     which says the setting so nobody has to open it to know (tools/make-dials.py
+     writes the line). The switch and Bodymind break are links with a button's
+     role, so each wears its room's own way back; a button's keys are given to
+     them here. Whether it was open is not kept: every page starts folded. */
+  function navLine(box) {
+    var tog = document.querySelector('.dial-tog');
+    var brk = document.querySelector('.dial-break');
+    function press(a, fn) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+      a.addEventListener('keydown', function (ev) { if (ev.key === ' ') { ev.preventDefault(); a.click(); } });
+    }
+    if (brk) {
+      // Not inside a frame, breakButton's own rule; its other one, a page that
+      // says data-cb="off", is make-dials.py's, which leaves the link out.
+      var framed = true;
+      try { framed = window.top !== window.self; } catch (e) { /* framed by another site */ }
+      if (framed) brk.hidden = true;
+      press(brk, function () { takeBreak(brk); });
+    }
+    if (!tog || typeof box.showPopover !== 'function') return;
+    function open() { return box.matches(':popover-open'); }
+    function named() {
+      var low = lowNow(), level = levelNow();
+      tog.textContent = 'Glitter dial: ' + (low ? LOW_NAMES[low] : level === 'max' ? 'MAX' : LEVEL_NAMES[level]);
+    }
+    // Under its switch, inside the window's sides, in the page's own
+    // measure so it scrolls with the line.
+    function put() {
+      var t = tog.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+      var left = Math.max(10, Math.min(t.left, wide - box.offsetWidth - 10));
+      box.style.left = (left + window.scrollX) + 'px';
+      box.style.top = (t.bottom + window.scrollY + 6) + 'px';
+    }
+    // A press on the switch while it is open puts it away before the click
+    // arrives, and the click would open it again.
+    var was = false;
+    tog.addEventListener('pointerdown', function () { was = open(); });
+    press(tog, function () {
+      var shut = was || open();
+      was = false;
+      if (shut) { if (open()) box.hidePopover(); return; }
+      box.showPopover();
+      put();
+    });
+    box.addEventListener('toggle', function () { tog.setAttribute('aria-expanded', String(open())); });
+    window.addEventListener('resize', function () { if (open()) put(); });
+    named();
+    document.addEventListener('love-low', named);
+    document.addEventListener('love-intensity', named);
+    window.loveDial = { open: function () { if (!open()) { tog.scrollIntoView({ block: 'nearest' }); box.showPopover(); put(); } } };
   }
 
   /* WALK THIS ROOM (Ryan's ask, 2026-11-04): the sign-off's own links to this
@@ -272,7 +327,11 @@
     btn.className = 'dial__break';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.textContent = 'I need a bodymind break';
-    btn.addEventListener('click', function () { takeBreak(btn); });
+    btn.addEventListener('click', function () {
+      // The break's own window opens over everything, and the box is over the page too.
+      if (box.hidePopover && box.matches(':popover-open')) box.hidePopover();
+      takeBreak(box.hasAttribute('popover') ? document.querySelector('.dial-tog') || btn : btn);
+    });
     box.appendChild(btn);
   }
 
@@ -1596,7 +1655,7 @@
           tell(a, 'Link copied', 'Link to “' + name + '” copied.');
         }, function () {
           var framed = true;
-          try { framed = window.top !== window.self; } catch (e) { /* framed by somebody else */ }
+          try { framed = window.top !== window.self; } catch (e) { /* framed by another site */ }
           if (framed) { tell(a, 'Could not copy', 'This browser would not copy the link.'); return; }
           location.hash = h.id;
           tell(a, 'Copy it from the address bar', 'Could not copy. The link to “' + name + '” is in the address bar.');

@@ -718,18 +718,7 @@ ${samples_notes}
       <p class="fo-note">Everybody named on the shelves below, and nobody here. The family name, the designer, the licence and the classification of every face on this street are read out of that family&rsquo;s own record in <a href="https://github.com/google/fonts">github.com/google/fonts</a> by <code>tools/pull-foundry.py</code> and are not typed by us. This room itself sets <b>Stardos Stencil</b> and <b>Work Sans</b>, both under the SIL Open Font License, credited with everything else in the <a href="liner-notes.html">liner notes</a>.</p>
       <p class="fo-note"><a href="index.html">The street</a> &middot; <a href="the-mopery.html">The Mopery</a> &middot; <a href="liner-notes.html">Liner notes</a> &middot; <a href="changelog.html">Changelog</a> &middot; A <a href="https://stimpunks.org/">Stimpunks Foundation</a> street.</p>
     </div>
-    <div class="fo-desk__half">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. In here it moves the dust in the light and nothing else &mdash; the daylight through the roof is on at every setting, because it is the room rather than an effect. Nothing in this room flashes at any setting, and the bench does exactly the same thing at all three.</p>
-      </div>
-    </div>
+    <!-- dial:says Starts wherever your device says. In here it moves the dust in the light and nothing else &mdash; the daylight through the roof is on at every setting, because it is the room rather than an effect. Nothing in this room flashes at any setting, and the bench does exactly the same thing at all three. -->
   </div>
 
   <section class="fo-cases" aria-labelledby="fo-cases-h">

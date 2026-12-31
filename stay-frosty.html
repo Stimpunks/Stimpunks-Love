@@ -40,7 +40,22 @@
 <main id="main" class="wrap" style="padding-bottom:48px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="arlesglad-caverns.html">&uarr; back up the caverns</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="arlesglad-caverns.html">&uarr; back up the caverns</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">level B5 &middot; the bottom of the caverns &middot; nothing to do</p>
   </div>
 
@@ -59,21 +74,6 @@
   <div class="fro-wall" aria-hidden="true">
     <svg viewBox="0 0 600 140" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false"><circle cx="441" cy="126" r="2.0" fill="var(--cav-rail)" opacity=".35"/><circle cx="150" cy="66" r="1.3" fill="var(--cav-rail)" opacity=".9"/><circle cx="219" cy="77" r="0.9" fill="var(--cav-rail)" opacity=".35"/><circle cx="289" cy="117" r="0.9" fill="var(--cav-rail)" opacity=".35"/><circle cx="113" cy="106" r="0.9" fill="var(--cav-rail)" opacity="1"/><circle cx="265" cy="54" r="1.1" fill="var(--cav-rail)" opacity="1"/><circle cx="352" cy="86" r="2.6" fill="var(--fro-bead)"/><circle cx="465" cy="22" r="1.6" fill="var(--cav-rail)" opacity=".9"/><circle cx="413" cy="16" r="1.6" fill="var(--cav-rail)" opacity=".9"/><circle cx="79" cy="101" r="1.6" fill="var(--cav-rail)" opacity=".5"/><circle cx="32" cy="126" r="1.6" fill="var(--cav-rail)" opacity=".9"/><circle cx="454" cy="18" r="1.3" fill="var(--cav-rail)" opacity=".7"/><circle cx="464" cy="39" r="2.6" fill="var(--fro-bead)"/><circle cx="227" cy="65" r="2.0" fill="var(--cav-rail)" opacity="1"/><circle cx="230" cy="87" r="0.9" fill="var(--cav-rail)" opacity=".35"/><circle cx="462" cy="63" r="1.1" fill="var(--cav-rail)" opacity="1"/><circle cx="356" cy="131" r="1.3" fill="var(--cav-rail)" opacity=".9"/><circle cx="402" cy="106" r="1.5" fill="var(--fro-bead)"/><circle cx="472" cy="129" r="1.9" fill="var(--fro-bead)"/><circle cx="350" cy="61" r="2.0" fill="var(--cav-rail)" opacity=".7"/><circle cx="69" cy="38" r="2.2" fill="var(--fro-bead)"/><circle cx="443" cy="32" r="1.6" fill="var(--cav-rail)" opacity=".7"/><circle cx="145" cy="116" r="1.6" fill="var(--cav-rail)" opacity="1"/><circle cx="222" cy="94" r="1.6" fill="var(--cav-rail)" opacity=".7"/><circle cx="282" cy="119" r="0.9" fill="var(--cav-rail)" opacity=".7"/><circle cx="171" cy="99" r="1.1" fill="var(--cav-rail)" opacity=".35"/><circle cx="542" cy="104" r="2.6" fill="var(--fro-bead)"/><circle cx="477" cy="119" r="1.3" fill="var(--cav-rail)" opacity="1"/><circle cx="519" cy="19" r="2.0" fill="var(--cav-rail)" opacity=".7"/><circle cx="209" cy="49" r="0.9" fill="var(--cav-rail)" opacity=".5"/><circle cx="563" cy="46" r="2.2" fill="var(--fro-bead)"/><circle cx="276" cy="47" r="1.6" fill="var(--cav-rail)" opacity=".7"/><circle cx="95" cy="26" r="1.3" fill="var(--cav-rail)" opacity="1"/><circle cx="287" cy="26" r="1.6" fill="var(--cav-rail)" opacity=".7"/><circle cx="180" cy="112" r="1.9" fill="var(--fro-bead)"/><circle cx="317" cy="33" r="1.1" fill="var(--cav-rail)" opacity="1"/><circle cx="358" cy="131" r="1.7" fill="var(--fro-bead)"/><circle cx="44" cy="32" r="0.9" fill="var(--cav-rail)" opacity=".9"/><circle cx="78" cy="97" r="1.6" fill="var(--cav-rail)" opacity=".35"/><circle cx="268" cy="109" r="1.6" fill="var(--cav-rail)" opacity=".35"/><circle cx="342" cy="129" r="2.6" fill="var(--fro-bead)"/><circle cx="506" cy="67" r="1.3" fill="var(--cav-rail)" opacity="1"/><circle cx="116" cy="96" r="1.7" fill="var(--fro-bead)"/><circle cx="465" cy="16" r="1.1" fill="var(--cav-rail)" opacity="1"/><circle cx="76" cy="108" r="1.1" fill="var(--cav-rail)" opacity=".5"/><circle cx="150" cy="42" r="2.0" fill="var(--cav-rail)" opacity=".5"/><circle cx="254" cy="58" r="0.9" fill="var(--cav-rail)" opacity=".7"/><circle cx="484" cy="16" r="0.9" fill="var(--cav-rail)" opacity=".35"/><circle cx="178" cy="68" r="2.0" fill="var(--cav-rail)" opacity=".5"/><circle cx="14" cy="86" r="1.7" fill="var(--fro-bead)"/><circle cx="370" cy="14" r="1.3" fill="var(--cav-rail)" opacity=".9"/><circle cx="483" cy="43" r="1.5" fill="var(--fro-bead)"/><circle cx="273" cy="90" r="1.3" fill="var(--cav-rail)" opacity=".35"/><circle cx="227" cy="97" r="0.9" fill="var(--cav-rail)" opacity=".5"/><circle cx="316" cy="86" r="2.2" fill="var(--fro-bead)"/><circle cx="566" cy="19" r="1.1" fill="var(--cav-rail)" opacity=".9"/><circle cx="333" cy="110" r="1.6" fill="var(--cav-rail)" opacity=".35"/><circle cx="312" cy="108" r="1.5" fill="var(--fro-bead)"/><circle cx="282" cy="104" r="2.0" fill="var(--cav-rail)" opacity=".5"/><circle cx="197" cy="22" r="0.9" fill="var(--cav-rail)" opacity=".7"/><circle cx="306" cy="27" r="1.7" fill="var(--fro-bead)"/><circle cx="544" cy="11" r="1.7" fill="var(--fro-bead)"/><circle cx="92" cy="25" r="1.9" fill="var(--fro-bead)"/><circle cx="229" cy="132" r="2.6" fill="var(--fro-bead)"/><circle cx="82" cy="124" r="2.2" fill="var(--fro-bead)"/><circle cx="30" cy="33" r="1.3" fill="var(--cav-rail)" opacity=".9"/><circle cx="490" cy="66" r="1.6" fill="var(--cav-rail)" opacity=".9"/><circle cx="84" cy="131" r="2.6" fill="var(--fro-bead)"/><circle cx="362" cy="122" r="2.6" fill="var(--fro-bead)"/><circle cx="136" cy="119" r="2.0" fill="var(--cav-rail)" opacity=".9"/></svg>
   </div>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <!-- THE THERMOMETER, which is text and not a picture: a reading a screen
        reader cannot hear is not a reading. Written by tools/make-stay-frosty.py

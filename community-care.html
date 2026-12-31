@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="cmc-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and at MAX GLITTER the rain falls on the roof, and never under it.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="cmc-trail">on the street &middot; under the umbrellas &middot; raining on the roof &middot; come in out of it</p>
   </div>
 
@@ -63,21 +79,6 @@
   <!-- cmc:canopy:end -->
     <figcaption class="cmc-roof__words">Overhead, everybody&rsquo;s umbrellas, open and tied to one another and to the shopfronts either side, so that between them they make one roof. It is raining on top of it. Under here it is dry.</figcaption>
   </figure>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and at MAX GLITTER the rain falls on the roof, and never under it.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <section class="cmc-lede">
     <p>This is the room where you ask. Its channel on the CB is for asking for mutual aid, for peer support and for any other help you need, and for offering it to whoever asks. Nobody here is a professional, and nobody needs to be: everybody under these umbrellas is a peer, which means somebody who has been somewhere like where you are.</p>

@@ -47,7 +47,23 @@
        Never hand-edit between the markers. -->
   <!-- kaleidoscope:begin -->
   <div class="kld-top">
-    <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back to the yurt and its map</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="faery-yurt.html#yurt-map-h">&larr; back to the yurt and its map</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves by itself at any setting: the glass turns slowly only after you press Let it turn slowly, and never at Gentle.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="kld-top__note">paint a mandala · or look through it</p>
   </div>
   <header class="kld-head">
@@ -95,18 +111,7 @@
     <p class="kld__fine">Nothing in it moves unless you are painting, or have pressed Let it turn slowly, which turns the picture once round in a minute and a half and stops when you say or when you leave the tab; it never turns at Gentle. Nothing flashes. It keeps nothing and sends nothing: Save it as a picture is a download to your own device. Seen through the glass a photograph is changed, which its licence allows; each one hangs below as it really is, with whose it is.</p>
   </section>
 
-  <section class="kld-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves by itself at any setting: the glass turns slowly only after you press Let it turn slowly, and never at Gentle.</p>
-    </div>
-  </section>
+  <!-- dial:says Starts at MAX GLITTER in here, Helen’s call for her rooms, unless you have set the dial yourself or your device asks for less motion; turn it down whenever you like. Nothing in this room moves by itself at any setting: the glass turns slowly only after you press Let it turn slowly, and never at Gentle. -->
   <section class="kld-card kld-credits" aria-labelledby="kld-credits">
     <h2 id="kld-credits">Whose all this is</h2>
     <p>The Kaleidoscope is Helen Edgar’s, asked for on 11 December 2026 and given a room of its own the next day. The glass is a canvas drawn in your own browser, and its paints are her yurt’s own colours. Every picture&rsquo;s maker and licence is under it, and all of them are in <a href="liner-notes.html#the-star-window-and-the-kaleidoscope">the liner notes</a>.</p>

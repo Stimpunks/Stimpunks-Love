@@ -40,7 +40,23 @@
 <main id="main" class="terraces">
 
   <div class="src-topline">
-    <a class="backlink" href="the-feed.html">&larr; back down to The Feed</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-feed.html">&larr; back down to The Feed</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the terraces, nothing moves even then.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="src-trail">Behind The Feed &middot; up the hill &middot; where it all comes from</p>
   </div>
 
@@ -458,21 +474,9 @@
     <p>The repositories are <a href="https://stimpunks.org/">Stimpunks Foundation</a>&rsquo;s, several of them made with <b>Helen Edgar</b> of Autistic Realms and More Realms. They are kept on GitHub, which is not affiliated with this street. Every commit&rsquo;s words belong to whoever wrote them, and this room holds only their first lines. The credits are in the <a href="liner-notes.html">liner notes</a>.</p>
   </section>
 
-  <section class="src-part src-part--dial" aria-labelledby="src-moves">
-    <div>
-      <h2 id="src-moves">What moves in here</h2>
-      <p>Nothing, at any setting. The water is always moving and the stone it leaves never is, and the stone is what is drawn.</p>
-    </div>
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the terraces, nothing moves even then.</p>
-    </div>
+  <section class="src-part" aria-labelledby="src-moves">
+    <h2 id="src-moves">What moves in here</h2>
+    <p>Nothing, at any setting. The water is always moving and the stone it leaves never is, and the stone is what is drawn.</p>
   </section>
 
   <!-- The job board's marker for this room. Written by

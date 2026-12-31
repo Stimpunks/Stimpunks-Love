@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:52px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">MAX GLITTER buys you nothing in here, and that is on purpose rather than unfinished. See the door policy.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">doors at 8 &middot; nobody on the list &middot; nobody turned away</p>
   </div>
 
@@ -599,17 +615,6 @@
       </details>
     </section>
   <!-- club-rack:end -->
-
-  <div class="dial" style="margin:40px 0 0;max-width:420px;">
-    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-    <div class="dial__row" role="group" aria-labelledby="dial-label">
-      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-    </div>
-    <p class="dial__note" aria-live="polite"></p>
-    <p class="dial__fine">MAX GLITTER buys you nothing in here, and that is on purpose rather than unfinished. See the door policy.</p>
-  </div>
 
 
   <!-- The job board's marker for this room. Written by

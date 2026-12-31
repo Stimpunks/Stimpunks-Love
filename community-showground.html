@@ -46,7 +46,23 @@
        Never hand-edit between the markers. -->
   <!-- community-showground:begin -->
   <div class="csg-top">
-    <a class="backlink" href="campgrounds.html">&larr; back to the Campgrounds</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="campgrounds.html">&larr; back to the Campgrounds</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Nothing on this field moves at any setting, so the dial changes only the rest of the street for you.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="csg-top__note">nothing is sold or judged here · every poster goes to the stand’s own site</p>
   </div>
   <header class="csg-head">
@@ -810,18 +826,7 @@
     </ul>
   </section>
 
-  <section class="csg-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Nothing on this field moves at any setting, so the dial changes only the rest of the street for you.</p>
-    </div>
-  </section>
+  <!-- dial:says Nothing on this field moves at any setting, so the dial changes only the rest of the street for you. -->
   <section class="csg-card csg-credits" aria-labelledby="csg-credits">
     <h2 id="csg-credits">Whose all this is</h2>
     <p>The showground was asked for by Helen Edgar on 17 December 2026. Everything on a stand’s posters, boards and tables belongs to the people whose stand it is. The words about each thing are ours, from what that site’s own pages said on the day they were read. Who each stand belongs to is in <a href="liner-notes.html#community-showground">the liner notes</a> too.</p>

@@ -50,19 +50,11 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:1180px;">
 
-  <a class="backlink" href="town-hall-moderators.html#md-desk-h">← BACK TO THE MODERATORS’ ROOM</a>
-
-  <h1>The Desk</h1>
-  <p class="lede">What our moderators work with. <strong>Only our moderators and administrators can open it</strong>, signed on to the CB with a claimed username. <a href="privacy.html#desk">What the desk keeps</a> &middot; <a href="cb-guide.html#base">What moderators can do</a>.</p>
-
-  <div data-desk>
-    <p>Opening the desk&hellip;</p>
-    <noscript><p>The desk needs JavaScript, and the CB, to be opened at all.</p></noscript>
-  </div>
-
   <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
+  <div class="navline">
+    <a class="backlink" href="town-hall-moderators.html#md-desk-h">← BACK TO THE MODERATORS’ ROOM</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
       <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
       <div class="dial__row" role="group" aria-labelledby="dial-label">
         <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
@@ -72,8 +64,17 @@
       <p class="dial__note" aria-live="polite"></p>
       <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
     </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
   </div>
   <!-- dial:end -->
+
+  <h1>The Desk</h1>
+  <p class="lede">What our moderators work with. <strong>Only our moderators and administrators can open it</strong>, signed on to the CB with a claimed username. <a href="privacy.html#desk">What the desk keeps</a> &middot; <a href="cb-guide.html#base">What moderators can do</a>.</p>
+
+  <div data-desk>
+    <p>Opening the desk&hellip;</p>
+    <noscript><p>The desk needs JavaScript, and the CB, to be opened at all.</p></noscript>
+  </div>
 
 </main>
 

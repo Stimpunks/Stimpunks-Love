@@ -35,7 +35,23 @@
 
 <!-- Brought onto the street by tools/import-room.py from the artifact its maker sent. Everything between the import markers is theirs and is replaced whole when they send a new version: change the artifact and import it again, never the lines between. The quest markers, the sign-off and everything in <head> are the street's. -->
 <main id="main">
-  <a class="backlink" href="index.html">&larr; back to the street</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 <!-- import:sandbox:begin -->
 <div class="sb-laptop">
   <div class="sb-lid">
@@ -58,19 +74,6 @@
     <ellipse class="sb-f-glow" cx="320" cy="26" rx="230" ry="16" opacity="0.28"/>
   </svg>
 </div>
-
-<div style="max-width:400px;margin:34px 0 0;">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
 
 <section aria-labelledby="sb-who">
   <h2 id="sb-who">Come on in</h2>

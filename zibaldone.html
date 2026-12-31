@@ -40,7 +40,23 @@
 <main id="main" class="zb-desk">
 
   <div class="zb-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing is hidden at Gentle &mdash; every word on this page is on it at every setting. MAX GLITTER lets the leaves lie at the angle they were pasted at.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="zb-topline__note">a shopfront on the street &middot; one table &middot; one book, left open</p>
   </div>
 
@@ -349,18 +365,6 @@
         <p>Not ours, mostly, and that is the point of the room. <strong>Helen Edgar</strong>&rsquo;s line is hers and is credited to her by name rather than folded into our &ldquo;we&rdquo;. <strong>Karen Barad</strong>&rsquo;s comes with its citation, as it does in <a href="hear-queer-here.html">the room built on it</a>. The public domain lines were read out of the transcriptions each card names, and <strong>Meric Casaubon</strong> is credited for the <i>Meditations</i> because a translation is a work somebody made and is in copyright on its own clock. Two of them are ours, off <a href="https://stimpunks.org/about/tenets/">our own tenets</a>. <strong>Betsy</strong> was the first to send lines in, and a leaf somebody sent says who on its citation.</p>
         <p class="zb-hand">Our glossary quotes Seneca on learning sayings so well that words become works. It is not in here: the wording we published is a modern translation we cannot name, and the public domain one does not read that way. Better a gap somebody has checked than a line nobody can place.</p>
         <p>Everything is collected in the <a href="liner-notes.html">liner notes</a>.</p>
-      </div>
-      <div class="zb-foot__dial">
-        <div class="dial">
-          <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-          <div class="dial__row" role="group" aria-labelledby="dial-label">
-            <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-            <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-            <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-          </div>
-          <p class="dial__note" aria-live="polite"></p>
-          <p class="dial__fine">Starts wherever your device says. Nothing is hidden at Gentle &mdash; every word on this page is on it at every setting. MAX GLITTER lets the leaves lie at the angle they were pasted at.</p>
-        </div>
       </div>
     </div>
   </section>

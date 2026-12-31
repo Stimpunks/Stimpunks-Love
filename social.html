@@ -49,12 +49,11 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:840px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
-
-  <h1>Stimpunks Social</h1>
   <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
       <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
       <div class="dial__row" role="group" aria-labelledby="dial-label">
         <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
@@ -64,9 +63,11 @@
       <p class="dial__note" aria-live="polite"></p>
       <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
     </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
   </div>
   <!-- dial:end -->
 
+  <h1>Stimpunks Social</h1>
   <p class="lede">Brief. Real. Ours.</p>
   <p>The Stimpunks Foundation&rsquo;s short posts, from 2019 on, kept here on our own street. Each one also goes to our Bluesky, Mastodon, Threads, Facebook and LinkedIn. They lived at stimpunkssocial.wordpress.com until <time datetime="2026-11-02">2 November 2026</time>. <a href="social.xml">Subscribe to this page</a>.</p>
 

@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="vol-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on this loom nothing moves at any setting, MAX GLITTER included, because the shuttle is lying where somebody put it down.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="vol-trail">on the street &middot; at the loom &middot; the cloth half woven &middot; the next thread on the shuttle</p>
   </div>
 
@@ -64,21 +80,6 @@
   <!-- vol:loom:end -->
     <figcaption class="vol-cloth__words">A loom seen from the front, against a window. The cloth on it is half woven: band after band of weft, each a different dye, red, blue, yellow, crimson, green, brown and more, and every band crossed by the same undyed warp. Above the newest row the warp is bare and runs up to the beam, and the daylight from the window comes through between the threads. A wooden shuttle is lying on the newest row, with undyed thread on its bobbin. Nothing on the loom moves.</figcaption>
   </figure>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on this loom nothing moves at any setting, MAX GLITTER included, because the shuttle is lying where somebody put it down.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <section class="vol-lede">
 <!-- vol:lede:begin -->

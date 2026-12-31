@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-    <a class="backlink" href="the-outskirts.html">&larr; back to The Outskirts</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-outskirts.html">&larr; back to The Outskirts</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="trailmark">turning 08 &middot; hangar 8, by the airstrip &middot; read the walls first</p>
   </div>
 
@@ -51,21 +67,6 @@
   </header>
 
   <p class="lede">An aircraft hangar at the end of the airstrip road, taken over by the sensory seekers in our community who wanted somewhere to stim loudly and brightly. The ceiling is a very long way up, the walls are scaffolding, tier on tier of it, and the rig is bolted to every deck. <strong>This is the one place on the street where you will see a strobe</strong>: switched on by you, twice over, and off again the moment you say.</p>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <!-- THE ANTE-CHAMBER COMES FIRST ON THE PAGE BECAUSE IT COMES FIRST IN THE
        BUILDING. Everything somebody needs to decide with is on these walls, in

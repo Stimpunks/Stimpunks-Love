@@ -35,15 +35,11 @@
 
 <main id="main" class="wrap" style="padding-bottom:56px;max-width:840px;">
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
-
-  <h1>Privacy</h1>
-  <p class="lede">What this site knows about you is very little, and this page is all of it. <strong>Last updated 2026-10-24.</strong> Every change to it is dated in <a href="changelog.html">the changelog</a>.</p>
-
-  <section class="card card--call">
   <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
       <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
       <div class="dial__row" role="group" aria-labelledby="dial-label">
         <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
@@ -53,9 +49,14 @@
       <p class="dial__note" aria-live="polite"></p>
       <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
     </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
   </div>
   <!-- dial:end -->
 
+  <h1>Privacy</h1>
+  <p class="lede">What this site knows about you is very little, and this page is all of it. <strong>Last updated 2026-10-24.</strong> Every change to it is dated in <a href="changelog.html">the changelog</a>.</p>
+
+  <section class="card card--call">
     <h2 id="the-short-version" style="margin-top:0;">THE SHORT VERSION</h2>
     <ul>
       <li><strong>No cookies.</strong> This site sets none, on any page.</li>
@@ -142,7 +143,7 @@
   <p>The recordings in <a href="hear-queer-here.html">Hear Queer Here</a>, the Faery Yurt and the Playhouse are served from this site, and none of them loads until you press it either.</p>
 
   <h2 id="bodymind-break">The bodymind break</h2>
-  <p><b>I need a bodymind break</b>, in the dial&rsquo;s box at the top of a page, on the CB&rsquo;s radio, and on the CB bar for anybody not signed on, opens a calm screen over the page you are on. <strong>It keeps nothing and sends nothing</strong>: the first press fetches its own script and stylesheet from this site, and that is all. The forest and the jellies on it are YouTube&rsquo;s, and like every player on the street, <strong>nothing reaches YouTube until you press one</strong>; closing the break stops it. If something on the page is playing, the break offers to pause it, and pauses nothing by itself. While it is up, the radio reads nothing aloud. Its links to our Help page and to crisis lines and warmlines are ordinary links to stimpunks.org.</p>
+  <p><b>I need a bodymind break</b>, beside the Glitter dial at the top of a page and in the dial&rsquo;s box, on the CB&rsquo;s radio, and on the CB bar for anybody not signed on, opens a calm screen over the page you are on. <strong>It keeps nothing and sends nothing</strong>: the first press fetches its own script and stylesheet from this site, and that is all. The forest and the jellies on it are YouTube&rsquo;s, and like every player on the street, <strong>nothing reaches YouTube until you press one</strong>; closing the break stops it. If something on the page is playing, the break offers to pause it, and pauses nothing by itself. While it is up, the radio reads nothing aloud. Its links to our Help page and to crisis lines and warmlines are ordinary links to stimpunks.org.</p>
 
   <h2 id="when-you-follow-a-link-away">When you follow a link away</h2>
   <p>A lot of this site is links to other places. When you follow one, the site you arrive at learns that you came from stimpunks.world &mdash; the address of the site, never the page you were on &mdash; and from then on you are covered by that site&rsquo;s policy.</p>

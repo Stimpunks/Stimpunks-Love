@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="gtr-topline">
-    <a class="backlink" href="widdershins.html">&larr; back over the bridge to Widdershins</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="widdershins.html">&larr; back over the bridge to Widdershins</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="gtr-trail">over the bridge from Widdershins &middot; a trust kept by golems &middot; the day through clay</p>
   </div>
 
@@ -452,21 +468,6 @@
   <!-- gtr:view:end -->
 
   <section aria-label="The hall">
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
-
 <!-- gtr:lede:begin -->
     <p class="gtr-lede">Over the bridge from Widdershins the Golem Trust keeps a long hall with no lamp in it. Golems do not need one. The windows were made for everybody else, and <b>they are not glass: every pane is clay, pressed thin enough for the day to come through it</b>, pale where it is thinnest and darker wherever a thumb pressed harder. So the light in here carries the marks of the hands that made it, and everything in the hall stands against it in its own outline: the long table, the slates stacked on it, the golems at their work. Nothing in here has a lit side. <b>Nobody in here belongs to anybody.</b></p>
     <!-- gtr:lede:end -->

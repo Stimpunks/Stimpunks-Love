@@ -54,7 +54,8 @@ FRESH = "--fresh" in sys.argv or bool(os.environ.get("RENDER_FRESH"))
 # Goes into every page a checker renders. A stylesheet may leave what is off the
 # screen undrawn (love.css §5's doors), and a checker that read such a page would
 # pass doors nobody looked at, without a word.
-DRAWN = ("<style>*, *::before, *::after { content-visibility: visible !important }</style>"
+DRAWN = ("<style>*, *::before, *::after { content-visibility: visible !important }"
+         " .dial[popover] { display: block !important; position: static !important }</style>"
          "<script>document.querySelectorAll('.doors > li').forEach(function (li) { li.setAttribute('data-near', ''); });</script>")
 
 # Reported once the page has finished measuring, and again a little later in

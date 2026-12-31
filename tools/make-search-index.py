@@ -57,7 +57,7 @@ DAILY = ["ds-cabinet", "ds-set", "ds-counter", "arrivals:hall", "source:hall",
 # Classes whose whole subtree is left out (see the docstring for each reason).
 # www-dir is the World room's directory of every room, which would make that
 # room a result for every word in every room's own description.
-SKIP_CLASS = {"doors", "mm-model", "www-dir", "finder", "mm-find", "quest", "skip"}
+SKIP_CLASS = {"doors", "mm-model", "www-dir", "finder", "mm-find", "quest", "skip", "navline", "dial"}
 SKIP_TAG = {"script", "style", "svg", "template", "noscript", "button", "select", "input",
             "textarea", "iframe", "canvas", "audio", "video"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",

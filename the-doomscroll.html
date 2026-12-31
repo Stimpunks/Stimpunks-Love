@@ -51,7 +51,23 @@
 <main id="main" class="wrap">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:8px;">
-    <a class="backlink" href="the-mopery.html">&larr; back to the Mopery</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-mopery.html">&larr; back to the Mopery</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. There is no ambient layer on this scroll at any setting. Paper does not move, and a feed that moved by itself is the thing this room is a joke about.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <a class="backlink" href="index.html">the street &rarr;</a>
   </div>
 
@@ -597,19 +613,6 @@
     </div>
     <div class="dsc-curl dsc-curl--foot" aria-hidden="true"></div>
   </div>
-
-  <section style="max-width:420px;margin-top:34px;">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. There is no ambient layer on this scroll at any setting. Paper does not move, and a feed that moved by itself is the thing this room is a joke about.</p>
-    </div>
-  </section>
 
   <p class="dsc-foot"><a href="liner-notes.html">Liner notes</a> &middot; <a href="changelog.html">Changelog</a> &middot; a <a href="https://stimpunks.org/">Stimpunks Foundation</a> street.</p>
 

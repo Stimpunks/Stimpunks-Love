@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="grn-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the Green, nothing moves even then.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="grn-trail">on the street &middot; the third lot through the fence &middot; between the Truck Stop and the Pile</p>
   </div>
 
@@ -50,21 +66,6 @@
     <h1>The Green</h1>
     <p class="grn-sub">A wood, a pond, and a boardwalk round it, just after the rain.</p>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the Green, nothing moves even then.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <p class="grn-lede">It has just stopped raining. <strong>There is no sun on the Green</strong>, so nothing casts a shadow, and everything that is wet holds a line of the pale sky along its top edge: every leaf, every board, every rail, the rim of every bed. A wood stands all round, there is a pond in the middle with the last of the rain still putting rings on it, and <strong>a wooden boardwalk goes round the pond</strong> in a meandering loop, built so anybody can go round it, with beds of herbs and flowers and vegetables all along it. It starts and ends at the covered porch, where you are.</p>
 

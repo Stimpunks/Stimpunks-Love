@@ -41,7 +41,23 @@
 <main id="main" class="guild">
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;padding-top:10px;">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here the dial decides how loudly a finished job is announced. It never changes what the board tells you.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="guild-note" style="margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;">Open. Nobody is behind the desk.</p>
   </div>
 
@@ -1548,7 +1564,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>It is not behind a shopfront. There is a gate in the wall between two of them, down past the noticeboard.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>Through the gate is the garden, where every bed is one of the other sites we publish.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the garden, on the path below the hedge and the dial.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the garden, on the path below the hedge.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">A glossary exists to give somebody a word for an experience that usually goes unnamed, and a tool that can route them from the experience to the word is doing that job one step earlier. What it must never do is stand in for the page at the other end, which is why that room says out loud that it can be wrong and links the ethics pages where we hold the line.</p>
@@ -1584,7 +1600,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>It is a storefront on the street, not behind another room.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>The marker is on the wall of the shaft like everything else in there — keep going down past the engravings, the presses and the trail.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page, under the dial.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">A room can carry a recording without carrying the words to it, and the difference is a legal one rather than a matter of taste. It is also the one place on this street where a room deliberately does less than the page it was built from.</p>
@@ -1602,7 +1618,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>It is a storefront on the street, not behind another room — although there is also a back stair up to it from this board.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>The room explains its own number in a section of its own. The answer is a header name, and it is printed in bold there.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page, under the dial.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">A status code can be a kindness. 429 is the one thing a computer says that blames a rate rather than a person, and the header beside it turns a no into a when — which is most of what anybody at capacity is actually trying to say.</p>
@@ -1620,7 +1636,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>A shopfront on the street, between the save room and the empty one.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>The room has a short section about its own display face, under the bench and the proof.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page, under the dial.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">A letterform can be shaped by what it is cut into rather than by what anybody wanted it to look like. The bridges across a stencil are not styling: they are the only thing holding the middle of the letter in.</p>
@@ -1638,7 +1654,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>Not behind a door. It is linked from the front page, in the paragraph under the loudness dial.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>The page has a section called Where Danny came from, and the answer is in the paragraph that begins with the word pun.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page, under the dial.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the page.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">The street you are standing on is named after a drag performer by way of a French pun, which means the architecture of this site — rooms that refuse to match, and a street that rearranges itself for whoever turns up — was somebody else&#x27;s idea first and is credited rather than quietly absorbed.</p>
@@ -1746,7 +1762,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>On the street itself, in the row of shopfronts — the one with a neon sign in the window.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>Josh Blue’s lines are in the spotlight near the top of the room, under his name.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the room, under the dial, where a set list would be taped down.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the room, where a set list would be taped down.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">Talk to the comic, not to whoever came in with them — which is one of that club’s house rules, and a good one for anywhere with tables in it.</p>
@@ -1764,7 +1780,7 @@
           <div class="job__hints">
             <details class="job__hint"><summary>Hint 1</summary><p>On the street itself, in the row of shopfronts — the one with a row of warm bulbs in its awning.</p></details>
             <details class="job__hint"><summary>Hint 2</summary><p>It is on the first rack, between Screen One and Screen Two, and the film is the one about monotropism.</p></details>
-            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the picture house, under the dial, where somebody left them on a seat.</p></details>
+            <details class="job__hint"><summary>Where exactly it is</summary><p>Right at the foot of the picture house, where somebody left them on a seat.</p></details>
           </div>
           <div class="job__done" hidden>
             <p class="job__learned">Attention that goes deep takes time to come back from. That is monotropism, and it is why a relaxed screening lets you walk in late and leave early.</p>
@@ -3334,18 +3350,6 @@
     <div class="guild-desk__half">
       <h2 id="who-made-this-noise">Who made this noise</h2>
       <p class="guild-note">The trope is everybody&rsquo;s and belongs to nobody; the rooms it points at are ours. This one sets <b>Rye</b>, a woodtype face for posted bills, and <b>Public Sans</b>, which was drawn for United States government forms &mdash; both under the SIL Open Font License, both credited with everything else in the <a href="liner-notes.html">liner notes</a>. <b>Nothing you do on this board leaves your own browser unless you ask it to.</b> The stamps are a list of job names in your own local storage, and the button above throws them away. Signed on to the CB with <b>Keep my jobs in my Profile</b> switched on, handing a job in also sends your pass and which job, and nothing else; <a href="privacy.html#jobs">the privacy page</a> says what is kept.</p>
-    </div>
-    <div class="guild-desk__half">
-      <div class="dial">
-        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-        <div class="dial__row" role="group" aria-labelledby="dial-label">
-          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-        </div>
-        <p class="dial__note" aria-live="polite"></p>
-        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here the dial decides how loudly a finished job is announced. It never changes what the board tells you.</p>
-      </div>
     </div>
   </div>
 

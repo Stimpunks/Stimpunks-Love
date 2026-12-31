@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="pil-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the Pile, nothing moves unless you move it.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="pil-trail">on the street &middot; a lot through the fence &middot; past the Green</p>
   </div>
 
@@ -50,21 +66,6 @@
     <h1>The Pile</h1>
     <p class="pil-sub">Pallets, plywood, rope, an old piano, a slide off a playground that closed, and a den roofed in bubble wrap. Everything on it is whatever you say it is.</p>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and on the Pile, nothing moves unless you move it.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <p class="pil-lede">A lot of sand with a big tree at one end and a heap of everything on it: pallets, plywood, tree stumps, an old upright piano, a metal slide, buckets, shovels, ropes, old chairs, fabric, duct tape, and pots of tempera paint, which has got on most of it. <strong>In the middle is a den</strong>, pallets stood on end for walls and a roof of bubble wrap, and <strong>every bubble throws a ring of light on the sand under it</strong>. The light has no colour in it, anywhere on the Pile: all the colour is paint.</p>
 

@@ -40,7 +40,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="rp-topline">
-    <a class="backlink" href="the-outskirts.html">&larr; back to The Outskirts</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="the-outskirts.html">&larr; back to The Outskirts</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="rp-trail">turning 06 &middot; up the track &middot; the highest point on the road</p>
   </div>
 
@@ -115,21 +131,6 @@
 </svg>
     </div>
   </header>
-
-  <!-- dial:begin -->
-  <div class="dial-dock">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
-  <!-- dial:end -->
 
   <div class="rp-lede">
     <p>At the very end of the road a track goes up, and at the top of it there is a ridge with a mast on it and a hut at the foot of the mast. Nothing up here is lit. The cloud above is, a little, from underneath: every lit thing on this road and the whole town past the last streetlight throws a glow up onto it, so from the ridge you see the mast, the hut and the hill as black shapes against a sky the colour of somewhere else&rsquo;s light. <strong>Two small red lamps on the mast are the only lights of its own, and they do not blink.</strong></p>

@@ -40,7 +40,23 @@
 <div class="daylight">
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;">
-      <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+      <!-- dial:begin -->
+      <div class="navline">
+        <a class="backlink" href="campgrounds.html">&larr; back to the campgrounds</a>
+        <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+        <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+          <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+          <div class="dial__row" role="group" aria-labelledby="dial-label">
+            <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+            <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+            <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+          </div>
+          <p class="dial__note" aria-live="polite"></p>
+          <p class="dial__fine">The field outside has nothing for this dial to turn up. In here the candles gutter at Regular and above and stand still at Gentle, which is the whole difference a pitch is allowed.</p>
+        </div>
+        <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+      </div>
+      <!-- dial:end -->
       <p class="trailmark">pitch 03 &middot; furthest from the street &middot; the sun is up</p>
     </div>
     <div class="cabin" aria-hidden="true">
@@ -819,17 +835,6 @@
   <p class="neighbours"><strong>The neighbours on the campgrounds</strong>, from <a href="campgrounds.html#between">the pond</a>, down a pebble path or up the cable car: David Gray-Hammond&rsquo;s <a href="the-mountain-cabin.html">Emergent Future Worlds Meets Mountain Man</a> at the summit, Helen Edgar&rsquo;s <a href="faery-yurt.html">Faery Yurt</a> at pitch 01, Jess&rsquo;s <a href="the-bough-house.html">Bough House</a> at pitch 05, Rowena&rsquo;s <a href="the-aerial-arbour.html">Aerial Arbour</a> at pitch 06 and Luis&rsquo;s <a href="luis-burrow.html">Luis&rsquo;s Burrow</a> at pitch 07. Go and visit.</p>
   <!-- neighbours:end -->
   <p class="neighbours"><strong>Stimpunks has a stand at the showground</strong>: <a href="community-showground.html#stimpunks-offerings">Stimpunks Offerings</a>, a marquee on <a href="community-showground.html">the Community Showground</a>, through the field gate at the side of the campgrounds.</p>
-
-  <div class="dial" style="margin:36px 0 0;max-width:420px;">
-    <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-    <div class="dial__row" role="group" aria-labelledby="dial-label">
-      <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-      <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-      <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-    </div>
-    <p class="dial__note" aria-live="polite"></p>
-    <p class="dial__fine">The field outside has nothing for this dial to turn up. In here the candles gutter at Regular and above and stand still at Gentle, which is the whole difference a pitch is allowed.</p>
-  </div>
 
 
   <!-- The job board's marker for this room. Written by

@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="bb-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. Nothing is fired, the sea stays still, and the sheets are already out of the ports.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="bb-trail">on the street &middot; alongside, at the waterline &middot; the ports are open</p>
   </div>
 
@@ -330,19 +346,6 @@
     <p><strong>The form belongs to the <a href="https://stimpunks.org/library/broadsides/">Stimpunks broadsides</a></strong>, and so does every number the press prints to: the page that fits both A4 and US Letter, ink on white in both media, borders rather than backgrounds for anything that must survive to paper, two spot inks darkened until they clear on white, and no display serif on the sheet, because a high-contrast serif loses its hairlines in the first photocopy. They are written up in <a href="https://stimpunks.org/fieldguide/design/print/">the field guide&rsquo;s notes on print</a>. The paper size is <a href="https://whysheet.press/">whysheet.press</a>&rsquo;s, the largest page that fits both. <strong>The Why Sheet is <a href="https://www.alfiekohn.org/blogs/why/">Alfie Kohn&rsquo;s</a></strong> idea, and the Stimpunks broadsides say so first.</p>
     <p><strong>The Nelson chequer</strong> was a colour scheme adopted by ships of the Royal Navy, modelled on the one Admiral Horatio Nelson used in battle: bands of black and yellow along the sides of the hull, broken up by black gunports, read off <a href="https://en.wikipedia.org/wiki/Nelson_Chequer">Wikipedia&rsquo;s article on it</a> on 2026-09-25. The ship in the drawing is ours and is no ship in particular, and it carries no guns.</p>
     <p class="bb-further">The ship&rsquo;s name is painted in Bodoni Moda, by Owen Earl, which names the ship and never the sheet; everything else is Atkinson Hyperlegible Next and its Mono, by the Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth and Letters From Sweden. All three are under the SIL Open Font License, read off their own records, and on <a href="foundry.html">the Foundry</a>&rsquo;s shelves. <strong>The sheets are dedicated <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></strong>, like the Stimpunks broadsides: print a stack and give them away, with no permission needed and no credit required. Every one says so on the paper and asks for its credits to stay on it anyway. The room around them is this street&rsquo;s, under its licence, CC BY-SA 4.0. The full credits are in the <a href="liner-notes.html#broadside">liner notes</a>.</p>
-  </section>
-
-  <section class="bb-part bb-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here nothing moves at any setting. Nothing is fired, the sea stays still, and the sheets are already out of the ports.</p>
-    </div>
   </section>
 
   <!-- The job board's marker for this room. Written by

@@ -545,13 +545,14 @@
     glitterNote = null;
     if (p && (p.effect || p.frame || p.banner || p.decoration || p.plate || p.theme)) {
       glitterNote = el('p', 'pp-glitter');
-      glitterNote.appendChild(document.createTextNode('For fun animations, turn on MAX GLITTER below, or press Let it move on the card. '));
+      glitterNote.appendChild(document.createTextNode('For fun animations, turn on MAX GLITTER on the Glitter dial, or press Let it move on the card. '));
       var toDial = el('button', 'cb-btn', 'Take me to the dial');
       toDial.type = 'button';
       toDial.addEventListener('click', function () {
         var max = document.querySelector('.dial__btn[data-level="max"]');
         if (!max) return;
-        max.scrollIntoView({ block: 'center' });
+        if (window.loveDial) window.loveDial.open();
+        else max.scrollIntoView({ block: 'center' });
         max.focus();
       });
       glitterNote.appendChild(toDial);

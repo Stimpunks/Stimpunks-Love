@@ -58,7 +58,23 @@
        stays hidden and empty. -->
   <div data-notice hidden></div>
 
-  <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+  <!-- dial:begin -->
+  <div class="navline">
+    <a class="backlink" href="index.html">← BACK TO THE STREET</a>
+    <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+    <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+      <div class="dial__row" role="group" aria-labelledby="dial-label">
+        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+      </div>
+      <p class="dial__note" aria-live="polite"></p>
+      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
+    </div>
+    <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+  </div>
+  <!-- dial:end -->
 
   <h1>Home</h1>
   <p class="lede"><strong>The CB is the street&rsquo;s radio</strong>: a chat channel patterned after citizens band radio, in a panel in the corner of every page. Home is where you see what is new on it. <a href="privacy.html#home">What it reads</a> &middot; <a href="cb-guide.html#home">How it works</a>.</p>
@@ -69,19 +85,7 @@
   </div>
 
   <h2 id="ways-to-steady-yourself">Ways to steady yourself</h2>
-  <p>The dial decides how loud the street is, on every page, and the four quiet colours lay one calm look over all of it. I need a bodymind break puts a still screen over whatever you are looking at.</p>
-  <div style="max-width:400px;margin-top:18px;">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so.</p>
-    </div>
-  </div>
+  <p><b>Glitter dial</b>, at the top of this page and of every room, decides how loud the street is, and the four quiet colours in it lay one calm look over all of it. <b>Bodymind break</b>, beside it, puts a still screen over whatever you are looking at.</p>
 
 </main>
 

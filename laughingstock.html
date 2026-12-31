@@ -41,7 +41,23 @@
 <main id="main" class="wrap" style="padding-bottom:54px;">
 
   <div class="ls-topline">
-    <a class="backlink" href="index.html">&larr; back to the street</a>
+    <!-- dial:begin -->
+    <div class="navline">
+      <a class="backlink" href="index.html">&larr; back to the street</a>
+      <a class="dial-tog backlink" href="#dial" role="button" aria-expanded="false" aria-controls="dial">Glitter dial</a>
+      <div class="dial" id="dial" popover role="group" aria-label="Glitter dial">
+        <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
+        <div class="dial__row" role="group" aria-labelledby="dial-label">
+          <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
+          <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
+          <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
+        </div>
+        <p class="dial__note" aria-live="polite"></p>
+        <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the water on the stool going sparkling.</p>
+      </div>
+      <a class="dial-break backlink" href="#dial" role="button" aria-haspopup="dialog">Bodymind break</a>
+    </div>
+    <!-- dial:end -->
     <p class="ls-trail">on the street &middot; down a ramp, not a flight of stairs &middot; no cover, no two-drink minimum</p>
   </div>
 
@@ -573,19 +589,6 @@
     <p><strong>The Daily Tism and <i>It&rsquo;s a Superpower??</i> are The Daily Tism&rsquo;s.</strong> We link to them and host and play nothing of theirs, and they are not affiliated with Stimpunks either.</p>
     <p><strong>The name is an ordinary English word</strong> for the person everybody laughs at. In here it is the name of the one room where the comic decides what the joke is.</p>
     <p class="ls-further">The neon is Yellowtail, by Astigmatic, under the Apache License 2.0, and it sets the club&rsquo;s name, the comics&rsquo; names and nothing you have to read. Everything you do read is Bricolage Grotesque, by Mathieu Triay, under the SIL Open Font License &mdash; bricolage being making do with whatever is to hand. More in the <a href="liner-notes.html#laughingstock">liner notes</a>.</p>
-  </section>
-
-  <section class="ls-part ls-dialbox">
-    <div class="dial">
-      <p class="dial__label" id="dial-label">HOW LOUD DO YOU WANT IT?</p>
-      <div class="dial__row" role="group" aria-labelledby="dial-label">
-        <button type="button" class="dial__btn" data-level="gentle"  aria-pressed="false">Gentle</button>
-        <button type="button" class="dial__btn" data-level="regular" aria-pressed="false">Regular</button>
-        <button type="button" class="dial__btn" data-level="max"     aria-pressed="false">MAX GLITTER</button>
-      </div>
-      <p class="dial__note" aria-live="polite"></p>
-      <p class="dial__fine">Starts wherever your device says. Nothing moves, flashes, or plays until you say so &mdash; and in here, MAX GLITTER is the water on the stool going sparkling.</p>
-    </div>
   </section>
 
   <!-- The job board's marker for this room. Written by
