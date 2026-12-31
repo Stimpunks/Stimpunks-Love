@@ -2824,7 +2824,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=55086ddb19';
+    sheet.href = '/cb.css?v=9e3a03b4f8';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -3876,7 +3876,7 @@
     if (this.dmBox && !this.dmBox.hidden && !this.partFolded('dm')) this.dmTick();
     this.newsTick();
     this.evTick();
-    if (inChat()) this.chatDmTick();
+    if (inChat()) { this.chatDmTick(); this.starTick(); }
     if (inYou()) this.noticesTick();
     var room = this.tunedRoom(), sent = this.state.pass;
     // A new channel starts at its latest WINDOW, with nothing assumed heard.
@@ -5458,8 +5458,110 @@
         { key: 'from', rail: 'files', name: 'From', rooms: [{ from: 'all', tag: 'from|all', name: 'Everybody' }, { from: 'me', tag: 'from|me', name: 'Only me' }] },
         { key: 'todo', bare: true, rail: 'todo', name: 'To-dos', rooms: claimed ? tops(['todo', 'remind', 'saved', 'done']) : [] });
     }
+    // Starred (below), first on the rail's Channels, and first again on its DMs.
+    var starred = chatStarred(groups);
+    var dmAt = groups.map(function (g) { return g.key; }).indexOf('dmtop');
+    if (dmAt >= 0) groups.splice(dmAt + 1, 0, { key: 'dmstar', rail: 'dms', name: 'Starred', rooms: starred });
+    groups.unshift({ key: 'star', rail: 'chans', name: 'Starred', rooms: starred });
     return groups.filter(function (g) { return g.rooms.length || g.again; });
   }
+
+  /* STARRED (a request from our community, and Ryan's go, 2026-12-31, with
+     Slack's as the picture): the channels, conversations and groups somebody
+     wants within reach, in the order they put them, at the top of Channels and
+     of DMs. Star is in the menu beside each; each stays in its own group too.
+     FOLLOW SAYS TELL ME, STAR SAYS KEEP IT HERE: a star notifies nothing. Kept
+     sealed under the claimed username, so it is the same on every device
+     (/cb/stars, privacy.html#starred). Only what another group already lists
+     for this pass is shown, so a room somebody can no longer enter is not.
+     The friendly edits are putting what is new first, which moves things out
+     from under a hand that knows where they are, and taking a starred channel
+     out of its own group. */
+  var STAR_EVERY = 5 * 60 * 1000;
+  function starTag(x) { return x.ch || 'dm|' + fold(x.with); }
+  function starKeyed(key) { return key === 'star' || key === 'dmstar'; }
+  function chatStarred(groups) {
+    var there = {};
+    groups.forEach(function (g) {
+      g.rooms.forEach(function (r) {
+        if (r.ev || r.top || r.from || r.asking || r.dm === '') return;
+        there[r.dm != null ? 'dm|' + fold(r.dm) : r.tag] = r.dm != null ? r : byTag[r.tag] || r;
+      });
+    });
+    return ((radio && radio.stars) || []).map(function (x) { return there[starTag(x)]; }).filter(Boolean);
+  }
+  Radio.prototype.isStarred = function (tag) {
+    return (this.stars || []).some(function (x) { return starTag(x) === tag; });
+  };
+  Radio.prototype.starsTook = function (r) {
+    var l = r.status === 200 && r.body && r.body.stars;
+    if (!Array.isArray(l)) return false;
+    this.stars = l.filter(function (x) { return x && (typeof x.ch === 'string' || typeof x.with === 'string'); });
+    return true;
+  };
+  // Yours, when the chat opens, and from listen() every STAR_EVERY after, for a change made on another device.
+  Radio.prototype.starsAsk = function () {
+    var me = this;
+    if (!forumPass(this.state.pass)) return Promise.resolve();
+    this.starsAt = Date.now();
+    var n = this.starTurn = (this.starTurn || 0) + 1;
+    return call('/cb/stars', { body: {} }, this.state.pass).then(function (r) {
+      if (r.status === 401) return me.lost();
+      // Something was starred or moved here meanwhile: that is newer than this answer.
+      if (n === me.starTurn && me.starsTook(r)) me.chatShown();
+    }, function () { /* the list stays as it was, and the next one asks again */ });
+  };
+  Radio.prototype.starTick = function () {
+    if (!this.starArranging && !this.starSaving && !this.chanPop && Date.now() - (this.starsAt || 0) >= STAR_EVERY) this.starsAsk();
+  };
+  /* Star or Unstar, from the menu. The list grows or shrinks above the row
+     that was pressed, so the row is kept where it is and the keyboard on it. */
+  Radio.prototype.chatStar = function (x, name, said) {
+    var me = this, on = !this.isStarred(x.tag), list = x.li.parentNode.id;
+    this.starTurn = (this.starTurn || 0) + 1;
+    call('/cb/stars', { body: { star: x.dm ? { with: x.dm } : { ch: x.tag }, on: on } }, this.state.pass).then(function (r) {
+      if (r.status === 401) return me.lost();
+      if (!me.starsTook(r)) { said((r.body && r.body.error) || 'That did not work just now. Nothing changed.'); return; }
+      me.starsAt = Date.now();
+      var col = me.chatSec.closest('.cb-col'), old = me.chatLinks.filter(function (y) { return y.tag === x.tag && y.li.parentNode.id === list; })[0];
+      var root = me.box.getRootNode(), had = !!old && old.li.contains(root.activeElement), top = old ? old.li.getBoundingClientRect().top : 0;
+      me.chatShown();
+      // Said before the row is put back, because the line is above the list too.
+      said(on ? 'Starred ' + name + '. It is under Starred, at the top of Channels and of DMs.' : 'Unstarred ' + name + '. It is still in its own list.');
+      var now = me.chatLinks.filter(function (y) { return y.tag === x.tag && y.li.parentNode.id === list; })[0];
+      if (now && col) col.scrollTop += now.li.getBoundingClientRect().top - top;
+      if (had) {
+        var to = now && now.li.querySelector('.cb-chan-menu');
+        if (!to) to = me.chatVisible()[0] || me.chatFind;
+        if (now) me.chatRove(now.a);
+        to.focus({ preventScroll: true });
+      }
+    }, function () { said('The street could not be reached just now. Nothing changed.'); });
+  };
+  Radio.prototype.starArrange = function (on, key) {
+    this.starArranging = on;
+    this.chatSig = null;
+    this.chatShown();
+    this.arrangeSaid(key).textContent = on ? '\u2191 and \u2193 are beside each one under Starred. On one, Alt and \u2191 or \u2193 moves it too, and so does dragging it. Every move is kept.' : '';
+  };
+  // Kept a moment after the last move, so a run of moves is one write.
+  Radio.prototype.starSave = function (key) {
+    var me = this, said = function (t) { me.arrangeSaid(key).textContent = t; };
+    var turn = this.starTurn = (this.starTurn || 0) + 1;
+    clearTimeout(this.starSaving);
+    this.starSaving = setTimeout(function () {
+      call('/cb/stars', { body: { order: me.stars } }, me.state.pass).then(function (r) {
+        if (r.status === 401) return me.lost();
+        if (r.status !== 200) said('Your order could not be kept just now. It stays on this page; move one again to try once more.');
+        else if (turn === me.starTurn && me.starsTook(r)) me.chatShown();
+      }, function () {
+        said('The street could not be reached just now, so your order is not kept yet. It stays on this page; move one again to try once more.');
+      }).then(function () { if (turn === me.starTurn) me.starSaving = null; });
+    }, 700);
+  };
+  // Whether this group is being arranged now, and where its moves are said.
+  Radio.prototype.arranging = function (key) { return starKeyed(key) ? !!this.starArranging : !!this.chatArranging && chatSortable(key); };
+  Radio.prototype.arrangeSaid = function (key) { return starKeyed(key) ? this.chatMenuSaid : this.chatSortSaid; };
 
   // On the chat page, a link to a room that is a channel there is a link to
   // the channel; anywhere else, and for anything that is not, null.
@@ -5503,7 +5605,12 @@
       }
       t = WORLD_CALL;
     }
-    if (!first && !keep && radio.chatView !== 'channel') radio.chatViewChannel();
+    if (!first && !keep && radio.chatView !== 'channel') {
+      // Going to another channel: the rail waits for that one (railShown), not the one it was on.
+      radio.railHold = t !== chatTag;
+      radio.chatViewChannel();
+      radio.railHold = false;
+    }
     // A message's link: the channel asked for far enough back to reach it, and
     // the keyboard on it once it is drawn (jumpLand), as Search's Jump to it.
     var h = chatHash(), msg = !said && h && h[1] === t ? h[2] : '';
@@ -6114,6 +6221,15 @@
     if (i < 0 || order.indexOf(ref) < 0) return false;
     order.splice(i, 1);
     order.splice(order.indexOf(ref) + (after ? 1 : 0), 0, tag);
+    if (starKeyed(key)) {
+      // One that is starred and not listed just now keeps its place after the rest.
+      var rank = function (x) { var n = order.indexOf(starTag(x)); return n < 0 ? order.length : n; };
+      this.stars = this.stars.slice().sort(function (a, b) { return rank(a) - rank(b); });
+      this.chatSig = null;
+      this.chatShown();
+      this.starSave(key);
+      return true;
+    }
     this.chatMine = this.chatMine || {};
     this.chatMine[key] = order;
     this.chatSig = null;
@@ -6124,14 +6240,15 @@
 
   // One step up or down, past the next channel shown (a search can hide some).
   Radio.prototype.chatStep = function (key, tag, dir, how) {
+    var me = this;
     var g = (this.chatGroupEls || []).filter(function (x) { return x.key === key; })[0];
     if (!g) return;
     var shown = this.chatLinks.filter(function (x) { return g.ul.contains(x.li) && !x.li.hidden; }).map(function (x) { return x.tag; });
     var i = shown.indexOf(tag), j = i + dir;
-    var name = function (t) { var r = byTag[t]; return r ? r.name : t; };
+    var name = function (t) { var x = me.chatLinks.filter(function (y) { return y.tag === t && y.room; })[0]; return x ? x.room.name : t; };
     if (i < 0) return;
     if (j < 0 || j >= shown.length) {
-      this.chatSortSaid.textContent = name(tag) + ' is already ' + (dir < 0 ? 'first' : 'last') + ' in ' + g.name + '.';
+      this.arrangeSaid(key).textContent = name(tag) + ' is already ' + (dir < 0 ? 'first' : 'last') + ' in ' + g.name + '.';
       return;
     }
     this.chatPlace(key, tag, shown[j], dir > 0);
@@ -6150,7 +6267,7 @@
     this.chatRove(x.a);
     var back = how === 'link' ? x.a : x.li.querySelector('[data-move="' + how + '"]');
     if (back) back.focus();
-    this.chatSortSaid.textContent = name(x) + (shown.length === 1 ? ' is the only channel in ' + g.name + '.'
+    this.arrangeSaid(key).textContent = name(x) + (shown.length === 1 ? ' is the only channel in ' + g.name + '.'
       : at === 0 ? ' is first in ' + g.name + ', before ' + name(shown[1]) + '.'
       : at === shown.length - 1 ? ' is last in ' + g.name + ', after ' + name(shown[at - 1]) + '.'
       : ' is in ' + g.name + ' after ' + name(shown[at - 1]) + ' and before ' + name(shown[at + 1]) + '.');
@@ -6674,7 +6791,7 @@
     var act = this.chatActAsk();
     act.then(function () { if (radio === me) me.chatShown(); });
     var moment = new Promise(function (go) { setTimeout(go, 2500); });
-    Promise.all([settled(this.roomsReady), settled(this.forumReady), settled(this.chatSortAsk()), Promise.race([act, moment])]).then(function () {
+    Promise.all([settled(this.roomsReady), settled(this.forumReady), settled(this.chatSortAsk()), Promise.race([act, moment]), Promise.race([this.starsAsk(), moment])]).then(function () {
       if (radio !== me) return;
       me.chatSure = true;
       // The list first, because it is what says which channels there are;
@@ -6750,8 +6867,11 @@
     else if (this.chatView === 'search') this.searchLeave();
     else if (this.chatView === 'top') this.topLeave();
     else {
+      var held = this.railHold;
+      this.railHold = true;
       if (this.dmWith) this.dmShowInbox();
       this.setDm(false);
+      this.railHold = held;
       this.dmSec.hidden = true;
     }
     this.chatView = 'channel';
@@ -6852,11 +6972,14 @@
   Radio.prototype.railShown = function () {
     if (!this.railBtns) return;
     // What is in the middle has changed: its list is the one beside it. A search is every list's.
-    var v = this.chatView, at = v + '|' + (v === 'top' ? this.topWhich : '');
+    var v = this.chatView, mid = v === 'dm' ? (this.dmWith ? 'dm|' + fold(this.dmWith) : '') : v === 'channel' ? chatRoom().tag : '';
+    var at = v + '|' + (v === 'top' ? this.topWhich : mid);
     var turned = false;
-    if (at !== this.railAt) {
+    if (at !== this.railAt && !this.railHold) {
       this.railAt = at;
       var to = v === 'top' ? TOP_RAIL[this.topWhich] : v === 'dm' ? 'dms' : v === 'search' ? '' : 'chans';
+      // Opened from Starred: that list has it too, so it stays, and so does your place in it.
+      if (mid && (this.rail === 'chans' || this.rail === 'dms') && this.isStarred(mid)) to = '';
       if (to && to !== this.rail) { turned = true; this.railLeft(); this.rail = to; this.chatFilter(); }
     }
     var n = this.news, dot = { dms: !!(n && n.dms && n.dms.length), act: !!this.newsAny, todo: !!(n && n.due) }, now = this.rail;
@@ -7965,6 +8088,7 @@
     var on = this.box.getRootNode().activeElement, keep = on && on.classList && on.classList.contains('cb-chan') ? on.dataset.tag : null;
     // A room under several tags has a link in each: come back to the same one.
     var keepIn = keep && on.closest('.cb-chan-list') ? on.closest('.cb-chan-list').id : '';
+    var starBtn = on && on.dataset ? on.dataset.starArrange : null;
     // What is new under Unreads is moved, not drawn again, so the keyboard goes back to it.
     var under = on && this.newUnder.contains(on) ? on : null;
     this.chatDmAll = null;
@@ -8046,11 +8170,11 @@
           mb0.title = 'More';
           li.appendChild(mb0);
         }
-        if (me.chatArranging && chatSortable(g.key) && r.dm == null) {
+        if (me.arranging(g.key)) {
           // Move up and Move down, named for the channel and its group.
           li.className = 'cb-chan-row cb-chan-arr';
           li.draggable = true;
-          li.dataset.tag = r.tag;
+          li.dataset.tag = a.dataset.tag;
           a.draggable = false;
           [['up', -1, '\u2191', 'up'], ['down', 1, '\u2193', 'down']].forEach(function (m) {
             var mb = el('button', 'cb-btn cb-chan-move', m[2]);
@@ -8059,7 +8183,7 @@
             mb.dataset.move = m[0];
             mb.setAttribute('aria-label', 'Move ' + r.name + ' ' + m[3] + ' in ' + g.name);
             mb.title = 'Move ' + m[3];
-            mb.addEventListener('click', function () { me.chatStep(g.key, r.tag, m[1], m[0]); });
+            mb.addEventListener('click', function () { me.chatStep(g.key, a.dataset.tag, m[1], m[0]); });
             li.appendChild(mb);
           });
         }
@@ -8071,7 +8195,17 @@
       box.appendChild(wrap);
       var ge = { key: g.key, name: g.name, rail: g.rail, wrap: wrap, ul: ul, button: b };
       me.chatGroupEls.push(ge);
-      if (me.chatArranging && chatSortable(g.key)) me.chatDrags(ge);
+      if (me.arranging(g.key)) me.chatDrags(ge);
+      if (starKeyed(g.key) && (g.rooms.length > 1 || me.starArranging)) {
+        var sb = el('button', 'cb-btn cb-chans-again', me.starArranging ? 'Done arranging' : 'Arrange');
+        sb.type = 'button';
+        sb.dataset.starArrange = g.key;
+        sb.setAttribute('aria-label', me.starArranging ? 'Done arranging Starred' : 'Arrange Starred');
+        sb.addEventListener('click', function () { me.starArrange(!me.starArranging, g.key); });
+        ge.foot = el('div', 'cb-tools cb-chans-act cb-chans-act--star');
+        ge.foot.appendChild(sb);
+        wrap.appendChild(ge.foot);
+      }
       b.addEventListener('click', function () {
         me.chatTurn(g.key);
         me.chatFilter();
@@ -8086,6 +8220,7 @@
       if (again) again.focus();
     }
     if (under) under.focus();
+    if (starBtn) { var sbs = box.querySelector('[data-star-arrange="' + starBtn + '"]'); if (sbs) sbs.focus(); }
   };
 
   /* What the box finds, in each group's own order. A folded group opens
@@ -8122,10 +8257,11 @@
       });
       any = any || shown > 0;
       // While something is being looked for, every list is; otherwise only the one the rail is on.
-      g.wrap.hidden = hit ? !shown : g.rail !== me.rail;
+      g.wrap.hidden = hit ? !shown || g.key === 'dmstar' : g.rail !== me.rail;
       var open = !!hit || !me.chatShut(g.key);
       g.ul.hidden = !open;
       if (g.key === 'recent') me.chatActRow.hidden = !open || !!hit;
+      if (g.foot) g.foot.hidden = !open || !!hit;
       g.button.setAttribute('aria-expanded', String(open));
       g.button.disabled = !!hit;
     });
@@ -8205,6 +8341,10 @@
       var hr = el('div', 'cb-chan-pop__line');
       hr.setAttribute('role', 'separator');
       pop.appendChild(hr);
+    }
+    // Star, for a claimed username, on anything but a request waiting on your answer.
+    if (forumPass(this.state.pass) && !(x.dm && r.asking)) {
+      item(this.isStarred(tag) ? 'Unstar' : 'Star', function () { me.chatStar(x, x.dm ? (r.group ? 'the group ' + r.name : 'your conversation with ' + x.dm) : name, said); });
     }
     if (x.dm) this.dmMenuItems(x.dm, r, item, said);
     else this.chanMenuItems(x, r, item, line, said);
@@ -8320,7 +8460,9 @@
 
   // Asked first, under the conversation in the list, and then every message of yours taken back.
   Radio.prototype.dmTakeMine = function (who) {
-    var me = this, x = this.chatLinks.filter(function (y) { return y.dm && fold(y.dm) === fold(who); })[0];
+    var me = this, same = this.chatLinks.filter(function (y) { return y.dm && fold(y.dm) === fold(who); });
+    // A starred one is in two lists: ask under the one on the screen.
+    var x = same.filter(function (y) { return !y.li.closest('[hidden]'); })[0] || same[0];
     if (!x) return;
     var li = x.li, was = li.querySelector('.cb-chan-sure');
     if (was) was.remove();
@@ -8443,7 +8585,7 @@
     }
     if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       var li = a.closest('.cb-chan-arr'), g = li && (this.chatGroupEls || []).filter(function (x) { return x.ul.contains(li); })[0];
-      if (!this.chatArranging || !g) return;
+      if (!g || !this.arranging(g.key)) return;
       e.preventDefault();
       this.chatStep(g.key, li.dataset.tag, e.key === 'ArrowUp' ? -1 : 1, 'link');
       return;
@@ -14718,7 +14860,10 @@
   /* Open the conversation with `handle`: its own view, the keyboard on its
      heading, and the first answer drawn without reading every message out. */
   Radio.prototype.dmOpen = function (handle) {
+    // The rail waits until who it is with is known (railShown).
+    this.railHold = true;
     if (inChat()) { this.chatViewDm(); this.chatHistStep(); }
+    this.railHold = false;
     this.dmWith = String(handle);
     this.draftNames['d|' + fold(handle)] = this.dmWith;
     this.draftFor(true, 'd|' + fold(handle));
@@ -19579,7 +19724,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=55086ddb19';
+    sheet.href = '/cb.css?v=9e3a03b4f8';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20089,7 +20234,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=55086ddb19';
+    sheet.href = '/cb.css?v=9e3a03b4f8';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20172,7 +20317,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=55086ddb19';
+    sheet.href = '/cb.css?v=9e3a03b4f8';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

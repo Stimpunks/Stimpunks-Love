@@ -444,6 +444,32 @@ if "cb-chan-move" not in cb_code or "e.altKey && (e.key === 'ArrowUp' || e.key =
     refuse("cb.js: arranging must keep Move up and Move down beside each channel, and Alt and an arrow on one, "
            "as well as dragging, which shuts out a keyboard, a screen reader and a phone.")
 
+# STARRED (2026-12-31): one person's, sealed, naming nobody, and never outlasting a conversation.
+sp = re.search(r"const STARS = 'stars/';.*?(?=\n/\* Forget me, and deleting the username: the bookmarks)", lib_src, re.S)
+sc = re.search(r"var STAR_EVERY = .*?Radio\.prototype\.arrangeSaid = [^\n]*", _code(cb), re.S)
+if not sp or not sc:
+    refuse("Starred has no part in lib.mjs (STARS) or cb.js (STAR_EVERY to arrangeSaid) for this tool to hold.")
+else:
+    t, u = _code(sp.group(0)), sc.group(0)
+    if "updateDm(STARS + me, starsDoc, change, s, true)" not in t or re.search(r"s\.set(?:JSON)?\(", t):
+        refuse("Starred is written without sealing it: a starred conversation says who somebody talks to.")
+    if "const star = ch && !quietRoom(ch) ? { ch } : id(x.group) ? { group: x.group } : id(x.dm) ? { dm: x.dm } : null;" not in t:
+        refuse("a star is a room's tag, a group's id or the other person's dmKey, and nothing else: never a username, never when, never a room that keeps to itself.")
+    if t.count("if (!forumReader(who)) return { error: 'claim' };") != 3 or t.count("if (!dmReady()) return { error: 'shut' };") != 3:
+        refuse("every way to read or change Starred must ask for a claimed username and shut without the key.")
+    if "roomAllows(who, x.ch)" not in t or "!roomAllows(who, ch)" not in t:
+        refuse("Starred must leave out a room its person may not enter, when one is starred and when the list is read.")
+    if "if (await sweepStars(s, now)) any = true;" not in _code(lib_src):
+        refuse("the hourly sweep no longer takes out a star whose conversation has gone, and who talked to whom is not kept past the last message.")
+    if not da or "await forgetStars(acct.handle, acct.since, s);" not in da.group(0) or "forgetStars(who.handle, who.since)" not in (ROOT / "netlify/functions/cb-pets.mjs").read_text():
+        refuse("Forget me and deleting the username must both delete what somebody starred.")
+    if re.search(r"localStorage|\bsave\(|setInterval|notify|\.latest|\.news\b", u):
+        refuse("Starred in cb.js keeps, notifies or sorts by what is new: it is a list in the order its person put it, kept on the server alone.")
+    if "item(this.isStarred(tag) ? 'Unstar' : 'Star'" not in _code(cb):
+        refuse("cb.js: Star and Unstar must be in the menu beside every channel, conversation and group.")
+if 'id="starred"' not in (ROOT / "privacy.html").read_text():
+    refuse("privacy.html has no #starred saying what starring keeps.")
+
 # WHAT A CHANNEL SAYS IT IS FOR, changed by a moderator (Ryan's ask, 2026-12-26).
 ab = re.search(r"export const ABOUT_MAX = (\d+);.*?export async function setChannelAbout\(.*?\n\}", lib_src, re.S)
 if not ab:

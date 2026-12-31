@@ -85,7 +85,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=55086ddb19', '/home.css?v=dc266645c3'].forEach(function (href) {
+  ['/cb.css?v=9e3a03b4f8', '/home.css?v=dc266645c3'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -323,7 +323,7 @@
   var news = part('new', 'New to you', 'World, the rooms you follow and your conversations, wherever something was said since you last read it there. A dot says something is new and never how much.');
   var latest = part('latest', 'Latest on the street');
   var events = part('events', 'Coming up', 'Events on World and in the rooms you can go into, the soonest first.');
-  var follow = part('follow', 'Rooms you follow', 'Your favourite rooms, as the radio keeps them: following a room puts it on New to you whenever something is said there. Kept in this browser only.');
+  var follow = part('follow', 'Rooms you follow', 'Following a room puts it on New to you whenever something is said there. Kept in this browser only.');
   var around = part('around', 'Who’s around', 'People who pressed Be seen here, and where, and the rooms whose call has somebody in it.');
   var places = part('places', 'Places on the CB');
   var jobs = part('jobs', 'Jobs to start with', 'From the Adventurer’s Guild, near the start of the street. Each sends you to a marker in a room, and nothing is scored.');

@@ -2427,6 +2427,7 @@ button.cb-help-btn[hidden] { display: none; }
 /* Under Recently active: when it was taken, and Look again. */
 .cb-chans-act { align-items: center; justify-content: space-between; padding: 0 4px; }
 .cb-chans-act[hidden] { display: none; }
+.cb-chans-act--star { justify-content: flex-end; }
 .cb-chans-groups { display: grid; gap: 10px; }
 .cb-chan-group { display: grid; gap: 2px; }
 .cb-chan-group[hidden] { display: none; }

@@ -10812,3 +10812,61 @@ import { setChannelAbout, channelAbouts, ABOUT_MAX } from './lib.mjs';
     assert.equal(to(ryan).length, 0, 'whoever reported it was told about it');
   }));
 }
+
+/* ── Starred ──────────────────────────────────────────────────────────────── */
+import { readStars, setStar, orderStars, forgetStars, STAR_KEEP, sweepDms as sweepForStars, forgetDms as forgetDmsForStars } from './lib.mjs';
+
+test('Starred is one person’s, sealed, names nobody, says nothing about when, and never outlasts a conversation', () => withPasswords(async () => {
+  const s = memoryStore({ etagOnRead: true }), now = Date.now();
+  const [ada, bex, cy] = await groupOf(s, 'Ada', 'Bex', 'Cy');
+  const list = async (who = ada) => (await readStars(who, s, now)).stars;
+  assert.equal((await setStar({ ...ada, account: false }, { ch: 'the-den' }, true, s, now)).error, 'claim');
+  assert.equal((await readStars({ ...ada, account: false }, s, now)).error, 'claim');
+  for (const f of [{ ch: QUIET_ROOMS[0] }, { ch: 'town-hall-board' }, { ch: 'Not A Tag' }, {}, null, { with: 'Bex' }, { with: 'Nobody' }, { with: 'group:' + 'x'.repeat(32) }]) {
+    assert.equal((await setStar(ada, f, true, s, now)).error, 'which', 'starred something it should not: ' + JSON.stringify(f));
+  }
+  await sendDm(ada, 'Bex', 'hello', s, now);
+  assert.equal((await setStar(bex, { with: 'Ada' }, true, s, now)).error, 'which', 'a request was starred before it was answered');
+  const g = (await makeGroup(ada, 'Core', ['Cy'], s, now)).handle;
+  assert.equal((await setStar(cy, { with: g }, true, s, now)).error, 'which', 'a group was starred by somebody only asked into it');
+  await setStar(ada, { ch: WORLD_CALL }, true, s, now);
+  await setStar(ada, { with: 'bex' }, true, s, now);
+  await setStar(ada, { with: g }, true, s, now);
+  await setStar(ada, { ch: 'the-den' }, true, s, now);
+  await setStar(ada, { ch: 'the-den' }, true, s, now);
+  assert.deepEqual(await list(), [{ ch: WORLD_CALL }, { with: 'Bex' }, { with: g }, { ch: 'the-den' }]);
+  assert.deepEqual(await list(bex), [], 'one person was shown another’s stars');
+  // An order moves only the stars there are, and one it does not name stays after.
+  await orderStars(ada, [{ with: g }, { ch: 'the-run' }, { ch: 'the-den' }], s, now);
+  assert.deepEqual(await list(), [{ with: g }, { ch: 'the-den' }, { ch: WORLD_CALL }, { with: 'Bex' }]);
+  // Sealed, and under the seal no username and no time.
+  const blobs = (await s.list({ prefix: 'stars/' })).blobs;
+  assert.equal(blobs.length, 1);
+  const raw = await s.get(blobs[0].key, { type: 'json' });
+  assert.equal(raw.sealed, 1, 'the stars were kept in the clear');
+  assert.equal(JSON.stringify(raw).includes('the-den'), false);
+  assert.equal(JSON.stringify(blobs[0].key).includes('Ada'), false);
+  // Off, and a room its person can no longer enter is left out.
+  await setStar(ada, { ch: WORLD_CALL }, false, s, now);
+  assert.deepEqual(await list(), [{ with: g }, { ch: 'the-den' }, { with: 'Bex' }]);
+  // The conversation goes, and the group is left: shown at once as gone, and swept.
+  await forgetDmsForStars('Bex', bex.since, s);
+  assert.deepEqual(await list(), [{ with: g }, { ch: 'the-den' }], 'a star outlasted its conversation');
+  await sweepForStars(s, now);
+  await sendDm(ada, 'Cy', 'hi', s, now);
+  await setDmOpen(bex, true, s);
+  await sendDm(ada, 'Bex', 'hello again', s, now);
+  assert.deepEqual(await list(), [{ with: g }, { ch: 'the-den' }], 'the sweep left a star for a conversation that had gone');
+  await leaveGroup(ada, g, false, s, now);
+  assert.deepEqual(await list(), [{ ch: 'the-den' }], 'a group somebody left stayed starred');
+  // Fifteen at once, from as many devices: every one told it was starred is there.
+  await forgetStars('Ada', ada.since, s);
+  assert.deepEqual(await list(), []);
+  const told = await Promise.allSettled(Array.from({ length: 15 }, (_, i) => setStar(ada, { ch: 'room-' + i }, true, s, now)));
+  const there = (await list()).map((x) => x.ch);
+  told.forEach((r, i) => { if (r.status === 'fulfilled' && !r.value.error) assert.ok(there.includes('room-' + i), 'a star that was told it was kept is missing'); });
+  for (let i = 0; i < STAR_KEEP; i++) await setStar(ada, { ch: 'more-' + i }, true, s, now);
+  assert.equal((await setStar(ada, { ch: 'one-more' }, true, s, now)).error, 'full');
+  await deleteAccount('Ada', s);
+  assert.equal((await s.list({ prefix: 'stars/' })).blobs.length, 0, 'a deleted username left its stars');
+}));

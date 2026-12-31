@@ -5381,6 +5381,18 @@ neither. `make-chat.py` holds it. **A new group goes above the line unless it is
 friendly edits are **a number of channels beside a shut tag**, and **opening every tag with something new in it**, which is most
 of them, all open again.
 
+**STARRED IS WHERE SOMEBODY PUT IT, AND A STAR NEVER OUTLASTS ITS CONVERSATION.** A request from our community and Ryan's go,
+2026-12-31: Star in the ⋯ menu of a channel, conversation or group on the chat page puts it under Starred, first on both
+Channels and DMs (`chatStarred` in `cb.js`), and it stays in its own list too. **Follow says tell me, Star says keep it here**,
+which reverses Home's one-favourites-list rule for this alone; a star notifies nothing. `stars/<dmKey>` in `lib.mjs` is sealed
+with the DM key and holds a room's tag, a group's id or the other person's dmKey, **never a username and nothing about when**;
+one whose conversation has gone, or whose group was left, is shown to nobody and swept within the hour (`sweepStars`), because
+who talked to whom is not kept past the last message. Each change is one star, or an order for the stars there are, never the
+page's whole list, so two devices cannot undo each other. Opening one from Starred leaves the rail where it is (`railShown`).
+`tools/make-chat.py` holds it. The friendly edits are **what is new first**, which moves things from under a hand that knows
+where they are, **a username kept in the star "so it survives the conversation"**, **a count of who starred a channel**, and
+**starring as a notification switch**.
+
 **THE CHANNELS UNDER TAGS ARE A TO Z, OR IN AN ORDER BY ACTIVITY TAKEN ONLY WHEN ASKED.** Ryan's ask, 2026-10-24:
 `chatSorted` in `cb.js` puts every tag group and More rooms A to Z (a leading The, A or An passed over), or by the
 order the reader chose in **Sort the channels under tags** (kept in `love-cb` as `chatSort`): **Recently active**, newest

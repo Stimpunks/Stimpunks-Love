@@ -6010,6 +6010,125 @@ export async function inboxReplies(who, s = store(), now = Date.now()) {
   return { replies: found.slice(0, SEARCH_PAGE).map((r) => ({ room: r.tag, back: r.back, message: shape([r.m])[0], to: shape([r.to])[0] })) };
 }
 
+/* ── STARRED (a request from our community, and Ryan's go, 2026-12-31) ─────
+
+   The channels, conversations and groups one person keeps at the top of the
+   chat page's list, in the order they put them, on every device they sign on
+   with. Following a room says tell me what is new there; starring one says
+   keep it where I can reach it, and tells nobody and notifies nothing. One
+   blob a person, stars/<dmKey>, SEALED WITH THE KEY DIRECT MESSAGES USE and
+   shut without it (dmReady), because a starred conversation says who somebody
+   talks to. A star is a room's tag, a group's id, or the other person's dmKey,
+   never their username, and NOTHING ABOUT WHEN.
+
+   A STAR NEVER OUTLASTS ITS CONVERSATION: who talked to whom is not kept past
+   the last message between them (privacy.html#messages), so one whose
+   conversation has gone, or whose group its person has left, is shown to
+   nobody and the hourly sweep takes it out. A room that keeps to itself is
+   never starred, because its tag is its address, and a room its person may no
+   longer enter is left out of what they are sent.
+
+   Every change is one star on or off, or an order for the stars there are, so
+   two devices never write over each other's. The friendly edits are a page
+   sending its whole list, which is that; a username kept beside each star; and
+   how many people starred a channel, which is a ranking. */
+const STARS = 'stars/';
+export const STAR_KEEP = 100;
+const starKey = (x) => (x.ch ? 'c|' + x.ch : x.group ? 'g|' + x.group : 'd|' + x.dm);
+function starsDoc(d) {
+  const stars = [], seen = new Set();
+  for (const x of Array.isArray(plain(d).stars) ? d.stars : []) {
+    if (!x || typeof x !== 'object') continue;
+    const ch = x.ch === WORLD_CALL ? WORLD_CALL : roomTag(x.ch);
+    const id = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{32}$/.test(v);
+    const star = ch && !quietRoom(ch) ? { ch } : id(x.group) ? { group: x.group } : id(x.dm) ? { dm: x.dm } : null;
+    if (!star || seen.has(starKey(star))) continue;
+    seen.add(starKey(star));
+    stars.push(star);
+  }
+  return { stars: stars.slice(0, STAR_KEEP) };
+}
+const changeStars = (me, change, s) => updateDm(STARS + me, starsDoc, change, s, true);
+/* A star as its person is sent it, or null while there is nothing to go to. */
+async function shapeStar(x, who, me, s, now) {
+  if (x.ch) return x.ch === WORLD_CALL || roomAllows(who, x.ch) ? { ch: x.ch } : null;
+  const c = await readConv(x.group ? GROUP + x.group : pairBlob(me, x.dm), s, now);
+  if (x.group) return inGroup(c, me) ? { with: 'group:' + x.group } : null;
+  return c.messages.length && typeof c.people[x.dm] === 'string' ? { with: c.people[x.dm] } : null;
+}
+async function shapeStars(list, who, me, s, now) {
+  return (await Promise.all(list.map(async (x) => ({ x, as: await shapeStar(x, who, me, s, now) })))).filter((r) => r.as);
+}
+const sameStar = (a, f) => (a.ch ? a.ch === f.ch : typeof f.with === 'string' && foldHandle(a.with) === foldHandle(f.with));
+export async function readStars(who, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  const me = dmKey(who.handle, who.since);
+  return { stars: (await shapeStars(starsDoc(await getDm(STARS + me, s)).stars, who, me, s, now)).map((r) => r.as) };
+}
+/* One star on, last in the list, or off. */
+export async function setStar(who, f, on, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  f = plain(f);
+  const me = dmKey(who.handle, who.since);
+  let star = null;
+  if (!on) {
+    const was = await shapeStars(starsDoc(await getDm(STARS + me, s)).stars, who, me, s, now);
+    const hit = was.find((r) => sameStar(r.as, f));
+    if (!hit) return { stars: was.map((r) => r.as) };
+    star = hit.x;
+  } else if (f.ch !== undefined) {
+    const ch = f.ch === WORLD_CALL ? WORLD_CALL : roomTag(f.ch);
+    if (!ch || (ch !== WORLD_CALL && (quietRoom(ch) || !roomAllows(who, ch)))) return { error: 'which' };
+    star = { ch };
+  } else {
+    const p = await pairOf(who, f.with, s, now);
+    if (p.error) return { error: 'which' };
+    // Somebody asking to message you is answered first, in the conversation.
+    if (!p.group && ['new', 'asking'].includes(stateOf(await readConv(p.key, s, now), me))) return { error: 'which' };
+    star = p.group ? { group: p.group } : { dm: p.them };
+  }
+  const k = starKey(star);
+  const out = await changeStars(me, (d) => {
+    const there = d.stars.some((x) => starKey(x) === k);
+    if (there === !!on) return null;
+    if (on && d.stars.length >= STAR_KEEP) return { error: 'full' };
+    return { stars: on ? [...d.stars, star] : d.stars.filter((x) => starKey(x) !== k) };
+  }, s);
+  return out.error ? out : readStars(who, s, now);
+}
+/* The stars there are, in this order; one the page did not name comes after. */
+export async function orderStars(who, order, s = store(), now = Date.now()) {
+  if (!forumReader(who)) return { error: 'claim' };
+  if (!dmReady()) return { error: 'shut' };
+  if (!Array.isArray(order)) return { error: 'which' };
+  const me = dmKey(who.handle, who.since), want = order.slice(0, STAR_KEEP).map(plain);
+  const rank = new Map((await shapeStars(starsDoc(await getDm(STARS + me, s)).stars, who, me, s, now))
+    .map((r) => [starKey(r.x), want.findIndex((f) => sameStar(r.as, f))]).filter(([, i]) => i >= 0));
+  const at = (x) => (rank.has(starKey(x)) ? rank.get(starKey(x)) : Infinity);
+  await changeStars(me, (d) => ({ stars: d.stars.map((x, i) => ({ x, i })).sort((a, b) => (at(a.x) === at(b.x) ? a.i - b.i : at(a.x) - at(b.x))).map((y) => y.x) }), s);
+  return readStars(who, s, now);
+}
+/* Forget me, and deleting the username. */
+export async function forgetStars(handle, since, s = store()) {
+  await s.delete(STARS + dmKey(handle, since));
+  return true;
+}
+/* The hourly sweep's half: a star whose conversation has gone, or whose group
+   its person has left, goes too. */
+async function sweepStars(s, now) {
+  let any = false;
+  for (const b of (await s.list({ prefix: STARS })).blobs || []) {
+    const me = b.key.slice(STARS.length), gone = new Set();
+    for (const x of starsDoc(await getDm(b.key, s)).stars) if (!x.ch && !(await shapeStar(x, null, me, s, now))) gone.add(starKey(x));
+    if (!gone.size) continue;
+    await changeStars(me, (d) => ({ stars: d.stars.filter((x) => !gone.has(starKey(x))) }), s);
+    any = true;
+  }
+  return any;
+}
+
 /* Forget me, and deleting the username: the bookmarks, reminders and to-dos, and the index's line. */
 export async function forgetInbox(handle, since, s = store()) {
   const me = dmKey(handle, since);
@@ -6215,6 +6334,7 @@ export async function sweepDms(s = store(), now = Date.now()) {
     await s.delete(b.key);
     any = true;
   }
+  if (await sweepStars(s, now)) any = true;
   for (const b of (await s.list({ prefix: DM_SET })).blobs || []) {
     if (isSealedDm(await s.get(b.key, { type: 'json' }))) continue;
     await updateDm(b.key, dmSetDoc, (was) => was, s, true);
@@ -8069,7 +8189,7 @@ export async function resetAccount(handle, s = store(), now = Date.now()) {
   return next ? { code, until: now + ACCT_RESET_FOR } : { error: 'That username has not been claimed.' };
 }
 
-/* Delete an account, its pets, its avatars, its chimeras, its jobs, its patches, its crystals, its herbs, its profile and its sets, its own order for the chat page, its props, its chat status, its events, its messages, and its bookmarks and reminders. The username is free again. */
+/* Delete an account, its pets, its avatars, its chimeras, its jobs, its patches, its crystals, its herbs, its profile and its sets, its own order for the chat page, its props, its chat status, its events, its messages, its bookmarks and reminders, and what it starred. The username is free again. */
 export async function deleteAccount(handle, s = store()) {
   const acct = await readAccount(handle, s);
   if (!acct) return { error: 'That username has not been claimed.' };
@@ -8094,6 +8214,7 @@ export async function deleteAccount(handle, s = store()) {
   await forgetDms(acct.handle, acct.since, s);
   await forgetReads(acct.handle, acct.since, s);
   await forgetInbox(acct.handle, acct.since, s);
+  await forgetStars(acct.handle, acct.since, s);
   await dropDevicesOf(handle, s);
   await forgetJoined(handle, s);
   await s.delete(acctBlob(handle));
