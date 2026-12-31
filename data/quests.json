@@ -2829,7 +2829,7 @@
    "page": "community-center.html",
    "room": "Community Center",
    "title": "The door the radio waits outside",
-   "posted": "There is a radio on this street that follows you from room to room once you have switched it on. There is one door it will not go through. Find out which, and why.",
+   "posted": "There is a radio on this street that follows you from room to room once you have switched it on. There is a door it will not go through, because of what the room behind it promises about you. Find out which, and why.",
    "rank": 1,
    "takes": "about as long as it takes to read a noticeboard",
    "target": "a leaf, fallen from the plant on the sill",
@@ -2841,7 +2841,7 @@
     "Right at the foot of the room, under the section about whose this is, where a leaf fell from the plant on the sill."
    ],
    "ask": {
-    "question": "Which room does the CB's radio stay out of?",
+    "question": "Which room does the CB's radio stay out of, because it promises to write nothing down about you?",
     "accept": [
      "the healing checkpoint",
      "healing checkpoint",
