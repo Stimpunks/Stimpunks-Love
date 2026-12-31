@@ -104,13 +104,28 @@
 .fm-row__meta a { color: var(--cb-amber); }
 .fm-row__match { font-size: calc(14px * var(--ease-text, 1)); }
 
-/* TAGS: links edged like the radio's buttons, in the case's own link ink; the
-   one a category's page is showing is the one ringed in amber. */
+/* TAGS: links edged like the radio's buttons, in the case's own link ink. Only
+   a tag on a topic is a pill. */
 .fm-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .fm-tagchip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 2px solid var(--cb-steel-2); border-radius: 999px; font-size: calc(14px * var(--ease-text, 1)); text-decoration: none; }
 .fm-tagchip:hover { text-decoration: underline; }
-.fm-tagchip[aria-current="page"] { border-color: var(--cb-amber); font-weight: 700; }
-.fm-tagfilter { display: grid; gap: 4px; }
+
+/* THE FILTERS (forum.js, filters()): one quiet line over the topics saying what
+   is shown, and a thin-edged panel under it with a row to each kind of choice.
+   A choice is a plain link, and only the one in force has an edge. */
+.fm-filters { display: grid; gap: 6px; }
+.fm-filters__line { display: flex; align-items: center; gap: 12px; }
+.fm-filters__open { display: inline-flex; align-items: baseline; padding: 10px 6px 10px 0; border-color: transparent; font-size: calc(14px * var(--ease-text, 1)); text-align: left; }
+.fm-filters__open:hover { border-color: transparent; text-decoration: underline; }
+.fm-filters__now { font-weight: 400; color: var(--cb-amber-2); }
+.fm-filters__clear { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: calc(14px * var(--ease-text, 1)); }
+.fm-filters__panel { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--cb-steel-2); border-radius: 6px; }
+.fm-tagfilter { display: grid; grid-template-columns: calc(66px * var(--ease-text, 1)) minmax(0, 1fr); gap: 0 4px; align-items: baseline; }
+.fm-tagfilter .fm-tags { gap: 2px 4px; }
+.fm .fm-tagfilter__of { margin: 0; }
+.fm-choice { display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px; border: 2px solid transparent; border-radius: 6px; font-size: calc(14px * var(--ease-text, 1)); text-decoration: none; }
+.fm-choice:hover { text-decoration: underline; }
+.fm-choice[aria-current="page"] { border-color: var(--cb-amber); font-weight: 700; }
 .fm-retag, .fm-moveto { display: grid; gap: 4px; flex: 1 1 100%; }
 .fm-start { display: inline-flex; align-items: center; text-decoration: none; }
 .fm .fm-start { color: var(--cb-steel); }

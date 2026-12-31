@@ -7480,7 +7480,10 @@ say "unless our administrators set it otherwise", as the channels' do.
 **A CATEGORY'S TOPICS SORT AND GROUP BY TAG, IN THE ADDRESS** (Ryan's ask, 2026-10-28): `FORUM_SORTS` (latest post,
 newest topic, oldest topic, title A to Z and Z to A), pinned first in the same order, a later page asked by `before` for
 the latest post and by `from` otherwise; `group=tag` sends every topic at once and `forum.js` puts each under every tag it
-carries, No tags last, never saying how many. The bot can now set a page's tags too (`tags` in `forumBot`,
+carries, No tags last, never saying how many. **Tags, Sort by and Group by are folded into one
+line** (`filters()` in `forum.js`; Ryan's ask, 2026-12-31, because three rows of pills stood before the first topic): the line
+always says what is on, with Clear beside it, it starts open only while something is, and a pill is only ever a tag on a
+topic. The friendly edit is putting the rows back out "so people find them". The bot can now set a page's tags too (`tags` in `forumBot`,
 `node tools/forum-bot.mjs tags <id> a,b`), which `check_bot` allows and nothing more. **A box of tags offers the tags already in use** (Ryan's
 ask, 2026-11-08): `tagPicker` in `forum.js`, the @ list's combobox pattern, asks `view=tags` (`forumTags` in `lib.mjs`), the
 tags of the category's top category and everything under it the reader may see, from `tagsOf`, A to Z. The friendly edits

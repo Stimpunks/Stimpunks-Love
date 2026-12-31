@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=55086ddb19', '/forum.css?v=f98447e972'].forEach(function (href) {
+  ['/cb.css?v=55086ddb19', '/forum.css?v=db08db0627'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -2199,11 +2199,11 @@
   function choices(label, list, now, href) {
     var nav = el('nav', 'fm-tagfilter');
     nav.setAttribute('aria-label', label);
-    nav.appendChild(el('p', 'cb-lab', label));
+    nav.appendChild(el('p', 'cb-lab fm-tagfilter__of', label));
     var ul = el('ul', 'fm-tags');
     list.forEach(function (x) {
       var li = el('li');
-      var a = el('a', 'fm-tagchip', x[1]);
+      var a = el('a', 'fm-choice', x[1]);
       a.href = href(x[0]);
       if (now === x[0]) a.setAttribute('aria-current', 'page');
       li.appendChild(a);
@@ -2211,6 +2211,48 @@
     });
     nav.appendChild(ul);
     return nav;
+  }
+  /* THE FILTERS ARE ONE LINE UNTIL THEY ARE OPENED (Ryan's ask, 2026-12-31):
+     three rows of buttons, in the colour of the topics' titles, stood between a
+     category's name and its first topic. The line says what is shown, so a
+     filter that is on is never hidden, and Clear, beside it, takes them all off.
+     It starts open only while one is on; once somebody has opened or shut it,
+     it stays as they left it for that category, in this page's memory and
+     nowhere else. The choices in it are plain links, so a pill is only ever a
+     tag on a topic. */
+  var SORTED = { last: 'Latest post first', new: 'Newest topic first', old: 'Oldest topic first', az: 'Title, A to Z', za: 'Title, Z to A' };
+  var filtersOpen = {};
+  function filters(slug, now, rows) {
+    var on = !!(now.tag || now.sort !== 'last' || now.group);
+    var open = filtersOpen.hasOwnProperty(slug) ? filtersOpen[slug] : on;
+    var says = [];
+    if (now.tag) says.push('Tagged ' + now.tag);
+    says.push(SORTED[now.sort]);
+    if (now.group) says.push('Grouped by tag');
+    var box = el('div', 'fm-filters');
+    var line = el('div', 'fm-filters__line');
+    var b = el('button', 'cb-btn fm-filters__open');
+    b.type = 'button';
+    var w = el('span', null, 'Sort and filter');
+    w.appendChild(el('span', 'fm-filters__now', ' \u00b7 ' + says.join(' \u00b7 ')));
+    b.appendChild(w);
+    line.appendChild(b);
+    if (on) {
+      var clear = el('a', 'fm-filters__clear', 'Clear');
+      clear.setAttribute('aria-label', 'Clear the sort and filters');
+      clear.href = catHref(slug, {});
+      line.appendChild(clear);
+    }
+    var panel = el('div', 'fm-filters__panel');
+    panel.id = 'fm-filters';
+    rows.forEach(function (x) { panel.appendChild(x); });
+    b.setAttribute('aria-controls', panel.id);
+    function show() { panel.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
+    b.addEventListener('click', function () { open = !open; filtersOpen[slug] = open; show(); });
+    show();
+    box.appendChild(line);
+    box.appendChild(panel);
+    return box;
   }
   /* The topics under each of their tags, A to Z, and No tags last. */
   function byTags(into, list, level) {
@@ -2277,29 +2319,20 @@
         view.appendChild(el('h3', 'cb-h fm-group', 'Topics in all of it'));
       }
       // The tags its topics carry, to show only the ones carrying one; never how many.
-      if (r.body.tags && r.body.tags.length) {
-        var tf = el('nav', 'fm-tagfilter');
-        tf.setAttribute('aria-label', 'Tags');
-        tf.appendChild(el('p', 'cb-lab', 'Tags'));
-        var tu = el('ul', 'fm-tags');
-        [''].concat(r.body.tags).forEach(function (x) {
-          var li = el('li');
-          var a = el('a', 'fm-tagchip', x || 'Every topic');
-          a.href = catHref(c.slug, { tag: x, sort: sort, group: group });
-          if ((r.body.tag || '') === x) a.setAttribute('aria-current', 'page');
-          li.appendChild(a);
-          tu.appendChild(li);
-        });
-        tf.appendChild(tu);
-        view.appendChild(tf);
-      }
       var topics = r.body.topics;
-      if (topics.length > 1 || sort !== 'last' || group) {
-        view.appendChild(choices('Sort by', SORTS, sort, function (k) { return catHref(c.slug, { tag: r.body.tag || tagged, sort: k, group: group }); }));
-        if (r.body.tags && r.body.tags.length) view.appendChild(choices('Group by', GROUPS, group, function (k) { return catHref(c.slug, { tag: r.body.tag || tagged, sort: sort, group: k }); }));
+      var tag1 = r.body.tag || '';
+      var tags = r.body.tags || [];
+      var rows = [];
+      if (tags.length) {
+        rows.push(choices('Tags', [['', 'Every topic']].concat(tags.map(function (x) { return [x, x]; })), tag1,
+          function (k) { return catHref(c.slug, { tag: k, sort: sort, group: group }); }));
       }
-      if (r.body.tag) view.appendChild(el('p', 'fm-lede', 'Only the topics tagged ' + r.body.tag + '.'));
-      else if (tagged) view.appendChild(el('p', 'fm-lede', 'No topic here is tagged ' + tagged + '.'));
+      if (topics.length > 1 || sort !== 'last' || group) {
+        rows.push(choices('Sort by', SORTS, sort, function (k) { return catHref(c.slug, { tag: tag1 || tagged, sort: k, group: group }); }));
+        if (tags.length) rows.push(choices('Group by', GROUPS, group, function (k) { return catHref(c.slug, { tag: tag1 || tagged, sort: sort, group: k }); }));
+      }
+      if (rows.length) view.appendChild(filters(c.slug, { tag: tag1, sort: sort, group: group }, rows));
+      if (tagged && !tag1) view.appendChild(el('p', 'fm-lede', 'No topic here is tagged ' + tagged + '.'));
       if (r.body.group === 'tag' && topics.length) byTags(view, topics, r.body.subs ? 4 : 3);
       else view.appendChild(topicList(topics, r.body.tag ? 'No topic here carries that tag.' : 'Nothing here yet.'));
       var older = null;
