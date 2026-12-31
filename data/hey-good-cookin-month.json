@@ -1,6 +1,6 @@
 {
  "_about": "THE RACK IN HEY, GOOD COOKIN', Ryan's brief, 2026-10-04: the last month of videos from cooking channels he listed, in his order. It is Learning Large's rack in a community kitchen, and the reasons are that room's, The Open Notebook's and the kitchen telly's: the channels are his and the videos are not chosen one by one, so the room says nobody here watched them first. tools/pull-cookin-month.py reads each channel's own two feeds (UULF, its long-form uploads, and UUSH, its shorts) and asks each new video's watch page once, the morning it arrives; tools/make-hey-good-cookin.py --month draws the rack from this file; tools/daily-cookin.sh runs both on the morning timer and commits only this file, hey-good-cookin.html and now-playing.html. This file is the timer's: hand-edit `sources` on purpose and nothing else.",
- "_sources": "Each channel id was read off the channel's own page (its externalId), never typed from memory: on 2026-10-04 for the first twenty, and on 2026-10-07 for Munchies, Joshua Weissman and Strictly Dumpling, which Ryan added that day (the same message named Japanese Food Noodles, already on the rack), and on 2026-11-01 for JOLLY, which Ryan added that day. `name` is the channel's own name as YouTube gives it, with its own capitals and marks, FOOD☆STAR's star and Bon Appétit's accent kept as YouTube serves them; `url` is the channel's front page without the tab Ryan's link happened to be on, which for Back of House, JapaneseCooking101, Japanese Kitchen Tour, FOOD☆STAR, Japanese Food Craftsman, Insider Food, Fallow and Guga was their videos. Both feeds are read for every channel whatever tab the link was on, Learning Large's call, because the brief was the last month of each channel. A new channel is a new entry here with its id read the same way; the puller derives both feeds from the id.",
+ "_sources": "Each channel id was read off the channel's own page (its externalId), never typed from memory: on 2026-10-04 for the first twenty, and on 2026-10-07 for Munchies, Joshua Weissman and Strictly Dumpling, which Ryan added that day (the same message named Japanese Food Noodles, already on the rack), and on 2026-11-01 for JOLLY, which Ryan added that day, and on 2026-12-31 for Danny Kim and Japan Eat, which Ryan added that day. `name` is the channel's own name as YouTube gives it, with its own capitals and marks, FOOD☆STAR's star and Bon Appétit's accent kept as YouTube serves them; `url` is the channel's front page without the tab Ryan's link happened to be on, which for Back of House, JapaneseCooking101, Japanese Kitchen Tour, FOOD☆STAR, Japanese Food Craftsman, Insider Food, Fallow and Guga was their videos. Both feeds are read for every channel whatever tab the link was on, Learning Large's call, because the brief was the last month of each channel. A new channel is a new entry here with its id read the same way; the puller derives both feeds from the id.",
  "_window": "A MONTH IS THIRTY DAYS, counted back from the minute the rack was filled. A video published before that goes off the end on the next fill; make-hey-good-cookin.py refuses a file still holding one, because a rack that keeps everything is an archive, and the brief was the last month.",
  "_log": "A VIDEO IS AN ID, A TITLE, A CHANNEL, A TIME AND A LENGTH, the Doom Scoop's rule: no description, no thumbnail, no count of views, likes or subscribers, and make-hey-good-cookin.py refuses a row carrying any of them. `form` is long or short, by which of the channel's two feeds carried it; a short plays upright. `state` is what its watch page said: screen (plays here), door (plays on YouTube only: embedding off, or age-gated), pending (live, or not out yet, asked again tomorrow) or gone (not drawn). TITLES ARE QUOTED AS WRITTEN, capitals, emoji and all, and the room's sweeps skip them: they are the channels' words, and a title that calls a dish healthy or guilt-free, or a cook's dinner a cheat meal, is theirs to write, beside the house rules of ours that the room prints.",
  "_covered": "What the feeds have been read all the way through, per channel and per feed. A YouTube feed carries the latest fifteen, and a busy channel puts up more than that in a month; a channel whose coverage does not reach back to the start of the month says so on the page. Generated, never typed.",
@@ -148,6 +148,18 @@
    "name": "JOLLY",
    "url": "https://www.youtube.com/@jolly",
    "channel_id": "UCOgGAfSUy5LvEyVS_LF5kdw"
+  },
+  {
+   "slug": "danny-kim",
+   "name": "Danny Kim",
+   "url": "https://www.youtube.com/@DannyGrubs",
+   "channel_id": "UC3R57cNcy6hmpb-H4huxg6A"
+  },
+  {
+   "slug": "japan-eat",
+   "name": "Japan Eat",
+   "url": "https://www.youtube.com/@japaneat",
+   "channel_id": "UCNzFhleZyCHPeIgmp-McMmQ"
   }
  ],
  "log": [
@@ -3489,6 +3501,206 @@
    "state": "screen",
    "runs": 63,
    "channel": "JOLLY"
+  },
+  {
+   "id": "fHx9GI3B-W4",
+   "source": "danny-kim",
+   "form": "long",
+   "title": "I Surprised 100 Night Shift Workers With A Gourmet Meal",
+   "published": "2026-12-08T17:04:41Z",
+   "state": "screen",
+   "runs": 960,
+   "channel": "Danny Kim"
+  },
+  {
+   "id": "v-Jh6eLkQ0k",
+   "source": "danny-kim",
+   "form": "long",
+   "title": "I Surprised Trash Collectors With A Gourmet Meal",
+   "published": "2026-12-21T19:03:18Z",
+   "state": "screen",
+   "runs": 1352,
+   "channel": "Danny Kim"
+  },
+  {
+   "id": "WBIibatNAnQ",
+   "source": "danny-kim",
+   "form": "short",
+   "title": "I Upgraded My Range Hood",
+   "published": "2026-12-14T18:46:25Z",
+   "state": "screen",
+   "runs": 54,
+   "channel": "Danny Kim"
+  },
+  {
+   "id": "p9A5SdD4wD0",
+   "source": "danny-kim",
+   "form": "short",
+   "title": "Dinner Without the Work #uberpartner",
+   "published": "2026-12-22T01:31:28Z",
+   "state": "screen",
+   "runs": 67,
+   "channel": "Danny Kim"
+  },
+  {
+   "id": "PQvZj0AwbLc",
+   "source": "danny-kim",
+   "form": "short",
+   "title": "Hot Honey Chicken Tenders On A Budget",
+   "published": "2026-12-24T18:21:42Z",
+   "state": "screen",
+   "runs": 52,
+   "channel": "Danny Kim"
+  },
+  {
+   "id": "aTOqkCJ0CwE",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Trying the strangest rice bowl in Japan",
+   "published": "2026-12-17T03:00:20Z",
+   "state": "screen",
+   "runs": 65,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "Z3hxsbGEf3I",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Visiting an old friend's udon shop in Japan",
+   "published": "2026-12-18T03:00:16Z",
+   "state": "screen",
+   "runs": 106,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "RFUuIy4i_B0",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Ruining one of Japan's most luxurious ingredients",
+   "published": "2026-12-19T03:00:28Z",
+   "state": "screen",
+   "runs": 78,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "a0jTXc6LkK0",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japan has ruined donuts for everyone",
+   "published": "2026-12-20T03:00:31Z",
+   "state": "screen",
+   "runs": 95,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "g5FkDWTU17Y",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Watch out for Japan's most predatory meat bun",
+   "published": "2026-12-21T03:00:32Z",
+   "state": "screen",
+   "runs": 75,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "0gg5Irbgw_s",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japan made a \"NEW\" milk",
+   "published": "2026-12-22T03:00:14Z",
+   "state": "screen",
+   "runs": 71,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "9gfhMeEbx0Y",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japan's FIRST EVER Slowpoke donut",
+   "published": "2026-12-23T03:00:12Z",
+   "state": "screen",
+   "runs": 61,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "oJQFzpmZsSU",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "The most extravagant pizza topping I've ever had in Japan",
+   "published": "2026-12-24T03:00:08Z",
+   "state": "screen",
+   "runs": 105,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "pqwjDlqDm7M",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japan loves eating cake on Christmas",
+   "published": "2026-12-25T03:00:37Z",
+   "state": "screen",
+   "runs": 79,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "QqE9L3IQ_cg",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "This restaurant in Japan forces you to share... kinda",
+   "published": "2026-12-26T03:00:21Z",
+   "state": "screen",
+   "runs": 90,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "KS-Wo0NgDpc",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japanese students eat this meal before an exam",
+   "published": "2026-12-27T03:00:13Z",
+   "state": "screen",
+   "runs": 69,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "1N_V1rlYlqI",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "This restaurant in Japan is basically a castle",
+   "published": "2026-12-28T03:00:24Z",
+   "state": "screen",
+   "runs": 81,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "FNqQntmlrCQ",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Is Japan's ultra viral tofu a tourist trap?",
+   "published": "2026-12-29T03:00:12Z",
+   "state": "screen",
+   "runs": 89,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "_QVNkWg1_b8",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Eating Christmas chicken in Japan because I have to",
+   "published": "2026-12-30T03:00:23Z",
+   "state": "screen",
+   "runs": 69,
+   "channel": "Japan Eat"
+  },
+  {
+   "id": "Wl4Wmxd_D48",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Ultimate Japanese ramen quiz",
+   "published": "2026-12-31T03:00:22Z",
+   "state": "screen",
+   "runs": 80,
+   "channel": "Japan Eat"
   }
  ],
  "covered": {
@@ -3496,13 +3708,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3510,13 +3722,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3524,13 +3736,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3538,13 +3750,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3552,13 +3764,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3566,13 +3778,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3580,13 +3792,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3594,13 +3806,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3608,13 +3820,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3622,13 +3834,13 @@
    "long": [
     [
      "2026-12-01T02:00:08Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3636,13 +3848,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3650,13 +3862,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3664,13 +3876,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3678,13 +3890,13 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-11-29T09:30:02Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3692,13 +3904,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3706,13 +3918,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3720,13 +3932,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3734,13 +3946,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3748,13 +3960,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3762,13 +3974,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3776,13 +3988,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3790,13 +4002,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3804,13 +4016,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ]
   },
@@ -3818,16 +4030,44 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2026-12-31T12:21:54Z"
+     "2026-12-31T13:06:20Z"
+    ]
+   ]
+  },
+  "danny-kim": {
+   "long": [
+    [
+     "2026-06-09T16:00:06Z",
+     "2026-12-31T13:06:20Z"
+    ]
+   ],
+   "short": [
+    [
+     "2026-09-25T16:32:47Z",
+     "2026-12-31T13:06:20Z"
+    ]
+   ]
+  },
+  "japan-eat": {
+   "long": [
+    [
+     "2026-12-01T13:06:20Z",
+     "2026-12-31T13:06:20Z"
+    ]
+   ],
+   "short": [
+    [
+     "2026-12-17T03:00:20Z",
+     "2026-12-31T13:06:20Z"
     ]
    ]
   }
  },
- "set": "2026-12-31T12:21Z"
+ "set": "2026-12-31T13:06Z"
 }
