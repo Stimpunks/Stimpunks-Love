@@ -3470,6 +3470,8 @@
     // yours, for anybody; and, for a moderator's pass only, something new there.
     ['answered', 'When a moderator replies to a suggestion of mine'],
     ['suggestions', 'Something new in the suggestion box: a suggestion, or a reply from whoever dropped it in', 'base'],
+    // A direct message reported to the desk (2026-12-31): that one is waiting, never who or what.
+    ['reports', 'When a direct message is reported to our moderators', 'base'],
     // A reminder you set yourself (2026-10-29) is the one switch that starts on, PUSH_ON in lib.mjs.
     ['reminders', 'When a reminder I set comes due', null, 'on'],
     ['words', 'Show the words of a message, a post, props, a task, a suggestion or an event\u2019s title'],
@@ -12623,6 +12625,7 @@
       if (/^\/tasks\.html#\/(?:t\/k[A-Za-z0-9_-]{12}(?:\/c\/m[A-Za-z0-9_-]{12})?|inbox)$/.test(p)) return p;
       if (/^\/office\.html#\/(?:(?:c|g|k|mailings|templates)\/[cgknt][A-Za-z0-9_-]{12}|m\/[0-9a-f]{8,32})(?:\/c\/m[A-Za-z0-9_-]{12})?$/.test(p)) return p;
       if (/^\/forum\.html#\/c\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
+      if (p === '/desk.html#/reports') return p;
       if (/^\/chat\.html#events(?:\/e[A-Za-z0-9_-]{12})?$/.test(p)) return p;
       if (/^\/chat\.html#[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
       if (/^\/chat\.html#[a-z0-9]+(?:-[a-z0-9]+)*\/m\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(p)) return p;
@@ -12720,6 +12723,8 @@
     function say(d) {
       if (!d || typeof d !== 'object') return Promise.resolve(null);
       if (d.kind === 'suggestion') return Promise.resolve(suggestionSays(d));
+      // A report is waiting, for a moderator, and nothing about it (2026-12-31).
+      if (d.kind === 'report') return Promise.resolve({ title: 'A reported message is waiting', body: 'Open the desk to see it.', url: safePath('/desk.html#/reports'), tag: 'cb-report' });
       if (d.kind === 'forum') {
         var by = String(d.handle || 'Somebody').slice(0, 40);
         var cat = typeof d.cat === 'string' && d.cat ? d.cat.slice(0, 80) : 'the forums';

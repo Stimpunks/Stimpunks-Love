@@ -139,7 +139,7 @@ const w = f(() => Promise.resolve(rooms));
 const kinds = [{ kind: 'message', why: 'mention', handle: 'A', room: '', what: '', id: 'm' }, { kind: 'call', room: 'world' },
   { kind: 'forum', why: 'mention', handle: 'A', cat: 'C', t: 't', p: 'p' }, { kind: 'props', handle: 'A' }, { kind: 'dm', handle: 'A' },
   { kind: 'task', why: 'assigned', did: 'changed', handle: 'A', task: '' }, { kind: 'event', why: 'new', id: 'e', room: 'world', at: 0, handle: 'A' },
-  { kind: 'suggestion', to: 'asker', handle: 'A', id: 'x' }];
+  { kind: 'suggestion', to: 'asker', handle: 'A', id: 'x' }, { kind: 'report' }];
 Promise.all(kinds.map((d) => Promise.resolve(w.say(d)))).then((out) => {
   if (out.some((x) => !x || !x.title || !x.url)) { console.log('a kind said nothing'); process.exit(1); }
 }, (e) => { console.log(e.message); process.exit(1); });

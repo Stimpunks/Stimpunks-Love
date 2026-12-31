@@ -48,6 +48,7 @@ function noticeWords(rooms) {
     if (/^\/tasks\.html#\/(?:t\/k[A-Za-z0-9_-]{12}(?:\/c\/m[A-Za-z0-9_-]{12})?|inbox)$/.test(p)) return p;
     if (/^\/office\.html#\/(?:(?:c|g|k|mailings|templates)\/[cgknt][A-Za-z0-9_-]{12}|m\/[0-9a-f]{8,32})(?:\/c\/m[A-Za-z0-9_-]{12})?$/.test(p)) return p;
     if (/^\/forum\.html#\/c\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
+    if (p === '/desk.html#/reports') return p;
     if (/^\/chat\.html#events(?:\/e[A-Za-z0-9_-]{12})?$/.test(p)) return p;
     if (/^\/chat\.html#[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p)) return p;
     if (/^\/chat\.html#[a-z0-9]+(?:-[a-z0-9]+)*\/m\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(p)) return p;
@@ -145,6 +146,8 @@ function noticeWords(rooms) {
   function say(d) {
     if (!d || typeof d !== 'object') return Promise.resolve(null);
     if (d.kind === 'suggestion') return Promise.resolve(suggestionSays(d));
+    // A report is waiting, for a moderator, and nothing about it (2026-12-31).
+    if (d.kind === 'report') return Promise.resolve({ title: 'A reported message is waiting', body: 'Open the desk to see it.', url: safePath('/desk.html#/reports'), tag: 'cb-report' });
     if (d.kind === 'forum') {
       var by = String(d.handle || 'Somebody').slice(0, 40);
       var cat = typeof d.cat === 'string' && d.cat ? d.cat.slice(0, 80) : 'the forums';

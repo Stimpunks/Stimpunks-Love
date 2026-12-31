@@ -53,7 +53,7 @@
    rule: shown before anybody writes, never while they are not taking messages
    from you, and it refuses nothing. */
 import { dmReady, readPass, forumReader, listDms, readDmWith, chatStatusOf, availabilityOf, petKey, sendDm, acceptDm, rejectDm, takeDm, takeMineDm, editDm, reactDm, setDmTimer, setDmOpen, blockDm,
-  unblockDm, ignoreDm, unignoreDm, DM_IGNORES, reportDm, notifyDm, dmAddress, groupId, makeGroup, addToGroup, joinGroup, refuseGroup, leaveGroup,
+  unblockDm, ignoreDm, unignoreDm, DM_IGNORES, reportDm, notifyReport, notifyDm, dmAddress, groupId, makeGroup, addToGroup, joinGroup, refuseGroup, leaveGroup,
   removeFromGroup, passGroup, nameGroup, muteGroup, GROUP_MAX, GROUPS_IN, GROUP_NAME_MAX, MESSAGE_MAX, REPORT_NOTE_MAX, DM_WITH, json, body, sameSite } from '../cb/lib.mjs';
 
 // Every answer asks search engines not to index or archive it, as
@@ -239,6 +239,8 @@ export default async (req, context) => {
       if (r.error === 'again') return json(409, { error: 'You have reported that message already. The moderators have it.' });
       if (r.error === 'full') return json(503, { error: 'The moderators’ desk is full just now. Tell a moderator another way, on a call or in their room.' });
       if (r.error) return json(404, { error: 'That message is not there any more.' });
+      const told = notifyReport(who.handle, r.of).catch(() => []);
+      if (context && typeof context.waitUntil === 'function') context.waitUntil(told); else await told;
       return talk({ reported: true });
     }
     return await talk();

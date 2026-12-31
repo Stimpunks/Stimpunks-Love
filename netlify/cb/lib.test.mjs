@@ -4272,7 +4272,7 @@ test('only a real push service\'s address, with keys the right size, is kept', (
   const offCurve = rnd(65); offCurve[0] = 4;
   assert.equal(cleanSubscription({ ...d, keys: { ...d.keys, p256dh: offCurve.toString('base64url') } }), null, 'a key that is not a point');
   assert.equal(cleanSubscription({ ...d, keys: { ...d.keys, p256dh: rnd(64).toString('base64url') } }), null, 'a key the wrong size');
-  assert.deepEqual(cleanWant({}), { all: false, mentions: false, replies: false, props: false, messages: false, ringing: false, world: false, calls: false, tasks: false, events: false, scheduled: false, suggestions: false, answered: false, reminders: true, words: true, rooms: [], everyRoom: false }, 'something started on that is not in PUSH_ON');
+  assert.deepEqual(cleanWant({}), { all: false, mentions: false, replies: false, props: false, messages: false, ringing: false, world: false, calls: false, tasks: false, events: false, scheduled: false, suggestions: false, answered: false, reports: false, reminders: true, words: true, rooms: [], everyRoom: false }, 'something started on that is not in PUSH_ON');
   assert.equal(cleanWant({ reminders: false }).reminders, false, 'a reminder switched off came back on');
   assert.equal(wants({}, 'reminders'), true, 'a device saved before reminders was not told about one');
   assert.equal(wants({ reminders: false }, 'reminders'), false);
@@ -10775,5 +10775,40 @@ import { setChannelAbout, channelAbouts, ABOUT_MAX } from './lib.mjs';
     delete process.env.CB_STAFF_KEY;
     assert.equal((await deskSummary(mod, s, now, mods)).calls, null);
     } finally { if (was === undefined) delete process.env.CB_STAFF_KEY; else process.env.CB_STAFF_KEY = was; }
+  }));
+}
+
+/* ── A report tells moderators that it waits, and nothing else (2026-12-31) ── */
+{
+  const { notifyReport, noticeOf } = await import('./lib.mjs');
+
+  test('a report tells the moderators who switched it on that one is waiting, never who or what, and never the two people in it', () => withPasswords(async () => {
+    const s = memoryStore({ etagOnRead: true });
+    const mods = readMods('{"Ryan":["administrator"],"Juniper":[]}');
+    for (const h of ['Ryan', 'Juniper', 'Ada', 'Bex']) await claimAccount(h, h.toLowerCase() + ' has a long phrase', s, 0, mods, true);
+    await giveSecond('Ryan', s); await giveSecond('Juniper', s);
+    const ryan = aDevice(), ryanOff = aDevice(), juniper = aDevice(), member = aDevice(), plain = aDevice();
+    await keepDevice(ryan, issueAccountPass('Ryan', 1, 'base'), { reports: true }, s);
+    await keepDevice(ryanOff, issueAccountPass('Ryan', 1, 'base'), { mentions: true, messages: true }, s);
+    await keepDevice(juniper, issueAccountPass('Juniper', 1, 'base'), { all: true }, s);
+    await keepDevice(member, issueAccountPass('Bex', 1), { all: true, reports: true }, s);
+    await keepDevice(plain, issueAccountPass('Ryan', 1), { reports: true }, s);
+    assert.equal(cleanWant({}).reports, false, 'the switch was on before anybody switched it on');
+    const sent = [];
+    const send = async (sub, payload) => { sent.push({ to: sub.endpoint, payload }); return 201; };
+    const to = (d) => sent.filter((x) => x.to === d.endpoint).map((x) => x.payload);
+    await notifyReport('Ada', 'Bex', s, mods, send);
+    assert.deepEqual(to(ryan), [{ kind: 'report' }], 'a moderator was not told, or was told more than that one is waiting');
+    assert.deepEqual(noticeOf(to(ryan)[0]), { kind: 'report' });
+    assert.equal(to(juniper).length, 1, 'Everything missed it');
+    assert.equal(to(ryanOff).length, 0, 'a moderator who never switched it on was told');
+    assert.equal(to(member).length + to(plain).length, 0, 'somebody without the moderators\' pass was told');
+    sent.length = 0;
+    await notifyReport('Ada', 'juniper', s, mods, send);
+    assert.equal(to(juniper).length, 0, 'the person reported was told');
+    assert.equal(to(ryan).length, 1);
+    sent.length = 0;
+    await notifyReport('RYAN', 'Bex', s, mods, send);
+    assert.equal(to(ryan).length, 0, 'whoever reported it was told about it');
   }));
 }

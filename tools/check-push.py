@@ -168,6 +168,15 @@ def main():
         adds = re.findall(r"payload\.(\w+)\s*=\s*([^;]*);", c)
         if payloads != ["{ kind: 'call', room: tag }"] or adds not in ([], [("place", "forumPlace(tag)")]):
             problems.append(f"a call's notification carries {payloads} {adds}: it is the room and nothing else, never who joined.")
+    # A report's notification says that one waits: its payload is its kind alone (2026-12-31).
+    rep = re.search(r"export async function notifyReport\(.*?\n}\n", lib, re.S)
+    rc = code(rep.group(0)) if rep else ""
+    if re.findall(r"payload(?::|\s*=)\s*(\{[^}]*\})", rc) != ["{ kind: 'report' }"] or re.search(r"payload\.", rc):
+        problems.append("lib.mjs: a report's notification is { kind: 'report' } and nothing else: never who sent it, who reported it, its words or how many wait.")
+    if "who.role !== 'base'" not in rc or "theirs.includes(foldHandle(who.handle))" not in rc:
+        problems.append("lib.mjs: notifyReport tells somebody who is not a moderator, or one of the two people in the report.")
+    if not re.search(r"\['reports', '[^']*', 'base'\]", (ROOT / "cb.js").read_text()):
+        problems.append("cb.js: the reports switch is offered to somebody who is not a moderator, or not at all.")
     follows = re.search(r"export function followsRoom\(w, room\) \{(.*?)\n\}", lib, re.S)
     if not follows or "w.everyRoom === true && !quietRoom(room)" not in follows.group(1):
         problems.append("lib.mjs: followsRoom() must leave a room that keeps to itself out of every room.")

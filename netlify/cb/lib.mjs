@@ -6071,7 +6071,7 @@ export async function reportDm(who, handle, id, note, s = store(), now = Date.no
     return { reports: [...was.reports, rec] };
   }, s, true);
   if (next.error && rec.img) await s.delete(REPORT_IMG + rec.id);
-  return next.error ? next : { reported: rec.id };
+  return next.error ? next : { reported: rec.id, of: rec.of };
 }
 
 /* A reported picture, for the base and nobody else, while its report is on
@@ -13007,7 +13007,7 @@ export function cleanSubscription(sub) {
 /* What a device asked for: a switch per kind and one for every kind, all off
    until switched on but PUSH_ON's, the words, on unless switched off, the rooms it follows,
    and whether it follows every room. null if it follows too many. */
-export const PUSH_KINDS = ['mentions', 'replies', 'props', 'messages', 'ringing', 'world', 'calls', 'tasks', 'events', 'scheduled', 'suggestions', 'answered', 'reminders'];
+export const PUSH_KINDS = ['mentions', 'replies', 'props', 'messages', 'ringing', 'world', 'calls', 'tasks', 'events', 'scheduled', 'suggestions', 'answered', 'reports', 'reminders'];
 /* The kinds that START ON, so a device that notifies at all is told unless it
    switched that one off: only a reminder you set yourself (Ryan's call,
    2026-10-29), because you asked for that notification when you set it. */
@@ -13623,6 +13623,36 @@ async function notifyTodo(me, to, x, s, mods, send) {
     const t = dmReady() ? (await readTodos(who, s)).find((y) => y.id === x.todo) : null;
     if (!t) continue;
     sends.push({ id, d, payload: { kind: 'message', why: 'todo', todo: t.id, text: d.want.words !== false ? noticeCut(t.text) : '' }, opts: { urgency: 'high' } });
+  }
+  return deliver(sends, gone, s, send);
+}
+
+/* A direct message has been reported (Ryan's go, 2026-12-31: until then a report
+   waited on the desk until a moderator happened to look). `reports`, a switch
+   offered only to a moderator's pass and off until switched on, says THAT A
+   REPORT IS WAITING AND NOTHING ELSE: not who sent the message, not who
+   reported it, not a word of it, with the words switch on or off, and never how
+   many wait. The payload is its kind alone, so nothing more can reach a lock
+   screen or somebody's past notifications.
+
+   Never the two people in it, by `by` and `of`, which are used here and sent
+   nowhere: whoever reported it knows, and the person reported is not told, a
+   moderator included. It does not ask hushedFor(): it names nobody, and
+   ignoring somebody must not hide that they need help. The friendly edits are
+   the name "so we know whether it is urgent" and the count. The report stays
+   on the desk whether or not this arrives. */
+export async function notifyReport(by, of, s = store(), mods, send = sendPush) {
+  if (mods === undefined) mods = await loadMods();
+  if (send === sendPush && !pushReady()) return [];
+  const theirs = [foldHandle(by), foldHandle(of)];
+  const devs = await readDevices(s);
+  const sends = [], gone = [];
+  for (const [id, d] of Object.entries(devs)) {
+    if (!d || theirs.includes(d.fold) || !wants(d.want, 'reports')) continue;
+    const who = await deviceWho(d, s, mods);
+    if (!who) { gone.push(id); continue; }
+    if (who.role !== 'base' || theirs.includes(foldHandle(who.handle))) continue;
+    sends.push({ id, d, payload: { kind: 'report' }, opts: { urgency: 'high' } });
   }
   return deliver(sends, gone, s, send);
 }
