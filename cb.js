@@ -10780,6 +10780,7 @@
       b.cbEmoji = item;
       b.tabIndex = -1;
       b.setAttribute('aria-label', label);
+      b.title = label; // the same words, so a screen reader does not say them twice
       if (item.img) { var i = el('img', 'cb-cemoji'); i.src = '/cb/emoji?img=' + item.id; i.alt = ''; i.loading = 'lazy'; b.appendChild(i); }
       else b.textContent = item.char;
       b.addEventListener('click', pick);
@@ -11552,6 +11553,7 @@
         var p = el('button', 'cb-rx__pick', x[0]);
         p.type = 'button';
         p.setAttribute('aria-label', x[1]);
+        p.title = x[1];
         p.setAttribute('aria-pressed', String(!!here[x[0]]));
         p.addEventListener('click', function () {
           pick.remove(); b.setAttribute('aria-expanded', 'false'); b.focus();

@@ -1029,6 +1029,7 @@
         var b = el('button', 'cb-btn fm-rx__btn', q.emoji);
         b.type = 'button';
         b.setAttribute('aria-label', q.name);
+        b.title = q.name;
         b.addEventListener('click', function () { act({ action: 'react', t: t.id, p: p.id, emoji: q.emoji }, null); });
         pick.appendChild(b);
       });
