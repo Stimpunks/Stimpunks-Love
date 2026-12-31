@@ -123,16 +123,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "xJ_bscYABVY",
-   "source": "kexp",
-   "form": "long",
-   "title": "dälek - Full Performance (Live on KEXP)",
-   "published": "2026-11-30T16:00:06Z",
-   "state": "screen",
-   "runs": 1621,
-   "channel": "KEXP"
-  },
-  {
    "id": "kHqrxX2aVy8",
    "source": "kexp",
    "form": "long",
@@ -903,16 +893,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "-19Q3t9PSrU",
-   "source": "kexp",
-   "form": "short",
-   "title": "dälek performs \"Better Than\" & more Live on KEXP",
-   "published": "2026-11-30T18:50:59Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "KEXP"
-  },
-  {
    "id": "gTrTyiRreco",
    "source": "kexp",
    "form": "short",
@@ -1188,13 +1168,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ]
   },
@@ -1202,13 +1182,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ]
   },
@@ -1216,16 +1196,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-30T12:29:00Z"
+     "2026-12-31T12:29:24Z"
     ]
    ]
   }
  },
- "set": "2026-12-30T12:29Z"
+ "set": "2026-12-31T12:29Z"
 }
