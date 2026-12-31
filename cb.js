@@ -1978,7 +1978,10 @@
     var online = this.online = el('div', 'cb-online');
     online.id = 'cb-online';
     online.hidden = true;
-    online.appendChild(el('p', 'cb-online-about', 'Everybody who has switched on Be seen here, and the room they are in. A name opens their profile, and a room\u2019s name takes you there.'));
+    online.appendChild(aboutFold('cb-online-hint', 'Everybody who has switched on Be seen here.', 'About this list', [
+      'It says which room each of them is in, and nothing else about where they are.',
+      'A name opens their profile, and a room\u2019s name takes you there.'
+    ]));
     online.appendChild(el('h3', 'cb-h3', 'People'));
     this.onlineList = el('ul', 'cb-online-list');
     this.onlineList.setAttribute('aria-label', 'Who\u2019s online');
@@ -1989,7 +1992,7 @@
     online.appendChild(this.onlineMe);
     // Everybody who chose to be listed, seen or not (2026-10-23).
     var dirLine = el('p', 'cb-seen-now');
-    dirLine.appendChild(document.createTextNode('Everybody who chose to be listed, seen in a room or not, is in '));
+    dirLine.appendChild(document.createTextNode('Everybody who chose to be listed: '));
     var dirLink = el('a', null, 'the community directory');
     dirLink.href = '/directory.html';
     dirLine.appendChild(dirLink);
@@ -2037,6 +2040,13 @@
     this.seenNow = el('p', 'cb-seen-now');
     present.appendChild(seenBtn);
     present.appendChild(this.seenNow);
+    // While the switch is off, what it does, folded. presenceDraw shows it, and
+    // never draws it again, so an opened one is not shut by the next listen.
+    this.seenHelp = aboutFold('cb-seen-hint', '', 'About being seen', [
+      'You see who else here has switched it on, and who is in this room\u2019s call.'
+    ]);
+    this.seenHelp.hidden = true;
+    present.appendChild(this.seenHelp);
     present.hidden = true;
     hereSec.appendChild(present);
     // The room's call: Join this room's call (callBtn, below) and who is in it.
@@ -2062,6 +2072,13 @@
     this.famNow.hidden = true;
     famSub.appendChild(famBtn);
     famSub.appendChild(this.famNow);
+    // With none following you, where one comes from, folded.
+    this.famHelp = aboutFold('cb-fam-hint', 'No familiar is following you.', 'Get a familiar', [
+      ['Take a chimera with you from ', { to: '/chimera-obscura.html', words: 'Chimera Obscura' }, ', or from your chimeras in Profile.'],
+      'Bring my familiar then comes here, to show it to the people seen with you.'
+    ]);
+    this.famHelp.hidden = true;
+    famSub.appendChild(this.famHelp);
     hereSec.appendChild(famSub);
     /* SHOW MY AVATAR IN 3D ROOMS (Helen Edgar, 2026-11-07): on Cel Street, in
        a room, for a claimed username wearing an avatar, off until pressed;
@@ -2427,7 +2444,7 @@
     this.twostepNote.hidden = true;
     youSec.appendChild(this.twostepNote);
     youSec.appendChild(youTools);
-    youSec.appendChild(el('p', 'cb-quiet', 'Sign off keeps the radio\u2019s settings in this browser, with your username, for when you sign on again. On a computer other people use, sign off and forget your settings here.'));
+    youSec.appendChild(el('p', 'cb-quiet', 'On a computer other people use, sign off and forget your settings here. Sign off alone keeps them in this browser, with your username.'));
     var scp = this.schemePanel = el('div', 'cb-scheme-panel');
     scp.id = 'cb-scheme-panel';
     scp.hidden = true;
@@ -2535,6 +2552,12 @@
     var pfProps = this.pfSection(pets, 'props', 'Your props', function () { this.loadProps(); });
     this.prState = el('p', 'cb-quiet', '');
     pfProps.appendChild(this.prState);
+    this.prAbout = aboutFold('cb-props-hint', 'Each one waits here until you confirm it. Reject one and it is deleted, and nobody is told.', 'About props', [
+      'Props are what people with a claimed username write to thank you, acknowledge you or celebrate you.',
+      'Once you confirm one, it is on your profile\u2019s Props tab, with their username on it.'
+    ], 'cb-props__about');
+    this.prAbout.hidden = true;
+    pfProps.appendChild(this.prAbout);
     this.prShow = el('div', 'cb-pets__show');
     pfProps.appendChild(this.prShow);
     this.prBox = el('div', 'cb-props');
@@ -10008,8 +10031,10 @@
     ta.rows = 3;
     ta.maxLength = 500;
     ta.setAttribute('aria-describedby', id + '-hint');
-    var hint = el('p', 'pf-props__hint', 'A sentence or a short paragraph thanking ' + whose + ', acknowledging them or celebrating them, for something they did for you or for the community. It goes on their profile, with your username on it, only once they confirm it. Basic Markdown works, as on the channel.');
-    hint.id = id + '-hint';
+    var hint = aboutFold(id + '-hint', 'It goes on their profile, with your username on it, only once they confirm it.', 'About props', [
+      'A sentence or a short paragraph thanking ' + whose + ', acknowledging them or celebrating them, for something they did for you or for the community.',
+      'Basic Markdown works, as on the channel.'
+    ], 'pf-props__hint');
     var go = el('button', 'cb-btn', 'Send it to ' + whose);
     go.type = 'submit';
     form.appendChild(lab);
@@ -10166,7 +10191,11 @@
     var head = el('p', 'cb-pets__h', 'Your profile sets');
     head.tabIndex = -1;
     box.appendChild(head);
-    box.appendChild(el('p', 'cb-pfsets__about', 'A set keeps your card\u2019s look under a name: its theme, banner, decoration, frame, effect, name face and nameplate, and the avatar you wear. Press one to wear it, and your card changes at once for everybody who opens it. Your pronouns, your words, your links and your favourite room are not in a set, so they stay as they are whichever you wear. Nobody else sees your sets.'));
+    box.appendChild(aboutFold('cb-pfsets-hint', 'A set keeps your card\u2019s look under a name. Press one to wear it, and your card changes at once for everybody who opens it.', 'About sets', [
+      'Its look is its theme, banner, decoration, frame, effect, name face and nameplate, and the avatar you wear.',
+      'Your pronouns, your words, your links and your favourite room are not in a set, so they stay as they are whichever you wear.',
+      'Nobody else sees your sets.'
+    ], 'cb-pfsets__about'));
     var sets = got.sets || [], focus = null;
     var state = el('p', 'cb-quiet', '');
     state.setAttribute('role', 'status');
@@ -10457,15 +10486,15 @@
       lab.appendChild(el('span', null, o[1]));
       reachSet.appendChild(lab);
     });
-    var reachHint = el('p', 'cb-hint pf-hint');
-    reachHint.id = 'pf-reach-hint';
     var myPage = location.origin + '/profile.html#' + encodeURIComponent(me.state.handle || '');
-    reachHint.appendChild(document.createTextNode('Your profile has a page of its own, at '));
-    var myA = el('a', null, myPage);
-    myA.href = myPage;
-    reachHint.appendChild(myA);
-    reachHint.appendChild(document.createTextNode(', to share wherever you like. Only me keeps your card off it and off the radio for everybody else, takes your nameplate off Who’s online and takes you out of the community directory. Anybody with the link shows your card and the tabs you show on the CB to people who are not on it; never your props, your chat status or a way to message you. Whichever you choose, a search engine never lists it.'));
-    reachSet.setAttribute('aria-describedby', reachHint.id);
+    // Who else would see it is the choice being made, so it is never folded.
+    var reachHint = aboutFold('pf-reach-hint', 'Anybody with the link shows your card, and the tabs you show on the CB, to people who are not on it.', 'About these choices', [
+      ['Your profile has a page of its own, at ', { to: myPage, words: myPage }, ', to share wherever you like.'],
+      'Only me keeps your card off it and off the radio for everybody else, takes your nameplate off Who\u2019s online and takes you out of the community directory.',
+      'The page never shows your props, your chat status or a way to message you.',
+      'Whichever you choose, a search engine never lists it.'
+    ], 'cb-hint pf-hint');
+    reachSet.setAttribute('aria-describedby', 'pf-reach-hint');
     reachSet.appendChild(reachHint);
     form.appendChild(reachSet);
     function reachNow() { for (var k in reachIns) if (reachIns[k].checked) return k; return ''; }
@@ -10481,14 +10510,12 @@
     dirLab.appendChild(fListed);
     dirLab.appendChild(el('span', null, 'Show my profile in the community directory'));
     dirWrap.appendChild(dirLab);
-    var dirHint = el('p', 'cb-hint pf-hint');
-    dirHint.id = 'pf-listed-hint';
-    dirHint.appendChild(document.createTextNode('The directory lists everybody who has ticked this, for anybody signed on to the CB: your username, your nameplate, your tagline, your pronouns and the avatar you wear, and your name there opens this card. Nothing in it says when anybody joined, and nothing counts anybody. '));
-    var dirA = el('a', null, 'The community directory');
-    dirA.href = '/directory.html';
-    dirHint.appendChild(dirA);
-    dirHint.appendChild(document.createTextNode('.'));
-    fListed.setAttribute('aria-describedby', dirHint.id);
+    var dirHint = aboutFold('pf-listed-hint', 'It shows anybody signed on to the CB your username, your nameplate, your tagline, your pronouns and the avatar you wear.', 'About the directory', [
+      'It lists everybody who has ticked this, and your name there opens this card.',
+      'Nothing in it says when anybody joined, and nothing counts anybody.',
+      [{ to: '/directory.html', words: 'The community directory' }, '.']
+    ], 'cb-hint pf-hint');
+    fListed.setAttribute('aria-describedby', 'pf-listed-hint');
     dirWrap.appendChild(dirHint);
     form.appendChild(dirWrap);
 
@@ -11105,7 +11132,10 @@
     box.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     box.appendChild(el('h3', 'cb-emoji__h', 'Add an emoji'));
-    box.appendChild(el('p', 'cb-quiet', 'A picture of your own becomes an emoji everybody on the CB can use, by its name between colons. It is public: anybody who sees a message with it in can fetch it. It is made small and square-ish here, keeps its transparency, and loses anything a camera wrote into it. Whoever added one, or a moderator, can take it down.'));
+    box.appendChild(aboutFold('cb-emoji-hint-' + where, 'It is public: anybody who sees a message with it in can fetch it. Whoever added one, or a moderator, can take it down.', 'About adding an emoji', [
+      'A picture of your own becomes an emoji everybody on the CB can use, by its name between colons.',
+      'It is made small and square-ish here, keeps its transparency, and loses anything a camera wrote into it.'
+    ], 'cb-quiet'));
     var file = el('input', 'cb-pic-file');
     file.type = 'file';
     file.accept = 'image/png,image/jpeg,image/webp,image/gif';
@@ -11961,6 +11991,46 @@
     wrap.appendChild(line);
     wrap.appendChild(m);
     wrap.cbIds = (said ? id + ' ' : '') + id + '-more';
+    return wrap;
+  }
+  /* AN EXPLANATION, FOLDED (Ryan's ask, 2026-12-31, after an audit of what the
+     radio says about itself): one short line that stays, and a button named for
+     what it opens, a sentence to a line. What somebody is agreeing to, who sees
+     it, what is kept and what cannot be undone belong in the short line.
+     `id` is on the short line, for a control's aria-describedby; `items` are
+     sentences, or lists of words and links ({ to, words }) that make one.
+     Every load starts folded and nothing remembers it. */
+  function aboutFold(id, short, label, items, cls) {
+    var wrap = el('div', 'cb-about ' + (cls || 'cb-online-about'));
+    var line = el('p', 'cb-help-line');
+    var s = wrap.cbShort = el('span', null, short);
+    s.id = id;
+    var b = el('button', 'cb-help-btn', label);
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', id + '-more');
+    line.appendChild(s);
+    line.appendChild(b);
+    var ul = el('ul', 'cb-help-list');
+    ul.id = id + '-more';
+    ul.setAttribute('role', 'list');
+    ul.hidden = true;
+    items.forEach(function (it) {
+      var li = el('li');
+      [].concat(it).forEach(function (w) {
+        if (typeof w === 'string') { li.appendChild(document.createTextNode(w)); return; }
+        var a = el('a', null, w.words);
+        a.href = w.to;
+        li.appendChild(a);
+      });
+      ul.appendChild(li);
+    });
+    b.addEventListener('click', function () {
+      ul.hidden = !ul.hidden;
+      b.setAttribute('aria-expanded', String(!ul.hidden));
+    });
+    wrap.appendChild(line);
+    wrap.appendChild(ul);
     return wrap;
   }
   function reBar(id, hint, stop) {
@@ -12990,12 +13060,11 @@
   Radio.prototype.noticesMake = function (sec) {
     var me = this;
     this.noticeFresh = {};
-    var about = el('p', 'cb-online-about');
-    about.appendChild(document.createTextNode('What the CB\u2019s notifications told your devices in the last 30 days, newest first. Only what was actually sent to a device is here, so what you switch on under Notifications decides it. The words are read again from wherever they still are, so a message gone at its two weeks, or taken off, is here only as that there was one. Nobody else is shown this. '));
-    var more = el('a', null, 'What it keeps');
-    more.href = '/privacy.html#notification-archive';
-    about.appendChild(more);
-    sec.appendChild(about);
+    sec.appendChild(aboutFold('cb-notices-hint', 'What the CB\u2019s notifications told your devices in the last 30 days, newest first. Nobody else is shown this.', 'About past notifications', [
+      'Only what was actually sent to a device is here, so what you switch on under Notifications decides it.',
+      'The words are read again from wherever they still are, so a message gone at its two weeks, or taken off, is here only as that there was one.',
+      [{ to: '/privacy.html#notification-archive', words: 'What it keeps' }, '.']
+    ]));
     var list = this.noticeList = el('ul', 'cb-notices');
     list.setAttribute('aria-label', 'Past notifications');
     list.hidden = true;
@@ -13180,13 +13249,12 @@
     var me = this;
     var box = this.chatStatusBox = el('fieldset', 'cb-chatpick');
     box.appendChild(el('legend', 'cb-h3', 'Your chat status'));
-    var about = el('p', 'cb-online-about');
-    about.appendChild(document.createTextNode('Whether you would like to be talked to, after the interaction badges. It is shown beside your name on Who\u2019s online and to people seen in the same room, on your profile, and to anybody about to write to you. It is a sign, not a lock: it stops nobody writing. Nothing is shown until you choose, and it stays until you change it. '));
-    var more = el('a', null, 'More about it');
-    more.href = '/cb-guide.html#chat-status';
-    about.appendChild(more);
-    about.appendChild(document.createTextNode('.'));
-    box.appendChild(about);
+    box.appendChild(aboutFold('cb-chat-hint', 'Whether you would like to be talked to. It is a sign, not a lock: it stops nobody writing.', 'About chat status', [
+      'The badges are after the interaction badges.',
+      'It is shown beside your name on Who\u2019s online and to people seen in the same room, on your profile, and to anybody about to write to you.',
+      'Nothing is shown until you choose, and it stays until you change it.',
+      [{ to: '/cb-guide.html#chat-status', words: 'More about chat status' }, '.']
+    ]));
     var opts = [{ id: '', says: 'nothing is shown beside your name' }].concat(CHAT);
     this.chatStatusInputs = opts.map(function (c) {
       var lab = el('label', 'cb-chatpick__row');
@@ -13279,13 +13347,12 @@
     var me = this;
     var box = this.availBox = el('fieldset', 'cb-chatpick cb-availpick');
     box.appendChild(el('legend', 'cb-h3', 'Your availability'));
-    var about = el('p', 'cb-online-about');
-    about.appendChild(document.createTextNode('Whether you are around for working together, with a line of your own if you like. It is shown beside your name wherever your chat status is, and in Tasks and the office. Only you change it: nothing sets it for you unless you switch on Away by itself, below, and nothing about when you chose it is kept. Do not disturb asks people to hold what can wait; it silences none of your notifications. '));
-    var more = el('a', null, 'More about it');
-    more.href = '/cb-guide.html#availability';
-    about.appendChild(more);
-    about.appendChild(document.createTextNode('.'));
-    box.appendChild(about);
+    box.appendChild(aboutFold('cb-avail-hint', 'Whether you are around for working together, with a line of your own if you like. Only you change it.', 'About availability', [
+      'It is shown beside your name wherever your chat status is, and in Tasks and the office.',
+      'Nothing sets it for you unless you switch on Away by itself, below, and nothing about when you chose it is kept.',
+      'Do not disturb asks people to hold what can wait; it silences none of your notifications.',
+      [{ to: '/cb-guide.html#availability', words: 'More about availability' }, '.']
+    ]));
     var opts = [{ id: '', name: 'Not shown', says: 'nothing is shown beside your name.' }].concat(AVAIL);
     this.availInputs = opts.map(function (c) {
       var lab = el('label', 'cb-chatpick__row');
@@ -13329,7 +13396,14 @@
     var me = this;
     var box = this.autoBox = el('fieldset', 'cb-chatpick cb-availpick');
     box.appendChild(el('legend', 'cb-h3', 'Away by itself'));
-    box.appendChild(el('p', 'cb-online-about', 'Off unless you switch it on. On, when the CB has not heard from your radio for the time you choose, people see Away in place of Available or Busy, with no line, and it goes back by itself the next time any radio of yours is open in front of you. Away, Do not disturb and Out of office stay as you chose them. The radio is only heard while it is open and its page is in front, so folding it or working in another tab counts as away. While it is on, the CB keeps the minute it last heard from you, and nobody is sent it; anybody watching can still tell roughly when you stepped away.'));
+    // What it keeps, and what it gives away, stay in the short line.
+    box.appendChild(aboutFold('cb-auto-hint', 'Off unless you switch it on. While it is on, the CB keeps the minute it last heard from you, and people can tell roughly when you stepped away.', 'About Away by itself', [
+      'When the CB has not heard from your radio for the time you choose, people see Away in place of Available or Busy, with no line.',
+      'It goes back by itself the next time any radio of yours is open in front of you.',
+      'Away, Do not disturb and Out of office stay as you chose them.',
+      'The radio is only heard while it is open and its page is in front, so folding it or working in another tab counts as away.',
+      'Nobody is sent the minute it last heard from you.'
+    ]));
     var opts = [{ n: 0, name: 'Off' }].concat(AUTO_AWAY.map(function (n) { return { n: n, name: 'After ' + n + ' minutes' }; }));
     this.autoInputs = opts.map(function (c) {
       var lab = el('label', 'cb-chatpick__row');
@@ -14417,13 +14491,12 @@
 
     // THE LIST: the switch, a way to write to a username, and the conversations.
     var inbox = this.dmInbox = el('div', 'cb-dm-inbox');
-    var about = el('p', 'cb-online-about');
-    about.appendChild(document.createTextNode('Between you and one other person, or in a group you have joined, everybody with a claimed username. Unless our administrators set it otherwise, each message goes two weeks after it was sent. Nobody else can read them, moderators included, unless somebody they were sent to reports a message to them. They are sealed where they are kept, and not end-to-end encrypted: '));
-    var pa = el('a', null, 'what that means');
-    pa.href = '/privacy.html#messages';
-    about.appendChild(pa);
-    about.appendChild(document.createTextNode('.'));
-    inbox.appendChild(about);
+    // Who can read them, and what they are not, are never folded away.
+    inbox.appendChild(aboutFold('cb-dm-about', 'Nobody else can read them, moderators included, unless somebody they were sent to reports a message to them. They are not end-to-end encrypted.', 'About messages', [
+      'They are between you and one other person, or in a group you have joined, everybody with a claimed username.',
+      'Unless our administrators set it otherwise, each message goes two weeks after it was sent.',
+      ['They are sealed where they are kept, which is not the same as end-to-end encrypted: ', { to: '/privacy.html#messages', words: 'what that means' }, '.']
+    ]));
     var openBtn = this.dmOpenBtn = el('button', 'cb-btn cb-dm-open', 'Let people message me');
     openBtn.type = 'button';
     openBtn.setAttribute('aria-pressed', 'false');
@@ -15809,6 +15882,7 @@
     me.prShow.textContent = '';
     me.prSaid.textContent = '';
     me.prState.hidden = false;
+    me.prAbout.hidden = true;
     me.prState.className = 'cb-quiet';
     me.prState.textContent = 'Looking for your props\u2026';
     call('/cb/props', null, me.state.pass).then(function (r) {
@@ -15848,12 +15922,14 @@
     box.textContent = '';
     this.prShow.textContent = '';
     this.prState.hidden = false;
+    this.prAbout.hidden = true;
     this.prState.className = 'cb-props__about';
     if (!b.claimed) {
       this.prState.textContent = 'Claim your username under Account and you can open a Props tab on your profile, where anybody with a claimed username can give you props: a sentence or a short paragraph thanking you for something. Nothing goes up until you confirm it.';
       return;
     }
-    this.prState.textContent = 'Props are what people with a claimed username write to thank you, acknowledge you or celebrate you. Each one waits here until you confirm it; then it is on your profile\u2019s Props tab, with their username on it. Reject one and it is deleted, and nobody is told.';
+    this.prState.hidden = true;
+    this.prAbout.hidden = false;
     this.propShow(b);
     var waiting = b.waiting || [], up = b.props || [];
     if (waiting.length) {
@@ -18590,10 +18666,13 @@
     var on = !!this.state.seen, a = this.seenFrom === tag ? this.seenAnswer : null;
     this.seenBtn.setAttribute('aria-pressed', String(on));
     this.seenBtn.textContent = on ? 'Be seen here: on' : 'Be seen here: off';
+    this.seenNow.hidden = !on;
+    this.seenHelp.hidden = on;
     if (!on) {
-      this.seenNow.textContent = offList()
-        ? 'Switch it on to see who else here has, and who is in this room\u2019s call. This room keeps to itself: being seen here shows you only to people seen here, and never on Who\u2019s online.'
-        : 'Switch it on to be on Who\u2019s online with the room you are in, and to see who else here has, and who is in this room\u2019s call.';
+      var off = offList()
+        ? 'This room keeps to itself: being seen here shows you only to people seen here, and never on Who\u2019s online.'
+        : 'It puts you on Who\u2019s online, with the room you are in.';
+      if (this.seenHelp.cbShort.textContent !== off) this.seenHelp.cbShort.textContent = off;
       return;
     }
     // It never claims what it has not heard.
@@ -18768,20 +18847,11 @@
     var here = !!(claimed && presentRoom()), show = !!(f && here);
     this.famBtn.hidden = !show;
     // No familiar following you: while you are seen here, a line saying where
-    // one comes from, so the switch can be found. Drawn once, not on every
-    // listen, so the keyboard is never thrown off its link.
-    this.famNow.hidden = !(show || (here && this.state.seen));
-    if (!show) {
-      if (!this.famNow.hidden && this.famNowKind !== 'none') {
-        this.famNowKind = 'none';
-        this.famNow.textContent = 'No familiar is following you. Take a chimera with you from ';
-        var room = el('a', null, 'Chimera Obscura'); room.href = '/chimera-obscura.html';
-        this.famNow.appendChild(room);
-        this.famNow.appendChild(document.createTextNode(', or from your chimeras in Profile, and Bring my familiar comes here, to show it to the people seen with you.'));
-      }
-      return;
-    }
-    this.famNowKind = 'switch';
+    // one comes from, so the switch can be found. Made once and only shown or
+    // hidden here, so the keyboard is never thrown off its button.
+    this.famNow.hidden = !show;
+    this.famHelp.hidden = show || !(here && this.state.seen);
+    if (!show) return;
     if (this.famOut === undefined && !this.famAsking) {
       this.famAsking = true;
       call('/cb/familiar', null, this.state.pass).then(function (r) {

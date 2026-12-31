@@ -81,6 +81,20 @@ def main():
     elif ".cb-call" in rule.group(1):
         bad.append("cb.css lays less colour over a call, which is people's faces.")
 
+    # AN EXPLANATION, FOLDED (2026-12-31): what somebody is agreeing to, who sees it and what is kept stay in the
+    # short line of aboutFold, never behind its button.
+    for hint, words in (("'cb-dm-about'", ("Nobody else can read them, moderators included, unless", "not end-to-end encrypted")),
+                        ("'cb-auto-hint'", ("Off unless you switch it on", "keeps the minute it last heard from you")),
+                        ("'cb-chat-hint'", ("a sign, not a lock",)),
+                        ("'cb-emoji-hint-' + where", ("It is public",)),
+                        ("'pf-reach-hint'", ("Anybody with the link shows your card",)),
+                        ("'pf-listed-hint'", ("shows anybody signed on to the CB your username",)),
+                        ("'cb-props-hint'", ("until you confirm it", "it is deleted"))):
+        m = re.search(r"aboutFold\(" + re.escape(hint) + r", '((?:[^'\\]|\\.)*)'", cb)
+        for w in words:
+            if not m or w not in m.group(1):
+                bad.append(f"cb.js: “{w}” must be in the line of {hint} that stays in sight, never folded away.")
+
     for page, words in (("privacy.html", "how large you made its text"), ("cb-guide.html", 'id="text-size"')):
         if words not in (ROOT / page).read_text():
             bad.append(f"{page} no longer says: {words}")

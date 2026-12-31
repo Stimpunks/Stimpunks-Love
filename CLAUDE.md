@@ -7815,7 +7815,7 @@ contenteditable in `format.js`. Mail templates are plain text and get no toolbar
 **The help under a box is folded by `loveFormat.help`** (Ryan's ask, 2026-12-31, because it pushed Post the reply off the
 screen): one short line, and Writing help or About pictures and files opens the rest. The box's `aria-describedby` is the
 short line alone. **Asking anybody recognisable, and that a file goes exactly as it is, stay in the short line**, which
-`check-links.py` holds; the friendly edits are folding those too "since it is all help", and a new sentence added to the short line.
+`check-links.py` holds; **the radio's own explanations fold the same way** (`aboutFold` in `cb.js`, Ryan's ask the same day): what is agreed to, who sees it, what is kept and what cannot be undone stay in its short line, which `check-comfort.py` holds, and one in a part `listen()` redraws is made once and shown or hidden, never rebuilt, or it shuts under its reader. The friendly edits are folding those too "since it is all help", and a new sentence added to the short line.
 
 **! PUTS IN ONE OF THE TEAM'S SNIPPETS, AND A SNIPPET IS ONLY WORDS.** Ryan's ask, 2026-10-27, for the checklist of
 directors' names that goes into task descriptions so everybody can tick: `task-snippets` in `lib.mjs` (sealed with the
