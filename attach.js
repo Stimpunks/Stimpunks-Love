@@ -173,8 +173,17 @@
     var ul = el('ul', p + '-att');
     var answer = el('p', p + '-answer');
     answer.setAttribute('role', 'status');
-    var note = el('p', 'cb-quiet ' + p + '-hint', 'Pictures are redrawn in your browser before they go, which takes off what a camera wrote into them, where it was taken included. A file goes exactly as it is, with anything written inside it, such as an author’s name. Files can be ' +
-      dots(kinds) + ', up to ' + sizeWords(fileMax) + ' each, ' + o.most + ' at most here. Ask anybody recognisable in a picture before you attach it.');
+    // Folded by format.js; asking first, and what a file carries, always stay in sight.
+    var note = window.loveFormat.help({
+      p: p, id: o.id + '-files', name: 'About pictures and files',
+      short: 'Ask anybody recognisable in a picture before you attach it. A file goes exactly as it is, with anything written inside it.',
+      more: [
+        'Pictures are redrawn in your browser before they go, which takes off what a camera wrote into them, where it was taken included.',
+        'What is written inside a file can be its author’s name. Files can be ' + dots(kinds) + ', up to ' + sizeWords(fileMax) + ' each.',
+        'Pictures and files together, ' + o.most + ' at most here.'
+      ]
+    });
+    add.setAttribute('aria-describedby', o.id + '-files');
     var items = (o.had || []).map(function (f) { return { id: f.id, kind: f.kind, name: f.name, size: f.size, alt: f.alt || '', had: true, key: o.key ? o.key(f) : null }; });
     var pending = 0;
     function changed() { if (o.changed) o.changed(); }

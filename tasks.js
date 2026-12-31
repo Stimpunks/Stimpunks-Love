@@ -42,7 +42,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9e3a03b4f8', '/tasks.css?v=9e4e58c4a5'].forEach(function (href) {
+  ['/cb.css?v=65d1502e8c', '/tasks.css?v=9e4e58c4a5'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -1827,7 +1827,17 @@
   /* What comments.js needs for this task's comments: tasks.js's own words,
      classes and way of asking /cb/tasks. */
   var talkNow = null;
-  var COMMENT_HINT = 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes and links. A list item starting [ ] is a checkbox, which you can tick on your own comment. An @ before a director’s username tells them, and @board, @director, @administrator or @moderator tells everybody on Tasks who holds that role. Type [[ to link a task, a topic or a record of the office, and ! to put in one of the team’s snippets. Ctrl or Cmd and Enter sends it.';
+  // Under a comment's box: the short line, and what Writing help opens (help in format.js).
+  var COMMENT_HINT = {
+    short: 'Type @ to tell a director, or [[ to link something. Ctrl or Cmd and Enter sends it.',
+    more: [
+      'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes and links.',
+      'A list item starting [ ] is a checkbox, which you can tick on your own comment.',
+      'An @ before a director’s username tells them.',
+      '@board, @director, @administrator or @moderator tells everybody on Tasks who holds that role.',
+      'Type [[ to link a task, a topic or a record of the office, and ! to put in one of the team’s snippets.'
+    ]
+  };
   /* An @mention of somebody tasks can be assigned to, drawn as their name,
      which opens their profile (links.js): the people a description or a
      comment tells. */
@@ -2112,7 +2122,7 @@
       form.appendChild(fs);
       return function () { return Array.prototype.filter.call(fs.querySelectorAll('input'), function (x) { return x.checked; }).map(function (x) { return x.value; }); };
     }
-    // o, for a snippet's words: { label, max, hint }.
+    // o, for a snippet's words: { label, max, hint ({ short, more }) }.
     function describe(value, goText, cancelTo, o) {
       o = o || {};
       var text = el('textarea', 'cb-say tk-text'); text.rows = 9; text.maxLength = o.max || settings.bodyMax; text.value = value;
@@ -2122,8 +2132,18 @@
       window.loveLinks.people(text, { people: function () { return people; }, about: availWords, roles: roles, me: me ? me.handle : '', said: say });
       window.loveLinks.snippets(text, { list: snippetsNow, said: say });
       window.loveFormat.toolbar(text, { p: 'tk', said: say, checklist: true });
-      var hint = el('p', 'cb-quiet tk-hint', o.hint || 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links, and tables: a row to a line, a | between cells, and a line of dashes and bars under the first row. A list item starting [ ] or [x] is a checkbox, ticked on the task itself. Type @ and a name to mention a director, who is told, or a role (@board, @director, @administrator, @moderator) to tell everybody on Tasks who holds it, and [[ and part of a name to link a task, a forum topic or a record of the office. Type ! and part of a snippet’s name to put in words the team keeps under Snippets, like a checklist with a line for every director.');
-      hint.id = 'tk-body-hint';
+      var words = o.hint || {
+        short: 'Type @ to tell a director, [[ to link something, or ! to put in a snippet.',
+        more: [
+          'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code` and links.',
+          'A table is a row to a line, a | between cells, and a line of dashes and bars under the first row.',
+          'A list item starting [ ] or [x] is a checkbox, ticked on the task itself.',
+          'Type @ and a name to mention a director, who is told, or a role (@board, @director, @administrator, @moderator) to tell everybody on Tasks who holds it.',
+          'Type [[ and part of a name to link a task, a forum topic or a record of the office.',
+          'Type ! and part of a snippet’s name to put in words the team keeps under Snippets, like a checklist with a line for every director.'
+        ]
+      };
+      var hint = window.loveFormat.help({ p: 'tk', id: 'tk-body-hint', name: 'Writing help', short: words.short, more: words.more });
       form.appendChild(hint);
       var preview = el('div', 'tk-body tk-preview'); preview.hidden = true;
       form.appendChild(preview);
@@ -2786,7 +2806,15 @@
     form.appendChild(nameHint);
     var desc = kit.describe(x ? x.body : '', x ? 'Save' : 'Make the snippet', '#/snippets', {
       label: 'Its words', max: settings.snippetMax || 5000,
-      hint: 'These go into the box as they are written here, with the fill-ins filled. Put {directors}, {board} or {administrators} on a line of its own: it becomes a checkbox line for everybody who holds that role when the snippet goes in, and such a snippet is never offered in the forums. {me} becomes your username and {today} the day. A template’s fill-ins, such as {name}, are left as they are. Use the buttons above, or Markdown if you know it. A list item starting [ ] is a checkbox: in a task’s description it is ticked on the task itself. An @ before a username in a snippet tells that person when the words are posted, not when the snippet is saved.' });
+      hint: {
+        short: 'These go into a box as they are written here. {directors}, {board}, {administrators}, {me} and {today} are filled in then.',
+        more: [
+          'Put {directors}, {board} or {administrators} on a line of its own: it becomes a checkbox line for everybody who holds that role when the snippet goes in, and such a snippet is never offered in the forums.',
+          '{me} becomes your username and {today} the day. A template’s fill-ins, such as {name}, are left as they are.',
+          'Use the buttons above, or Markdown if you know it. A list item starting [ ] is a checkbox: in a task’s description it is ticked on the task itself.',
+          'An @ before a username in a snippet tells that person when the words are posted, not when the snippet is saved.'
+        ]
+      } });
     var text = desc.text, go = desc.go, answer = desc.answer;
     form.addEventListener('submit', function (e) {
       e.preventDefault();

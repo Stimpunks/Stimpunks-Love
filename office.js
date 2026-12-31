@@ -43,7 +43,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9e3a03b4f8', '/office.css?v=55726a15fd'].forEach(function (href) {
+  ['/cb.css?v=65d1502e8c', '/office.css?v=55726a15fd'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -639,8 +639,7 @@
     window.loveLinks.snippets(text, { list: snippetsNow, said: say });
     window.loveFormat.toolbar(text, { p: 'of', said: say, checklist: true });
     text.setAttribute('aria-describedby', 'of-notes-hint');
-    var hint = el('p', 'cb-quiet of-hint', 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links and tables. Type [[ and part of a name to link a task, a forum topic or a record of the office, and ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.');
-    hint.id = 'of-notes-hint';
+    var hint = wordsHelp('of-notes');
     form.appendChild(hint);
     var preview = el('div', 'of-body of-preview'); preview.hidden = true;
     form.appendChild(preview);
@@ -1207,7 +1206,8 @@
     var formNo = el('input', 'cb-say of-input'); formNo.type = 'number'; formNo.min = '1'; formNo.step = '1'; formNo.value = g && g.form ? String(g.form) : '';
     field('of-gform', 'Form entry', formNo, 'Its number on stimpunks.org, if it came in through a form.');
     var text = el('textarea', 'cb-say of-text'); text.rows = 8; text.maxLength = settings.grantBodyMax; text.value = g ? g.body : '';
-    field('of-gbody', 'Description', text, 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links and tables. Type [[ and part of a name to link a task, a forum topic or a record of the office, and ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.');
+    field('of-gbody', 'Description', text).parentNode.appendChild(wordsHelp('of-gbody'));
+    text.setAttribute('aria-describedby', 'of-gbody-hint');
     window.loveLinks.attach(text, { ask: findLinks, said: say });
     window.loveLinks.snippets(text, { list: snippetsNow, said: say });
     window.loveFormat.toolbar(text, { p: 'of', said: say });
@@ -2118,7 +2118,8 @@
     var formNo = el('input', 'cb-say of-input'); formNo.type = 'number'; formNo.min = '1'; formNo.step = '1'; formNo.value = k && k.form ? String(k.form) : '';
     field('of-kform', 'Form entry', formNo, 'Its number on stimpunks.org, if it came in through a form.');
     var text = el('textarea', 'cb-say of-text'); text.rows = 8; text.maxLength = settings.caseBodyMax; text.value = k ? k.body : '';
-    field('of-kbody', 'Description', text, 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links and tables. Type [[ and part of a name to link a task, a forum topic or a record of the office, and ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.');
+    field('of-kbody', 'Description', text).parentNode.appendChild(wordsHelp('of-kbody'));
+    text.setAttribute('aria-describedby', 'of-kbody-hint');
     window.loveLinks.attach(text, { ask: findLinks, said: say });
     window.loveLinks.snippets(text, { list: snippetsNow, said: say });
     window.loveFormat.toolbar(text, { p: 'of', said: say });
@@ -2238,7 +2239,27 @@
 
   // The comments of the record on the page, kept while it is redrawn by Move to.
   var talked = { id: null, list: null };
-  var COMMENT_HINT = 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes and links. A list item starting [ ] is a checkbox, which you can tick on your own comment. An @ before a director’s username tells them, in their Notifications in Tasks, and @board, @director, @administrator or @moderator tells everybody who holds that role. Type [[ to link a task, a topic or a record of the office, and ! to put in one of the team’s snippets. Ctrl or Cmd and Enter sends it.';
+  // Under a comment's box: the short line, and what Writing help opens (help in format.js).
+  var COMMENT_HINT = {
+    short: 'Type @ to tell a director, or [[ to link something. Ctrl or Cmd and Enter sends it.',
+    more: [
+      'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes and links.',
+      'A list item starting [ ] is a checkbox, which you can tick on your own comment.',
+      'An @ before a director’s username tells them, in their Notifications in Tasks.',
+      '@board, @director, @administrator or @moderator tells everybody who holds that role.',
+      'Type [[ to link a task, a topic or a record of the office, and ! to put in one of the team’s snippets.'
+    ]
+  };
+  // Under a record's description or notes, which tell nobody, so they say nothing about @.
+  var WORDS_HINT = {
+    short: 'Type [[ to link a task, a topic or a record, or ! to put in a snippet.',
+    more: [
+      'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links and tables.',
+      'Type [[ and part of a name to link a task, a forum topic or a record of the office.',
+      'Type ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.'
+    ]
+  };
+  function wordsHelp(id) { return window.loveFormat.help({ p: 'of', id: id + '-hint', name: 'Writing help', short: WORDS_HINT.short, more: WORDS_HINT.more }); }
   function commentsFor(id, landOn) {
     return { p: 'of', id: id, heading: heading, comments: talked.id === id ? talked.list : null, landOn: landOn,
       admin: !!(me && me.admin), max: settings.commentMax, hint: COMMENT_HINT, when: when,

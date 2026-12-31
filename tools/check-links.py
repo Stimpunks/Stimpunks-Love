@@ -140,6 +140,13 @@ def check_pages():
         at = [html.find(f'<script src="{x}" defer></script>') for x in ("format.js", app)]
         if min(at) < 0 or at != sorted(at):
             problems.append(f"{page}: it must load format.js before {app}.")
+    # THE HELP UNDER A BOX (2026-12-31): folded by one function, and what is asked before a picture goes is never folded.
+    for page in ("forum.js", "tasks.js", "office.js", "comments.js", "attach.js"):
+        src = code((ROOT / page).read_text())
+        if "window.loveFormat.help(" not in src:
+            problems.append(f"{page}: the help under its boxes is not format.js's fold, so it pushes the button that posts down the page again.")
+        if page in ("forum.js", "attach.js") and not re.search(r"short: 'Ask anybody recognisable in a picture before you [^']*A file goes exactly as it is", src):
+            problems.append(f"{page}: asking anybody recognisable, and that a file goes as it is, must stay in sight (short), never behind the help button.")
     md = code((ROOT / "markdown.js").read_text())
     if "n.t === 'ref'" not in md:
         problems.append("markdown.js: it does not draw a link to a task, a topic or a record.")

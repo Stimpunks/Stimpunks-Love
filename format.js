@@ -250,5 +250,33 @@
     return { bar: bar };
   }
 
-  window.loveFormat = { toolbar: toolbar, address: address };
+  /* THE HELP UNDER A BOX, FOLDED (Ryan's ask, 2026-12-31): one short line that
+     stays, and a button with a name of its own that opens the rest, because the
+     whole of it pushed the button that posts off the screen. In the forums,
+     Tasks and the office, and under Add pictures or files in each.
+     Point a box's aria-describedby at o.id, which is the short line alone, so a
+     screen reader is not read all of it on every visit to the box. What somebody
+     needs before they post stays in the short line and never goes behind the
+     button. It wears the radio's own help button (cb-help-btn in cb.css).
+     o: { p (prefix), id, short, name (the button's words), more (a list of sentences) } */
+  function help(o) {
+    var box = el('div', 'cb-quiet ' + o.p + '-hint');
+    var top = el('p', 'cb-help-line');
+    var short = el('span', null, o.short); short.id = o.id;
+    var btn = el('button', 'cb-help-btn', o.name); btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', o.id + '-more');
+    top.appendChild(short); top.appendChild(btn);
+    var more = el('ul', 'cb-help-more cb-help-list'); more.id = o.id + '-more'; more.hidden = true;
+    more.setAttribute('role', 'list');
+    o.more.forEach(function (w) { if (w) more.appendChild(el('li', null, w)); });
+    btn.addEventListener('click', function () {
+      more.hidden = !more.hidden;
+      btn.setAttribute('aria-expanded', String(!more.hidden));
+    });
+    box.appendChild(top); box.appendChild(more);
+    return box;
+  }
+
+  window.loveFormat = { toolbar: toolbar, address: address, help: help };
 })();

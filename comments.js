@@ -32,7 +32,7 @@
   /* The box to write a comment in: its words, how Markdown works there, a
      preview, and Comment or Save, with Cancel where there is something to go
      back to. Ctrl or Cmd and Enter sends it too.
-     o: { p (prefix), id, label, value, goText, max, hint, ask, why, send(text, done, files), cancel, said, people, roles, me, mark, files, had, snippets }
+     o: { p (prefix), id, label, value, goText, max, hint ({ short, more }, for format.js's help), ask, why, send(text, done, files), cancel, said, people, roles, me, mark, files, had, snippets }
      Typing [[ in it offers links (links.js), asked of the page's own function,
      and @ the page's people (o.people(), never o.me); o.mark draws mentions. */
   function box(o) {
@@ -42,7 +42,7 @@
     var text = el('textarea', 'cb-say ' + p + '-text ' + p + '-cform__text'); text.id = o.id; text.rows = 3;
     text.maxLength = o.max || 5000; text.value = o.value || '';
     text.setAttribute('aria-describedby', o.id + '-hint');
-    var hint = el('p', 'cb-quiet ' + p + '-hint', o.hint); hint.id = o.id + '-hint';
+    var hint = window.loveFormat.help({ p: p, id: o.id + '-hint', name: 'Writing help', short: o.hint.short, more: o.hint.more });
     var preview = el('div', p + '-body ' + p + '-preview'); preview.hidden = true;
     var row = el('div', p + '-row');
     var go = el('button', 'cb-btn ' + p + '-small', o.goText); go.type = 'submit';

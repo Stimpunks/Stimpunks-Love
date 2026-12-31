@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9e3a03b4f8', '/forum.css?v=db08db0627'].forEach(function (href) {
+  ['/cb.css?v=65d1502e8c', '/forum.css?v=db08db0627'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -1475,8 +1475,19 @@
     if (snippy) window.loveLinks.snippets(text, { list: snippetsNow, said: say, after: function () { saveDraft(); } });
     // Buttons for Bold, Italic, Link and the rest, over the box (format.js).
     window.loveFormat.toolbar(text, { p: 'fm', said: say });
-    var hint = el('p', 'cb-quiet fm-hint', 'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code`, links, and tables: a row to a line, a | between cells, and a line of dashes and bars under the first row. A link on a line of its own becomes a preview, which our server makes by reading that page once. Paste a screenshot into the box, or drop a picture on it, to have it stand right there in the words. Type @ and a name to mention somebody: if they asked to be told, they are. Type [[ and part of a title to link another topic: everybody who can read it sees its title.' + (snippy ? ' Type ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.' : ''));
-    hint.id = tid + '-hint';
+    var hint = window.loveFormat.help({
+      p: 'fm', id: tid + '-hint', name: 'Writing help',
+      short: 'Type @ to mention somebody, or [[ to link another topic.',
+      more: [
+        'Use the buttons above, or Markdown if you know it: **bold**, *italic*, lists, > quotes, `code` and links.',
+        'A table is a row to a line, a | between cells, and a line of dashes and bars under the first row.',
+        'A link on a line of its own becomes a preview, which our server makes by reading that page once.',
+        'Paste a screenshot into the box, or drop a picture on it, to have it stand right there in the words.',
+        'Type @ and a name to mention somebody: if they asked to be told, they are.',
+        'Type [[ and part of a title to link another topic: everybody who can read it sees its title.',
+        snippy ? 'Type ! and part of a name to put in one of the team’s snippets, which are kept in Tasks.' : ''
+      ]
+    });
     form.appendChild(hint);
 
     /* Pictures and files: each goes up as soon as it is chosen, a picture
@@ -1529,8 +1540,18 @@
     var attWhy = el('p', 'fm-answer');
     attWhy.setAttribute('role', 'status');
     var refused = [], notKind = [];
-    var attNote = el('p', 'cb-quiet fm-hint', 'Pictures are redrawn in your browser before they go, which takes off what a camera wrote into them, where it was taken included. A file goes exactly as it is, with anything written inside it, such as an author’s name. Files can be ' +
-      takes.kinds.map(function (k) { return '.' + k; }).join(', ') + ', up to ' + sizeWords(takes.fileMax) + ' each. A picture is shown below the words unless you put it in them. Ask anybody recognisable in a picture before you post it. They are not kept with a draft.');
+    // Asking first, and what a file carries, are read before anything is added, so they are never folded away.
+    var attNote = window.loveFormat.help({
+      p: 'fm', id: tid + '-files', name: 'About pictures and files',
+      short: 'Ask anybody recognisable in a picture before you post it. A file goes exactly as it is, with anything written inside it.',
+      more: [
+        'Pictures are redrawn in your browser before they go, which takes off what a camera wrote into them, where it was taken included.',
+        'What is written inside a file can be its author’s name. Files can be ' + takes.kinds.map(function (k) { return '.' + k; }).join(', ') + ', up to ' + sizeWords(takes.fileMax) + ' each.',
+        'A picture is shown below the words unless you put it in them.',
+        'Pictures and files are not kept with a draft.'
+      ]
+    });
+    addBtn.setAttribute('aria-describedby', tid + '-files');
     attach.appendChild(addBtn);
     attach.appendChild(picker);
     attach.appendChild(attList);
