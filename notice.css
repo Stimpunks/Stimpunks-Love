@@ -29,7 +29,7 @@
   padding: 10px 12px;
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
-  font: calc(15px * var(--ease-text, 1))/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(15px * var(--ease-text, 1))/calc(1.45 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   text-align: left;
 }
 

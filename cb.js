@@ -367,7 +367,7 @@
     }
     if (st && sameName(st.handle, radio.state.handle) && passVersion(st.pass) > passVersion(radio.state.pass)) radio.adoptPass(st);
   });
-  var EASE = ['text', 'colour', 'rate', 'plain'];
+  var EASE = ['text', 'bold', 'space', 'colour', 'rate', 'plain'];
   function save(v) {
     try {
       // The chat page and Your page leave the radio on every other page as they found it.
@@ -387,8 +387,8 @@
   function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ } comfortNow(); }
 
   /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
-     Comfort's text size and less colour, on <html>, where every shadow root the
-     CB draws in reads them. Out of love-cb, or what signing off kept. */
+     Comfort's text size, less colour, bolder text and more space, on <html>,
+     where every shadow root the CB draws in reads them. Out of love-cb, or what signing off kept. */
   function comfortNow() {
     var v = null, r = document.documentElement;
     try { v = JSON.parse(localStorage.getItem('love-cb') || localStorage.getItem('love-cb-kept') || 'null'); } catch (e) { v = null; }
@@ -396,6 +396,9 @@
     var c = v && { less: 'saturate(.6)', faint: 'saturate(.3)', none: 'saturate(0)' }[v.colour];
     if (t !== 1) r.style.setProperty('--ease-text', String(t)); else r.style.removeProperty('--ease-text');
     if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
+    var on = { '--ease-weight': v && v.bold && '600', '--ease-bold': v && v.bold && '800', '--ease-face': v && v.bold && "'Atkinson Hyperlegible Next'",
+      '--ease-lines': v && v.space && '1.2', '--ease-gap': v && v.space && '2', '--ease-letters': v && v.space && '.03em', '--ease-words': v && v.space && '.1em' };
+    for (var k in on) { if (on[k]) r.style.setProperty(k, on[k]); else r.style.removeProperty(k); }
   }
   comfortNow();
   window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('love-cb') === 0) comfortNow(); });
@@ -2857,7 +2860,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=53df783a0f';
+    sheet.href = '/cb.css?v=32706695de';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -18689,6 +18692,15 @@
     // COMFORT IN SETTINGS: Text size again, and what is set once.
     var p = this.easePanel = el('div', 'cb-ease');
     this.textRow(p, 'cb-text-size-2');
+    // BOLDER TEXT AND MORE SPACE (Ryan's ask, 2027-01-01), for blurry sight, where thin strokes go first.
+    p.appendChild(el('h4', 'cb-h3', 'Letters and space'));
+    var heft = el('div', 'cb-ease__row');
+    this.boldBtn = plainButton('', function () { me.setEase('bold', me.state.bold ? null : true); });
+    this.spaceBtn = plainButton('', function () { me.setEase('space', me.state.space ? null : true); });
+    heft.appendChild(this.boldBtn);
+    heft.appendChild(this.spaceBtn);
+    p.appendChild(heft);
+    p.appendChild(el('p', 'cb-hint', 'Heavier letters, and more room between lines, words and messages, in every theme and on the CB\u2019s pages.'));
     this.easeChoices(p, 'Colour', COLOURS, 'cb-ease-colour', function (k) { me.setEase('colour', k === 'full' ? null : k); });
     this.colourNote = el('p', 'cb-hint');
     p.appendChild(this.colourNote);
@@ -18891,7 +18903,10 @@
   Radio.prototype.setEase = function (k, v) {
     if (v == null) delete this.state[k]; else this.state[k] = v;
     save(this.state);
+    // The newest message stays in sight if it was, however much taller the log has grown.
+    var foot = [this.log, this.dmLog].filter(function (l) { return l && l.scrollHeight - l.scrollTop - l.clientHeight < 24; });
     comfortNow();
+    foot.forEach(function (l) { l.scrollTop = l.scrollHeight; });
     this.easeShown();
     if (this.place) this.place();
   };
@@ -18932,6 +18947,10 @@
       : 'Over the radio and the CB\u2019s pages, pictures and films in them included. Never over a call or a room.';
     this.highBtn.setAttribute('aria-pressed', String(s.scheme === 'high'));
     this.highBtn.textContent = 'High contrast: ' + (s.scheme === 'high' ? 'on' : 'off');
+    this.boldBtn.setAttribute('aria-pressed', String(!!s.bold));
+    this.boldBtn.textContent = 'Bolder text: ' + (s.bold ? 'on' : 'off');
+    this.spaceBtn.setAttribute('aria-pressed', String(!!s.space));
+    this.spaceBtn.textContent = 'More space: ' + (s.space ? 'on' : 'off');
     this.plainBtn.setAttribute('aria-pressed', String(!!s.plain));
     this.plainBtn.textContent = 'Profiles in my theme: ' + (s.plain ? 'on' : 'off');
   };
@@ -20172,7 +20191,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=53df783a0f';
+    sheet.href = '/cb.css?v=32706695de';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20682,7 +20701,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=53df783a0f';
+    sheet.href = '/cb.css?v=32706695de';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20765,7 +20784,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=53df783a0f';
+    sheet.href = '/cb.css?v=32706695de';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

@@ -16,7 +16,7 @@
 .pp, .pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
 .pp {
   color: var(--cb-steel);
-  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.55 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .pp :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -28,7 +28,7 @@
 .pp-view > p, .pp-h { padding: 14px 18px; background: var(--cb-case); border: 2px solid var(--cb-steel-2); border-radius: 10px; }
 .pp-view > .pp-said { padding: 0; background: none; border: 0; }
 .pp-view > p a, .pp-share a, .pp-h a { color: var(--cb-amber); }
-.pp-h { margin: 0; font: 700 calc(22px * var(--ease-text, 1))/1.25 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.pp-h { margin: 0; font: var(--ease-bold, 700) calc(22px * var(--ease-text, 1))/1.25 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; }
 
 /* The radio's profile sheet, on the page: no dialog round it, so no height of
    its own, and no Close to leave room for. */
@@ -54,12 +54,12 @@
   width: min(92vw, 420px); padding: 18px; display: none; gap: 10px;
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 12px;
-  font: calc(16px * var(--ease-text, 1))/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.5 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
 }
 .pp-lbox[open] { display: grid; }
 .pp-lbox :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .pp-lbox__art { display: block; width: 100%; height: auto; border: 2px solid var(--cb-steel-2); border-radius: 8px; }
-.pp-lbox__whose { margin: 0; font-weight: 700; }
+.pp-lbox__whose { margin: 0; font-weight: var(--ease-bold, 700); }
 .pp-lbox__about { margin: 0; color: var(--cb-amber-2); }
 .pp-lbox .cb-btn { justify-self: start; }
 

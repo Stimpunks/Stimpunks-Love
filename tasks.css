@@ -16,7 +16,7 @@
 .tk {
   background: var(--cb-case); color: var(--cb-steel);
   min-height: 100vh; min-height: 100dvh;
-  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.55 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .tk :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -42,7 +42,7 @@
 .tk-view { display: grid; gap: 12px; padding: 18px 18px 8px; min-width: 0; }
 @media (max-width: 759px) { .tk-view { padding: 14px 12px 6px; } }
 .tk-view > h2 {
-  font: 400 calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Atkinson Hyperlegible'), 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, var(--ease-face, 'Atkinson Hyperlegible')), 'Atkinson Hyperlegible', system-ui, sans-serif; font-synthesis-weight: none;
   letter-spacing: var(--cb-display-track, 0); text-transform: var(--cb-display-case, none); color: var(--cb-steel);
 }
 .tk .cb-tag { margin-left: 8px; }
@@ -59,13 +59,13 @@
   border: 2px solid var(--cb-bar); border-radius: 6px; }
 .tk-check input { width: 18px; height: 18px; accent-color: var(--cb-amber); flex: none; margin: 0; }
 .tk-n { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); font-variant-numeric: tabular-nums; }
-.tk-fold__sum { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.tk-fold__sum { cursor: pointer; font-weight: var(--ease-bold, 700); padding: 4px 0; }
 .tk-fold[open] .tk-fold__sum { margin-bottom: 6px; }
 .tk-fold .tk-checks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .tk-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1; }
 .tk .cb-btn.tk-small { min-height: 36px; padding: 4px 10px; display: inline-flex; align-items: center; text-decoration: none; }
 .tk .tk-row a.cb-btn { color: var(--cb-steel); }
-.tk-shown { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tk-shown { font-weight: var(--ease-bold, 700); font-variant-numeric: tabular-nums; }
 
 /* THE LIST: a table that scrolls inside its own box on a narrow screen, never the page. */
 .tk-tablebox { overflow-x: auto; min-width: 0; }
@@ -75,22 +75,22 @@
 .tk-group__h { margin: 0 0 4px; font-size: calc(17px * var(--ease-text, 1)); }
 .tk-group__fold {
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 6px 2px 2px;
-  font: inherit; font-weight: 700; color: var(--cb-steel); background: none; border: 0; border-radius: 6px; cursor: pointer;
+  font: inherit; font-weight: var(--ease-bold, 700); color: var(--cb-steel); background: none; border: 0; border-radius: 6px; cursor: pointer;
 }
-.tk-group__fold .tk-n { font-size: calc(15px * var(--ease-text, 1)); font-weight: 400; }
+.tk-group__fold .tk-n { font-size: calc(15px * var(--ease-text, 1)); font-weight: var(--ease-weight, 400); }
 .tk-group__mark { width: 1em; text-align: center; color: var(--cb-steel-2); }
 .tk-group__fold .tk-status { font-size: .92em; }
 .tk-list { border-collapse: collapse; width: 100%; font-size: calc(15px * var(--ease-text, 1)); }
 .tk-list th, .tk-list td { padding: 6px 8px; border-bottom: 2px solid var(--cb-bar); text-align: left; vertical-align: top; }
 .tk-list th { border-bottom-color: var(--cb-steel-2); white-space: nowrap; }
 .tk-list td { overflow-wrap: normal; }
-.tk-sort { font: inherit; font-weight: 700; color: var(--cb-steel-2); background: none; border: 0; padding: 4px 0; cursor: pointer; min-height: 32px; }
+.tk-sort { font: inherit; font-weight: var(--ease-bold, 700); color: var(--cb-steel-2); background: none; border: 0; padding: 4px 0; cursor: pointer; min-height: 32px; }
 th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; text-underline-offset: 3px; }
-.tk-title { min-width: 14em; font-weight: 700; }
+.tk-title { min-width: 14em; font-weight: var(--ease-bold, 700); }
 .tk-day { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk-tagcell { min-width: 9em; color: var(--cb-amber-2); }
 .tk-withcell { min-width: 8em; }
-.tk-high { font-weight: 700; }
+.tk-high { font-weight: var(--ease-bold, 700); }
 .tk-done .tk-title a { text-decoration: line-through; }
 .tk .tk-late { margin-left: 6px; }
 
@@ -128,12 +128,12 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 @media (max-width: 759px) { .tk-board { grid-auto-flow: row; grid-auto-columns: auto; } }
 .tk-col { display: grid; gap: 8px; align-content: start; padding: 10px; border: 2px solid var(--cb-bar); border-radius: 8px; min-width: 0; }
 .tk-col--over { border-color: var(--cb-amber); border-style: dashed; }
-.tk-col__h { font-size: calc(17px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-steel); display: flex; gap: 8px; align-items: baseline; }
+.tk-col__h { font-size: calc(17px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700); color: var(--cb-steel); display: flex; gap: 8px; align-items: baseline; }
 .tk-col__h .tk-n { font-size: calc(15px * var(--ease-text, 1)); }
 .tk-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-height: 3em; }
 .tk-card { display: grid; gap: 4px; padding: 8px 10px; border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: grab; }
 .tk-card--lifted { border-style: dashed; cursor: grabbing; }
-.tk-card__name { font-weight: 700; }
+.tk-card__name { font-weight: var(--ease-bold, 700); }
 .tk-done .tk-card__name { text-decoration: line-through; }
 .tk-card__facts { font-size: calc(14px * var(--ease-text, 1)); }
 .tk-card__tags { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
@@ -175,7 +175,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-s--yellow { --cb-tk-fill: var(--cb-status-yellow); --cb-tk-ink: var(--cb-status-yellow-ink); --cb-tk-dot: var(--cb-status-yellow-dot); }
 .tk-status {
   display: inline-flex; align-items: center; gap: .4em; padding: 0 .65em 0 .55em; border-radius: 999px; white-space: nowrap;
-  background: var(--cb-tk-fill); color: var(--cb-tk-ink); font-size: .92em; line-height: 1.6;
+  background: var(--cb-tk-fill); color: var(--cb-tk-ink); font-size: .92em; line-height: calc(1.6 * var(--ease-lines, 1));
 }
 .tk-status::before { content: ""; flex: none; width: .5em; height: .5em; border-radius: 50%; background: var(--cb-tk-dot); }
 /* A status's dot in the filter is its fill, ringed in its dot's shade. */
@@ -196,19 +196,19 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-tlbox { overflow-x: auto; min-width: 0; padding-bottom: 4px; }
 .tk-tl { display: grid; gap: 10px; }
 .tk-tl__days { display: grid; border-bottom: 2px solid var(--cb-steel-2); }
-.tk-tl__day { display: grid; justify-items: center; padding: 2px 0 4px; font-size: calc(13px * var(--ease-text, 1)); line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--cb-steel-2); border-left: 1px solid var(--cb-bar); }
+.tk-tl__day { display: grid; justify-items: center; padding: 2px 0 4px; font-size: calc(13px * var(--ease-text, 1)); line-height: calc(1.3 * var(--ease-lines, 1)); font-variant-numeric: tabular-nums; color: var(--cb-steel-2); border-left: 1px solid var(--cb-bar); }
 .tk-tl__day--monday { border-left: 2px solid var(--cb-steel-2); }
-.tk-tl__day--today { color: var(--cb-steel); font-weight: 700; outline: 2px solid var(--cb-amber); outline-offset: -2px; border-radius: 4px; }
-.tk-tl__dn { font-weight: 700; white-space: nowrap; }
+.tk-tl__day--today { color: var(--cb-steel); font-weight: var(--ease-bold, 700); outline: 2px solid var(--cb-amber); outline-offset: -2px; border-radius: 4px; }
+.tk-tl__dn { font-weight: var(--ease-bold, 700); white-space: nowrap; }
 .tk-tl__now { font-size: calc(11px * var(--ease-text, 1)); text-transform: uppercase; letter-spacing: .04em; }
-.tk-tl__who { position: sticky; left: 0; font-size: calc(16px * var(--ease-text, 1)); font-weight: 700; color: var(--cb-steel); display: inline-flex; gap: 8px; align-items: baseline; justify-self: start; }
+.tk-tl__who { position: sticky; left: 0; font-size: calc(16px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700); color: var(--cb-steel); display: inline-flex; gap: 8px; align-items: baseline; justify-self: start; }
 .tk-tl__row { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 2px solid var(--cb-bar); }
 .tk-tl__none { position: sticky; left: 0; font-size: calc(14px * var(--ease-text, 1)); justify-self: start; }
 .tk-tl__lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 0; grid-auto-rows: minmax(32px, auto); }
 .tk-tl__todaycol { border-left: 2px dashed var(--cb-amber); border-right: 2px dashed var(--cb-amber); }
 .tk-tl__item { min-width: 0; padding: 0 2px; position: relative; }
 .tk-tl__bar { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; min-height: 32px; height: 100%; padding: 3px 6px; border: 2px solid var(--cb-steel-2); border-radius: 6px;
-  background: var(--cb-case); font-size: calc(13px * var(--ease-text, 1)); line-height: 1.3; text-decoration: none; min-width: 0; }
+  background: var(--cb-case); font-size: calc(13px * var(--ease-text, 1)); line-height: calc(1.3 * var(--ease-lines, 1)); text-decoration: none; min-width: 0; }
 .tk .tk-tl__bar { color: var(--cb-steel); }
 /* A name wraps rather than being cut short, so a one-day bar's whole name can be read. */
 .tk-tl__name { min-width: 0; overflow-wrap: break-word; hyphens: auto; text-decoration: underline; text-underline-offset: 2px; }
@@ -217,7 +217,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-tl__bar--late { border-color: var(--cb-amber); }
 .tk-tl__bar--also { border-style: dotted; }
 .tk .tk-tl__bar .tk-also { margin-left: 0; flex: none; }
-.tk-tl__bar.tk-high { border-width: 3px; font-weight: 700; }
+.tk-tl__bar.tk-high { border-width: 3px; font-weight: var(--ease-bold, 700); }
 .tk-tl__bar.tk-done .tk-tl__name { text-decoration: line-through; }
 .tk .tk-tl__bar .tk-late { margin-left: 0; flex: none; }
 /* A bar's grips and its menu button (Ryan's ask, 2026-10-27). A grip is a
@@ -237,9 +237,9 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 @media (hover: hover) { .tk-tl__hold:hover > .tk-tl__grip::after { opacity: 1; } }
 .tk-tl__item--stretching .tk-tl__grip::after { opacity: 1; }
 .tk-tl__item--stretching .tk-tl__bar { border-color: var(--cb-amber); }
-.tk-tl__tip { position: absolute; z-index: 3; bottom: calc(100% + 4px); left: 2px; padding: 2px 8px; white-space: nowrap; font-size: calc(13px * var(--ease-text, 1)); font-weight: 700;
+.tk-tl__tip { position: absolute; z-index: 3; bottom: calc(100% + 4px); left: 2px; padding: 2px 8px; white-space: nowrap; font-size: calc(13px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700);
   color: var(--cb-steel); background: var(--cb-case); border: 2px solid var(--cb-amber); border-radius: 6px; pointer-events: none; }
-.tk-tl__menu { position: absolute; z-index: 2; top: 3px; right: 11px; width: 24px; height: 24px; padding: 0; font: 700 calc(16px * var(--ease-text, 1))/1 'Atkinson Hyperlegible', system-ui, sans-serif;
+.tk-tl__menu { position: absolute; z-index: 2; top: 3px; right: 11px; width: 24px; height: 24px; padding: 0; font: var(--ease-bold, 700) calc(16px * var(--ease-text, 1))/1 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   color: var(--cb-steel); background: var(--cb-case); border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer; }
 .tk-tl__menu:hover, .tk-tl__menu[aria-expanded="true"] { border-color: var(--cb-amber); }
 @media (hover: hover) {
@@ -255,13 +255,13 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
   max-height: calc(100vh - 16px); overflow-y: auto; padding: 4px; background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-amber); border-radius: 8px; }
 .tk-menu__item { display: grid; grid-template-columns: 1.1em 1fr auto; gap: 6px; align-items: center; min-height: 36px; padding: 4px 10px 4px 6px;
-  font: 400 calc(15px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: left; color: var(--cb-steel); background: var(--cb-case);
+  font: var(--ease-weight, 400) calc(15px * var(--ease-text, 1))/calc(1.3 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; text-align: left; color: var(--cb-steel); background: var(--cb-case);
   border: 2px solid transparent; border-radius: 4px; cursor: pointer; }
 /* The pointer moves the focus as it goes, so only the focused item is outlined, never a second one under a resting mouse. */
 .tk-menu__item:focus, .tk-menu__item[aria-expanded="true"] { border-color: var(--cb-amber); }
 .tk-menu__item:focus { outline: none; }
 .tk-menu__item:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: -1px; }
-.tk-menu__tick, .tk-menu__more { font-weight: 700; color: var(--cb-steel-2); }
+.tk-menu__tick, .tk-menu__more { font-weight: var(--ease-bold, 700); color: var(--cb-steel-2); }
 .tk-menu__rule { height: 2px; margin: 4px 6px; background: var(--cb-bar); }
 .tk-along { margin-top: -4px; }
 .tk-along [aria-pressed="true"] { border-color: var(--cb-amber); }
@@ -281,12 +281,12 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 
 /* ONE TASK: its facts in two columns, then its description as markdown.js builds it. */
 .tk-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; }
-.tk-facts dt { font-weight: 700; color: var(--cb-steel-2); }
+.tk-facts dt { font-weight: var(--ease-bold, 700); color: var(--cb-steel-2); }
 .tk-facts dd { margin: 0; }
-.tk-body { display: grid; gap: 10px; min-width: 0; padding-top: 10px; border-top: 2px solid var(--cb-bar); }
+.tk-body { display: grid; gap: calc(10px * var(--ease-gap, 1)); min-width: 0; padding-top: 10px; border-top: 2px solid var(--cb-bar); }
 .tk-body > * { margin: 0; }
 .tk-body ul, .tk-body ol { margin: 0; padding-left: 1.4em; }
-.tk-body blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--cb-steel-2); display: grid; gap: 8px; }
+.tk-body blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--cb-steel-2); display: grid; gap: calc(8px * var(--ease-gap, 1)); }
 .tk-body code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; padding: 0 3px; border: 1px solid var(--cb-steel-2); border-radius: 3px; }
 .tk-body pre { margin: 0; padding: 8px 10px; overflow-x: auto; border: 1px solid var(--cb-steel-2); border-radius: 4px; }
 .tk-body pre code { border: 0; padding: 0; }
@@ -295,7 +295,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-table { overflow-x: auto; }
 .tk-table table { border-collapse: collapse; }
 .tk-table th, .tk-table td { padding: 4px 10px; border: 1px solid var(--cb-steel-2); text-align: left; vertical-align: top; }
-.tk-table th { font-weight: 700; border-bottom-width: 2px; }
+.tk-table th { font-weight: var(--ease-bold, 700); border-bottom-width: 2px; }
 .tk-host { color: var(--cb-amber-2); font-size: .88em; white-space: nowrap; }
 .tk-sure { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; padding: 8px 10px; border: 2px solid var(--cb-amber); border-radius: 6px; }
 .tk-sure > p { flex: 1 1 100%; }
@@ -303,7 +303,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 /* WRITING: the radio's own fields. */
 .tk-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); align-items: start; }
 .tk-form > .tk-field:first-child, .tk-form > .tk-checks, .tk-form > .tk-field:has(.tk-text), .tk-form > .tk-hint, .tk-form > .tk-preview, .tk-form > .tk-answer { grid-column: 1 / -1; }
-.tk-text { display: block; width: 100%; min-height: 10em; resize: vertical; font-size: max(16px, calc(16px * var(--ease-text, 1))); line-height: 1.5; }
+.tk-text { display: block; width: 100%; min-height: 10em; resize: vertical; font-size: max(16px, calc(16px * var(--ease-text, 1))); line-height: calc(1.5 * var(--ease-lines, 1)); }
 .tk-hint { font-size: calc(13px * var(--ease-text, 1)); }
 .tk-preview { padding: 10px 12px; border: 2px dashed var(--cb-steel-2); border-radius: 6px; }
 .tk-answer { font-size: calc(15px * var(--ease-text, 1)); }
@@ -316,7 +316,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-inbox, .tk-acts, .tk-dues { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .tk-note { display: grid; gap: 2px; padding: 8px 12px; border: 2px solid var(--cb-bar); border-radius: 8px; }
 .tk-note--new { border-color: var(--cb-steel-2); border-left: 6px solid var(--cb-amber); }
-.tk-note__head { font-weight: 700; }
+.tk-note__head { font-weight: var(--ease-bold, 700); }
 .tk .tk-new { margin: 0 8px 0 0; }
 .tk-when { font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .tk-activity, .tk-due { display: grid; gap: 8px; }
@@ -331,7 +331,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 46rem; }
 .tk-post { display: grid; gap: 6px; padding: 12px 14px; border: 2px solid var(--cb-steel-2); border-radius: 8px; min-width: 0; }
 .tk-post__head { font-size: calc(1.15rem * var(--ease-text, 1)); }
-.tk-post__name { font-weight: 700; }
+.tk-post__name { font-weight: var(--ease-bold, 700); }
 .tk-done .tk-post__name { text-decoration: line-through; }
 .tk-post__what { font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .tk-post__facts { font-size: calc(14px * var(--ease-text, 1)); }
@@ -363,7 +363,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
   width: min(24rem, calc(100% - 16px)); max-height: min(24rem, 70vh); overflow: hidden;
   padding: 10px 14px; background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-amber); border-radius: 8px; font-size: calc(15px * var(--ease-text, 1)); }
-.tk-peek__name { font-weight: 700; color: var(--cb-steel-2); }
+.tk-peek__name { font-weight: var(--ease-bold, 700); color: var(--cb-steel-2); }
 .tk-peek__what { font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .tk-peek .tk-body { padding-top: 8px; }
 
@@ -371,9 +371,9 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
    the words, with what it is before its name; one this reader can't open is
    words, never its name. Linked from lists what links here, in the case's own
    inks: the same pairs as every other link and quiet line. */
-.tk-ref { font-weight: 700; }
-.tk-ref__kind { font-weight: 400; color: var(--cb-amber-2); }
-.tk-ref--shut { font-weight: 400; font-style: italic; color: var(--cb-amber-2); }
+.tk-ref { font-weight: var(--ease-bold, 700); }
+.tk-ref__kind { font-weight: var(--ease-weight, 400); color: var(--cb-amber-2); }
+.tk-ref--shut { font-weight: var(--ease-weight, 400); font-style: italic; color: var(--cb-amber-2); }
 .tk-linked { display: grid; gap: 6px; }
 .tk-linked__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .tk-linked__what, .tk-linked__about { color: var(--cb-amber-2); }
@@ -381,7 +381,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 /* AN @MENTION (links.js): a name, set like the forums', that opens the
    person's profile on the radio. Yours carries the amber edge. */
 .tk-at {
-  font: inherit; font-weight: 700; color: var(--cb-steel);
+  font: inherit; font-weight: var(--ease-bold, 700); color: var(--cb-steel);
   background: none; border: 0; padding: 0 1px; cursor: pointer;
   text-decoration: underline dotted; text-underline-offset: 3px;
 }
@@ -401,7 +401,7 @@ th[aria-sort] .tk-sort { color: var(--cb-steel); text-decoration: underline; tex
 .tk-fmtlink__row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tk-fmtlink__note { font-size: calc(14px * var(--ease-text, 1)); }
 .tk-fmtlink__wrong:empty { display: none; }
-.tk-fmtlink__wrong { font-weight: 700; }
+.tk-fmtlink__wrong { font-weight: var(--ease-bold, 700); }
 
 /* PICTURES AND FILES on a task, after EspoCRM's Attachments: the forums'
    frames, in the radio's own clothes. A picture grows when pressed; a file is

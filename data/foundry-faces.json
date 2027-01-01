@@ -1,7 +1,7 @@
 {
  "_what": "One record per typeface in fonts/, read off that family's own METADATA.pb in github.com/google/fonts by tools/pull-foundry.py. Nothing in this file was typed. The designer line is verbatim from the record, including where a record credits a studio rather than a person.",
  "_licence": "The licence is which directory of that repository the family lives in, cross-checked against the licence field inside its own record. Both have to agree or the pull refuses.",
- "_checked": "2026-11-06",
+ "_checked": "2027-01-01",
  "faces": {
   "abril-fatface": {
    "family": "Abril Fatface",
@@ -27,7 +27,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/agbalumo",
    "copyright": "Copyright 2023 The Agbalumo Project Authors (https://github.com/SorkinType/Agbalumo)",
-   "repository": "https://github.com/SorkinType/Agbalumo",
+   "repository": "https://github.com/googlefonts/Agbalumo",
    "variants": [
     {
      "weight": "400",
@@ -44,7 +44,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/albertsans",
    "copyright": "Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)",
-   "repository": "https://github.com/usted/Albert-Sans",
+   "repository": "https://github.com/googlefonts/Albert-Sans",
    "variants": [
     {
      "weight": "400",
@@ -67,7 +67,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/alegreya",
    "copyright": "Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)",
-   "repository": "https://github.com/huertatipografica/Alegreya",
+   "repository": "https://github.com/googlefonts/Alegreya",
    "variants": [
     {
      "weight": "400",
@@ -170,7 +170,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/andika",
    "copyright": "Copyright (c) 2004-2022 SIL International",
-   "repository": "https://github.com/silnrsi/font-andika",
+   "repository": "https://github.com/googlefonts/font-andika",
    "variants": [
     {
      "weight": "400",
@@ -216,7 +216,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/anybody",
    "copyright": "Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)",
-   "repository": "https://github.com/Etcetera-Type-Co/Anybody",
+   "repository": "https://github.com/googlefonts/Anybody",
    "variants": [
     {
      "weight": "800",
@@ -250,7 +250,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/archivo",
    "copyright": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
-   "repository": "https://github.com/Omnibus-Type/Archivo",
+   "repository": "https://github.com/googlefonts/Archivo",
    "variants": [
     {
      "weight": "400",
@@ -273,7 +273,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/archivoblack",
    "copyright": "Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)",
-   "repository": "https://github.com/Omnibus-Type/ArchivoBlack",
+   "repository": "https://github.com/googlefonts/ArchivoBlack",
    "variants": [
     {
      "weight": "400",
@@ -379,7 +379,7 @@
    "repository": "https://github.com/googlefonts/atkinson-hyperlegible-next",
    "variants": [
     {
-     "weight": "400 700 800",
+     "weight": "400 600 700 800",
      "style": "normal",
      "file": "atkinson-hyperlegible-next-400.woff2",
      "sha": "1e4cea71d75ec427"
@@ -399,7 +399,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/averiasanslibre",
    "copyright": "Copyright (c) 2011, Dan Sayers (i@iotic.com), with Reserved Font Name 'Averia' and 'Averia Libre'.",
-   "repository": "https://github.com/googlefonts/googlefontdirectory-hg",
+   "repository": "https://github.com/googlefonts/averiasanslibre",
    "variants": [
     {
      "weight": "400",
@@ -422,7 +422,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/averiaseriflibre",
    "copyright": "Copyright (c) 2011, Dan Sayers (i@iotic.com), with Reserved Font Name 'Averia' and 'Averia Libre'.",
-   "repository": "https://github.com/librefonts/averiaseriflibre",
+   "repository": "https://github.com/googlefonts/averiaseriflibre",
    "variants": [
     {
      "weight": "700",
@@ -439,7 +439,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/b612",
    "copyright": "Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)",
-   "repository": "https://github.com/polarsys/b612",
+   "repository": "https://github.com/googlefonts/b612",
    "variants": [
     {
      "weight": "400",
@@ -462,7 +462,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bagelfatone",
    "copyright": "Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)",
-   "repository": "https://github.com/JAMO-TYPEFACE/BagelFat",
+   "repository": "https://github.com/googlefonts/BagelFat",
    "variants": [
     {
      "weight": "400",
@@ -496,7 +496,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/balsamiqsans",
    "copyright": "Copyright 2011 The Balsamiq Sans Project Authors (https://github.com/balsamiq/balsamiqsans)",
-   "repository": "https://github.com/balsamiq/balsamiqsans",
+   "repository": "https://github.com/googlefonts/balsamiqsans",
    "variants": [
     {
      "weight": "400",
@@ -519,7 +519,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/barlow",
    "copyright": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
-   "repository": "https://github.com/jpt/barlow",
+   "repository": "https://github.com/googlefonts/barlow",
    "variants": [
     {
      "weight": "400",
@@ -542,7 +542,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bevietnampro",
    "copyright": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
-   "repository": "https://github.com/bettergui/BeVietnamPro",
+   "repository": "https://github.com/googlefonts/BeVietnamPro",
    "variants": [
     {
      "weight": "400",
@@ -565,7 +565,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bellefair",
    "copyright": "Copyright 2015 The Bellefair Project Authors (https://github.com/shinntype/bellefair)",
-   "repository": "https://github.com/shinntype/bellefair",
+   "repository": "https://github.com/googlefonts/bellefair",
    "variants": [
     {
      "weight": "400",
@@ -599,7 +599,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bigshouldersstencil",
    "copyright": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)",
-   "repository": "https://github.com/xotypeco/big_shoulders",
+   "repository": "https://github.com/googlefonts/big_shoulders",
    "variants": [
     {
      "weight": "800",
@@ -616,7 +616,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bitter",
    "copyright": "Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)",
-   "repository": "https://github.com/solmatas/BitterPro",
+   "repository": "https://github.com/googlefonts/BitterPro",
    "variants": [
     {
      "weight": "400",
@@ -633,7 +633,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bodonimoda",
    "copyright": "Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)",
-   "repository": "https://github.com/indestructible-type/Bodoni",
+   "repository": "https://github.com/googlefonts/Bodoni",
    "variants": [
     {
      "weight": "700",
@@ -684,7 +684,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque",
    "copyright": "Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)",
-   "repository": "https://github.com/ateliertriay/bricolage",
+   "repository": "https://github.com/googlefonts/bricolage",
    "variants": [
     {
      "weight": "400",
@@ -707,7 +707,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/brygada1918",
    "copyright": "Copyright 2020 The Brygada 1918 Project Authors (https://github.com/kosmynkab/Brygada-1918)",
-   "repository": "https://github.com/kosmynkab/Brygada-1918",
+   "repository": "https://github.com/googlefonts/Brygada-1918",
    "variants": [
     {
      "weight": "400",
@@ -736,7 +736,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bungee",
    "copyright": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
-   "repository": "https://github.com/djrrb/Bungee",
+   "repository": "https://github.com/googlefonts/Bungee",
    "variants": [
     {
      "weight": "400",
@@ -753,7 +753,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/bungeeshade",
    "copyright": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
-   "repository": "https://github.com/djrrb/Bungee",
+   "repository": "https://github.com/googlefonts/Bungee",
    "variants": [
     {
      "weight": "400",
@@ -770,7 +770,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/cabin",
    "copyright": "Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin)",
-   "repository": "https://github.com/impallari/Cabin",
+   "repository": "https://github.com/googlefonts/Cabin",
    "variants": [
     {
      "weight": "400",
@@ -793,7 +793,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/cabinsketch",
    "copyright": "Copyright 2011 The Cabin Project Authors (impallari@gmail.com), with Reserved Font Name \"Cabin\", \"Cabin Sketch\".",
-   "repository": "https://github.com/impallari/CabinSketch",
+   "repository": "https://github.com/googlefonts/CabinSketch",
    "variants": [
     {
      "weight": "700",
@@ -810,7 +810,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/calistoga",
    "copyright": "Copyright 2019 The Calistoga Project Authors (https://github.com/SorkinType/Calistoga)",
-   "repository": "https://github.com/SorkinType/Calistoga",
+   "repository": "https://github.com/googlefonts/Calistoga",
    "variants": [
     {
      "weight": "400",
@@ -856,7 +856,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/caprasimo",
    "copyright": "Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).",
-   "repository": "https://github.com/docrepair-fonts/caprasimo-fonts",
+   "repository": "https://github.com/googlefonts/caprasimo-fonts",
    "variants": [
     {
      "weight": "400",
@@ -976,7 +976,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/chakrapetch",
    "copyright": "Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)",
-   "repository": "https://github.com/m4rc1e/Chakra-Petch",
+   "repository": "https://github.com/googlefonts/Chakra-Petch",
    "variants": [
     {
      "weight": "600",
@@ -1010,7 +1010,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/cherrybombone",
    "copyright": "Copyright 2019 The Cherry Bomb Project Authors (https://github.com/satsuyako/CherryBomb)",
-   "repository": "https://github.com/satsuyako/CherryBomb",
+   "repository": "https://github.com/googlefonts/CherryBomb",
    "variants": [
     {
      "weight": "400",
@@ -1027,7 +1027,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/chivo",
    "copyright": "Copyright 2019 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo)",
-   "repository": "https://github.com/Omnibus-Type/Chivo",
+   "repository": "https://github.com/googlefonts/Chivo",
    "variants": [
     {
      "weight": "400",
@@ -1050,7 +1050,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/cinzel",
    "copyright": "Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)",
-   "repository": "https://github.com/NDISCOVER/Cinzel",
+   "repository": "https://github.com/googlefonts/Cinzel",
    "variants": [
     {
      "weight": "400 700",
@@ -1100,8 +1100,8 @@
    "designer": "Kostas Bartsokas",
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/commissioner",
-   "copyright": "Copyright 2019 The Commissioner Project Authors (github.com/kosbarts/Commissioner)",
-   "repository": "https://github.com/m4rc1e/Commissioner",
+   "copyright": "Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)",
+   "repository": "https://github.com/googlefonts/Commissioner",
    "variants": [
     {
      "weight": "400",
@@ -1158,7 +1158,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/cormorantgaramond",
    "copyright": "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-   "repository": "https://github.com/CatharsisFonts/Cormorant",
+   "repository": "https://github.com/googlefonts/Cormorant",
    "variants": [
     {
      "weight": "600",
@@ -1181,7 +1181,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/courierprime",
    "copyright": "Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).",
-   "repository": "https://github.com/quoteunquoteapps/CourierPrime",
+   "repository": "https://github.com/googlefonts/CourierPrime",
    "variants": [
     {
      "weight": "400",
@@ -1221,7 +1221,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/crimsonpro",
    "copyright": "Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)",
-   "repository": "https://github.com/Fonthausen/CrimsonPro",
+   "repository": "https://github.com/googlefonts/CrimsonPro",
    "variants": [
     {
      "weight": "400",
@@ -1330,7 +1330,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/doto",
    "copyright": "Copyright 2024-2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)",
-   "repository": "https://github.com/oliverlalan/Doto",
+   "repository": "https://github.com/googlefonts/Doto",
    "variants": [
     {
      "weight": "900",
@@ -1393,7 +1393,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/eczar",
    "copyright": "Copyright 2014 The Eczar Project Authors (https://github.com/rosettatype/eczar)",
-   "repository": "https://github.com/rosettatype/eczar",
+   "repository": "https://github.com/googlefonts/eczar",
    "variants": [
     {
      "weight": "600",
@@ -1444,7 +1444,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/epilogue",
    "copyright": "Copyright 2020 The Epilogue Project Authors (https://github.com/Etcetera-Type-Co/Epilogue)",
-   "repository": "https://github.com/Etcetera-Type-Co/Epilogue",
+   "repository": "https://github.com/googlefonts/Epilogue",
    "variants": [
     {
      "weight": "800",
@@ -1484,7 +1484,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/familjengrotesk",
    "copyright": "Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)",
-   "repository": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+   "repository": "https://github.com/googlefonts/Familjen-Grotesk",
    "variants": [
     {
      "weight": "400",
@@ -1507,7 +1507,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/faustina",
    "copyright": "Copyright 2019 The Faustina Project Authors (https://github.com/Omnibus-Type/Faustina)",
-   "repository": "https://github.com/Omnibus-Type/Faustina",
+   "repository": "https://github.com/googlefonts/Faustina",
    "variants": [
     {
      "weight": "400 600",
@@ -1530,7 +1530,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/figtree",
    "copyright": "Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)",
-   "repository": "https://github.com/erikdkennedy/figtree",
+   "repository": "https://github.com/googlefonts/figtree",
    "variants": [
     {
      "weight": "400",
@@ -1616,7 +1616,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/fredoka",
    "copyright": "Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)",
-   "repository": "https://github.com/hafontia-zz/Fredoka-One",
+   "repository": "https://github.com/googlefonts/Fredoka-One",
    "variants": [
     {
      "weight": "400",
@@ -1639,7 +1639,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/funneldisplay",
    "copyright": "Copyright 2023 The Funnel Project Authors (https://github.com/Dicotype/Funnel)",
-   "repository": "https://github.com/Dicotype/Funnel",
+   "repository": "https://github.com/googlefonts/Funnel",
    "variants": [
     {
      "weight": "800",
@@ -1656,7 +1656,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/funnelsans",
    "copyright": "Copyright 2023 The Funnel Project Authors (https://github.com/Dicotype/Funnel)",
-   "repository": "https://github.com/Dicotype/Funnel",
+   "repository": "https://github.com/googlefonts/Funnel",
    "variants": [
     {
      "weight": "400",
@@ -1696,7 +1696,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gabarito",
    "copyright": "Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)",
-   "repository": "https://github.com/naipefoundry/gabarito",
+   "repository": "https://github.com/googlefonts/gabarito",
    "variants": [
     {
      "weight": "400",
@@ -1719,7 +1719,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gantari",
    "copyright": "Copyright 2022 The Gantari Project Authors (https://github.com/Lafontype/Gantari)",
-   "repository": "https://github.com/Lafontype/Gantari",
+   "repository": "https://github.com/googlefonts/Gantari",
    "variants": [
     {
      "weight": "400",
@@ -1742,7 +1742,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/geist",
    "copyright": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)",
-   "repository": "https://github.com/vercel/geist-font",
+   "repository": "https://github.com/googlefonts/geist-font",
    "variants": [
     {
      "weight": "400",
@@ -1765,7 +1765,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gelasio",
    "copyright": "Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)",
-   "repository": "https://github.com/SorkinType/Gelasio",
+   "repository": "https://github.com/googlefonts/Gelasio",
    "variants": [
     {
      "weight": "400",
@@ -1811,7 +1811,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gildadisplay",
    "copyright": "Copyright 2012 The Gilda Display Project Authors (https://github.com/etunni/gilda-display) with Reserved Font Name 'Gilda'.",
-   "repository": "https://github.com/etunni/gilda-display",
+   "repository": "https://github.com/googlefonts/gilda-display",
    "variants": [
     {
      "weight": "400",
@@ -1828,7 +1828,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gloock",
    "copyright": "Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)",
-   "repository": "https://github.com/duartp/gloock",
+   "repository": "https://github.com/googlefonts/gloock",
    "variants": [
     {
      "weight": "400",
@@ -1862,7 +1862,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/gluten",
    "copyright": "Copyright 2020 The Gluten Project Authors (https://github.com/Etcetera-Type-Co/Gluten)",
-   "repository": "https://github.com/Etcetera-Type-Co/Gluten",
+   "repository": "https://github.com/googlefonts/Gluten",
    "variants": [
     {
      "weight": "700",
@@ -1902,7 +1902,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/grandstander",
    "copyright": "Copyright 2020 The Grandstander Project Authors (https://github.com/Etcetera-Type-Co/Grandstander)",
-   "repository": "https://github.com/Etcetera-Type-Co/Grandstander",
+   "repository": "https://github.com/googlefonts/Grandstander",
    "variants": [
     {
      "weight": "700",
@@ -1936,7 +1936,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/grenze",
    "copyright": "Copyright 2019, The Grenze Project Authors (https://github.com/Omnibus-Type/Grenze)",
-   "repository": "https://github.com/Omnibus-Type/Grenze",
+   "repository": "https://github.com/googlefonts/Grenze",
    "variants": [
     {
      "weight": "700",
@@ -1953,7 +1953,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/hankengrotesk",
    "copyright": "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)",
-   "repository": "https://github.com/marcologous/hanken-grotesk",
+   "repository": "https://github.com/googlefonts/hanken-grotesk",
    "variants": [
     {
      "weight": "400",
@@ -2016,7 +2016,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/hostgrotesk",
    "copyright": "Copyright 2023 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)",
-   "repository": "https://github.com/Element-Type/HostGrotesk",
+   "repository": "https://github.com/googlefonts/HostGrotesk",
    "variants": [
     {
      "weight": "400",
@@ -2148,7 +2148,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/inclusivesans",
    "copyright": "Copyright 2024 The Inclusive Sans Project Authors (https://github.com/LivKing/Inclusive-Sans)",
-   "repository": "https://github.com/LivKing/Inclusive-Sans",
+   "repository": "https://github.com/googlefonts/Inclusive-Sans",
    "variants": [
     {
      "weight": "400",
@@ -2171,7 +2171,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/instrumentsans",
    "copyright": "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)",
-   "repository": "https://github.com/Instrument/instrument-sans",
+   "repository": "https://github.com/googlefonts/instrument-sans",
    "variants": [
     {
      "weight": "400",
@@ -2194,7 +2194,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/instrumentserif",
    "copyright": "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
-   "repository": "https://github.com/Instrument/instrument-serif",
+   "repository": "https://github.com/googlefonts/instrument-serif",
    "variants": [
     {
      "weight": "400",
@@ -2217,7 +2217,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/inter",
    "copyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
-   "repository": "https://www.github.com/rsms/inter",
+   "repository": "https://github.com/googlefonts/inter",
    "variants": [
     {
      "weight": "400",
@@ -2257,7 +2257,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
    "copyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
-   "repository": "https://github.com/JetBrains/JetBrainsMono",
+   "repository": "https://github.com/googlefonts/JetBrainsMono",
    "variants": [
     {
      "weight": "400",
@@ -2291,7 +2291,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/jost",
    "copyright": "Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)",
-   "repository": "https://github.com/indestructible-type/Jost",
+   "repository": "https://github.com/googlefonts/Jost",
    "variants": [
     {
      "weight": "400",
@@ -2331,7 +2331,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/kalam",
    "copyright": "Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)",
-   "repository": "https://github.com/itfoundry/kalam",
+   "repository": "https://github.com/googlefonts/kalam",
    "variants": [
     {
      "weight": "400",
@@ -2400,7 +2400,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/kleeone",
    "copyright": "Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)",
-   "repository": "https://github.com/fontworks-fonts/Klee",
+   "repository": "https://github.com/googlefonts/Klee",
    "variants": [
     {
      "weight": "600",
@@ -2417,7 +2417,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/kumbhsans",
    "copyright": "Copyright 2020 The KumbhSans Project Authors (https://github.com/xconsau/KumbhSans)",
-   "repository": "https://github.com/xconsau/KumbhSans",
+   "repository": "https://github.com/googlefonts/KumbhSans",
    "variants": [
     {
      "weight": "400",
@@ -2486,7 +2486,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/lemonada",
    "copyright": "Copyright 2011 The Lemonada Project Authors (https://github.com/Gue3bara/Lemonada)",
-   "repository": "https://github.com/Gue3bara/Lemonada",
+   "repository": "https://github.com/googlefonts/Lemonada",
    "variants": [
     {
      "weight": "600",
@@ -2681,7 +2681,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/livvic",
    "copyright": "Copyright 2019 The Livvic Project Authors (https://github.com/Fonthausen/Livvic)",
-   "repository": "https://github.com/Fonthausen/Livvic",
+   "repository": "https://github.com/googlefonts/Livvic",
    "variants": [
     {
      "weight": "400",
@@ -2704,7 +2704,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/lora",
    "copyright": "Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name \"Lora\".",
-   "repository": "https://github.com/cyrealtype/Lora-Cyrillic",
+   "repository": "https://github.com/googlefonts/Lora-Cyrillic",
    "variants": [
     {
      "weight": "400",
@@ -2790,7 +2790,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/marcellussc",
    "copyright": "Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name \"Marcellus\"",
-   "repository": "https://github.com/googlefonts/googlefontdirectory-hg",
+   "repository": "https://github.com/googlefonts/marcellussc",
    "variants": [
     {
      "weight": "400",
@@ -2807,7 +2807,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/martianmono",
    "copyright": "Copyright 2020 The Martian Mono Project Authors (https://github.com/evilmartians/mono)",
-   "repository": "https://github.com/evilmartians/mono",
+   "repository": "https://github.com/googlefonts/mono",
    "variants": [
     {
      "weight": "400",
@@ -2830,7 +2830,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/merienda",
    "copyright": "Copyright 2017 The Merienda Project Authors (https://github.com/etunni/merienda)",
-   "repository": "https://github.com/etunni/merienda",
+   "repository": "https://github.com/googlefonts/merienda",
    "variants": [
     {
      "weight": "400",
@@ -2853,7 +2853,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/merriweather",
    "copyright": "Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name \"Merriweather\".",
-   "repository": "https://github.com/EbenSorkin/Merriweather4",
+   "repository": "https://github.com/googlefonts/Merriweather4",
    "variants": [
     {
      "weight": "400",
@@ -2996,7 +2996,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/newsreader",
    "copyright": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
-   "repository": "https://github.com/productiontype/NewsReader",
+   "repository": "https://github.com/googlefonts/Newsreader",
    "variants": [
     {
      "weight": "400",
@@ -3174,7 +3174,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/outfit",
    "copyright": "Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)",
-   "repository": "https://github.com/Outfitio/Outfit-Fonts",
+   "repository": "https://github.com/googlefonts/Outfit-Fonts",
    "variants": [
     {
      "weight": "400",
@@ -3249,7 +3249,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/oxanium",
    "copyright": "Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)",
-   "repository": "https://github.com/sevmeyer/oxanium",
+   "repository": "https://github.com/googlefonts/oxanium",
    "variants": [
     {
      "weight": "600",
@@ -3289,7 +3289,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/parkinsans",
    "copyright": "Copyright 2024 The Parkinsans Project Authors (https://github.com/redstonedesign/parkinsans)",
-   "repository": "https://github.com/redstonedesign/parkinsans",
+   "repository": "https://github.com/googlefonts/parkinsans",
    "variants": [
     {
      "weight": "400",
@@ -3380,7 +3380,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/petrona",
    "copyright": "Copyright 2019 The Petrona Project Authors (https://github.com/RingoSeeber/Petrona)",
-   "repository": "https://github.com/RingoSeeber/Petrona",
+   "repository": "https://github.com/googlefonts/Petrona",
    "variants": [
     {
      "weight": "400",
@@ -3403,7 +3403,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/philosopher",
    "copyright": "Copyright 2011 The Philosopher Project Authors (https://github.com/alexeiva/philosopher)",
-   "repository": "https://github.com/alexeiva/philosopher",
+   "repository": "https://github.com/googlefonts/philosopher",
    "variants": [
     {
      "weight": "700",
@@ -3420,7 +3420,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay",
    "copyright": "Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name \"Playfair Display\".",
-   "repository": "https://github.com/clauseggers/Playfair",
+   "repository": "https://github.com/aaronbell/Playfair-Display",
    "variants": [
     {
      "weight": "700",
@@ -3437,7 +3437,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/plusjakartasans",
    "copyright": "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)",
-   "repository": "https://github.com/tokotype/PlusJakartaSans",
+   "repository": "https://github.com/googlefonts/PlusJakartaSans",
    "variants": [
     {
      "weight": "400",
@@ -3460,7 +3460,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/poppins",
    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
-   "repository": "https://github.com/itfoundry/Poppins",
+   "repository": "https://github.com/googlefonts/Poppins",
    "variants": [
     {
      "weight": "400",
@@ -3483,7 +3483,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/prata",
    "copyright": "Copyright 2011 The Prata Project Authors (contact@cyreal.org)",
-   "repository": "https://github.com/cyrealtype/Prata",
+   "repository": "https://github.com/googlefonts/Prata",
    "variants": [
     {
      "weight": "400",
@@ -3598,7 +3598,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/publicsans",
    "copyright": "Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)",
-   "repository": "https://github.com/uswds/public-sans",
+   "repository": "https://github.com/googlefonts/public-sans",
    "variants": [
     {
      "weight": "400",
@@ -3650,7 +3650,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/quicksand",
    "copyright": "Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name \"Quicksand\"",
-   "repository": "https://github.com/ThomasJockin/QuicksandFamily",
+   "repository": "https://github.com/googlefonts/QuicksandFamily",
    "variants": [
     {
      "weight": "500",
@@ -3690,7 +3690,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/radiocanada",
    "copyright": "Copyright 2017 The Radio-Canada Project Authors (https://github.com/cbcrc/radiocanadafonts)",
-   "repository": "https://github.com/cbcrc/radiocanadafonts",
+   "repository": "https://github.com/googlefonts/radiocanadafonts",
    "variants": [
     {
      "weight": "400",
@@ -3730,7 +3730,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/rasa",
    "copyright": "Copyright 2015 The Yrsa-Rasa Project Authors (https://github.com/rosettatype/yrsa-rasa/)",
-   "repository": "https://github.com/rosettatype/yrsa-rasa",
+   "repository": "https://github.com/googlefonts/yrsa-rasa",
    "variants": [
     {
      "weight": "400",
@@ -3753,7 +3753,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/readexpro",
    "copyright": "Copyright 2019 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro)",
-   "repository": "https://github.com/ThomasJockin/readexpro",
+   "repository": "https://github.com/googlefonts/readexpro",
    "variants": [
     {
      "weight": "400",
@@ -3776,7 +3776,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/recursive",
    "copyright": "Copyright 2019 The Recursive Project Authors (github.com/arrowtype/recursive)",
-   "repository": "https://github.com/arrowtype/recursive",
+   "repository": "https://github.com/googlefonts/recursive",
    "variants": [
     {
      "weight": "800",
@@ -3793,7 +3793,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/redhattext",
    "copyright": "Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)",
-   "repository": "https://github.com/RedHatOfficial/RedHatFont",
+   "repository": "https://github.com/googlefonts/RedHatFont",
    "variants": [
     {
      "weight": "400",
@@ -3816,7 +3816,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/rethinksans",
    "copyright": "Copyright 2022 The Rethink Sans Project Authors (https://github.com/hans-thiessen/Rethink-Sans)",
-   "repository": "https://github.com/hans-thiessen/Rethink-Sans",
+   "repository": "https://github.com/googlefonts/Rethink-Sans",
    "variants": [
     {
      "weight": "400",
@@ -3873,7 +3873,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/rosario",
    "copyright": "Copyright 2019 The Rosario Project Authors (https://github.com/Omnibus-Type/Rosario)",
-   "repository": "https://github.com/Omnibus-Type/Rosario",
+   "repository": "https://github.com/googlefonts/Rosario",
    "variants": [
     {
      "weight": "400",
@@ -3925,7 +3925,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/rubikdirt",
    "copyright": "Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered)",
-   "repository": "https://github.com/NaN-xyz/Rubik-Filtered",
+   "repository": "https://github.com/googlefonts/Rubik-Filtered",
    "variants": [
     {
      "weight": "400",
@@ -3942,7 +3942,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/rubikwetpaint",
    "copyright": "Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered)",
-   "repository": "https://github.com/NaN-xyz/Rubik-Filtered",
+   "repository": "https://github.com/googlefonts/Rubik-Filtered",
    "variants": [
     {
      "weight": "400",
@@ -3976,7 +3976,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/saira",
    "copyright": "Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)",
-   "repository": "https://github.com/Omnibus-Type/Saira",
+   "repository": "https://github.com/googlefonts/Saira",
    "variants": [
     {
      "weight": "400",
@@ -4016,7 +4016,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk",
    "copyright": "Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)",
-   "repository": "https://github.com/schibsted/schibsted-grotesk",
+   "repository": "https://github.com/googlefonts/schibsted-grotesk",
    "variants": [
     {
      "weight": "400",
@@ -4039,7 +4039,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/sen",
    "copyright": "Copyright 2023 The Sen Project Authors (https://github.com/philatype/Sen/)",
-   "repository": "https://github.com/philatype/Sen/",
+   "repository": "https://github.com/googlefonts/Sen",
    "variants": [
     {
      "weight": "400",
@@ -4062,7 +4062,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/shantellsans",
    "copyright": "Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans)",
-   "repository": "https://github.com/arrowtype/shantell-sans",
+   "repository": "https://github.com/googlefonts/shantell-sans",
    "variants": [
     {
      "weight": "400",
@@ -4165,7 +4165,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/sofiasans",
    "copyright": "Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)",
-   "repository": "https://github.com/lettersoup/Sofia-Sans",
+   "repository": "https://github.com/googlefonts/Sofia-Sans",
    "variants": [
     {
      "weight": "400",
@@ -4188,7 +4188,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/sofiasanscondensed",
    "copyright": "Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)",
-   "repository": "https://github.com/lettersoup/Sofia-Sans",
+   "repository": "https://github.com/googlefonts/Sofia-Sans",
    "variants": [
     {
      "weight": "700",
@@ -4245,7 +4245,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/sourgummy",
    "copyright": "Copyright 2018 The Sour Gummy Project Authors (https://github.com/eifetx/Sour-Gummy-Fonts)",
-   "repository": "https://github.com/eifetx/Sour-Gummy-Fonts",
+   "repository": "https://github.com/googlefonts/Sour-Gummy-Fonts",
    "variants": [
     {
      "weight": "700",
@@ -4406,7 +4406,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/splinesans",
    "copyright": "Copyright 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans)",
-   "repository": "https://github.com/SorkinType/SplineSans",
+   "repository": "https://github.com/googlefonts/SplineSans",
    "variants": [
     {
      "weight": "400",
@@ -4429,7 +4429,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/splinesansmono",
    "copyright": "Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)",
-   "repository": "https://github.com/SorkinType/SplineSansMono",
+   "repository": "https://github.com/googlefonts/SplineSansMono",
    "variants": [
     {
      "weight": "400",
@@ -4617,7 +4617,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/urbanist",
    "copyright": "Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)",
-   "repository": "https://github.com/coreyhu/Urbanist",
+   "repository": "https://github.com/googlefonts/Urbanist",
    "variants": [
     {
      "weight": "400",
@@ -4640,7 +4640,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/varelaround",
    "copyright": "Copyright 2023 The Varela Round Project Authors (https://github.com/alefalefalef/Varela-Round-Hebrew/), with Reserved Font Names Varela and Varela Round.",
-   "repository": "https://github.com/m4rc1e/Varela-Round-Hebrew",
+   "repository": "https://github.com/googlefonts/Varela-Round-Hebrew",
    "variants": [
     {
      "weight": "400",
@@ -4657,7 +4657,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/vollkorn",
    "copyright": "Copyright 2018 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollkorn-Typeface)",
-   "repository": "https://github.com/FAlthausen/Vollkorn-Typeface",
+   "repository": "https://github.com/googlefonts/Vollkorn-Typeface",
    "variants": [
     {
      "weight": "400 600",
@@ -4743,7 +4743,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/yanonekaffeesatz",
    "copyright": "Copyright 2010 The Yanone Kaffeesatz Project Authors (https://github.com/yanone/kaffeesatz)",
-   "repository": "https://github.com/yanone/kaffeesatz",
+   "repository": "https://github.com/googlefonts/kaffeesatz",
    "variants": [
     {
      "weight": "600",
@@ -4794,7 +4794,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/youngserif",
    "copyright": "Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)",
-   "repository": "https://github.com/noirblancrouge/YoungSerif",
+   "repository": "https://github.com/googlefonts/YoungSerif",
    "variants": [
     {
      "weight": "400",
@@ -4811,7 +4811,7 @@
    "licence": "SIL Open Font License 1.1",
    "licence_url": "https://github.com/google/fonts/tree/main/ofl/ysabeauinfant",
    "copyright": "Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)",
-   "repository": "https://github.com/CatharsisFonts/Ysabeau",
+   "repository": "https://github.com/googlefonts/Ysabeau",
    "variants": [
     {
      "weight": "400",

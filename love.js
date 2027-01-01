@@ -1430,8 +1430,8 @@
 
 
   /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
-     Comfort's text size and less colour, on <html>, where every shadow root the
-     CB draws in reads them. Out of love-cb, or what signing off kept. */
+     Comfort's text size, less colour, bolder text and more space, on <html>,
+     where every shadow root the CB draws in reads them. Out of love-cb, or what signing off kept. */
   function comfortNow() {
     var v = null, r = document.documentElement;
     try { v = JSON.parse(localStorage.getItem('love-cb') || localStorage.getItem('love-cb-kept') || 'null'); } catch (e) { v = null; }
@@ -1439,6 +1439,9 @@
     var c = v && { less: 'saturate(.6)', faint: 'saturate(.3)', none: 'saturate(0)' }[v.colour];
     if (t !== 1) r.style.setProperty('--ease-text', String(t)); else r.style.removeProperty('--ease-text');
     if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
+    var on = { '--ease-weight': v && v.bold && '600', '--ease-bold': v && v.bold && '800', '--ease-face': v && v.bold && "'Atkinson Hyperlegible Next'",
+      '--ease-lines': v && v.space && '1.2', '--ease-gap': v && v.space && '2', '--ease-letters': v && v.space && '.03em', '--ease-words': v && v.space && '.1em' };
+    for (var k in on) { if (on[k]) r.style.setProperty(k, on[k]); else r.style.removeProperty(k); }
   }
   comfortNow();
   window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('love-cb') === 0) comfortNow(); });

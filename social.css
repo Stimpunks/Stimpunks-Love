@@ -16,14 +16,14 @@
   background: var(--cb-case); color: var(--cb-steel);
   border: 2px solid var(--cb-steel-2); border-radius: 10px;
   padding: 6px 18px 18px;
-  font: calc(17px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(17px * var(--ease-text, 1))/calc(1.55 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .sp :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .sp a { color: var(--cb-amber); }
 .sp-year h2 {
   margin: 18px 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--cb-steel-2);
-  font-family: var(--cb-display, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+  font-family: var(--cb-display, var(--ease-face, 'Atkinson Hyperlegible')), system-ui, sans-serif;
   font-size: calc(22px * min(var(--ease-text, 1), 1.4) * min(var(--cb-display-scale, 1), 1.2)); letter-spacing: var(--cb-display-track, .02em);
   color: var(--cb-steel);
 }

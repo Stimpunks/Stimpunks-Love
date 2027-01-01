@@ -112,7 +112,7 @@ need('<template id="desk-parts">' in page and page.find('<template id="desk-part
 m = re.search(r"#[0-9a-fA-F]{3,8}\b(?![^{]*\{)|\brgba?\(|\bhsla?\(", css)
 need(not m, f"desk.css: a literal colour ({m and m.group(0)}). The desk wears the CB's seven.")
 need(set(re.findall(r"var\((--[\w-]+)", css)) <= {"--cb-case", "--cb-bar", "--cb-steel", "--cb-steel-2", "--cb-lcd", "--cb-amber", "--cb-amber-2",
-     "--ease-text", "--cb-display", "--cb-display-scale", "--cb-display-track", "--cb-display-case"}, "desk.css: a colour that is not one of the CB's seven.")
+     "--ease-text", "--ease-weight", "--ease-bold", "--ease-face", "--ease-lines", "--cb-display", "--cb-display-scale", "--cb-display-track", "--cb-display-case"}, "desk.css: a colour that is not one of the CB's seven.")
 m = re.search(r"animation|transition|transform(?!:?\s*var\(--cb-display|-)|@keyframes", re.sub(r"text-transform", "", css))
 need(not m, f"desk.css: {m and m.group(0)}. Nothing on the desk moves.")
 

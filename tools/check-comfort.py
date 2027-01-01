@@ -9,6 +9,11 @@ person who asked for larger. Refused here:
   · A FONT SIZE WITHOUT --ease-text in cb.css or in the stylesheet of any page
     drawn in the CB's clothes, but for what is named in FULL: the bar, the phone's
     tabs and a small call's bar, which have no room, and drawings.
+  · A WEIGHT, A FACE OR A LINE HEIGHT THAT BOLDER TEXT AND MORE SPACE CANNOT REACH
+    (2027-01-01) in the same sheets: 700 is var(--ease-bold, 700), 400 or none is
+    var(--ease-weight, 400), Atkinson Hyperlegible is var(--ease-face, …), and a line
+    height of 1.3 or more is multiplied by --ease-lines. A theme's display face is
+    left as drawn, and the bars, which are full, are put back to their own in cb.css.
   · A BOX SOMEBODY TYPES IN THAT CAN GO UNDER 16px, which makes an iPhone zoom.
   · comfortNow() IN cb.js AND love.js SAYING DIFFERENT THINGS.
   · A STEP THE RADIO OFFERS THAT comfortNow() WOULD NOT TAKE, or no way up to 200%.
@@ -48,6 +53,22 @@ def main():
                 elif TYPED.search(sel) and "16px" in size and "max(16px," not in size:
                     bad.append(f"{name}.css: {sel[:70]} can go under 16px, and an iPhone zooms into a box that does.")
 
+            if FULL.search(sel):
+                continue
+            for prop, v in re.findall(r"(?<![\w-])(font|font-weight|font-family|line-height)\s*:\s*([^;}]*)", body):
+                v = v.strip()
+                if "--cb-display" in body and prop != "line-height":
+                    continue
+                legible = "'Atkinson Hyperlegible'" in v
+                tall = re.search(r"\)/([\d.]+)(?=\s)", v) if prop == "font" else re.fullmatch(r"([\d.]+)", v) if prop == "line-height" else None
+                if (prop == "font-weight" and v in ("400", "700", "normal", "bold")) or \
+                   (prop == "font" and legible and not re.match(r"var\(--ease-(bold|weight), ", v)):
+                    bad.append(f"{name}.css: {sel[:70]} has a weight that Bolder text does not change: {v[:60]}")
+                if legible and "var(--ease-face, 'Atkinson Hyperlegible')" not in v:
+                    bad.append(f"{name}.css: {sel[:70]} names Atkinson Hyperlegible without --ease-face.")
+                if tall and float(tall.group(1)) >= 1.3:
+                    bad.append(f"{name}.css: {sel[:70]} has a line height that More space does not change: {v[:60]}")
+
     cb, love = (ROOT / "cb.js").read_text(), (ROOT / "love.js").read_text()
     parts = [re.search(r"/\* comfort:begin.*?comfort:end \*/", s, re.S) for s in (cb, love)]
     if not all(parts) or parts[0].group(0) != parts[1].group(0):
@@ -57,12 +78,16 @@ def main():
         steps = [int(x) for x in re.search(r"SIZES_TEXT = \[([^\]]*)\]", cb).group(1).split(",")]
         if min(steps) < lo or max(steps) > hi or max(steps) < 200 or 100 not in steps:
             bad.append(f"the text sizes {steps} are not within {lo} to {hi}, or do not reach 200%, or have no 100%.")
+        sheets = "".join((ROOT / f"{n}.css").read_text() for n in SHEETS)
+        for p in sorted(set(re.findall(r"var\((--ease-[\w]+)", sheets)) - {"--ease-text", "--ease-colour"}):
+            if f"'{p}'" not in parts[0].group(0):
+                bad.append(f"the stylesheets use {p} and comfortNow() never sets it.")
         kinds = set(re.findall(r"(\w+): 'saturate", parts[0].group(0)))
         offered = set(re.findall(r"\['(\w+)',", re.search(r"COLOURS = \[(.*?)\];", cb).group(1))) - {"full"}
         if kinds != offered:
             bad.append(f"Colour offers {sorted(offered)} and comfortNow() knows {sorted(kinds)}.")
     ease = re.search(r"var EASE = \[([^\]]*)\]", cb)
-    if not ease or {"text", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
+    if not ease or {"text", "bold", "space", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
         bad.append("EASE in cb.js does not name every comfort setting, so another tab writes an old one back.")
 
     sets = cb[cb.find("Radio.prototype.setsMake = "):cb.find("Radio.prototype.setsShow = ")]
@@ -95,14 +120,14 @@ def main():
             if not m or w not in m.group(1):
                 bad.append(f"cb.js: “{w}” must be in the line of {hint} that stays in sight, never folded away.")
 
-    for page, words in (("privacy.html", "how large you made its text"), ("cb-guide.html", 'id="text-size"')):
+    for page, words in (("privacy.html", "how large you made its text"), ("privacy.html", "whether its text is bolder"), ("cb-guide.html", 'id="text-size"'), ("cb-guide.html", "<strong>More space</strong>")):
         if words not in (ROOT / page).read_text():
             bad.append(f"{page} no longer says: {words}")
 
     if bad:
         print("REFUSED\n  · " + "\n  · ".join(bad))
         return 1
-    print("Text size reaches every word on the CB and its pages, and Comfort's settings agree everywhere.")
+    print("Text size, Bolder text and More space reach every word on the CB and its pages, and Comfort's settings agree everywhere.")
     return 0
 
 

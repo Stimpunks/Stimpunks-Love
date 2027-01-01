@@ -1486,11 +1486,11 @@
  "atkinson-hyperlegible-next": [
   {
    "file": "atkinson-hyperlegible-next-400.woff2",
-   "weight": "400 700 800",
+   "weight": "400 600 700 800",
    "style": "normal",
    "bytes": 34024,
    "src": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaPNcYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiJn3q0pkZ_.woff2",
-   "note": "The Broadsheet Broadside (§60), the sheet: every word on both sides of every broadside, the claim line at 800 and the heads at 700, and the room's own prose. It is the face the Stimpunks broadsides on stimpunks.org and whysheet.press are set in, because the Braille Institute drew Atkinson Hyperlegible for letterform distinction at exactly the small sizes a hand-out does most of its work at, and on paper nobody can zoom. NOT the Pebble Board's Atkinson Hyperlegible: Next is a separate family with its own record, drawn again with a wider weight range. Ships variable: one roman file declared against 400, 700 and 800, and one italic."
+   "note": "The Broadsheet Broadside (§60), the sheet: every word on both sides of every broadside, the claim line at 800 and the heads at 700, and the room's own prose. It is the face the Stimpunks broadsides on stimpunks.org and whysheet.press are set in, because the Braille Institute drew Atkinson Hyperlegible for letterform distinction at exactly the small sizes a hand-out does most of its work at, and on paper nobody can zoom. NOT the Pebble Board's Atkinson Hyperlegible: Next is a separate family with its own record, drawn again with a wider weight range. Ships variable: one roman file declared against 400, 600, 700 and 800, and one italic. 600 and 800 are also the CB's Bolder text, under Comfort on the radio (cb.css)."
   },
   {
    "file": "atkinson-hyperlegible-next-400-italic.woff2",
@@ -1498,7 +1498,7 @@
    "style": "italic",
    "bytes": 14204,
    "src": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP6cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiMhXSWUJ7iyGKiJPfJ9-N-9Tg9FJNOSSA.woff2",
-   "note": "The Broadsheet Broadside (§60), the sheet: every word on both sides of every broadside, the claim line at 800 and the heads at 700, and the room's own prose. It is the face the Stimpunks broadsides on stimpunks.org and whysheet.press are set in, because the Braille Institute drew Atkinson Hyperlegible for letterform distinction at exactly the small sizes a hand-out does most of its work at, and on paper nobody can zoom. NOT the Pebble Board's Atkinson Hyperlegible: Next is a separate family with its own record, drawn again with a wider weight range. Ships variable: one roman file declared against 400, 700 and 800, and one italic."
+   "note": "The Broadsheet Broadside (§60), the sheet: every word on both sides of every broadside, the claim line at 800 and the heads at 700, and the room's own prose. It is the face the Stimpunks broadsides on stimpunks.org and whysheet.press are set in, because the Braille Institute drew Atkinson Hyperlegible for letterform distinction at exactly the small sizes a hand-out does most of its work at, and on paper nobody can zoom. NOT the Pebble Board's Atkinson Hyperlegible: Next is a separate family with its own record, drawn again with a wider weight range. Ships variable: one roman file declared against 400, 600, 700 and 800, and one italic. 600 and 800 are also the CB's Bolder text, under Comfort on the radio (cb.css)."
   }
  ],
  "atkinson-hyperlegible-mono": [

@@ -5944,7 +5944,11 @@ my theme and how fast the radio speaks, in Comfort (`easeMake` in `cb.js`), kept
 `rate`. `comfortNow()`, one copy in `cb.js` and one in `love.js`, writes two custom properties on `<html>`, which every shadow root
 inherits. **So a new font size in `cb.css` or a CB page's stylesheet is `calc(Npx * var(--ease-text, 1))`**, a box somebody types
 in `max(16px, …)`, and `tools/check-comfort.py` refuses the rest; the bar, the phone's tabs and a small call's bar are full and keep
-their size. A filtered box holds what is `position: fixed` in it, so a menu opened inside one is put right by where it landed.
+their size. **Bolder text and More space** (`bold`, `space`; Ryan's ask, 2027-01-01, for blurry sight, over a theme
+made for it) are custom properties too: in those sheets 700 is `var(--ease-bold, 700)`, ordinary words `var(--ease-weight, 400)`, the face
+`var(--ease-face, 'Atkinson Hyperlegible')` and a line height of 1.3 or more `calc(N * var(--ease-lines, 1))`, which the tool refuses the lack of. Bolder is 600
+and 800 in Atkinson Hyperlegible Next, because the older cut's only heavier weight is 700 and every word would look like a name; the friendly
+edit is 700 for everything. A filtered box holds what is `position: fixed` in it, so a menu opened inside one is put right by where it landed.
 `check-contrast.py` measures every theme at each step of less colour and holds the list of themes that keep theirs, in `cb.css` and
 `call.js`. A new comfort setting goes in `EASE` too, or another tab writes the old one back. **A button that opens a section says `aria-expanded`, and cb.css draws its arrow from that alone** (2026-12-29), so a new one needs nothing else, and one that acts at once must not say it. The friendly edits are **`zoom` on the
 radio "since it is one line"**, which breaks where it sits and how it drags, **Text size laid over the rooms**, which are not the

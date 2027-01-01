@@ -85,7 +85,7 @@ if re.search(r"\.length\s*\+\s*['\"]|['\"]\s*\+\s*[\w.\[\]]+\.length\b", js):
 if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgb|rgba|hsl|hsla)\(", css):
     problems.append("home.css names a colour of its own. Every colour is one of the radio's seven --cb-*.")
 for v in set(re.findall(r"var\((--[\w-]+)", css)):
-    if not v.startswith("--cb-") and v != "--ease-text":  # Text size, no colour (check-comfort.py)
+    if not v.startswith("--cb-") and not v.startswith("--ease-"):  # Comfort's settings, no colour (check-comfort.py)
         problems.append(f"home.css uses {v}, which is not one of the radio's colours or its theme's face.")
 if re.search(r"\b(transition|animation)\s*:|@keyframes|(?<![-\w])transform\s*:", css):
     problems.append("Something in home.css moves. Nothing on Home moves.")

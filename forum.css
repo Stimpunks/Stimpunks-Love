@@ -23,7 +23,7 @@
 .fm {
   background: var(--cb-case); color: var(--cb-steel);
   min-height: 100vh; min-height: 100dvh;
-  font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.55 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   text-align: left; overflow-wrap: anywhere;
 }
 .fm :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
@@ -56,21 +56,21 @@
 .fm-main { display: grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); gap: 24px; padding: 18px 18px 8px; }
 @media (max-width: 759px) { .fm-main { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 12px 6px; } }
 .fm-side__box { position: sticky; top: calc(66px * var(--ease-text, 1)); }
-.fm-side__sum { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.fm-side__sum { cursor: pointer; font-weight: var(--ease-bold, 700); padding: 4px 0; }
 .fm-side__group { margin: 12px 0 4px; }
 .fm-side__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: calc(15px * var(--ease-text, 1)); }
 .fm-side__list a { display: block; padding: 6px 4px; text-decoration: none; border-left: 3px solid transparent; padding-left: 8px; }
 .fm-side__list a:hover { text-decoration: underline; }
-.fm-side__list a[aria-current="page"] { border-left-color: var(--cb-amber); font-weight: 700; }
+.fm-side__list a[aria-current="page"] { border-left-color: var(--cb-amber); font-weight: var(--ease-bold, 700); }
 /* A subcategory stands inside its category's item, stepped in under it. */
 .fm-side__sub { margin-left: 12px; font-size: calc(14px * var(--ease-text, 1)); }
 
 .fm-view { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
 .fm-view > h2 {
-  font: 400 calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, 'Atkinson Hyperlegible'), 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(26px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1))/1.2 var(--cb-display, var(--ease-face, 'Atkinson Hyperlegible')), 'Atkinson Hyperlegible', system-ui, sans-serif; font-synthesis-weight: none;
   letter-spacing: var(--cb-display-track, 0); text-transform: var(--cb-display-case, none); color: var(--cb-steel);
 }
-.fm-view > h2.fm-topic__title { font: 700 calc(26px * var(--ease-text, 1))/1.25 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.fm-view > h2.fm-topic__title { font: var(--ease-bold, 700) calc(26px * var(--ease-text, 1))/1.25 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 .fm-lede { font-size: calc(17px * var(--ease-text, 1)); }
 .cb-h.fm-group, .cb-h.fm-reply-h, .cb-h.fm-tools-h { font-size: calc(14px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)); margin-top: 10px; }
 /* A topic's own controls, last on its page, ruled off from the reply above them. */
@@ -91,14 +91,14 @@
 .fm-subs { list-style: none; margin: 0; padding: 0; display: grid; }
 .fm-sub { padding: 8px 0; border-top: 2px solid var(--cb-bar); display: grid; gap: 2px; }
 .fm-sub:last-child { border-bottom: 2px solid var(--cb-bar); }
-.fm-sub__name { font-weight: 700; font-size: calc(17px * var(--ease-text, 1)); }
+.fm-sub__name { font-weight: var(--ease-bold, 700); font-size: calc(17px * var(--ease-text, 1)); }
 .fm-sub__about { font-size: calc(15px * var(--ease-text, 1)); }
 
 /* A LIST OF TOPICS: a title, its marks, and whose they are and when. */
 .fm-rows { list-style: none; margin: 0; padding: 0; display: grid; }
 .fm-row { padding: 10px 0; border-top: 2px solid var(--cb-bar); display: grid; gap: 2px; }
 .fm-row:last-child { border-bottom: 2px solid var(--cb-bar); }
-.fm-row__title { font-weight: 700; font-size: calc(17px * var(--ease-text, 1)); }
+.fm-row__title { font-weight: var(--ease-bold, 700); font-size: calc(17px * var(--ease-text, 1)); }
 .fm-row__meta { font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .fm-row__meta a { color: var(--cb-amber); }
 .fm-row__match { font-size: calc(14px * var(--ease-text, 1)); }
@@ -116,7 +116,7 @@
 .fm-filters__line { display: flex; align-items: center; gap: 12px; }
 .fm-filters__open { display: inline-flex; align-items: baseline; padding: 10px 6px 10px 0; border-color: transparent; font-size: calc(14px * var(--ease-text, 1)); text-align: left; }
 .fm-filters__open:hover { border-color: transparent; text-decoration: underline; }
-.fm-filters__now { font-weight: 400; color: var(--cb-amber-2); }
+.fm-filters__now { font-weight: var(--ease-weight, 400); color: var(--cb-amber-2); }
 .fm-filters__clear { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: calc(14px * var(--ease-text, 1)); }
 .fm-filters__panel { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--cb-steel-2); border-radius: 6px; }
 .fm-tagfilter { display: grid; grid-template-columns: calc(66px * var(--ease-text, 1)) minmax(0, 1fr); gap: 0 4px; align-items: baseline; }
@@ -124,7 +124,7 @@
 .fm .fm-tagfilter__of { margin: 0; }
 .fm-choice { display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px; border: 2px solid transparent; border-radius: 6px; font-size: calc(14px * var(--ease-text, 1)); text-decoration: none; }
 .fm-choice:hover { text-decoration: underline; }
-.fm-choice[aria-current="page"] { border-color: var(--cb-amber); font-weight: 700; }
+.fm-choice[aria-current="page"] { border-color: var(--cb-amber); font-weight: var(--ease-bold, 700); }
 .fm-retag, .fm-moveto { display: grid; gap: 4px; flex: 1 1 100%; }
 .fm-start { display: inline-flex; align-items: center; text-decoration: none; }
 .fm .fm-start { color: var(--cb-steel); }
@@ -147,7 +147,7 @@
 .fm-hush { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .fm-hushed > :not(.fm-hush) { display: none !important; }
 .fm-who {
-  font: 700 calc(16px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--cb-steel);
+  font: var(--ease-bold, 700) calc(16px * var(--ease-text, 1))/calc(1.3 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; color: var(--cb-steel);
   background: none; border: 0; padding: 2px 0; cursor: pointer;
   text-decoration: underline dotted; text-underline-offset: 3px; min-height: 32px;
 }
@@ -165,7 +165,7 @@
 .fm-poll:focus { outline: none; }
 .fm-poll:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 4px; }
 .fm-poll__kind .cb-tag { margin-left: 0; }
-.fm .fm-poll__h { font: 700 calc(20px * var(--ease-text, 1))/1.3 'Atkinson Hyperlegible', system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--cb-steel-2); }
+.fm .fm-poll__h { font: var(--ease-bold, 700) calc(20px * var(--ease-text, 1))/calc(1.3 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--cb-steel-2); }
 .fm-poll__form { display: grid; gap: 8px; }
 .fm-poll__set { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; min-width: 0; }
 .fm-poll__results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -173,13 +173,13 @@
 .fm-poll__choice:first-child { border-top: 0; }
 .fm-poll__pick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 32px; }
 .fm-poll__pick input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--cb-amber); }
-.fm-poll__text { font-weight: 700; }
+.fm-poll__text { font-weight: var(--ease-bold, 700); }
 .fm-poll__tally { display: grid; gap: 2px; padding-left: 30px; }
 .fm-poll__results .fm-poll__tally { padding-left: 0; }
 .fm-poll__bar { display: block; height: 8px; max-width: 360px; border: 1px solid var(--cb-steel-2); border-radius: 4px; overflow: hidden; }
 .fm-poll__fill { display: block; height: 100%; background: var(--cb-amber); }
 .fm-poll__n { font-size: calc(15px * var(--ease-text, 1)); }
-.fm-poll__done { font-size: calc(15px * var(--ease-text, 1)); font-weight: 700; }
+.fm-poll__done { font-size: calc(15px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700); }
 .fm-poll__tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .fm-addpoll { display: grid; gap: 6px; justify-items: start; flex: 1 1 100%; }
 .fm-addpoll__form { display: grid; gap: 6px; width: 100%; }
@@ -193,7 +193,7 @@
 
 /* THE WORDS of a post, as markdown.js builds them. Weight, slope and rules do
    the work, never a colour. */
-.fm-body { display: grid; gap: 10px; min-width: 0; }
+.fm-body { display: grid; gap: calc(10px * var(--ease-gap, 1)); min-width: 0; }
 .fm-body > * { margin: 0; }
 .fm-body h4, .fm-body h5, .fm-body h6 { font-size: calc(17px * var(--ease-text, 1)); }
 /* A link to a heading in a post (forum.js, headLinks): the street's .hlink in
@@ -206,13 +206,13 @@
   opacity: 0; cursor: pointer;
 }
 .fm-hlink::before { content: '#'; }
-.fm-hlink[data-said]::after { content: '\00a0' attr(data-said); font-size: calc(14px * var(--ease-text, 1)); font-weight: 400; }
+.fm-hlink[data-said]::after { content: '\00a0' attr(data-said); font-size: calc(14px * var(--ease-text, 1)); font-weight: var(--ease-weight, 400); }
 .fm-body :is(h4, h5, h6):hover > .fm-hlink, .fm-hlink:focus, .fm-hlink[data-said] { opacity: 1; }
 @media (hover: none) { .fm-hlink { opacity: 1; } }
 @media print { .fm-hlink { display: none; } }
 .fm-body ul, .fm-body ol { margin: 0; padding-left: 1.4em; }
 .fm-body li + li { margin-top: 4px; }
-.fm-body blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--cb-steel-2); display: grid; gap: 8px; }
+.fm-body blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--cb-steel-2); display: grid; gap: calc(8px * var(--ease-gap, 1)); }
 .fm-body blockquote > * { margin: 0; }
 .fm-body code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; padding: 0 3px; border: 1px solid var(--cb-steel-2); border-radius: 3px; }
 .fm-body pre { margin: 0; padding: 8px 10px; overflow-x: auto; border: 1px solid var(--cb-steel-2); border-radius: 4px; }
@@ -221,21 +221,21 @@
 .fm-table { overflow-x: auto; }
 .fm-table table { border-collapse: collapse; }
 .fm-table th, .fm-table td { padding: 4px 10px; border: 1px solid var(--cb-steel-2); text-align: left; vertical-align: top; }
-.fm-table th { font-weight: 700; border-bottom-width: 2px; }
+.fm-table th { font-weight: var(--ease-bold, 700); border-bottom-width: 2px; }
 .fm-host { color: var(--cb-amber-2); font-size: .88em; white-space: nowrap; }
 
 /* A PREVIEW: a card on the case, edged in the case's second steel. */
 .fm-card { display: grid; gap: 4px; padding: 10px 12px; border: 2px solid var(--cb-steel-2); border-left-width: 6px; border-radius: 6px; max-width: 640px; text-decoration: none; }
 a.fm-card:hover { border-color: var(--cb-amber); }
 .fm-card__site { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); letter-spacing: .02em; }
-.fm-card__title { font-weight: 700; font-size: calc(17px * var(--ease-text, 1)); }
+.fm-card__title { font-weight: var(--ease-bold, 700); font-size: calc(17px * var(--ease-text, 1)); }
 a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; }
 .fm-card__about { color: var(--cb-steel); font-size: calc(15px * var(--ease-text, 1)); }
 .fm-card__host { font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber-2); }
 .fm-play { justify-self: start; text-align: left; max-width: 100%; }
 .fm-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--cb-steel-2); border-radius: 6px; overflow: hidden; }
 .fm-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.fm-door { font-weight: 700; }
+.fm-door { font-weight: var(--ease-bold, 700); }
 
 /* MESSAGES COPIED OFF THE CB, on the radio's own readout. */
 .fm-cb { display: grid; gap: 8px; border-radius: 6px; }
@@ -255,7 +255,7 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
    edge every pressed button on the radio has. */
 .fm-rx__btn { display: inline-flex; align-items: center; gap: 6px; }
 .fm-rx__emoji, .fm-rx__quick { font-size: calc(26px * var(--ease-text, 1)); line-height: 1; }
-.fm-rx__who { font-weight: 400; font-size: calc(15px * var(--ease-text, 1)); }
+.fm-rx__who { font-weight: var(--ease-weight, 400); font-size: calc(15px * var(--ease-text, 1)); }
 .fm-rx__pick { width: 100%; padding: 8px; border: 2px solid var(--cb-steel-2); border-radius: 6px; }
 .fm-rx__any { width: 9em; flex: none; }
 
@@ -284,7 +284,7 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
 /* AN @MENTION: a name, set like every other name in the forums, that opens
    a profile. Yours carries the amber edge a pressed button on the radio has. */
 .fm-at {
-  font: inherit; font-weight: 700; color: var(--cb-steel);
+  font: inherit; font-weight: var(--ease-bold, 700); color: var(--cb-steel);
   background: none; border: 0; padding: 0 1px; cursor: pointer;
   text-decoration: underline dotted; text-underline-offset: 3px;
 }
@@ -297,7 +297,7 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
 .fm-compose { display: grid; gap: 6px; padding: 12px 0 4px; border-top: 2px solid var(--cb-bar); }
 .fm-tagsin { display: grid; gap: 6px; }
 .fm-field { width: 100%; }
-.fm-text { display: block; width: 100%; min-height: 9em; resize: vertical; font-size: max(16px, calc(16px * var(--ease-text, 1))); line-height: 1.5; }
+.fm-text { display: block; width: 100%; min-height: 9em; resize: vertical; font-size: max(16px, calc(16px * var(--ease-text, 1))); line-height: calc(1.5 * var(--ease-lines, 1)); }
 .fm-hint { font-size: calc(13px * var(--ease-text, 1)); }
 .fm-preview { padding: 10px 12px; border: 2px dashed var(--cb-steel-2); border-radius: 6px; }
 .fm-answer, .fm-replying { font-size: calc(15px * var(--ease-text, 1)); color: var(--cb-steel); }
@@ -325,9 +325,9 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
    of the office, with what it is before its name; one this reader can't open
    is words, never its name. Linked from, under a topic's posts, in the case's
    own inks: the same pairs as every other link and quiet line. */
-.fm-ref { font-weight: 700; }
-.fm-ref__kind { font-weight: 400; color: var(--cb-amber-2); }
-.fm-ref--shut { font-weight: 400; font-style: italic; color: var(--cb-amber-2); }
+.fm-ref { font-weight: var(--ease-bold, 700); }
+.fm-ref__kind { font-weight: var(--ease-weight, 400); color: var(--cb-amber-2); }
+.fm-ref--shut { font-weight: var(--ease-weight, 400); font-style: italic; color: var(--cb-amber-2); }
 .fm-linked { display: grid; gap: 6px; padding: 12px 0; border-top: 2px solid var(--cb-bar); }
 .fm-linked__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .fm-linked__what, .fm-linked__about { color: var(--cb-amber-2); }
@@ -343,10 +343,10 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
 .fm-fmtlink__row { display: flex; flex-wrap: wrap; gap: 6px; }
 .fm-fmtlink__note { font-size: calc(14px * var(--ease-text, 1)); }
 .fm-fmtlink__wrong:empty { display: none; }
-.fm-fmtlink__wrong { font-weight: 700; }
+.fm-fmtlink__wrong { font-weight: var(--ease-bold, 700); }
 
 /* Save a copy of a topic (forum-export.js, 2026-12-16): a row of small buttons under its meta. */
 .fm-export-wrap { margin: 6px 0 12px; }
 .fm-export { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.fm-export__lab { font-weight: 700; }
+.fm-export__lab { font-weight: var(--ease-bold, 700); }
 .fm-export__hint { margin: 4px 0 0; }
