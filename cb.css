@@ -697,6 +697,9 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-sets-btn__art { width: 18px; height: 18px; flex: none; }
 /* On the bar only where there is room for it (cb.js, setsBarBtn): Normal's bar
    is full in every theme, and on a phone Large is no wider than Normal. */
+/* Seasonal cheer, on the chat page's bar while a season is on (cb.js, cheerMake). */
+.cb-cheer { display: inline-flex; position: relative; }
+.cb-cheer[hidden] { display: none; }
 .cb-bar .cb-sets-bar { display: none; }
 .cb-radio--chat:not(.cb-radio--folded) .cb-bar .cb-sets-bar, .cb-radio--you:not(.cb-radio--folded) .cb-bar .cb-sets-bar { display: inline-grid; }
 @media (min-width: 480px) {

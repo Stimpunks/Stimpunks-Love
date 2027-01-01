@@ -1493,6 +1493,7 @@
     cog.appendChild(cogIcon());
     cog.addEventListener('click', function () { me.setsOpen(); });
     name.appendChild(cog);
+    if (chat) name.appendChild(this.cheerMake());
     bar.appendChild(name);
 
     /* MOVE IS A GRIP AND THE SIZE IS MINUS AND PLUS (Ryan, 2026-10-17: Size then
@@ -2856,7 +2857,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9dd5265428';
+    sheet.href = '/cb.css?v=a935a9a963';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -11997,6 +11998,59 @@
     return svg;
   }
 
+  /* SEASONAL CHEER, on the chat page's bar (Ryan's ask, 2027-01-01): one
+     button that fills your own screen with something for the season, cheer.js's
+     drawing, for a few seconds. It is there only while a season is on, by the
+     date where you are, and is hidden the rest of the year. Nothing is fetched
+     until it is pressed, it is seen by nobody but whoever pressed it, and it
+     sends and keeps nothing. Each season is its key (a show in cheer.js), what
+     the button is called, its first and last day as month and day, which may
+     run over the turn of the year, and what a screen reader hears when it
+     moves and when it stands still. tools/check-cheer.py holds all of it. */
+  var CHEERS = [
+    ['newyear', 'New Year\u2019s fireworks', '12-31', '01-07',
+      'Happy New Year! Silent fireworks are blooming over the street\u2019s roofs, on your screen only. Any key goes back to the chat.',
+      'Happy New Year! A still picture of fireworks over the street\u2019s roofs, on your screen only. Any key goes back to the chat.']
+  ];
+  function cheerNow() {
+    var d = new Date(), day = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return CHEERS.filter(function (c) { return c[2] <= c[3] ? day >= c[2] && day <= c[3] : day >= c[2] || day <= c[3]; })[0] || null;
+  }
+  Radio.prototype.cheerMake = function () {
+    var me = this, wrap = el('span', 'cb-cheer'), c = cheerNow();
+    var btn = el('button', 'cb-tp cb-tp--icon cb-cheer-btn');
+    btn.type = 'button';
+    btn.appendChild(barIcon('cheer'));
+    var said = this.cheerSaid = el('span', 'sr');
+    said.setAttribute('role', 'status');
+    wrap.appendChild(btn);
+    wrap.appendChild(said);
+    // Not in the chat beside a popped-out call, which is a strip of a window.
+    wrap.hidden = !c || callFramed();
+    if (!c) return wrap;
+    btn.setAttribute('aria-label', 'Seasonal cheer: ' + c[1]);
+    btn.title = 'Seasonal cheer: ' + c[1];
+    btn.addEventListener('click', function () { me.cheer(c); });
+    return wrap;
+  };
+  Radio.prototype.cheer = function (c) {
+    var said = this.cheerSaid;
+    function go() {
+      var still = window.loveCheer.play(c[0]);
+      if (still === null) return;
+      said.textContent = '';
+      setTimeout(function () { said.textContent = still ? c[5] : c[4]; }, 60);
+    }
+    if (window.loveCheer) { go(); return; }
+    if (document.querySelector('script[data-love-cheer]')) return;
+    var s = document.createElement('script');
+    s.src = '/cheer.js';
+    s.setAttribute('data-love-cheer', '');
+    s.addEventListener('load', function () { if (window.loveCheer) go(); });
+    s.addEventListener('error', function () { s.remove(); said.textContent = 'The cheer could not be fetched. Try again in a moment.'; });
+    document.head.appendChild(s);
+  };
+
   /* THE BAR'S ICONS: a grip of six dots for Move, and minus and plus for the
      size. Drawn by call.js, which every radio loads before it builds, because
      a call's window has the same three and a guest in a call has no cb.js. */
@@ -19930,7 +19984,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9dd5265428';
+    sheet.href = '/cb.css?v=a935a9a963';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20440,7 +20494,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9dd5265428';
+    sheet.href = '/cb.css?v=a935a9a963';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20523,7 +20577,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9dd5265428';
+    sheet.href = '/cb.css?v=a935a9a963';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

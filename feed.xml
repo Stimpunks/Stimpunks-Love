@@ -7,7 +7,14 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Seasonal cheer on the chat page, with fireworks for New Year’s</title>
+      <link>https://stimpunks.world/changelog.html#2027-01-01-seasonal-cheer</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-01-seasonal-cheer</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <description>Happy New Year. The chat page’s bar has a new button, Seasonal cheer, with a picture of a firework (Ryan’s idea). Press it and fireworks open over the street’s roofs at midnight, across your whole screen, for about thirteen seconds. It is on your screen only, and it sends and keeps nothing. They make no sound and nothing flashes. Each firework opens slowly and fades slowly. At Gentle and in a low-stimulation mode they are a still picture, with the same words. A press anywhere or any key goes back to the chat. The button is there from 31 December to 7 January, by the date where you are, and other seasons can have their own. The CB guide has it.</description>
+    </item>
     <item>
       <title>A press outside the message box’s picker shuts it</title>
       <link>https://stimpunks.world/changelog.html#2026-12-31-picker-shut</link>

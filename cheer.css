@@ -1,0 +1,40 @@
+/* =============================================================================
+   Seasonal cheer (cheer.js): a full screen of something for the season.
+
+   Its own shadow root, drawn in the holiday theme's declared --cb-* inks. Every
+   word stands on the sign's own flat ground, never on the picture, and each
+   pair is in check-contrast.py. It comes up and goes by a slow fade, and not
+   even that in the still picture. Sizes follow the CB's Text size.
+   ============================================================================= */
+:host { all: initial; }
+
+.cheer {
+  position: fixed; inset: 0; z-index: 2147483647; overflow: hidden;
+  cursor: pointer; opacity: 0; transition: opacity 900ms ease-in-out;
+  background: var(--cb-newyear-bar);
+}
+.cheer.is-on { opacity: 1; }
+.cheer.is-leaving { opacity: 0; transition-duration: 650ms; pointer-events: none; }
+.cheer--still, .cheer--still.is-leaving { transition: none; }
+
+.cheer-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.cheer-sign {
+  position: absolute; left: 50%; bottom: max(5vh, env(safe-area-inset-bottom)); translate: -50% 0;
+  box-sizing: border-box; width: max-content; max-width: calc(100% - 24px);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(10px, 2vh, 20px) clamp(18px, 4vw, 44px) clamp(12px, 2.2vh, 20px);
+  background: var(--cb-newyear-bar); border: 3px solid var(--cb-newyear-amber); border-radius: 18px;
+}
+.cheer-kicker {
+  font: 400 calc(clamp(15px, 2vw, 22px) * var(--ease-text, 1))/1.2 'Bungee', system-ui, sans-serif;
+  letter-spacing: .18em; margin-right: -.18em; color: var(--cb-newyear-amber-2);
+}
+.cheer-words {
+  font: 400 calc(clamp(32px, 7vw, 84px) * var(--ease-text, 1))/1.1 'Shrikhand', Georgia, serif;
+  color: var(--cb-newyear-amber); padding: 0 .08em .06em;
+}
+.cheer-way {
+  font: 400 calc(clamp(14px, 1.4vw, 17px) * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color: var(--cb-newyear-steel);
+}
