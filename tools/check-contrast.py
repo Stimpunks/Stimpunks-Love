@@ -97,7 +97,7 @@ CB_LCD, CB_AMBER, CB_AMBER2 = "#1B1305", "#FFB83F", "#D9A042"
 # ITS OTHER COLOUR SCHEMES (2026-10-17), the same seven parts in other clothes,
 # each chosen by somebody for their own radio. Every one makes every pair the
 # amber set makes, below, so a scheme cannot be added with a part unmeasured;
-# High contrast is held to 7:1 as well as to the bar every pair is held to.
+# both High contrasts are held to 7:1 as well as to the bar every pair is held to.
 # SPRING AND SUMMER'S CHEERS (2027-01-01): a season of the chat page's cheer with no
 # radio theme. Each is its name, the ground its drawing stands on, its sign's four
 # inks, which every word is in, and its drawing's, which are aria-hidden and carry
@@ -119,6 +119,8 @@ CB_SCHEMES = {
                           lcd="#FFF9EC", amber="#5C3B00", amber2="#7A5414"),
     "High contrast": dict(case="#000000", bar="#262626", steel="#FFFFFF", steel2="#E0E0E0",
                           lcd="#000000", amber="#FFE500", amber2="#FFF4A0"),
+    "High contrast light": dict(case="#FFFFFF", bar="#CCCCCC", steel="#000000", steel2="#2E2E2E",
+                          lcd="#FFFFFF", amber="#001C66", amber2="#2A2A2A"),
     "Green screen":  dict(case="#C6CBD0", bar="#A9B1B8", steel="#13171B", steel2="#343C44",
                           lcd="#B9D3A1", amber="#0D2A0D", amber2="#25451F"),
     "Red readout":   dict(case="#26292D", bar="#2E3136", steel="#E6E8EB", steel2="#B3BAC2",
@@ -248,7 +250,7 @@ CB_SCHEMES = {
     "Lunar New Year": dict(case="#3A0E1A", bar="#2B0710", steel="#FFF3E0", steel2="#E8BCAA",
                           lcd="#18060E", amber="#FFD25E", amber2="#FFAE9C"),
 }
-CB_HIGH = "High contrast"
+CB_HIGH = ("High contrast", "High contrast light")
 # What each part carries, as the amber set's pairs below say it.
 CB_ROLES = [
     ("steel",  "case",  "every word on the case and every button's words"),
@@ -4656,12 +4658,13 @@ for fg, bg, large, where in PAIRS:
 
 # HIGH CONTRAST PROMISES MORE THAN THE BAR: every pair at 7:1, WCAG's
 # enhanced level, because that is what somebody choosing it is asking for.
-for fg, bg, what in CB_ROLES:
-    sc = CB_SCHEMES[CB_HIGH]
-    r = ratio(sc[fg], sc[bg])
-    if r < 7:
-        fails.append((r, 7, sc[fg], sc[bg], f"cb, {CB_HIGH}: {what}"))
-        print(f"FAIL  {r:5.2f} (need 7) body   {sc[fg]} on {sc[bg]}  — cb, {CB_HIGH}: {what}")
+for name in CB_HIGH:
+    sc = CB_SCHEMES[name]
+    for fg, bg, what in CB_ROLES:
+        r = ratio(sc[fg], sc[bg])
+        if r < 7:
+            fails.append((r, 7, sc[fg], sc[bg], f"cb, {name}: {what}"))
+            print(f"FAIL  {r:5.2f} (need 7) body   {sc[fg]} on {sc[bg]}  — cb, {name}: {what}")
 
 # LESS COLOUR (2026-12-29, Colour under Comfort on the radio): a saturate() filter
 # over the CB, whose arithmetic is worked out here as a browser does it. Every

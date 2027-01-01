@@ -99,7 +99,7 @@
     var r = document.querySelector('.cb-host'), lc = window.loveCall;
     if (r && r.getAttribute('data-scheme')) return r.getAttribute('data-scheme');
     if (lc && lc.schemeFor) { var s = cbState(); return lc.schemeFor((s && s.scheme) || 'auto'); }
-    return media('(prefers-contrast: more)') ? 'high' : media('(prefers-color-scheme: light)') ? 'day' : 'amber';
+    return media('(prefers-contrast: more)') ? (media('(prefers-color-scheme: light)') ? 'highlight' : 'high') : media('(prefers-color-scheme: light)') ? 'day' : 'amber';
   }
 
   /* ── The drawings ─────────────────────────────────────────────────────── */
@@ -208,7 +208,7 @@
     // stood there at its size with no stylesheet, horns and all, and pushed the
     // whole page down and back (2026-12-28). A stylesheet loads either way.
     host.style.display = 'none';
-    ['/cb.css?v=cd327d2eb7', '/notice.css?v=636c0f93bb'].forEach(function (href) {
+    ['/cb.css?v=70d9eccf12', '/notice.css?v=636c0f93bb'].forEach(function (href) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
       l.href = href;

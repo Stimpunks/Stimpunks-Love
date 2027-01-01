@@ -2860,7 +2860,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -18705,8 +18705,14 @@
     this.colourNote = el('p', 'cb-hint');
     p.appendChild(this.colourNote);
     p.appendChild(el('h4', 'cb-h3', 'Contrast'));
-    this.highBtn = plainButton('', function () { me.setHigh(me.state.scheme !== 'high'); });
-    p.appendChild(this.highBtn);
+    var high = el('div', 'cb-ease__row');
+    this.highBtns = [['high', 'High contrast'], ['highlight', 'High contrast light']].map(function (x) {
+      var b = plainButton('', function () { me.setHigh(x[0], me.state.scheme !== x[0]); });
+      high.appendChild(b);
+      return { key: x[0], name: x[1], b: b };
+    });
+    p.appendChild(high);
+    p.appendChild(el('p', 'cb-hint', 'Pale words on black, or dark words on white: whichever has the crisper edges to your eyes.'));
     p.appendChild(el('h4', 'cb-h3', 'Other people\u2019s profiles'));
     this.plainBtn = plainButton('', function () { me.setEase('plain', me.state.plain ? null : true); });
     p.appendChild(this.plainBtn);
@@ -18925,8 +18931,10 @@
       }
     }
   };
-  Radio.prototype.setHigh = function (on) {
-    if (on) { this.state.before = this.state.scheme || 'auto'; this.setScheme('high'); }
+  // Either High contrast. Switched off, the theme before the two of them comes back.
+  Radio.prototype.setHigh = function (key, on) {
+    var now = this.state.scheme || 'auto';
+    if (on) { if (now !== 'high' && now !== 'highlight') this.state.before = now; this.setScheme(key); }
     else { var back = this.state.before || 'auto'; delete this.state.before; this.setScheme(back); }
     this.easeShown();
   };
@@ -18947,8 +18955,11 @@
     this.colourNote.textContent = keeps && c !== 'full'
       ? 'Your theme cannot be read without its colour, so it is keeping it. Another one, under Themes, will have less.'
       : 'Over the radio and the CB\u2019s pages, pictures and films in them included. Never over a call or a room.';
-    this.highBtn.setAttribute('aria-pressed', String(s.scheme === 'high'));
-    this.highBtn.textContent = 'High contrast: ' + (s.scheme === 'high' ? 'on' : 'off');
+    this.highBtns.forEach(function (x) {
+      var on = s.scheme === x.key;
+      x.b.setAttribute('aria-pressed', String(on));
+      x.b.textContent = x.name + ': ' + (on ? 'on' : 'off');
+    });
     this.boldBtn.setAttribute('aria-pressed', String(!!s.bold));
     this.boldBtn.textContent = 'Bolder text: ' + (s.bold ? 'on' : 'off');
     this.spaceBtn.setAttribute('aria-pressed', String(!!s.space));
@@ -20193,7 +20204,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20703,7 +20714,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20786,7 +20797,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

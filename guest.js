@@ -111,7 +111,7 @@
      keeps a third: change all three. */
   function media(q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } }
   function dress(host) {
-    host.setAttribute('data-scheme', media('(prefers-contrast: more)') ? 'high' : media('(prefers-color-scheme: light)') ? 'day' : 'amber');
+    host.setAttribute('data-scheme', media('(prefers-contrast: more)') ? (media('(prefers-color-scheme: light)') ? 'highlight' : 'high') : media('(prefers-color-scheme: light)') ? 'day' : 'amber');
   }
   function build() {
     var host = el('div', 'cb-host');
@@ -122,7 +122,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     host.style.visibility = 'hidden';
     function shown() { host.style.visibility = ''; }
     sheet.addEventListener('load', shown);

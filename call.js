@@ -208,8 +208,8 @@
      data-scheme, which cb.css lays over the radio's seven colours. This is the
      one place that decides which: what somebody chose under Themes in Settings, kept
      in love-cb as scheme, or, for Match my device (auto, and what nobody has
-     chosen means), High contrast where the device asks for more contrast,
-     Daylight where it is set light, and Amber otherwise, followed as the
+     chosen means), High contrast where the device asks for more contrast
+     (the light one where it is set light as well), Daylight where it is set light, and Amber otherwise, followed as the
      device changes. guest.js keeps a copy of schemeFor('auto') for the guest
      bar, which never loads this file, and notice.js one for the notice: change
      all three. */
@@ -222,6 +222,8 @@
   var SCHEMES = [
     ['auto', 'Match my device', 'every'], ['amber', 'Amber', 'every'], ['day', 'Daylight', 'every'],
     ['high', 'High contrast', 'every'],
+    // Ryan's ask, 2027-01-01: for anybody pale letters on black glow or smear for, as they do with astigmatism, cataracts or a blurry day.
+    ['highlight', 'High contrast light', 'every'],
     ['soldark', 'Solarized dark', 'every', 'Ethan Schoonover\u2019s Solarized palette, with a darker bar so every word clears 4.5 to 1', 'still'],
     ['sollight', 'Solarized light', 'every', 'Ethan Schoonover\u2019s Solarized palette, its accents darkened for words so they clear 4.5 to 1', 'still'],
     /* THE LOW-STIMULATION MODES (2026-10-24, by request): the dial's four on
@@ -326,7 +328,8 @@
   function media(q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } }
   function schemeFor(choice) {
     if (known(choice)) return choice;
-    return media('(prefers-contrast: more)') ? 'high' : media('(prefers-color-scheme: light)') ? 'day' : 'amber';
+    var light = media('(prefers-color-scheme: light)');
+    return media('(prefers-contrast: more)') ? (light ? 'highlight' : 'high') : light ? 'day' : 'amber';
   }
   function chosen() {
     try { var v = JSON.parse(localStorage.getItem('love-cb') || 'null'); return (v && v.scheme) || 'auto'; }
@@ -403,7 +406,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=cd327d2eb7';
+    sheet.href = '/cb.css?v=70d9eccf12';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);
