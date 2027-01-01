@@ -19,7 +19,8 @@ person who asked for larger. Refused here:
   · A BOX SOMEBODY TYPES IN THAT CAN GO UNDER 16px, which makes an iPhone zoom.
   · comfortNow() IN cb.js AND love.js SAYING DIFFERENT THINGS.
   · A STEP THE RADIO OFFERS THAT comfortNow() WOULD NOT TAKE, or no way up to 200%.
-  · LESS COLOUR LAID OVER A CALL, whose box holds people's faces.
+  · LESS COLOUR LAID OVER A CALL, whose box holds people's faces, or MISSING A PAGE of
+    the CB's (the Desk was, until 2027-01-01) or the bodymind break.
   · SETTINGS (setsMake) WITHOUT ONE OF ITS PAGES, or with what is reached for in
     the moment moved into it: the bodymind break, the Glitter dial and Text size
     stay on the radio, for somebody who cannot go looking for a window.
@@ -33,7 +34,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice"]
+SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice", "bodymind-break"]
 FULL = re.compile(r"\.cb-call--(small|stamp)|\.pf-fx|\.cb-swatch")
 # The pictures on the bars, the tabs, the rail and a message, which grow with the words beside them.
 ICONS = re.compile(r"\.cb-(home__art|icon-btn__art|sets-btn__art|ico__art|head-call__art|chan-call svg|online-face|rail__btn > svg)$")
@@ -118,7 +119,11 @@ def main():
     rule = re.search(r"([^{}]*)\{ filter: var\(--ease-colour, none\); \}", css)
     if not rule:
         bad.append("cb.css lays less colour over nothing.")
-    elif ".cb-call" in rule.group(1):
+    elif missed := [x for x in (".cb-radio", ".fm", ".tk", ".of", ".dk", ".hm", ".dr", ".pp", ".sp", ".jn") if x not in [y.strip() for y in rule.group(1).split(",")]]:
+        bad.append(f"less colour does not reach {', '.join(missed)}, a page of the CB's.")
+    if "filter: var(--ease-colour, none)" not in (ROOT / "bodymind-break.css").read_text():
+        bad.append("less colour does not reach the bodymind break.")
+    if rule and ".cb-call" in rule.group(1):
         bad.append("cb.css lays less colour over a call, which is people's faces.")
 
     # AN EXPLANATION, FOLDED (2026-12-31): what somebody is agreeing to, who sees it and what is kept stay in the

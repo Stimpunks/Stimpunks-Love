@@ -61,7 +61,7 @@
                     and bold already, and take neither. A theme's display face is never thickened.
    FOUR THEMES KEEP THEIR COLOUR, because in greys their words cannot be read:
    check-contrast.py works out which, and holds this list and call.js's to it. */
-.cb-radio, .cb-under, .fm, .tk, .of, .hm, .dr, .pp, .sp, .jn, dialog, :host([data-scheme]) .nt { filter: var(--ease-colour, none); }
+.cb-radio, .cb-under, .fm, .tk, .of, .hm, .dr, .pp, .sp, .jn, .dk, dialog, :host([data-scheme]) .nt { filter: var(--ease-colour, none); }
 :host([data-scheme="redlight"]), :host([data-scheme="soldark"]), :host([data-scheme="lagoon"]), :host([data-scheme="shop"]) { --ease-colour: none; }
 .cb-radio, .cb-under, .fm, .tk, .of, .hm, .dr, .pp, .sp, .jn, .dk, .nt { letter-spacing: var(--ease-letters, normal); word-spacing: var(--ease-words, normal); }
 .cb-say, .fm-text, .tk-text, .of-text { letter-spacing: inherit; word-spacing: inherit; }

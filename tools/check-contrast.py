@@ -4697,6 +4697,12 @@ for _name, _sc in {**CB_SCHEMES, **{"High contrast light, " + k: {**CB_SCHEMES["
     for _fg, _bg, _ in CB_ROLES:
         if any(ratio(_less(_sc[_fg], _k), _less(_sc[_bg], _k)) < (3 if (_fg, _bg) == ("amber", "bar") else 4.5) for _k in _steps):
             _must.add(_themes.get(_name, _name))
+for _mode, _m in BBR.items():
+    for _fg, _bg in (("ink", "g"), ("ink", "plate"), ("quiet", "g"), ("quiet", "plate"), ("leaf", "g"), ("leaf", "plate")):
+        for _k in _steps:
+            if ratio(_less(_m[_fg], _k), _less(_m[_bg], _k)) < 4.5:
+                fails.append((0, 4.5, _m[_fg], _m[_bg], f"the break, {_mode}, with less colour"))
+                print(f"FAIL  the break, {_mode}: {_fg} on {_bg} with less colour ({_k})")
 _in_js = set(re.findall(r"'([a-z0-9]+)'", re.search(r"KEEPS_COLOUR = \[(.*?)\]", (ROOT / "call.js").read_text()).group(1)))
 _in_css = set(re.findall(r'data-scheme="([a-z0-9]+)"', re.search(r"([^\n]*)\{ --ease-colour: none; \}", (ROOT / "cb.css").read_text()).group(1)))
 if not _steps or not (_must == _in_js == _in_css):

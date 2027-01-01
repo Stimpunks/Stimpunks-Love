@@ -9,6 +9,10 @@
    ground or the forest's plate; tools/make-bodymind-break.py refuses a colour
    written here any other way.
 
+   IT FOLLOWS COMFORT'S SETTINGS (Ryan's go, 2027-01-01): Text size, Bolder text, More
+   space and less colour, the --ease-* that love.js and cb.js put on <html>. Somebody who
+   needs larger words needs them most here. tools/check-comfort.py holds it.
+
    NOTHING HERE MOVES, AT ANY SETTING: no animation, no transition and no
    transform, which the same tool refuses. The dial is for the rooms, and this
    is where somebody goes to get away from them.
@@ -38,7 +42,8 @@
   width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
   background: var(--g); color: var(--ink);
-  font: 18px/1.6 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(18px * var(--ease-text, 1))/calc(1.6 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+  letter-spacing: var(--ease-letters, normal); word-spacing: var(--ease-words, normal); filter: var(--ease-colour, none);
   text-align: left;
 }
 .bbr::backdrop { background: var(--g); }
@@ -56,22 +61,22 @@
   overflow-y: auto; overscroll-behavior: contain;
 }
 .bbr-col {
-  max-width: 34rem; margin: 0 auto;
+  max-width: calc(34rem * min(var(--ease-text, 1), 1.5)); margin: 0 auto;
   padding: clamp(24px, 6vh, 72px) 24px calc(min(30vh, 240px) * 0.5 + 32px);
-  display: grid; gap: 18px;
+  display: grid; gap: calc(18px * var(--ease-gap, 1)); grid-template-columns: minmax(0, 1fr);
 }
 .bbr p { margin: 0; }
 .bbr a { color: var(--leaf); text-underline-offset: 3px; }
 .bbr :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
 
 .bbr-h {
-  margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.15; font-weight: 700;
+  margin: 0; font-size: calc(clamp(28px, 6vw, 38px) * min(var(--ease-text, 1), 1.4)); line-height: 1.15; font-weight: var(--ease-bold, 700); overflow-wrap: break-word;
 }
 .bbr-h:focus { outline: none; }
 .bbr-h:focus-visible { outline: 3px solid var(--leaf); }
-.bbr-lead { display: grid; gap: 4px; font-size: clamp(21px, 4.2vw, 25px); line-height: 1.4; }
-.bbr-quiet, .bbr-credit { color: var(--quiet); font-size: 16px; }
-.bbr-credit { font-size: 14.5px; }
+.bbr-lead { display: grid; gap: 4px; font-size: calc(clamp(21px, 4.2vw, 25px) * min(var(--ease-text, 1), 1.4)); line-height: calc(1.4 * var(--ease-lines, 1)); }
+.bbr-quiet, .bbr-credit { color: var(--quiet); font-size: calc(16px * var(--ease-text, 1)); }
+.bbr-credit { font-size: calc(14.5px * var(--ease-text, 1)); }
 .bbr-credit cite { font-style: italic; }
 
 .bbr-help, .bbr-pause, .bbr-forest { display: grid; gap: 10px; justify-items: start; }
@@ -79,7 +84,7 @@
 
 .bbr-btn, .bbr-link-btn, .bbr-play {
   min-height: 44px; padding: 9px 20px; cursor: pointer;
-  font: 700 17px/1.3 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font: var(--ease-bold, 700) calc(17px * var(--ease-text, 1))/calc(1.3 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
   color: var(--ink); background: transparent;
   border: 2px solid var(--leaf); border-radius: 999px;
 }
@@ -93,9 +98,9 @@
   display: inline-flex; align-items: center; gap: 14px; text-align: left;
   padding: 12px 22px 12px 16px; border-radius: 14px; background: var(--plate);
 }
-.bbr-play__mark { color: var(--leaf); font-size: 20px; line-height: 1; }
+.bbr-play__mark { color: var(--leaf); font-size: calc(20px * var(--ease-text, 1)); line-height: 1; }
 .bbr-play__words { display: grid; }
-.bbr-play__runs { color: var(--quiet); font-size: 15px; font-weight: 400; }
+.bbr-play__runs { color: var(--quiet); font-size: calc(15px * var(--ease-text, 1)); font-weight: var(--ease-weight, 400); }
 .bbr-play:disabled { cursor: progress; }
 
 /* The forest, pressed: a 16:9 screen, the full width of the column. */

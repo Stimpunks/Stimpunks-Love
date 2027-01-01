@@ -143,7 +143,7 @@ def check_css():
         problems.append(f"{CSS.name}: a colour written as {m.group(0)}. Every colour here is one of §2's --bbr-*.")
     for m in re.finditer(r"var\((--[a-z0-9-]+)", css):
         v = m.group(1)
-        if not (v.startswith("--bbr-") or v in ("--g", "--plate", "--ink", "--quiet", "--leaf", "--far", "--near")):
+        if not (v.startswith("--bbr-") or v.startswith("--ease-") or v in ("--g", "--plate", "--ink", "--quiet", "--leaf", "--far", "--near")):
             problems.append(f"{CSS.name}: var({v}). The break wears its own --bbr-* colours and nothing else.")
     for name in ("--g", "--plate", "--ink", "--quiet", "--leaf", "--far", "--near"):
         for m in re.finditer(rf"{name}:\s*var\((--[a-z0-9-]+)\)", css):

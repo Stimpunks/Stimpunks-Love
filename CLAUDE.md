@@ -5965,7 +5965,8 @@ made for it) are custom properties too: in those sheets 700 is `var(--ease-bold,
 and 800 in Atkinson Hyperlegible Next, because the older cut's only heavier weight is 700 and every word would look like a name; the friendly
 edit is 700 for everything. A filtered box holds what is `position: fixed` in it, so a menu opened inside one is put right by where it landed.
 `check-contrast.py` measures every theme at each step of less colour and holds the list of themes that keep theirs, in `cb.css` and
-`call.js`. A new comfort setting goes in `EASE` too, or another tab writes the old one back. **A button that opens a section says `aria-expanded`, and cb.css draws its arrow from that alone** (2026-12-29), so a new one needs nothing else, and one that acts at once must not say it. The friendly edits are **`zoom` on the
+`call.js`. **The bodymind break follows them all** (2027-01-01), and a
+new CB page goes in the less-colour rule in `cb.css`, which missed the Desk. A new comfort setting goes in `EASE` too, or another tab writes the old one back. **A button that opens a section says `aria-expanded`, and cb.css draws its arrow from that alone** (2026-12-29), so a new one needs nothing else, and one that acts at once must not say it. The friendly edits are **`zoom` on the
 radio "since it is one line"**, which breaks where it sits and how it drags, **Text size laid over the rooms**, which are not the
 CB's to resize, **less colour over a call "to be consistent"**, which is people's faces, and **a contrast slider**, which lands on
 pairs nobody measured.
