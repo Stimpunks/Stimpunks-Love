@@ -4610,7 +4610,9 @@
     b.setAttribute('aria-controls', box.id);
     b.setAttribute('aria-label', 'More for ' + m.handle + '\u2019s message ' + sentAt(m.t) + ': ' +
       items.map(function (x) { return x.textContent; }).join(', '));
+    var off = null;
     function shut(back) {
+      if (off) { off(); off = null; }
       box.hidden = true;
       b.setAttribute('aria-expanded', 'false');
       if (back) b.focus();
@@ -4619,6 +4621,8 @@
       if (!box.hidden) { shut(); return; }
       shutPick(li);
       box.hidden = false;
+      if (off) off();
+      off = outside([box, b], function () { shut(); });
       b.setAttribute('aria-expanded', 'true');
       box.querySelector('button').focus();
     });
@@ -11791,10 +11795,12 @@
      the page would move under the press and it would land on something else.
      The press still does what it was for, and the keyboard goes with it. An
      iPhone sends no click for a press on plain words, so a tap is watched too;
-     a scroll is not a tap. The forums use it (window.loveOutside). */
+     a scroll is not a tap. Gives back what stops it listening, for a thing
+     that is hidden and not taken away. The forums use it (window.loveOutside). */
   function outside(parts, shut) {
-    var at = null;
+    var at = null, done = false;
     function off() {
+      done = true;
       document.removeEventListener('click', clicked, true);
       document.removeEventListener('pointerdown', down, true);
       document.removeEventListener('pointerup', up, true);
@@ -11803,7 +11809,7 @@
       var path = e.composedPath();
       return !parts.some(function (p) { return path.indexOf(p) >= 0; });
     }
-    function away() { if (parts[0].isConnected) shut(); off(); }
+    function away() { if (done) return; off(); if (parts[0].isConnected) shut(); }
     function clicked(e) { if (!parts[0].isConnected) off(); else if (out(e)) away(); }
     function down(e) { at = e.pointerType === 'touch' && out(e) ? [e.clientX, e.clientY] : null; }
     function up(e) {
@@ -11813,6 +11819,7 @@
     document.addEventListener('click', clicked, true);
     document.addEventListener('pointerdown', down, true);
     document.addEventListener('pointerup', up, true);
+    return off;
   }
   window.loveOutside = outside;
   function tipOn(b, emoji, who) {
