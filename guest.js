@@ -122,7 +122,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     host.style.visibility = 'hidden';
     function shown() { host.style.visibility = ''; }
     sheet.addEventListener('load', shown);

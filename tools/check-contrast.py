@@ -4549,9 +4549,10 @@ PAIRS = [
     (MUCH["white"], MUCH["night"], False, "bring your muchness: the words at the shine's brightest, on the sign's night"),
     (MUCH["lilac"], MUCH["night"], False, "bring your muchness: MAX GLITTER over the words, on the sign's night"),
     (MUCH["gold"], MUCH["night"], True, "bring your muchness: the sign's gold edge, on its night (3:1)"),
-    # Seasonal cheer (cheer.css), the chat page's: New Year's words on its sign,
-    # which is the New Year's theme's bar. CB_ROLES holds the amber and the steel.
-    (CB_SCHEMES["New Year’s"]["amber2"], CB_SCHEMES["New Year’s"]["bar"], False, "seasonal cheer: the year over Happy New Year, on the sign"),
+    # Seasonal cheer (cheer.css), the chat page's: the line over each greeting, on
+    # its sign, which is its theme's bar. CB_ROLES holds the amber and the steel.
+    *[(CB_SCHEMES[n]["amber2"], CB_SCHEMES[n]["bar"], False, f"seasonal cheer: the line over the greeting, on {n}'s sign")
+      for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s")],
     (CB_STEEL2, CB_CASE,  False, "cb: every button's border and the case's rim, held to the body "
                                  "threshold because a button you cannot find the edge of is a "
                                  "button you cannot find; and the heading over each part of the "

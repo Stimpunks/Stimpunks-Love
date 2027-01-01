@@ -3337,7 +3337,19 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 }
 /* In the chat: on the bar where it is wide, over the lists on a phone. */
 .cb-apps--row { display: none; }
-@media (min-width: 1000px) { .cb-chat-forums { display: none; } }
+@media (min-width: 1000px) {
+  .cb-chat-forums { display: none; }
+  /* THE CHAT'S BAR IS THE SIZE OF THE OTHER APPS' (Ryan's ask, 2027-01-01). A bar
+     keeps its size when Text size changes because the radio's is full; on a wide
+     window the chat's is not, so its words grow as the Office's do, with the
+     Office's room round them, the same line under it and icons to match. */
+  .cb-radio--app .cb-bar { gap: 6px 8px; border-bottom: 2px solid var(--cb-steel-2); }
+  .cb-radio--app .cb-bar .cb-btn { font-size: calc(13px * var(--ease-text, 1)); }
+  .cb-radio--app .cb-bar .cb-btn:not(.cb-icon-btn) { padding-left: 11px; padding-right: 11px; }
+  .cb-radio--app .cb-bar .cb-icon-btn__art, .cb-radio--app .cb-bar .cb-sets-btn__art { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); }
+  .cb-radio--app .cb-bar .cb-home { width: calc(26px * var(--ease-text, 1)); }
+  .cb-radio--app .cb-bar .cb-home__art { width: calc(23px * var(--ease-text, 1)); height: calc(23px * var(--ease-text, 1)); }
+}
 @media (max-width: 999.98px) {
   .cb-apps--bar { display: none; }
   .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }

@@ -5981,16 +5981,21 @@ where its opening is drawn. The friendly edits are **a chime with
 it**, **playing it on arrival at MAX "so people see it"**, **a twinkle that blinks** and **an Esmx redrawn to wave**
 "since the art cannot", which is Ryan's call against his own: ask him, and Kaya's name stays on whatever is drawn.
 
-**SEASONAL CHEER IS A BUTTON ON THE CHAT PAGE'S BAR, AND ITS FIREWORKS NEVER FLASH.** Ryan's ask, 2027-01-01: a full screen of
-something for the season, New Year's first. `CHEERS` in `cb.js` is the seasons (key, name, first and last day, the words moving and
-still), `SHOWS` in `cheer.js` draws each by the same key, and the button is hidden while none is on, by the reader's own date. **A new
-season is an entry in both**, drawn in its holiday theme's declared `--cb-*` inks; the profile effects are where to start from, and the
-window's size needs its own drawing. `cheer.js` is fetched on the press, seen only by whoever pressed, and keeps and sends nothing. A
-firework's brightness comes only from `light()`, up over `BLOOM` and down over `FADE`, opening `APART` from the next; measured over the
-picture, no area moves by more than .05 in luminance, and a flash starts at .10. Gentle and the low-stimulation modes get a still
-picture with the same words. **While it is up it takes the press**, unlike Bring Your Muchness, because the chat behind it is out of
-sight. `tools/check-cheer.py` holds it. The friendly edits are **a bang or a crackle**, **a white burst "so it looks real"**, **playing it at
-midnight or on arriving**, and **one person's press playing on everybody's screen**, which is motion nobody there asked for.
+**SEASONAL CHEER IS A BUTTON ON THE CHAT PAGE'S BAR, AND NOTHING IN IT FLASHES.** Ryan's asks, 2027-01-01: a full screen of
+something for the season, New Year's fireworks first and then every holiday from Halloween to Kwanzaa. `CHEERS` in `cb.js` is the
+seasons (key, name, `on(d)`, the words moving and still) between `cheer:days` markers, and `SHOWS` in `cheer.js` draws each by the same
+key; the button is hidden while none is on, by the reader's own date. **A new season is an entry in both and a line in `cheer.css`**,
+drawn in its holiday theme's declared `--cb-*` inks as `I('kwanzaa-gold')`. **The holidays overlap, so more than one opens a menu**: the
+friendly edit is showing only "the main one", which picks somebody's holiday for them. **The hanukkiah's candles are the night's and
+the kinara's the day's** (Hanukkah off the browser's Hebrew calendar; Diwali off a list held to the new moon, which has to be added to).
+Each keeps its profile effect's refusals. `cheer.js` is fetched on the press, seen only by whoever pressed, and keeps and sends nothing.
+A light comes up once and breathes by a tenth; a firework's brightness comes only from `light()`. Gentle and the low-stimulation modes
+get a still picture with the same words, in four of a mode's tones (`toned()`), because in one a carved face disappears. **While it is up
+it takes the press**, unlike Bring Your Muchness, because the chat behind it is out of sight. `tools/check-cheer.py` holds it and runs the
+dates. The friendly edits are **a bang or a crackle**, **flames that flicker**, **playing it by itself on the day**, and **one person's press
+playing on everybody's screen**, which is motion nobody there asked for.
+**An icon for the bar that is new is drawn in `cb.js`, not in `call.js`'s `barIcon`**: the cheer's was there for a day, and a browser
+holding an older `call.js` drew the minus it draws for a kind it does not know.
 
 **PLURAL MURAL'S CHALKBOARD IS THE CB'S, AND IT IS THE ONE PUBLIC THING THE CB HOLDS.** Helen Edgar's
 idea, after the board at her floatation tank place. Ryan's call, 2026-09-25: **anybody reads it, only a CB

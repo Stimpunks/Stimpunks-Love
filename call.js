@@ -79,11 +79,6 @@
       // Two bubbles, one answering the other: the forums, on the chat page's bar (2026-12-30).
       add('path', { d: 'M13 6.5V3H2.5v8.5H4v2.8l2.6-2.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       add('path', { d: 'M8 8h9.5v6.5H16v2.8l-3-2.8H8z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-    } else if (kind === 'cheer') {
-      // A firework open at the end of its trail: the chat page's seasonal cheer
-      // (2027-01-01). The trail is what keeps it from reading as the cog beside it.
-      add('path', { d: 'M12 4.6V1.8M12 10.4v2.8M9.1 7.5H6.3M14.9 7.5h2.8M9.9 5.4 8 3.5M14.1 5.4 16 3.5M14.1 9.6l1.9 1.9', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' });
-      add('path', { d: 'M9.6 10C6.6 12 4.4 14.8 3.4 18.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-dasharray': '3.4 3.2' });
     } else if (kind === 'fold') {
       // Fold away (2026-10-30, the word made room for Chat): folding down onto a line.
       add('path', { d: 'M5 6.5l5 5 5-5M4 15.5h12', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -406,7 +401,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);

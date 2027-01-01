@@ -11,11 +11,22 @@
 .cheer {
   position: fixed; inset: 0; z-index: 2147483647; overflow: hidden;
   cursor: pointer; opacity: 0; transition: opacity 900ms ease-in-out;
-  background: var(--cb-newyear-bar);
+  background: var(--ch-bar);
 }
 .cheer.is-on { opacity: 1; }
 .cheer.is-leaving { opacity: 0; transition-duration: 650ms; pointer-events: none; }
 .cheer--still, .cheer--still.is-leaving { transition: none; }
+
+/* Each season wears its theme's colours and the face that theme sets its name in
+   (New Year's keeps the face it began with). A greeting, and never a sentence. */
+.cheer--halloween { --ch-bar: var(--cb-pumpkin-bar); --ch-amber: var(--cb-pumpkin-amber); --ch-amber-2: var(--cb-pumpkin-amber-2); --ch-steel: var(--cb-pumpkin-steel); --ch-face: 'Creepster'; }
+.cheer--muertos { --ch-bar: var(--cb-muertos-bar); --ch-amber: var(--cb-muertos-amber); --ch-amber-2: var(--cb-muertos-amber-2); --ch-steel: var(--cb-muertos-steel); --ch-face: 'Oleo Script'; }
+.cheer--diwali { --ch-bar: var(--cb-diwali-bar); --ch-amber: var(--cb-diwali-amber); --ch-amber-2: var(--cb-diwali-amber-2); --ch-steel: var(--cb-diwali-steel); --ch-face: 'Eczar'; --ch-weight: 600; }
+.cheer--thanksgiving { --ch-bar: var(--cb-thanks-bar); --ch-amber: var(--cb-thanks-amber); --ch-amber-2: var(--cb-thanks-amber-2); --ch-steel: var(--cb-thanks-steel); --ch-face: 'Young Serif'; }
+.cheer--hanukkah { --ch-bar: var(--cb-hanukkah-bar); --ch-amber: var(--cb-hanukkah-amber); --ch-amber-2: var(--cb-hanukkah-amber-2); --ch-steel: var(--cb-hanukkah-steel); --ch-face: 'Bellefair'; }
+.cheer--christmas { --ch-bar: var(--cb-christmas-bar); --ch-amber: var(--cb-christmas-amber); --ch-amber-2: var(--cb-christmas-amber-2); --ch-steel: var(--cb-christmas-steel); --ch-face: 'Yeseva One'; }
+.cheer--kwanzaa { --ch-bar: var(--cb-kwanzaa-bar); --ch-amber: var(--cb-kwanzaa-amber); --ch-amber-2: var(--cb-kwanzaa-amber-2); --ch-steel: var(--cb-kwanzaa-steel); --ch-face: 'Agbalumo'; }
+.cheer--newyear { --ch-bar: var(--cb-newyear-bar); --ch-amber: var(--cb-newyear-amber); --ch-amber-2: var(--cb-newyear-amber-2); --ch-steel: var(--cb-newyear-steel); --ch-face: 'Shrikhand'; }
 
 .cheer-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -24,17 +35,17 @@
   box-sizing: border-box; width: max-content; max-width: calc(100% - 24px);
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(10px, 2vh, 20px) clamp(18px, 4vw, 44px) clamp(12px, 2.2vh, 20px);
-  background: var(--cb-newyear-bar); border: 3px solid var(--cb-newyear-amber); border-radius: 18px;
+  background: var(--ch-bar); border: 3px solid var(--ch-amber); border-radius: 18px;
 }
 .cheer-kicker {
   font: 400 calc(clamp(15px, 2vw, 22px) * var(--ease-text, 1))/1.2 'Bungee', system-ui, sans-serif;
-  letter-spacing: .18em; margin-right: -.18em; color: var(--cb-newyear-amber-2);
+  letter-spacing: .18em; margin-right: -.18em; color: var(--ch-amber-2);
 }
 .cheer-words {
-  font: 400 calc(clamp(32px, 7vw, 84px) * var(--ease-text, 1))/1.1 'Shrikhand', Georgia, serif;
-  color: var(--cb-newyear-amber); padding: 0 .08em .06em;
+  font: var(--ch-weight, 400) calc(clamp(30px, 6.6vw, 84px) * var(--ease-text, 1))/1.1 var(--ch-face), Georgia, serif;
+  color: var(--ch-amber); padding: 0 .08em .16em;
 }
 .cheer-way {
   font: 400 calc(clamp(14px, 1.4vw, 17px) * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
-  color: var(--cb-newyear-steel);
+  color: var(--ch-steel);
 }

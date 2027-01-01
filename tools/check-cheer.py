@@ -2,22 +2,33 @@
 """Hold Seasonal cheer, the chat page's button for a full screen of something for
 the season, to what it promises.
 
-Ryan's ask, 2027-01-01, with fireworks for New Year's first. CHEERS in cb.js says
-which seasons there are and when; SHOWS in cheer.js draws each; cheer.css dresses
-them.
+Ryan's asks, 2027-01-01: fireworks for New Year's, then every holiday from
+Halloween to Kwanzaa. CHEERS in cb.js says which seasons there are and when;
+SHOWS in cheer.js draws each; cheer.css dresses them.
 
 What this refuses, because each is a promise somebody may be relying on:
 
-  · A SEASON IN ONE FILE AND NOT THE OTHER, a date that is not one, or a season
-    that does not say in words what it shows, moving and still.
+  · A SEASON IN ONE FILE AND NOT THE OTHER, or one that does not say in words what
+    it shows, moving and still.
+  · A SEASON ON THE WRONG DAY. cb.js's dates are run here, in Node, against days
+    that are known: Hanukkah's nights and Kwanzaa's days among them, since the
+    candles are drawn by them. Diwali's list is held to the new moon, and has to
+    have the next Diwali in it.
+  · NOBODY'S HOLIDAY PICKED FOR THEM: when more than one is on, the button opens
+    a menu of them.
+  · WHAT EACH PROFILE EFFECT ALREADY REFUSES (make-profile.py): Día de Muertos
+    called Halloween, the school play at Thanksgiving, gore at Halloween.
   · IT PLAYING BY ITSELF. cheer.js is fetched and played only from the button's
     press, in cb.js, and nowhere else on the street.
   · A FLASH. Fireworks are the obvious strobe. Each comes up over BLOOM, at least
     a second, and goes over FADE, at least two; they open at least APART from each
     other, seven tenths of a second; and light() is the only thing that sets one's
-    brightness. Measured 2027-01-01 over areas 60 pixels square, on a phone and a
-    wide window: no area's relative luminance moved by more than .05 in the whole
-    of it, and WCAG's flash begins at .10.
+    brightness. In every other show a flame, a face or a light comes up once, over
+    LIGHTING, at least a second, and breathes by a tenth at most. Measured
+    2027-01-01 over areas 64 pixels square: in the fireworks none moved by more
+    than .05 in relative luminance, where WCAG's flash begins at .10; in the
+    others, where things cross the picture, none went up and down more than once
+    in any second, and a flash is three.
   · GENTLE MOVING. calm() asks the dial and the low-stimulation modes, and the
     still picture is drawn once, with no frame loop and no fade.
   · A SOUND, ANYTHING KEPT OR SENT, or markup from a string.
@@ -27,7 +38,10 @@ What this refuses, because each is a promise somebody may be relying on:
 IF THIS REFUSES: fix the cause. Do not loosen it.
 """
 import datetime
+import json
+import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -45,39 +59,103 @@ cb = strip((ROOT / "cb.js").read_text())
 declared = set(re.findall(r"(--cb-[a-z0-9-]+)\s*:", (ROOT / "love.css").read_text()))
 
 # The seasons, in both files.
-m = re.search(r"var CHEERS = \[(.*?)\n  \];", cb, re.S)
-entries = re.findall(r"\['([a-z]+)', '([^']+)', '(\d\d-\d\d)', '(\d\d-\d\d)',\s*'([^']+)',\s*'([^']+)'\]", m.group(1)) if m else []
-if not entries or len(entries) != len(re.findall(r"\['[a-z]+', '", m.group(1))):
-    problems.append("cb.js: CHEERS is gone or has an entry this cannot read: each is key, name, first day, last day, the words moving, the words still.")
+block = (ROOT / "cb.js").read_text()
+if "/* cheer:days:begin */" not in block or "/* cheer:days:end */" not in block:
+    sys.exit("REFUSING Seasonal cheer: cb.js has lost its cheer:days markers.")
+block = block[block.index("/* cheer:days:begin */"):block.index("/* cheer:days:end */")]
+RUN = block + r"""
+;const on = (y, m, d) => cheersOn(new Date(y, m - 1, d, 15)).map((c) => c.key + ':' + c.on(new Date(y, m - 1, d, 15))).join(' ');
+const days = JSON.parse(process.argv[1]);
+console.log(JSON.stringify({ seasons: CHEERS.map((c) => [c.key, c.name, c.moving, c.still]), diwali: CHEER_DIWALI, days: days.map((d) => on(...d)) }));
+"""
+KNOWN = {
+    (2027, 1, 1): "kwanzaa:7 newyear:2", (2027, 1, 7): "newyear:8", (2027, 1, 8): "",
+    (2027, 10, 8): "thanksgiving:1", (2027, 10, 11): "thanksgiving:4", (2027, 10, 12): "",
+    (2027, 10, 23): "", (2027, 10, 29): "halloween:6 diwali:3", (2027, 10, 31): "halloween:8 diwali:5",
+    (2027, 11, 1): "muertos:1", (2027, 11, 2): "muertos:2", (2027, 11, 3): "", (2027, 11, 25): "thanksgiving:4", (2027, 11, 26): "",
+    (2028, 10, 17): "diwali:3", (2029, 11, 22): "thanksgiving:4",
+    # Hanukkah begins at sundown on 4 December 2026, 24 December 2027 and 12 December 2028.
+    (2026, 12, 3): "", (2026, 12, 4): "hanukkah:1", (2026, 12, 11): "hanukkah:8", (2026, 12, 12): "hanukkah:8", (2026, 12, 13): "",
+    (2027, 12, 23): "christmas:6", (2027, 12, 24): "hanukkah:1 christmas:7", (2027, 12, 26): "hanukkah:3 christmas:9 kwanzaa:1",
+    (2027, 12, 31): "hanukkah:8 kwanzaa:6 newyear:1", (2028, 1, 1): "hanukkah:8 kwanzaa:7 newyear:2", (2028, 1, 2): "newyear:3", (2028, 12, 12): "hanukkah:1",
+}
+ran = subprocess.run(["node", "-e", RUN, json.dumps([list(d) for d in KNOWN])], capture_output=True, text=True)
+if ran.returncode:
+    sys.exit("REFUSING Seasonal cheer: cb.js's seasons do not run.\n" + ran.stderr[-600:])
+told = json.loads(ran.stdout)
+for day, got in zip(KNOWN, told["days"]):
+    if got != KNOWN[day]:
+        problems.append(f"cb.js: on {day[0]}-{day[1]:02}-{day[2]:02} the button offers {got or 'nothing'}, and it should be {KNOWN[day] or 'nothing'}.")
+entries = told["seasons"]
 shows = re.search(r"var SHOWS = \{([^}]*)\};", js)
 drawn = re.findall(r"(\w+):", shows.group(1)) if shows else []
-if sorted(e[0] for e in entries) != sorted(drawn):
+if not entries or sorted(e[0] for e in entries) != sorted(drawn):
     problems.append(f"cb.js offers {[e[0] for e in entries]} and cheer.js draws {drawn}: every season is in both.")
-for key, name, first, last, moving, still in entries:
-    for d in (first, last):
-        try:
-            datetime.date(2028, int(d[:2]), int(d[3:]))
-        except ValueError:
-            problems.append(f"cb.js: {name} has {d}, which is not a day.")
+for key, name, moving, still in entries:
     if "still picture" not in still:
         problems.append(f"cb.js: {name}'s words at Gentle must say it is a still picture.")
     if "Any key" not in moving or "Any key" not in still:
         problems.append(f"cb.js: {name}'s words must say that any key goes back.")
+    if f".cheer--{key} {{" not in css:
+        problems.append(f"cheer.css does not dress {name}'s sign.")
+
+
+def new_moons(year):
+    """The new moons of October and November, in UTC (Meeus, the largest terms: minutes out at most)."""
+    out = []
+    for k in range(round((year - 2000) * 12.3685) + 8, round((year - 2000) * 12.3685) + 13):
+        r = math.pi / 180
+        m, mp, f = (2.5534 + 29.1053567 * k) * r, (201.5643 + 385.81693528 * k) * r, (160.7108 + 390.67050284 * k) * r
+        jde = (2451550.09766 + 29.530588861 * k - .4072 * math.sin(mp) + .17241 * math.sin(m) + .01608 * math.sin(2 * mp)
+               + .01039 * math.sin(2 * f) + .00739 * math.sin(mp - m) - .00514 * math.sin(mp + m))
+        out.append(datetime.datetime(1970, 1, 1) + datetime.timedelta(days=jde - 2440587.5))
+    return out
+
+
+for y, (mo, da) in told["diwali"].items():
+    # Sunset in the middle of India, near enough, with the new moon in the day after it.
+    dusk = datetime.datetime(int(y), mo, da, 12, 15)
+    if not any(datetime.timedelta(0) <= n - dusk < datetime.timedelta(days=1) for n in new_moons(int(y))) or not (10, 15) <= (mo, da) <= (11, 16):
+        problems.append(f"cb.js: Diwali on {y}-{mo:02}-{da:02} is not the evening of a new moon.")
+today = datetime.date.today()
+if str(today.year + (1 if today.month == 12 else 0)) not in told["diwali"]:
+    problems.append("cb.js: CHEER_DIWALI has run out. Add the years to come.")
+
+# What is not anybody's holiday: make-profile.py's refusals, for these drawings.
+words = {e[0]: " ".join(e[1:]) for e in entries}
+
+
+def show_of(name):
+    m = re.search(r"var " + name + r" = \{.*?\n  \};", js, re.S)
+    return (m.group(0) if m else "") + " " + words.get(name, "")
+
+
+for name, pat, why in (
+        ("muertos", r"halloween|spooky|scary", "D\u00eda de Muertos is a remembering and a welcome home, and not Halloween"),
+        ("thanksgiving", r"pilgrim|\bindian|headdress|teepee|tipi|war ?paint", "Thanksgiving draws the harvest and nobody"),
+        ("halloween", r"blood|\bgore|corpse|zombie|skull|skeleton|scream|asylum", "Halloween on the CB is friendly")):
+    m = re.search(pat, show_of(name), re.I)
+    if m:
+        problems.append(f"{name} says {m.group(0)!r}. {why}.")
+if "if (i >= 8 - n)" not in js or "lit(t, 2.5 + m * .6)" not in js or "lit(t, 1.2), t, 9" not in js:
+    problems.append("cheer.js: the hanukkiah holds the candles of the night, set in from the right, the shamash lit first and then from the left.")
+if "var DAY = [1, 3, 5, 0, 6, 4, 2];" not in js or "if (d < n) flame(" not in js:
+    problems.append("cheer.js: the kinara's candles are lit as the days go: the black, then red from the far left and green from the far right, inward.")
 
 # Only on a press.
-if len(re.findall(r"loveCheer\.play\(", cb)) != 1 or "btn.addEventListener('click', function () { me.cheer(c); });" not in cb or len(re.findall(r"\.cheer\(", cb)) != 1:
-    problems.append("cb.js: the cheer plays from its button's press and from nowhere else.")
-if "if (chat) name.appendChild(this.cheerMake());" not in cb or "wrap.hidden = !c || callFramed();" not in cb:
+if len(re.findall(r"loveCheer\.play\(", cb)) != 1 or "if (on.length === 1) me.cheer(on[0]);" not in cb or "me.chanMenuShut(true); me.cheer(c);" not in cb or len(re.findall(r"\.cheer\(", cb)) != 2:
+    problems.append("cb.js: the cheer plays from its button's press, or from the menu the button opens when more than one season is on, and from nowhere else.")
+if "if (chat) name.appendChild(this.cheerMake());" not in cb or "wrap.hidden = !on.length || callFramed();" not in cb:
     problems.append("cb.js: the button is on the chat page's bar, and hidden when no season is on.")
 for f in sorted(ROOT.glob("*.js")) + sorted(ROOT.glob("*.html")):
     if f.name not in ("cb.js", "cheer.js") and re.search(r"loveCheer|cheer\.js", f.read_text()) and f.name not in ("changelog.html",):
         problems.append(f"{f.name} names the cheer: it is fetched by cb.js when its button is pressed, and by nothing else.")
 
 # Nothing flashes.
-num = {k: float(v) for k, v in re.findall(r"var (BLOOM|FADE|HOLD|APART) = ([\d.]+);", js)}
-for k, least in (("BLOOM", 1), ("FADE", 2), ("APART", .7)):
+num = {k: float(v) for k, v in re.findall(r"var (BLOOM|FADE|HOLD|APART|LIGHTING) = ([\d.]+);", js)}
+for k, least in (("BLOOM", 1), ("FADE", 2), ("APART", .7), ("LIGHTING", 1)):
     if num.get(k, 0) < least:
-        problems.append(f"cheer.js: {k} is {num.get(k)}, and must be at least {least} seconds, or a firework is a flash.")
+        problems.append(f"cheer.js: {k} is {num.get(k)}, and must be at least {least} seconds, or something flashes.")
 sky = re.search(r"var SKY = \[(.*?)\n  \];", js, re.S)
 times = [float(t) for t in re.findall(r"\[([\d.]+), \.", sky.group(1))] if sky else []
 if not times or any(b - a < num.get("APART", .7) - 1e-6 for a, b in zip(times, times[1:])):
@@ -87,10 +165,13 @@ if "return 1 - ease((t - BLOOM - HOLD) / FADE);" not in js or "if (t < BLOOM) re
 if re.search(r"Math\.random|globalCompositeOperation|'lighter'|strobe", js):
     problems.append("cheer.js: nothing flickers at random and no lights add up to a brighter one.")
 
+if "return ease((t - when) / LIGHTING);" not in js or "breathe = .95 + .05 *" not in js or js.count(".95 + .05 * Math.sin(") != 3:
+    problems.append("cheer.js: a flame or a light comes up by lit() and breathes by a tenth at most (.95 + .05 of a slow sine).")
+
 # Gentle is a picture.
 if "d.hasAttribute('data-low') || d.getAttribute('data-intensity') === 'gentle'" not in js or "var still = calm();" not in js:
     problems.append("cheer.js: calm() must ask the low-stimulation modes and Gentle.")
-if "if (still) draw(0);\n    else frame = requestAnimationFrame(tick);" not in js or not re.search(r"\.cheer--still[^{]*\{ transition: none; \}", css):
+if "if (still) draw(STOOD);\n    else frame = requestAnimationFrame(tick);" not in js or not re.search(r"\.cheer--still[^{]*\{ transition: none; \}", css):
     problems.append("The still picture must be drawn once and come and go with no fade.")
 if re.search(r"animation|@keyframes|rotate|skew", css):
     problems.append("cheer.css moves something: the only motion is the canvas's, which the dial stills.")
@@ -112,9 +193,9 @@ for need in ("stage.addEventListener('click', leave)", "addEventListener('keydow
 
 if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(", js + css):
     problems.append("The cheer names a colour of its own; only declared --cb-* inks.")
-inks = set(re.findall(r"var\((--cb-[a-z0-9-]+)\)", css))
+inks = set(re.findall(r"var\((--cb-[a-z0-9-]+)\)", css)) | {"--cb-" + n for n in re.findall(r"'((?:pumpkin|ghosts|muertos|diwali|thanks|hanukkah|christmas|kwanzaa)-[a-z0-9-]+)'", js)}
 lst = re.search(r"var INKS = \[([^\]]*)\]", js)
-pre = re.search(r"getPropertyValue\('(--cb-[a-z]+-)' \+ n\)", js)
+pre = re.search(r"read\('(--cb-[a-z]+-)' \+ n\)", js)
 if not lst or not pre:
     problems.append("cheer.js: INKS, read off the page by name, cannot be found.")
 else:

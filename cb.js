@@ -2857,7 +2857,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -8568,7 +8568,8 @@
       e.preventDefault();
       items[j].focus();
     });
-    this.chatSec.appendChild(pop);
+    // Beside the channels, or where the menu says: the bar's is up while they are out of sight on a phone.
+    (pop.into || this.chatSec).appendChild(pop);
     this.chanPop = pop;
     if (pop.from && pop.from.hasAttribute('aria-expanded')) pop.from.setAttribute('aria-expanded', 'true');
     var row = pop.from.closest('li');
@@ -12003,43 +12004,138 @@
      drawing, for a few seconds. It is there only while a season is on, by the
      date where you are, and is hidden the rest of the year. Nothing is fetched
      until it is pressed, it is seen by nobody but whoever pressed it, and it
-     sends and keeps nothing. Each season is its key (a show in cheer.js), what
-     the button is called, its first and last day as month and day, which may
-     run over the turn of the year, and what a screen reader hears when it
-     moves and when it stands still. tools/check-cheer.py holds all of it. */
-  var CHEERS = [
-    ['newyear', 'New Year\u2019s fireworks', '12-31', '01-07',
-      'Happy New Year! Silent fireworks are blooming over the street\u2019s roofs, on your screen only. Any key goes back to the chat.',
-      'Happy New Year! A still picture of fireworks over the street\u2019s roofs, on your screen only. Any key goes back to the chat.']
-  ];
-  function cheerNow() {
-    var d = new Date(), day = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    return CHEERS.filter(function (c) { return c[2] <= c[3] ? day >= c[2] && day <= c[3] : day >= c[2] || day <= c[3]; })[0] || null;
+     sends and keeps nothing.
+
+     THE HOLIDAYS OVERLAP, AND NOBODY PICKS ONE FOR ANYBODY: when more than one
+     is on, a press opens a menu of them, in the order they come in the year.
+     Each season is its key (a show in cheer.js), its name, on(d), which says
+     which day of it the date d is, or 0, and what a screen reader hears when it
+     moves and when it stands still. tools/check-cheer.py holds all of it, and
+     runs the part between the markers against dates it knows. */
+  /* cheer:days:begin */
+  // Which day of a season d is, from month-day a to month-day b, or 0.
+  function cheerSpan(d, a, b) {
+    var y = d.getFullYear(), from = new Date(y, a[0] - 1, a[1]), to = new Date(y, b[0] - 1, b[1]), now = new Date(y, d.getMonth(), d.getDate());
+    if (to < from) { if (now <= to) from.setFullYear(y - 1); else to.setFullYear(y + 1); }
+    return now >= from && now <= to ? Math.round((now - from) / 864e5) + 1 : 0;
   }
+  // The nth of a weekday in a month, as its day of the month.
+  function cheerNth(y, month, weekday, n) { var first = new Date(y, month - 1, 1).getDay(); return 1 + (weekday - first + 7) % 7 + (n - 1) * 7; }
+  /* DIWALI IS A NEW MOON, so its day is a list: the day whose evening in India
+     has the new moon that ends the lunar month, October to November. 2027 and
+     2028 were read against published calendars, and every one is held to the
+     new moon itself by check-cheer.py, which stops when the list runs out. */
+  var CHEER_DIWALI = { 2027: [10, 29], 2028: [10, 17], 2029: [11, 5], 2030: [10, 26], 2031: [11, 14], 2032: [11, 2], 2033: [10, 22], 2034: [11, 10], 2035: [10, 30], 2036: [10, 18] };
+  /* HANUKKAH begins at sundown on 24 Kislev, read off the browser's own Hebrew
+     calendar, so a date here is the evening it holds: the first night is the
+     day it begins, and the day after the eighth night is still the eighth. */
+  function cheerNight(d) {
+    try {
+      var f = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long' });
+      if (f.resolvedOptions().calendar !== 'hebrew') return 0;
+      for (var n = 0; n < 9; n++) {
+        var day = '', month = '';
+        f.formatToParts(new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12)).forEach(function (p) { if (p.type === 'day') day = p.value; if (p.type === 'month') month = p.value; });
+        if (day === '24' && month === 'Kislev') return Math.min(n + 1, 8);
+      }
+    } catch (e) { /* a browser with no Hebrew calendar: no button for it */ }
+    return 0;
+  }
+  var CHEER_BACK = ', on your screen only. Any key goes back to the chat.';
+  var CHEERS = [
+    { key: 'halloween', name: 'Halloween', on: function (d) { return cheerSpan(d, [10, 24], [10, 31]); },
+      moving: 'Happy Halloween! A harvest moon comes up over a pumpkin patch, the carved faces light one by one, and friendly ghosts and bats go by' + CHEER_BACK,
+      still: 'Happy Halloween! A still picture of a pumpkin patch lit under a harvest moon, with friendly ghosts and bats' + CHEER_BACK },
+    { key: 'muertos', name: 'D\u00eda de Muertos', on: function (d) { return cheerSpan(d, [11, 1], [11, 2]); },
+      moving: 'Feliz D\u00eda de Muertos! The candles light on an ofrenda under an arch of marigolds and papel picado, and petals fall' + CHEER_BACK,
+      still: 'Feliz D\u00eda de Muertos! A still picture of an ofrenda, its candles lit, under an arch of marigolds and papel picado' + CHEER_BACK },
+    { key: 'diwali', name: 'Diwali', on: function (d) { var w = CHEER_DIWALI[d.getFullYear()]; return w ? cheerSpan(d, [w[0], w[1] - 2], [w[0], w[1] + 2]) : 0; },
+      moving: 'Happy Diwali! A rangoli opens ring by ring over rows of diyas as they light' + CHEER_BACK,
+      still: 'Happy Diwali! A still picture of a rangoli over rows of lit diyas' + CHEER_BACK },
+    // The second Monday of October in Canada and the fourth Thursday of November in the United States, each from three days before.
+    { key: 'thanksgiving', name: 'Thanksgiving', on: function (d) { var y = d.getFullYear(), ca = cheerNth(y, 10, 1, 2), us = cheerNth(y, 11, 4, 4); return cheerSpan(d, [10, ca - 3], [10, ca]) || cheerSpan(d, [11, us - 3], [11, us]); },
+      moving: 'Happy Thanksgiving! A harvest is on the table at the end of the afternoon, and leaves drift down' + CHEER_BACK,
+      still: 'Happy Thanksgiving! A still picture of a harvest on the table at the end of the afternoon' + CHEER_BACK },
+    { key: 'hanukkah', name: 'Hanukkah', on: cheerNight,
+      moving: 'Happy Hanukkah! The shamash and then the candles of tonight are lit on a hanukkiah' + CHEER_BACK,
+      still: 'Happy Hanukkah! A still picture of a hanukkiah with the candles of tonight lit' + CHEER_BACK },
+    { key: 'christmas', name: 'Christmas', on: function (d) { return cheerSpan(d, [12, 18], [12, 26]); },
+      moving: 'Merry Christmas! The lights come on up a tree in falling snow, and the star last' + CHEER_BACK,
+      still: 'Merry Christmas! A still picture of a tree with its lights and star lit, in the snow' + CHEER_BACK },
+    { key: 'kwanzaa', name: 'Kwanzaa', on: function (d) { return cheerSpan(d, [12, 26], [1, 1]); },
+      moving: 'Happy Kwanzaa! The candles of today are lit on a kinara, the black one first' + CHEER_BACK,
+      still: 'Happy Kwanzaa! A still picture of a kinara with the candles of today lit' + CHEER_BACK },
+    { key: 'newyear', name: 'New Year\u2019s', on: function (d) { return cheerSpan(d, [12, 31], [1, 7]); },
+      moving: 'Happy New Year! Silent fireworks are blooming over the street\u2019s roofs' + CHEER_BACK,
+      still: 'Happy New Year! A still picture of fireworks over the street\u2019s roofs' + CHEER_BACK }
+  ];
+  function cheersOn(d) { return CHEERS.filter(function (c) { return c.on(d); }); }
+  /* cheer:days:end */
   Radio.prototype.cheerMake = function () {
-    var me = this, wrap = el('span', 'cb-cheer'), c = cheerNow();
-    var btn = el('button', 'cb-tp cb-tp--icon cb-cheer-btn');
+    var me = this, wrap = el('span', 'cb-cheer'), on = cheersOn(new Date());
+    var btn = this.cheerBtn = el('button', 'cb-tp cb-tp--icon cb-cheer-btn');
     btn.type = 'button';
-    btn.appendChild(barIcon('cheer'));
+    btn.appendChild(cheerIcon());
     var said = this.cheerSaid = el('span', 'sr');
     said.setAttribute('role', 'status');
     wrap.appendChild(btn);
     wrap.appendChild(said);
     // Not in the chat beside a popped-out call, which is a strip of a window.
-    wrap.hidden = !c || callFramed();
-    if (!c) return wrap;
-    btn.setAttribute('aria-label', 'Seasonal cheer: ' + c[1]);
-    btn.title = 'Seasonal cheer: ' + c[1];
-    btn.addEventListener('click', function () { me.cheer(c); });
+    wrap.hidden = !on.length || callFramed();
+    if (!on.length) return wrap;
+    btn.setAttribute('aria-label', 'Seasonal cheer: ' + on.map(function (c) { return c.name; }).join(', '));
+    btn.title = btn.getAttribute('aria-label');
+    if (on.length > 1) { btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function () {
+      if (on.length === 1) me.cheer(on[0]);
+      else if (me.chanPop && me.chanPop.from === btn) me.chanMenuShut(true);
+      else me.cheerMenu(on);
+    });
     return wrap;
+  };
+  /* A firework open at the end of its trail. Drawn here and not by call.js's
+     barIcon: for its first day it was, and a browser holding an older call.js
+     drew the minus it draws for any kind it does not know (Ryan, 2027-01-01). */
+  function cheerIcon() {
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'cb-icon-btn__art');
+    ['M12 4.6V1.8M12 10.4v2.8M9.1 7.5H6.3M14.9 7.5h2.8M9.9 5.4 8 3.5M14.1 5.4 16 3.5M14.1 9.6l1.9 1.9', 'M9.6 10C6.6 12 4.4 14.8 3.4 18.2'].forEach(function (d, i) {
+      var e = document.createElementNS(SVGNS, 'path'), at = { d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' };
+      for (var k in at) e.setAttribute(k, at[k]);
+      if (i) e.setAttribute('stroke-dasharray', '3.4 3.2');
+      svg.appendChild(e);
+    });
+    return svg;
+  }
+  // The seasons that are on, when there is more than one, for somebody to choose from.
+  Radio.prototype.cheerMenu = function (on) {
+    var me = this, items = [], pop = el('div', 'cb-chan-pop');
+    this.chanMenuShut(false);
+    pop.setAttribute('role', 'menu');
+    pop.setAttribute('aria-label', 'Seasonal cheer');
+    pop.from = this.cheerBtn;
+    pop.into = this.box;
+    on.forEach(function (c) {
+      var b = el('button', 'cb-chan-pop__item', c.name);
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.setAttribute('role', 'menuitem');
+      b.addEventListener('click', function () { me.chanMenuShut(true); me.cheer(c); });
+      pop.appendChild(b);
+      items.push(b);
+    });
+    this.chanMenuPop(pop, items, null);
   };
   Radio.prototype.cheer = function (c) {
     var said = this.cheerSaid;
     function go() {
-      var still = window.loveCheer.play(c[0]);
+      var still = window.loveCheer.play(c.key, c.on(new Date()));
       if (still === null) return;
       said.textContent = '';
-      setTimeout(function () { said.textContent = still ? c[5] : c[4]; }, 60);
+      setTimeout(function () { said.textContent = still ? c.still : c.moving; }, 60);
     }
     if (window.loveCheer) { go(); return; }
     if (document.querySelector('script[data-love-cheer]')) return;
@@ -19984,7 +20080,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20494,7 +20590,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20577,7 +20673,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a935a9a963';
+    sheet.href = '/cb.css?v=87fa03dc9e';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
