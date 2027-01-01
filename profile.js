@@ -111,7 +111,7 @@
     ['butterflies', 'Butterflies'], ['crystals', 'Crystals'], ['lanterns', 'Jack-o’-lanterns'], ['otterring', 'Otters in kelp'],
     ['cloudcars', 'Cloud cars'], ['ghostring', 'Little ghosts'], ['candycorn', 'Candy corn'], ['acorns', 'Acorns'],
     ['marigolds', 'Marigolds'], ['diyas', 'Diyas'], ['harvest', 'Harvest wreath'], ['dreidels', 'Dreidels and gelt'], ['holly', 'Holly'],
-    ['kinara', 'Kinara'], ['confetti', 'Confetti'], ['dragonring', 'Dragon and pearl']
+    ['kinara', 'Kinara'], ['confetti', 'Confetti'], ['dragonring', 'Dragon and pearl'], ['rosering', 'Paper hearts and roses']
   ];
   /* profile:decorations:end */
 
@@ -129,7 +129,7 @@
     ['garland', 'Flower garland'], ['starry', 'Starry night'], ['gate', 'Graveyard gate'], ['fronds', 'Kelp fronds'],
     ['portholes', 'Portholes'], ['pumpkinvine', 'Pumpkin vine'], ['knit', 'Cable knit'], ['maple', 'Maple leaves'],
     ['picado', 'Papel picado'], ['diyarow', 'Row of diyas'], ['wheat', 'Wheat'], ['gelt', 'Stars and gelt'], ['hollyvine', 'Holly vine'],
-    ['mkeka', 'Mkeka mat'], ['streamers', 'Confetti and streamers'], ['plumbranch', 'Plum blossom and lanterns']
+    ['mkeka', 'Mkeka mat'], ['streamers', 'Confetti and streamers'], ['plumbranch', 'Plum blossom and lanterns'], ['climbingrose', 'Climbing rose']
   ];
   /* profile:frames:end */
   /* profile:effects:begin */
@@ -821,6 +821,22 @@
     cardPlum(g, p[0], p[1], 6, 10);
   };
 
+  /* VALENTINE'S DAY'S (Ryan, 2027-01-01): paper hearts and roses in a ring, in
+     the card's seven. The heart's shape is the effect's own (VT_HEART, below). */
+  function cardHeart(g, x, y, R, rot, ink, cls, d) {
+    at(g, x, y, rot).appendChild(svgEl('path', { d: VT_HEART, transform: 'scale(' + k3(R / 10) + ')' }, { fill: ink, stroke: '--cb-case', sw: 1, cls: cls || '', d: d || 0, t: 6 }));
+  }
+  function cardRose(g, x, y, R, rot) {
+    var q = at(g, x, y, rot);
+    [-1, 1].forEach(function (sd) { q.appendChild(svgEl('path', { d: 'M0 ' + f(R * .5) + 'Q' + f(sd * R * .9) + ' ' + f(R * .5) + ' ' + f(sd * R * 1.5) + ' ' + f(R * 1.25) + 'Q' + f(sd * R * .5) + ' ' + f(R * 1.5) + ' 0 ' + f(R * .5) + 'Z' }, { fill: '--cb-steel-2', stroke: '--cb-case', sw: .5 })); });
+    q.appendChild(svgEl('circle', { r: f(R) }, { fill: '--cb-amber', stroke: '--cb-case', sw: .6 }));
+    q.appendChild(svgEl('path', { d: 'M' + f(-R * .55) + ' ' + f(R * .1) + 'a' + f(R * .55) + ' ' + f(R * .55) + ' 0 1 1 ' + f(R * .9) + ' ' + f(R * .45) + 'a' + f(R * .4) + ' ' + f(R * .4) + ' 0 1 1 ' + f(-R * .35) + ' ' + f(-R * .7) }, { stroke: '--cb-case', sw: f(Math.max(.6, R * .16)) }));
+  }
+  D.rosering = function (g) {
+    around(8, function (a) { var p = polar(58, a); cardRose(g, p[0], p[1], 7, a + 180); }, 22.5);
+    around(8, function (a, i) { var p = polar(59, a); cardHeart(g, p[0], p[1], 11.5, a, i % 2 ? '--cb-amber-2' : '--cb-steel', 'art-breathe', i * .6); }, 0);
+  };
+
   function decoration(key) {
     if (!D[key]) return null;
     var s = document.createElementNS(NS, 'svg');
@@ -1361,6 +1377,25 @@
       q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 6.9, ry: 7.6 }, { stroke: '--cb-case', sw: .7 }));
       q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 3.6, ry: 7.6 }, { stroke: '--cb-case', sw: .7 }));
       q.appendChild(svgEl('path', { d: 'M11 5.6H19V7.8H11ZM11 21.2H19V23.4H11Z' }, { fill: '--cb-amber', stroke: '--cb-case', sw: .5 }));
+    }
+  };
+
+  /* A CLIMBING ROSE for Valentine's Day (2027-01-01), with a paper heart the
+     right way up in every corner. BRIAR is the one with thorns. */
+  F.climbingrose = {
+    side: function (g, L) {
+      g.appendChild(svgEl('path', { d: wave(L, 9, 3, 11) }, { stroke: '--cb-steel-2', sw: 1.5 }));
+      for (var x = 8, i = 0; x < L; x += 17.28, i++) {
+        var y = 9 + 3 * Math.sin(x / 11), lx = x + 8.6, ly = 9 + 3 * Math.sin(lx / 11);
+        [-1, 1].forEach(function (sd) { g.appendChild(svgEl('ellipse', { cx: f(lx), cy: f(ly + sd * 3), rx: 3.2, ry: 1.5, transform: 'rotate(' + sd * 38 + ' ' + f(lx) + ' ' + f(ly + sd * 3) + ')' }, { fill: '--cb-steel-2' })); });
+        if (i % 3 === 2) cardHeart(g, x, y, 5, 0, '--cb-amber-2', i % 2 ? '' : 'art-glow', i * .5 % 5);
+        else cardRose(g, x, y, 4.2, i % 2 ? 180 : 0);
+      }
+    },
+    corner: function (g, which) {
+      var up = UPRIGHT[which], q = up ? group(g, 'translate(15 15) matrix(' + up.split(' ').join(',') + ',0,0) translate(-15 -15)') : g;
+      cardHeart(q, 15, 15, 12, 0, '--cb-amber');
+      cardHeart(q, 15, 14.4, 6.6, 0, '--cb-amber-2', 'art-glow', 0);
     }
   };
 
