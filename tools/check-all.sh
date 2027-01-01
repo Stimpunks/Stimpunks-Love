@@ -267,6 +267,13 @@ if ! step "nothing is lost in high contrast mode" node tools/check-high-contrast
   report; exit 1
 fi
 
+# Every page at 200% and 400% browser zoom, which makes a window short as well as
+# narrow. Ryan's ask, 2027-01-01. Pages that have not changed are not looked at again.
+if ! step "every page works at 400% zoom" node tools/check-zoom.mjs; then
+  printf '\n\033[1mSTOPPED at browser zoom.\033[0m Somebody zooming in would lose words, or have the page covered. See tools/check-zoom.mjs.\n'
+  report; exit 1
+fi
+
 if ! step "every avatar choice is drawn, against the lists just written" node --test tools/avatar.test.mjs; then
   printf '\n\033[1mSTOPPED at the avatar test.\033[0m make-bodymind.py wrote a list avatar.js cannot draw.\n'
   report; exit 1

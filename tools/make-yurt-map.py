@@ -215,10 +215,10 @@ for p in places_words:
 block = f"""<section class="yurt-map hearth-card" aria-labelledby="yurt-map-h">
     <h2 id="yurt-map-h">A map of the yurt</h2>
     <p class="yurt-map__lede">The yurt from above, the far wall at the top and the door at the bottom, where you are. Every way through goes to a room of its own: press a room&rsquo;s name, or its mark on the wall, to go straight there.</p>
-    <figure class="yurt-map__fig">
+    <div class="yurt-map__roll"><figure class="yurt-map__fig">
       {svg}
       {over}
-    </figure>
+    </figure></div>
     <p class="yurt-map__how">The same in words, going round to the right from the door, with the door at six o&rsquo;clock and her own page on the far wall at twelve:</p>
     <ol class="yurt-map__ways">
       {chr(10).join('      ' + li for li in lis).strip()}

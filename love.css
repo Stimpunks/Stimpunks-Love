@@ -9725,6 +9725,8 @@ html[data-intensity="max"] body[data-moon="full"] .crown-light { fill: var(--tal
 .room-yurt .yurt-map h2 { margin-top: 0; }
 .yurt-map__lede, .yurt-map__how { color: var(--tallow-2); font-size: 16px; line-height: 1.55; }
 .yurt-map__fig { margin: 10px 0 6px; position: relative; container-type: inline-size; }
+/* At 400% zoom the plan is narrower than its names, so it keeps a width they fit in and scrolls sideways in its own box. */
+@media (max-width: 340px) { .yurt-map__roll { overflow-x: auto; } .yurt-map__roll > .yurt-map__fig { width: 460px; } }
 /* The names on the plan are links laid over the drawing (Helen's ask, 2026-11-24), each
    box covering its mark on the wall and its name; the tool writes where each stands as
    percentages of the drawing, and the lettering is sized by the drawing's width so it
@@ -12312,6 +12314,11 @@ html[data-intensity="max"] .mop-drip::before { animation: mop-flicker 3.1s ease-
 .mop-off {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
   gap: 8px; padding: 22px 26px; text-align: center;
+}
+/* Too narrow for the words and the button inside 16:9 (400% zoom): the screen is as tall as they are until something is on it. */
+@media (max-width: 420px) {
+  .mop-screen:has(> .mop-off:not([hidden])) { aspect-ratio: auto; }
+  .mop-screen > .mop-off { position: static; padding: 18px 14px; }
 }
 .mop-off__now {
   margin: 0; font-family: 'IM Fell English', Georgia, serif; font-size: clamp(22px, 4vw, 34px);
@@ -29451,6 +29458,15 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
   .fancy-dress .ffd-backto { margin: 6px 0 0; }
   .fancy-dress .ffd-said { margin: 4px 0 0; min-height: 0; font-size: 13px; }
 }
+/* ON A SHORT SCREEN (200% or 400% zoom, a phone on its side) the whole mirror
+   stuck there covered the rails it is for, so only the drawing stays, a third
+   of the screen tall, and its words and buttons scroll away with the page. */
+@media (max-width: 760px) and (max-height: 500px) {
+  .ffd-mirror { display: contents; }
+  .ffd-mirror > * { grid-column: 1; grid-row: auto; }
+  .ffd-body { position: sticky; top: 0; z-index: 2; }
+  .ffd-bodymind { width: auto; max-width: 100%; height: 30vh; margin: 0 auto; }
+}
 
 /* FANTASY FANCY DRESS, WALKED INTO ON PAPER STREET
    (walk-fantasy-fancy-dress.js, Ryan's ask, 2026-11-04). Paper Street's stage
@@ -30043,6 +30059,13 @@ html[data-intensity="max"] .mus-phono__disc { animation: mus-spin 6s linear infi
   .chm-disc { width: min(100%, 42vh); margin: 0 auto; }
   .chm-named { font-size: 24px; }
 }
+/* On a short screen only the table stays in view, a third of it tall, and the
+   name and the words under it scroll: all of it stuck there hid the bench. */
+@media (max-width: 780px) and (max-height: 500px) {
+  .chm-tablewrap { display: contents; }
+  .chm-disc { position: sticky; top: 4px; z-index: 1; width: min(100%, 32vh); }
+  .chm-work { gap: 10px; }
+}
 
 /* CHIMERA OBSCURA, WALKED INTO ON PAPER STREET (walk-chimera-obscura.js, Ryan's
    ask, 2026-11-04). Paper Street's stage takes the camera obscura's clothes
@@ -30208,7 +30231,7 @@ html[data-intensity="max"] .cin-proj__reel { animation: cin-turn 4s linear infin
 .cin-reel__go { margin-top: 6px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: var(--rdr-ink-2); }
 .room-cinema .cin-reel__slot button.facade {
   width: auto; aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; background: transparent;
-  color: var(--rdr-ink-2); font-family: 'Crimson Pro', Georgia, serif; font-size: 13px; text-align: center; white-space: nowrap;
+  color: var(--rdr-ink-2); font-family: 'Crimson Pro', Georgia, serif; font-size: 13px; text-align: center; max-width: 100%;
   text-decoration: underline; text-decoration-color: rgba(205,180,172,.5); text-underline-offset: 3px;
 }
 .room-cinema .cin-reel__slot button.facade:hover { background: transparent; color: var(--rdr-flame-2); }
@@ -36211,6 +36234,7 @@ body.room-horizons-cafe { background: var(--hzc-snow); color: var(--hzc-ink); fo
 .hzc-cel-lift { background: var(--hzc-paper); color: var(--hzc-ink); border-radius: 6px; }
 .hzc-cel-lift .hzc-card { margin: 0; border: 0; }
 .hzc-cel-lift .hzc-plate { padding: 10px 14px 12px; }
+@media (max-width: 420px) { .hzc-leaflets { grid-template-columns: minmax(0, 1fr); } .hzc-table { overflow-wrap: anywhere; } }
 @media (max-width: 620px) { .hzc-card { padding: 20px 16px; } .hzc-boards, .hzc-plates, .hzc-table__pics { grid-template-columns: 1fr; } .hzc-board { padding: 18px 16px 14px; } .hzc-table__top { padding: 16px; } }
 
 /* §164 ── AREA: The Community Showground (a field past the Campgrounds, with a stand for each place)
@@ -36343,7 +36367,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-table__name { margin: 0; padding: 12px 22px; background: var(--csg-pole); color: var(--csg-canvas); font-size: 24px; line-height: 1.15; }
 .csg-table__top { padding: 16px 22px 20px; background: var(--csg-shade); }
 .csg-table__says { margin: 0 0 12px; max-width: 66ch; }
-.csg-leaflets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.csg-leaflets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
 .csg-leaflet { padding: 12px 14px; background: var(--csg-paper); border: 1px solid var(--csg-line); border-top: 6px solid var(--csg-stand); border-radius: 3px; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
 .csg-leaflet__says { display: block; margin-top: 4px; font-size: 16px; color: var(--csg-ink-2); }
 .csg-waylist { list-style: none; margin: 0; padding: 0; }
@@ -36362,6 +36386,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
 .csg-walk-board, .csg-cel-lift { background: var(--csg-canvas); color: var(--csg-ink); font-family: 'Andika', sans-serif; font-size: 19px; line-height: 1.6; border-radius: 6px; }
 .csg-walk-board { --ps-takes: auto; max-height: 900px; overflow-y: auto; box-shadow: 0 0 0 12px var(--csg-pole); }
 .csg-walk-board .csg-stand, .csg-cel-lift .csg-stand { margin: 0; }
+@media (max-width: 420px) { .csg-src { white-space: normal; } .csg-stand, .csg-table { overflow-wrap: anywhere; } }
 @media (max-width: 620px) { .csg-card { padding: 20px 16px; } .csg-awning { padding: 18px 16px 26px; } .csg-stand__in { padding: 18px 16px 22px; } .csg-board { padding: 16px 14px 12px; } .csg-table__top { padding: 14px; } .csg-pitches { grid-template-columns: 1fr; } }
 
 /* §165 ── Small screens───────────────────────────────────────────────────────
@@ -36402,7 +36427,7 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
      a visitor sees before deciding whether to press anything. arcade.js reads
      the aspect off the element rather than assuming one, so the game moves
      correctly at both shapes. */
-  .field, .bay { aspect-ratio: 1 / 1; }
+  .field, .bay, .shore { aspect-ratio: 1 / 1; }
   .attract { gap: 12px; }
   .dpad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 52px); margin-inline: auto; }
   .controls { justify-content: center; }
@@ -36439,6 +36464,9 @@ body.room-community-showground { background: var(--csg-canvas); color: var(--csg
   .room-zibaldone .zb-quire { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .room-zibaldone .zb-rule__n { font-size: 33px; }
 }
+/* At 400% zoom the offer on a cabinet's screen needs more height than a square has. */
+@media (max-width: 360px) { .field, .bay, .shore { aspect-ratio: 3 / 4; } .coin { padding: 10px 12px; flex: none; } .attract { gap: 8px; padding: 10px; } }
+
 
 
 /* The Mopery, the Oracle Deck and the Doomscroll (§22-§24). The nook is two

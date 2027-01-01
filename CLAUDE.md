@@ -5915,6 +5915,17 @@ changed; its `--break` takes each fix out to prove it still refuses. It cannot s
 real Windows PC. The friendly edits are leaving a drawing out of it "because it is only decoration", and `forced-color-adjust: none` on a
 whole room "so it keeps its look", which takes the visitor's own colours away from the person who needs them.
 
+**BROWSER ZOOM MAKES A WINDOW SHORT AS WELL AS NARROW, AND `tools/check-zoom.mjs` DRAWS BOTH.** Ryan's go, 2027-01-01, for
+blurry sight, because Text size does not reach the rooms. A 1280px window is 640 by 400 at 200% and 320 by 256 at 400%, and the
+phone rules only ever asked how wide it was: the CB's bar took two fifths of every room, and a mirror stuck to the top of
+Fantasy Fancy Dress covered the rails it is for. So **anything `position: sticky` or `fixed` needs an answer for a short window**
+(`max-height: 500px`): keep only the drawing, a third of it tall, which still lets a pick be seen to work, and let its words
+scroll. On a window that is 400% zoom the CB's bar is one row 32px tall and an open radio keeps to three fifths, unless it is
+Full. The tool is a step of its own in check-all.sh, keeps this Mac's record, and takes about half a minute for every page;
+`--break short` takes those rules out to prove it refuses. It cannot see a game or a 3D room running, the CB's own pages signed
+on, or another browser. The friendly edits are `user-scalable=no`, a taller `MOST` "since it is only 400%", and hiding the CB at
+400% "to give the room back", which takes it from the person who zoomed in to read it.
+
 **A LIST OF MESSAGES IS NEVER A LIVE REGION, AND `hear()` SAYS WHAT IS NEW.** Ryan's go, 2026-12-29, after the channel's log, a
 `role="log"`, was found to announce whatever was drawn in it: a hundred old messages on every page, each new one with its buttons, and
 every emoji there is when React opened, about 30,000 characters, on a page that looked perfect. `this.log` and `this.dmLog` in `cb.js`

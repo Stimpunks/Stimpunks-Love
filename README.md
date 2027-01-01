@@ -394,6 +394,7 @@ python3 tools/check-print.py       # renders each zine page to PDF, and the pres
 python3 tools/check-gentle.py      # every page at all three dial settings; exits 1 on a leak
 python3 tools/check-contrast-live.py # every piece of text on every page, as rendered
 python3 tools/check-focus.py       # every focus ring on every page, against the ground it is drawn on
+node tools/check-zoom.mjs          # every page at 200% and 400% browser zoom; exits 1 if words run off, are cut off or written over, or the CB or a sticky part covers the page
 node tools/check-high-contrast.mjs # every page and the radio in high contrast mode; exits 1 if a page loses something in it
 python3 tools/check-headings.py    # refuses a page that skips a heading level, or has other than one h1
 python3 tools/check-counts.py      # refuses a sentence that says how many rooms there are

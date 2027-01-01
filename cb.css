@@ -494,6 +494,26 @@
 /* THE BARS GROW WITH TEXT SIZE (Ryan's ask, 2027-01-01), words and icons, and wrap onto a
    second row when they no longer fit on one. At 100% each is one row in every theme, as it was. */
 .cb-radio .cb-bar .cb-btn, .cb-call-bar .cb-btn { font-size: calc(13px * var(--ease-text, 1)); }
+/* A WINDOW THIS SHORT OR NARROW IS 400% ZOOM (2027-01-01; tools/check-zoom.mjs). The bar took two
+   rows there and two fifths of every room, and an open radio all of it. So the bar is one low row, its
+   buttons 32px tall, which zoom has made large, CB steps aside for the button that says it, and an
+   open radio keeps to three fifths of the window unless it was made Full. */
+@media (max-width: 340px), (max-height: 320px) {
+  .cb-radio .cb-bar { gap: 4px; padding: 3px 5px; }
+  .cb-radio .cb-bar .cb-btn, .cb-radio .cb-tp, .cb-radio .cb-home { min-height: 32px; }
+  .cb-radio .cb-bar .cb-btn { padding: 2px 6px; }
+  .cb-radio .cb-bar .cb-icon-btn { min-width: 30px; padding: 0 3px; }
+  .cb-tp--icon { min-width: 32px; padding: 0 4px; }
+  .cb-name { gap: 4px; }
+  .cb-guest .cb-brand { display: none; }
+  .cb-radio--small .cb-forum-line, .cb-radio--small .cb-world-line { display: none; }
+  .cb-radio--small .cb-set { padding: 4px; }
+  .cb-radio--small .cb-lcd { padding: 3px 7px; }
+  .cb-radio--small .cb-text { max-height: 2.9em; }
+}
+@media (max-height: 320px) {
+  .cb-radio:not(.cb-radio--full):not(.cb-radio--app):not(.cb-radio--half):not(.cb-radio--window) { max-height: 60vh; max-height: 60dvh; }
+}
 /* Two rows broken in a good place: from 125% the rooms and messages have the first and Move, the
    size and Fold away the second, rather than one button left over. The basis is 0 below 120%. */
 .cb-radio:not(.cb-radio--large):not(.cb-radio--full):not(.cb-radio--icon) .cb-bar > .cb-name { flex-basis: clamp(0px, calc((var(--ease-text, 1) - 1.2) * 99999px), 100%); min-width: max-content; }
