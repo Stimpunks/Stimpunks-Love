@@ -276,6 +276,10 @@ def check_lib(lib):
     # The feed is worked out from the records each time, and keeps nothing of its own.
     if re.search(r"\bupdate(?:List|Map|Sealed)\(|\.set(?:JSON)?\(|\.delete\(", fn(sec, "officeFeed")):
         problems.append(f"{LIB.name}: officeFeed writes something. The feed is worked out from the records and keeps nothing.")
+    # Several moved at once: never over somebody else's move, and every one through applyGrant.
+    mg = fn(sec, "moveGrants")
+    if "if (g.stage !== row.was)" not in mg or "applyGrant(list," not in mg or "updateSealed(GRANTS," not in mg:
+        problems.append(f"{LIB.name}: moveGrants must leave alone one no longer at the stage the page showed, and move the rest through applyGrant in one sealed write.")
     if "return tasksAllow(who)" not in fn(sec, "officeAllow"):
         problems.append(f"{LIB.name}: officeAllow is no longer tasksAllow: directors, board members and administrators, on a claimed username.")
     # Sealed, with a fresh nonce, under the one key from the environment.
@@ -829,6 +833,9 @@ def check_js():
         problems.append(f"{JS.name}: it keeps something in the browser. privacy.html says the office keeps nothing there.")
     if "console." in js:
         problems.append(f"{JS.name}: it writes to the console, where a contact's details would be kept in the browser's log.")
+    dp = re.search(r"function drawPicks\(.*?\n  \}", js, re.S)
+    if not dp or "sure(bar, words," not in dp.group(0) or "'Put them back'" not in dp.group(0):
+        problems.append(f"{JS.name}: moving several grant requests asks first and can be put back (drawPicks).")
     wq = re.search(r"function writeQuery\(.*?\n  \}", js, re.S)
     if not wq or re.search(r"\bq\b|searched", wq.group(0).replace("f.sort", "").replace("f.dir", "")):
         problems.append(f"{JS.name}: a search must not go into the address, which goes into the browser's history.")

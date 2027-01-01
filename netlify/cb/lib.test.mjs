@@ -5730,7 +5730,7 @@ import { tasksAllow, taskPeople, tasksList, taskOne, saveTask, removeTask, readT
   forgetTaskViews, taskAddress, TASK_VIEWS_KEEP, TASK_STATUSES, TASK_TAGS, taskRecurs, taskRecur, saveRecur, removeRecur,
   makeRecurring, readRecurs, isoWeek, recurName, recurAfter, tickTask, taskBoxes, officeAllow, officeReady, seal, unseal,
   readContacts, officeContacts, officeContact, saveContact, removeContact, importContacts,
-  readGrants, officeGrants, officeGrant, saveGrant, removeGrant, importGrants, OFFICE_PIPELINES,
+  readGrants, officeGrants, officeGrant, saveGrant, removeGrant, importGrants, moveGrants, OFFICE_PIPELINES,
   readCases, officeCases, officeCase, saveCase, removeCase, importCases, intakeSigned, intakeReady, officeIntake, INTAKE_BY,
   mailSigned, mailReady, mailAddresses, officeMailIn, officeMailContact, MAIL_BY, officeEmail, removeEmail, officeMailCounts, MAIL_RECENT_KEEP, MAIL_RECENT_SHOWN, seedRecentMail, FORM_ENTRIES_SHOWN,
   officeDashboard, officeLayout, keepOfficeLayout, resetOfficeLayout, forgetOfficeLayout, cleanOfficeLayout, DASH_SECTIONS, DASH_BOXES, officeReports, officeTemplates, saveTemplate, removeTemplate, previewMailing, sendMailing, officeMailings, officeMailing, stopMailing, removeMailing,
@@ -6203,6 +6203,48 @@ test('a grant request moves through its pipeline, its status follows the stage, 
   assert.ok((await removeGrant(TRYAN, g.id, s)).gone);
   assert.match((await removeGrant(TRYAN, g.id, s)).error, /already/);
 }));
+
+test('several grant requests move at once, each keeping its pipeline, and one somebody moved or deleted since is left', () => withOfficeKey(OFFICE_TEST_KEY, async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const make = async (n, extra = {}) => (await saveGrant(TRYAN, { name: `Request ${n}`, stage: 'Holding', body: `Words ${n}`, ...extra }, s, T0)).grant.id;
+  const ids = [await make(1), await make(2, { pipeline: 'Creator Grants' }), await make(3), await make(4), await make(5)];
+  const rows = ids.map((id) => ({ id, was: 'Holding', stage: 'Denied' }));
+  assert.match((await moveGrants(TSAM, rows, s, T0)).error, /directors, board members and administrators/);
+  for (const bad of [null, [], [{ id: 'x', was: 'Holding', stage: 'Denied' }], [{ id: ids[0], stage: 'Denied' }], [rows[0], rows[0]]]) assert.ok((await moveGrants(TRYAN, bad, s, T0)).error);
+  assert.match((await moveGrants(TRYAN, [rows[0], { ...rows[2], stage: 'Nope' }], s, T0)).error, /no stage called Nope/);
+  assert.match((await moveGrants(TRYAN, [rows[0], { ...rows[2], closed: 'soon' }], s, T0)).error, /YYYY-MM-DD/);
+  assert.ok((await readGrants(s)).every((g) => g.stage === 'Holding'), 'a refused move moved some of them');
+  await saveGrant(TCHELSEA, { id: ids[2], stage: 'Granted', closed: '2026-09-01' }, s, T0 + 1);
+  await removeGrant(TCHELSEA, ids[3], s);
+  const r = await moveGrants(TRYAN, rows.map((x) => ({ ...x, closed: '2026-10-09' })), s, T0 + 2);
+  assert.deepEqual(r.moved.map((g) => [g.id, g.pipeline, g.stage, g.status, g.closed, g.editedBy]),
+    [[ids[0], 'Mutual Aid', 'Denied', 'Denied', '2026-10-09', 'Ryan'], [ids[1], 'Creator Grants', 'Denied', 'Denied', '2026-10-09', 'Ryan'], [ids[4], 'Mutual Aid', 'Denied', 'Denied', '2026-10-09', 'Ryan']]);
+  assert.deepEqual(r.left, [{ id: ids[2], why: 'moved' }, { id: ids[3], why: 'deleted' }]);
+  const kept = await officeGrant(TRYAN, ids[2], s);
+  assert.deepEqual([kept.stage, kept.closed], ['Granted', '2026-09-01'], 'a bulk move laid over somebody else’s change');
+  assert.equal((await officeGrant(TRYAN, ids[0], s)).body, 'Words 1');
+  // Put back, the day it was decided goes with the stage.
+  const back = await moveGrants(TRYAN, r.moved.map((g) => ({ id: g.id, was: 'Denied', stage: 'Holding' })), s, T0 + 3);
+  assert.deepEqual(back.moved.map((g) => [g.stage, g.status, g.closed]), Array(3).fill(['Holding', 'Open', null]));
+  assertSealed(await s.get('office-grants', { type: 'json' }), ['Request 1', 'Words 1']);
+}));
+
+for (const etagOnRead of [true, false]) {
+  test(`grant requests moved together while others change, ${etagOnRead ? 'with' : 'with no'} etag on reads: nothing told it landed is lost`, () => withOfficeKey(OFFICE_TEST_KEY, async () => {
+    const s = memoryStore({ etagOnRead });
+    const ids = [];
+    for (let i = 0; i < 12; i++) ids.push((await saveGrant(TRYAN, { name: `R${i}`, stage: 'Holding' }, s, T0)).grant.id);
+    const told = await Promise.allSettled([
+      moveGrants(TRYAN, ids.slice(0, 6).map((id) => ({ id, was: 'Holding', stage: 'Denied' })), s, T0 + 1),
+      moveGrants(TCHELSEA, ids.slice(6).map((id) => ({ id, was: 'Holding', stage: 'Denied' })), s, T0 + 1),
+      ...ids.map((id) => saveGrant(TCHELSEA, { id, amount: 7 }, s, T0 + 1)),
+    ]);
+    const now = new Map((await readGrants(s)).map((g) => [g.id, g]));
+    told.slice(0, 2).forEach((r) => { if (r.status === 'fulfilled') r.value.moved.forEach((g) => assert.equal(now.get(g.id).stage, 'Denied')); });
+    told.slice(2).forEach((r, i) => { if (r.status === 'fulfilled') assert.equal(now.get(ids[i]).amount, 7); });
+    for (const r of told) if (r.status === 'rejected') assert.equal(r.reason.message, 'busy');
+  }));
+}
 
 test('EspoCRM grant requests arrive with their contacts found by EspoCRM id, and one changed or deleted here is left as it is', () => withOfficeKey(OFFICE_TEST_KEY, async () => {
   const s = memoryStore({ etagOnRead: true });

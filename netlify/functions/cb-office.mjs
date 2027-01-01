@@ -39,6 +39,9 @@
      { action: 'grant-save', id?, espo?, name?, pipeline?, stage?, amount?, submitted?, closed?,
          contact? | contactEmail?, form?, body? }    a new grant request, or a change to one;
          its status follows its stage, and the day it was decided follows its status
+     { action: 'grant-move', rows: [{ id, was, stage, closed? }] }
+         several moved to a stage in one write; one no longer at the stage it was
+         at is left as it is, and said
      { action: 'grant-remove', id }                  a grant request deleted
      { action: 'grant-import', rows: [...] }         EspoCRM's grant requests, as contacts are
          brought over, each naming its contact by EspoCRM's id (contactEspo)
@@ -121,7 +124,7 @@
    Nothing anybody types, and nothing about a contact, is ever logged. See
    ../cb/lib.mjs, the office. */
 import { staffReady, readPass, forumReader, mentionableRoles, rolesOf, availabilityFor, officeAllow, officeReady, keepOfficeLayout, resetOfficeLayout, officeContacts, officeContact, saveContact, removeContact, importContacts,
-  officeGrants, officeGrant, saveGrant, removeGrant, importGrants, officeCases, officeCase, saveCase, removeCase, importCases, officeFeed, OFFICE_FEED_PAGE,
+  officeGrants, officeGrant, saveGrant, removeGrant, importGrants, moveGrants, officeCases, officeCase, saveCase, removeCase, importCases, officeFeed, OFFICE_FEED_PAGE,
   officeMemberMap, mapFind, mapPut, mapTake, mapTakeOne, importMap,
   officeEmail, removeEmail, officeTemplates, saveTemplate, removeTemplate, previewMailing, sendMailing, officeMailings, officeMailing,
   stopMailing, removeMailing, officeTemplate, officeComments, commentOffice, editOfficeComment, removeOfficeComment, tickOfficeComment, OFFICE_COMMENT_MAX, officeDashboard, officeReports, officeSocial, socialPreview, socialPost, socialRetry, socialDone, metaConnect, metaDisconnect, qbConnect, qbDisconnect, officeQuickBooks, officeGivebutter, gbJoin, listingLook, listingAdd, orgLook, orgAdd, writeInvite, FILL_INS, TEMPLATE_NAME_MAX, TEMPLATE_SUBJECT_MAX, TEMPLATE_BODY_MAX, MAILING_MAX,
@@ -270,6 +273,10 @@ export default async (req) => {
     if (b.action === 'grant-import') {
       const r = await importGrants(who, b.rows);
       return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { told: r.told }, QUIET);
+    }
+    if (b.action === 'grant-move') {
+      const r = await moveGrants(who, b.rows);
+      return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { moved: r.moved, left: r.left }, QUIET);
     }
     if (b.action === 'grant-remove') {
       const r = await removeGrant(who, String(b.id || ''));

@@ -16515,6 +16515,39 @@ export async function importGrants(who, rows, s = store(), now = Date.now()) {
   return { told };
 }
 
+/* SEVERAL GRANT REQUESTS MOVED AT ONCE (2027-01-01), for clearing a stage: one
+   sealed write, so it is all there or none of it is. Each row says the stage the
+   page showed (`was`), and one that has moved or been deleted since is left as
+   it is and said, so a bulk move never lays over somebody else's. Each keeps its
+   own pipeline, and goes through applyGrant, so its status and the day it was
+   decided follow as they do for one. Nobody is emailed. */
+export const GRANT_MOVE_MAX = 2000;
+export async function moveGrants(who, rows, s = store(), now = Date.now()) {
+  if (!officeAllow(who)) return { error: NO_OFFICE };
+  if (!Array.isArray(rows) || !rows.length || rows.length > GRANT_MOVE_MAX) return { error: `Between one and ${GRANT_MOVE_MAX} grant requests at a time.` };
+  if (rows.some((r) => !r || !grantId(r.id) || typeof r.stage !== 'string' || typeof r.was !== 'string')) return { error: 'Each one says which grant request it is, the stage it was at and the stage it goes to.' };
+  if (new Set(rows.map((r) => r.id)).size !== rows.length) return { error: 'The same grant request is in there twice.' };
+  const contacts = await readContacts(s);
+  let moved = [], left = [], why = null;
+  await updateSealed(GRANTS, (was) => {
+    let list = was && Array.isArray(was.grants) ? was.grants : [];
+    moved = []; left = []; why = null;
+    for (const row of rows) {
+      const g = list.find((x) => x.id === row.id);
+      if (!g) { left.push({ id: row.id, why: 'deleted' }); continue; }
+      if (g.stage !== row.was) { left.push({ id: g.id, why: 'moved' }); continue; }
+      const r = applyGrant(list, { id: g.id, stage: row.stage, ...(row.closed !== undefined ? { closed: row.closed } : {}) }, who, now, contacts);
+      if (r.error) { why = r.error; return null; }
+      list = r.list;
+      moved.push(r.saved);
+    }
+    return moved.length ? { grants: list } : null;
+  }, s);
+  if (why) return { error: why };
+  const m = contactMap(contacts);
+  return { moved: moved.map((g) => shapeGrant(g, m)), left };
+}
+
 export async function removeGrant(who, id, s = store()) {
   if (!officeAllow(who)) return { error: NO_OFFICE };
   let gone = null;
