@@ -1502,11 +1502,11 @@
   --cb-day-lcd: #FFF9EC;    --cb-day-amber: #5C3B00; --cb-day-amber-2: #7A5414;
   --cb-high-case: #000000;  --cb-high-bar: #262626;  --cb-high-steel: #FFFFFF;  --cb-high-steel-2: #E0E0E0;
   --cb-high-lcd: #000000;   --cb-high-amber: #FFE500; --cb-high-amber-2: #FFF4A0;
-  /* High contrast the other way round (2027-01-01): every pair is over 8 to 1, and the bar is dark enough to be a dividing line.
-     The ground is a soft white (Ryan's ask, the same day), because pure white glared. Its words are
+  /* High contrast the other way round (2027-01-01): every pair is over 7 to 1, and the bar is dark enough to be a dividing line.
+     The ground is a soft white (Ryan's ask, the same day), because pure white glared, and then a step dimmer. Its words are
      a blue nearly as dark as black, so a link and a pressed button are still a colour. */
-  --cb-highlight-case: #F5F2EB; --cb-highlight-bar: #C9C5BC; --cb-highlight-steel: #000000; --cb-highlight-steel-2: #2E2E2E;
-  --cb-highlight-lcd: #F5F2EB; --cb-highlight-amber: #001C66; --cb-highlight-amber-2: #2A2A2A;
+  --cb-highlight-case: #E8E3D8; --cb-highlight-bar: #BBB6AB; --cb-highlight-steel: #000000; --cb-highlight-steel-2: #2E2E2E;
+  --cb-highlight-lcd: #E8E3D8; --cb-highlight-amber: #001C66; --cb-highlight-amber-2: #2A2A2A;
   --cb-green-case: #C6CBD0; --cb-green-bar: #A9B1B8; --cb-green-steel: #13171B; --cb-green-steel-2: #343C44;
   --cb-green-lcd: #B9D3A1;  --cb-green-amber: #0D2A0D; --cb-green-amber-2: #25451F;
   --cb-red-case: #26292D;   --cb-red-bar: #2E3136;   --cb-red-steel: #E6E8EB;   --cb-red-steel-2: #B3BAC2;
