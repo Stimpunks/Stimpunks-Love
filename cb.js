@@ -10725,8 +10725,8 @@
   /* ONE PICKER UNDER EACH MESSAGE BOX, WITH A TAB FOR EACH THING IT HOLDS
      (Ryan's ask, 2026-11-06, after Stoat's and Discord's): GIFs (the
      channel's only), Stickers and Emoji, the ARIA tabs pattern, opened by
-     the field's icon for that tab and shut by Close, Escape or the same icon
-     again. Each tab is filled when it is opened and emptied when it is left,
+     the field's icon for that tab and shut by Close, Escape, the same icon
+     again or a press outside (Ryan's ask, 2026-12-31). Each tab is filled when it is opened and emptied when it is left,
      so nothing is fetched for a tab nobody looks at, and nothing in it moves.
      `where` is 'channel' or 'dm'; `say` is the box an emoji goes into. */
   var PICK_TABS = {
@@ -10807,6 +10807,8 @@
     if (p.tab && p.tab !== k) this.pickerFill(p, p.tab, false);
     p.tab = k;
     p.picker.hidden = false;
+    var me = this;
+    if (!p.off) p.off = outside([p.picker, p.tools], function () { me.pickerClose(where); });
     Object.keys(p.panels).forEach(function (n) {
       var on = n === k;
       p.panels[n].hidden = !on;
@@ -10838,6 +10840,7 @@
     var p = this.pk && this.pk[where];
     if (!p || !p.tab) return;
     var k = p.tab;
+    if (p.off) { p.off(); p.off = null; }
     this.pickerFill(p, k, false);
     p.tab = null;
     p.picker.hidden = true;
