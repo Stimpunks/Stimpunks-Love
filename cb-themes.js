@@ -2158,6 +2158,100 @@
     }
   };
 
+  /* LUNAR NEW YEAR (Ryan, 2027-01-01): red lanterns strung under the bar, a long
+     dragon after its pearl along the foot and down both sides, and plum blossom
+     on every divider. Nobody is drawn carrying the dragon, and there are no
+     firecrackers, because nothing on the radio bangs. */
+  /* A DRAGON ALONG A LINE: pts run from its tail to its neck, close together,
+     and R is half as thick as it is. Its body, belly, fins and scales are each
+     one path; the head is LN_HEAD, drawn facing right round its own neck. */
+  function lnBody(pts, R) {
+    var n = pts.length - 1, up = [], down = [], mid = [], fins = '', scales = '', every = Math.max(2, Math.round(.85 * R / Math.max(.1, Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]))));
+    pts.forEach(function (p, i) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], t = Math.atan2(b[1] - a[1], b[0] - a[0]), q = i / n;
+      var r = R * (q < .5 ? .14 + .86 * Math.sin(q * Math.PI) : 1), ux = Math.sin(t), uy = -Math.cos(t), bx = Math.cos(t), by = Math.sin(t);
+      function off(k, back) { return f(p[0] + ux * r * k - bx * r * (back || 0)) + ' ' + f(p[1] + uy * r * k - by * r * (back || 0)); }
+      up.push(off(1)); down.push(off(-1)); mid.push(off(-.45));
+      if (i && i < n && i % every === 0) {
+        fins += 'M' + off(.85, .55) + 'L' + off(1.7, .6) + 'L' + off(.85, -.4) + 'Z';
+        scales += 'M' + off(.62, .35) + 'Q' + off(.2, -.35) + ' ' + off(-.3, .35);
+      }
+    });
+    return { body: 'M' + up.join('L') + 'L' + down.slice().reverse().join('L') + 'Z', belly: 'M' + mid.join('L') + 'L' + down.slice().reverse().join('L') + 'Z', fins: fins, scales: scales };
+  }
+  // [path, its ink, and for a line how thick]
+  var LN_HEAD = [
+    ['M-2-7Q-8-9-13-5-9-5-8-3-13-2-14 2-9 0-7.5 2-11 4-11 8-7 4.6-4 6L1 4V-6Z', '--cb-lunar-jade'],
+    ['M-1-6.4Q-4-12-10-13.4-5-14.6-.4-11.4L-1.6-15Q2.4-11.6 2.6-6.6Z', '--cb-lunar-gold'],
+    ['M-4 3.4Q2 9 9.4 7.2 12.4 6.2 12 4.4L3 2.6Z', '--cb-lunar-shade'],
+    ['M-5-3Q-3-8 3-7.2 6.4-6.6 7.8-4 11-5.2 13.6-3.6 15.4-1.4 13.8 1 10 3.8 3 3.4L-4 4Q-7 1-5-3Z', '--cb-lunar-red'],
+    ['M4.6 3.3L5.4 5.1 6.2 3.3ZM8 3L8.8 4.9 9.7 2.6ZM11.4 1.9L12 3.8 13 .9Z', '--cb-lunar-steel'],
+    ['M-.4-6.6Q3-9.6 7-6.6 4.6-6.4 3.6-5Z', '--cb-lunar-gold'],
+    ['M1.2-3.6A2 1.9 0 1 0 5.2-3.6 2 1.9 0 1 0 1.2-3.6Z', '--cb-lunar-steel'],
+    ['M2.8-3.5A1 1.15 0 1 0 4.8-3.5 1 1.15 0 1 0 2.8-3.5ZM11.8-2.1A.6.45 0 1 0 13-2.1.6.45 0 1 0 11.8-2.1Z', '--cb-lunar-line'],
+    ['M-2.5.4A1.5 1 0 1 0 .5.4 1.5 1 0 1 0-2.5.4Z', '--cb-lunar-pink'],
+    ['M12.6.4Q17 3 16 8M11 1.2Q14 5 11.6 10', '--cb-lunar-gold', .5],
+    ['M3 2.7Q8 3.6 13 1.1', '--cb-lunar-line', .4],
+    ['M1 7.2Q3 11 1.4 13.4 5 11.6 5.4 7.8ZM-3 6Q-2.4 9.8-4.6 11.6-.6 10.6.6 7Z', '--cb-lunar-jade']
+  ];
+  function lnDragon(svg, x0, len, y, R, amp) {
+    var pts = [], n = Math.round(len / (R * .4)), i, x;
+    for (i = 0; i <= n; i++) { x = x0 + len * i / n; pts.push([x, y + amp * Math.sin((x - x0) / (R * 6.5))]); }
+    var g = group(svg, {}, { cls: 'art-hover', d: 0, t: 8 }), b = lnBody(pts, R), a = pts[0], z = pts[n], w = pts[n - 1];
+    add(g, 'path', { d: 'M' + f(a[0] + R) + ' ' + f(a[1] - R * .2) + 'q' + f(-2 * R) + ' ' + f(-2 * R) + ' ' + f(-3.4 * R) + ' ' + f(-R) + 'q' + f(1.4 * R) + ' ' + f(.6 * R) + ' ' + f(1.2 * R) + ' ' + f(R) + 'q' + f(-1.2 * R) + ' ' + f(.4 * R) + ' ' + f(-1.4 * R) + ' ' + f(1.6 * R) + 'q' + f(2 * R) + ' 0 ' + f(3.6 * R) + ' ' + f(-1.4 * R) + 'Z' }, { fill: '--cb-lunar-jade' });
+    add(g, 'path', { d: b.fins }, { fill: '--cb-lunar-jade' });
+    add(g, 'path', { d: b.body }, { fill: '--cb-lunar-red' });
+    add(g, 'path', { d: b.belly }, { fill: '--cb-lunar-gold' });
+    add(g, 'path', { d: b.scales }, { stroke: '--cb-lunar-gold', sw: at(R * .12, .3) });
+    var h = group(g, { transform: 'translate(' + f(z[0] + R * .5) + ' ' + f(z[1]) + ') rotate(' + f(Math.atan2(z[1] - w[1], z[0] - w[0]) * 40) + ') scale(' + (R / 4.4).toFixed(3) + ')' });
+    LN_HEAD.forEach(function (q) { add(h, 'path', { d: q[0] }, q[2] ? { stroke: q[1], sw: q[2] } : { fill: q[1] }); });
+    // the pearl it is after
+    add(svg, 'circle', { cx: f(z[0] + R * 6.4), cy: f(y), r: f(R * 1.1), 'fill-opacity': '.3' }, { fill: '--cb-lunar-glow', cls: 'art-glow', t: 6 });
+    add(svg, 'circle', { cx: f(z[0] + R * 6.4), cy: f(y), r: f(R * .6) }, { fill: '--cb-lunar-glow' });
+  }
+  function lnPlum(svg, x, y, R, rot) {
+    var g = group(svg, { transform: 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + (R / 10).toFixed(3) + ')' });
+    for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5; add(g, 'circle', { cx: f(5.6 * Math.cos(a)), cy: f(5.6 * Math.sin(a)), r: 4.8 }, { fill: '--cb-lunar-blossom' }); }
+    add(g, 'circle', { r: 3 }, { fill: '--cb-lunar-pink' });
+  }
+  function lnLantern(svg, x, top, y, k, d) {
+    add(svg, 'path', { d: 'M' + f(x) + ' ' + f(top) + 'V' + f(y - 6 * k) }, { stroke: '--cb-lunar-gold', sw: at(.5 * k, .5) });
+    add(svg, 'circle', { cx: f(x), cy: f(y), r: f(10 * k), 'fill-opacity': '.2' }, { fill: '--cb-lunar-glow', cls: 'art-glow', d: d, t: 7 });
+    var g = group(svg, {}, { cls: 'art-sway', d: d, t: 7 });
+    add(g, 'ellipse', { cx: f(x), cy: f(y), rx: f(6.4 * k), ry: f(5 * k) }, { fill: '--cb-lunar-red', stroke: '--cb-lunar-gold', sw: at(.4 * k, .4) });
+    add(g, 'ellipse', { cx: f(x), cy: f(y), rx: f(2.6 * k), ry: f(5 * k) }, { fill: '--cb-lunar-glow', stroke: '--cb-lunar-gold', sw: at(.4 * k, .4) });
+    add(g, 'path', { d: 'M' + f(x - 2.8 * k) + ' ' + f(y - 6 * k) + 'h' + f(5.6 * k) + 'v' + f(1.4 * k) + 'h' + f(-5.6 * k) + 'ZM' + f(x - 2.8 * k) + ' ' + f(y + 4.6 * k) + 'h' + f(5.6 * k) + 'v' + f(1.4 * k) + 'h' + f(-5.6 * k) + 'Z' }, { fill: '--cb-lunar-gold' });
+    add(g, 'path', { d: 'M' + f(x - .8 * k) + ' ' + f(y + 6.6 * k) + 'h' + f(1.6 * k) + 'l' + f(.6 * k) + ' ' + f(4.4 * k) + 'h' + f(-2.8 * k) + 'Z' }, { fill: '--cb-lunar-red' });
+  }
+  function lnRun(c, r) {
+    // As many dragons as the strip has room for, one after another.
+    var R = Math.min(c.h * .15, 6), len = Math.min(c.w * .7, R * 60), x;
+    for (x = R * 6 + r() * 20; x + len * .5 < c.w; x += len + R * 22 + r() * 40) lnDragon(c.svg, x, Math.min(len, c.w - x - R * 9), c.h * .5, R, c.h * .14);
+    for (x = r() * 20; x < c.w; x += 24 + r() * 30) add(c.svg, 'ellipse', { cx: f(x), cy: f(c.h * (.1 + r() * .8)), rx: f(at(1.6 * c.s, 1)), ry: f(at(.9 * c.s, .6)) }, { fill: r() < .6 ? '--cb-lunar-blossom' : '--cb-lunar-pink' });
+  }
+  T.lunar = {
+    band: function (c, r) {
+      var h = c.h, w = c.w, x, i, k, gap;
+      if (c.kind === 'left' || c.kind === 'right') { lnRun(c, r); return; }
+      if (c.kind === 'divider') {
+        add(c.svg, 'path', { d: wave(w, h * .5, h * .12, 26, .4) }, { stroke: '--cb-lunar-branch', sw: at(h * .1, 1) });
+        for (x = 10 + r() * 14, i = 0; x < w - 4; x += 20 + r() * 26, i++) {
+          if (i % 4 === 3) add(c.svg, 'circle', { cx: f(x), cy: f(h * .5), r: f(at(h * .14, 1.4)) }, { fill: '--cb-lunar-pink' });
+          else lnPlum(c.svg, x, h * (.42 + r() * .16), at(h * .36, 3.4), r() * 72);
+        }
+        return;
+      }
+      if (h >= 60) hdStars(c, r, '--cb-steel', .8);
+      k = Math.min(h / 24, 3); gap = 30 * k;
+      add(c.svg, 'path', { d: wave(w, h * .07, h * .03, 50, 0) }, { stroke: '--cb-lunar-gold', sw: at(.5 * k, .6) });
+      for (x = gap * .4, i = 0; x < w; x += gap, i++) {
+        lnLantern(c.svg, x, h * .07, h * (i % 2 ? .5 : .42), k * .92, i * .7 % 5);
+        if (x + gap * .5 < w) lnPlum(c.svg, x + gap * .5, h * (.5 + r() * .25), at(2.6 * k, 2.4), r() * 72);
+      }
+    },
+    foot: function (c, r) { lnRun(c, r); }
+  };
+
   /* BLACK LEATHER LAGOON (2026-10-18), after the street's room and The Cramps,
      to pair with the profile effect of the same name: black water with the
      screen's acid light lying along its edge, reeds with cattails, bats, and now

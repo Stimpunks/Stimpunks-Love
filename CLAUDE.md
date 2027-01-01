@@ -5988,8 +5988,8 @@ key; the button is hidden while none is on, by the reader's own date. **A new se
 drawn in its holiday theme's declared `--cb-*` inks as `I('kwanzaa-gold')`. **The holidays overlap, so more than one opens a menu**: the
 friendly edit is showing only "the main one", which picks somebody's holiday for them. **The hanukkiah's candles are the night's and
 the kinara's the day's** (Hanukkah off the browser's Hebrew calendar; Diwali and Lunar New Year off lists held to the new moon, which have to be added to: the
-browser's own Chinese calendar has 2027 and 2030 a day out, so the friendly edit of using it is wrong). Lunar New Year has no radio
-theme, so `--cb-lunar-*` is its picture's alone, and it has no firecrackers and no moon.
+browser's own Chinese calendar has 2027 and 2030 a day out, so the friendly edit of using it is wrong). Lunar New Year's theme and profile effect came after its cheer, in the same
+`--cb-lunar-*` inks, and it has no firecrackers and no moon.
 Each keeps its profile effect's refusals. `cheer.js` is fetched on the press, seen only by whoever pressed, and keeps and sends nothing.
 A light comes up once and breathes by a tenth; a firework's brightness comes only from `light()`. Gentle and the low-stimulation modes
 get a still picture with the same words, in four of a mode's tones (`toned()`), because in one a carved face disappears. **While it is up

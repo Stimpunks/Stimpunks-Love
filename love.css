@@ -1789,11 +1789,11 @@
   --cb-newyear-silver: #DDE3EE; --cb-newyear-pink: #FF6FB5; --cb-newyear-cyan: #5BE0F0; --cb-newyear-violet: #A98BFF;
   --cb-newyear-green: #7EEA8E; --cb-newyear-orange: #FFA552; --cb-newyear-rim: #C9A33A; --cb-newyear-hand: #1B1D44;
   --cb-newyear-sky: #1A1E52;
-  /* LUNAR NEW YEAR (2027-01-01), the chat page's seasonal cheer alone (cheer.js):
-     it has no radio theme, so these are only its sign's four and its picture's
-     inks. The sign's amber, amber-2 and steel carry its words on its bar; none
-     of the rest carries a word but the gold character on red. */
-  --cb-lunar-bar: #2B0710; --cb-lunar-steel: #FFF3E0; --cb-lunar-amber: #FFD25E; --cb-lunar-amber-2: #FFAE9C;
+  /* LUNAR NEW YEAR (2027-01-01), first a season of the chat page's cheer
+     (cheer.js) and the same night a radio theme and a profile effect, all three
+     in these: the theme's seven, then the drawings' inks, which carry no word. */
+  --cb-lunar-case: #3A0E1A; --cb-lunar-bar: #2B0710; --cb-lunar-steel: #FFF3E0; --cb-lunar-steel-2: #E8BCAA;
+  --cb-lunar-amber: #FFD25E; --cb-lunar-amber-2: #FFAE9C;
   --cb-lunar-lcd: #18060E; --cb-lunar-sky: #5A1226; --cb-lunar-red: #E0322B; --cb-lunar-shade: #A01B20;
   --cb-lunar-gold: #F2B93B; --cb-lunar-rim: #B97F1E; --cb-lunar-glow: #FFE3A0; --cb-lunar-blossom: #FFC2CF;
   --cb-lunar-pink: #F0728F; --cb-lunar-branch: #7A4B38; --cb-lunar-orange: #F58A1F; --cb-lunar-leaf: #3E8E4A;
@@ -5480,43 +5480,44 @@ html[data-low] {
   --cb-newyear-steel-2: var(--low-quiet); --cb-newyear-lcd: var(--low-plate); --cb-newyear-amber: var(--low-ink); --cb-newyear-amber-2: var(--low-quiet);
   --cb-newyear-gold: var(--low-line); --cb-newyear-silver: var(--low-line); --cb-newyear-pink: var(--low-line); --cb-newyear-cyan: var(--low-line);
   --cb-newyear-violet: var(--low-line); --cb-newyear-green: var(--low-line); --cb-newyear-orange: var(--low-line); --cb-newyear-rim: var(--low-line);
-  --cb-newyear-hand: var(--low-line); --cb-newyear-sky: var(--low-line); --cb-lunar-bar: var(--low-plate); --cb-lunar-steel: var(--low-ink);
-  --cb-lunar-amber: var(--low-ink); --cb-lunar-amber-2: var(--low-quiet); --cb-lunar-lcd: var(--low-plate); --cb-lunar-sky: var(--low-line);
-  --cb-lunar-red: var(--low-line); --cb-lunar-shade: var(--low-line); --cb-lunar-gold: var(--low-line); --cb-lunar-rim: var(--low-line);
-  --cb-lunar-glow: var(--low-line); --cb-lunar-blossom: var(--low-line); --cb-lunar-pink: var(--low-line); --cb-lunar-branch: var(--low-line);
-  --cb-lunar-orange: var(--low-line); --cb-lunar-leaf: var(--low-line); --cb-lunar-jade: var(--low-line); --cb-lunar-line: var(--low-line);
-  --cb-mordor-lava: var(--low-line); --cb-mordor-glow: var(--low-line); --cb-mordor-rock: var(--low-line); --cb-mordor-ash: var(--low-line);
-  --cb-mordor-wraith: var(--low-line); --cb-mordor-rune: var(--low-line); --cb-mordor-blue: var(--low-line); --pfx-wolf-night: var(--low-line);
-  --pfx-wolf-dusk: var(--low-line); --pfx-wolf-moon: var(--low-line); --pfx-wolf-mare: var(--low-line); --pfx-wolf-halo: var(--low-line);
-  --pfx-wolf-star: var(--low-line); --pfx-wolf-cloud: var(--low-line); --pfx-wolf-ridge: var(--low-line); --pfx-wolf-rock: var(--low-line);
-  --pfx-wolf-pine: var(--low-line); --pfx-wolf-fur: var(--low-line); --pfx-wolf-fur-2: var(--low-line); --pfx-wolf-rim: var(--low-line);
-  --pfx-star-sky: var(--low-line); --pfx-star-deep: var(--low-line); --pfx-star-milky: var(--low-line); --pfx-star-milky-2: var(--low-line);
-  --pfx-star-star: var(--low-line); --pfx-star-star-2: var(--low-line); --pfx-star-star-3: var(--low-line); --pfx-star-tree: var(--low-line);
-  --pfx-star-trunk: var(--low-line); --pfx-star-lit: var(--low-line); --pfx-star-lit-2: var(--low-line); --pfx-star-flame: var(--low-line);
-  --pfx-star-flame-2: var(--low-line); --pfx-star-flame-3: var(--low-line); --pfx-star-ember: var(--low-line); --pfx-star-glow: var(--low-line);
-  --pfx-dolphin-high: var(--low-line); --pfx-dolphin-rose: var(--low-line); --pfx-dolphin-glow: var(--low-line); --pfx-dolphin-sun: var(--low-line);
-  --pfx-dolphin-sun-2: var(--low-line); --pfx-dolphin-sea: var(--low-line); --pfx-dolphin-sea-2: var(--low-line); --pfx-dolphin-dapple: var(--low-line);
-  --pfx-dolphin-dapple-2: var(--low-line); --pfx-dolphin-body: var(--low-line); --pfx-dolphin-belly: var(--low-line); --pfx-dolphin-line: var(--low-line);
-  --pfx-dolphin-spray: var(--low-line); --pfx-dolphin-gull: var(--low-line); --pfx-autumn-sky: var(--low-line); --pfx-autumn-haze: var(--low-line);
-  --pfx-autumn-bark: var(--low-line); --pfx-autumn-bark-2: var(--low-line); --pfx-autumn-red: var(--low-line); --pfx-autumn-orange: var(--low-line);
-  --pfx-autumn-gold: var(--low-line); --pfx-autumn-yellow: var(--low-line); --pfx-autumn-rust: var(--low-line); --pfx-autumn-brown: var(--low-line);
-  --pfx-autumn-grass: var(--low-line); --pfx-autumn-line: var(--low-line); --pfx-autumn-light: var(--low-line); --pfx-autumn-skin-1: var(--low-line);
-  --pfx-autumn-skin-2: var(--low-line); --pfx-autumn-skin-3: var(--low-line); --pfx-autumn-skin-4: var(--low-line); --pfx-autumn-skin-5: var(--low-line);
-  --pfx-autumn-hair-1: var(--low-line); --pfx-autumn-hair-2: var(--low-line); --pfx-autumn-hair-3: var(--low-line); --pfx-autumn-hair-4: var(--low-line);
-  --pfx-autumn-jumper-1: var(--low-line); --pfx-autumn-jumper-2: var(--low-line); --pfx-autumn-jumper-3: var(--low-line); --pfx-autumn-jumper-4: var(--low-line);
-  --pfx-autumn-chair: var(--low-line); --bj-denim: var(--low-line); --bj-seam: var(--low-line); --bj-stitch: var(--low-line);
-  --fx-case: var(--low-g); --fx-bar: var(--low-plate); --fx-text: var(--low-ink); --fx-dim: var(--low-quiet);
-  --fx-lit: var(--low-link); --fx-on: var(--low-g); --bbr-dusk: var(--low-g); --bbr-dusk-plate: var(--low-plate);
-  --bbr-dusk-ink: var(--low-ink); --bbr-dusk-quiet: var(--low-quiet); --bbr-dusk-leaf: var(--low-link); --bbr-dusk-far: var(--low-plate);
-  --bbr-dusk-near: var(--low-plate); --bbr-mist: var(--low-g); --bbr-mist-plate: var(--low-plate); --bbr-mist-ink: var(--low-ink);
-  --bbr-mist-quiet: var(--low-quiet); --bbr-mist-leaf: var(--low-link); --bbr-mist-far: var(--low-plate); --bbr-mist-near: var(--low-plate);
-  --cb-warmlight-case: var(--low-g); --cb-warmlight-bar: var(--low-plate); --cb-warmlight-steel: var(--low-ink); --cb-warmlight-steel-2: var(--low-quiet);
-  --cb-warmlight-lcd: var(--low-plate); --cb-warmlight-amber: var(--low-ink); --cb-warmlight-amber-2: var(--low-quiet); --cb-cooldark-case: var(--low-g);
-  --cb-cooldark-bar: var(--low-plate); --cb-cooldark-steel: var(--low-ink); --cb-cooldark-steel-2: var(--low-quiet); --cb-cooldark-lcd: var(--low-plate);
-  --cb-cooldark-amber: var(--low-ink); --cb-cooldark-amber-2: var(--low-quiet); --cb-plantgreen-case: var(--low-g); --cb-plantgreen-bar: var(--low-plate);
-  --cb-plantgreen-steel: var(--low-ink); --cb-plantgreen-steel-2: var(--low-quiet); --cb-plantgreen-lcd: var(--low-plate); --cb-plantgreen-amber: var(--low-ink);
-  --cb-plantgreen-amber-2: var(--low-quiet); --cb-redlight-case: var(--low-g); --cb-redlight-bar: var(--low-plate); --cb-redlight-steel: var(--low-ink);
-  --cb-redlight-steel-2: var(--low-quiet); --cb-redlight-lcd: var(--low-plate); --cb-redlight-amber: var(--low-ink); --cb-redlight-amber-2: var(--low-quiet);
+  --cb-newyear-hand: var(--low-line); --cb-newyear-sky: var(--low-line); --cb-lunar-case: var(--low-g); --cb-lunar-bar: var(--low-plate);
+  --cb-lunar-steel: var(--low-ink); --cb-lunar-steel-2: var(--low-quiet); --cb-lunar-amber: var(--low-ink); --cb-lunar-amber-2: var(--low-quiet);
+  --cb-lunar-lcd: var(--low-plate); --cb-lunar-sky: var(--low-line); --cb-lunar-red: var(--low-line); --cb-lunar-shade: var(--low-line);
+  --cb-lunar-gold: var(--low-line); --cb-lunar-rim: var(--low-line); --cb-lunar-glow: var(--low-line); --cb-lunar-blossom: var(--low-line);
+  --cb-lunar-pink: var(--low-line); --cb-lunar-branch: var(--low-line); --cb-lunar-orange: var(--low-line); --cb-lunar-leaf: var(--low-line);
+  --cb-lunar-jade: var(--low-line); --cb-lunar-line: var(--low-line); --cb-mordor-lava: var(--low-line); --cb-mordor-glow: var(--low-line);
+  --cb-mordor-rock: var(--low-line); --cb-mordor-ash: var(--low-line); --cb-mordor-wraith: var(--low-line); --cb-mordor-rune: var(--low-line);
+  --cb-mordor-blue: var(--low-line); --pfx-wolf-night: var(--low-line); --pfx-wolf-dusk: var(--low-line); --pfx-wolf-moon: var(--low-line);
+  --pfx-wolf-mare: var(--low-line); --pfx-wolf-halo: var(--low-line); --pfx-wolf-star: var(--low-line); --pfx-wolf-cloud: var(--low-line);
+  --pfx-wolf-ridge: var(--low-line); --pfx-wolf-rock: var(--low-line); --pfx-wolf-pine: var(--low-line); --pfx-wolf-fur: var(--low-line);
+  --pfx-wolf-fur-2: var(--low-line); --pfx-wolf-rim: var(--low-line); --pfx-star-sky: var(--low-line); --pfx-star-deep: var(--low-line);
+  --pfx-star-milky: var(--low-line); --pfx-star-milky-2: var(--low-line); --pfx-star-star: var(--low-line); --pfx-star-star-2: var(--low-line);
+  --pfx-star-star-3: var(--low-line); --pfx-star-tree: var(--low-line); --pfx-star-trunk: var(--low-line); --pfx-star-lit: var(--low-line);
+  --pfx-star-lit-2: var(--low-line); --pfx-star-flame: var(--low-line); --pfx-star-flame-2: var(--low-line); --pfx-star-flame-3: var(--low-line);
+  --pfx-star-ember: var(--low-line); --pfx-star-glow: var(--low-line); --pfx-dolphin-high: var(--low-line); --pfx-dolphin-rose: var(--low-line);
+  --pfx-dolphin-glow: var(--low-line); --pfx-dolphin-sun: var(--low-line); --pfx-dolphin-sun-2: var(--low-line); --pfx-dolphin-sea: var(--low-line);
+  --pfx-dolphin-sea-2: var(--low-line); --pfx-dolphin-dapple: var(--low-line); --pfx-dolphin-dapple-2: var(--low-line); --pfx-dolphin-body: var(--low-line);
+  --pfx-dolphin-belly: var(--low-line); --pfx-dolphin-line: var(--low-line); --pfx-dolphin-spray: var(--low-line); --pfx-dolphin-gull: var(--low-line);
+  --pfx-autumn-sky: var(--low-line); --pfx-autumn-haze: var(--low-line); --pfx-autumn-bark: var(--low-line); --pfx-autumn-bark-2: var(--low-line);
+  --pfx-autumn-red: var(--low-line); --pfx-autumn-orange: var(--low-line); --pfx-autumn-gold: var(--low-line); --pfx-autumn-yellow: var(--low-line);
+  --pfx-autumn-rust: var(--low-line); --pfx-autumn-brown: var(--low-line); --pfx-autumn-grass: var(--low-line); --pfx-autumn-line: var(--low-line);
+  --pfx-autumn-light: var(--low-line); --pfx-autumn-skin-1: var(--low-line); --pfx-autumn-skin-2: var(--low-line); --pfx-autumn-skin-3: var(--low-line);
+  --pfx-autumn-skin-4: var(--low-line); --pfx-autumn-skin-5: var(--low-line); --pfx-autumn-hair-1: var(--low-line); --pfx-autumn-hair-2: var(--low-line);
+  --pfx-autumn-hair-3: var(--low-line); --pfx-autumn-hair-4: var(--low-line); --pfx-autumn-jumper-1: var(--low-line); --pfx-autumn-jumper-2: var(--low-line);
+  --pfx-autumn-jumper-3: var(--low-line); --pfx-autumn-jumper-4: var(--low-line); --pfx-autumn-chair: var(--low-line); --bj-denim: var(--low-line);
+  --bj-seam: var(--low-line); --bj-stitch: var(--low-line); --fx-case: var(--low-g); --fx-bar: var(--low-plate);
+  --fx-text: var(--low-ink); --fx-dim: var(--low-quiet); --fx-lit: var(--low-link); --fx-on: var(--low-g);
+  --bbr-dusk: var(--low-g); --bbr-dusk-plate: var(--low-plate); --bbr-dusk-ink: var(--low-ink); --bbr-dusk-quiet: var(--low-quiet);
+  --bbr-dusk-leaf: var(--low-link); --bbr-dusk-far: var(--low-plate); --bbr-dusk-near: var(--low-plate); --bbr-mist: var(--low-g);
+  --bbr-mist-plate: var(--low-plate); --bbr-mist-ink: var(--low-ink); --bbr-mist-quiet: var(--low-quiet); --bbr-mist-leaf: var(--low-link);
+  --bbr-mist-far: var(--low-plate); --bbr-mist-near: var(--low-plate); --cb-warmlight-case: var(--low-g); --cb-warmlight-bar: var(--low-plate);
+  --cb-warmlight-steel: var(--low-ink); --cb-warmlight-steel-2: var(--low-quiet); --cb-warmlight-lcd: var(--low-plate); --cb-warmlight-amber: var(--low-ink);
+  --cb-warmlight-amber-2: var(--low-quiet); --cb-cooldark-case: var(--low-g); --cb-cooldark-bar: var(--low-plate); --cb-cooldark-steel: var(--low-ink);
+  --cb-cooldark-steel-2: var(--low-quiet); --cb-cooldark-lcd: var(--low-plate); --cb-cooldark-amber: var(--low-ink); --cb-cooldark-amber-2: var(--low-quiet);
+  --cb-plantgreen-case: var(--low-g); --cb-plantgreen-bar: var(--low-plate); --cb-plantgreen-steel: var(--low-ink); --cb-plantgreen-steel-2: var(--low-quiet);
+  --cb-plantgreen-lcd: var(--low-plate); --cb-plantgreen-amber: var(--low-ink); --cb-plantgreen-amber-2: var(--low-quiet); --cb-redlight-case: var(--low-g);
+  --cb-redlight-bar: var(--low-plate); --cb-redlight-steel: var(--low-ink); --cb-redlight-steel-2: var(--low-quiet); --cb-redlight-lcd: var(--low-plate);
+  --cb-redlight-amber: var(--low-ink); --cb-redlight-amber-2: var(--low-quiet);
 }
 /* low:remap:end */
 

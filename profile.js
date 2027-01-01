@@ -141,7 +141,7 @@
     ['autumn', 'Autumn Falls'], ['cloudcity', 'Cloud City'], ['muchness', 'Bring Your Muchness'],
     ['pumpkinpatch', 'Pumpkin Patch'], ['ghosts', 'Friendly Ghosts'], ['bats', 'Bats'],
     ['muertos', 'D\u00eda de Muertos'], ['diwali', 'Diwali'], ['thanksgiving', 'Thanksgiving'], ['hanukkah', 'Hanukkah'], ['christmas', 'Christmas'],
-    ['kwanzaa', 'Kwanzaa'], ['newyear', 'New Year\u2019s']
+    ['kwanzaa', 'Kwanzaa'], ['newyear', 'New Year\u2019s'], ['lunar', 'Lunar New Year']
   ];
   /* profile:effects:end */
   /* AN EFFECT AFTER SOMEBODY ELSE'S WORK SAYS WHOSE, on the card it is on and
@@ -4558,6 +4558,143 @@
     pass: { motif: 'nyconfetti', from: 'top', n: 6, size: 16, t: 26, drift: 14 }
   };
   /* effect:newyear:end */
+
+  /* effect:lunar:begin */
+  /* LUNAR NEW YEAR (Ryan, 2027-01-01), in the Lunar New Year theme's declared
+     --cb-lunar-* inks. The still part is a night over the banner with lanterns
+     strung across it, a dragon after its pearl, and plum blossom. The opening:
+     the night comes up, red lanterns come down across the top and light one
+     after another, a dragon rises winding up the middle of the profile, and
+     plum petals float up past it. No moon, because the day is a new moon, and
+     no firecrackers, because nothing here bangs. Nobody is drawn carrying the
+     dragon. The pass is plum blossom. */
+  /* A DRAGON ALONG A LINE: pts run from its tail to its neck, close together,
+     and R is half as thick as it is. Its body, belly, fins and scales are each
+     one path; the head is LN_HEAD, drawn facing right round its own neck. */
+  function lnBody(pts, R) {
+    var n = pts.length - 1, up = [], down = [], mid = [], fins = '', scales = '', every = Math.max(2, Math.round(.85 * R / Math.max(.1, Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]))));
+    pts.forEach(function (p, i) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], t = Math.atan2(b[1] - a[1], b[0] - a[0]), q = i / n;
+      var r = R * (q < .5 ? .14 + .86 * Math.sin(q * Math.PI) : 1), ux = Math.sin(t), uy = -Math.cos(t), bx = Math.cos(t), by = Math.sin(t);
+      function off(k, back) { return f(p[0] + ux * r * k - bx * r * (back || 0)) + ' ' + f(p[1] + uy * r * k - by * r * (back || 0)); }
+      up.push(off(1)); down.push(off(-1)); mid.push(off(-.45));
+      if (i && i < n && i % every === 0) {
+        fins += 'M' + off(.85, .55) + 'L' + off(1.7, .6) + 'L' + off(.85, -.4) + 'Z';
+        scales += 'M' + off(.62, .35) + 'Q' + off(.2, -.35) + ' ' + off(-.3, .35);
+      }
+    });
+    return { body: 'M' + up.join('L') + 'L' + down.slice().reverse().join('L') + 'Z', belly: 'M' + mid.join('L') + 'L' + down.slice().reverse().join('L') + 'Z', fins: fins, scales: scales };
+  }
+  // [path, its ink, and for a line how thick]
+  var LN_HEAD = [
+    ['M-2-7Q-8-9-13-5-9-5-8-3-13-2-14 2-9 0-7.5 2-11 4-11 8-7 4.6-4 6L1 4V-6Z', '--cb-lunar-jade'],
+    ['M-1-6.4Q-4-12-10-13.4-5-14.6-.4-11.4L-1.6-15Q2.4-11.6 2.6-6.6Z', '--cb-lunar-gold'],
+    ['M-4 3.4Q2 9 9.4 7.2 12.4 6.2 12 4.4L3 2.6Z', '--cb-lunar-shade'],
+    ['M-5-3Q-3-8 3-7.2 6.4-6.6 7.8-4 11-5.2 13.6-3.6 15.4-1.4 13.8 1 10 3.8 3 3.4L-4 4Q-7 1-5-3Z', '--cb-lunar-red'],
+    ['M4.6 3.3L5.4 5.1 6.2 3.3ZM8 3L8.8 4.9 9.7 2.6ZM11.4 1.9L12 3.8 13 .9Z', '--cb-lunar-steel'],
+    ['M-.4-6.6Q3-9.6 7-6.6 4.6-6.4 3.6-5Z', '--cb-lunar-gold'],
+    ['M1.2-3.6A2 1.9 0 1 0 5.2-3.6 2 1.9 0 1 0 1.2-3.6Z', '--cb-lunar-steel'],
+    ['M2.8-3.5A1 1.15 0 1 0 4.8-3.5 1 1.15 0 1 0 2.8-3.5ZM11.8-2.1A.6.45 0 1 0 13-2.1.6.45 0 1 0 11.8-2.1Z', '--cb-lunar-line'],
+    ['M-2.5.4A1.5 1 0 1 0 .5.4 1.5 1 0 1 0-2.5.4Z', '--cb-lunar-pink'],
+    ['M12.6.4Q17 3 16 8M11 1.2Q14 5 11.6 10', '--cb-lunar-gold', .5],
+    ['M3 2.7Q8 3.6 13 1.1', '--cb-lunar-line', .4],
+    ['M1 7.2Q3 11 1.4 13.4 5 11.6 5.4 7.8ZM-3 6Q-2.4 9.8-4.6 11.6-.6 10.6.6 7Z', '--cb-lunar-jade']
+  ];
+  function lnDragon(g, pts, R) {
+    var b = lnBody(pts, R), n = pts.length - 1, a = pts[0], a2 = pts[2], z = pts[n], w = pts[n - 3];
+    var tail = group(g, 'translate(' + f(a[0]) + ' ' + f(a[1]) + ') rotate(' + f(Math.atan2(a2[1] - a[1], a2[0] - a[0]) * 180 / Math.PI) + ') scale(' + k3(R * .55) + ')');
+    tail.appendChild(svgEl('path', { d: 'M1-.2Q-1-2.2-3-1.4-1.8-.8-1.8 0-3 .4-3.2 2-1 1.8 1 .3Z' }, { fill: '--cb-lunar-jade' }));
+    g.appendChild(svgEl('path', { d: b.fins }, { fill: '--cb-lunar-jade' }));
+    g.appendChild(svgEl('path', { d: b.body }, { fill: '--cb-lunar-red' }));
+    g.appendChild(svgEl('path', { d: b.belly }, { fill: '--cb-lunar-gold' }));
+    g.appendChild(svgEl('path', { d: b.scales }, { stroke: '--cb-lunar-gold', sw: f(Math.max(.3, R * .12)) }));
+    var t = Math.atan2(z[1] - w[1], z[0] - w[0]) * 180 / Math.PI;
+    var h = group(g, 'translate(' + f(z[0]) + ' ' + f(z[1]) + ') rotate(' + f(t * .5) + ') scale(' + k3(R / 4.3) + ')');
+    LN_HEAD.forEach(function (q) { h.appendChild(svgEl('path', { d: q[0] }, q[2] ? { stroke: q[1], sw: q[2] } : { fill: q[1] })); });
+  }
+  function lnPearl(g, x, y, r) {
+    g.appendChild(svgEl('circle', { cx: f(x), cy: f(y), r: f(r * 2.4), 'fill-opacity': '.2' }, { fill: '--cb-lunar-glow', cls: 'fx-breathe', t: 7 }));
+    g.appendChild(svgEl('circle', { cx: f(x), cy: f(y), r: f(r) }, { fill: '--cb-lunar-glow' }));
+  }
+  function lnPlum(g, x, y, R, rot) {
+    var q = group(g, 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + k3(R / 10) + ')');
+    for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5; q.appendChild(svgEl('circle', { cx: f(5.6 * Math.cos(a)), cy: f(5.6 * Math.sin(a)), r: 4.8 }, { fill: '--cb-lunar-blossom' })); }
+    q.appendChild(svgEl('circle', { r: 3 }, { fill: '--cb-lunar-pink' }));
+    for (i = 0; i < 6; i++) { a = i * Math.PI / 3 + .3; q.appendChild(svgEl('circle', { cx: f(5 * Math.cos(a)), cy: f(5 * Math.sin(a)), r: .8 }, { fill: '--cb-lunar-gold' })); }
+  }
+  // A lantern, its middle at x y and hung from top; o.lit lights it in the opening.
+  function lnLantern(g, x, top, y, k, o) {
+    o = o || {};
+    if (top != null) g.appendChild(svgEl('path', { d: 'M' + f(x) + ' ' + f(top) + 'V' + f(y - 6 * k) }, { stroke: '--cb-lunar-gold', sw: f(Math.max(.4, .4 * k)) }));
+    g.appendChild(svgEl('ellipse', { cx: f(x), cy: f(y), rx: f(6.4 * k), ry: f(5 * k) }, { fill: '--cb-lunar-shade' }));
+    var w = svgEl('g', {}, { cls: o.lit || 'fx-breathe', d: o.d || 0, t: o.lit ? null : 8 });
+    w.style.removeProperty('fill');
+    w.appendChild(svgEl('circle', { cx: f(x), cy: f(y), r: f(11 * k), 'fill-opacity': '.16' }, { fill: '--cb-lunar-glow' }));
+    w.appendChild(svgEl('ellipse', { cx: f(x), cy: f(y), rx: f(6.4 * k), ry: f(5 * k) }, { fill: '--cb-lunar-red' }));
+    w.appendChild(svgEl('ellipse', { cx: f(x), cy: f(y), rx: f(2.6 * k), ry: f(4.8 * k) }, { fill: '--cb-lunar-glow' }));
+    g.appendChild(w);
+    [6.4, 4.4, 2.2].forEach(function (rx) { g.appendChild(svgEl('ellipse', { cx: f(x), cy: f(y), rx: f(rx * k), ry: f(5 * k) }, { stroke: '--cb-lunar-gold', sw: f(Math.max(.25, .3 * k)) })); });
+    g.appendChild(svgEl('path', { d: 'M' + f(x - 2.8 * k) + ' ' + f(y - 6.2 * k) + 'h' + f(5.6 * k) + 'v' + f(1.4 * k) + 'h' + f(-5.6 * k) + 'ZM' + f(x - 2.8 * k) + ' ' + f(y + 4.8 * k) + 'h' + f(5.6 * k) + 'v' + f(1.4 * k) + 'h' + f(-5.6 * k) + 'Z' }, { fill: '--cb-lunar-gold' }));
+    g.appendChild(svgEl('path', { d: 'M' + f(x - .8 * k) + ' ' + f(y + 6.8 * k) + 'h' + f(1.6 * k) + 'l' + f(.7 * k) + ' ' + f(5 * k) + 'h' + f(-3 * k) + 'Z' }, { fill: '--cb-lunar-red' }));
+  }
+  function lnEnvelope(g, x, base, k, rot) {
+    var q = group(g, 'translate(' + f(x) + ' ' + f(base) + ') rotate(' + f(rot) + ') scale(' + k3(k) + ')');
+    q.appendChild(svgEl('path', { d: 'M-4-12H4V0H-4Z' }, { fill: '--cb-lunar-red' }));
+    q.appendChild(svgEl('path', { d: 'M-4-12H4V-9.6Q0-6.6-4-9.6Z' }, { fill: '--cb-lunar-shade' }));
+    q.appendChild(svgEl('circle', { cx: 0, cy: -5.2, r: 2 }, { fill: '--cb-lunar-gold' }));
+    q.appendChild(svgEl('path', { d: 'M-3.4-.9H3.4M-3.4-1.7H3.4' }, { stroke: '--cb-lunar-gold', sw: .3 }));
+  }
+  function lnTangerines(g, x, base, r) {
+    [[-1, 0], [1, 0], [0, 1.66]].forEach(function (p) { g.appendChild(svgEl('ellipse', { cx: f(x + p[0] * r), cy: f(base - r * .92 - p[1] * r), rx: f(r), ry: f(r * .92) }, { fill: '--cb-lunar-orange', stroke: '--cb-lunar-rim', sw: f(r * .07) })); });
+    g.appendChild(svgEl('ellipse', { cx: f(x + r * .45), cy: f(base - r * 3.6), rx: f(r * .5), ry: f(r * .2) }, { fill: '--cb-lunar-leaf' }));
+    g.appendChild(svgEl('ellipse', { cx: f(x - r * .3), cy: f(base - r * 3.6), rx: f(r * .36), ry: f(r * .17) }, { fill: '--cb-lunar-leaf' }));
+  }
+  function lnAlong(x0, x1, y, amp, len, n) {
+    var pts = [], i, x;
+    for (i = 0; i <= n; i++) { x = x0 + (x1 - x0) * i / n; pts.push([x, y + amp * Math.sin((x - x0) / len)]); }
+    return pts;
+  }
+  function lnScene() {
+    var b = hdBanner([[0, 1, { stop: '--cb-lunar-bar' }], [1, 1, { stop: '--cb-lunar-sky' }]]), j;
+    hdDots(b.g, 14, 2310, '--cb-lunar-steel', 140, 236, 24, 60);
+    b.g.appendChild(svgEl('path', { d: 'M130 2Q255 12 380 2' }, { stroke: '--cb-lunar-gold', sw: .7 }));
+    [[172, 20], [214, 27], [256, 21], [298, 27], [340, 20], [376, 26]].forEach(function (l, i) { lnLantern(b.g, l[0], 5, l[1], 1.25, { d: i * .9 }); });
+    b.g.appendChild(svgEl('path', { d: 'M384 104Q350 98 330 106T286 104M344 100Q336 92 322 94' }, { stroke: '--cb-lunar-branch', sw: 2.4 }));
+    [[330, 105, 6], [308, 106, 5], [287, 104, 5.4], [322, 94, 4.6], [352, 100, 6], [372, 103, 5]].forEach(function (p, i) { lnPlum(b.g, p[0], p[1], p[2], i * 25); });
+    lnDragon(b.g, lnAlong(176, 322, 68, 9, 20, 90), 6.4);
+    lnPearl(b.g, 362, 62, 4);
+    for (j = 0; j < 9; j++) b.g.appendChild(svgEl('ellipse', { cx: f(150 + rnd(j + 2340) * 225), cy: f(44 + rnd(j + 2360) * 60), rx: 1.8, ry: 1 }, { fill: j % 3 ? '--cb-lunar-blossom' : '--cb-lunar-pink' }));
+    return b.s;
+  }
+  function lnMoment() {
+    var box = el('div', 'pf-fx__moment'), pts = [], i, q, top, foot, mid;
+    hdSky(box, [[0, .95, { stop: '--cb-lunar-bar' }], [1, .9, { stop: '--cb-lunar-sky' }]], '--cb-lunar-steel', 2340);
+    top = hdPart(box, 'top', 400, 90);
+    top.appendChild(svgEl('path', { d: 'M0 3Q200 16 400 3' }, { stroke: '--cb-lunar-gold', sw: 1 }));
+    [[34, 32], [90, 46], [146, 34], [200, 48], [254, 34], [310, 46], [366, 32]].forEach(function (l, j) { lnLantern(top, l[0], 7, l[1], 2.5, { lit: 'fx-mo-hd-lit', d: Math.abs(j - 3) * .5 }); });
+    foot = hdPart(box, 'foot', 400, 120);
+    foot.appendChild(svgEl('path', { d: 'M0 106H400V120H0Z' }, { fill: '--cb-lunar-shade' }));
+    foot.appendChild(svgEl('path', { d: 'M0 106H400' }, { stroke: '--cb-lunar-gold', sw: 2 }));
+    lnTangerines(foot, 62, 107, 13); lnTangerines(foot, 338, 107, 13);
+    lnEnvelope(foot, 20, 108, 3.2, -9); lnEnvelope(foot, 104, 108, 3.2, 8); lnEnvelope(foot, 296, 108, 3.2, -8); lnEnvelope(foot, 380, 108, 3.2, 9);
+    // The dragon winds up the middle, from its tail at the foot to its head.
+    mid = hdPart(box, 'mid', 200, 240);
+    for (i = 0; i <= 150; i++) { q = i / 150; pts.push([92 + Math.sin(q * Math.PI * 2) * (64 - q * 10), 224 - 158 * (1 - Math.pow(1 - q, 1.55))]); }
+    lnDragon(mid, pts, 12.5);
+    lnPearl(mid, 166, 50, 8);
+    hdFly(box, [[10, 80, 8, -70, 0], [26, 86, -6, -76, .5], [50, 84, 8, -66, 1], [74, 86, -8, -74, 1.4], [90, 80, 4, -64, 1.9]], function (t, j) { lnPlum(t, 0, 0, 9, j * 20); });
+    return box;
+  }
+  M.lnplum = function (g) { lnPlum(g, 0, 0, 9, 0); };
+  M.lnlantern = function (g) { lnLantern(g, 0, null, -2, 1.3); };
+  M.lntangerine = function (g) { lnTangerines(g, 0, 9, 5); };
+  M.lnenvelope = function (g) { lnEnvelope(g, 0, 10, 1.6, -8); };
+  E.lunar = {
+    scene: function (box) { box.appendChild(lnScene()); box.appendChild(lnMoment()); },
+    edge: [['lnlantern', 'tl', 0, 24, 0, [18, 16]], ['lnplum', 'top', .58, 13], ['lntangerine', 'bl', 0, 22, 0, [18, -14]], ['lnenvelope', 'br', 0, 22, 0, [-16, -14]], ['lnplum', 'right', .42, 12]],
+    pass: { motif: 'lnplum', from: 'top', n: 7, size: 14, t: 28, drift: 14 }
+  };
+  /* effect:lunar:end */
 
   /* effect:muchness:begin */
   /* BRING YOUR MUCHNESS (Ryan, 2026-10-29: "Make the Esmx animation available

@@ -227,6 +227,8 @@ CB_SCHEMES = {
                           lcd="#090705", amber="#FFC44D", amber2="#FF7A6E"),
     "New Year’s": dict(case="#0E1030", bar="#090A22", steel="#F6F4FF", steel2="#C3C2E8",
                           lcd="#06071A", amber="#FFD86B", amber2="#8FE3FF"),
+    "Lunar New Year": dict(case="#3A0E1A", bar="#2B0710", steel="#FFF3E0", steel2="#E8BCAA",
+                          lcd="#18060E", amber="#FFD25E", amber2="#FFAE9C"),
 }
 CB_HIGH = "High contrast"
 # What each part carries, as the amber set's pairs below say it.
@@ -277,9 +279,6 @@ BBR = {
 # Bring Your Muchness (muchness.js, muchness.css), furniture again: the
 # fanfare for turning up to MAX GLITTER, laid over whichever room it happens
 # in. Read the note beside --much-night in love.css §2.
-# Lunar New Year, a season of the chat page's cheer with no radio theme of its own
-# (cheer.js, cheer.css). Read the note beside --cb-lunar-bar in love.css.
-LUNAR = {"bar": "#2B0710", "steel": "#FFF3E0", "amber": "#FFD25E", "amber2": "#FFAE9C", "gold": "#F2B93B", "red": "#E0322B", "shade": "#A01B20"}
 MUCH = {"night": "#1D0B33", "gold": "#FFD447", "gold-2": "#FFF3C4", "lilac": "#E9D5FF",
         "pink": "#FF6FCF", "sky": "#7FD4FF", "mint": "#7CF2C0", "violet": "#B48CFF",
         "white": "#FFFFFF", "aura": "#C08CFF"}
@@ -4552,14 +4551,11 @@ PAIRS = [
     (MUCH["white"], MUCH["night"], False, "bring your muchness: the words at the shine's brightest, on the sign's night"),
     (MUCH["lilac"], MUCH["night"], False, "bring your muchness: MAX GLITTER over the words, on the sign's night"),
     (MUCH["gold"], MUCH["night"], True, "bring your muchness: the sign's gold edge, on its night (3:1)"),
-    (LUNAR["amber"], LUNAR["bar"], False, "seasonal cheer: Happy Lunar New Year, on its sign, and the sign's edge"),
-    (LUNAR["amber2"], LUNAR["bar"], False, "seasonal cheer: the year's animal, on Lunar New Year's sign"),
-    (LUNAR["steel"], LUNAR["bar"], False, "seasonal cheer: the greetings and the way back, on Lunar New Year's sign"),
-    (LUNAR["gold"], LUNAR["shade"], True, "seasonal cheer: the gold on a red envelope and a lantern, large (3:1)"),
+    ("#F2B93B", "#A01B20", True, "Lunar New Year: the gold on a red envelope and a lantern, large (3:1)"),
     # Seasonal cheer (cheer.css), the chat page's: the line over each greeting, on
     # its sign, which is its theme's bar. CB_ROLES holds the amber and the steel.
     *[(CB_SCHEMES[n]["amber2"], CB_SCHEMES[n]["bar"], False, f"seasonal cheer: the line over the greeting, on {n}'s sign")
-      for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s")],
+      for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s", "Lunar New Year")],
     (CB_STEEL2, CB_CASE,  False, "cb: every button's border and the case's rim, held to the body "
                                  "threshold because a button you cannot find the edge of is a "
                                  "button you cannot find; and the heading over each part of the "
@@ -5090,17 +5086,6 @@ ORNAMENT = {
     "#7fd4ff": "bring your muchness: --much-sky, a spark of glitter, 11.12 on the night and 1.65 on white; outlined in the night, aria-hidden, and it carries no word.",
     "#7cf2c0": "bring your muchness: --much-mint, a spark of glitter, 13.35 on the night and 1.37 on white; outlined in the night, aria-hidden, and it carries no word.",
     "#b48cff": "bring your muchness: --much-violet, a spark of glitter, 7.09 on the night and 2.58 on white; outlined in the night, aria-hidden, and it carries no word.",
-    "#18060e": "seasonal cheer, Lunar New Year: --cb-lunar-lcd, the top of the night, the ground behind the picture, 1.06 on its sign's ground; aria-hidden, and it carries no word.",
-    "#5a1226": "seasonal cheer, Lunar New Year: --cb-lunar-sky, the night low down, 1.36 on its sign's ground; aria-hidden, and it carries no word.",
-    "#e0322b": "seasonal cheer, Lunar New Year: --cb-lunar-red, a lantern and the dragon, 4.09 on its sign's ground; aria-hidden, and it carries no word.",
-    "#b97f1e": "seasonal cheer, Lunar New Year: --cb-lunar-rim, the gold in shade, 5.36 on its sign's ground; aria-hidden, and it carries no word.",
-    "#ffc2cf": "seasonal cheer, Lunar New Year: --cb-lunar-blossom, plum blossom, 12.16 on its sign's ground; aria-hidden, and it carries no word.",
-    "#f0728f": "seasonal cheer, Lunar New Year: --cb-lunar-pink, plum blossom's heart and a falling petal, 6.58 on its sign's ground; aria-hidden, and it carries no word.",
-    "#7a4b38": "seasonal cheer, Lunar New Year: --cb-lunar-branch, the plum branch, 2.53 on its sign's ground; aria-hidden, and it carries no word.",
-    "#f58a1f": "seasonal cheer, Lunar New Year: --cb-lunar-orange, a tangerine, 7.49 on its sign's ground; aria-hidden, and it carries no word.",
-    "#3e8e4a": "seasonal cheer, Lunar New Year: --cb-lunar-leaf, a tangerine's leaf, 4.54 on its sign's ground; aria-hidden, and it carries no word.",
-    "#2fa88a": "seasonal cheer, Lunar New Year: --cb-lunar-jade, the dragon's mane and its fins' tips, 6.22 on its sign's ground; aria-hidden, and it carries no word.",
-    "#2a0910": "seasonal cheer, Lunar New Year: --cb-lunar-line, an eye, a seam and the table, 1.00 on its sign's ground; aria-hidden, and it carries no word.",
     "#c08cff": "bring your muchness: --much-aura, the glow behind Esmx, at under two thirds strength over whatever room; aria-hidden, and it carries no word.",
     "#1a2722": "bodymind break: --bbr-dusk-far, the far treeline in the dusk, 1.07 on its ground; barely there on purpose, aria-hidden, and it carries no word (the words are held against it in PAIRS).",
     "#1f2e28": "bodymind break: --bbr-dusk-near, the near treeline in the dusk, 1.17 on its ground; barely there on purpose, aria-hidden, and it carries no word (the words are held against it in PAIRS).",
@@ -7062,6 +7047,19 @@ CB_ORNAMENT = [
     ("New Year’s", "#C9A33A", "the clock's rim"),
     ("New Year’s", "#1B1D44", "the clock's hands, on its face"),
     ("New Year’s", "#1A1E52", "the midnight in the profile effect, held low on purpose"),
+    ("Lunar New Year", "#5A1226", "the night low down in the profile effect and the cheer, held low on purpose"),
+    ("Lunar New Year", "#E0322B", "a lantern, an envelope and the dragon"),
+    ("Lunar New Year", "#A01B20", "a lantern in shade and an envelope's flap, held low on purpose"),
+    ("Lunar New Year", "#F2B93B", "gold on everything"),
+    ("Lunar New Year", "#B97F1E", "gold in shade"),
+    ("Lunar New Year", "#FFE3A0", "a lantern's light and the dragon's pearl"),
+    ("Lunar New Year", "#FFC2CF", "plum blossom"),
+    ("Lunar New Year", "#F0728F", "plum blossom's heart and a petal"),
+    ("Lunar New Year", "#7A4B38", "the plum branch"),
+    ("Lunar New Year", "#F58A1F", "a tangerine"),
+    ("Lunar New Year", "#3E8E4A", "a tangerine's leaf"),
+    ("Lunar New Year", "#2FA88A", "the dragon's mane and fins"),
+    ("Lunar New Year", "#2A0910", "the dragon's eye, on its white, held low on purpose"),
 ]
 for _theme, _hex, _what in CB_ORNAMENT:
     ORNAMENT.setdefault(_hex.lower(), f"cb, {_theme}: {_what}, "
