@@ -12001,8 +12001,9 @@
 
   /* SEASONAL CHEER, on the chat page's bar (Ryan's ask, 2027-01-01): one
      button that fills your own screen with something for the season, cheer.js's
-     drawing, for a few seconds. It is there only while a season is on, by the
-     date where you are, and is hidden the rest of the year. Nothing is fetched
+     drawing, for a few seconds. WHEN NO SEASON IS ON, by the date where you
+     are, it brings up Esmx instead: muchness.js's Bring Your Muchness, the
+     fanfare for turning up to MAX GLITTER (Ryan, the same day). Nothing is fetched
      until it is pressed, it is seen by nobody but whoever pressed it, and it
      sends and keeps nothing.
 
@@ -12090,13 +12091,13 @@
     wrap.appendChild(btn);
     wrap.appendChild(said);
     // Not in the chat beside a popped-out call, which is a strip of a window.
-    wrap.hidden = !on.length || callFramed();
-    if (!on.length) return wrap;
-    btn.setAttribute('aria-label', 'Seasonal cheer: ' + on.map(function (c) { return c.name; }).join(', '));
+    wrap.hidden = callFramed();
+    btn.setAttribute('aria-label', on.length ? 'Seasonal cheer: ' + on.map(function (c) { return c.name; }).join(', ') : 'Bring your muchness');
     btn.title = btn.getAttribute('aria-label');
     if (on.length > 1) { btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function () {
-      if (on.length === 1) me.cheer(on[0]);
+      if (!on.length) me.muchness();
+      else if (on.length === 1) me.cheer(on[0]);
       else if (me.chanPop && me.chanPop.from === btn) me.chanMenuShut(true);
       else me.cheerMenu(on);
     });
@@ -12139,20 +12140,32 @@
     this.chanMenuPop(pop, items, null);
   };
   Radio.prototype.cheer = function (c) {
-    var said = this.cheerSaid;
+    this.cheerFetch('cheer', 'loveCheer', c, function () { return window.loveCheer.play(c.key, c.on(new Date())); });
+  };
+  // Esmx, when no season is on. What a screen reader hears, as a season's words are.
+  var MUCHNESS = {
+    moving: 'Bring your muchness! Esmx the Porkypine leaps up in a glow of glitter, on your screen only. Escape ends it sooner.',
+    still: 'Bring your muchness! A still picture of Esmx the Porkypine leaping, in glitter, on your screen only. Escape ends it sooner.'
+  };
+  Radio.prototype.muchness = function () {
+    this.cheerFetch('muchness', 'loveMuchness', MUCHNESS, function () { return window.loveMuchness.play(); });
+  };
+  // The file is fetched on the first press; play() answers whether it stands still, or null when it did not play.
+  Radio.prototype.cheerFetch = function (file, name, words, play) {
+    var said = this.cheerSaid, mark = 'data-love-' + file;
     function go() {
-      var still = window.loveCheer.play(c.key, c.on(new Date()));
+      var still = play();
       if (still === null) return;
       said.textContent = '';
-      setTimeout(function () { said.textContent = still ? c.still : c.moving; }, 60);
+      setTimeout(function () { said.textContent = still ? words.still : words.moving; }, 60);
     }
-    if (window.loveCheer) { go(); return; }
-    if (document.querySelector('script[data-love-cheer]')) return;
+    if (window[name]) { go(); return; }
+    if (document.querySelector('script[' + mark + ']')) return;
     var s = document.createElement('script');
-    s.src = '/cheer.js';
-    s.setAttribute('data-love-cheer', '');
-    s.addEventListener('load', function () { if (window.loveCheer) go(); });
-    s.addEventListener('error', function () { s.remove(); said.textContent = 'The cheer could not be fetched. Try again in a moment.'; });
+    s.src = '/' + file + '.js';
+    s.setAttribute(mark, '');
+    s.addEventListener('load', function () { if (window[name]) go(); });
+    s.addEventListener('error', function () { s.remove(); said.textContent = 'It could not be fetched. Try again in a moment.'; });
     document.head.appendChild(s);
   };
 

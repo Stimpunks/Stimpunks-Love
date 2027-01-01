@@ -106,6 +106,8 @@ def role_of(name, names=()):
         return "g"
     if name.startswith("--fx-"):
         return FX.get(name[5:], "line")
+    if name.startswith("--much-"):   # Bring Your Muchness: the sign, its words, the glitter
+        return {"night": "plate", "gold": "ink", "gold-2": "ink", "lilac": "ink", "white": "ink"}.get(name[7:], "line")
     if name.startswith(("--bj-", "--pfx-")):
         return "line"
     return None

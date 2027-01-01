@@ -5974,7 +5974,9 @@ alt text; the raised fist is the wave, and the arm does not move because it is n
 MAX, never on a `data-cb="off"` page (Stay Frosty says nothing moves at any setting) and never in a frame. It is silent,
 aria-hidden and pressable by nothing, a spark goes out over `FADE_FLOOR` at least so nothing flashes, it moves by
 translate and scale only, and Escape, any press, a hidden tab or turning down ends it; the dial's MAX line says "Bring
-your muchness" so the words are heard. `tools/check-muchness.py` holds all of it. **It is a profile effect too** (Ryan, the same
+your muchness" so the words are heard. `tools/check-muchness.py` holds all of it. **The one other way to bring it up is the chat's
+cheer button between seasons** (Ryan, 2027-01-01), at any setting: a still picture at Gentle and in a low-stimulation mode, where
+`--much-*` wears the mode's colours and Kaya's drawing keeps its own. **It is a profile effect too** (Ryan, the same
 day): `E.muchness` between `effect:muchness` markers in `profile.js`, the same picture, held by `make-profile.py` to the
 `--much-*` inks and a credit naming Kaya and Rainbow Leaping; its picture is `loading="lazy"`, so a profile fetches it only
 where its opening is drawn. The friendly edits are **a chime with
@@ -5984,7 +5986,8 @@ it**, **playing it on arrival at MAX "so people see it"**, **a twinkle that blin
 **SEASONAL CHEER IS A BUTTON ON THE CHAT PAGE'S BAR, AND NOTHING IN IT FLASHES.** Ryan's asks, 2027-01-01: a full screen of
 something for the season, New Year's fireworks first and then every holiday from Halloween to Kwanzaa. `CHEERS` in `cb.js` is the
 seasons (key, name, `on(d)`, the words moving and still) between `cheer:days` markers, and `SHOWS` in `cheer.js` draws each by the same
-key; the button is hidden while none is on, by the reader's own date. **A new season is an entry in both and a line in `cheer.css`**,
+key; while none is on, by the reader's own date, the button
+brings up Esmx, `muchness.js`'s fanfare (Ryan, the same day, reversing "hidden when no season is on"). **A new season is an entry in both and a line in `cheer.css`**,
 drawn in its holiday theme's declared `--cb-*` inks as `I('kwanzaa-gold')`. **The holidays overlap, so more than one opens a menu**: the
 friendly edit is showing only "the main one", which picks somebody's holiday for them. **The hanukkiah's candles are the night's and
 the kinara's the day's** (Hanukkah off the browser's Hebrew calendar; Diwali and Lunar New Year off lists held to the new moon, which have to be added to: the

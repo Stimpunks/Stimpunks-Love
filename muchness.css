@@ -137,3 +137,10 @@
   to   { transform: translateY(-5%); }
 }
 .much-fig[hidden] { display: none; }
+
+/* AT GENTLE AND IN A LOW-STIMULATION MODE: the same picture, standing. */
+.much--still.is-leaving { transition: none; }
+.much--still.is-on .much-aura, .much--still.is-on .much-spark, .much--still.is-on .much-sign,
+.much--still.is-on .much-words, .much--still.is-on .much-fig, .much--still.is-on .much-esmx { animation: none; }
+.much--still .much-aura, .much--still .much-spark, .much--still .much-sign { opacity: 1; }
+.much--still .much-fig { transform: none; }

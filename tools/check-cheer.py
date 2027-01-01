@@ -14,6 +14,8 @@ What this refuses, because each is a promise somebody may be relying on:
     that are known: Hanukkah's nights and Kwanzaa's days among them, since the
     candles are drawn by them. Diwali's list is held to the new moon, and has to
     have the next Diwali in it.
+  · NOTHING BETWEEN SEASONS: the button brings up Esmx then (Ryan, 2027-01-01),
+    muchness.js's fanfare, which check-muchness.py holds, and only on its press.
   · NOBODY'S HOLIDAY PICKED FOR THEM: when more than one is on, the button opens
     a menu of them.
   · WHAT EACH PROFILE EFFECT ALREADY REFUSES (make-profile.py): Día de Muertos
@@ -154,11 +156,14 @@ if "var DAY = [1, 3, 5, 0, 6, 4, 2];" not in js or "if (d < n) flame(" not in js
 # Only on a press.
 if len(re.findall(r"loveCheer\.play\(", cb)) != 1 or "if (on.length === 1) me.cheer(on[0]);" not in cb or "me.chanMenuShut(true); me.cheer(c);" not in cb or len(re.findall(r"\.cheer\(", cb)) != 2:
     problems.append("cb.js: the cheer plays from its button's press, or from the menu the button opens when more than one season is on, and from nowhere else.")
-if "if (chat) name.appendChild(this.cheerMake());" not in cb or "wrap.hidden = !on.length || callFramed();" not in cb:
-    problems.append("cb.js: the button is on the chat page's bar, and hidden when no season is on.")
+if "if (chat) name.appendChild(this.cheerMake());" not in cb or "wrap.hidden = callFramed();" not in cb:
+    problems.append("cb.js: the button is on the chat page's bar, and not in the chat beside a popped-out call.")
 for f in sorted(ROOT.glob("*.js")) + sorted(ROOT.glob("*.html")):
     if f.name not in ("cb.js", "cheer.js") and re.search(r"loveCheer|cheer\.js", f.read_text()) and f.name not in ("changelog.html",):
         problems.append(f"{f.name} names the cheer: it is fetched by cb.js when its button is pressed, and by nothing else.")
+
+if cb.count("if (!on.length) me.muchness();") != 1 or len(re.findall(r"\.muchness\(", cb)) != 1 or len(re.findall(r"loveMuchness\.play\(", cb)) != 1:
+    problems.append("cb.js: when no season is on, a press of the button, and nothing else here, brings up Esmx.")
 
 # Nothing flashes.
 num = {k: float(v) for k, v in re.findall(r"var (BLOOM|FADE|HOLD|APART|LIGHTING) = ([\d.]+);", js)}

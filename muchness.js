@@ -25,8 +25,11 @@
 
      · IT PLAYS ONLY WHEN SOMEBODY TURNS THE DIAL UP TO MAX, from the page's
        dial or the CB's Glitter dial, which are one setter (love.js's
-       setLevel). Never when a page opens with MAX already kept, or every page
+       setLevel), or presses the cheer button on the chat page's bar when no
+       season is on (Ryan, 2027-01-01), which works at any setting. Never when a page opens with MAX already kept, or every page
        at MAX would play it by itself, which is autoplay.
+     · AT GENTLE, AND IN A LOW-STIMULATION MODE, IT IS A STILL PICTURE, which
+       only the button can bring up there.
      · NOTHING FLASHES. A spark comes up over a few hundred milliseconds and
        goes over at least a second and a half (FADE_FLOOR), no two in step, so
        nothing crosses the flash line; Club Chronic's rule holds here too.
@@ -36,7 +39,7 @@
        none), it is aria-hidden, it ends by itself in a few seconds, and
        Escape, a press anywhere, a hidden tab or turning the dial down ends it
        at once. The words are said by the dial's own line, which says "Bring
-       your muchness" at MAX, so nobody who cannot see this misses them.
+       your muchness" at MAX, or by the button's status line, so nobody who cannot see this misses them.
      · IT MOVES BY TRANSLATE AND SCALE, never a rotation or a skew, because
        those are all check-gentle.py can read.
      · NOT ON A PAGE WHOSE <body> SAYS data-cb="off" (Stay Frosty, which says
@@ -48,6 +51,7 @@
 
   var LIFE = 4600;          // ms from the start to the end of the whole fanfare
   var FADE_FLOOR = 1500;    // ms: no spark goes out faster than this
+  var STOOD = 7000;         // ms the still picture stays
   var SPARKS = 80;
   var ALT = 'A drawing of Esmx - a porkypine (part pig, part porcupine) with a pink and green colour scheme ' +
     'for the body and a huge, trailing rainbow mohawk/spikes. The spikes trail off and separate, as if they ' +
@@ -96,26 +100,33 @@
     return s;
   }
 
+  function calm() {
+    var d = document.documentElement;
+    return d.hasAttribute('data-low') || d.getAttribute('data-intensity') === 'gentle';
+  }
+
+  // Whether it stands still, or null when it does not play.
   function play() {
-    if (host || quiet()) return;
+    if (host || quiet()) return null;
+    var still = calm();
     host = el('div');
     host.setAttribute('data-love-muchness', '');
     host.setAttribute('aria-hidden', 'true');
     var root = host.attachShadow({ mode: 'open' });
     var sheet = el('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/muchness.css?v=a363c2d48f';
+    sheet.href = '/muchness.css?v=081ac02b5d';
     root.appendChild(sheet);
 
-    stage = el('div', 'much');
+    stage = el('div', still ? 'much much--still' : 'much');
     stage.appendChild(el('div', 'much-aura'));
     var sky = el('div', 'much-sparks');
-    for (var i = 0; i < SPARKS; i++) sky.appendChild(spark(i));
+    for (var i = 0; i < (still ? SPARKS / 2 : SPARKS); i++) sky.appendChild(spark(i));
     stage.appendChild(sky);
 
     var col = el('div', 'much-col');
     var sign = el('div', 'much-sign');
-    sign.appendChild(el('span', 'much-kicker', 'MAX GLITTER'));
+    if (document.documentElement.getAttribute('data-intensity') === 'max' && !still) sign.appendChild(el('span', 'much-kicker', 'MAX GLITTER'));
     sign.appendChild(el('span', 'much-words', 'Bring Your Muchness'));
     col.appendChild(sign);
     var fig = el('div', 'much-fig');
@@ -137,7 +148,7 @@
       if (--waiting > 0 || started || !host) return;
       started = true;
       stage.classList.add('is-on');
-      timer = setTimeout(remove, LIFE);
+      timer = setTimeout(remove, still ? STOOD : LIFE);
     }
     sheet.addEventListener('load', ready);
     sheet.addEventListener('error', remove);
@@ -150,6 +161,7 @@
     document.addEventListener('visibilitychange', onHidden);
     document.addEventListener('love-intensity', onLevel);
     document.addEventListener('love-low', leave);
+    return still;
   }
 
   function onKey(e) { if (e.key === 'Escape') leave(); }

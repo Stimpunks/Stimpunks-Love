@@ -5510,14 +5510,16 @@ html[data-low] {
   --bbr-dusk: var(--low-g); --bbr-dusk-plate: var(--low-plate); --bbr-dusk-ink: var(--low-ink); --bbr-dusk-quiet: var(--low-quiet);
   --bbr-dusk-leaf: var(--low-link); --bbr-dusk-far: var(--low-plate); --bbr-dusk-near: var(--low-plate); --bbr-mist: var(--low-g);
   --bbr-mist-plate: var(--low-plate); --bbr-mist-ink: var(--low-ink); --bbr-mist-quiet: var(--low-quiet); --bbr-mist-leaf: var(--low-link);
-  --bbr-mist-far: var(--low-plate); --bbr-mist-near: var(--low-plate); --cb-warmlight-case: var(--low-g); --cb-warmlight-bar: var(--low-plate);
-  --cb-warmlight-steel: var(--low-ink); --cb-warmlight-steel-2: var(--low-quiet); --cb-warmlight-lcd: var(--low-plate); --cb-warmlight-amber: var(--low-ink);
-  --cb-warmlight-amber-2: var(--low-quiet); --cb-cooldark-case: var(--low-g); --cb-cooldark-bar: var(--low-plate); --cb-cooldark-steel: var(--low-ink);
-  --cb-cooldark-steel-2: var(--low-quiet); --cb-cooldark-lcd: var(--low-plate); --cb-cooldark-amber: var(--low-ink); --cb-cooldark-amber-2: var(--low-quiet);
-  --cb-plantgreen-case: var(--low-g); --cb-plantgreen-bar: var(--low-plate); --cb-plantgreen-steel: var(--low-ink); --cb-plantgreen-steel-2: var(--low-quiet);
-  --cb-plantgreen-lcd: var(--low-plate); --cb-plantgreen-amber: var(--low-ink); --cb-plantgreen-amber-2: var(--low-quiet); --cb-redlight-case: var(--low-g);
-  --cb-redlight-bar: var(--low-plate); --cb-redlight-steel: var(--low-ink); --cb-redlight-steel-2: var(--low-quiet); --cb-redlight-lcd: var(--low-plate);
-  --cb-redlight-amber: var(--low-ink); --cb-redlight-amber-2: var(--low-quiet);
+  --bbr-mist-far: var(--low-plate); --bbr-mist-near: var(--low-plate); --much-night: var(--low-plate); --much-gold: var(--low-ink);
+  --much-gold-2: var(--low-ink); --much-lilac: var(--low-ink); --much-pink: var(--low-line); --much-sky: var(--low-line);
+  --much-mint: var(--low-line); --much-violet: var(--low-line); --much-white: var(--low-ink); --much-aura: var(--low-line);
+  --cb-warmlight-case: var(--low-g); --cb-warmlight-bar: var(--low-plate); --cb-warmlight-steel: var(--low-ink); --cb-warmlight-steel-2: var(--low-quiet);
+  --cb-warmlight-lcd: var(--low-plate); --cb-warmlight-amber: var(--low-ink); --cb-warmlight-amber-2: var(--low-quiet); --cb-cooldark-case: var(--low-g);
+  --cb-cooldark-bar: var(--low-plate); --cb-cooldark-steel: var(--low-ink); --cb-cooldark-steel-2: var(--low-quiet); --cb-cooldark-lcd: var(--low-plate);
+  --cb-cooldark-amber: var(--low-ink); --cb-cooldark-amber-2: var(--low-quiet); --cb-plantgreen-case: var(--low-g); --cb-plantgreen-bar: var(--low-plate);
+  --cb-plantgreen-steel: var(--low-ink); --cb-plantgreen-steel-2: var(--low-quiet); --cb-plantgreen-lcd: var(--low-plate); --cb-plantgreen-amber: var(--low-ink);
+  --cb-plantgreen-amber-2: var(--low-quiet); --cb-redlight-case: var(--low-g); --cb-redlight-bar: var(--low-plate); --cb-redlight-steel: var(--low-ink);
+  --cb-redlight-steel-2: var(--low-quiet); --cb-redlight-lcd: var(--low-plate); --cb-redlight-amber: var(--low-ink); --cb-redlight-amber-2: var(--low-quiet);
 }
 /* low:remap:end */
 

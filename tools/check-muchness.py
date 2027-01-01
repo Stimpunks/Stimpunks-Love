@@ -12,7 +12,11 @@ What this refuses, because each is a promise somebody may be relying on:
 
   · THE FANFARE PLAYING BY ITSELF. love.js may call muchness() only from
     setLevel, and only when the level goes up to MAX from something else. A
-    page that opens at MAX already would otherwise play it on every page.
+    page that opens at MAX already would otherwise play it on every page. The
+    one other way is the chat page's cheer button when no season is on (Ryan,
+    2027-01-01), in cb.js, which check-cheer.py holds to its press.
+  · GENTLE MOVING. calm() asks the dial and the low-stimulation modes, and the
+    still picture has every animation taken off it.
   · IT PLAYING ON A QUIET PAGE OR IN A FRAME. Both love.js and muchness.js ask
     data-cb="off" (Stay Frosty says nothing moves there at any setting) and
     window.top, and Stay Frosty must still say data-cb="off".
@@ -89,6 +93,11 @@ def check_js():
             problems.append(f"muchness.js {why}; the fanfare keeps nothing, sends nothing, makes no sound and only translates and scales.")
     if "getAttribute('data-cb') === 'off'" not in code or "window.top !== window.self" not in code:
         problems.append("muchness.js: quiet() must ask data-cb=\"off\" and window.top itself.")
+    if "d.hasAttribute('data-low') || d.getAttribute('data-intensity') === 'gentle'" not in code or "var still = calm();" not in code or "still ? 'much much--still' : 'much'" not in code:
+        problems.append("muchness.js: calm() must ask the low-stimulation modes and Gentle, and the picture stand still there.")
+    for f in sorted(ROOT.glob("*.js")) + sorted(ROOT.glob("*.html")):
+        if f.name not in ("love.js", "cb.js", "muchness.js") and "loveMuchness" in f.read_text():
+            problems.append(f"{f.name} names loveMuchness: only the dial (love.js) and the cheer button (cb.js) play it.")
     fl = re.search(r"var FADE_FLOOR = (\d+);", code)
     if not fl or int(fl.group(1)) < 1500:
         problems.append("muchness.js: FADE_FLOOR must be at least 1500 ms, so no spark goes out fast enough to flash.")
@@ -121,6 +130,10 @@ def check_css():
     spark = re.search(r"@keyframes much-spark \{(.*?)\n\}", src, re.S)
     if not spark or not re.search(r"25%\s*\{\s*opacity:\s*1", spark.group(1)) or not re.search(r"100%\s*\{\s*opacity:\s*0", spark.group(1)):
         problems.append("muchness.css: a spark must be fully up by 25% of its time and gone at 100%, three quarters of it going out.")
+    moving = set(re.findall(r"\.is-on (\.much-[a-z]+) \{ animation:", src))
+    rule = re.search(r"((?:\.much--still\.is-on \.much-[a-z]+,?\s*)+)\{ animation: none; \}", src)
+    if not moving or moving - set(re.findall(r"is-on (\.much-[a-z]+)", rule.group(1) if rule else "")):
+        problems.append("muchness.css: everything that moves must have its animation taken off in .much--still.")
     if "pointer-events: none" not in src:
         problems.append("muchness.css: nothing on the fanfare may catch a press (pointer-events: none).")
 
