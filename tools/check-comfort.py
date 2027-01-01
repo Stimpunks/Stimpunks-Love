@@ -92,12 +92,17 @@ def main():
         for p in sorted(set(re.findall(r"var\((--ease-[\w]+)", sheets)) - {"--ease-text", "--ease-colour"}):
             if f"'{p}'" not in parts[0].group(0):
                 bad.append(f"the stylesheets use {p} and comfortNow() never sets it.")
+        dims = set(re.findall(r"'(\w+)'", re.search(r"v && \[([^\]]*)\]\.indexOf\(v\.dim\)", parts[0].group(0)).group(1)))
+        shown = set(re.findall(r"\['(\w+)',", re.search(r"DIMS = \[(.*?)\];", cb).group(1))) - {"dim"}
+        drawn = set(re.findall(r'html\[data-cb-dim="(\w+)"\]', (ROOT / "love.css").read_text()))
+        if not dims == shown == drawn:
+            bad.append(f"High contrast light's steps: the radio offers {sorted(shown)}, comfortNow() knows {sorted(dims)} and love.css has {sorted(drawn)}.")
         kinds = set(re.findall(r"(\w+): 'saturate", parts[0].group(0)))
         offered = set(re.findall(r"\['(\w+)',", re.search(r"COLOURS = \[(.*?)\];", cb).group(1))) - {"full"}
         if kinds != offered:
             bad.append(f"Colour offers {sorted(offered)} and comfortNow() knows {sorted(kinds)}.")
     ease = re.search(r"var EASE = \[([^\]]*)\]", cb)
-    if not ease or {"text", "bold", "space", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
+    if not ease or {"text", "bold", "space", "dim", "colour", "rate", "plain"} - set(re.findall(r"'(\w+)'", ease.group(1))):
         bad.append("EASE in cb.js does not name every comfort setting, so another tab writes an old one back.")
 
     sets = cb[cb.find("Radio.prototype.setsMake = "):cb.find("Radio.prototype.setsShow = ")]

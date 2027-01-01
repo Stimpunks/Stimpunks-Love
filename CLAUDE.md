@@ -5097,7 +5097,8 @@ the call window's and (by a copy in `guest.js`) the guest bar's host; `cb.css` l
 `--cb-<scheme>-<part>` over the seven `--cb-*` there. **A new scheme is seven colours in §2, a block in
 `cb.css`, an entry in `SCHEMES` and in `check-contrast.py`'s `CB_SCHEMES`**, which holds every pair the
 amber set makes and both High contrasts at 7:1 (`high`, and `highlight`, black and deep blue on white, 2027-01-01, for
-anybody pale letters on black glow for; a device set to light and to more contrast gets that one). The friendly edit is a scheme that takes the room's colours;
+anybody pale letters on black glow for; a device set to light and to more contrast gets that one; its background has four steps, `dim` in `love-cb`, `data-cb-dim` on <html>, each a set of colours
+held at 7:1 in `CB_DIM`; the friendly edits are a slider, and a `brightness()` filter over every theme, which dims a dark theme's words). The friendly edit is a scheme that takes the room's colours;
 no room dresses the radio. **The worlds are Ryan's list of 2026-10-17** ("a really personal and fun
 experience, with lots of theme options"), each with a drawing under the bar, at the foot, along every divider
 between parts and down both sides outside the box (on a rail of the theme's case, because its inks are

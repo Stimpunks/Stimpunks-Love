@@ -251,6 +251,13 @@ CB_SCHEMES = {
                           lcd="#18060E", amber="#FFD25E", amber2="#FFAE9C"),
 }
 CB_HIGH = ("High contrast", "High contrast light")
+# High contrast light's other three steps of brightness (html[data-cb-dim] in love.css):
+# what each changes of the seven above, held to the same 7:1, and to the stylesheet.
+CB_DIM = {
+    "white":  dict(case="#FFFFFF", lcd="#FFFFFF", bar="#CCCCCC"),
+    "soft":   dict(case="#F5F2EB", lcd="#F5F2EB", bar="#C9C5BC"),
+    "dimmer": dict(case="#D6D0C3", lcd="#D6D0C3", bar="#ADA89C", steel2="#222222", amber="#00123F", amber2="#1C1C1C"),
+}
 # What each part carries, as the amber set's pairs below say it.
 CB_ROLES = [
     ("steel",  "case",  "every word on the case and every button's words"),
@@ -4658,8 +4665,12 @@ for fg, bg, large, where in PAIRS:
 
 # HIGH CONTRAST PROMISES MORE THAN THE BAR: every pair at 7:1, WCAG's
 # enhanced level, because that is what somebody choosing it is asking for.
-for name in CB_HIGH:
-    sc = CB_SCHEMES[name]
+_dims = {k: {p.replace("-", ""): v.upper() for p, v in re.findall(r"--cb-highlight-([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})", b)}
+         for k, b in re.findall(r'html\[data-cb-dim="(\w+)"\] \{([^}]*)\}', (ROOT / "love.css").read_text())}
+if _dims != CB_DIM:
+    print(f"FAIL  High contrast light's steps of brightness are {_dims} in love.css and {CB_DIM} here.")
+    fails.append((0, 7, "", "", "cb: the steps of brightness"))
+for name, sc in [(n, CB_SCHEMES[n]) for n in CB_HIGH] + [(f"High contrast light, {k}", {**CB_SCHEMES["High contrast light"], **d}) for k, d in CB_DIM.items()]:
     for fg, bg, what in CB_ROLES:
         r = ratio(sc[fg], sc[bg])
         if r < 7:
@@ -4681,7 +4692,7 @@ _steps = [float(x) for x in re.findall(r"saturate\(([\d.]+)\)", (ROOT / "cb.js")
 _themes = {n: k for k, n in re.findall(r"\['([a-z0-9]+)', '((?:[^'\\]|\\.)*)', '", (ROOT / "call.js").read_text())}
 _themes = {n.encode().decode("unicode_escape"): k for n, k in _themes.items()}
 _must = set()
-for _name, _sc in {**CB_SCHEMES, "Amber": dict(case=CB_CASE, bar=CB_BAR, steel=CB_STEEL, steel2=CB_STEEL2,
+for _name, _sc in {**CB_SCHEMES, **{"High contrast light, " + k: {**CB_SCHEMES["High contrast light"], **d} for k, d in CB_DIM.items()}, "Amber": dict(case=CB_CASE, bar=CB_BAR, steel=CB_STEEL, steel2=CB_STEEL2,
                                                lcd=CB_LCD, amber=CB_AMBER, amber2=CB_AMBER2)}.items():
     for _fg, _bg, _ in CB_ROLES:
         if any(ratio(_less(_sc[_fg], _k), _less(_sc[_bg], _k)) < (3 if (_fg, _bg) == ("amber", "bar") else 4.5) for _k in _steps):

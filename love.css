@@ -5034,6 +5034,16 @@
   --ss-wool: #d9c39a;
   /* import:spaceholder-saloon:root:end */
 }
+/* ITS BRIGHTNESS (Ryan's go, 2027-01-01): Background, under Contrast in Comfort, in four steps. Dim is
+   the seven above and the one it starts on; these are the other three, put on <html> as data-cb-dim by
+   comfortNow() in cb.js and love.js. Each is a set check-contrast.py holds to 7 to 1, which a slider could
+   not be. No other theme changes, and a low-stimulation mode, in §3, outranks all four. */
+html[data-cb-dim="white"] { --cb-highlight-case: #FFFFFF; --cb-highlight-lcd: #FFFFFF; --cb-highlight-bar: #CCCCCC; }
+html[data-cb-dim="soft"] { --cb-highlight-case: #F5F2EB; --cb-highlight-lcd: #F5F2EB; --cb-highlight-bar: #C9C5BC; }
+html[data-cb-dim="dimmer"] {
+  --cb-highlight-case: #D6D0C3; --cb-highlight-lcd: #D6D0C3; --cb-highlight-bar: #ADA89C;
+  --cb-highlight-steel-2: #222222; --cb-highlight-amber: #00123F; --cb-highlight-amber-2: #1C1C1C;
+}
 
 * { box-sizing: border-box; }
 

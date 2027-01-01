@@ -367,7 +367,7 @@
     }
     if (st && sameName(st.handle, radio.state.handle) && passVersion(st.pass) > passVersion(radio.state.pass)) radio.adoptPass(st);
   });
-  var EASE = ['text', 'bold', 'space', 'colour', 'rate', 'plain'];
+  var EASE = ['text', 'bold', 'space', 'dim', 'colour', 'rate', 'plain'];
   function save(v) {
     try {
       // The chat page and Your page leave the radio on every other page as they found it.
@@ -387,7 +387,8 @@
   function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ } comfortNow(); }
 
   /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
-     Comfort's text size, less colour, bolder text and more space, on <html>,
+     Comfort's text size, less colour, bolder text, more space and
+     how bright High contrast light is, on <html>,
      where every shadow root the CB draws in reads them. Out of love-cb, or what signing off kept. */
   function comfortNow() {
     var v = null, r = document.documentElement;
@@ -398,6 +399,8 @@
     if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
     var on = { '--ease-weight': v && v.bold && '600', '--ease-bold': v && v.bold && '800', '--ease-face': v && v.bold && "'Atkinson Hyperlegible Next'",
       '--ease-lines': v && v.space && '1.2', '--ease-gap': v && v.space && '2', '--ease-letters': v && v.space && '.03em', '--ease-words': v && v.space && '.1em' };
+    var dim = v && ['white', 'soft', 'dimmer'].indexOf(v.dim) >= 0 && v.dim;
+    if (dim) r.setAttribute('data-cb-dim', dim); else r.removeAttribute('data-cb-dim');
     for (var k in on) { if (on[k]) r.style.setProperty(k, on[k]); else r.style.removeProperty(k); }
   }
   comfortNow();
@@ -18682,6 +18685,8 @@
      in love-cb, over the CB and its pages and never over a room. */
   var SIZES_TEXT = [90, 100, 110, 125, 150, 175, 200];
   var COLOURS = [['full', 'All of it'], ['less', 'Less'], ['faint', 'Faint'], ['none', 'None, in greys']];
+  // How bright High contrast light's background is; Dim is where it starts, and is not kept.
+  var DIMS = [['white', 'White'], ['soft', 'Soft'], ['dim', 'Dim'], ['dimmer', 'Dimmer']];
   var RATES = [[0.75, 'Slower'], [1, 'Usual'], [1.25, 'Faster'], [1.6, 'Fastest']];
   Radio.prototype.easeMake = function (into) {
     var me = this;
@@ -18713,6 +18718,10 @@
     });
     p.appendChild(high);
     p.appendChild(el('p', 'cb-hint', 'Pale words on black, or dark words on white: whichever has the crisper edges to your eyes.'));
+    // Its steps are there only while High contrast light is on, since they change nothing else.
+    this.dimBox = el('div', 'cb-ease');
+    this.easeChoices(this.dimBox, 'How bright its background is', DIMS, 'cb-ease-dim', function (k) { me.setEase('dim', k === 'dim' ? null : k); });
+    p.appendChild(this.dimBox);
     p.appendChild(el('h4', 'cb-h3', 'Other people\u2019s profiles'));
     this.plainBtn = plainButton('', function () { me.setEase('plain', me.state.plain ? null : true); });
     p.appendChild(this.plainBtn);
@@ -18955,6 +18964,8 @@
     this.colourNote.textContent = keeps && c !== 'full'
       ? 'Your theme cannot be read without its colour, so it is keeping it. Another one, under Themes, will have less.'
       : 'Over the radio and the CB\u2019s pages, pictures and films in them included. Never over a call or a room.';
+    this.dimBox.hidden = look !== 'highlight';
+    this.dimBox.querySelectorAll('.cb-ease-dim').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === (s.dim || 'dim'))); });
     this.highBtns.forEach(function (x) {
       var on = s.scheme === x.key;
       x.b.setAttribute('aria-pressed', String(on));

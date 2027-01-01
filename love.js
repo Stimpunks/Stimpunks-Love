@@ -1430,7 +1430,8 @@
 
 
   /* comfort:begin, the same in cb.js and love.js (tools/check-comfort.py).
-     Comfort's text size, less colour, bolder text and more space, on <html>,
+     Comfort's text size, less colour, bolder text, more space and
+     how bright High contrast light is, on <html>,
      where every shadow root the CB draws in reads them. Out of love-cb, or what signing off kept. */
   function comfortNow() {
     var v = null, r = document.documentElement;
@@ -1441,6 +1442,8 @@
     if (c) r.style.setProperty('--ease-colour', c); else r.style.removeProperty('--ease-colour');
     var on = { '--ease-weight': v && v.bold && '600', '--ease-bold': v && v.bold && '800', '--ease-face': v && v.bold && "'Atkinson Hyperlegible Next'",
       '--ease-lines': v && v.space && '1.2', '--ease-gap': v && v.space && '2', '--ease-letters': v && v.space && '.03em', '--ease-words': v && v.space && '.1em' };
+    var dim = v && ['white', 'soft', 'dimmer'].indexOf(v.dim) >= 0 && v.dim;
+    if (dim) r.setAttribute('data-cb-dim', dim); else r.removeAttribute('data-cb-dim');
     for (var k in on) { if (on[k]) r.style.setProperty(k, on[k]); else r.style.removeProperty(k); }
   }
   comfortNow();
