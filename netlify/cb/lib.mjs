@@ -7026,7 +7026,10 @@ export async function sweepRoomTalk(s = store(), now = Date.now()) {
 
    WHAT IS NEW is an item whose id the wire did not carry the last time it was
    read, from the last two weeks, and not a morning timer's commit (SOURCE_SKIP,
-   the same pattern The Source's terraces leave off). THE FIRST TIME IT READS A
+   the same pattern The Source's terraces leave off). AN ITEM OLDER THAN
+   EVERYTHING REMEMBERED IS NOT NEW: only FEED_SEEN ids are remembered, and by
+   2027-01-01 our changelog had more entries than that in two weeks, so the
+   ones past it were said again every quarter of an hour. THE FIRST TIME IT READS A
    WIRE IT SAYS NOTHING and remembers what is there, so a new wire never floods
    its room with its history; a wire whose every id has changed at once with
    nothing newer than before is a feed rewritten, not a burst, and is
@@ -7366,7 +7369,10 @@ export async function runFeedBot(s = store(), get = fetch, now = Date.now(), not
     };
     if (!prior || !Array.isArray(prior.seen)) return;           // the first reading: remember, say nothing
     if (items.length && items.every((x) => !seen.has(x.id)) && Math.min(...times) <= (prior.newest || 0)) return;
-    const fresh = items.filter((x) => !seen.has(x.id) && now - x.when < LIFE
+    // Older than everything remembered is past what is remembered, not new.
+    const known = items.filter((x) => seen.has(x.id)).map((x) => x.when);
+    const floor = known.length ? Math.min(...known) : -Infinity;
+    const fresh = items.filter((x) => !seen.has(x.id) && x.when > floor && now - x.when < LIFE
       && !(w.kind === 'atom' && sourceSkips(x.title)));
     if (!fresh.length) return;
     fresh.sort((a, b) => a.when - b.when);

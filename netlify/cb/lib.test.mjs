@@ -68,7 +68,7 @@ import { generateKeyPairSync, createVerify, createECDH, randomBytes as rnd, veri
 import { encryptPush, vapidAuth, pushPublicKey, cleanSubscription, cleanWant, keepDevice, readDevices, readDevice, dropDevice, dropDevicesOf,
   mentions, notifyMessage, notifyEdit, notifyCall, pushDeviceId, PUSH_PER_HANDLE, CALL_QUIET, followsRoom,
   noticeArchive, noticeOf, forgetNotices, NOTICE_KEEP } from './lib.mjs';
-import { readWireXml, runFeedBot, keepBot, feedRooms, FEED_KEEP, FEED_RUN, FEED_NAMES, botWord, shapeFeed } from './lib.mjs';
+import { readWireXml, runFeedBot, keepBot, feedRooms, FEED_KEEP, FEED_RUN, FEED_SEEN, FEED_NAMES, botWord, shapeFeed } from './lib.mjs';
 import { dmKey, sendDm, readDmWith, listDms, acceptDm, rejectDm, takeDm, takeMineDm, dmCallFor, dmCallTag, notifyDmCall, editDm, setDmOpen, blockDm, unblockDm, forgetDms,
   reportDm, readReports, closeReport, sweepDms, shapeDm, notifyDm, readDmSet, setDmTimer, DM_KEEP, DM_WITH, DM_TIMERS, REPORT_DAYS } from './lib.mjs';
 
@@ -9334,6 +9334,25 @@ for (const etagOnRead of [true, false]) {
     assert.equal(burst[burst.length - 1].feed.title, 'Burst ' + (FEED_RUN + 3), 'the burst said its oldest rather than its newest');
   });
 }
+
+// 2027-01-01: our changelog had more entries in two weeks than FEED_SEEN, and
+// the ones past it were said as new at every reading, a quarter of an hour apart.
+test('a wire with more new items than the bot remembers does not have its old ones said again', async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const T = Date.UTC(2027, 0, 1, 12), MIN = 60 * 1000, HOUR = 60 * MIN;
+  const w = feedRooms()['the-feed'][0];
+  const item = (name, t) => ({ title: name, link: `https://${w.host}/${name}/`, t });
+  let rss = Array.from({ length: FEED_SEEN + 20 }, (_, i) => item('e' + i, T - i * HOUR));
+  const get = fakeGet({ [w.feed]: () => RSS(rss) });
+  const quiet = async () => [];
+  await runFeedBot(s, get, T, quiet);
+  assert.equal((await runFeedBot(s, get, T + 15 * MIN, quiet)).said, 0, 'an old item was said again');
+  rss = [item('new-b', T + 2 * MIN), item('new-a', T + MIN), ...rss];
+  await runFeedBot(s, get, T + 30 * MIN, quiet);
+  assert.equal((await runFeedBot(s, get, T + 45 * MIN, quiet)).said, 0, 'old items were said after new ones came');
+  const said = (await readRoomTalk('the-feed', s, T + HOUR)).messages.map((m) => m.feed.title);
+  assert.deepEqual(said, ['new-a', 'new-b']);
+});
 
 test('the feed bot never pushes a person off its channel', () => {
   const person = (i) => ({ id: 'p' + i, handle: 'Ada', text: 'hi', t: i });
