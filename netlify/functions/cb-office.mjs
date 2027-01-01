@@ -49,6 +49,8 @@
          submitted?, closed?, contact? | contactEmail?, form?, body? }
          a new case, which takes the next number, or a change to one; a status
          that closes it, set here, sets the day it closed
+     { action: 'case-move', rows: [{ id, was, status, closed? }] }
+         several moved to a status in one write, as grant-move does
      { action: 'case-remove', id }                   a case deleted
      { action: 'case-import', rows: [...] }          EspoCRM's cases, each keeping its number
      { action: 'map-find', q }                       places OpenStreetMap finds for q, asked from here, by POST
@@ -124,7 +126,7 @@
    Nothing anybody types, and nothing about a contact, is ever logged. See
    ../cb/lib.mjs, the office. */
 import { staffReady, readPass, forumReader, mentionableRoles, rolesOf, availabilityFor, officeAllow, officeReady, keepOfficeLayout, resetOfficeLayout, officeContacts, officeContact, saveContact, removeContact, importContacts,
-  officeGrants, officeGrant, saveGrant, removeGrant, importGrants, moveGrants, officeCases, officeCase, saveCase, removeCase, importCases, officeFeed, OFFICE_FEED_PAGE,
+  officeGrants, officeGrant, saveGrant, removeGrant, importGrants, moveGrants, officeCases, officeCase, saveCase, removeCase, importCases, moveCases, officeFeed, OFFICE_FEED_PAGE,
   officeMemberMap, mapFind, mapPut, mapTake, mapTakeOne, importMap,
   officeEmail, removeEmail, officeTemplates, saveTemplate, removeTemplate, previewMailing, sendMailing, officeMailings, officeMailing,
   stopMailing, removeMailing, officeTemplate, officeComments, commentOffice, editOfficeComment, removeOfficeComment, tickOfficeComment, OFFICE_COMMENT_MAX, officeDashboard, officeReports, officeSocial, socialPreview, socialPost, socialRetry, socialDone, metaConnect, metaDisconnect, qbConnect, qbDisconnect, officeQuickBooks, officeGivebutter, gbJoin, listingLook, listingAdd, orgLook, orgAdd, writeInvite, FILL_INS, TEMPLATE_NAME_MAX, TEMPLATE_SUBJECT_MAX, TEMPLATE_BODY_MAX, MAILING_MAX,
@@ -293,6 +295,10 @@ export default async (req) => {
     if (b.action === 'case-import') {
       const r = await importCases(who, b.rows);
       return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { told: r.told }, QUIET);
+    }
+    if (b.action === 'case-move') {
+      const r = await moveCases(who, b.rows);
+      return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { moved: r.moved, left: r.left }, QUIET);
     }
     if (b.action === 'case-remove') {
       const r = await removeCase(who, String(b.id || ''));

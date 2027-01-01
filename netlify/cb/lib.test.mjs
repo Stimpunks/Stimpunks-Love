@@ -5731,7 +5731,7 @@ import { tasksAllow, taskPeople, tasksList, taskOne, saveTask, removeTask, readT
   makeRecurring, readRecurs, isoWeek, recurName, recurAfter, tickTask, taskBoxes, officeAllow, officeReady, seal, unseal,
   readContacts, officeContacts, officeContact, saveContact, removeContact, importContacts,
   readGrants, officeGrants, officeGrant, saveGrant, removeGrant, importGrants, moveGrants, OFFICE_PIPELINES,
-  readCases, officeCases, officeCase, saveCase, removeCase, importCases, intakeSigned, intakeReady, officeIntake, INTAKE_BY,
+  readCases, officeCases, officeCase, saveCase, removeCase, importCases, moveCases, intakeSigned, intakeReady, officeIntake, INTAKE_BY,
   mailSigned, mailReady, mailAddresses, officeMailIn, officeMailContact, MAIL_BY, officeEmail, removeEmail, officeMailCounts, MAIL_RECENT_KEEP, MAIL_RECENT_SHOWN, seedRecentMail, FORM_ENTRIES_SHOWN,
   officeDashboard, officeLayout, keepOfficeLayout, resetOfficeLayout, forgetOfficeLayout, cleanOfficeLayout, DASH_SECTIONS, DASH_BOXES, officeReports, officeTemplates, saveTemplate, removeTemplate, previewMailing, sendMailing, officeMailings, officeMailing, stopMailing, removeMailing,
   mailOutbox, mailSentFor, unknownFillIns, countMessage, readDayCounts, DAY_COUNTS_DAYS, officeNightly, OFFICE_NIGHTS_KEEP,
@@ -6227,6 +6227,30 @@ test('several grant requests move at once, each keeping its pipeline, and one so
   const back = await moveGrants(TRYAN, r.moved.map((g) => ({ id: g.id, was: 'Denied', stage: 'Holding' })), s, T0 + 3);
   assert.deepEqual(back.moved.map((g) => [g.stage, g.status, g.closed]), Array(3).fill(['Holding', 'Open', null]));
   assertSealed(await s.get('office-grants', { type: 'json' }), ['Request 1', 'Words 1']);
+}));
+
+test('several cases move at once, keep their numbers, and no day is made up for one that closed without one', () => withOfficeKey(OFFICE_TEST_KEY, async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const old = (await importCases(TRYAN, [{ espo: '68dd0000000000c91', number: 40, name: 'Old', type: 'Connection Request', status: 'Closed' }], s, T0)).told[0].id;
+  const ids = [];
+  for (let i = 0; i < 3; i++) ids.push((await saveCase(TRYAN, { name: `Case ${i}`, body: `Words ${i}` }, s, T0)).case.id);
+  const gone = (await saveCase(TRYAN, { name: 'Highest' }, s, T0)).case;
+  await removeCase(TRYAN, gone.id, s);
+  const rows = ids.map((id) => ({ id, was: 'New', status: 'Closed', closed: '2026-10-09' }));
+  assert.match((await moveCases(TSAM, rows, s, T0)).error, /directors, board members and administrators/);
+  assert.ok((await moveCases(TRYAN, [{ id: ids[0], status: 'Closed' }], s, T0)).error);
+  assert.match((await moveCases(TRYAN, [rows[0], { ...rows[1], status: 'Nope' }], s, T0)).error, /no status by that name/);
+  assert.equal((await officeCase(TRYAN, ids[0], s)).status, 'New', 'a refused move moved some of them');
+  await saveCase(TCHELSEA, { id: ids[2], status: 'Replied' }, s, T0 + 1);
+  const r = await moveCases(TRYAN, rows, s, T0 + 2);
+  assert.deepEqual(r.moved.map((k) => [k.id, k.number, k.status, k.open, k.closed, k.editedBy]), [[ids[0], 41, 'Closed', false, '2026-10-09', 'Ryan'], [ids[1], 42, 'Closed', false, '2026-10-09', 'Ryan']]);
+  assert.deepEqual(r.left, [{ id: ids[2], why: 'moved' }]);
+  assert.equal((await officeCase(TRYAN, ids[2], s)).status, 'Replied', 'a bulk move laid over somebody else’s change');
+  const back = await moveCases(TRYAN, r.moved.map((k) => ({ id: k.id, was: 'Closed', status: 'New' })), s, T0 + 3);
+  assert.deepEqual(back.moved.map((k) => [k.status, k.closed]), [['New', null], ['New', null]]);
+  const spam = await moveCases(TRYAN, [{ id: old, was: 'Closed', status: 'Spam', closed: null }], s, T0 + 4);
+  assert.deepEqual([spam.moved[0].status, spam.moved[0].closed], ['Spam', null], 'a day nobody closed it was made up');
+  assert.equal((await saveCase(TRYAN, { name: 'Next' }, s, T0 + 5)).case.number, gone.number + 1, 'a deleted case’s number was given again after a bulk move');
 }));
 
 for (const etagOnRead of [true, false]) {

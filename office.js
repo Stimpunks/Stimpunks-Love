@@ -787,7 +787,8 @@
     });
   }
 
-  /* SEVERAL AT ONCE (Ryan's ask, 2027-01-01, to clear a stage in one go): a
+  /* SEVERAL AT ONCE (Ryan's ask, 2027-01-01, to clear a stage in one go, and
+     cases by status the same day): a
      checkbox on every row and card, Select all, and a bar that moves what is
      selected to a stage. Only what the filters show stays selected, so nothing
      out of sight is ever moved. It asks first, saying how many, from where and
@@ -805,7 +806,6 @@
     var d = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
   }
-  function requests(n) { return n + (n === 1 ? ' grant request' : ' grant requests'); }
   // The stages every pipeline among them has, in order, and whether one decides a request.
   function stagesFor(list) {
     var pipes = settings.pipelines.filter(function (p) { return !list.length || list.some(function (g) { return g.pipeline === p.name; }); });
@@ -813,9 +813,30 @@
       return pipes.every(function (p) { return p.stages.some(function (y) { return y.name === x.name; }); });
     });
   }
-  function pickBox(g, changed) {
+  /* What the bar moves. `at` is the field a move changes, `places` where the
+     selected can go and whether each is open, `day` the day kept when one stops
+     being open. */
+  var GRANT_PICKS = {
+    at: 'stage', one: 'grant request', many: 'grant requests', action: 'grant-move', view: 'grants', day: 'Decided', dayed: 'was decided on',
+    read: function () { return grants; }, write: function (l) { grants = l; },
+    places: function (mine) { return stagesFor(mine).map(function (x) { return { name: x.name, open: x.status === 'Open' }; }); },
+    isOpen: function (g) { return g.status === 'Open'; },
+    title: function (g) { return g.name; },
+    sum: function (list) { return money(list.reduce(function (t, g) { return t + (g.amount || 0); }, 0)); },
+    note: ' Nobody is emailed. To email everyone at a stage, do that before you move them.',
+  };
+  var CASE_PICKS = {
+    at: 'status', one: 'case', many: 'cases', action: 'case-move', view: 'cases', day: 'Closed', dayed: 'closed on',
+    read: function () { return cases; }, write: function (l) { cases = l; },
+    places: function () { return settings.cases.statuses; },
+    isOpen: function (k) { return k.open; },
+    title: function (k) { return '#' + k.number + ' ' + k.name; },
+    note: ' Nobody is emailed.',
+  };
+  function picksOff() { picked = {}; pickStage = ''; pickDay = ''; undo = null; pickTold = ''; }
+  function pickBox(kind, g, changed) {
     var c = el('input', 'of-pick'); c.type = 'checkbox'; c.checked = !!picked[g.id];
-    c.setAttribute('aria-label', 'Select ' + g.name);
+    c.setAttribute('aria-label', 'Select ' + kind.title(g));
     c.setAttribute('data-pick', g.id);
     c.addEventListener('change', function () { if (c.checked) picked[g.id] = true; else delete picked[g.id]; pickTold = ''; changed(); });
     return c;
@@ -823,12 +844,13 @@
   function syncPicks() {
     Array.prototype.forEach.call(view.querySelectorAll('[data-pick]'), function (c) { c.checked = !!picked[c.getAttribute('data-pick')]; });
   }
-  /* The bar. o.list() is everything that can be selected, o.all says its Select
+  /* The bar. o.kind is GRANT_PICKS or CASE_PICKS, o.list() is everything that can be selected, o.all says its Select
      all (none on the board, where each column has its own), o.shown how many of
      the list are drawn, o.redraw draws the view again after a move. */
   function drawPicks(bar, o) {
     bar.textContent = '';
-    var list = o.list(), mine = pickedOf(list), n = mine.length;
+    var kind = o.kind, at = kind.at, list = o.list(), mine = pickedOf(list), n = mine.length;
+    function requests(c) { return c + ' ' + (c === 1 ? kind.one : kind.many); }
     bar.classList.toggle('of-bulk--on', n > 0);
     function again(focus) {
       syncPicks(); drawPicks(bar, o);
@@ -848,51 +870,58 @@
     }
     if (!list.length) return;
     var said = el('p', 'of-bulk__n');
-    said.textContent = !n ? (o.all ? 'Select grant requests to move several at once.' : 'Select cards, or a whole column, to move several at once.')
-      : requests(n) + ' selected · ' + money(mine.reduce(function (t, g) { return t + (g.amount || 0); }, 0))
+    said.textContent = !n ? (o.all ? 'Select ' + kind.many + ' to move several at once.' : 'Select cards, or a whole column, to move several at once.')
+      : requests(n) + ' selected' + (kind.sum ? ' · ' + kind.sum(mine) : '')
         + (o.shown && list.slice(o.shown()).some(function (g) { return picked[g.id]; }) ? ', some of them further down than the list shows yet' : '');
     bar.appendChild(said);
     if (o.all && n < list.length) bar.appendChild(button('Select all ' + list.length + ' that match', 'all', function () { list.forEach(function (g) { picked[g.id] = true; }); pickTold = ''; again('to'); }));
     if (!n) return;
     bar.appendChild(button('Clear the selection', 'none', function () { picked = {}; pickTold = ''; again(o.all ? 'all' : null); }));
-    var stages = stagesFor(mine);
+    var stages = kind.places(mine);
     if (!stages.some(function (x) { return x.name === pickStage; })) pickStage = '';
     var lab = el('label', 'of-move'); lab.appendChild(el('span', null, 'Move to '));
     var to = el('select', 'cb-say'); to.setAttribute('data-bulk', 'to');
-    var none = el('option', null, 'Choose a stage'); none.value = ''; to.appendChild(none);
+    var none = el('option', null, 'Choose a ' + at); none.value = ''; to.appendChild(none);
     stages.forEach(function (x) { var op = el('option', null, x.name); op.value = x.name; to.appendChild(op); });
     to.value = pickStage;
     to.addEventListener('change', function () { pickStage = to.value; again('to'); });
     lab.appendChild(to); bar.appendChild(lab);
     var st = stages.filter(function (x) { return x.name === pickStage; })[0];
     if (!st) return;
-    var decides = st.status !== 'Open';
+    var going = mine.filter(function (g) { return g[at] !== st.name; });
+    if (!going.length) { bar.appendChild(el('p', 'cb-quiet', n === 1 ? 'It is already at ' + st.name + '.' : 'They are all already at ' + st.name + '.')); return; }
+    // The day is for those still open: one already decided or closed keeps the day it has.
+    var opens = going.filter(kind.isOpen).length, decides = !st.open && opens > 0;
     if (decides) {
-      var dl = el('label', 'of-move'); dl.appendChild(el('span', null, 'Decided '));
+      var dl = el('label', 'of-move'); dl.appendChild(el('span', null, kind.day + ' '));
       var dd = el('input', 'cb-say'); dd.type = 'date'; dd.value = pickDay || todayHere(); dd.setAttribute('data-bulk', 'day');
       dd.addEventListener('change', function () { pickDay = dd.value; var open = bar.querySelector('.of-sure'); if (open) again('day'); });
       dl.appendChild(dd); bar.appendChild(dl);
     }
-    var going = mine.filter(function (g) { return g.stage !== st.name; });
-    if (!going.length) { bar.appendChild(el('p', 'cb-quiet', n === 1 ? 'It is already at ' + st.name + '.' : 'They are all already at ' + st.name + '.')); return; }
     bar.appendChild(button('Move ' + going.length + ' to ' + st.name, 'go', function (b) {
       var from = {}, order = [];
-      going.forEach(function (g) { if (!from[g.stage]) { from[g.stage] = 0; order.push(g.stage); } from[g.stage]++; });
+      going.forEach(function (g) { if (!from[g[at]]) { from[g[at]] = 0; order.push(g[at]); } from[g[at]]++; });
       var day = decides ? (dd.value || todayHere()) : null;
-      var words = 'Move ' + requests(going.length) + ' (' + money(going.reduce(function (t, g) { return t + (g.amount || 0); }, 0)) + ') from '
+      var words = 'Move ' + requests(going.length) + (kind.sum ? ' (' + kind.sum(going) + ')' : '') + ' from '
         + (order.length === 1 ? order[0] : order.map(function (x) { return x + ' (' + from[x] + ')'; }).join(', ')) + ' to ' + st.name + '?'
-        + (day ? ' Each will say it was decided on ' + dayWords(day) + '.' : '')
-        + ' Nobody is emailed. To email everyone at a stage, do that before you move them.';
+        + (day ? (opens === going.length ? ' Each' : ' Each of the ' + opens + ' still open') + ' will say it ' + kind.dayed + ' ' + dayWords(day) + '.' : '')
+        + (!st.open && opens < going.length ? ' Any already ' + kind.day.toLowerCase() + ' keep the day they have.' : '')
+        + kind.note;
       sure(bar, words, 'Move ' + going.length + ' to ' + st.name, function (back) {
-        send(going.map(function (g) { var r = { id: g.id, was: g.stage, stage: st.name }; if (day) r.closed = day; return r; }), false, back);
+        send(going.map(function (g) {
+          var r = { id: g.id, was: g[at] };
+          r[at] = st.name;
+          if (!st.open) r.closed = kind.isOpen(g) ? day : g.closed;
+          return r;
+        }), false, back);
       }, b);
     }));
 
     function send(rows, putting, back) {
       // What each was, for Put them back.
       var was = {};
-      grants.forEach(function (g) { was[g.id] = { stage: g.stage, closed: g.closed }; });
-      call(null, { action: 'grant-move', rows: rows }).then(function (r) {
+      kind.read().forEach(function (g) { was[g.id] = { at: g[at], open: kind.isOpen(g), closed: g.closed }; });
+      call(null, { action: kind.action, rows: rows }).then(function (r) {
         if (!bar.isConnected) return;
         if (r.status !== 200) {
           back();
@@ -902,17 +931,18 @@
         }
         var moved = r.body.moved || [], left = r.body.left || [];
         moved.forEach(function (w) {
-          var k = grants.findIndex(function (x) { return x.id === w.id; });
-          if (k >= 0) grants[k] = w;
+          var all = kind.read(), k = all.findIndex(function (x) { return x.id === w.id; });
+          if (k >= 0) all[k] = w;
           delete picked[w.id];
         });
         undo = putting || !moved.length ? null : moved.map(function (w) {
-          var b = was[w.id], row = { id: w.id, was: w.stage, stage: b.stage };
-          if (b.closed) row.closed = b.closed;
+          var b = was[w.id], row = { id: w.id, was: w[at] };
+          row[at] = b.at;
+          if (!b.open) row.closed = b.closed;
           return row;
         });
         var gone = left.filter(function (x) { return x.why === 'deleted'; }).length, other = left.length - gone;
-        pickTold = (putting ? 'Put ' + requests(moved.length) + ' back.' : 'Moved ' + requests(moved.length) + ' to ' + rows[0].stage + '.')
+        pickTold = (putting ? 'Put ' + requests(moved.length) + ' back.' : 'Moved ' + requests(moved.length) + ' to ' + rows[0][at] + '.')
           + (other ? ' ' + other + (other === 1 ? ' was' : ' were') + ' left, because somebody moved ' + (other === 1 ? 'it' : 'them') + ' after this page opened.' : '')
           + (gone ? ' ' + gone + (gone === 1 ? ' has' : ' have') + ' been deleted since.' : '');
         pickStage = ''; pickDay = '';
@@ -923,9 +953,9 @@
         }
         if (!left.length) return done();
         // Somebody else changed some of these, so the list is read again.
-        return call('view=grants').then(function (r2) {
+        return call('view=' + kind.view).then(function (r2) {
           if (!bar.isConnected) return;
-          if (r2.status === 200) { took(r2.body); grants = r2.body.grants || []; }
+          if (r2.status === 200) { took(r2.body); kind.write(r2.body[kind.view] || []); }
           done();
         });
       });
@@ -933,7 +963,7 @@
   }
 
   function grantsView(board) {
-    picked = {}; pickStage = ''; pickDay = ''; undo = null; pickTold = '';
+    picksOff();
     view.textContent = '';
     view.appendChild(quiet('Looking…'));
     return call('view=grants').then(function (r) {
@@ -978,7 +1008,7 @@
     bulk.setAttribute('role', 'group'); bulk.setAttribute('aria-label', 'Move several at once');
     view.appendChild(bulk);
     var listed = [], some = [];
-    var bulkWays = { all: true, list: function () { return listed; }, shown: function () { return some.length; },
+    var bulkWays = { kind: GRANT_PICKS, all: true, list: function () { return listed; }, shown: function () { return some.length; },
       redraw: function () { drawFilters(); drawTable(); } };
     var out = el('div', 'of-tablebox');
     view.appendChild(out);
@@ -1073,7 +1103,7 @@
         var tr = el('tr');
         var pd = el('td');
         var hold = el('label', 'of-picklab');
-        hold.appendChild(pickBox(g, function () { drawPicks(bulk, bulkWays); }));
+        hold.appendChild(pickBox(GRANT_PICKS, g, function () { drawPicks(bulk, bulkWays); }));
         pd.appendChild(hold); tr.appendChild(pd);
         var td = el('td', 'of-title');
         var a = el('a', null, g.name); a.href = '#/g/' + g.id;
@@ -1186,6 +1216,38 @@
     if (again) again.focus();
   }
 
+  /* A board's bar, its cards' tick boxes and each column's Select all, which
+     says what it will do next without the board being drawn again. */
+  function boardPicks(kind, items, redraw) {
+    pickOnly(items);
+    var bulk = el('div', 'of-bulk'), colButtons = [];
+    bulk.setAttribute('role', 'group'); bulk.setAttribute('aria-label', 'Move several at once');
+    view.appendChild(bulk);
+    var bulkWays = { kind: kind, list: function () { return items; }, redraw: redraw,
+      changed: function () { colButtons.forEach(function (c) { c(); }); } };
+    function picksChanged() { syncPicks(); drawPicks(bulk, bulkWays); bulkWays.changed(); }
+    drawPicks(bulk, bulkWays);
+    return {
+      pick: function (x) { return pickBox(kind, x, picksChanged); },
+      column: function (here, name) {
+        var b = el('button', 'cb-btn of-small'); b.type = 'button';
+        var whole = function () { return here.every(function (x) { return picked[x.id]; }); };
+        function words() {
+          b.textContent = whole() ? 'Clear these ' + here.length : 'Select all ' + here.length;
+          b.setAttribute('aria-label', b.textContent + ' at ' + name);
+        }
+        words(); colButtons.push(words);
+        b.addEventListener('click', function () {
+          var off = whole();
+          here.forEach(function (x) { if (off) delete picked[x.id]; else picked[x.id] = true; });
+          pickTold = '';
+          picksChanged();
+        });
+        return b;
+      },
+    };
+  }
+
   function drawBoard(f) {
     view.textContent = '';
     var p = settings.pipelines.filter(function (x) { return x.name === f.pipeline; })[0] || settings.pipelines[0];
@@ -1203,34 +1265,9 @@
     row.appendChild(lab); row.appendChild(ps);
     view.appendChild(row);
     var onBoard = grantsOrdered(grants.filter(function (g) { return g.pipeline === p.name; }), { sort: 'submitted', dir: 'desc' });
-    pickOnly(onBoard);
-    var bulk = el('div', 'of-bulk');
-    bulk.setAttribute('role', 'group'); bulk.setAttribute('aria-label', 'Move several at once');
-    view.appendChild(bulk);
-    // Each column's Select all says what it will do next, without the board being drawn again.
-    var colButtons = [];
-    var bulkWays = { list: function () { return onBoard; }, redraw: function () { drawBoard(f); },
-      changed: function () { colButtons.forEach(function (c) { c(); }); } };
-    function picksChanged() { syncPicks(); drawPicks(bulk, bulkWays); bulkWays.changed(); }
-    drawPicks(bulk, bulkWays);
+    var ways = boardPicks(GRANT_PICKS, onBoard, function () { drawBoard(f); });
     view.appendChild(columnBoard({
-      pick: function (g) { return pickBox(g, picksChanged); },
-      column: function (here, name) {
-        var b = el('button', 'cb-btn of-small'); b.type = 'button';
-        var whole = function () { return here.every(function (g) { return picked[g.id]; }); };
-        function words() {
-          b.textContent = whole() ? 'Clear these ' + here.length : 'Select all ' + here.length;
-          b.setAttribute('aria-label', b.textContent + ' at ' + name);
-        }
-        words(); colButtons.push(words);
-        b.addEventListener('click', function () {
-          var off = whole();
-          here.forEach(function (g) { if (off) delete picked[g.id]; else picked[g.id] = true; });
-          pickTold = '';
-          picksChanged();
-        });
-        return b;
-      },
+      pick: ways.pick, column: ways.column,
       cols: p.stages.map(function (x) { return { name: x.name, fold: x.status !== 'Open' }; }),
       items: onBoard,
       valueOf: function (g) { return g.stage; },
@@ -1501,6 +1538,7 @@
   }
 
   function casesView(board) {
+    picksOff();
     view.textContent = '';
     view.appendChild(quiet('Looking…'));
     return call('view=cases').then(function (r) {
@@ -1537,6 +1575,12 @@
     var shown = el('p', 'of-shown');
     shown.setAttribute('aria-live', 'polite');
     view.appendChild(shown);
+    var bulk = el('div', 'of-bulk');
+    bulk.setAttribute('role', 'group'); bulk.setAttribute('aria-label', 'Move several at once');
+    view.appendChild(bulk);
+    var listed = [], some = [];
+    var bulkWays = { kind: CASE_PICKS, all: true, list: function () { return listed; }, shown: function () { return some.length; },
+      redraw: function () { drawFilters(); drawTable(); } };
     var out = el('div', 'of-tablebox');
     view.appendChild(out);
     var more = el('p', 'of-row');
@@ -1580,11 +1624,14 @@
       shown.textContent = list.length + ' of ' + cases.length + ' cases';
       out.textContent = '';
       more.textContent = '';
+      listed = list; some = list.slice(0, showing);
+      pickOnly(list);
+      drawPicks(bulk, bulkWays);
       if (!list.length) { out.appendChild(quiet(cases.length ? 'No case matches every filter.' : 'There are no cases yet.')); return; }
       var t = el('table', 'of-list');
-      var some = list.slice(0, showing);
       t.appendChild(el('caption', 'sr', 'Cases, ' + some.length + ' of ' + list.length + ' shown. The column headings sort them.'));
       var hr = el('tr');
+      var ph = el('th'); ph.scope = 'col'; ph.appendChild(el('span', 'sr', 'Select')); hr.appendChild(ph);
       KSORTS.forEach(function (c) {
         var th = el('th'); th.scope = 'col';
         var b = el('button', 'of-sort', c[1]); b.type = 'button';
@@ -1604,6 +1651,10 @@
       var tb = el('tbody');
       some.forEach(function (k, i) {
         var tr = el('tr');
+        var pd = el('td');
+        var hold = el('label', 'of-picklab');
+        hold.appendChild(pickBox(CASE_PICKS, k, function () { drawPicks(bulk, bulkWays); }));
+        pd.appendChild(hold); tr.appendChild(pd);
         tr.appendChild(el('td', 'of-day', '#' + k.number));
         var td = el('td', 'of-title');
         var a = el('a', null, k.name); a.href = '#/k/' + k.id;
@@ -1659,9 +1710,12 @@
     ts.addEventListener('change', function () { f.type = ts.value; drawCaseBoard(f); var again = view.querySelector('#of-btype'); if (again) again.focus(); });
     row.appendChild(lab); row.appendChild(ts);
     view.appendChild(row);
+    var onBoard = casesOrdered(cases.filter(function (k) { return !f.type || k.type === f.type; }), { sort: 'number', dir: 'desc' });
+    var ways = boardPicks(CASE_PICKS, onBoard, function () { drawCaseBoard(f); });
     view.appendChild(columnBoard({
+      pick: ways.pick, column: ways.column,
       cols: settings.cases.statuses.map(function (x) { return { name: x.name, fold: !x.open }; }),
-      items: casesOrdered(cases.filter(function (k) { return !f.type || k.type === f.type; }), { sort: 'number', dir: 'desc' }),
+      items: onBoard,
       valueOf: function (k) { return k.status; },
       title: function (k) { return '#' + k.number + ' ' + k.name; },
       href: function (k) { return '#/k/' + k.id; },

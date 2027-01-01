@@ -16515,37 +16515,41 @@ export async function importGrants(who, rows, s = store(), now = Date.now()) {
   return { told };
 }
 
-/* SEVERAL GRANT REQUESTS MOVED AT ONCE (2027-01-01), for clearing a stage: one
-   sealed write, so it is all there or none of it is. Each row says the stage the
-   page showed (`was`), and one that has moved or been deleted since is left as
-   it is and said, so a bulk move never lays over somebody else's. Each keeps its
-   own pipeline, and goes through applyGrant, so its status and the day it was
-   decided follow as they do for one. Nobody is emailed. */
-export const GRANT_MOVE_MAX = 2000;
-export async function moveGrants(who, rows, s = store(), now = Date.now()) {
-  if (!officeAllow(who)) return { error: NO_OFFICE };
-  if (!Array.isArray(rows) || !rows.length || rows.length > GRANT_MOVE_MAX) return { error: `Between one and ${GRANT_MOVE_MAX} grant requests at a time.` };
-  if (rows.some((r) => !r || !grantId(r.id) || typeof r.stage !== 'string' || typeof r.was !== 'string')) return { error: 'Each one says which grant request it is, the stage it was at and the stage it goes to.' };
-  if (new Set(rows.map((r) => r.id)).size !== rows.length) return { error: 'The same grant request is in there twice.' };
+/* SEVERAL MOVED AT ONCE (2027-01-01), grant requests by stage and cases by
+   status: one sealed write, so it is all there or none of it is. Each row says
+   where the page showed it (`was`), and one that has moved or been deleted since
+   is left as it is and said, so a bulk move never lays over somebody else's.
+   Each goes through applyGrant or applyCase, so the day it was decided or closed
+   follows as it does for one. Nobody is emailed. */
+export const MOVE_MAX = 2000;
+async function moveTogether(o, rows, s) {
+  if (!Array.isArray(rows) || !rows.length || rows.length > MOVE_MAX) return { error: `Between one and ${MOVE_MAX} ${o.many} at a time.` };
+  if (rows.some((r) => !r || !o.idOf(r.id) || typeof r[o.at] !== 'string' || typeof r.was !== 'string')) return { error: `Each one says which it is, the ${o.at} it was at and the ${o.at} it goes to.` };
+  if (new Set(rows.map((r) => r.id)).size !== rows.length) return { error: 'The same one is in there twice.' };
   const contacts = await readContacts(s);
   let moved = [], left = [], why = null;
-  await updateSealed(GRANTS, (was) => {
-    let list = was && Array.isArray(was.grants) ? was.grants : [];
+  await updateSealed(o.blob, (was) => {
+    let list = was && Array.isArray(was[o.key]) ? was[o.key] : [];
     moved = []; left = []; why = null;
     for (const row of rows) {
-      const g = list.find((x) => x.id === row.id);
-      if (!g) { left.push({ id: row.id, why: 'deleted' }); continue; }
-      if (g.stage !== row.was) { left.push({ id: g.id, why: 'moved' }); continue; }
-      const r = applyGrant(list, { id: g.id, stage: row.stage, ...(row.closed !== undefined ? { closed: row.closed } : {}) }, who, now, contacts);
+      const x = list.find((y) => y.id === row.id);
+      if (!x) { left.push({ id: row.id, why: 'deleted' }); continue; }
+      if (x[o.at] !== row.was) { left.push({ id: x.id, why: 'moved' }); continue; }
+      const r = o.apply(list, { id: x.id, [o.at]: row[o.at], ...(row.closed !== undefined ? { closed: row.closed } : {}) }, contacts);
       if (r.error) { why = r.error; return null; }
       list = r.list;
       moved.push(r.saved);
     }
-    return moved.length ? { grants: list } : null;
+    return moved.length ? o.keep(list, was) : null;
   }, s);
   if (why) return { error: why };
   const m = contactMap(contacts);
-  return { moved: moved.map((g) => shapeGrant(g, m)), left };
+  return { moved: moved.map((x) => o.shape(x, m)), left };
+}
+export async function moveGrants(who, rows, s = store(), now = Date.now()) {
+  if (!officeAllow(who)) return { error: NO_OFFICE };
+  return moveTogether({ blob: GRANTS, key: 'grants', at: 'stage', many: 'grant requests', idOf: grantId, shape: shapeGrant,
+    apply: (list, f, contacts) => applyGrant(list, f, who, now, contacts), keep: (list) => ({ grants: list }) }, rows, s);
 }
 
 export async function removeGrant(who, id, s = store()) {
@@ -16798,6 +16802,20 @@ export async function importCases(who, rows, s = store(), now = Date.now()) {
     return told.some((t) => t.id && !t.kept) ? { cases: list, top } : null;
   }, s);
   return { told };
+}
+
+/* Cases moved together, as grant requests are. A closed day sent as nothing
+   stands on a case that stays or goes back closed, because a hundred of those
+   brought over have none and today would be a day nobody closed them. */
+export async function moveCases(who, rows, s = store(), now = Date.now()) {
+  if (!officeAllow(who)) return { error: NO_OFFICE };
+  return moveTogether({ blob: CASES, key: 'cases', at: 'status', many: 'cases', idOf: caseId, shape: shapeCase,
+    apply: (list, f, contacts) => {
+      const r = applyCase(list, f, who, now, contacts, 0);
+      if (!r.error && f.closed === null) r.saved.closed = null;
+      return r;
+    },
+    keep: (list, was) => ({ cases: list, top: topOf(was) }) }, rows, s);
 }
 
 export async function removeCase(who, id, s = store()) {

@@ -7900,7 +7900,7 @@ somebody's details where privacy.html#office says they are not. **Grant requests
 follows the status** (`settleGrant`): set when it moves to Granted or Denied without one, cleared when it moves back. A
 request links its contact by our id, chosen on the page by the contact's email; an import finds it by EspoCRM's id for the
 contact (`contactEspo`). A list (filters in the address, a search not) says how many and what they come to, and a board
-by stage moves a card by dragging or by Move to. **Several move at once** (Ryan's ask, 2027-01-01): `moveGrants` takes
+by stage moves a card by dragging or by Move to. **Several move at once**, cases too (Ryan's asks, 2027-01-01): `moveTogether` takes
 rows that each say the stage the page showed (`was`), in one sealed write, and leaves alone any somebody moved since;
 `drawPicks` in `office.js` asks first and has Put them back. The friendly edits are dropping `was` "since it is simpler",
 which lays a bulk Denied over somebody's Granted, and a selection that outlasts the filters. EspoCRM's stage history was not brought over. **A function name in
