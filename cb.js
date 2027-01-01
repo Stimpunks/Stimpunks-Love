@@ -12047,6 +12047,39 @@
     } catch (e) { /* a browser with no Hebrew calendar: no button for it */ }
     return 0;
   }
+  /* HOLI is a list, the morning after the full moon that ends the lunar month of
+     Phalguna, in India, each held to that full moon by check-cheer.py. */
+  var CHEER_HOLI = { 2027: [3, 22], 2028: [3, 11], 2029: [3, 1], 2030: [3, 20], 2031: [3, 9], 2032: [3, 27], 2033: [3, 16], 2034: [3, 5], 2035: [3, 24], 2036: [3, 12] };
+  /* A day in another calendar, read off the browser's own: which day of a season
+     d is that begins before days ahead of it and runs to after days past it.
+     EID IS SEEN AND NOT WORKED OUT, and is a day apart in places that look for
+     the moon, which is why it has a day either side. */
+  function cheerCal(d, calendar, month, day, before, after) {
+    try {
+      var f = new Intl.DateTimeFormat('en-u-ca-' + calendar, { day: 'numeric', month: month === +month ? 'numeric' : 'long' });
+      if (f.resolvedOptions().calendar !== calendar) return 0;
+      for (var n = -before; n <= after; n++) {
+        var got = {};
+        f.formatToParts(new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12)).forEach(function (p) { got[p.type] = p.value; });
+        if (got.day === String(day) && got.month === String(month)) return n + before + 1;
+      }
+    } catch (e) { /* a browser without that calendar: no button for it */ }
+    return 0;
+  }
+  /* EASTER, by the Gregorian reckoning and, a week or more later in most years, the
+     Julian one that Orthodox churches keep (Meeus's rules for each): from the
+     Friday to the Monday. */
+  function cheerEaster(d) {
+    var y = d.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100, h, l, m, e, f;
+    h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+    m = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    e = (19 * a + 15) % 30; f = e + (2 * (y % 4) + 4 * (y % 7) - e + 34) % 7 + 114;
+    return [new Date(y, Math.floor(m / 31) - 1, m % 31 + 1), new Date(y, Math.floor(f / 31) - 1, f % 31 + 1 + 13)].reduce(function (got, day) {
+      var n = Math.round((new Date(y, d.getMonth(), d.getDate()) - day) / 864e5);
+      return got || (n >= -2 && n <= 1 ? n + 3 : 0);
+    }, 0);
+  }
   var CHEER_BACK = ', on your screen only. Any key goes back to the chat.';
   var CHEERS = [
     { key: 'halloween', name: 'Halloween', on: function (d) { return cheerSpan(d, [10, 24], [10, 31]); },
@@ -12077,7 +12110,39 @@
     // From its eve to the Lantern Festival, the fifteenth day.
     { key: 'lunar', name: 'Lunar New Year', on: function (d) { var w = CHEER_LUNAR[d.getFullYear()]; return w ? cheerSpan(d, [w[0], w[1] - 1], [w[0], w[1] + 14]) : 0; },
       moving: 'Happy Lunar New Year! Red lanterns light over plum blossom, and a long dragon winds across the night' + CHEER_BACK,
-      still: 'Happy Lunar New Year! A still picture of a long dragon winding across the night, under lit red lanterns and plum blossom' + CHEER_BACK }
+      still: 'Happy Lunar New Year! A still picture of a long dragon winding across the night, under lit red lanterns and plum blossom' + CHEER_BACK },
+    { key: 'valentine', name: 'Valentine\u2019s Day', on: function (d) { return cheerSpan(d, [2, 10], [2, 14]); },
+      moving: 'Happy Valentine\u2019s Day! Small paper hearts come together into one big heart, over a table of flowers and letters' + CHEER_BACK,
+      still: 'Happy Valentine\u2019s Day! A still picture of one big heart made of small ones, over a table of flowers and letters' + CHEER_BACK },
+    { key: 'stpatrick', name: 'St. Patrick\u2019s Day', on: function (d) { return cheerSpan(d, [3, 14], [3, 17]); },
+      moving: 'Happy St. Patrick\u2019s Day! A rainbow comes over green hills and a field of clover, and one with four leaves comes up in front' + CHEER_BACK,
+      still: 'Happy St. Patrick\u2019s Day! A still picture of a rainbow over green hills and a field of clover, one with four leaves in front' + CHEER_BACK },
+    // Both Eids, each from the day before.
+    { key: 'eid', name: 'Eid', on: function (d) { return cheerCal(d, 'islamic-umalqura', 10, 1, 1, 3) || cheerCal(d, 'islamic-umalqura', 12, 10, 1, 3); },
+      moving: 'Happy Eid! Lanterns light one by one over a table of sweets, dates and coffee' + CHEER_BACK,
+      still: 'Happy Eid! A still picture of lit lanterns over a table of sweets, dates and coffee' + CHEER_BACK },
+    // From the evening it begins, 14 Nisan, to the eighth day.
+    { key: 'passover', name: 'Passover', on: function (d) { return cheerCal(d, 'hebrew', 'Nisan', 14, 0, 8); },
+      moving: 'Happy Passover! Four glasses fill one after another on a spring table with matzo and flowers, and blossom falls' + CHEER_BACK,
+      still: 'Happy Passover! A still picture of a spring table with matzo, flowers and four full glasses' + CHEER_BACK },
+    { key: 'holi', name: 'Holi', on: function (d) { var w = CHEER_HOLI[d.getFullYear()]; return w ? cheerSpan(d, [w[0], w[1] - 1], w) : 0; },
+      moving: 'Happy Holi! Clouds of coloured powder go up slowly from a row of plates and fill the sky' + CHEER_BACK,
+      still: 'Happy Holi! A still picture of a sky full of coloured powder over a row of plates' + CHEER_BACK },
+    { key: 'easter', name: 'Easter', on: cheerEaster,
+      moving: 'Happy Easter! Painted eggs turn up in the grass among the tulips, two rabbits sit up, and butterflies go by' + CHEER_BACK,
+      still: 'Happy Easter! A still picture of painted eggs among the tulips, with two rabbits and butterflies' + CHEER_BACK },
+    { key: 'pride', name: 'Pride', on: function (d) { return cheerSpan(d, [6, 1], [6, 30]); },
+      moving: 'Happy Pride! A big rainbow flag opens over the street, under strings of our flags, and confetti falls' + CHEER_BACK,
+      still: 'Happy Pride! A still picture of a big rainbow flag over the street, under strings of our flags' + CHEER_BACK },
+    { key: 'juneteenth', name: 'Juneteenth', on: function (d) { return cheerSpan(d, [6, 17], [6, 19]); },
+      moving: 'Happy Juneteenth! A white star comes up at dawn over a red horizon and a field of flowers, and a burst opens round it' + CHEER_BACK,
+      still: 'Happy Juneteenth! A still picture of a white star and the burst round it, at dawn over a red horizon and a field of flowers' + CHEER_BACK },
+    { key: 'july', name: 'Independence Day', on: function (d) { return cheerSpan(d, [7, 2], [7, 4]); },
+      moving: 'Happy Fourth of July! Silent fireworks in red, white and blue open over a lake' + CHEER_BACK,
+      still: 'Happy Fourth of July! A still picture of red, white and blue fireworks over a lake' + CHEER_BACK },
+    { key: 'disability', name: 'Disability Pride', on: function (d) { return cheerSpan(d, [7, 1], [7, 31]); },
+      moving: 'Disability Pride! The five bands of the Disability Pride flag come down across the dark, behind a wheelchair, canes, crutches, ear defenders and a talker' + CHEER_BACK,
+      still: 'Disability Pride! A still picture of the five bands of the Disability Pride flag behind a wheelchair, canes, crutches, ear defenders and a talker' + CHEER_BACK }
   ];
   function cheersOn(d) { return CHEERS.filter(function (c) { return c.on(d); }); }
   /* cheer:days:end */

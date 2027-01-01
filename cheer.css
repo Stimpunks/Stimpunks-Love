@@ -30,6 +30,18 @@
 
 .cheer--lunar { --ch-bar: var(--cb-lunar-bar); --ch-amber: var(--cb-lunar-amber); --ch-amber-2: var(--cb-lunar-amber-2); --ch-steel: var(--cb-lunar-steel); --ch-face: 'Shrikhand'; }
 
+/* Spring's and summer's (2027-01-01), which have inks and no radio theme. */
+.cheer--valentine { --ch-bar: var(--cb-valentine-bar); --ch-amber: var(--cb-valentine-amber); --ch-amber-2: var(--cb-valentine-amber-2); --ch-steel: var(--cb-valentine-steel); --ch-face: 'Leckerli One'; }
+.cheer--stpatrick { --ch-bar: var(--cb-clover-bar); --ch-amber: var(--cb-clover-amber); --ch-amber-2: var(--cb-clover-amber-2); --ch-steel: var(--cb-clover-steel); --ch-face: 'Caprasimo'; }
+.cheer--eid { --ch-bar: var(--cb-eid-bar); --ch-amber: var(--cb-eid-amber); --ch-amber-2: var(--cb-eid-amber-2); --ch-steel: var(--cb-eid-steel); --ch-face: 'Amarante'; }
+.cheer--passover { --ch-bar: var(--cb-passover-bar); --ch-amber: var(--cb-passover-amber); --ch-amber-2: var(--cb-passover-amber-2); --ch-steel: var(--cb-passover-steel); --ch-face: 'Gilda Display'; }
+.cheer--holi { --ch-bar: var(--cb-holi-bar); --ch-amber: var(--cb-holi-amber); --ch-amber-2: var(--cb-holi-amber-2); --ch-steel: var(--cb-holi-steel); --ch-face: 'Chango'; }
+.cheer--easter { --ch-bar: var(--cb-easter-bar); --ch-amber: var(--cb-easter-amber); --ch-amber-2: var(--cb-easter-amber-2); --ch-steel: var(--cb-easter-steel); --ch-face: 'Emilys Candy'; }
+.cheer--pride { --ch-bar: var(--cb-pride-bar); --ch-amber: var(--cb-pride-amber); --ch-amber-2: var(--cb-pride-amber-2); --ch-steel: var(--cb-pride-steel); --ch-face: 'Titan One'; }
+.cheer--juneteenth { --ch-bar: var(--cb-june-bar); --ch-amber: var(--cb-june-amber); --ch-amber-2: var(--cb-june-amber-2); --ch-steel: var(--cb-june-steel); --ch-face: 'Bevan'; }
+.cheer--july { --ch-bar: var(--cb-july-bar); --ch-amber: var(--cb-july-amber); --ch-amber-2: var(--cb-july-amber-2); --ch-steel: var(--cb-july-steel); --ch-face: 'Alfa Slab One'; }
+.cheer--disability { --ch-bar: var(--cb-disability-bar); --ch-amber: var(--cb-disability-amber); --ch-amber-2: var(--cb-disability-amber-2); --ch-steel: var(--cb-disability-steel); --ch-face: 'Lilita One'; }
+
 .cheer-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .cheer-sign {

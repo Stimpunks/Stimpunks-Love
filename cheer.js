@@ -245,9 +245,9 @@
      parts the quiet ink, and everything else the line, as it was. */
   function toned(n) {
     if (!document.documentElement.hasAttribute('data-low')) return '';
-    if (/-(line|eye|crater|bat|soil|black|clay-2)$/.test(n)) return read('--low-g');
+    if (/-(line|eye|crater|bat|soil|black|clay-2|wall)$/.test(n)) return read('--low-g');
     if (/-(sky|dusk|evening|lcd)$/.test(n)) return read('--low-plate');
-    if (/-(glow|flame|bone|blossom|sheet|moon|candle|candle-2|yellow|gold|gelt|steel|silver)$/.test(n)) return read('--low-ink');
+    if (/-(glow|flame|bone|blossom|sheet|moon|candle|candle-2|yellow|gold|gelt|steel|silver|white|matzo|fur|brass|bright|bloom)$/.test(n)) return read('--low-ink');
     if (/-(pink|magenta|teal|blue|red|green|shade|branch|leaf|rib|stem|flame-2|fruit|pie|apple|cranberry|dreidel-2|twine|husk|marigold-2|wood-2)$/.test(n)) return read('--low-quiet');
     return '';
   }
@@ -1031,7 +1031,537 @@
     }
   };
 
-  var SHOWS = { halloween: halloween, muertos: muertos, diwali: diwali, thanksgiving: thanksgiving, hanukkah: hanukkah, christmas: christmas, kwanzaa: kwanzaa, newyear: newyear, lunar: lunar };
+  /* ── SPRING AND SUMMER (Ryan, 2027-01-01: "Do Valentine's Day and other major
+     upcoming holidays. Use secular theming for religious holidays"). These have
+     no radio theme to take their inks from, so each has its own in love.css.
+     THE RELIGIOUS ONES ARE DRAWN AS WHAT IS ON THE TABLE OR OUT OF DOORS, and
+     nothing of worship is in any of them: clover and a rainbow and no saint;
+     lanterns and sweets and no moon or mosque; flowers, matzo and grape juice;
+     coloured powder and no bonfire; eggs, rabbits and tulips and no cross. */
+  function small(v) { return v.w < 560 ? 1.5 : 1; }
+  function hill(c, v, y, a, b, ink) {
+    c.fillStyle = ink; c.beginPath(); c.moveTo(0, v.h); c.lineTo(0, y + a * v.u);
+    c.bezierCurveTo(v.w * .3, y - b * v.u, v.w * .62, y + b * v.u, v.w, y - a * v.u); c.lineTo(v.w, v.h); c.fill();
+  }
+  function swag(c, v, y, sag, n, ink, fn) {
+    // A cord hung in n loops across the top, and something at every step along it.
+    var s = v.w / n, i, x;
+    function dip(x) { var p = (x % s) / s; return y + sag * 4 * p * (1 - p); }
+    c.strokeStyle = ink; c.lineWidth = Math.max(1, v.u * .18); c.beginPath();
+    for (x = 0; x <= v.w + 6; x += 6) c.lineTo(x, dip(x));
+    c.stroke();
+    var step = v.u * 5 * small(v);
+    for (i = 0, x = step * .5; x < v.w; i++, x += step) fn(x, dip(x), i, Math.ceil(v.w / step));
+  }
+  function cloth(c, v, ink, edge, trim) {
+    var u = v.u, r = u * 2.2, i;
+    box(c, 0, v.fl, v.w, v.h - v.fl, ink);
+    box(c, 0, v.fl, v.w, u * .5, edge);
+    for (i = 0; i * r * 2 < v.w + r; i++) { c.strokeStyle = trim; c.lineWidth = Math.max(1, u * .2); [1, .62].forEach(function (q) { c.beginPath(); c.arc(i * r * 2 + r, v.fl + u * 1, r * q, 0, Math.PI); c.stroke(); }); }
+  }
+  function bloom(c, x, y, r, ink, heart, turn) {
+    for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3 + (turn || 0); oval(c, x + Math.cos(a) * r * .56, y + Math.sin(a) * r * .56, r * .46, r * .34, ink, a); }
+    oval(c, x, y, r * .3, r * .3, heart);
+  }
+  function jar(c, x, base, k, stem, glass, petals, heart) {
+    at(c, x, base, k, 0, function () {
+      [[-7, -19], [-3.4, -24], [1, -21], [5, -25], [8, -18], [-1, -16], [4, -15.4]].forEach(function (f, i) {
+        line(c, 'M0-4Q' + f[0] * .3 + ' ' + f[1] * .6 + ' ' + f[0] + ' ' + f[1], stem, .7);
+        oval(c, f[0] * .55 + 1, f[1] * .62, 2.3, .9, stem, i);
+      });
+      [[-7, -19], [-3.4, -24], [1, -21], [5, -25], [8, -18], [-1, -16], [4, -15.4]].forEach(function (f, i) { bloom(c, f[0], f[1], 3.4, petals[i % petals.length], heart, i); });
+      fill(c, 'M-4-11H4L3.4-9Q5.6-6 4.4 0H-4.4Q-5.6-6-3.4-9Z', glass);
+    });
+  }
+
+  /* ── VALENTINE'S DAY, for every kind of love ─────────────────────────── */
+  var HEART = 'M0 9C-12 0-10.4-9-5.2-9-2-9 0-6.6 0-5 0-6.6 2-9 5.2-9 10.4-9 12 0 0 9Z';
+  var LOVES = ['valentine-red', 'valentine-pink', 'valentine-blossom', 'valentine-coral', 'valentine-violet'];
+  // n points spread evenly round a heart, from its notch down one side and up the other.
+  var hearts = {};
+  function hearted(n) {
+    if (hearts[n]) return hearts[n];
+    var all = [], far = [0], i, a, out = [], j = 0;
+    for (i = 0; i <= 720; i++) {
+      a = i * Math.PI / 360;
+      all.push([16 * Math.pow(Math.sin(a), 3), -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]);
+      if (i) far.push(far[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
+    }
+    for (i = 0; i < n; i++) { while (far[j] < (i + .5) / n * far[720]) j++; out.push(all[j]); }
+    return (hearts[n] = out);
+  }
+  var valentine = {
+    words: 'Happy Valentine\u2019s Day', kicker: function () { return 'For every kind of love'; },
+    back: function (c, v) {
+      var u = v.u, k = u * .5 * small(v), i, x, step = u * 13 * small(v);
+      sky(c, v, [[0, I('valentine-lcd')], [.75, I('valentine-sky')], [1, I('valentine-sky')]]);
+      cloth(c, v, I('valentine-shade'), I('valentine-blossom'), I('valentine-pink'));
+      for (i = 0, x = step * .5; x < v.w; i++, x += step) {
+        if (i % 2) { jar(c, x, v.fl + u, k, I('valentine-leaf'), I('valentine-violet'), [I('valentine-red'), I('valentine-pink'), I('valentine-blossom')], I('valentine-gold')); continue; }
+        [[-5, -.14, 'valentine-blossom'], [4, .1, 'valentine-pink']].forEach(function (e) {
+          at(c, x + e[0] * k, v.fl + u, k, e[1], function () {
+            box(c, -8, -11, 16, 11, I(e[2]));
+            line(c, 'M-8-11L0-4 8-11', I('valentine-shade'), .6);
+            at(c, 0, -4.4, .26, 0, function () { fill(c, HEART, I('valentine-red')); });
+          });
+        });
+      }
+    },
+    draw: function (c, t, v) {
+      var u = v.u, R = Math.min(v.w * .36, v.fl * .34) / 17, cx = v.w / 2, cy = v.fl * .47, i, n, p, x, y, k = small(v);
+      swag(c, v, u * 1.5, v.fl * .07, v.w < 560 ? 2 : 4, I('valentine-gold'), function (x, y, j, all) {
+        var on = lit(t, .4 + Math.abs(j - all / 2) * .12);
+        c.globalAlpha = on;
+        at(c, x, y + u * 1.4 * k, u * .16 * k, Math.sin(t * .9 + j) * .07, function () { fill(c, HEART, I(LOVES[j % 5])); });
+        c.globalAlpha = 1;
+      });
+      // Hearts float up, slowly.
+      for (i = 0; i < 16; i++) {
+        p = trip(t, rnd(i + 11) * 8 - (v.still ? 3 : 0), 8);
+        if (p === null) continue;
+        c.globalAlpha = inOut(p) * .8;
+        at(c, rnd(i + 41) * v.w + Math.sin(p * 6 + i) * u * 2, v.fl * (1.02 - p), u * (.16 + rnd(i) * .2) * k, Math.sin(t * .7 + i) * .14, function () { fill(c, HEART, I(LOVES[i % 5])); });
+      }
+      c.globalAlpha = 1;
+      // And one big heart comes together out of small ones, from its foot up both sides.
+      glow(c, cx, cy, R * 24, I('valentine-pink'), .22 * lit(t, 2));
+      [[1, 30, 1.6], [.66, 19, 3], [.32, 8, 4.2]].forEach(function (ring, j) {
+        hearted(ring[1]).forEach(function (h, i) {
+          x = h[0]; y = h[1];
+          n = Math.abs(i + .5 - ring[1] / 2) / ring[1] * 2;      // 0 at the foot, 1 at the notch
+          p = lit(t, ring[2] + n * 2.2);
+          if (p <= 0) return;
+          c.globalAlpha = p;
+          at(c, cx + x * R * ring[0], cy + (y * ring[0] - 2 * (1 - ring[0])) * R, R * .155 * (.5 + .5 * p) * (1 + .03 * Math.sin(t * 1.6)), 0, function () { fill(c, HEART, I(LOVES[(i + j) % 4])); });
+        });
+      });
+      c.globalAlpha = 1;
+    }
+  };
+
+  /* ── ST. PATRICK'S DAY: clover after rain ────────────────────────────── */
+  var BOW = ['red', 'orange', 'yellow', 'green', 'blue', 'violet'];
+  function clover(c, x, y, k, leaves, ink, vein, turn) {
+    at(c, x, y, k, turn || 0, function () {
+      line(c, 'M0 0Q2 8-1 16', vein, 1.3);
+      for (var i = 0; i < leaves; i++) at(c, 0, 0, .72, i * 2 * Math.PI / leaves + (leaves === 4 ? Math.PI / 4 : 0), function () {
+        at(c, 0, -9, 1, 0, function () { fill(c, HEART, ink); line(c, 'M0 7V-2', vein, .8); });
+      });
+    });
+  }
+  var stpatrick = {
+    words: 'Happy St. Patrick\u2019s Day', kicker: function () { return 'Out in the clover'; },
+    back: function (c, v) { sky(c, v, [[0, I('clover-dusk')], [.8, I('clover-sky')], [1, I('clover-sky')]]); },
+    front: function (c, v) {
+      var i, x, y, k = v.u * small(v), rows = [[-7, .2, 'clover-hill'], [-2, .3, 'clover-leaf'], [5, .44, 'clover-bright']];
+      hill(c, v, v.fl - v.u * 17, 3, 9, I('clover-far'));
+      hill(c, v, v.fl - v.u * 8, -2, 6, I('clover-hill'));
+      hill(c, v, v.fl - v.u * 1, 1, 3, I('clover-soil'));
+      rows.slice(1).forEach(function (r, j) {
+        for (i = 0, x = 0; x < v.w + k * 4; i++, x += k * (5.4 + j * 3)) {
+          y = v.fl + r[0] * v.u * .8 + rnd(i + j * 40) * v.u * 2.4;
+          clover(c, x + rnd(i + 9) * k * 2, y, k * r[1] * (.8 + rnd(i + 70 + j) * .4), 3, I(r[2]), I('clover-soil'), (rnd(i + j * 9 + 4) - .5) * .5);
+        }
+      });
+      for (i = 0; i < 60; i++) clover(c, rnd(i + 210) * v.w, v.fl + k * 9 + rnd(i + 310) * (v.h - v.fl), k * .4, 3, I(i % 2 ? 'clover-leaf' : 'clover-hill'), I('clover-soil'), rnd(i) - .5);
+    },
+    draw: function (c, t, v, front) {
+      // The rainbow comes over from the left while the cloud drifts off.
+      var R = Math.min(v.w * .5, v.fl * .9), w = R * .05, go = Math.PI * (1 + ease((t - .6) / 5)), i, x;
+      c.globalAlpha = .85;
+      BOW.forEach(function (ink, j) { c.strokeStyle = I('clover-' + ink); c.lineWidth = w + 1; c.lineCap = 'butt'; c.beginPath(); if (go > Math.PI) c.arc(v.w / 2, v.fl, R * .96 - j * w, Math.PI, go); c.stroke(); });
+      c.globalAlpha = .9;
+      [[.2, .22, 1], [.82, .16, 1.3], [.55, .5, .7]].forEach(function (q, j) {
+        x = q[0] * v.w + t * v.u * (.5 + j * .2);
+        [[0, 0, 7, 3], [-5, 1, 5, 2.2], [5, 1, 5.4, 2.3], [1, -2, 4, 2.6]].forEach(function (o) { oval(c, x + o[0] * q[2] * v.u, q[1] * v.fl + o[1] * q[2] * v.u, o[2] * q[2] * v.u, o[3] * q[2] * v.u, I('clover-white')); });
+      });
+      c.globalAlpha = 1;
+      front();
+      drift(c, t, v, 12, 1310, 12, function (x, y, i, p) { clover(c, x, y, v.u * .13 * small(v), 3, I('clover-bright'), I('clover-hill'), Math.sin(p * 9 + i)); });
+      // One with four leaves, for whoever pressed.
+      i = lit(t, 5);
+      glow(c, v.w / 2, v.fl - v.u * 9, v.u * 17, I('clover-yellow'), .5 * i);
+      c.globalAlpha = i;
+      if (i) clover(c, v.w / 2, v.fl - v.u * 9 * (.6 + .4 * i), v.u * .62 * small(v), 4, I('clover-bright'), I('clover-soil'), Math.sin(t * .8) * .05);
+      c.globalAlpha = 1;
+    }
+  };
+
+  /* ── EID: lanterns over a table of sweets ────────────────────────────── */
+  var GLASS = ['eid-rose', 'eid-gold', 'eid-teal', 'eid-violet'];
+  function fanous(c, x, y, k, on, turn, ink) {
+    at(c, x, y, k, turn, function () {
+      var was = c.globalAlpha;
+      if (on) glow(c, 0, 0, 22, I('eid-glow'), .34 * on);
+      c.globalAlpha = was;
+      line(c, 'M0-13A2 2 0 1 0 .1-13', I('eid-brass'), .7);
+      fill(c, 'M-5.4-7Q-4-11 0-13 4-11 5.4-7ZM-6.6-7H6.6V-5.4H-6.6ZM-4.6 8H4.6L6 11H-6Z', I('eid-brass'));
+      fill(c, 'M-6-5.4H6L4.4 8H-4.4Z', I('eid-line'));
+      c.globalAlpha = was * (.35 + .65 * on);
+      fill(c, 'M-5.2-4.6H-2.3L-1.7 7.2H-3.8ZM2.3-4.6H5.2L3.8 7.2H1.7Z', I(ink));
+      fill(c, 'M-1.7-4.6H1.7L1.2 7.2H-1.2Z', I(on > .5 ? 'eid-glow' : ink));
+      c.globalAlpha = was;
+      line(c, 'M-5.4.6H5.4', I('eid-brass'), .6);
+    });
+  }
+  var eid = {
+    words: 'Happy Eid', kicker: function () { return 'Sweets for everybody'; },
+    back: function (c, v) {
+      var u = v.u, k = u * .56 * small(v), y = v.fl + u * .8, x = v.w / 2;
+      sky(c, v, [[0, I('eid-lcd')], [.8, I('eid-sky')], [1, I('eid-dusk')]], I('eid-steel'));
+      cloth(c, v, I('eid-shade'), I('eid-gold'), I('eid-teal'));
+      // three tiers of sweets
+      at(c, x, y, k, 0, function () {
+        line(c, 'M0 0V-36', I('eid-brass'), 1.2);
+        [[0, 17, 6], [-12, 12.5, 4], [-23, 8, 3]].forEach(function (s, j) {
+          for (var i = 0; i < s[2]; i++) {
+            var q = (i - (s[2] - 1) / 2) * 5.2;
+            oval(c, q, s[0] - 4, 2.7, 2.5, I((i + j) % 2 ? 'eid-biscuit' : 'eid-white'));
+            oval(c, q, s[0] - 5, 1.2, .8, I((i + j) % 2 ? 'eid-white' : 'eid-rose'));
+          }
+          oval(c, 0, s[0] - 1, s[1], 1.5, I('eid-brass'));
+        });
+      });
+      [-1, 1].forEach(function (d) {
+        if (v.w < 560 && d > 0) return;
+        at(c, x + d * k * 38, y, k, 0, function () {
+          c.scale(-d, 1);
+          // a coffee pot, and little cups
+          fill(c, 'M-5 0Q-8-6-3.6-12L-3-16H3L3.6-12Q8-6 5 0ZM-3.6-17Q0-22 3.6-17Z', I('eid-brass'));
+          line(c, 'M4-11Q9-13 12-18', I('eid-brass'), 1.8); line(c, 'M-4-13Q-11-12-6-4', I('eid-brass'), 1.3);
+          [13, 20].forEach(function (q) { fill(c, 'M' + (q - 2.6) + '-5H' + (q + 2.6) + 'L' + (q + 1.6) + ' 0H' + (q - 1.6) + 'Z', I('eid-white')); });
+        });
+        at(c, x + d * k * 66, y, k, 0, function () {
+          // dates in a bowl
+          [[-5, -6], [0, -6.6], [5, -6], [-2.6, -9], [2.8, -9]].forEach(function (q, i) { oval(c, q[0], q[1], 3, 1.7, I(i % 2 ? 'eid-date' : 'eid-biscuit'), .3 * (i - 2)); });
+          fill(c, 'M-10-5H10Q8 0 0 0-8 0-10-5Z', I('eid-teal'));
+        });
+      });
+    },
+    draw: function (c, t, v) {
+      var n = v.w < 560 ? 4 : 9, i, x, y, k = v.u * (v.w < 560 ? .95 : .62), long;
+      swag(c, v, v.u * 1, v.fl * .06, v.w < 560 ? 2 : 5, I('eid-brass'), function (x, y, j, all) {
+        var on = lit(t, .3 + (j / all) * 3);
+        glow(c, x, y + v.u * .5, v.u * 2.4, I('eid-glow'), .4 * on);
+        c.globalAlpha = .3 + .7 * on; oval(c, x, y + v.u * .5, v.u * .42, v.u * .52, I('eid-glow')); c.globalAlpha = 1;
+      });
+      for (i = 0; i < n; i++) {
+        x = v.w * (i + .5) / n; long = [.3, .5, .22, .44, .2, .42, .24, .52, .3][v.w < 560 ? i : i % 9]; y = v.fl * long;
+        line(c, 'M' + x.toFixed(1) + ' 0V' + (y - k * 14).toFixed(1), I('eid-brass'), Math.max(1, v.u * .1));
+        fanous(c, x, y, k * (1 + long * .5), lit(t, 1.6 + Math.abs(i - (n - 1) / 2) * .6), Math.sin(t * .7 + i * 1.3) * .03, GLASS[i % 4]);
+      }
+      drift(c, t, v, 14, 3310, 14, function (x, y, i, p) { c.globalAlpha = .7; oval(c, x, y, v.u * .24, v.u * .24, I('eid-gold')); c.globalAlpha = 1; });
+    }
+  };
+
+  /* ── PASSOVER: a spring table, and a glass poured four times ─────────── */
+  var passover = {
+    words: 'Happy Passover', kicker: function () { return 'Come and eat with us'; },
+    back: function (c, v) {
+      var u = v.u, k = u * .55 * small(v), y = v.fl + u * .8, x = v.w / 2, wide = v.w >= 560;
+      sky(c, v, [[0, I('passover-lcd')], [.6, I('passover-sky')], [1, I('passover-dusk')]], I('passover-steel'));
+      cloth(c, v, I('passover-cloth'), I('passover-gold'), I('passover-blue'));
+      // matzo, in a stack, with one leaning up
+      at(c, x, y, k, 0, function () {
+        at(c, -1, -5, 1, -.06, function () {
+          box(c, -11, -22, 22, 22, I('passover-matzo'));
+          for (var i = 0; i < 49; i++) oval(c, -9.3 + (i % 7) * 3.1, -20.3 + Math.floor(i / 7) * 3.1, .42, .42, I('passover-toast'));
+          [[-6, -15, 2.4], [5, -6, 2], [3, -18, 1.6], [-4, -4, 1.5]].forEach(function (s) { c.globalAlpha = .35; oval(c, s[0], s[1], s[2], s[2] * .7, I('passover-toast')); c.globalAlpha = 1; });
+        });
+        [0, 1, 2].forEach(function (i) { box(c, -14, -2 - i * 1.9, 28, 1.3, I(i % 2 ? 'passover-toast' : 'passover-matzo')); });
+        oval(c, 0, 0, 18, 1.5, I('passover-blue'));
+      });
+      [-1, 1].forEach(function (d) { jar(c, x + d * k * (wide ? 70 : 29), y, k * (wide ? 1.1 : .7), I('passover-leaf'), I('passover-blue'), [I('passover-white'), I('passover-pink'), I('passover-gold')], I('passover-orange')); });
+    },
+    draw: function (c, t, v) {
+      var k = v.u * .55 * small(v), y = v.fl + v.u * .8, wide = v.w >= 560, s = wide ? 15 : 9, i, on;
+      // boughs of almond blossom either side, opening
+      [[0, 1], [v.w, -1]].forEach(function (b, j) {
+        at(c, b[0], v.fl * .1, v.u * .7 * small(v), 0, function () {
+          c.scale(b[1], 1);
+          line(c, 'M-2 6Q14 2 24 10T44 12M14 4.6Q20-2 30-1M26 11Q30 20 38 22', I('passover-branch'), 1.1);
+          [[8, 3.6], [15, 5], [20, .4], [29, -1], [24, 10], [32, 12.6], [38, 11.4], [44, 12], [30, 17], [37, 21.6]].forEach(function (f, n) { var q = lit(t, .6 + n * .3 + j * .2); if (q) bloom(c, f[0], f[1], 3 * (.4 + .6 * q), I(n % 3 ? 'passover-white' : 'passover-pink'), I('passover-orange'), n); });
+        });
+      });
+      // Four glasses, filled one after another.
+      for (i = 0; i < 4; i++) {
+        on = ease((t - 2 - i * 1.5) / 1.5);
+        at(c, v.w / 2 + (i < 2 ? -1 : 1) * k * (wide ? 26 + (i === 1 || i === 2 ? 0 : s) : (i === 1 || i === 2 ? 17 : 17 + s)), y + (wide ? 0 : v.u * (i === 1 || i === 2 ? 0 : 1.4)), k, 0, function () {
+          line(c, 'M0-7V-1M-3.4-.5H3.4', I('passover-glow'), .9);
+          c.globalAlpha = .28; fill(c, 'M-4.4-18H4.4Q4.4-7 0-7-4.4-7-4.4-18Z', I('passover-glow')); c.globalAlpha = 1;
+          if (on > 0) { c.save(); c.beginPath(); c.rect(-5, -7.2 - 8.6 * on, 10, 8.8 * on); c.clip(); fill(c, 'M-4-17H4Q3.8-7.5 0-7.5-3.8-7.5-4-17Z', I('passover-red')); c.restore(); }
+          line(c, 'M-4.4-18Q-4.4-7 0-7 4.4-7 4.4-18', I('passover-glow'), .45);
+        });
+      }
+      drift(c, t, v, 22, 4110, 13, function (x, y, i, p) { oval(c, x, y, v.u * .7, v.u * (.2 + .25 * Math.abs(Math.sin(p * 14 + i))), I(i % 3 ? 'passover-white' : 'passover-pink'), i + p * 5); });
+    }
+  };
+
+  /* ── HOLI: colours in the air ────────────────────────────────────────── */
+  var HUES = ['holi-pink', 'holi-yellow', 'holi-teal', 'holi-violet', 'holi-orange', 'holi-green', 'holi-blue'];
+  var holi = {
+    words: 'Happy Holi', kicker: function () { return 'Every colour there is'; },
+    back: function (c, v) { sky(c, v, [[0, I('holi-dusk')], [.8, I('holi-sky')], [1, I('holi-sky')]]); box(c, 0, v.fl, v.w, v.h - v.fl, I('holi-soil')); },
+    plates: function (v) { var n = v.w < 560 ? 4 : 7, out = [], i; for (i = 0; i < n; i++) out.push([v.w * (i + .5) / n, i]); return out; },
+    draw: function (c, t, v) {
+      // A cloud goes up from every plate, slowly, opens, and hangs there.
+      var n = 15, i, j, p, x, y, R, k = Math.min(v.w / (v.w < 560 ? 4 : 7) * .0385, v.u * .62), ink, plates = holi.plates(v);
+      for (i = 0; i < n; i++) {
+        p = ease((t - .5 - i * .62) / 3.4);
+        if (p <= 0) continue;
+        ink = HUES[i % 7];
+        x = v.w * (((i * .382) % 1) * .96 + .02) + Math.sin(t * .25 + i) * v.u * 1.6;
+        y = v.fl * (1 - p * (.22 + .66 * rnd(i + 5)));
+        R = Math.min(v.w * .2, v.fl * .27) * (.3 + .7 * p) * (.8 + rnd(i + 12) * .5);
+        for (j = 0; j < 7; j++) glow(c, x + Math.cos(j * 2.4 + i) * R * .5, y + Math.sin(j * 2.4 + i) * R * .36, R * (.55 + rnd(i * 7 + j) * .4), I(ink), .5 * p);
+        for (j = 0; j < 16; j++) { c.globalAlpha = .7 * p; oval(c, x + (rnd(i * 20 + j) - .5) * R * 2.3, y + (rnd(i * 31 + j) - .5) * R * 1.7, v.u * .26, v.u * .26, I(ink)); }
+        c.globalAlpha = 1;
+      }
+      // the plates of powder, along the front
+      plates.forEach(function (q) {
+        at(c, q[0], v.fl + v.u * 1.2, k, 0, function () {
+          fill(c, 'M-10-2Q-7-9-2-13 0-15 2-13 7-9 10-2Z', I(HUES[q[1]]));
+          c.globalAlpha = .3; fill(c, 'M0-14Q5-10 10-2H3Q3-9 0-14Z', I('holi-soil')); c.globalAlpha = 1;
+          oval(c, 0, -1, 12, 2, I('holi-gold')); oval(c, 0, .1, 9, 1.3, I('holi-rim'));
+        });
+      });
+    }
+  };
+
+  /* ── EASTER: eggs in the grass ───────────────────────────────────────── */
+  var SHELLS = [['easter-pink', 'easter-white', 'easter-violet'], ['easter-blue', 'easter-yellow', 'easter-white'], ['easter-yellow', 'easter-pink', 'easter-blue'], ['easter-violet', 'easter-white', 'easter-yellow'], ['easter-white', 'easter-blue', 'easter-pink']];
+  var EGG = 'M0-22C7-22 11-11 11-6 11 1 6 4 0 4-6 4-11 1-11-6-11-11-7-22 0-22Z';
+  function egg(c, x, y, k, which, turn) {
+    at(c, x, y, k, turn, function () {
+      var s = SHELLS[which % 5], i;
+      fill(c, EGG, I(s[0]));
+      c.save(); c.clip(P(EGG));
+      if (which % 3 === 0) { for (i = 0; i < 3; i++) line(c, 'M-12 ' + (-15 + i * 6) + 'l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3', I(s[1 + i % 2]), 1.5); }
+      else if (which % 3 === 1) { [[-5, -14], [4, -15], [0, -9], [-7, -6], [7, -7], [-2, -2], [5, 0]].forEach(function (d, j) { oval(c, d[0], d[1], 1.9, 1.9, I(s[1 + j % 2])); }); }
+      else { box(c, -12, -12, 24, 2.6, I(s[1])); box(c, -12, -4, 24, 2.6, I(s[1])); for (i = -8; i < 9; i += 4) oval(c, i, -6.8, 1.2, 1.5, I(s[2])); }
+      c.globalAlpha *= .4; oval(c, -4, -15, 2, 4, I('easter-white'), .3);
+      c.restore();
+    });
+  }
+  function rabbit(c, x, y, k, d, t) {
+    at(c, x, y, k, 0, function () {
+      c.scale(d, 1);
+      var tip = Math.sin(t * .9 + x) * .05;
+      [-.16 + tip, .2 - tip].forEach(function (a) { at(c, 0, -18, 1, a, function () { oval(c, 0, -11, 3.2, 11, I('easter-fur')); oval(c, 0, -10.4, 1.5, 8, I('easter-pink')); }); });
+      oval(c, 0, 4, 11, 14, I('easter-fur')); oval(c, 0, -13, 8.4, 8, I('easter-fur')); oval(c, 0, 6, 6.4, 9, I('easter-white'));
+      oval(c, 3.6, -14.4, 1.2, 1.6, I('easter-line')); oval(c, -3.6, -14.4, 1.2, 1.6, I('easter-line'));
+      oval(c, 0, -10.8, 1.3, .9, I('easter-pink')); line(c, 'M0-10V-9Q-1.6-7.4-3-8.4M0-9Q1.6-7.4 3-8.4', I('easter-line'), .5);
+    });
+  }
+  var easter = {
+    words: 'Happy Easter', kicker: function () { return 'Eggs in the grass'; },
+    back: function (c, v) { sky(c, v, [[0, I('easter-dusk')], [.75, I('easter-sky')], [1, I('easter-sky')]]); hill(c, v, v.fl - v.u * 16, 3, 8, I('easter-far')); },
+    front: function (c, v) {
+      var i, x, k = v.u * .5 * small(v);
+      hill(c, v, v.fl - v.u * 6, -1, 4, I('easter-grass'));
+      for (i = 0, x = 0; x < v.w + k * 8; i++, x += k * 8.6) {
+        at(c, x + rnd(i) * k * 4, v.fl + v.u * (1 + rnd(i + 30) * 2), k * (.9 + rnd(i + 60) * .5), (rnd(i + 3) - .5) * .2, function () {
+          line(c, 'M0 4V-15', I('easter-leaf'), 1); fill(c, 'M0 4Q-7-3-5-11-1-5 0 4ZM0 4Q6-2 5-9 1-4 0 4Z', I('easter-leaf'));
+          if (i % 3 === 2) { bloom(c, 0, -17, 5, I('easter-yellow'), I('easter-orange'), i); return; }
+          fill(c, 'M-4-22L-2-19 0-23 2-19 4-22Q5.4-13 0-13-5.4-13-4-22Z', I(['easter-red', 'easter-violet', 'easter-orange', 'easter-pink'][i % 4]));
+        });
+      }
+      hill(c, v, v.fl + v.u * 3, 1, 1.5, I('easter-soil'));
+    },
+    draw: function (c, t, v, front) {
+      var k = v.u * .62 * small(v), wide = v.w >= 560, i, p, x, n;
+      c.globalAlpha = .9;
+      [[.14, .2, 1.1], [.6, .12, .8], [.86, .3, 1]].forEach(function (q, j) { x = q[0] * v.w + t * v.u * (.3 + j * .15); [[0, 0, 7, 3], [-5, 1, 5, 2.2], [5, 1, 5.4, 2.3], [1, -2, 4, 2.6]].forEach(function (o) { oval(c, x + o[0] * q[2] * v.u, q[1] * v.fl + o[1] * q[2] * v.u, o[2] * q[2] * v.u, o[3] * q[2] * v.u, I('easter-white')); }); });
+      c.globalAlpha = 1;
+      // Two rabbits sit up out of the grass, and stay.
+      [[wide ? 2 / 7 : .25, 1, 1.4], [wide ? 5 / 7 : .75, -1, 3]].forEach(function (r) { p = ease((t - r[2]) / 2.2); rabbit(c, r[0] * v.w, v.fl - k * 12 + (1 - p) * k * 52, k * 1.2, r[1], t); });
+      front();
+      // The eggs come up out of the grass one by one.
+      n = wide ? 7 : 4;
+      for (i = 0; i < n; i++) {
+        p = lit(t, 1 + ((i * 3) % n) * .7);
+        if (p) { c.globalAlpha = p; egg(c, v.w * (i + .5) / n, v.fl + v.u * (1.6 - (i % 2) * 1.2), k * (.85 + (i % 3) * .14) * (.7 + .3 * p), i, (i % 2 ? .1 : -.12) + Math.sin(t * .9 + i) * .03); c.globalAlpha = 1; }
+      }
+      for (i = 0; i < 6; i++) {
+        p = trip(t, 2 + i * 1.1, 7); if (p === null) continue;
+        c.globalAlpha = inOut(p);
+        at(c, v.w * (i % 2 ? 1 - p : p), v.fl * (.3 + rnd(i) * .35) + Math.sin(p * 11 + i) * v.u * 4, v.u * .3 * small(v), .2, function () {
+          c.scale(.45 + .55 * Math.abs(Math.sin(t * 2.4 + i)), 1);
+          fill(c, 'M0 0C-3-9-12-9-10-2-9 2-4 2 0 0-4 3-7 8-3 8.6-1 8 0 4 0 0 0 4 1 8 3 8.6 7 8 4 3 0 0 4 2 9 2 10-2 12-9 3-9 0 0Z', I(i % 2 ? 'easter-orange' : 'easter-violet'));
+          line(c, 'M0-2V5', I('easter-line'), .8);
+        });
+      }
+      c.globalAlpha = 1;
+    }
+  };
+
+  /* ── PRIDE: the flags our community flies ────────────────────────────── */
+  var RAINBOW = ['red', 'orange', 'yellow', 'green', 'blue', 'violet'];
+  // Each from top to bottom; a number after a colour is how deep its stripe is.
+  var FLAGS = [
+    RAINBOW,
+    ['sky', 'pink', 'white', 'pink', 'sky'],                          // trans
+    ['magenta', 'magenta', 'purple', 'blue', 'blue'],                // bisexual
+    ['yellow', 'white', 'purple', 'black'],                          // nonbinary
+    ['black', 'grey', 'white', 'purple'],                            // asexual
+    ['red', 'orange', 'white', 'pink', 'magenta'],                   // lesbian
+    ['magenta', 'yellow', 'sky'],                                    // pansexual
+    ['yellow', 'yellow']                                             // intersex, and its ring
+  ];
+  function flag(c, x, y, w, h, stripes, t, swell, ring) {
+    // Cut down its length, so it can wave.
+    var n = Math.max(6, Math.ceil(w / 5)), i, j, s = w / n, hh = h / stripes.length, dy;
+    for (i = 0; i < n; i++) {
+      dy = Math.sin(i / n * 5 - t * 1.3) * swell * (i / n);
+      for (j = 0; j < stripes.length; j++) box(c, x + i * s, y + j * hh + dy, s + .7, hh + .7, I('pride-' + stripes[j]));
+    }
+    if (ring) { c.strokeStyle = I('pride-purple'); c.lineWidth = h * .1; c.beginPath(); c.arc(x + w / 2, y + h / 2 + Math.sin(2.5 - t * 1.3) * swell * .5, h * .25, 0, 7); c.stroke(); }
+  }
+  var pride = {
+    words: 'Happy Pride', kicker: function () { return 'Come as you are'; },
+    back: function (c, v) {
+      var u = v.u, i, n = v.w < 560 ? 10 : 18, w = v.w / n, x = 0, j = 0, bw, bh;
+      sky(c, v, [[0, I('pride-lcd')], [.8, I('pride-dusk')], [1, I('pride-dusk')]], I('pride-white'));
+      for (; x < v.w; j++, x += bw) {
+        bw = u * (9 + rnd(j + 20) * 8) * small(v); bh = u * (9 + rnd(j + 44) * 13);
+        box(c, x, v.fl - bh, bw + 1, bh, I('pride-wall'));
+        for (i = 0; i < 12; i++) { var a = x + bw * (.14 + (i % 3) * .27), b = v.fl - bh + u * (1.8 + Math.floor(i / 3) * 4.4); if (b < v.fl - u * 3 && rnd(j * 12 + i) > .35) box(c, a, b, bw * .18, u * 2.4, I('pride-yellow')); }
+      }
+      // the road, with a crossing painted in every colour
+      box(c, 0, v.fl, v.w, v.h - v.fl, I('pride-black'));
+      for (i = 0; i < n; i++) { c.fillStyle = I('pride-' + RAINBOW[i % 6]); c.beginPath(); c.moveTo(i * w + w * .1, v.fl + u); c.lineTo(i * w + w * .9, v.fl + u); c.lineTo(v.w / 2 + (i * w + w * .9 - v.w / 2) * 1.5, v.h); c.lineTo(v.w / 2 + (i * w + w * .1 - v.w / 2) * 1.5, v.h); c.fill(); }
+    },
+    draw: function (c, t, v) {
+      var u = v.u, W = Math.min(v.w * .62, v.fl * .9), H = W * .56, x = (v.w - W) / 2, y = v.fl * .3, on = ease((t - 1) / 3.2), i, k = small(v);
+      // The big one is run up its pole, and opens out.
+      box(c, x - u * .9, y - u * 2, u * .9, v.fl - y + u * 2, I('pride-steel')); oval(c, x - u * .45, y - u * 2.4, u * .95, u * .95, I('pride-yellow'));
+      c.save(); c.beginPath(); c.rect(x, 0, W * on, v.fl); c.clip(); flag(c, x, y, W, H, RAINBOW, t, W * .035); c.restore();
+      swag(c, v, u * 1.2, v.fl * .09, v.w < 560 ? 2 : 4, I('pride-steel'), function (fx, fy, j) {
+        var w = u * 3.4 * k, h = u * 3 * k, q = lit(t, .2 + (j % 8) * .25), f = FLAGS[j % 8];
+        c.globalAlpha = q;
+        if (q) flag(c, fx - w / 2, fy, w, h, f, t + j, h * .06, j % 8 === 7);
+        c.globalAlpha = 1;
+      });
+      drift(c, t, v, 46, 5110, 11, function (fx, fy, j, p) { at(c, fx, fy, u * .5, p * 9 + j, function () { box(c, -1, -.5, 2, 1, I('pride-' + ['red', 'orange', 'yellow', 'green', 'sky', 'pink', 'white'][j % 7])); }); });
+    }
+  };
+
+  /* ── JUNETEENTH: a star comes up ─────────────────────────────────────── */
+  function pointed(n, inner, turn) {
+    var d = '', i, a, r;
+    for (i = 0; i < n * 2; i++) { a = (i / n - .5) * Math.PI + (turn || 0); r = i % 2 ? inner : 1; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(3) + ' ' + (Math.sin(a) * r).toFixed(3); }
+    return d + 'Z';
+  }
+  var juneteenth = {
+    words: 'Happy Juneteenth', kicker: function () { return 'June 19, 1865'; },
+    back: function (c, v) { sky(c, v, [[0, I('june-lcd')], [.45, I('june-sky')], [.72, I('june-violet')], [.86, I('june-orange')], [1, I('june-glow')]], I('june-steel')); },
+    front: function (c, v) {
+      var i, x, k = v.u * .42 * small(v), r;
+      // The new horizon, and a field of red flowers on it.
+      c.fillStyle = I('june-red'); c.beginPath(); r = v.w * 1.1; c.arc(v.w / 2, v.fl - v.u * 9 + r, r, 0, 7); c.fill();
+      for (r = 0; r < 4; r++) for (i = 0, x = r % 2 ? -k * 4 : 0; x < v.w + k * 6; i++, x += k * (9 + r * 2)) {
+        at(c, x + rnd(i + r * 50) * k * 4, v.fl + v.u * (-1.5 + r * 4.2) + rnd(i + r * 20) * v.u * 1.6, k * (.7 + r * .24), 0, function () {
+          line(c, 'M0 12V0', I('june-leaf'), 1); fill(c, 'M0 10Q-6 7-6 3-1 4 0 10ZM0 10Q6 7 6 3 1 4 0 10Z', I('june-leaf'));
+          bloom(c, 0, -2, 5.4, I((i + r) % 4 === 1 ? 'june-white' : 'june-bloom'), I('june-gold'), i);
+        });
+      }
+    },
+    draw: function (c, t, v, front) {
+      var R = Math.min(v.w * .16, v.fl * .17), up = ease((t - .6) / 4.2), x = v.w / 2, y = v.fl * 1.02 + (v.fl * .47 - v.fl * 1.02) * up, on = lit(t, 3.4), i;
+      glow(c, x, y, R * 3.4, I('june-glow'), .5 * up);
+      // The burst round the star opens after it is up.
+      c.globalAlpha = on;
+      c.save(); c.translate(x, y); c.scale(R * (1.3 + .55 * on), R * (1.3 + .55 * on)); c.strokeStyle = I('june-white'); c.lineWidth = .035; c.lineJoin = 'round'; c.stroke(P(pointed(12, .8))); c.restore();
+      for (i = 0; i < 12; i++) at(c, x, y, R, i * Math.PI / 6 + Math.PI / 12, function () { box(c, -.015, -2.5 - .12 * Math.sin(t * .9 + i), .03, .45, I('june-gold')); });
+      c.globalAlpha = 1;
+      at(c, x, y, R, 0, function () { fill(c, pointed(5, .382), I('june-white')); });
+      front();
+      swag(c, v, v.u * 1, v.fl * .06, v.w < 560 ? 2 : 5, I('june-steel'), function (fx, fy, j, all) {
+        var q = lit(t, .3 + j / all * 2.5), w = v.u * 1.5 * small(v);
+        c.globalAlpha = q; c.fillStyle = I(['june-red', 'june-white', 'june-blue'][j % 3]); c.beginPath(); c.moveTo(fx - w, fy); c.lineTo(fx + w, fy); c.lineTo(fx, fy + w * 2.1); c.fill(); c.globalAlpha = 1;
+      });
+    }
+  };
+
+  /* ── INDEPENDENCE DAY: New Year's fireworks' rules, over a lake ──────── */
+  function julyInks() { var r = I('july-red'), w = I('july-white'), b = I('july-blue'); return { gold: w, pink: r, cyan: b, violet: w, green: r, orange: b }; }
+  var july = {
+    words: 'Happy Fourth of July', kicker: function () { return 'Fireworks with no bang'; },
+    back: function (c, v) { sky(c, v, [[0, I('july-lcd')], [.7, I('july-sky')], [1, I('july-dusk')]], I('july-steel')); },
+    front: function (c, v) {
+      var y = v.fl * .84, i, x, u = v.u;
+      // the far shore and its trees, over the water
+      for (i = 0, x = -u * 2; x < v.w + u * 3; i++, x += u * 2.1) { c.fillStyle = I('july-line'); c.beginPath(); c.moveTo(x - u * 1.7, y + 1); c.lineTo(x, y - u * (3 + rnd(i) * 5)); c.lineTo(x + u * 1.7, y + 1); c.fill(); }
+      box(c, 0, y - u * .8, v.w, u * 1.4, I('july-line'));
+      // the near bank, a jetty and a little boat
+      c.globalAlpha = .5; for (i = 0; i < 40; i++) box(c, rnd(i + 8) * v.w, y + u * 2 + rnd(i + 88) * (v.fl - y), u * (3 + rnd(i) * 6), Math.max(1, u * .12), I('july-blue')); c.globalAlpha = 1;
+      hill(c, v, v.fl + u * 1.5, -1, 1, I('july-line'));
+      at(c, v.w * .8, v.fl - u * 2, u * .5 * small(v), 0, function () { fill(c, 'M-14-3H14L10 3H-9Z', I('july-red')); line(c, 'M0-3V-22', I('july-steel'), 1); fill(c, 'M1-22V-6H12Z', I('july-white')); fill(c, 'M-1-18V-6H-8Z', I('july-steel-2')); });
+    },
+    draw: function (c, t, v, front) {
+      var ink = julyInks(), y = v.fl * .84;
+      function all(low) {
+        if (v.still) STILL.forEach(function (i) { burst(c, SKY[i], i, BLOOM + .2, v.w, v.fl * 1.08, ink); });
+        else SKY.forEach(function (b, i) { if (!low) rocket(c, b, t - b[0], v.w, v.fl * .95, ink); burst(c, b, i, t - b[0], v.w, v.fl * 1.08, ink); });
+      }
+      all();
+      // And again, upside down, in the water.
+      c.save(); c.beginPath(); c.rect(0, y, v.w, v.h - y); c.clip();
+      box(c, 0, y, v.w, v.h - y, I('july-sky'));
+      c.save(); c.translate(0, y * 1.36); c.scale(1, -.36); all(true); c.restore();
+      c.globalAlpha = .55; box(c, 0, y, v.w, v.h - y, I('july-lcd')); c.globalAlpha = 1;
+      c.restore();
+      front();
+    }
+  };
+
+  /* ── DISABILITY PRIDE: Ann Magill's flag, and what we go about with ──── */
+  // From the lower left: red, gold, white, blue, green, as she drew them.
+  var BANDS = ['disability-red', 'disability-gold', 'disability-white', 'disability-blue', 'disability-green'];
+  var disability = {
+    words: 'Disability Pride', kicker: function () { return 'All of us, as we are'; },
+    back: function (c, v) { sky(c, v, [[0, I('disability-lcd')], [1, I('disability-sky')]]); box(c, 0, v.fl, v.w, v.h - v.fl, I('disability-soil')); },
+    draw: function (c, t, v) {
+      var k = v.u * .62 * small(v), y = v.fl + v.u * .6, L = Math.sqrt(v.w * v.w + v.fl * v.fl), a = Math.atan2(v.fl * .58, v.w), w = Math.min(v.w, v.fl) * .085, wide = v.w >= 560, i, g;
+      // The five bands come down across the dark, one after another.
+      c.save(); c.beginPath(); c.rect(0, 0, v.w, v.fl); c.clip(); c.rotate(a);
+      BANDS.forEach(function (ink, j) { var p = ease((t - .6 - j * .55) / 3); box(c, -w * 4, (2.5 - j) * w, (L + w * 8) * p, w + .7, I(ink)); });
+      c.restore();
+      box(c, 0, v.fl, v.w, v.u * .5, I('disability-steel'));
+      function stand(x, when, fn) {
+        g = lit(t, when); if (!g) return;
+        c.globalAlpha = g; at(c, x, y, k, 0, fn); c.globalAlpha = 1;
+      }
+      var steel = I('disability-steel'), dark = I('disability-line');
+      // a wheelchair, with ribbons in its wheel
+      stand(v.w * (wide ? .5 : .5), 2.6, function () {
+        line(c, 'M-9-30V-15H8L11-3M-9-26H-13M-9-20H6', steel, 1.6);
+        fill(c, 'M-10-30H-7V-15H-10ZM-9-16.6H9V-13.4H-9Z', I('disability-red'));
+        line(c, 'M11-3H16', steel, 1.6);
+        c.strokeStyle = steel; c.lineWidth = 1.7; c.beginPath(); c.arc(-3, -10, 10, 0, 7); c.stroke();
+        c.beginPath(); c.arc(10, -2.6, 2.6, 0, 7); c.stroke();
+        for (i = 0; i < 10; i++) at(c, -3, -10, 1, i * Math.PI / 5 + t * .12, function () { line(c, 'M0-1V-9', I(BANDS[i % 5]), 1.1); });
+        oval(c, -3, -10, 1.6, 1.6, steel);
+      });
+      // a white cane, leaning with a folding stick beside it
+      stand(v.w * (wide ? .3 : .2), 3.6, function () { line(c, 'M-4-1L4-36', I('disability-white'), 1.8); line(c, 'M-4-1L-2.4-8', I('disability-red'), 1.9); line(c, 'M4-36L5.2-41', dark, 2.4); line(c, 'M12-1V-27Q12-33 7-33', I('disability-gold'), 2); oval(c, 12, -1, 1.5, 1, steel); });
+      // forearm crutches
+      stand(v.w * (wide ? .7 : .81), 4.4, function () { [-6, 5].forEach(function (x, j) { at(c, x, 0, 1, j ? .1 : -.06, function () { line(c, 'M0-1V-37', I('disability-blue'), 1.9); line(c, 'M0-26H6', steel, 2.4); line(c, 'M-3.6-43Q-4.4-37.4 0-37 4.4-37.4 3.6-43', I('disability-blue'), 2); oval(c, 0, -1, 1.7, 1.2, dark); }); }); });
+      if (wide) {
+        // ear defenders on a stand, and a talker that says something
+        stand(v.w * .13, 5.2, function () { line(c, 'M0 0V-20M-5-.4H5', steel, 1.5); line(c, 'M-10-18A10 11 0 0 1 10-18', I('disability-green'), 2.2); oval(c, -10, -16, 3.6, 5.4, I('disability-green')); oval(c, 10, -16, 3.6, 5.4, I('disability-green')); });
+        stand(v.w * .87, 6, function () {
+          fill(c, 'M-15-24H15V-2H-15Z', dark); line(c, 'M-15-24H15V-2H-15Z', steel, 1.2);
+          for (i = 0; i < 12; i++) box(c, -13 + (i % 4) * 6.7, -22 + Math.floor(i / 4) * 6.4, 5.6, 5.2, I(BANDS[(i * 2 + 1) % 5]));
+          line(c, 'M-9-2L-11 0M9-2L11 0', steel, 1.4);
+        });
+      }
+      drift(c, t, v, 30, 6110, 13, function (x, fy, j, p) { at(c, x, fy, v.u * .45, p * 7 + j, function () { box(c, -1, -.5, 2, 1, I(BANDS[j % 5])); }); });
+    }
+  };
+
+  var SHOWS = { halloween: halloween, muertos: muertos, diwali: diwali, thanksgiving: thanksgiving, hanukkah: hanukkah, christmas: christmas, kwanzaa: kwanzaa, newyear: newyear, lunar: lunar,
+    valentine: valentine, stpatrick: stpatrick, eid: eid, passover: passover, holi: holi, easter: easter, pride: pride, juneteenth: juneteenth, july: july, disability: disability };
   var STOOD = 9;   // the moment of each show its still picture is
 
   /* One canvas and the sign under it. What stands still is drawn once for each
@@ -1108,7 +1638,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = el('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cheer.css?v=e6e99da9d8';
+    sheet.href = '/cheer.css?v=62d7ceed46';
     root.appendChild(sheet);
     stage = el('div', 'cheer cheer--' + key + (still ? ' cheer--still' : ''));
     stage.style.visibility = 'hidden';   // until the stylesheet is here

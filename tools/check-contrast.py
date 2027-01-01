@@ -98,6 +98,23 @@ CB_LCD, CB_AMBER, CB_AMBER2 = "#1B1305", "#FFB83F", "#D9A042"
 # each chosen by somebody for their own radio. Every one makes every pair the
 # amber set makes, below, so a scheme cannot be added with a part unmeasured;
 # High contrast is held to 7:1 as well as to the bar every pair is held to.
+# SPRING AND SUMMER'S CHEERS (2027-01-01): a season of the chat page's cheer with no
+# radio theme. Each is its name, the ground its drawing stands on, its sign's four
+# inks, which every word is in, and its drawing's, which are aria-hidden and carry
+# none: those are ornament, their measurement worked out here and not typed.
+CHEERS = {
+    "Valentine's Day": ("sky", {"bar": "#2C0A1E", "steel": "#FFEAF1", "amber": "#FFB3C7", "amber-2": "#F7C873", "lcd": "#240818", "sky": "#4A1233", "shade": "#7A1536", "red": "#E5304F", "pink": "#FF7FA5", "blossom": "#FFD0DC", "coral": "#FF8C73", "violet": "#B98BE0", "gold": "#F2BE5C", "leaf": "#4E9A5C"}),
+    "St. Patrick's Day": ("sky", {"bar": "#0B2A1A", "steel": "#EDF9EE", "amber": "#B9F08A", "amber-2": "#F7D774", "dusk": "#8EC9E8", "sky": "#DDF2F0", "far": "#9CCF9A", "hill": "#3F9350", "leaf": "#2F8046", "bright": "#55B95C", "soil": "#14502E", "white": "#FBFEFD", "red": "#E4574F", "orange": "#F0934A", "yellow": "#F7D65A", "green": "#57B868", "blue": "#5596DD", "violet": "#9271CF"}),
+    "Eid": ("sky", {"bar": "#07242B", "steel": "#E9F7F5", "amber": "#FFD88A", "amber-2": "#8FE0D2", "lcd": "#061B26", "sky": "#0E3B47", "dusk": "#1B5A62", "shade": "#0C4A4E", "gold": "#F0BE56", "brass": "#C9953A", "glow": "#FFE6A6", "rose": "#F07F93", "teal": "#3FB8A8", "violet": "#A98BE6", "line": "#08262C", "biscuit": "#DDA763", "white": "#FFF6E6", "date": "#7C4526"}),
+    "Passover": ("sky", {"bar": "#1B1B3E", "steel": "#F2F1FF", "amber": "#F9E0A0", "amber-2": "#A9CCFF", "lcd": "#1A1C42", "sky": "#3A3D78", "dusk": "#8D7FB4", "cloth": "#F4F1E8", "gold": "#E8C25A", "blue": "#4E79C4", "matzo": "#EBCB93", "toast": "#B07A3E", "leaf": "#5A9E62", "white": "#FFFDF8", "pink": "#F6B4CA", "orange": "#EE9A3C", "branch": "#5B4238", "glow": "#DCEBFA", "red": "#8E1F45"}),
+    "Holi": ("sky", {"bar": "#3A0C40", "steel": "#FFF0FA", "amber": "#FFE066", "amber-2": "#7FE7DC", "dusk": "#CFE9FA", "sky": "#FDF6E9", "soil": "#5B3A52", "pink": "#EE3E8E", "yellow": "#FFC721", "teal": "#14B4AC", "violet": "#8A4FD0", "orange": "#FF7E2E", "green": "#55B93D", "blue": "#3283E2", "gold": "#DDA83C", "rim": "#96691D"}),
+    "Easter": ("sky", {"bar": "#2B2350", "steel": "#F6F2FF", "amber": "#FFE48A", "amber-2": "#F9B7D2", "dusk": "#A9D8F5", "sky": "#EAF7F0", "far": "#B5DDA0", "grass": "#7CBF5E", "leaf": "#43904A", "soil": "#3C7A42", "pink": "#F59ABF", "blue": "#6FB5E8", "yellow": "#FFD85C", "violet": "#A98ADD", "white": "#FFFEFA", "orange": "#F9A03F", "red": "#E9546B", "fur": "#B99476", "line": "#3A2A2C"}),
+    "Pride": ("dusk", {"bar": "#1A1030", "steel": "#F2ECFF", "amber": "#FFE25C", "amber-2": "#8FE3FF", "lcd": "#150E2E", "dusk": "#47307A", "wall": "#241845", "red": "#E8343F", "orange": "#FA8A2A", "yellow": "#FFD93B", "green": "#22A152", "blue": "#2F62DA", "violet": "#8A3DB6", "sky": "#67CCF5", "pink": "#F6A6BC", "white": "#FFFFFF", "magenta": "#D62B82", "purple": "#8B46B0", "black": "#1F1B26", "grey": "#A4A4AA"}),
+    "Juneteenth": ("sky", {"bar": "#0F1740", "steel": "#F2F4FF", "amber": "#FFDE82", "amber-2": "#FFA79A", "lcd": "#0B1236", "sky": "#24397F", "violet": "#8A4A86", "orange": "#F08A4E", "glow": "#FFD590", "red": "#B3202F", "bloom": "#F0525A", "leaf": "#2F6B3C", "white": "#FFFDF6", "gold": "#F5C24E", "blue": "#3F66C8"}),
+    "Independence Day": ("sky", {"bar": "#0A1236", "steel": "#EEF3FF", "steel-2": "#B9C6E6", "amber": "#FFFFFF", "amber-2": "#FFA3A3", "lcd": "#060C26", "sky": "#14205A", "dusk": "#3A3F86", "red": "#F2545E", "white": "#F8FAFF", "blue": "#7FA9FF", "line": "#050A1E"}),
+    "Disability Pride": ("sky", {"bar": "#1E1F24", "steel": "#EDEDF0", "amber": "#EEDE77", "amber-2": "#9AD3EA", "lcd": "#222328", "sky": "#43444B", "soil": "#2C2D33", "red": "#CF7280", "gold": "#EEDE77", "white": "#E9E9E9", "blue": "#7BC2E0", "green": "#3BB07D", "line": "#17181C"}),
+}
+
 CB_SCHEMES = {
     "Daylight":      dict(case="#F1EFEA", bar="#DCD8CF", steel="#1E2328", steel2="#505A64",
                           lcd="#FFF9EC", amber="#5C3B00", amber2="#7A5414"),
@@ -4556,6 +4573,8 @@ PAIRS = [
     # its sign, which is its theme's bar. CB_ROLES holds the amber and the steel.
     *[(CB_SCHEMES[n]["amber2"], CB_SCHEMES[n]["bar"], False, f"seasonal cheer: the line over the greeting, on {n}'s sign")
       for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s", "Lunar New Year")],
+    *[(d[ink], d["bar"], False, f"seasonal cheer, {n}: {what}, on its sign") for n, (_g, d) in CHEERS.items()
+      for ink, what in (("amber", "the greeting and the sign's edge"), ("amber-2", "the line over the greeting"), ("steel", "the way back"))],
     (CB_STEEL2, CB_CASE,  False, "cb: every button's border and the case's rim, held to the body "
                                  "threshold because a button you cannot find the edge of is a "
                                  "button you cannot find; and the heading over each part of the "
@@ -7065,6 +7084,11 @@ for _theme, _hex, _what in CB_ORNAMENT:
     ORNAMENT.setdefault(_hex.lower(), f"cb, {_theme}: {_what}, "
                         f"{ratio(_hex, CB_SCHEMES[_theme]['case']):.2f} on its case. A drawing in "
                         "the radio's trim, aria-hidden, and it carries no word.")
+
+for _name, (_ground, _inks) in CHEERS.items():
+    for _ink, _hex in _inks.items():
+        ORNAMENT.setdefault(_hex.lower(), f"seasonal cheer, {_name}: its {_ink}, {ratio(_hex, _inks[_ground]):.2f} on the "
+                            f"{_ground} behind it. Part of a picture, aria-hidden, and it carries no word.")
 
 # PROFILE EFFECTS IN PALETTES OF THEIR OWN (2026-10-19). Each ink below is only
 # ever part of a scene drawn over somebody's profile, aria-hidden and carrying no
