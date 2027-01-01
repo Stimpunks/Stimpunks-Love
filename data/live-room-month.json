@@ -23,16 +23,6 @@
  ],
  "log": [
   {
-   "id": "2VHU8pd5SoQ",
-   "source": "acl",
-   "form": "long",
-   "title": "ACL Presents: Americana 25th Annual Honors - Full Episode",
-   "published": "2026-12-01T19:23:52Z",
-   "state": "screen",
-   "runs": 3290,
-   "channel": "Austin City Limits"
-  },
-  {
    "id": "huHfW5DjRVs",
    "source": "acl",
    "form": "long",
@@ -121,46 +111,6 @@
    "state": "screen",
    "runs": 51,
    "channel": "Austin City Limits"
-  },
-  {
-   "id": "kHqrxX2aVy8",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - Urn (Live on KEXP)",
-   "published": "2026-12-02T12:00:08Z",
-   "state": "screen",
-   "runs": 335,
-   "channel": "KEXP"
-  },
-  {
-   "id": "KrfgOz2lDAE",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - The Coward Forgets His Nightmare (Live on KEXP)",
-   "published": "2026-12-02T12:00:10Z",
-   "state": "screen",
-   "runs": 221,
-   "channel": "KEXP"
-  },
-  {
-   "id": "tn6ygtdJviQ",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - Song For the Messenger (Live on KEXP)",
-   "published": "2026-12-02T12:00:28Z",
-   "state": "screen",
-   "runs": 189,
-   "channel": "KEXP"
-  },
-  {
-   "id": "HwuEnJiV59E",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - Outside Your Life (Live on KEXP)",
-   "published": "2026-12-02T12:00:37Z",
-   "state": "screen",
-   "runs": 286,
-   "channel": "KEXP"
   },
   {
    "id": "69B5PdQnBSU",
@@ -1033,16 +983,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "KNc6Q4LneY0",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Christina Hendricks' Must-Listen Albums",
-   "published": "2026-12-01T15:00:10Z",
-   "state": "screen",
-   "runs": 787,
-   "channel": "KCRW"
-  },
-  {
    "id": "szGR5sWp3tc",
    "source": "kcrw",
    "form": "long",
@@ -1168,13 +1108,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ]
   },
@@ -1182,13 +1122,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ]
   },
@@ -1196,16 +1136,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2026-12-31T12:29:24Z"
+     "2027-01-01T12:29:02Z"
     ]
    ]
   }
  },
- "set": "2026-12-31T12:29Z"
+ "set": "2027-01-01T12:29Z"
 }
