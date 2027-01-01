@@ -27,8 +27,8 @@ What this refuses, because each is a promise somebody may be relying on:
     LIGHTING, at least a second, and breathes by a tenth at most. Measured
     2027-01-01 over areas 64 pixels square: in the fireworks none moved by more
     than .05 in relative luminance, where WCAG's flash begins at .10; in the
-    others, where things cross the picture, none went up and down more than once
-    in any second, and a flash is three.
+    others, where things cross the picture, none went up and down more than one
+    and a half times in any second (the dragon's head passing), and three is a hazard.
   · GENTLE MOVING. calm() asks the dial and the low-stimulation modes, and the
     still picture is drawn once, with no frame loop and no fade.
   · A SOUND, ANYTHING KEPT OR SENT, or markup from a string.
@@ -66,10 +66,11 @@ block = block[block.index("/* cheer:days:begin */"):block.index("/* cheer:days:e
 RUN = block + r"""
 ;const on = (y, m, d) => cheersOn(new Date(y, m - 1, d, 15)).map((c) => c.key + ':' + c.on(new Date(y, m - 1, d, 15))).join(' ');
 const days = JSON.parse(process.argv[1]);
-console.log(JSON.stringify({ seasons: CHEERS.map((c) => [c.key, c.name, c.moving, c.still]), diwali: CHEER_DIWALI, days: days.map((d) => on(...d)) }));
+console.log(JSON.stringify({ seasons: CHEERS.map((c) => [c.key, c.name, c.moving, c.still]), diwali: CHEER_DIWALI, lunar: CHEER_LUNAR, days: days.map((d) => on(...d)) }));
 """
 KNOWN = {
     (2027, 1, 1): "kwanzaa:7 newyear:2", (2027, 1, 7): "newyear:8", (2027, 1, 8): "",
+    (2027, 2, 4): "", (2027, 2, 5): "lunar:1", (2027, 2, 6): "lunar:2", (2027, 2, 20): "lunar:16", (2027, 2, 21): "", (2028, 1, 26): "lunar:2", (2030, 2, 3): "lunar:2",
     (2027, 10, 8): "thanksgiving:1", (2027, 10, 11): "thanksgiving:4", (2027, 10, 12): "",
     (2027, 10, 23): "", (2027, 10, 29): "halloween:6 diwali:3", (2027, 10, 31): "halloween:8 diwali:5",
     (2027, 11, 1): "muertos:1", (2027, 11, 2): "muertos:2", (2027, 11, 3): "", (2027, 11, 25): "thanksgiving:4", (2027, 11, 26): "",
@@ -101,9 +102,9 @@ for key, name, moving, still in entries:
 
 
 def new_moons(year):
-    """The new moons of October and November, in UTC (Meeus, the largest terms: minutes out at most)."""
+    """The year's new moons, in UTC (Meeus, the largest terms: minutes out at most)."""
     out = []
-    for k in range(round((year - 2000) * 12.3685) + 8, round((year - 2000) * 12.3685) + 13):
+    for k in range(round((year - 2000) * 12.3685) - 1, round((year - 2000) * 12.3685) + 13):
         r = math.pi / 180
         m, mp, f = (2.5534 + 29.1053567 * k) * r, (201.5643 + 385.81693528 * k) * r, (160.7108 + 390.67050284 * k) * r
         jde = (2451550.09766 + 29.530588861 * k - .4072 * math.sin(mp) + .17241 * math.sin(m) + .01608 * math.sin(2 * mp)
@@ -117,7 +118,15 @@ for y, (mo, da) in told["diwali"].items():
     dusk = datetime.datetime(int(y), mo, da, 12, 15)
     if not any(datetime.timedelta(0) <= n - dusk < datetime.timedelta(days=1) for n in new_moons(int(y))) or not (10, 15) <= (mo, da) <= (11, 16):
         problems.append(f"cb.js: Diwali on {y}-{mo:02}-{da:02} is not the evening of a new moon.")
+for y, (mo, da) in told["lunar"].items():
+    # The day in China that has the new moon in it, from 21 January to 20 February; ten minutes' grace either end.
+    day = datetime.datetime(int(y), mo, da) - datetime.timedelta(hours=8)
+    grace = datetime.timedelta(minutes=10)
+    if not any(-grace <= n - day < datetime.timedelta(days=1) + grace for n in new_moons(int(y))) or not (1, 21) <= (mo, da) <= (2, 20):
+        problems.append(f"cb.js: Lunar New Year on {y}-{mo:02}-{da:02} is not the day of a new moon in China.")
 today = datetime.date.today()
+if str(today.year + (1 if (today.month, today.day) > (2, 20) else 0)) not in told["lunar"]:
+    problems.append("cb.js: CHEER_LUNAR has run out. Add the years to come.")
 if str(today.year + (1 if today.month == 12 else 0)) not in told["diwali"]:
     problems.append("cb.js: CHEER_DIWALI has run out. Add the years to come.")
 
@@ -193,7 +202,7 @@ for need in ("stage.addEventListener('click', leave)", "addEventListener('keydow
 
 if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(", js + css):
     problems.append("The cheer names a colour of its own; only declared --cb-* inks.")
-inks = set(re.findall(r"var\((--cb-[a-z0-9-]+)\)", css)) | {"--cb-" + n for n in re.findall(r"'((?:pumpkin|ghosts|muertos|diwali|thanks|hanukkah|christmas|kwanzaa)-[a-z0-9-]+)'", js)}
+inks = set(re.findall(r"var\((--cb-[a-z0-9-]+)\)", css)) | {"--cb-" + n for n in re.findall(r"'((?:pumpkin|ghosts|muertos|diwali|thanks|hanukkah|christmas|kwanzaa|lunar)-[a-z0-9-]+)'", js)}
 lst = re.search(r"var INKS = \[([^\]]*)\]", js)
 pre = re.search(r"read\('(--cb-[a-z]+-)' \+ n\)", js)
 if not lst or not pre:

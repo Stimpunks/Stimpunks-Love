@@ -28,6 +28,8 @@
 .cheer--kwanzaa { --ch-bar: var(--cb-kwanzaa-bar); --ch-amber: var(--cb-kwanzaa-amber); --ch-amber-2: var(--cb-kwanzaa-amber-2); --ch-steel: var(--cb-kwanzaa-steel); --ch-face: 'Agbalumo'; }
 .cheer--newyear { --ch-bar: var(--cb-newyear-bar); --ch-amber: var(--cb-newyear-amber); --ch-amber-2: var(--cb-newyear-amber-2); --ch-steel: var(--cb-newyear-steel); --ch-face: 'Shrikhand'; }
 
+.cheer--lunar { --ch-bar: var(--cb-lunar-bar); --ch-amber: var(--cb-lunar-amber); --ch-amber-2: var(--cb-lunar-amber-2); --ch-steel: var(--cb-lunar-steel); --ch-face: 'Shrikhand'; }
+
 .cheer-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .cheer-sign {
@@ -43,9 +45,14 @@
 }
 .cheer-words {
   font: var(--ch-weight, 400) calc(clamp(30px, 6.6vw, 84px) * var(--ease-text, 1))/1.1 var(--ch-face), Georgia, serif;
-  color: var(--ch-amber); padding: 0 .08em .16em;
+  color: var(--ch-amber); padding: 0 .08em .16em; text-wrap: balance;
 }
 .cheer-way {
   font: 400 calc(clamp(14px, 1.4vw, 17px) * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color: var(--ch-steel);
+}
+.cheer-more {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2em; margin-bottom: .3em;
+  font: 400 calc(clamp(16px, 2vw, 24px) * var(--ease-text, 1))/1.4 'Atkinson Hyperlegible', system-ui, sans-serif;
   color: var(--ch-steel);
 }

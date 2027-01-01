@@ -247,8 +247,8 @@
     if (!document.documentElement.hasAttribute('data-low')) return '';
     if (/-(line|eye|crater|bat|soil|black|clay-2)$/.test(n)) return read('--low-g');
     if (/-(sky|dusk|evening|lcd)$/.test(n)) return read('--low-plate');
-    if (/-(glow|flame|bone|sheet|moon|candle|candle-2|yellow|gold|gelt|steel|silver)$/.test(n)) return read('--low-ink');
-    if (/-(pink|magenta|teal|blue|red|green|shade|rib|stem|flame-2|fruit|pie|apple|cranberry|dreidel-2|twine|husk|marigold-2|wood-2)$/.test(n)) return read('--low-quiet');
+    if (/-(glow|flame|bone|blossom|sheet|moon|candle|candle-2|yellow|gold|gelt|steel|silver)$/.test(n)) return read('--low-ink');
+    if (/-(pink|magenta|teal|blue|red|green|shade|branch|leaf|rib|stem|flame-2|fruit|pie|apple|cranberry|dreidel-2|twine|husk|marigold-2|wood-2)$/.test(n)) return read('--low-quiet');
     return '';
   }
   function P(d) { return paths[d] || (paths[d] = new Path2D(d)); }
@@ -889,7 +889,149 @@
     }
   };
 
-  var SHOWS = { halloween: halloween, muertos: muertos, diwali: diwali, thanksgiving: thanksgiving, hanukkah: hanukkah, christmas: christmas, kwanzaa: kwanzaa, newyear: newyear };
+  /* ── LUNAR NEW YEAR (Ryan, 2027-01-01): a long dragon under red lanterns.
+     It begins at a new moon, so there is no moon in this sky. No firecrackers
+     either: nothing here bangs. Nobody is drawn carrying the dragon. ───── */
+  var ANIMALS = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+  function plum(c, x, y, r, turn) {
+    at(c, x, y, r, turn, function () {
+      for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5; oval(c, .56 * Math.cos(a), .56 * Math.sin(a), .5, .46, I('lunar-blossom'), a); }
+      oval(c, 0, 0, .3, .3, I('lunar-pink'));
+      for (i = 0; i < 7; i++) { a = i * Math.PI * 2 / 7 + .2; oval(c, .5 * Math.cos(a), .5 * Math.sin(a), .07, .07, I('lunar-gold')); }
+    });
+  }
+  function bough(c, x, y, k, way) {
+    // A plum branch in from the edge, way 1 from the left and -1 from the right.
+    c.save(); c.translate(x, y); c.scale(k * way, k);
+    line(c, 'M-6 4Q10 2 20-6T44-10', I('lunar-branch'), 2.2);
+    line(c, 'M16-3Q24 6 36 8M28-8.5Q32-18 42-22M6 2Q12-10 20-16', I('lunar-branch'), 1.2);
+    line(c, 'M44-10L52-8M36 8L42 13M42-22L50-22', I('lunar-branch'), .7);
+    [[20, -16, 3.4], [13, -8, 2.6], [30, -8, 3], [42, -22, 3.6], [50, -22.5, 2.2], [36, -17, 2.4], [44, -10, 3.5], [52, -8, 2.3], [36, 8, 3.3], [26, 5, 2.6], [42, 13, 2.1], [3, 2, 3]].forEach(function (b, i) { plum(c, b[0], b[1], b[2], i); });
+    [[24, -19, 1], [47, -14, 1.1], [39, 3, 1], [32, -22, .9]].forEach(function (b) { oval(c, b[0], b[1], b[2], b[2], I('lunar-pink')); });
+    c.restore();
+  }
+  function tangerine(c, x, base, r, leafy) {
+    oval(c, x, base - r * .92, r, r * .92, I('lunar-orange'));
+    c.globalAlpha = .35; oval(c, x - r * .35, base - r * 1.3, r * .26, r * .17, I('lunar-glow')); c.globalAlpha = 1;
+    if (leafy) { oval(c, x + r * .42, base - r * 1.95, r * .5, r * .2, I('lunar-leaf'), -.35); oval(c, x - r * .2, base - r * 2, r * .36, r * .15, I('lunar-leaf'), .4); }
+    oval(c, x, base - r * 1.78, r * .09, r * .07, I('lunar-leaf'));
+  }
+  function envelope(c, x, base, k, turn) {
+    at(c, x, base, k, turn, function () {
+      box(c, -4, -12, 8, 12, I('lunar-red'));
+      fill(c, 'M-4-12H4V-9.6Q0-6.6-4-9.6Z', I('lunar-shade'));
+      oval(c, 0, -5.4, 2.1, 2.1, I('lunar-gold')); oval(c, 0, -5.4, 1.6, 1.6, I('lunar-shade'));
+      for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5 - Math.PI / 2; oval(c, .62 * Math.cos(a), -5.4 + .62 * Math.sin(a), .52, .52, I('lunar-gold')); }
+      line(c, 'M-3.4-.7H3.4M-3.4-1.4H3.4', I('lunar-gold'), .22);
+    });
+  }
+  function lantern(c, x, y, k, on, swing) {
+    at(c, x, y, k, swing, function () {
+      line(c, 'M0-9V-5', I('lunar-gold'), .35);
+      glow(c, 0, 1, 15, I('lunar-glow'), .36 * on);
+      oval(c, 0, 1, 6.6, 5.2, I('lunar-shade'));
+      c.globalAlpha = .25 + .75 * on; oval(c, 0, 1, 6.6, 5.2, I('lunar-red'));
+      c.globalAlpha = .6 * on; oval(c, 0, 1, 3, 4.2, I('lunar-glow')); c.globalAlpha = .55 * on; oval(c, 0, 1, 1.7, 3.9, I('lunar-gold')); c.globalAlpha = 1;
+      [6.6, 4.3, 1.7].forEach(function (w) { c.strokeStyle = I('lunar-gold'); c.lineWidth = .28; c.beginPath(); c.ellipse(0, 1, w, 5.2, 0, 0, 7); c.stroke(); });
+      box(c, -2.8, -5, 5.6, 1.3, I('lunar-gold')); box(c, -2.8, 5.7, 5.6, 1.3, I('lunar-gold'));
+      line(c, 'M0 7V8.6', I('lunar-gold'), .4);
+      fill(c, 'M-.9 8.6H.9L1.5 14H-1.5Z', I('lunar-red')); line(c, 'M-.5 9V13.8M.5 9V13.8', I('lunar-gold'), .18);
+    });
+  }
+  function dragonHead(c, x, y, k, turn) {
+    at(c, x, y, k, turn, function () {
+      // mane, horns, jaw, brow, eye, whiskers and teeth, facing right
+      fill(c, 'M-2-7Q-8-9-13-5-9-5-8-3-13-2-14 2-9 0-7.5 2-11 4-11 8-7 4.6-4 6L1 4V-6Z', I('lunar-jade'));
+      fill(c, 'M-1-6.4Q-4-12-10-13.4-5-14.6-.4-11.4L-1.6-15Q2.4-11.6 2.6-6.6Z', I('lunar-gold'));
+      fill(c, 'M-4 3.4Q2 9 9.4 7.2 12.4 6.2 12 4.4L3 2.6Z', I('lunar-shade'));
+      fill(c, 'M-5-3Q-3-8 3-7.2 6.4-6.6 7.8-4 11-5.2 13.6-3.6 15.4-1.4 13.8 1 10 3.8 3 3.4L-4 4Q-7 1-5-3Z', I('lunar-red'));
+      fill(c, 'M4.6 3.3L5.4 5.1 6.2 3.3ZM8 3L8.8 4.9 9.7 2.6ZM11.4 1.9L12 3.8 13 .9Z', I('lunar-steel'));
+      fill(c, 'M-.4-6.6Q3-9.6 7-6.6 4.6-6.4 3.6-5Z', I('lunar-gold'));
+      oval(c, 3.2, -3.6, 2, 1.9, I('lunar-steel')); oval(c, 3.8, -3.5, 1, 1.15, I('lunar-line')); oval(c, 4.15, -3.95, .34, .34, I('lunar-steel'));
+      oval(c, 12.4, -2.1, .6, .45, I('lunar-line'));
+      oval(c, -1, .4, 1.5, 1, I('lunar-pink'));
+      line(c, 'M12.6 .4Q17 3 16 8M11 1.2Q14 5 11.6 10', I('lunar-gold'), .45);
+      line(c, 'M3 2.7Q8 3.6 13 1.1', I('lunar-line'), .4);
+      fill(c, 'M1 7.2Q3 11 1.4 13.4 5 11.6 5.4 7.8ZM-3 6Q-2.4 9.8-4.6 11.6-.6 10.6.6 7Z', I('lunar-jade'));
+    });
+  }
+  /* The dragon winds along one wave, its head first. Each part of it is the
+     head's way a little later, so it follows itself as a real one does. */
+  function dragon(c, t, v) {
+    var k = v.w < 560 ? v.u * .84 : v.u * .62, n = v.w < 560 ? 38 : 74, step = 2.5 * k, head = v.w * (v.w < 560 ? .74 : .82), i, p, q, r, a, pts = [];
+    // It comes in over nine seconds and slows as it arrives, still winding.
+    var gone = head + 14 * k - (head + 14 * k + n * step * .25) * (1 - Math.pow(1 - Math.max(0, Math.min(1, (t - .8) / 8)), 2));
+    gone = Math.max(0, gone);
+    function way(x) { return v.fl * .53 + Math.sin(x / (k * 17) - t * .55) * v.fl * .085 + Math.sin(x / (k * 41) + 1) * v.fl * .05; }
+    var x = head - gone;
+    for (i = 0; i <= n; i++) {
+      pts.push([x, way(x)]);
+      a = (way(x - 1) - way(x));
+      x -= step / Math.sqrt(1 + a * a);
+    }
+    for (i = n; i > 0; i--) {
+      p = pts[i]; q = pts[i - 1]; a = Math.atan2(q[1] - p[1], q[0] - p[0]);
+      r = k * 4.3 * (i > n * .55 ? 1 - Math.pow((i - n * .55) / (n * .45), 1.5) * .8 : 1);
+      at(c, p[0], p[1], r, a, function () {
+        fill(c, 'M-.55-.8L-.3-1.62.05-1 .35-1.5.55-.8Z', I(i % 2 ? 'lunar-gold' : 'lunar-jade'));
+        oval(c, 0, 0, .95, 1, I('lunar-shade')); oval(c, 0, -.08, .9, .9, I('lunar-red'));
+        c.strokeStyle = I('lunar-gold'); c.lineWidth = .1; c.beginPath(); c.arc(-.12, -.05, .62, -1.35, 1.1); c.stroke();
+        oval(c, .05, .74, .62, .24, I('lunar-gold'));
+      });
+      if (i === n) at(c, p[0], p[1], k * 2.2, a, function () { fill(c, 'M.4-.3Q-1.6-2.4-4-1.6-2.6-.9-2.8 0-4.2.6-4.4 2-2 1.8.4.4Z', I('lunar-jade')); fill(c, 'M.4-.2Q-1.4-1.2-2.6-.8-1.6-.2-2.6.8-1 .9.4.3Z', I('lunar-gold')); });
+    }
+    // legs, two by two
+    [[.2, 1], [.24, -1], [.56, 1], [.6, -1]].forEach(function (g, j) {
+      p = pts[Math.round(n * g[0])];
+      at(c, p[0], p[1] + k * 3, k, Math.sin(t * .9 + j * 1.5) * .16, function () {
+        line(c, 'M0-1Q-3 3 .6 5.6', I(g[1] > 0 ? 'lunar-red' : 'lunar-shade'), 2.4);
+        line(c, 'M.6 5.6L4 5.4M.6 5.6L3.4 7.8M.6 5.6L.4 8.8', I('lunar-gold'), .8);
+      });
+    });
+    p = pts[0]; q = pts[1]; a = Math.atan2(p[1] - q[1], p[0] - q[0]);
+    dragonHead(c, p[0] + k * 2, p[1], k * .98, a * .7);
+    // The pearl it follows, always just ahead.
+    x = p[0] + k * 24; r = k * 2.5;
+    glow(c, x, way(x) - k * 2, r * 5, I('lunar-glow'), .5);
+    oval(c, x, way(x) - k * 2, r, r, I('lunar-glow')); oval(c, x - r * .3, way(x) - k * 2 - r * .3, r * .35, r * .3, I('lunar-steel'));
+  }
+  var lunar = {
+    words: 'Happy Lunar New Year',
+    kicker: function () { return 'Year of the ' + ANIMALS[(new Date().getFullYear() - 4) % 12]; },
+    more: [['zh-Hans', '\u65b0\u5e74\u5feb\u4e50'], ['vi', 'Ch\u00fac m\u1eebng n\u0103m m\u1edbi'], ['ko', '\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694']],
+    back: function (c, v) {
+      var u = v.u, k, x = v.w / 2, y = v.fl, i, r;
+      sky(c, v, [[0, I('lunar-lcd')], [.72, I('lunar-sky')], [1, I('lunar-sky')]], I('lunar-steel'));
+      k = v.w < 560 ? v.u * .78 : v.u * .58;
+      bough(c, 0, v.fl * .74, k, 1); bough(c, v.w, v.fl * .8, k, -1);
+      // the table: a red cloth with a gold edge, tangerines and red envelopes
+      box(c, 0, y, v.w, v.h - y, I('lunar-shade'));
+      box(c, 0, y, v.w, u * .7, I('lunar-gold')); box(c, 0, y + u * 1.3, v.w, u * .25, I('lunar-gold'));
+      for (i = 0, r = u * 1.5; i * r * 2 < v.w + r; i++) { c.strokeStyle = I('lunar-rim'); c.lineWidth = Math.max(1, u * .16); [1, .6].forEach(function (q) { c.beginPath(); c.arc(i * r * 2 + r, y + u * 1.6, r * q, 0, Math.PI); c.stroke(); }); }
+      r = v.w < 560 ? u * 5 : u * 3.3;
+      oval(c, x, y + r * .1, r * 4.2, r * .42, I('lunar-gold')); oval(c, x, y, r * 3.9, r * .3, I('lunar-rim'));
+      [-2, 0, 2].forEach(function (d) { tangerine(c, x + d * r, y, r); });
+      [-1, 1].forEach(function (d) { tangerine(c, x + d * r, y - r * 1.62, r); });
+      tangerine(c, x, y - r * 3.24, r, true);
+      k = r * .37;
+      envelope(c, x - r * 5.6, y + r * .15, k, -.16); envelope(c, x - r * 4.7, y + r * .15, k, .12);
+      envelope(c, x + r * 5.5, y + r * .15, k, .15); envelope(c, x + r * 4.6, y + r * .15, k, -.1);
+    },
+    draw: function (c, t, v) {
+      var n = v.w < 560 ? 5 : 9, s = v.w / n, i, x, y, k = v.w < 560 ? v.u * .95 : v.u * .72;
+      function rope(x) { return v.u * 1 + Math.sin(x / v.w * Math.PI) * v.fl * .05; }
+      c.strokeStyle = I('lunar-gold'); c.lineWidth = Math.max(1, v.u * .14); c.beginPath(); for (x = 0; x < v.w + 8; x += 8) c.lineTo(x, rope(x)); c.stroke();
+      for (i = 0; i < n; i++) {
+        x = s * (i + .5); y = rope(x) + k * (i % 2 ? 15 : 9);
+        line(c, 'M' + x.toFixed(1) + ' ' + rope(x).toFixed(1) + 'V' + (y - k * 8).toFixed(1), I('lunar-gold'), Math.max(1, v.u * .12));
+        lantern(c, x, y, k, lit(t, .8 + Math.abs(i - (n - 1) / 2) * .5), Math.sin(t * .8 + i) * .035);
+      }
+      dragon(c, t, v);
+      drift(c, t, v, 24, 2100, 13, function (x, y, i, p) { oval(c, x, y, v.u * .75, v.u * (.25 + .25 * Math.abs(Math.sin(p * 16 + i))), I(i % 3 ? 'lunar-blossom' : 'lunar-pink'), i + p * 5); });
+    }
+  };
+
+  var SHOWS = { halloween: halloween, muertos: muertos, diwali: diwali, thanksgiving: thanksgiving, hanukkah: hanukkah, christmas: christmas, kwanzaa: kwanzaa, newyear: newyear, lunar: lunar };
   var STOOD = 9;   // the moment of each show its still picture is
 
   /* One canvas and the sign under it. What stands still is drawn once for each
@@ -900,6 +1042,12 @@
     var sign = el('div', 'cheer-sign');
     sign.appendChild(el('span', 'cheer-kicker', show.kicker(n)));
     sign.appendChild(el('span', 'cheer-words', show.words));
+    // The greeting in the languages of some who keep it, each in its own letters.
+    if (show.more) {
+      var more = el('span', 'cheer-more');
+      show.more.forEach(function (m) { var w = el('span', '', m[1]); w.lang = m[0]; more.appendChild(w); });
+      sign.appendChild(more);
+    }
     sign.appendChild(el('span', 'cheer-way', 'Press anywhere to go back to the chat'));
     into.appendChild(sign);
 
@@ -960,7 +1108,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = el('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cheer.css?v=1a3f2e90bd';
+    sheet.href = '/cheer.css?v=e6e99da9d8';
     root.appendChild(sheet);
     stage = el('div', 'cheer cheer--' + key + (still ? ' cheer--still' : ''));
     stage.style.visibility = 'hidden';   // until the stylesheet is here

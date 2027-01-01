@@ -12026,6 +12026,11 @@
      2028 were read against published calendars, and every one is held to the
      new moon itself by check-cheer.py, which stops when the list runs out. */
   var CHEER_DIWALI = { 2027: [10, 29], 2028: [10, 17], 2029: [11, 5], 2030: [10, 26], 2031: [11, 14], 2032: [11, 2], 2033: [10, 22], 2034: [11, 10], 2035: [10, 30], 2036: [10, 18] };
+  /* LUNAR NEW YEAR IS A LIST TOO, the day of the new moon in China's time, which
+     is Tết's as well but in rare years and Seollal's within a day of it. The
+     browser's own Chinese calendar was tried and has 2027 and 2030 a day out.
+     check-cheer.py holds each to the new moon. */
+  var CHEER_LUNAR = { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3], 2031: [1, 23], 2032: [2, 11], 2033: [1, 31], 2034: [2, 19], 2035: [2, 8], 2036: [1, 28] };
   /* HANUKKAH begins at sundown on 24 Kislev, read off the browser's own Hebrew
      calendar, so a date here is the evening it holds: the first night is the
      day it begins, and the day after the eighth night is still the eighth. */
@@ -12067,7 +12072,11 @@
       still: 'Happy Kwanzaa! A still picture of a kinara with the candles of today lit' + CHEER_BACK },
     { key: 'newyear', name: 'New Year\u2019s', on: function (d) { return cheerSpan(d, [12, 31], [1, 7]); },
       moving: 'Happy New Year! Silent fireworks are blooming over the street\u2019s roofs' + CHEER_BACK,
-      still: 'Happy New Year! A still picture of fireworks over the street\u2019s roofs' + CHEER_BACK }
+      still: 'Happy New Year! A still picture of fireworks over the street\u2019s roofs' + CHEER_BACK },
+    // From its eve to the Lantern Festival, the fifteenth day.
+    { key: 'lunar', name: 'Lunar New Year', on: function (d) { var w = CHEER_LUNAR[d.getFullYear()]; return w ? cheerSpan(d, [w[0], w[1] - 1], [w[0], w[1] + 14]) : 0; },
+      moving: 'Happy Lunar New Year! Red lanterns light over plum blossom, and a long dragon winds across the night' + CHEER_BACK,
+      still: 'Happy Lunar New Year! A still picture of a long dragon winding across the night, under lit red lanterns and plum blossom' + CHEER_BACK }
   ];
   function cheersOn(d) { return CHEERS.filter(function (c) { return c.on(d); }); }
   /* cheer:days:end */

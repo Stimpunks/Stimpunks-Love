@@ -277,6 +277,9 @@ BBR = {
 # Bring Your Muchness (muchness.js, muchness.css), furniture again: the
 # fanfare for turning up to MAX GLITTER, laid over whichever room it happens
 # in. Read the note beside --much-night in love.css §2.
+# Lunar New Year, a season of the chat page's cheer with no radio theme of its own
+# (cheer.js, cheer.css). Read the note beside --cb-lunar-bar in love.css.
+LUNAR = {"bar": "#2B0710", "steel": "#FFF3E0", "amber": "#FFD25E", "amber2": "#FFAE9C", "gold": "#F2B93B", "red": "#E0322B", "shade": "#A01B20"}
 MUCH = {"night": "#1D0B33", "gold": "#FFD447", "gold-2": "#FFF3C4", "lilac": "#E9D5FF",
         "pink": "#FF6FCF", "sky": "#7FD4FF", "mint": "#7CF2C0", "violet": "#B48CFF",
         "white": "#FFFFFF", "aura": "#C08CFF"}
@@ -4549,6 +4552,10 @@ PAIRS = [
     (MUCH["white"], MUCH["night"], False, "bring your muchness: the words at the shine's brightest, on the sign's night"),
     (MUCH["lilac"], MUCH["night"], False, "bring your muchness: MAX GLITTER over the words, on the sign's night"),
     (MUCH["gold"], MUCH["night"], True, "bring your muchness: the sign's gold edge, on its night (3:1)"),
+    (LUNAR["amber"], LUNAR["bar"], False, "seasonal cheer: Happy Lunar New Year, on its sign, and the sign's edge"),
+    (LUNAR["amber2"], LUNAR["bar"], False, "seasonal cheer: the year's animal, on Lunar New Year's sign"),
+    (LUNAR["steel"], LUNAR["bar"], False, "seasonal cheer: the greetings and the way back, on Lunar New Year's sign"),
+    (LUNAR["gold"], LUNAR["shade"], True, "seasonal cheer: the gold on a red envelope and a lantern, large (3:1)"),
     # Seasonal cheer (cheer.css), the chat page's: the line over each greeting, on
     # its sign, which is its theme's bar. CB_ROLES holds the amber and the steel.
     *[(CB_SCHEMES[n]["amber2"], CB_SCHEMES[n]["bar"], False, f"seasonal cheer: the line over the greeting, on {n}'s sign")
@@ -5083,6 +5090,17 @@ ORNAMENT = {
     "#7fd4ff": "bring your muchness: --much-sky, a spark of glitter, 11.12 on the night and 1.65 on white; outlined in the night, aria-hidden, and it carries no word.",
     "#7cf2c0": "bring your muchness: --much-mint, a spark of glitter, 13.35 on the night and 1.37 on white; outlined in the night, aria-hidden, and it carries no word.",
     "#b48cff": "bring your muchness: --much-violet, a spark of glitter, 7.09 on the night and 2.58 on white; outlined in the night, aria-hidden, and it carries no word.",
+    "#18060e": "seasonal cheer, Lunar New Year: --cb-lunar-lcd, the top of the night, the ground behind the picture, 1.06 on its sign's ground; aria-hidden, and it carries no word.",
+    "#5a1226": "seasonal cheer, Lunar New Year: --cb-lunar-sky, the night low down, 1.36 on its sign's ground; aria-hidden, and it carries no word.",
+    "#e0322b": "seasonal cheer, Lunar New Year: --cb-lunar-red, a lantern and the dragon, 4.09 on its sign's ground; aria-hidden, and it carries no word.",
+    "#b97f1e": "seasonal cheer, Lunar New Year: --cb-lunar-rim, the gold in shade, 5.36 on its sign's ground; aria-hidden, and it carries no word.",
+    "#ffc2cf": "seasonal cheer, Lunar New Year: --cb-lunar-blossom, plum blossom, 12.16 on its sign's ground; aria-hidden, and it carries no word.",
+    "#f0728f": "seasonal cheer, Lunar New Year: --cb-lunar-pink, plum blossom's heart and a falling petal, 6.58 on its sign's ground; aria-hidden, and it carries no word.",
+    "#7a4b38": "seasonal cheer, Lunar New Year: --cb-lunar-branch, the plum branch, 2.53 on its sign's ground; aria-hidden, and it carries no word.",
+    "#f58a1f": "seasonal cheer, Lunar New Year: --cb-lunar-orange, a tangerine, 7.49 on its sign's ground; aria-hidden, and it carries no word.",
+    "#3e8e4a": "seasonal cheer, Lunar New Year: --cb-lunar-leaf, a tangerine's leaf, 4.54 on its sign's ground; aria-hidden, and it carries no word.",
+    "#2fa88a": "seasonal cheer, Lunar New Year: --cb-lunar-jade, the dragon's mane and its fins' tips, 6.22 on its sign's ground; aria-hidden, and it carries no word.",
+    "#2a0910": "seasonal cheer, Lunar New Year: --cb-lunar-line, an eye, a seam and the table, 1.00 on its sign's ground; aria-hidden, and it carries no word.",
     "#c08cff": "bring your muchness: --much-aura, the glow behind Esmx, at under two thirds strength over whatever room; aria-hidden, and it carries no word.",
     "#1a2722": "bodymind break: --bbr-dusk-far, the far treeline in the dusk, 1.07 on its ground; barely there on purpose, aria-hidden, and it carries no word (the words are held against it in PAIRS).",
     "#1f2e28": "bodymind break: --bbr-dusk-near, the near treeline in the dusk, 1.17 on its ground; barely there on purpose, aria-hidden, and it carries no word (the words are held against it in PAIRS).",
