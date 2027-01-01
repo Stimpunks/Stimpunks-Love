@@ -834,9 +834,8 @@ def check_js():
         problems.append(f"{JS.name}: it keeps something in the browser. privacy.html says the office keeps nothing there.")
     if "console." in js:
         problems.append(f"{JS.name}: it writes to the console, where a contact's details would be kept in the browser's log.")
-    dp = re.search(r"function drawPicks\(.*?\n  \}", js, re.S)
-    if not dp or "sure(bar, words," not in dp.group(0) or "'Put them back'" not in dp.group(0):
-        problems.append(f"{JS.name}: moving several asks first and can be put back (drawPicks).")
+    if "window.lovePicks({ p: 'of'" not in js or "action: 'grant-move'" not in js or "action: 'case-move'" not in js:
+        problems.append(f"{JS.name}: several grant requests or cases move through picks.js, which asks first and can put them back.")
     wq = re.search(r"function writeQuery\(.*?\n  \}", js, re.S)
     if not wq or re.search(r"\bq\b|searched", wq.group(0).replace("f.sort", "").replace("f.dir", "")):
         problems.append(f"{JS.name}: a search must not go into the address, which goes into the browser's history.")
@@ -865,9 +864,9 @@ def check_page():
         problems.append(f"{PAGE.name}: missing.")
         return
     page = PAGE.read_text()
-    at = [page.find(f'<script src="{s}" defer></script>') for s in ("markdown.js", "links.js", "comments.js", "preview.js", "office.js")]
+    at = [page.find(f'<script src="{s}" defer></script>') for s in ("markdown.js", "links.js", "comments.js", "preview.js", "picks.js", "office.js")]
     if min(at) < 0 or at != sorted(at):
-        problems.append(f"{PAGE.name}: it must load markdown.js, then links.js, then comments.js, then preview.js, then office.js.")
+        problems.append(f"{PAGE.name}: it must load markdown.js, then links.js, then comments.js, then preview.js, then picks.js, then office.js.")
     if 'href="privacy.html#office"' not in page:
         problems.append(f"{PAGE.name}: the page must link what the office keeps, privacy.html#office.")
     for doc in (PRIVACY, GUIDE):

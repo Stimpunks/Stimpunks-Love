@@ -7610,7 +7610,9 @@ rule still holds in every room and in the forums, and a tool that refuses a coun
 list drawn as columns** (`#/board`, the same filters and address), by status (`board_hides` in the data leaves Canceled
 off until ticked), priority or person, each column with its count; **a card moves by dragging or by its own Move to**,
 which is how a keyboard, a screen reader and a phone move it, so the friendly edit, dropping Move to because dragging
-works, locks them out. **Saved filters are each director's own, on the server**: `task-views/<pet key>`, each an id, a
+works, locks them out. **Several move at once** (Ryan's ask, 2027-01-01) through
+`picks.js` and `moveTasks`, and **each person is told once for all of theirs** (`noteMoved`, a `moved` entry), while each
+task's own activity has its change; the friendly edit is calling `noteTask` for each, which buries somebody's list. **Saved filters are each director's own, on the server**: `task-views/<pet key>`, each an id, a
 name and an address and nothing about when, shown to nobody else, deleted by Forget me and by deleting the username;
 `make-tasks.py` refuses a saved filter kept with more, or either deletion leaving them. **Recurring tasks make their
 own tasks, as EspoCRM's did** (`task-recurs`, `makeRecurring` in `lib.mjs`): on its `next` day, by the street's
@@ -7902,7 +7904,7 @@ request links its contact by our id, chosen on the page by the contact's email; 
 contact (`contactEspo`). A list (filters in the address, a search not) says how many and what they come to, and a board
 by stage moves a card by dragging or by Move to. **Several move at once**, cases too (Ryan's asks, 2027-01-01): `moveTogether` takes
 rows that each say the stage the page showed (`was`), in one sealed write, and leaves alone any somebody moved since;
-`drawPicks` in `office.js` asks first and has Put them back. The friendly edits are dropping `was` "since it is simpler",
+`picks.js`, which Tasks uses too, asks first and has Put them back. The friendly edits are dropping `was` "since it is simpler",
 which lays a bulk Denied over somebody's Granted, and a selection that outlasts the filters. EspoCRM's stage history was not brought over. **A function name in
 `lib.mjs` is shared with the whole file**: the first draft's `settle` met the forums' and Node refused the file, which is
 the good outcome; a `const` would have done the same, a `var` would not. **Cases are the third record** (`office-cases`): connection

@@ -13244,8 +13244,11 @@
           body: 'Open it in the office.', url: safePath(rec && at ? '/office.html#/' + at + '/' + rec + on : '/tasks.html#/inbox'), tag: 'cb-office-' + (rec || 'gone') };
       }
       var name = typeof d.name === 'string' && d.name ? '“' + d.name + '”' : '';
+      // Several moved at once (2027-01-01): how many, told once.
+      var several = (d.n > 0 && d.n < 1000 ? Math.floor(d.n) : 'several') + ' tasks';
       var title = d.did === 'recurred' ? (d.why === 'assigned' ? 'A recurring task came round for you' : 'A recurring task came round')
         : d.did === 'formed' ? (d.why === 'assigned' ? 'A form made a task for you' : 'A form made a task')
+        : d.did === 'moved' ? by + (d.why === 'assigned' ? ' assigned you ' + several : d.why === 'removed' ? ' took you off ' + several : ' moved ' + several + ' of yours')
         : d.why === 'assigned' ? by + ' assigned you a task'
         : d.why === 'added' ? by + ' put you on a task'
         : d.why === 'removed' ? by + ' took you off a task'
@@ -13254,7 +13257,7 @@
         : d.did === 'made' ? by + ' made a task'
         : d.did === 'deleted' ? by + ' deleted a task'
         : d.did === 'ticked' ? by + ' ticked a box on a task' : by + ' changed a task';
-      var body = name ? name + (d.box ? ': “' + d.box + '”' : '') : 'Open Notifications in Tasks to see it.';
+      var body = name ? name + (d.box ? ': “' + d.box + '”' : '') : 'Open Notifications in Tasks to see ' + (d.did === 'moved' ? 'them.' : 'it.');
       var task = typeof d.task === 'string' && /^k[A-Za-z0-9_-]{12}$/.test(d.task) ? d.task : '';
       // A comment opens on itself.
       var said = task && typeof d.comment === 'string' && /^m[A-Za-z0-9_-]{12}$/.test(d.comment) ? '/c/' + d.comment : '';

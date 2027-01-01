@@ -57,7 +57,7 @@
      { action: 'snippet-remove', id }                a snippet deleted; the words it was put into stay
    A task saved with tpl, a template's id, keeps which template it was made from.
    Nothing a person types is logged. See ../cb/lib.mjs, tasks. */
-import { staffReady, readPass, forumReader, mentionableRoles, rolesOf, tasksAllow, taskPeople, availabilityFor, tasksList, taskOne, saveTask, tickTask, removeTask, taskViews, saveTaskView,
+import { staffReady, readPass, forumReader, mentionableRoles, rolesOf, tasksAllow, taskPeople, availabilityFor, tasksList, taskOne, saveTask, moveTasks, TASK_MOVE_MAX, tickTask, removeTask, taskViews, saveTaskView,
   attachTask, detachTask, describeTaskFile, TASK_ATTACH_MAX, TASK_COMMENT_FILES_MAX, FILE_MAX, FILE_PART, FORUM_FILE_TYPES, FORUM_ALT_MAX,
   taskInbox, readTaskInbox, taskActivity, taskFeed, FEED_PAGE, taskComments, commentTask, editTaskComment, removeTaskComment, tickTaskComment, importTaskComment, TASK_COMMENT_MAX,
   removeTaskView, taskRecurs, taskRecur, saveRecur, removeRecur, makeRecurring, taskTemplates, taskTemplate, saveTaskTemplate, removeTaskTemplate, taskSnippets, saveTaskSnippet, removeTaskSnippet, TASK_SNIPPET_NAME_MAX, TASK_SNIPPET_MAX, SNIPPET_FILL_INS, parseBrass, nameRefs, findLinks, backlinksTo,
@@ -68,7 +68,7 @@ import { staffReady, readPass, forumReader, mentionableRoles, rolesOf, tasksAllo
 const QUIET = { 'x-robots-tag': 'noindex' };
 const settings = { statuses: TASK_STATUSES, done: TASK_DONE, priorities: TASK_PRIORITIES, priority: TASK_DEFAULT_PRIORITY,
   tags: TASK_TAGS, nameMax: TASK_NAME_MAX, bodyMax: TASK_BODY_MAX, boardHides: TASK_BOARD_HIDES, viewNameMax: TASK_VIEW_NAME_MAX,
-  repeats: Object.keys(TASK_REPEATS), afterMax: TASK_AFTER_MAX, colours: TASK_COLOURS, tagColours: TASK_TAG_COLOURS, statusColours: TASK_STATUS_COLOURS, feedPage: FEED_PAGE,
+  repeats: Object.keys(TASK_REPEATS), afterMax: TASK_AFTER_MAX, colours: TASK_COLOURS, tagColours: TASK_TAG_COLOURS, statusColours: TASK_STATUS_COLOURS, feedPage: FEED_PAGE, moveMax: TASK_MOVE_MAX,
   commentMax: TASK_COMMENT_MAX, fillIns: TASK_FILL_INS, snippetNameMax: TASK_SNIPPET_NAME_MAX, snippetMax: TASK_SNIPPET_MAX, snippetFillIns: SNIPPET_FILL_INS,
   attachMax: TASK_ATTACH_MAX, commentFilesMax: TASK_COMMENT_FILES_MAX, fileMax: FILE_MAX, part: FILE_PART, kinds: Object.keys(FORUM_FILE_TYPES), altMax: FORUM_ALT_MAX };
 
@@ -153,6 +153,10 @@ export default async (req) => {
     if (b.action === 'save') {
       const r = await saveTask(who, b);
       return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { task: await withFrom(who, r.task) }, QUIET);
+    }
+    if (b.action === 'move') {
+      const r = await moveTasks(who, b.field, b.rows);
+      return r.error ? json(400, { error: r.error }, QUIET) : answer(200, { moved: r.moved, left: r.left }, QUIET);
     }
     if (b.action === 'tick') {
       const r = await tickTask(who, String(b.id || ''), b.n, b.text, b.on);

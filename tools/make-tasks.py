@@ -337,6 +337,19 @@ def check_lib(lib):
     tc = (re.search(r"function taskConcerns\(.*?\n\}", sec, re.S) or [""])[0]
     if "(by && foldHandle(p) === foldHandle(by))" not in tc:
         problems.append(f"{LIB.name}: nobody is told of their own change (taskConcerns).")
+    # Several moved at once: one write, never over somebody else's change; each person told once for all of theirs,
+    # each task's activity its own; and the page asks first, keeps the selection to what shows, and can put them back.
+    mv = fn(sec, "moveTasks")
+    if "left.push({ id: had.id, why: 'moved' })" not in mv or "taskFields({ [field]: row.to }, had, people)" not in mv or mv.count("updateList(TASKS,") != 1 or "noteTask(" in mv:
+        problems.append(f"{LIB.name}: moveTasks must leave alone one no longer where the page showed it, move the rest in one write, and tell people through noteMoved, never once a task.")
+    nm = (re.search(r"async function noteMoved\(.*?\n\}", sec, re.S) or [""])[0]
+    if "taskConcerns('changed', by, had, next, people, {}, mods)" not in nm or nm.count("updateList(taskInboxBlob(") != 1 or "body" in nm:
+        problems.append(f"{LIB.name}: noteMoved tells each person taskConcerns names in one write of their list, and keeps no description.")
+    pk = code_of(ROOT / "picks.js")
+    if "o.sure(into, words," not in pk or "'Put them back'" not in pk or "function only(list)" not in pk:
+        problems.append("picks.js: moving several asks first, keeps the selection to what the filters show, and can put them back.")
+    if re.search(r"localStorage|sessionStorage|fetch\(|innerHTML|setTimeout|setInterval", pk):
+        problems.append("picks.js: it keeps something, asks a server itself, writes markup from a string or runs a timer.")
     st = fn(sec, "saveTask")
     if "if (!from) await noteTask(" not in st or "const from = espo || notion;" not in st:
         problems.append(f"{LIB.name}: an import from EspoCRM or Notion is nobody's change, and must make no event.")
@@ -525,7 +538,7 @@ def check_page():
         problems.append(f"{PAGE.name}: missing.")
         return
     page = PAGE.read_text()
-    at = [page.find(f'<script src="{s}" defer></script>') for s in ("markdown.js", "links.js", "attach.js", "comments.js", "preview.js", "tasks.js")]
+    at = [page.find(f'<script src="{s}" defer></script>') for s in ("markdown.js", "links.js", "attach.js", "comments.js", "preview.js", "picks.js", "tasks.js")]
     if min(at) < 0 or at != sorted(at):
         problems.append(f"{PAGE.name}: it must load markdown.js, then links.js, then attach.js, then comments.js, then preview.js, then tasks.js.")
     if 'href="privacy.html#tasks"' not in page:

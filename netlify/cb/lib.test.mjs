@@ -5726,7 +5726,7 @@ for (const etagOnRead of [true, false]) {
 }
 
 /* ── Tasks ─────────────────────────────────────────────────────────────── */
-import { tasksAllow, taskPeople, tasksList, taskOne, saveTask, removeTask, readTasks, taskViews, saveTaskView, removeTaskView,
+import { tasksAllow, taskPeople, tasksList, taskOne, saveTask, moveTasks, removeTask, readTasks, taskViews, saveTaskView, removeTaskView,
   forgetTaskViews, taskAddress, TASK_VIEWS_KEEP, TASK_STATUSES, TASK_TAGS, taskRecurs, taskRecur, saveRecur, removeRecur,
   makeRecurring, readRecurs, isoWeek, recurName, recurAfter, tickTask, taskBoxes, officeAllow, officeReady, seal, unseal,
   readContacts, officeContacts, officeContact, saveContact, removeContact, importContacts,
@@ -6203,6 +6203,45 @@ test('a grant request moves through its pipeline, its status follows the stage, 
   assert.ok((await removeGrant(TRYAN, g.id, s)).gone);
   assert.match((await removeGrant(TRYAN, g.id, s)).error, /already/);
 }));
+
+test('several tasks move at once, each with its own activity, and each person is told once for all of theirs', async () => {
+  const s = memoryStore({ etagOnRead: true });
+  const make = async (n, extra = {}) => (await saveTask(TCHELSEA, { name: `Job ${n}`, who: 'Norah', body: `Words ${n}`, ...extra }, s, T0, TMODS)).task.id;
+  const ids = [];
+  for (let i = 0; i < 5; i++) ids.push(await make(i));
+  const solo = await make('solo', { who: 'Ryan', with: [] });
+  await s.delete(`task-inbox/${petKey('Norah')}`); await s.delete(`task-inbox/${petKey('Chelsea')}`);
+  const rows = [...ids, solo].map((id) => ({ id, was: 'Not Started', to: 'Completed' }));
+  assert.match((await moveTasks(TSAM, 'status', rows, s, T0, TMODS)).error, /directors, board members and administrators/);
+  for (const [field, bad] of [['name', rows], ['status', []], ['status', [{ id: ids[0], to: 'Completed' }]], ['status', [rows[0], rows[0]]], ['status', [rows[0], { ...rows[1], to: 'Nope' }]], ['who', [{ id: ids[0], was: 'Norah', to: 'Stranger' }]]]) {
+    assert.ok((await moveTasks(TRYAN, field, bad, s, T0, TMODS)).error);
+  }
+  assert.ok((await tasksList(TRYAN, s)).every((t) => t.status === 'Not Started'), 'a refused move moved some of them');
+  await saveTask(TRYAN, { id: ids[3], status: 'Started' }, s, T0 + 1, TMODS);
+  await removeTask(TRYAN, ids[4], s, T0 + 1, TMODS);
+  await s.delete(`task-inbox/${petKey('Norah')}`); await s.delete(`task-inbox/${petKey('Chelsea')}`);
+  const r = await moveTasks(TRYAN, 'status', rows, s, T0 + 2, TMODS);
+  assert.deepEqual(r.moved.map((t) => [t.id, t.status, t.done, t.editedBy]), [ids[0], ids[1], ids[2], solo].map((id) => [id, 'Completed', T0 + 2, 'Ryan']));
+  assert.deepEqual(r.left, [{ id: ids[3], why: 'moved' }, { id: ids[4], why: 'deleted' }]);
+  assert.equal((await taskOne(TRYAN, ids[3], s)).status, 'Started', 'a bulk move laid over somebody else’s change');
+  assert.deepEqual((await taskActivity(TRYAN, ids[0], s))[0].changes, [{ field: 'status', from: 'Not Started', to: 'Completed' }]);
+  const box = async (h) => ((await s.get(`task-inbox/${petKey(h)}`, { type: 'json' })) || { items: [] }).items;
+  const norah = await box('Norah'), chelsea = await box('Chelsea');
+  assert.deepEqual(norah.map((x) => [x.kind, x.why, x.n, x.tasks.map((t) => t.id), x.changes, x.read]), [['moved', 'yours', 3, ids.slice(0, 3), [{ field: 'status', from: null, to: 'Completed' }], false]]);
+  assert.deepEqual(chelsea.map((x) => [x.kind, x.n]), [['moved', 4]], 'whoever made them is told once');
+  assert.ok(!JSON.stringify(norah).includes('Words'), 'a description went into a notification');
+  assert.deepEqual((await box('Ryan')).filter((x) => x.t === T0 + 2), [], 'somebody was told of their own move');
+  // Put back: when it was finished goes back with it, and no time still to come is taken.
+  await moveTasks(TRYAN, 'status', [{ id: ids[0], was: 'Completed', to: 'Started' }, { id: ids[1], was: 'Completed', to: 'Started' }], s, T0 + 3, TMODS);
+  const back = await moveTasks(TRYAN, 'status', [{ id: ids[0], was: 'Started', to: 'Completed', done: T0 + 2 }, { id: ids[1], was: 'Started', to: 'Completed', done: T0 + 999 }], s, T0 + 4, TMODS);
+  assert.deepEqual(back.moved.map((t) => t.done), [T0 + 2, T0 + 4]);
+  // To somebody: the one they go to is told they are theirs, the one they leave that they are off them; one alone is told as usual.
+  await s.delete(`task-inbox/${petKey('Norah')}`); await s.delete(`task-inbox/${petKey('Chelsea')}`);
+  const given = await moveTasks(TRYAN, 'who', [{ id: ids[0], was: 'norah', to: 'Chelsea' }, { id: ids[1], was: 'Norah', to: 'Chelsea' }, { id: ids[2], was: 'Norah', to: '' }], s, T0 + 5, TMODS);
+  assert.deepEqual(given.moved.map((t) => t.who), ['Chelsea', 'Chelsea', null]);
+  assert.deepEqual((await box('Norah')).map((x) => [x.kind, x.why, x.n || 1]).sort(), [['changed', 'removed', 1], ['moved', 'removed', 2]]);
+  assert.deepEqual((await box('Chelsea')).map((x) => [x.kind, x.why, x.n || 1]).sort(), [['changed', 'yours', 1], ['moved', 'assigned', 2]]);
+});
 
 test('several grant requests move at once, each keeping its pipeline, and one somebody moved or deleted since is left', () => withOfficeKey(OFFICE_TEST_KEY, async () => {
   const s = memoryStore({ etagOnRead: true });

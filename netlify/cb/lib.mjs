@@ -13924,6 +13924,8 @@ export async function notifyTask(handle, item, s = store(), mods, send = sendPus
     if (!who) { gone.push(id); continue; }
     if (!tasksAllow(who) || foldHandle(who.handle) !== to) continue;
     const payload = { kind: 'task', why: item.why, did: item.kind, handle: item.by || '', task: item.kind === 'deleted' || !item.task ? '' : item.task, name: '', box: '' };
+    // Several moved at once: how many, and no name.
+    if (item.kind === 'moved') payload.n = item.n;
     // An office comment says what it is on and its id, and nothing sealed: no name.
     if (item.rec) { payload.rec = item.rec; payload.what = item.what; }
     if (d.want.words !== false) {
@@ -14894,6 +14896,80 @@ export async function taskInbox(who, s = store(), now = Date.now()) {
   const due = (await readTasks(s)).filter((t) => mine(t) && t.due && t.due <= tomorrow && !TASK_DONE.includes(t.status))
     .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)).map((t) => ({ id: t.id, name: t.name, due: t.due, status: t.status }));
   return { items, unread: items.filter((x) => !x.read).length, due, today: todayIs };
+}
+
+/* SEVERAL TASKS MOVED AT ONCE (Ryan's ask, 2027-01-01), by status, by priority
+   or to somebody: one write of the list, as the office's moveTogether, each row
+   saying where the page showed it (`was`), so one changed since is left as it is
+   and said. `done` is a time only for a task going back to Completed, so putting
+   one back does not say it was finished today. */
+export const TASK_MOVE_MAX = 300;
+const TASK_MOVES = ['status', 'priority', 'who'];
+export async function moveTasks(who, field, rows, s = store(), now = Date.now(), mods, send) {
+  if (!tasksAllow(who)) return { error: NO_TASKS };
+  if (mods === undefined) mods = await loadMods();
+  if (!TASK_MOVES.includes(field)) return { error: 'Tasks move together by status, by priority or to somebody.' };
+  if (!Array.isArray(rows) || !rows.length || rows.length > TASK_MOVE_MAX) return { error: `Between one and ${TASK_MOVE_MAX} tasks at a time.` };
+  if (rows.some((r) => !r || !taskId(r.id) || typeof r.was !== 'string' || typeof r.to !== 'string')) return { error: 'Each one says which task it is, where it was and where it goes.' };
+  if (new Set(rows.map((r) => r.id)).size !== rows.length) return { error: 'The same task is in there twice.' };
+  const people = taskPeople(mods);
+  let pairs = [], left = [], why = null;
+  await updateList(TASKS, 'tasks', (list) => {
+    pairs = []; left = []; why = null;
+    const copy = list.slice();
+    for (const row of rows) {
+      const k = copy.findIndex((x) => x.id === row.id);
+      if (k < 0) { left.push({ id: row.id, why: 'deleted' }); continue; }
+      const had = copy[k], at = had[field] || '';
+      if (field === 'who' ? foldHandle(at) !== foldHandle(row.was) : at !== row.was) { left.push({ id: had.id, why: 'moved' }); continue; }
+      const r = taskFields({ [field]: row.to }, had, people);
+      if (r.error) { why = r.error; return null; }
+      const next = { ...had, ...r.fields, edited: now, editedBy: who.handle };
+      if (next.status === 'Completed' && had.status !== 'Completed') next.done = typeof row.done === 'number' && row.done > 0 && row.done <= now ? row.done : now;
+      if (next.status !== 'Completed') delete next.done;
+      copy[k] = next;
+      pairs.push([had, next]);
+    }
+    return pairs.length ? copy : null;
+  }, s);
+  if (why) return { error: why };
+  await noteMoved(who.handle, pairs, field, s, now, mods, send).catch(() => null);
+  return { moved: pairs.map(([, t]) => shapeTask(t)), left };
+}
+
+/* Each task's own activity has its change, as if it were the only one. Each
+   person it concerns is told ONCE for all of theirs that went to one place, not
+   once a task: an entry of kind `moved`, with how many (n), what they moved to
+   and the first TASK_MOVED_NAMED of them by id and name. Somebody with one task
+   among them is told of that one as usual. */
+const TASK_MOVED_NAMED = 50;
+async function noteMoved(by, pairs, field, s, now, mods, send) {
+  const people = taskPeople(mods), told = new Map();
+  const id = () => 'e' + randomBytes(9).toString('base64url');
+  const evs = [];
+  for (const [had, next] of pairs) {
+    const changes = taskChanges(had, next);
+    if (!changes.length) continue;
+    const ev = { id: id(), t: now, by, task: next.id, name: next.name, kind: 'changed', changes };
+    evs.push(ev);
+    for (const [h, why] of taskConcerns('changed', by, had, next, people, {}, mods)) {
+      if (!told.has(h)) told.set(h, new Map());
+      const key = why + '\n' + (next[field] || '');
+      if (!told.get(h).has(key)) told.get(h).set(key, { why, to: next[field] || null, evs: [] });
+      told.get(h).get(key).evs.push(ev);
+    }
+  }
+  for (let i = 0; i < evs.length; i += 20) {
+    await Promise.all(evs.slice(i, i + 20).map((ev) => updateList(taskActivityBlob(ev.task), 'events', (list) => [ev, ...list].slice(0, TASK_ACTIVITY_KEEP), s).catch(() => null)));
+  }
+  const since = now - TASK_INBOX_DAYS * 86400000;
+  for (const [h, groups] of told) {
+    const items = [...groups.values()].map((g) => (g.evs.length === 1 ? { ...g.evs[0], why: g.why, read: false }
+      : { id: id(), t: now, by, task: '', name: '', kind: 'moved', changes: [{ field, from: null, to: g.to }], n: g.evs.length,
+        tasks: g.evs.slice(0, TASK_MOVED_NAMED).map((e) => ({ id: e.task, name: e.name })), why: g.why, read: false }));
+    await updateList(taskInboxBlob(petKey(h)), 'items', (list) => [...items, ...list.filter((x) => x.t >= since)].slice(0, TASK_INBOX_KEEP), s, TASK_INBOX_TRIES);
+    for (const it of items) await notifyTask(h, it, s, mods, send || sendPush).catch(() => null);
+  }
 }
 
 /* Entries marked read: those `ids` name, or every one. */

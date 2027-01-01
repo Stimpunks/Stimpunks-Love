@@ -42,7 +42,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9a170278e4', '/tasks.css?v=14c0273ccd'].forEach(function (href) {
+  ['/cb.css?v=9a170278e4', '/tasks.css?v=154f8fe0d8'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -569,7 +569,29 @@
     itemsOf(top)[0].focus({ preventScroll: true });
   }
 
+  /* SEVERAL AT ONCE (Ryan's ask, 2027-01-01): picks.js's boxes, bar and Put them
+     back, as the office has them. The list moves tasks by status, and the board
+     by whatever its columns are. */
+  var picks = window.lovePicks({ p: 'tk', view: view, call: call, why: why, sure: sure, dayWords: dayWords });
+  function taskPicks(field) {
+    var choices = field === 'who' ? people.map(function (p) { return [p, p]; }).concat([['', 'Nobody']])
+      : (field === 'priority' ? settings.priorities : settings.statuses).map(function (v) { return [v, v]; });
+    return {
+      one: 'task', many: 'tasks', what: field === 'who' ? 'person' : field, ask: 'view=list', most: settings.moveMax,
+      title: function (t) { return t.name; },
+      value: function (t) { return t[field] || ''; },
+      same: function (a, b) { return fold(a) === fold(b); },
+      places: function () { return choices.map(function (c) { return { value: c[0], label: c[1], open: true }; }); },
+      // When it was finished goes back with it.
+      keep: function (t) { return field === 'status' && t.done ? { done: t.done } : {}; },
+      note: ' Everybody else on them is told once, not once a task.',
+      pack: function (rows) { return { action: 'move', field: field, rows: rows }; },
+      read: function () { return tasks; }, write: function (b) { took(b); tasks = b.tasks || []; },
+    };
+  }
+
   function tasksView(mode) {
+    picks.off();
     view.textContent = '';
     view.appendChild(quiet('Looking…'));
     return call('view=list').then(function (r) {
@@ -647,6 +669,11 @@
       view.appendChild(legend);
     }
     view.appendChild(shown);
+    var bulk = mode === 'list' || mode === 'board' ? picks.bar() : null;
+    if (bulk) view.appendChild(bulk);
+    function picksMoved() { drawSaved(); drawFilters(); drawOut(); }
+    var listed = [], listKind = mode === 'list' ? taskPicks('status') : null;
+    function drawBulk() { picks.draw(bulk, { kind: listKind, all: true, list: function () { return listed; }, redraw: picksMoved }); }
     view.appendChild(out);
 
     // The words box and the tags' fold, held rather than looked up: they live
@@ -892,6 +919,9 @@
       var list = ordered(tasks.filter(function (t) { return passes(t, f, null, mode); }), f);
       shown.textContent = list.length + ' of ' + tasks.length + ' tasks';
       out.textContent = '';
+      listed = list;
+      picks.only(list);
+      drawBulk();
       if (!list.length) { out.appendChild(quiet(tasks.length ? 'No task matches every filter.' : 'There are no tasks yet.')); return; }
       if (!f.group) {
         var one = table(list, '');
@@ -961,6 +991,7 @@
       var t = el('table', 'tk-list');
       t.appendChild(el('caption', 'sr', 'Tasks, ' + list.length + ' shown. The column headings sort them.'));
       var hr = el('tr');
+      var ph = el('th'); ph.scope = 'col'; ph.appendChild(el('span', 'sr', 'Select')); hr.appendChild(ph);
       COLUMNS.forEach(function (c) {
         var th = el('th'); th.scope = 'col';
         var b = el('button', 'tk-sort', c[1]); b.type = 'button';
@@ -982,6 +1013,7 @@
       list.forEach(function (x) {
         var tr = el('tr');
         if (isDone(x)) tr.className = 'tk-done';
+        var pd = el('td'); pd.appendChild(picks.box(listKind, x, drawBulk)); tr.appendChild(pd);
         var td = el('td', 'tk-title');
         var a = el('a', null, x.name); a.href = '#/t/' + x.id;
         peek.watch(a, x.id, peekWays);
@@ -1057,6 +1089,7 @@
       out.textContent = '';
       var board = el('div', 'tk-board');
       var cols = columnsOf(), choices = choicesOf();
+      var ways = picks.board(bulk, taskPicks(f.cols), list, picksMoved);
       cols.forEach(function (c) {
         var mine = list.filter(function (t) { return fold(valueOf(t)) === fold(c[0]); });
         var col = el('section', 'tk-col');
@@ -1069,6 +1102,7 @@
         hd.appendChild(document.createTextNode(' '));
         hd.appendChild(el('span', 'tk-n', String(mine.length)));
         col.appendChild(hd);
+        if (mine.length > 1) col.appendChild(ways.column(mine, c[1]));
         var ul = el('ul', 'tk-cards');
         ul.addEventListener('dragover', function (e) { if (dragging) { e.preventDefault(); col.classList.add('tk-col--over'); } });
         ul.addEventListener('dragleave', function () { col.classList.remove('tk-col--over'); });
@@ -1079,7 +1113,7 @@
           dragging = null;
         });
         if (!mine.length) ul.appendChild(el('li', 'tk-empty cb-quiet', 'Nothing here.'));
-        mine.forEach(function (t) { ul.appendChild(card(t, choices)); });
+        mine.forEach(function (t) { ul.appendChild(card(t, choices, ways)); });
         col.appendChild(ul);
         board.appendChild(col);
       });
@@ -1087,7 +1121,7 @@
       if (focusId) { var m = out.querySelector('[data-move="' + focusId + '"]'); if (m) m.focus(); }
     }
 
-    function card(t, choices) {
+    function card(t, choices, ways) {
       var li = el('li', 'tk-card' + (isDone(t) ? ' tk-done' : ''));
       li.draggable = true;
       li.addEventListener('dragstart', function (e) {
@@ -1098,7 +1132,9 @@
       li.addEventListener('dragend', function () { li.classList.remove('tk-card--lifted'); dragging = null; });
       var a = el('a', 'tk-card__name', t.name); a.href = '#/t/' + t.id;
       a.draggable = false;
-      li.appendChild(a);
+      var top = el('div', 'tk-card__top');
+      top.appendChild(ways.pick(t)); top.appendChild(a);
+      li.appendChild(top);
       var facts = el('p', 'tk-card__facts');
       var bits = [];
       if (f.cols !== 'priority' && t.priority !== settings.priority) bits.push(t.priority);
@@ -1943,6 +1979,13 @@
       + (OFFICE_WHAT[it.what] || 'something') + ' in the office.';
     if (it.kind === 'recurred') return name + (it.why === 'assigned' ? ' came round, and is yours.' : it.why === 'added' ? ' came round, and you are on it.' : ' came round again.');
     if (it.kind === 'formed') return name + (it.why === 'assigned' ? ' came in from a form, and is yours.' : it.why === 'added' ? ' came in from a form, and you are on it.' : ' came in from a form.');
+    // Several moved at once, told once (moveTasks).
+    if (it.kind === 'moved') {
+      var c = it.changes[0], several = it.n + ' tasks';
+      if (it.why === 'assigned') return by + ' assigned ' + several + ' to you.';
+      if (it.why === 'removed') return by + ' took you off ' + several + '.';
+      return by + (c.field === 'priority' ? ' changed the priority of ' + several + ' of yours to ' : (c.field === 'who' ? ' assigned ' : ' moved ') + several + ' of yours to ') + (c.to ? whoWords(c.to) : 'nobody') + '.';
+    }
     if (it.why === 'assigned') return by + (it.kind === 'made' ? ' made ' + name + ' and assigned it to you.' : ' assigned ' + name + ' to you.');
     if (it.why === 'added') return by + (it.kind === 'made' ? ' made ' + name + ' and put you on it.' : ' put you on ' + name + '.');
     if (it.why === 'removed') return by + ' took you off ' + name + '.';
@@ -2034,8 +2077,14 @@
       li.appendChild(head);
       var d = detailWords(it);
       if (d) li.appendChild(el('p', 'tk-note__what', d));
+      if (it.kind === 'moved') {
+        var ml = el('ul', 'tk-dues');
+        (it.tasks || []).forEach(function (x) { var i = el('li'), ma = el('a', null, x.name); ma.href = taskHref(x.id); i.appendChild(ma); ml.appendChild(i); });
+        if (it.n > ml.children.length) ml.appendChild(el('li', null, 'and ' + (it.n - ml.children.length) + ' more'));
+        li.appendChild(ml);
+      }
       var foot = el('p', 'tk-when', when(it.t) + ' ');
-      if (it.kind !== 'deleted') {
+      if (it.kind !== 'deleted' && it.kind !== 'moved') {
         var a = el('a', null, it.kind === 'office' ? 'Open it in the office' : it.kind === 'commented' ? 'Open the comment' : 'Open the task');
         a.href = it.kind === 'office' ? officeHref(it) : taskHref(it.task, it.kind === 'commented' ? it.comment : null);
         // Opening it marks it read; the task opens whether or not that saves.
