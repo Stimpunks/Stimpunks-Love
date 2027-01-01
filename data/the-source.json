@@ -2,7 +2,7 @@
   "_what": "The Source's springs: one per repository whose commit feed stimpunks.org's feeds page lists under Latest Commits to Our Repositories, in that page's order (https://stimpunks.org/feeds/). The order is that page's, decided there, and is not re-sorted here. tools/pull-source.py fills `items` and `read` off each feed and `set` for the whole terrace; tools/make-the-source.py draws the pools out of it and writes the springs into netlify/cb/lib.mjs for the feed bot. Hand-kept: id, site, repo, home, feed and note, the last of which is our own line about what the repository is for.",
   "_skip": "The morning timers' own commits, left off the pools and off the room's channel: a machine re-reading feeds is not anybody's work, and the Knowledge System's update-logs skips the same subjects. make-the-source.py refuses this pattern unless it matches every subject tools/daily-*.sh commits under, so a new timer cannot quietly flood the terraces.",
   "skip": "^daily [a-z ]+$",
-  "set": "2026-12-31T12:16Z",
+  "set": "2027-01-01T12:16Z",
   "springs": [
     {
       "id": "starstuff",
@@ -73,7 +73,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "queering",
@@ -144,7 +144,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "cavendish",
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "pebbling",
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "monotropic",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "whysheet",
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "love",
@@ -439,67 +439,67 @@
       "note": "This street, this room included. The repository kept the name Stimpunks-Love from before the street moved to stimpunks.world.",
       "items": [
         {
-          "title": "The emoji picker shows an emoji's name when you point at it",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ddb0e2316ad225c9291071a49bc610f6be5f4893",
-          "date": "2026-12-31T12:05:31Z",
-          "sha": "ddb0e23",
+          "title": "A climbing rose frame and a ring of paper hearts and roses for Valent…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/609101c2d61ce60de6d6502ad2e16e757ba54880",
+          "date": "2027-01-01T11:39:16Z",
+          "sha": "609101c",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "A waving hand in the quick row of reactions",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/38ed6b1adf54650ce2efeefdf27523dc7ea3a854",
-          "date": "2026-12-31T08:48:11Z",
-          "sha": "38ed6b1",
+          "title": "A Valentine's Day theme for the radio and a profile effect to go with it",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/b5c7682a3f0a678ebbe7c53ce1f1f08cbc8d6099",
+          "date": "2027-01-01T11:15:52Z",
+          "sha": "b5c7682",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "The tags on the chat page start shut, under a line",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/dcfb9e9ee23ac950445dc931492328832213424d",
-          "date": "2026-12-31T03:18:25Z",
-          "sha": "dcfb9e9",
+          "title": "Seasonal cheer from Valentine's Day to Disability Pride, the religiou…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/01b563db6cfeed71ea996607f2006f12893d2d57",
+          "date": "2027-01-01T10:48:20Z",
+          "sha": "01b563d",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Drafts and Sent are under an Outbox heading on the chat page",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/cf5e67d3575e2f363c2304a60ba64a003a76a9a9",
-          "date": "2026-12-30T23:29:08Z",
-          "sha": "cf5e67d",
+          "title": "The chat's cheer button brings up Esmx when no season is on, still at…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/d71cab9f11851773559b30559e4f91b125d4be20",
+          "date": "2027-01-01T10:24:08Z",
+          "sha": "d71cab9",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "Tasks and the office no longer name EspoCRM",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/fcd04f5a5ba9cc5cc61374228b9e4c76a24ca29c",
-          "date": "2026-12-30T18:18:15Z",
-          "sha": "fcd04f5",
+          "title": "A plum blossom and lantern frame and a dragon decoration for Lunar Ne…",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/ca2acc61eb8b04736e1936f73211709ee0f6b4bf",
+          "date": "2027-01-01T10:05:03Z",
+          "sha": "ca2acc6",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         },
         {
-          "title": "A patch at the Community Library: Libraries Are Social Infrastructure",
-          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/01910c70862d519b7b8f6ded94b1be23815dd7b1",
-          "date": "2026-12-30T17:56:33Z",
-          "sha": "01910c7",
+          "title": "A Lunar New Year theme for the radio and a profile effect to go with it",
+          "url": "https://github.com/Stimpunks/Stimpunks-Love/commit/bc29925839fb51e6a24d4def05089aab97a4b1c7",
+          "date": "2027-01-01T07:29:41Z",
+          "sha": "bc29925",
           "by": [
             "ryanboren",
             "Claude Opus 5.6"
           ]
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "garden",
@@ -568,7 +568,7 @@
           "anon": true
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     }
   ]
 }

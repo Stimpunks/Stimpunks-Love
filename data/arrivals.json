@@ -6,7 +6,7 @@
   "_no_ranking": "No wire is ranked and no site's activity is totalled. There is no busiest, no quietest, no this-week count and nothing that says which of our sites has been getting on with it. A board that showed that would turn publishing into a race between our own people, most of whom are Disabled and several of whom are one person -- the pebbling cabinet's refusal of a tally, arriving between sites rather than inside a game.",
   "_snapshot": "The board is set when the site is built and not when somebody looks at it. None of these hosts sends an Access-Control-Allow-Origin header, so a browser cannot read these feeds from the page, and the ways round that are a proxy we do not run or a third-party reader we would be handing our visitors to. So every wire records the minute it was read, the hall says when the board was set, and every feed is linked so the live thing is one press away. The board is not the railway.",
   "_whose": "TWO WIRES ON THIS BOARD ARE NOT OURS, Ryan's call, 2026-12-30. Autistic Realms and More Realms are Helen Edgar's own sites, and until that day this file held only sites we publish, because a wire with nobody's name on it reads as a claim that the site is ours. So a wire that is somebody else's says `whose`, make-arrivals.py prints that name on the face of the board, and make-garden.py plants no bed for it: they stay through the ivy in The Garden, as Helen's. They stand last because stimpunks.org's feeds page, which the order above comes from, does not list them. make-garden.py refuses a site from through the ivy on this board with no `whose`.",
-  "set": "2026-12-31T12:16Z",
+  "set": "2027-01-01T12:16Z",
   "wires": [
     {
       "id": "stimpunks",
@@ -16,7 +16,7 @@
       "feed": "https://stimpunks.org/feed/",
       "feed_name": "the blog",
       "note": "The big site, and the one all the others were built to take weight off. Weekly changelogs, weekly reflections, and the notices for Campfire and Infodumplings.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "Stimpunks.org Changelog for Week 52 2026: From the Shortest Day to the First Hello, From the Invitation to the Yes",
@@ -60,7 +60,7 @@
       "second": "https://starstuff.earth/changelog.xml",
       "second_name": "the changelog",
       "note": "Zines, field guides, broadsides and working papers, each one arriving with the line it leads with. This wire is the pieces themselves; the reasoning is a second feed beside it.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "Edition Eighteen",
@@ -104,7 +104,7 @@
       "second": "https://queering.earth/register.xml",
       "second_name": "the accession register",
       "note": "A cabinet of sheets, built in a week with Helen Edgar. This wire is what has been mounted; the register's own accessions, corrections included, are a second feed beside it.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "Metaphoray",
@@ -146,7 +146,7 @@
       "feed": "https://cavendish.space/feed.xml",
       "feed_name": "the changelog",
       "note": "The Cavendish Cards deck and the site that holds it. One row per dated entry, which is why some of these rows are named after a day rather than a thing.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "2026-11-29 — Site",
@@ -188,7 +188,7 @@
       "feed": "https://penguinpebbling.app/feed.xml",
       "feed_name": "the changelog",
       "note": "Helen Edgar and Ryan Boren's card game about bringing somebody a small thing for no reason. The Arcade has a cabinet built on the same practice and deliberately none of that deck.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "3 November 2026",
@@ -220,7 +220,7 @@
       "feed": "https://whysheet.press/feed.xml",
       "feed_name": "the press",
       "note": "One-page arguments made to be printed and carried into a room where somebody is about to be talked over. New sheets, revisions, and changes to how they print.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "The Demand Avoidance broadside",
@@ -262,37 +262,37 @@
       "feed": "https://stimpunks.world/feed.xml",
       "feed_name": "what changed on the street",
       "note": "This street. Its own changelog, read over the network like every other wire rather than lifted out of the file next door, so this board can be wrong about this site too.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
-          "title": "An emoji’s name when you point at it",
-          "url": "https://stimpunks.world/changelog.html#2026-12-31-emoji-names",
-          "date": "2026-12-31T12:00:00Z"
+          "title": "A frame and an avatar decoration for Valentine’s Day",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-valentine-frame",
+          "date": "2027-01-01T12:00:00Z"
         },
         {
-          "title": "A waving hand in the quick row",
-          "url": "https://stimpunks.world/changelog.html#2026-12-31-waving-hand",
-          "date": "2026-12-31T11:59:00Z"
+          "title": "A Valentine’s Day theme for the radio, and a profile effect",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-valentine-theme",
+          "date": "2027-01-01T11:59:00Z"
         },
         {
-          "title": "The tags in chat start shut, under a line",
-          "url": "https://stimpunks.world/changelog.html#2026-12-30-chat-tags-shut",
-          "date": "2026-12-30T12:00:00Z"
+          "title": "Seasonal cheer, from Valentine’s Day to July",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-spring-cheer",
+          "date": "2027-01-01T11:58:00Z"
         },
         {
-          "title": "Drafts and Sent are under Outbox",
-          "url": "https://stimpunks.world/changelog.html#2026-12-30-chat-outbox-heading",
-          "date": "2026-12-30T11:59:00Z"
+          "title": "Esmx, between the seasons",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-cheer-esmx",
+          "date": "2027-01-01T11:57:00Z"
         },
         {
-          "title": "Tasks and the office in their own words",
-          "url": "https://stimpunks.world/changelog.html#2026-12-30-office-tasks-own-words",
-          "date": "2026-12-30T11:58:00Z"
+          "title": "A frame and an avatar decoration for Lunar New Year",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-lunar-frame",
+          "date": "2027-01-01T11:56:00Z"
         },
         {
-          "title": "A patch at the Community Library",
-          "url": "https://stimpunks.world/changelog.html#2026-12-30-library-patch",
-          "date": "2026-12-30T11:57:00Z"
+          "title": "A Lunar New Year theme for the radio, and a profile effect",
+          "url": "https://stimpunks.world/changelog.html#2027-01-01-lunar-theme",
+          "date": "2027-01-01T11:55:00Z"
         }
       ]
     },
@@ -307,7 +307,7 @@
       "feed": "https://stimpunks.world/brass-tacks.xml",
       "feed_name": "the board's posts",
       "note": "This street's board for what has to stay put: news, notices, events and celebrations, posted by our moderators with their names on them. A second feed of this street, not a site of its own, read over the network like every other wire.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "The CB Is Easier to Read, Hear and Use",
@@ -335,7 +335,7 @@
       "feed": "https://monotropicmap.org/feed.xml",
       "feed_name": "the changelog",
       "note": "A map you can walk and a second tool for drawing your own. Built with Helen Edgar, who reviewed it twice before it went up.",
-      "read": "2026-12-31T12:16Z",
+      "read": "2027-01-01T12:16Z",
       "items": [
         {
           "title": "The code is MIT, and the map stays CC BY-SA",
@@ -411,7 +411,7 @@
           "date": "2026-12-20T09:09:04Z"
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     },
     {
       "id": "morerealms",
@@ -454,7 +454,7 @@
           "date": "2026-11-27T13:27:08Z"
         }
       ],
-      "read": "2026-12-31T12:16Z"
+      "read": "2027-01-01T12:16Z"
     }
   ],
   "_prose": "A wire may carry a `prose` name as well as its nameboard one, for the sentences make-arrivals.py writes. The Map of Monotropic Experiences takes an article in a sentence and does not take one on a sign, and a generated sentence that reads like a generated sentence is the thing generating it was supposed to avoid.",
