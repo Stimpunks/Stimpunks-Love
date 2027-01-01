@@ -111,7 +111,7 @@
     ['butterflies', 'Butterflies'], ['crystals', 'Crystals'], ['lanterns', 'Jack-o’-lanterns'], ['otterring', 'Otters in kelp'],
     ['cloudcars', 'Cloud cars'], ['ghostring', 'Little ghosts'], ['candycorn', 'Candy corn'], ['acorns', 'Acorns'],
     ['marigolds', 'Marigolds'], ['diyas', 'Diyas'], ['harvest', 'Harvest wreath'], ['dreidels', 'Dreidels and gelt'], ['holly', 'Holly'],
-    ['kinara', 'Kinara'], ['confetti', 'Confetti']
+    ['kinara', 'Kinara'], ['confetti', 'Confetti'], ['dragonring', 'Dragon and pearl']
   ];
   /* profile:decorations:end */
 
@@ -129,7 +129,7 @@
     ['garland', 'Flower garland'], ['starry', 'Starry night'], ['gate', 'Graveyard gate'], ['fronds', 'Kelp fronds'],
     ['portholes', 'Portholes'], ['pumpkinvine', 'Pumpkin vine'], ['knit', 'Cable knit'], ['maple', 'Maple leaves'],
     ['picado', 'Papel picado'], ['diyarow', 'Row of diyas'], ['wheat', 'Wheat'], ['gelt', 'Stars and gelt'], ['hollyvine', 'Holly vine'],
-    ['mkeka', 'Mkeka mat'], ['streamers', 'Confetti and streamers']
+    ['mkeka', 'Mkeka mat'], ['streamers', 'Confetti and streamers'], ['plumbranch', 'Plum blossom and lanterns']
   ];
   /* profile:frames:end */
   /* profile:effects:begin */
@@ -792,6 +792,35 @@
     });
   };
 
+  /* LUNAR NEW YEAR'S (Ryan, 2027-01-01): a long dragon curled round the
+     avatar after its pearl. Its shape is the effect's own (lnBody, LN_HEAD,
+     below), and its inks here are the card's seven. */
+  var DRAGON_INKS = ['--cb-steel-2', '--cb-steel', '--cb-amber-2', '--cb-amber', '--cb-steel', '--cb-steel', '--cb-steel', '--cb-case', '--cb-amber-2', '--cb-steel', '--cb-case', '--cb-steel-2'];
+  function cardPlum(g, x, y, R, rot) {
+    var q = at(g, x, y, rot);
+    around(5, function (a) { var p = a * Math.PI / 180; q.appendChild(svgEl('circle', { cx: f(R * .56 * Math.sin(p)), cy: f(-R * .56 * Math.cos(p)), r: f(R * .46) }, { fill: '--cb-amber-2', stroke: '--cb-case', sw: .5 })); }, 0);
+    q.appendChild(svgEl('circle', { r: f(R * .3) }, { fill: '--cb-amber' }));
+  }
+  D.dragonring = function (g) {
+    var pts = [], i, p, R = 5.4, b, h;
+    for (i = 0; i <= 130; i++) pts.push(polar(58 + 2.4 * Math.sin(i * .29), 42 + i * 278 / 130));
+    b = lnBody(pts, R);
+    p = at(g, pts[0][0], pts[0][1], 42);
+    p.appendChild(svgEl('path', { d: 'M1 0Q-4 -8 -11 -6Q-6 -3 -6 0Q-10 1 -11 7Q-4 7 1 1Z' }, { fill: '--cb-steel-2', stroke: '--cb-case', sw: .5 }));
+    g.appendChild(svgEl('path', { d: b.fins }, { fill: '--cb-steel-2' }));
+    g.appendChild(svgEl('path', { d: b.body }, { fill: '--cb-amber', stroke: '--cb-case', sw: .6 }));
+    g.appendChild(svgEl('path', { d: b.belly }, { fill: '--cb-amber-2' }));
+    g.appendChild(svgEl('path', { d: b.scales }, { stroke: '--cb-case', sw: .7 }));
+    h = at(g, pts[130][0], pts[130][1], 326).appendChild(svgEl('g', { transform: 'scale(1.25)' }, {}));
+    h.style.removeProperty('fill');
+    LN_HEAD.forEach(function (q, j) { h.appendChild(svgEl('path', { d: q[0] }, q[2] ? { stroke: DRAGON_INKS[j], sw: q[2] } : { fill: DRAGON_INKS[j], stroke: j === 3 ? '--cb-case' : null, sw: .4 })); });
+    p = polar(60, 1);
+    g.appendChild(svgEl('circle', { cx: f(p[0]), cy: f(p[1]), r: 8, 'fill-opacity': '.3' }, { fill: '--cb-steel', cls: 'art-glow', t: 6 }));
+    g.appendChild(svgEl('circle', { cx: f(p[0]), cy: f(p[1]), r: 4.4 }, { fill: '--cb-steel', stroke: '--cb-case', sw: .6 }));
+    p = polar(59, 20);
+    cardPlum(g, p[0], p[1], 6, 10);
+  };
+
   function decoration(key) {
     if (!D[key]) return null;
     var s = document.createElementNS(NS, 'svg');
@@ -1306,6 +1335,32 @@
       for (var k = 0; k < 12; k++) { var t = k * Math.PI / 6; d += 'M' + f(15 + 4 * Math.cos(t)) + ' ' + f(15 + 4 * Math.sin(t)) + 'L' + f(15 + 11 * Math.cos(t)) + ' ' + f(15 + 11 * Math.sin(t)); }
       g.appendChild(svgEl('path', { d: d }, { stroke: '--cb-amber', sw: 1.3, cls: 'art-twinkle', t: 6 }));
       g.appendChild(svgEl('circle', { cx: 15, cy: 15, r: 2 }, { fill: '--cb-amber-2' }));
+    }
+  };
+
+  /* PLUM BLOSSOM AND LANTERNS for Lunar New Year (2027-01-01): a flowering
+     branch down every side, and a lantern in each corner, hung the right way
+     up in all four, which is why none hangs along the sides. */
+  F.plumbranch = {
+    side: function (g, L) {
+      var d = '', x, i;
+      g.appendChild(svgEl('path', { d: wave(L, 9, 2.2, 17) }, { stroke: '--cb-steel-2', sw: 1.8 }));
+      for (x = 12, i = 0; x < L; x += 26, i++) d += 'M' + x + ' 9q4 ' + (i % 2 ? 1 : -1) + ' 8 ' + (i % 2 ? 6 : -6);
+      g.appendChild(svgEl('path', { d: d }, { stroke: '--cb-steel-2', sw: 1 }));
+      for (x = 12, i = 0; x < L; x += 26, i++) {
+        g.appendChild(svgEl('circle', { cx: x + 8, cy: i % 2 ? 15 : 3, r: 1.7 }, { fill: '--cb-amber-2' }));
+        cardPlum(g, x, i % 2 ? 7.4 : 10.6, 6, i * 29);
+        if (i % 3 === 1) g.appendChild(svgEl('circle', { cx: x + 17, cy: 9, r: 1.5 }, { fill: '--cb-amber', cls: 'art-glow', d: i * .5 % 5, t: 6 }));
+      }
+    },
+    corner: function (g, which) {
+      var up = UPRIGHT[which], q = up ? group(g, 'translate(15 15) matrix(' + up.split(' ').join(',') + ',0,0) translate(-15 -15)') : g;
+      q.appendChild(svgEl('path', { d: 'M15 2V7M14 22H16L17 28H13Z' }, { fill: '--cb-amber-2', stroke: '--cb-amber', sw: .8 }));
+      q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 10, ry: 7.6 }, { fill: '--cb-amber-2', stroke: '--cb-amber', sw: 1 }));
+      q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 3.6, ry: 7.2 }, { fill: '--cb-steel', cls: 'art-glow', t: 7 }));
+      q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 6.9, ry: 7.6 }, { stroke: '--cb-case', sw: .7 }));
+      q.appendChild(svgEl('ellipse', { cx: 15, cy: 14.5, rx: 3.6, ry: 7.6 }, { stroke: '--cb-case', sw: .7 }));
+      q.appendChild(svgEl('path', { d: 'M11 5.6H19V7.8H11ZM11 21.2H19V23.4H11Z' }, { fill: '--cb-amber', stroke: '--cb-case', sw: .5 }));
     }
   };
 
