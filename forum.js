@@ -1047,6 +1047,7 @@
       pick.appendChild(anyLab);
       pick.appendChild(any);
       line.appendChild(pick);
+      if (window.loveOutside) window.loveOutside([pick, add], function () { pick.remove(); pick = null; add.setAttribute('aria-expanded', 'false'); });
       add.setAttribute('aria-expanded', 'true');
       pick.querySelector('button').focus();
     });

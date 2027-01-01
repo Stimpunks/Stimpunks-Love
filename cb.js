@@ -11784,6 +11784,37 @@
     b.addEventListener('click', tipAway);
   }
   window.loveEmojiTip = tipShow;
+
+  /* A PRESS OUTSIDE SHUTS IT (Ryan's ask, 2026-12-31): `parts` are what counts
+     as inside, the first of them the thing that opens. On the click and not on
+     the way down, because what shuts stands in the flow: taken away earlier,
+     the page would move under the press and it would land on something else.
+     The press still does what it was for, and the keyboard goes with it. An
+     iPhone sends no click for a press on plain words, so a tap is watched too;
+     a scroll is not a tap. The forums use it (window.loveOutside). */
+  function outside(parts, shut) {
+    var at = null;
+    function off() {
+      document.removeEventListener('click', clicked, true);
+      document.removeEventListener('pointerdown', down, true);
+      document.removeEventListener('pointerup', up, true);
+    }
+    function out(e) {
+      var path = e.composedPath();
+      return !parts.some(function (p) { return path.indexOf(p) >= 0; });
+    }
+    function away() { if (parts[0].isConnected) shut(); off(); }
+    function clicked(e) { if (!parts[0].isConnected) off(); else if (out(e)) away(); }
+    function down(e) { at = e.pointerType === 'touch' && out(e) ? [e.clientX, e.clientY] : null; }
+    function up(e) {
+      if (at && Math.abs(e.clientX - at[0]) < 10 && Math.abs(e.clientY - at[1]) < 10) setTimeout(away, 350);
+      at = null;
+    }
+    document.addEventListener('click', clicked, true);
+    document.addEventListener('pointerdown', down, true);
+    document.addEventListener('pointerup', up, true);
+  }
+  window.loveOutside = outside;
   function tipOn(b, emoji, who) {
     b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') tipShow(b, emoji, who, false); });
     b.addEventListener('focus', function () { if (b.matches(':focus-visible')) tipShow(b, emoji, who, true); });
@@ -11877,6 +11908,7 @@
         if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); pick.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); }
       });
       li.appendChild(pick);
+      outside([pick, b], function () { pick.remove(); b.setAttribute('aria-expanded', 'false'); });
       b.setAttribute('aria-expanded', 'true');
       pick.querySelector('button').focus();
     });
