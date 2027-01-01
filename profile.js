@@ -141,7 +141,7 @@
     ['autumn', 'Autumn Falls'], ['cloudcity', 'Cloud City'], ['muchness', 'Bring Your Muchness'],
     ['pumpkinpatch', 'Pumpkin Patch'], ['ghosts', 'Friendly Ghosts'], ['bats', 'Bats'],
     ['muertos', 'D\u00eda de Muertos'], ['diwali', 'Diwali'], ['thanksgiving', 'Thanksgiving'], ['hanukkah', 'Hanukkah'], ['christmas', 'Christmas'],
-    ['kwanzaa', 'Kwanzaa'], ['newyear', 'New Year\u2019s'], ['lunar', 'Lunar New Year']
+    ['kwanzaa', 'Kwanzaa'], ['newyear', 'New Year\u2019s'], ['lunar', 'Lunar New Year'], ['valentine', 'Valentine\u2019s Day']
   ];
   /* profile:effects:end */
   /* AN EFFECT AFTER SOMEBODY ELSE'S WORK SAYS WHOSE, on the card it is on and
@@ -4750,6 +4750,102 @@
     pass: { motif: 'lnplum', from: 'top', n: 7, size: 14, t: 28, drift: 14 }
   };
   /* effect:lunar:end */
+
+  /* effect:valentine:begin */
+  /* VALENTINE'S DAY (Ryan, 2027-01-01), for every kind of love, in the
+     Valentine's Day theme's declared --cb-valentine-* inks. The still part is an
+     evening over the banner, paper hearts on a cord, and roses and a letter. The
+     opening: small paper hearts come up one after another until they are one big
+     heart, over a table of roses and letters, while others float up past it.
+     Nobody is drawn, and no two of anything are made a couple. */
+  var VT_HEART = 'M0 9C-12 0-10.4-9-5.2-9-2-9 0-6.6 0-5 0-6.6 2-9 5.2-9 10.4-9 12 0 0 9Z';
+  var VT_INKS = ['--cb-valentine-red', '--cb-valentine-pink', '--cb-valentine-blossom', '--cb-valentine-coral', '--cb-valentine-violet'];
+  function vtHeart(g, x, y, R, rot, ink) {
+    var q = group(g, 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + k3(R / 10) + ')');
+    q.appendChild(svgEl('path', { d: VT_HEART }, { fill: ink }));
+    return q;
+  }
+  // Paper hearts on a cord that dips between x0 and x1.
+  function vtCord(g, x0, x1, y, sag, n, R) {
+    g.appendChild(svgEl('path', { d: 'M' + f(x0) + ' ' + f(y) + 'Q' + f((x0 + x1) / 2) + ' ' + f(y + sag * 2) + ' ' + f(x1) + ' ' + f(y) }, { stroke: '--cb-valentine-gold', sw: f(Math.max(.6, R * .1)) }));
+    for (var i = 0; i < n; i++) { var t = (i + .5) / n; vtHeart(g, x0 + (x1 - x0) * t, y + sag * 4 * t * (1 - t) + R * .95, R, (i % 2 ? 7 : -7), VT_INKS[i % 5]); }
+  }
+  function vtRose(g, x, y, R) {
+    g.appendChild(svgEl('circle', { cx: f(x), cy: f(y), r: f(R) }, { fill: '--cb-valentine-red' }));
+    g.appendChild(svgEl('path', { d: 'M' + f(x - R * .55) + ' ' + f(y + R * .1) + 'a' + f(R * .55) + ' ' + f(R * .55) + ' 0 1 1 ' + f(R * .9) + ' ' + f(R * .45) + 'a' + f(R * .4) + ' ' + f(R * .4) + ' 0 1 1 ' + f(-R * .35) + ' ' + f(-R * .7) }, { stroke: '--cb-valentine-blossom', sw: f(Math.max(.4, R * .14)) }));
+  }
+  function vtVase(g, x, base, k) {
+    var q = group(g, 'translate(' + f(x) + ' ' + f(base) + ') scale(' + k3(k) + ')');
+    [[-7, -19], [0, -23], [7, -19], [-3.6, -14], [4, -14.4]].forEach(function (r) {
+      q.appendChild(svgEl('path', { d: 'M0-4Q' + f(r[0] * .3) + ' ' + f(r[1] * .6) + ' ' + r[0] + ' ' + r[1] }, { stroke: '--cb-valentine-leaf', sw: .8 }));
+      q.appendChild(svgEl('ellipse', { cx: f(r[0] * .7 + 1.4), cy: f(r[1] * .62), rx: 2.4, ry: 1.1 }, { fill: '--cb-valentine-leaf' }));
+    });
+    [[-7, -19], [7, -19], [0, -23], [-3.6, -14], [4, -14.4]].forEach(function (r) { vtRose(q, r[0], r[1], 3.6); });
+    q.appendChild(svgEl('path', { d: 'M-4-11H4L3.4-9Q5.6-6 4.4 0H-4.4Q-5.6-6-3.4-9Z' }, { fill: '--cb-valentine-violet' }));
+  }
+  function vtLetter(g, x, base, k, rot, ink) {
+    var q = group(g, 'translate(' + f(x) + ' ' + f(base) + ') rotate(' + f(rot) + ') scale(' + k3(k) + ')');
+    q.appendChild(svgEl('path', { d: 'M-8-11H8V0H-8Z' }, { fill: ink }));
+    q.appendChild(svgEl('path', { d: 'M-8-11L0-4 8-11' }, { stroke: '--cb-valentine-shade', sw: .7 }));
+    vtHeart(q, 0, -4.4, 2.7, 0, '--cb-valentine-red');
+  }
+  // n places spread evenly round a heart about 34 across, its foot down.
+  function vtRound(n) {
+    var all = [], far = [0], out = [], i, a, j = 0;
+    for (i = 0; i <= 360; i++) {
+      a = i * Math.PI / 180;
+      all.push([16 * Math.pow(Math.sin(a), 3), -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]);
+      if (i) far.push(far[i - 1] + Math.sqrt(Math.pow(all[i][0] - all[i - 1][0], 2) + Math.pow(all[i][1] - all[i - 1][1], 2)));
+    }
+    for (i = 0; i < n; i++) { while (far[j] < (i + .5) / n * far[360]) j++; out.push(all[j]); }
+    return out;
+  }
+  function vtScene() {
+    var b = hdBanner([[0, 1, { stop: '--cb-valentine-lcd' }], [1, 1, { stop: '--cb-valentine-sky' }]]), w;
+    hdDots(b.g, 14, 2410, '--cb-valentine-steel', 140, 236, 24, 60);
+    vtCord(b.g, 132, 258, 2, 9, 7, 7); vtCord(b.g, 258, 384, 2, 9, 7, 7);
+    w = svgEl('g', {}, { cls: 'fx-breathe', t: 8 }); w.style.removeProperty('fill');
+    vtHeart(w, 262, 58, 22, 0, '--cb-valentine-red'); vtHeart(w, 262, 57, 15, 0, '--cb-valentine-pink'); vtHeart(w, 262, 56, 8, 0, '--cb-valentine-blossom');
+    b.g.appendChild(w);
+    b.g.appendChild(svgEl('path', { d: 'M130 104H384V112H130Z' }, { fill: '--cb-valentine-shade' }));
+    vtVase(b.g, 338, 105, 1.7); vtLetter(b.g, 304, 105, 1.3, -7, '--cb-valentine-blossom'); vtLetter(b.g, 212, 105, 1.3, 6, '--cb-valentine-pink');
+    return b.s;
+  }
+  function vtMoment() {
+    var box = el('div', 'pf-fx__moment'), top, foot, mid;
+    hdSky(box, [[0, .95, { stop: '--cb-valentine-lcd' }], [1, .92, { stop: '--cb-valentine-sky' }]], '--cb-valentine-steel', 2440);
+    top = hdPart(box, 'top', 400, 60);
+    vtCord(top, -10, 200, 2, 13, 9, 11); vtCord(top, 200, 410, 2, 13, 9, 11);
+    foot = hdPart(box, 'foot', 400, 120);
+    foot.appendChild(svgEl('path', { d: 'M0 104H400V120H0Z' }, { fill: '--cb-valentine-shade' }));
+    foot.appendChild(svgEl('path', { d: 'M0 104H400' }, { stroke: '--cb-valentine-blossom', sw: 2 }));
+    vtVase(foot, 120, 106, 2.5); vtVase(foot, 280, 106, 2.5); vtVase(foot, 24, 106, 2.3); vtVase(foot, 376, 106, 2.3);
+    vtLetter(foot, 72, 107, 2.1, -7, '--cb-valentine-blossom'); vtLetter(foot, 182, 107, 2.1, 6, '--cb-valentine-pink');
+    vtLetter(foot, 222, 107, 2.1, -6, '--cb-valentine-blossom'); vtLetter(foot, 330, 107, 2.1, 8, '--cb-valentine-pink');
+    // One big heart out of small ones, from its foot up both sides and then in.
+    mid = hdPart(box, 'mid', 200, 240);
+    [[1, 25, 0, 0], [.62, 15, .9, 0], [.24, 5, 1.7, 1.6]].forEach(function (ring, j) {
+      vtRound(ring[1]).forEach(function (p, i) {
+        var up = Math.abs(i + .5 - ring[1] / 2) / ring[1] * 2;
+        var w = svgEl('g', {}, { cls: 'fx-mo-hd-lit', d: ring[2] + up * 1.3 });
+        w.style.removeProperty('fill');
+        vtHeart(w, 100 + p[0] * 5.1 * ring[0], 98 + (p[1] * ring[0] + ring[3]) * 5.1, 8, 0, VT_INKS[(i + j) % 4]);
+        mid.appendChild(w);
+      });
+    });
+    hdFly(box, [[8, 82, 6, -74, 0], [24, 88, -6, -70, .6], [46, 84, 8, -76, 1.2], [70, 88, -8, -72, .9], [90, 82, 4, -70, 1.7]], function (t, j) { vtHeart(t, 0, 0, 9, j % 2 ? 9 : -9, VT_INKS[j % 5]); });
+    return box;
+  }
+  M.vtheart = function (g) { vtHeart(g, 0, 0, 10, 0, '--cb-valentine-red'); };
+  M.vtpale = function (g) { vtHeart(g, 0, 0, 9, 0, '--cb-valentine-blossom'); };
+  M.vtletter = function (g) { vtLetter(g, 0, 8, 1.2, -8, '--cb-valentine-pink'); };
+  M.vtrose = function (g) { vtRose(g, 0, 0, 8); };
+  E.valentine = {
+    scene: function (box) { box.appendChild(vtScene()); box.appendChild(vtMoment()); },
+    edge: [['vtheart', 'tl', 0, 22, -14, [16, 14]], ['vtpale', 'top', .58, 13], ['vtletter', 'bl', 0, 24, 0, [18, -14]], ['vtrose', 'br', 0, 20, 0, [-16, -14]], ['vtheart', 'right', .42, 12]],
+    pass: { motif: 'vtpale', from: 'top', n: 7, size: 14, t: 28, drift: 14 }
+  };
+  /* effect:valentine:end */
 
   /* effect:muchness:begin */
   /* BRING YOUR MUCHNESS (Ryan, 2026-10-29: "Make the Esmx animation available

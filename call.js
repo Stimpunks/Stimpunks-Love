@@ -262,6 +262,7 @@
     ['kwanzaa', 'Kwanzaa', 'holiday', 'Kwanzaa, the African American celebration of family, community and culture from 26 December to 1 January: a kinara of seven candles, three red, one black and three green, on a mkeka mat, with ears of corn, the unity cup and the harvest. It pairs with the profile effect of the same name', 'moves'],
     ['newyear', 'New Year\u2019s', 'holiday', 'New Year\u2019s Eve: a clock at midnight, fireworks that bloom slowly and fade with no bang and no flash, confetti and streamers. It pairs with the profile effect of the same name', 'moves'],
     ['lunar', 'Lunar New Year', 'holiday', 'Lunar New Year, kept in China, Vietnam, Korea and many communities from there, at the new moon of late January or February: red lanterns, a long dragon after its pearl, plum blossom, tangerines and red envelopes. No firecrackers, because they bang. It pairs with the profile effect of the same name', 'moves'],
+    ['valentine', 'Valentine\u2019s Day', 'holiday', 'For every kind of love, 14 February: paper hearts on a cord, roses climbing the sides, and letters sealed with a heart along the foot. It pairs with the profile effect of the same name', 'moves'],
     /* THE WINAMP SKINS (Ryan, 2026-10-17): after skins in the Winamp
        Skin Museum, each credited to whoever its readme says made it, or saying
        that it names nobody. Every drawing is ours and copies no bitmap of a
@@ -402,7 +403,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9466742703';
+    sheet.href = '/cb.css?v=9a170278e4';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);

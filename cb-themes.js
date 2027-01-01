@@ -2252,6 +2252,55 @@
     foot: function (c, r) { lnRun(c, r); }
   };
 
+  /* VALENTINE'S DAY (Ryan, 2027-01-01), for every kind of love: paper hearts on a
+     cord under the bar, a cord of smaller ones on every divider, roses climbing
+     both sides, and roses and sealed letters along the foot. */
+  var VT_HEART = 'M0 9C-12 0-10.4-9-5.2-9-2-9 0-6.6 0-5 0-6.6 2-9 5.2-9 10.4-9 12 0 0 9Z';
+  var VT_INKS = ['--cb-valentine-red', '--cb-valentine-blossom', '--cb-valentine-pink', '--cb-valentine-coral', '--cb-valentine-violet'];
+  function vtHeart(g, x, y, R, rot, ink, o) {
+    add(group(g, { transform: 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + (R / 10).toFixed(3) + ')' }, o || {}), 'path', { d: VT_HEART }, { fill: ink });
+  }
+  function vtRose(g, x, y, R) {
+    add(g, 'circle', { cx: f(x), cy: f(y), r: f(R) }, { fill: '--cb-valentine-red' });
+    add(g, 'path', { d: 'M' + f(x - R * .55) + ' ' + f(y + R * .1) + 'a' + f(R * .55) + ' ' + f(R * .55) + ' 0 1 1 ' + f(R * .9) + ' ' + f(R * .45) + 'a' + f(R * .4) + ' ' + f(R * .4) + ' 0 1 1 ' + f(-R * .35) + ' ' + f(-R * .7) }, { stroke: '--cb-valentine-blossom', sw: at(R * .16, .5) });
+  }
+  function vtLetter(g, x, base, k, rot, ink) {
+    var q = group(g, { transform: 'translate(' + f(x) + ' ' + f(base) + ') rotate(' + f(rot) + ') scale(' + k.toFixed(3) + ')' });
+    add(q, 'path', { d: 'M-8-11H8V0H-8Z' }, { fill: ink });
+    add(q, 'path', { d: 'M-8-11L0-4 8-11' }, { stroke: '--cb-valentine-shade', sw: .8 });
+    vtHeart(q, 0, -4.4, 2.8, 0, '--cb-valentine-red');
+  }
+  T.valentine = {
+    band: function (c, r) {
+      var h = c.h, w = c.w, x, i, k, R;
+      if (c.kind === 'left' || c.kind === 'right') {
+        add(c.svg, 'path', { d: wave(w, h * .5, h * .2, h * .9, 0) }, { stroke: '--cb-valentine-leaf', sw: at(h * .09, 1.2) });
+        for (x = h * .5, i = 0; x < w; x += h * 1.25, i++) {
+          k = h * (.5 + .2 * Math.sin(x / (h * .9)));
+          [-1, 1].forEach(function (d) { add(c.svg, 'ellipse', { cx: f(x + h * .42), cy: f(k + d * h * .16), rx: f(h * .17), ry: f(h * .08), transform: 'rotate(' + d * 35 + ' ' + f(x + h * .42) + ' ' + f(k + d * h * .16) + ')' }, { fill: '--cb-valentine-leaf' }); });
+          if (i % 2) vtHeart(c.svg, x, k, h * .2, 90, VT_INKS[(i >> 1) % 5], { cls: 'art-glow', d: i * .6 % 5, t: 7 }); else vtRose(c.svg, x, k, h * .2);
+        }
+        return;
+      }
+      if (c.kind === 'divider') {
+        add(c.svg, 'path', { d: wave(w, h * .5, h * .08, 22, 0) }, { stroke: '--cb-valentine-gold', sw: at(h * .06, .8) });
+        for (x = 9, i = 0; x < w - 4; x += 21, i++) vtHeart(c.svg, x, h * .52, at(h * (i % 2 ? .22 : .36), i % 2 ? 2.4 : 3.8), i % 2 ? 0 : (r() - .5) * 24, VT_INKS[i % 5]);
+        return;
+      }
+      if (h >= 60) hdStars(c, r, '--cb-steel', .8);
+      k = Math.min(h / 24, 3); R = 7.4 * k;
+      add(c.svg, 'path', { d: wave(w, h * .14, h * .07, 46, 0) }, { stroke: '--cb-valentine-gold', sw: at(.6 * k, .7) });
+      for (x = R * 1.1, i = 0; x < w + R; x += R * 2.5, i++) vtHeart(c.svg, x, h * (.14 + .07 * Math.sin(x / 46)) + R * 1.02, i % 2 ? R * .78 : R, (r() - .5) * 16, VT_INKS[i % 5], { cls: 'art-sway', d: i * .7 % 5, t: 6 });
+    },
+    foot: function (c, r) {
+      var h = c.h, k = h / 15, x, i;
+      for (x = 11 * k, i = 0; x < c.w; x += 21 * k, i++) {
+        if (i % 2) { add(c.svg, 'path', { d: 'M' + f(x - 7 * k) + ' ' + f(h) + 'Q' + f(x) + ' ' + f(h * .6) + ' ' + f(x + 7 * k) + ' ' + f(h) + 'Z' }, { fill: '--cb-valentine-leaf' }); [[-4, .62], [4, .62], [0, .38]].forEach(function (p) { vtRose(c.svg, x + p[0] * k, h * p[1], 3.1 * k); }); }
+        else vtLetter(c.svg, x, h * .97, k * .98, (r() - .5) * 14, i % 4 ? '--cb-valentine-pink' : '--cb-valentine-blossom');
+      }
+    }
+  };
+
   /* BLACK LEATHER LAGOON (2026-10-18), after the street's room and The Cramps,
      to pair with the profile effect of the same name: black water with the
      screen's acid light lying along its edge, reeds with cattails, bats, and now

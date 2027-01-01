@@ -5994,7 +5994,8 @@ the kinara's the day's** (Hanukkah off the browser's Hebrew calendar; Diwali and
 browser's own Chinese calendar has 2027 and 2030 a day out, so the friendly edit of using it is wrong). Lunar New Year's theme and profile effect came after its cheer, in the same
 `--cb-lunar-*` inks, and it has no firecrackers and no moon. **Valentine's Day to Disability Pride came the same day, and the religious
 holidays among them are drawn secular, Ryan's call** ("Use secular theming for religious holidays"): the table and the outdoors, and nothing of
-worship. They have inks (`--cb-valentine-*`, `--cb-clover-*`, and so on, held in `check-contrast.py`'s `CHEERS`) and no radio theme. Eid and
+worship. They have inks (`--cb-valentine-*`, `--cb-clover-*`, and so on, held in `check-contrast.py`'s `CHEERS`) and no radio theme, but for Valentine's Day,
+whose theme and profile effect came next and whose inks moved to `CB_SCHEMES`. Eid and
 Passover are read off the browser's own calendars, Easter worked out both ways, Holi a list held to the full moon. The Progress Pride flag is not
 drawn, because Daniel Quasar licenses it with limits on commercial use, which CC BY-SA cannot carry. The friendly edits are a crescent over Eid, a cross at Easter, and a leprechaun.
 Each keeps its profile effect's refusals. `cheer.js` is fetched on the press, seen only by whoever pressed, and keeps and sends nothing.

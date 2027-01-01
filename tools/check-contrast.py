@@ -103,7 +103,6 @@ CB_LCD, CB_AMBER, CB_AMBER2 = "#1B1305", "#FFB83F", "#D9A042"
 # inks, which every word is in, and its drawing's, which are aria-hidden and carry
 # none: those are ornament, their measurement worked out here and not typed.
 CHEERS = {
-    "Valentine's Day": ("sky", {"bar": "#2C0A1E", "steel": "#FFEAF1", "amber": "#FFB3C7", "amber-2": "#F7C873", "lcd": "#240818", "sky": "#4A1233", "shade": "#7A1536", "red": "#E5304F", "pink": "#FF7FA5", "blossom": "#FFD0DC", "coral": "#FF8C73", "violet": "#B98BE0", "gold": "#F2BE5C", "leaf": "#4E9A5C"}),
     "St. Patrick's Day": ("sky", {"bar": "#0B2A1A", "steel": "#EDF9EE", "amber": "#B9F08A", "amber-2": "#F7D774", "dusk": "#8EC9E8", "sky": "#DDF2F0", "far": "#9CCF9A", "hill": "#3F9350", "leaf": "#2F8046", "bright": "#55B95C", "soil": "#14502E", "white": "#FBFEFD", "red": "#E4574F", "orange": "#F0934A", "yellow": "#F7D65A", "green": "#57B868", "blue": "#5596DD", "violet": "#9271CF"}),
     "Eid": ("sky", {"bar": "#07242B", "steel": "#E9F7F5", "amber": "#FFD88A", "amber-2": "#8FE0D2", "lcd": "#061B26", "sky": "#0E3B47", "dusk": "#1B5A62", "shade": "#0C4A4E", "gold": "#F0BE56", "brass": "#C9953A", "glow": "#FFE6A6", "rose": "#F07F93", "teal": "#3FB8A8", "violet": "#A98BE6", "line": "#08262C", "biscuit": "#DDA763", "white": "#FFF6E6", "date": "#7C4526"}),
     "Passover": ("sky", {"bar": "#1B1B3E", "steel": "#F2F1FF", "amber": "#F9E0A0", "amber-2": "#A9CCFF", "lcd": "#1A1C42", "sky": "#3A3D78", "dusk": "#8D7FB4", "cloth": "#F4F1E8", "gold": "#E8C25A", "blue": "#4E79C4", "matzo": "#EBCB93", "toast": "#B07A3E", "leaf": "#5A9E62", "white": "#FFFDF8", "pink": "#F6B4CA", "orange": "#EE9A3C", "branch": "#5B4238", "glow": "#DCEBFA", "red": "#8E1F45"}),
@@ -244,6 +243,8 @@ CB_SCHEMES = {
                           lcd="#090705", amber="#FFC44D", amber2="#FF7A6E"),
     "New Year’s": dict(case="#0E1030", bar="#090A22", steel="#F6F4FF", steel2="#C3C2E8",
                           lcd="#06071A", amber="#FFD86B", amber2="#8FE3FF"),
+    "Valentine's Day": dict(case="#421028", bar="#2C0A1E", steel="#FFEAF1", steel2="#EDBACB",
+                          lcd="#240818", amber="#FFB3C7", amber2="#F7C873"),
     "Lunar New Year": dict(case="#3A0E1A", bar="#2B0710", steel="#FFF3E0", steel2="#E8BCAA",
                           lcd="#18060E", amber="#FFD25E", amber2="#FFAE9C"),
 }
@@ -4572,7 +4573,7 @@ PAIRS = [
     # Seasonal cheer (cheer.css), the chat page's: the line over each greeting, on
     # its sign, which is its theme's bar. CB_ROLES holds the amber and the steel.
     *[(CB_SCHEMES[n]["amber2"], CB_SCHEMES[n]["bar"], False, f"seasonal cheer: the line over the greeting, on {n}'s sign")
-      for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s", "Lunar New Year")],
+      for n in ("Pumpkin Patch", "Día de Muertos", "Diwali", "Thanksgiving", "Hanukkah", "Christmas", "Kwanzaa", "New Year’s", "Lunar New Year", "Valentine's Day")],
     *[(d[ink], d["bar"], False, f"seasonal cheer, {n}: {what}, on its sign") for n, (_g, d) in CHEERS.items()
       for ink, what in (("amber", "the greeting and the sign's edge"), ("amber-2", "the line over the greeting"), ("steel", "the way back"))],
     (CB_STEEL2, CB_CASE,  False, "cb: every button's border and the case's rim, held to the body "
@@ -7066,6 +7067,15 @@ CB_ORNAMENT = [
     ("New Year’s", "#C9A33A", "the clock's rim"),
     ("New Year’s", "#1B1D44", "the clock's hands, on its face"),
     ("New Year’s", "#1A1E52", "the midnight in the profile effect, held low on purpose"),
+    ("Valentine's Day", "#4A1233", "the evening low down, held low on purpose"),
+    ("Valentine's Day", "#7A1536", "the cloth on the table and a letter's fold, held low on purpose"),
+    ("Valentine's Day", "#E5304F", "a red heart, a rose and a letter's seal"),
+    ("Valentine's Day", "#FF7FA5", "a pink heart and a letter"),
+    ("Valentine's Day", "#FFD0DC", "a pale heart and a letter"),
+    ("Valentine's Day", "#FF8C73", "a coral heart"),
+    ("Valentine's Day", "#B98BE0", "a violet heart and a vase"),
+    ("Valentine's Day", "#F2BE5C", "the cord the hearts hang on and a flower's middle"),
+    ("Valentine's Day", "#4E9A5C", "a rose's stem and leaf"),
     ("Lunar New Year", "#5A1226", "the night low down in the profile effect and the cheer, held low on purpose"),
     ("Lunar New Year", "#E0322B", "a lantern, an envelope and the dragon"),
     ("Lunar New Year", "#A01B20", "a lantern in shade and an envelope's flap, held low on purpose"),

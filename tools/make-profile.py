@@ -273,6 +273,7 @@ def main():
         "kwanzaa": ("--cb-kwanzaa-", "Kwanzaa", "the Kwanzaa theme's"),
         "newyear": ("--cb-newyear-", "New Year's", "the New Year's theme's"),
         "lunar": ("--cb-lunar-", "Lunar New Year", "the Lunar New Year theme's"),
+        "valentine": ("--cb-valentine-", "Valentine's Day", "the Valentine's Day theme's"),
     }
     blocks = {k: between(src, f"/* effect:{k}:begin */", f"/* effect:{k}:end */", "profile.js") for k in EFFECT_INKS}
     rest_src = src
@@ -396,7 +397,7 @@ def main():
                     ("cloudcity", "ccMoment()"), ("muchness", "muMoment()"), ("pumpkinpatch", "pkMoment()"),
                     ("ghosts", "ghMoment()"), ("muertos", "mdMoment()"), ("diwali", "dwMoment()"), ("thanksgiving", "thMoment()"),
                     ("hanukkah", "hkMoment()"), ("christmas", "xmMoment()"), ("kwanzaa", "kwMoment()"), ("newyear", "nyMoment()"),
-                    ("lunar", "lnMoment()")):
+                    ("lunar", "lnMoment()"), ("valentine", "vtMoment()")):
         if f"appendChild({fn})" not in uncomment(blocks[key]) or "pf-fx__moment" not in blocks[key]:
             refuse(f"{EFFECT_INKS[key][1]} has lost its opening across the profile, which Ryan asked for.")
     # STARWARD DREAMING'S FIRE IS HELD UNDER THE FLASH LINE, the cabin's

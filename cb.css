@@ -191,6 +191,8 @@
   --cb-display: 'Limelight'; --cb-display-scale: 1.1; --cb-display-track: .06em; --cb-display-case: none; }
 :host([data-scheme="lunar"]) { --cb-case: var(--cb-lunar-case); --cb-bar: var(--cb-lunar-bar); --cb-steel: var(--cb-lunar-steel); --cb-steel-2: var(--cb-lunar-steel-2); --cb-lcd: var(--cb-lunar-lcd); --cb-amber: var(--cb-lunar-amber); --cb-amber-2: var(--cb-lunar-amber-2);
   --cb-display: 'Shrikhand'; --cb-display-scale: 1.1; --cb-display-track: .06em; --cb-display-case: none; }
+:host([data-scheme="valentine"]) { --cb-case: var(--cb-valentine-case); --cb-bar: var(--cb-valentine-bar); --cb-steel: var(--cb-valentine-steel); --cb-steel-2: var(--cb-valentine-steel-2); --cb-lcd: var(--cb-valentine-lcd); --cb-amber: var(--cb-valentine-amber); --cb-amber-2: var(--cb-valentine-amber-2);
+  --cb-display: 'Leckerli One'; --cb-display-scale: 1.1; --cb-display-track: .01em; --cb-display-case: none; }
 :host([data-scheme="mordor"]) { --cb-case: var(--cb-mordor-case); --cb-bar: var(--cb-mordor-bar); --cb-steel: var(--cb-mordor-steel); --cb-steel-2: var(--cb-mordor-steel-2); --cb-lcd: var(--cb-mordor-lcd); --cb-amber: var(--cb-mordor-amber); --cb-amber-2: var(--cb-mordor-amber-2);
   --cb-display: 'Eczar'; --cb-display-scale: 1.15; --cb-display-track: .04em; --cb-display-case: none; }
 :host([data-scheme="crashers"]) .cb-radio { border: 3px solid var(--cb-steel); border-radius: 16px; }
@@ -230,7 +232,8 @@
    double rim; Hanukkah a deep blue box with a silver rim; Christmas a wrapped
    gift with a gold rim; Kwanzaa a mat's square edge in green; New Year's a
    midnight box with a gold double rim; Lunar New Year (2027-01-01) a
-   lantern's round shoulders with a gold rim. */
+   lantern's round shoulders with a gold rim; Valentine's Day (2027-01-01) a
+   lace edge in pink. */
 :host([data-scheme="muertos"]) .cb-radio { border-color: var(--cb-steel-2); border-radius: 6px 18px 6px 18px; }
 :host([data-scheme="diwali"]) .cb-radio { border-color: var(--cb-amber); border-radius: 12px 12px 34px 34px; }
 :host([data-scheme="thanks"]) .cb-radio { border: 4px double var(--cb-amber); border-radius: 18px; }
@@ -239,6 +242,7 @@
 :host([data-scheme="kwanzaa"]) .cb-radio { border-color: var(--cb-steel-2); border-radius: 3px; }
 :host([data-scheme="newyear"]) .cb-radio { border: 4px double var(--cb-amber); border-radius: 12px; }
 :host([data-scheme="lunar"]) .cb-radio { border-color: var(--cb-amber); border-radius: 22px; }
+:host([data-scheme="valentine"]) .cb-radio { border: 4px dotted var(--cb-amber); border-radius: 26px; }
 /* A readout the case's own black has its edge drawn in the case's rim instead
    of the readout's black edge: High contrast's, LCARS', ASCII-Amp's and Paula's. */
 :host([data-scheme="high"]) .cb-lcd, :host([data-scheme="lcars"]) .cb-lcd, :host([data-scheme="ascii"]) .cb-lcd,
