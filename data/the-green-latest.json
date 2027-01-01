@@ -68,8 +68,56 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2026-12-31T12:23Z",
+ "set": "2027-01-01T12:23Z",
  "latest": [
+  {
+   "id": "X9WlwmoR9j0",
+   "title": "Ch 12: Green Buildings: GRIHA, LEED, SDGs, EIA & POE | Functional Performance of Buildings",
+   "channel": "Archprofile",
+   "published": "2027-01-01T03:30:23Z",
+   "runs": 646,
+   "search": "green-building"
+  },
+  {
+   "id": "O2r7Lc1LzFs",
+   "title": "Green Building Techniques and Their Impact on Energy Efficiency",
+   "channel": "R-Value Associates",
+   "published": "2026-12-31T18:34:07Z",
+   "runs": 46,
+   "search": "green-building"
+  },
+  {
+   "id": "5w7GKxZNGKQ",
+   "title": "The Tea House at the Bottom of the Sea | A Cozy Solarpunk Story",
+   "channel": "Past & Cause",
+   "published": "2026-12-31T18:23:38Z",
+   "runs": 561,
+   "search": "solarpunk"
+  },
+  {
+   "id": "KNDnIwb4xuM",
+   "title": "The Turfmutt Foundation's top 2027 green space trends prediction",
+   "channel": "WEHT Eyewitness News",
+   "published": "2026-12-31T18:22:08Z",
+   "runs": 252,
+   "search": "green-spaces"
+  },
+  {
+   "id": "CB4SEW_M1VQ",
+   "title": "Why Solarpunk Cities Always Turn Into Suburbs",
+   "channel": "Prepper Agent Blueprint",
+   "published": "2026-12-31T15:26:19Z",
+   "runs": 948,
+   "search": "solarpunk"
+  },
+  {
+   "id": "ooDf22J3Opk",
+   "title": "Forage London - Urban Foraging & Emotional Connection to Green Spaces | John Rensten",
+   "channel": "MushroomHour",
+   "published": "2026-12-30T23:00:26Z",
+   "runs": 6205,
+   "search": "green-spaces"
+  },
   {
    "id": "BcZSCK9nrfs",
    "title": "Veridia: Why Did This Solarpunk City Never Fall?",
@@ -87,20 +135,12 @@
    "search": "green-building"
   },
   {
-   "id": "JKCNKjZSoeE",
-   "title": "Low-maintenance urban green space for La Piadineria",
-   "channel": "Sassi Garden",
-   "published": "2026-12-30T08:09:52Z",
-   "runs": 98,
+   "id": "DJbpy4XC_zA",
+   "title": "Build Functional, Sustainable Urban Green Spaces | Hydragreens Foundation",
+   "channel": "Hydragreens Foundation",
+   "published": "2026-12-30T08:34:46Z",
+   "runs": 13,
    "search": "green-spaces"
-  },
-  {
-   "id": "bKKgWfxuNyc",
-   "title": "Inside a Solarpunk City in 2050 (4K 3D Short Film)",
-   "channel": "ZukunftsfunkeEN",
-   "published": "2026-12-30T07:45:18Z",
-   "runs": 120,
-   "search": "solarpunk"
   },
   {
    "id": "-WXwMcCbyBk",
@@ -143,22 +183,6 @@
    "search": "urban-forests"
   },
   {
-   "id": "l9MBjJ-74i4",
-   "title": "No park nearby: 2.9 million people and Britain's green space gap explained",
-   "channel": "The Daily Downer",
-   "published": "2026-12-29T18:00:14Z",
-   "runs": 54,
-   "search": "green-spaces"
-  },
-  {
-   "id": "Bi1LmA2CCmQ",
-   "title": "2027 - Design Your Green Spaces Now 🏡",
-   "channel": "Chico Plantas",
-   "published": "2026-12-29T17:30:29Z",
-   "runs": 610,
-   "search": "green-spaces"
-  },
-  {
    "id": "zCSue223nGM",
    "title": "December Garden Tour in Florida: What's Growing in My Backyard Food Forest",
    "channel": "KiKi InTheGarden",
@@ -175,20 +199,12 @@
    "search": "urban-forests"
   },
   {
-   "id": "4BVvR2UauLU",
-   "title": "A Solarpunk Future: Nature, Clean Tech & Hands-On Living",
-   "channel": "Alex Jurj",
-   "published": "2026-12-28T12:48:49Z",
-   "runs": 606,
-   "search": "solarpunk"
-  },
-  {
-   "id": "G9n-7AGFHjU",
-   "title": "SUSTAINABLE REAL ESTATE DEVELOPMENT | Green Building Code, BERDE, LEED, EDGE and Property Valuation",
-   "channel": "Appraiser Rodel Revilla",
-   "published": "2026-12-28T00:28:48Z",
-   "runs": 555,
-   "search": "green-building"
+   "id": "9dUoLmPDQw4",
+   "title": "Renewable Energy 101",
+   "channel": "ARC Industries",
+   "published": "2026-12-27T21:04:56Z",
+   "runs": 5719,
+   "search": "renewable-energy"
   },
   {
    "id": "P2ZemTb1bic",
@@ -213,35 +229,10 @@
    "published": "2026-12-26T21:00:27Z",
    "runs": 63,
    "search": "urban-farms"
-  },
-  {
-   "id": "FSIpXt6f2IA",
-   "title": "Efficient & Green Building in Real Estate with Robert Politzer The Real Estate Investing Club",
-   "channel": "GreenStreet Global",
-   "published": "2026-12-26T20:50:48Z",
-   "runs": 2781,
-   "search": "green-building"
-  },
-  {
-   "id": "uESZYBpgtPE",
-   "title": "Urban Farming",
-   "channel": "Sow America",
-   "published": "2026-12-25T06:19:14Z",
-   "runs": 563,
-   "search": "urban-farms"
   }
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "KYmWH6Z73kg",
-   "search": "green-spaces",
-   "title": "RealUrbanGreen Sarajevo | From Citizen Science to Co-design of Urban Green Spaces",
-   "channel": "Gradska služba za održivi razvoj",
-   "published": "2026-12-24T14:22:18Z",
-   "runs": 15,
-   "state": "screen"
-  },
   {
    "id": "ESH2lD1BZ9M",
    "search": "green-spaces",
@@ -297,6 +288,15 @@
    "state": "screen"
   },
   {
+   "id": "LiRHI_yQIM4",
+   "search": "green-spaces",
+   "title": "Time in Nature: What the Evidence Says About Green Space and the Mind",
+   "channel": "PickBrain",
+   "published": "2026-12-30T06:21:46Z",
+   "runs": 874,
+   "state": "screen"
+  },
+  {
    "id": "JKCNKjZSoeE",
    "search": "green-spaces",
    "title": "Low-maintenance urban green space for La Piadineria",
@@ -306,12 +306,30 @@
    "state": "screen"
   },
   {
-   "id": "5EqK181Qh0o",
-   "search": "green-building",
-   "title": "Which Green Building Certification Fits Your Property? | EBI Consulting",
-   "channel": "EBIConsulting",
-   "published": "2026-12-24T17:14:09Z",
-   "runs": 90,
+   "id": "DJbpy4XC_zA",
+   "search": "green-spaces",
+   "title": "Build Functional, Sustainable Urban Green Spaces | Hydragreens Foundation",
+   "channel": "Hydragreens Foundation",
+   "published": "2026-12-30T08:34:46Z",
+   "runs": 13,
+   "state": "screen"
+  },
+  {
+   "id": "ooDf22J3Opk",
+   "search": "green-spaces",
+   "title": "Forage London - Urban Foraging & Emotional Connection to Green Spaces | John Rensten",
+   "channel": "MushroomHour",
+   "published": "2026-12-30T23:00:26Z",
+   "runs": 6205,
+   "state": "screen"
+  },
+  {
+   "id": "KNDnIwb4xuM",
+   "search": "green-spaces",
+   "title": "The Turfmutt Foundation's top 2027 green space trends prediction",
+   "channel": "WEHT Eyewitness News",
+   "published": "2026-12-31T18:22:08Z",
+   "runs": 252,
    "state": "screen"
   },
   {
@@ -342,21 +360,30 @@
    "state": "screen"
   },
   {
-   "id": "OjoKF9pV5jc",
-   "search": "urban-forests",
-   "title": "Narsapur Urban Forest 🌳 | Hyderabad Deggara Nature Escape | Miles and memories",
-   "channel": "Miles and memories",
-   "published": "2026-12-25T09:38:45Z",
-   "runs": 948,
+   "id": "O2r7Lc1LzFs",
+   "search": "green-building",
+   "title": "Green Building Techniques and Their Impact on Energy Efficiency",
+   "channel": "R-Value Associates",
+   "published": "2026-12-31T18:34:07Z",
+   "runs": 46,
    "state": "screen"
   },
   {
-   "id": "B683v6E3oCs",
+   "id": "X9WlwmoR9j0",
+   "search": "green-building",
+   "title": "Ch 12: Green Buildings: GRIHA, LEED, SDGs, EIA & POE | Functional Performance of Buildings",
+   "channel": "Archprofile",
+   "published": "2027-01-01T03:30:23Z",
+   "runs": 646,
+   "state": "screen"
+  },
+  {
+   "id": "zl6vUMYXYaM",
    "search": "urban-forests",
-   "title": "El Michael Live @ Urban Forest (Move Market 2026)",
-   "channel": "Ngefans sama bang gondrong",
-   "published": "2026-12-25T12:02:52Z",
-   "runs": 1617,
+   "title": "Visit at Urban Forest Bhavnagar",
+   "channel": "Rudra Soni",
+   "published": "2026-12-26T09:00:32Z",
+   "runs": 58,
    "state": "screen"
   },
   {
@@ -396,15 +423,6 @@
    "state": "screen"
   },
   {
-   "id": "uESZYBpgtPE",
-   "search": "urban-farms",
-   "title": "Urban Farming",
-   "channel": "Sow America",
-   "published": "2026-12-25T06:19:14Z",
-   "runs": 563,
-   "state": "screen"
-  },
-  {
    "id": "OBw9Z6SALeU",
    "search": "urban-farms",
    "title": "Urban Farms Help South Africans Fight Hunger and Earn Money 🇿🇦 | News English",
@@ -420,15 +438,6 @@
    "channel": "Northern News Now",
    "published": "2026-12-29T22:50:14Z",
    "runs": 120,
-   "state": "screen"
-  },
-  {
-   "id": "VDiS_bFZVzQ",
-   "search": "edibles",
-   "title": "We built a FOOD FOREST in our CHICKEN RUN",
-   "channel": "Endless Sol",
-   "published": "2026-12-25T02:00:24Z",
-   "runs": 661,
    "state": "screen"
   },
   {
@@ -475,66 +484,6 @@
    "published": "2026-12-30T02:37:54Z",
    "runs": 481,
    "state": "screen"
-  },
-  {
-   "id": "gBTC9fJelbM",
-   "search": "solarpunk",
-   "title": "Sunnyside up | Solarpunk: Part 7",
-   "channel": "Mellow Mindy",
-   "published": "2026-12-24T13:00:22Z",
-   "runs": 4315,
-   "state": "door",
-   "why": "no embedding"
-  },
-  {
-   "id": "LmF4R2hEUD0",
-   "search": "solarpunk",
-   "title": "Midnight Downtown Street in a Solarpunk City 🌧️| Chill Ambient Lofi & Rain",
-   "channel": "Solar Lofi",
-   "published": "2026-12-24T15:30:18Z",
-   "runs": 3847,
-   "state": "left",
-   "why": "filed under Music"
-  },
-  {
-   "id": "asDFaxKlxeE",
-   "search": "solarpunk",
-   "title": "Lost Cargo & a new island to explore! | Solarpunk Gameplay #4",
-   "channel": "313VeeGaming",
-   "published": "2026-12-24T20:00:22Z",
-   "runs": 4389,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "s0sJu2iZQIY",
-   "search": "solarpunk",
-   "title": "Solarpunk, Part 5 | Eggs and Upgrading the Airship! Short Stream | Tomorrow, My Mic Arrives!",
-   "channel": "Rūnəkis Qụịbī",
-   "published": "2026-12-24T20:23:56Z",
-   "runs": 4154,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "obSVZgpwtcw",
-   "search": "solarpunk",
-   "title": "I Played 100% of Solarpunk (The Movie)",
-   "channel": "Chaotic Engineer",
-   "published": "2026-12-24T23:00:17Z",
-   "runs": 1917,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "Pj7Ej38jAnw",
-   "search": "solarpunk",
-   "title": "Solarpunk",
-   "channel": "Mary Portilla",
-   "published": "2026-12-25T06:53:36Z",
-   "runs": 2098,
-   "state": "left",
-   "why": "filed under Gaming"
   },
   {
    "id": "gwlUfDF4UZc",
@@ -671,6 +620,16 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "ix_i6ccj9qI",
+   "search": "solarpunk",
+   "title": "Solarpunk Uncut Episode 10",
+   "channel": "Lonnie Leaflet",
+   "published": "2026-12-27T14:52:09Z",
+   "runs": 7230,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
    "id": "3jRImDDlxwE",
    "search": "solarpunk",
    "title": "Touring New Saffron City, A Solarpunk inspired City | Chill Pokopia Tour | #Pokopia #CozyTour",
@@ -729,6 +688,15 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "-I_5NqoIwvg",
+   "search": "solarpunk",
+   "title": "Small SolarPunk Food Forest UK",
+   "channel": "Grassroots Gardening",
+   "published": "2026-12-28T18:22:17Z",
+   "runs": 1473,
+   "state": "screen"
+  },
+  {
    "id": "sT3jPeROpiA",
    "search": "solarpunk",
    "title": "Going back to Solarpunk Part 3 || VOD",
@@ -757,6 +725,15 @@
    "runs": 4760,
    "state": "left",
    "why": "filed under Gaming"
+  },
+  {
+   "id": "iBgPzCxv80w",
+   "search": "solarpunk",
+   "title": "The Dew-Catcher's Balcony | A Solarpunk Short Film",
+   "channel": "Sudarshan Senthilvel",
+   "published": "2026-12-29T10:49:02Z",
+   "runs": 220,
+   "state": "screen"
   },
   {
    "id": "5eJzLySgDag",
@@ -867,31 +844,52 @@
    "why": "filed under Gaming"
   },
   {
-   "id": "cCsQ1aWmVTY",
-   "search": "renewable-energy",
-   "title": "Harvey First Community Solar A Good Neighbor",
-   "channel": "Harvey First Solar",
-   "published": "2026-12-24T17:35:30Z",
-   "runs": 91,
+   "id": "3kgXkqGOJVI",
+   "search": "solarpunk",
+   "title": "Solarpunk - Finish the Green House - S2E08",
+   "channel": "FurbabyChaos",
+   "published": "2026-12-31T13:00:17Z",
+   "runs": 2817,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "CB4SEW_M1VQ",
+   "search": "solarpunk",
+   "title": "Why Solarpunk Cities Always Turn Into Suburbs",
+   "channel": "Prepper Agent Blueprint",
+   "published": "2026-12-31T15:26:19Z",
+   "runs": 948,
    "state": "screen"
   },
   {
-   "id": "4GMk8aWSvh0",
-   "search": "renewable-energy",
-   "title": "Lightstar Renewables 2026",
-   "channel": "Good Life Productions",
-   "published": "2026-12-24T18:24:43Z",
-   "runs": 107,
+   "id": "5w7GKxZNGKQ",
+   "search": "solarpunk",
+   "title": "The Tea House at the Bottom of the Sea | A Cozy Solarpunk Story",
+   "channel": "Past & Cause",
+   "published": "2026-12-31T18:23:38Z",
+   "runs": 561,
    "state": "screen"
   },
   {
-   "id": "KAQWm1aFfGo",
-   "search": "renewable-energy",
-   "title": "Solar Just Smashed Records in Australia's Biggest State Grid as Renewables Hit 80% of Demand",
-   "channel": "The Electric Viking",
-   "published": "2026-12-25T05:30:24Z",
-   "runs": 183,
-   "state": "screen"
+   "id": "HZpt5EuA-BE",
+   "search": "solarpunk",
+   "title": "Progress with Tradebot & upgrading current setups! | Solarpunk Gameplay #9",
+   "channel": "313VeeGaming",
+   "published": "2026-12-31T20:00:33Z",
+   "runs": 5117,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "G4bxBjxR3IM",
+   "search": "solarpunk",
+   "title": "SolarPunk gameplay, lets play, walkthrough, Group Shenanigans Multiplayer world",
+   "channel": "ArmyMomStrong",
+   "published": "2027-01-01T12:00:26Z",
+   "runs": 4877,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "FGfYeD6I4Ec",
@@ -909,6 +907,15 @@
    "channel": "M.J Arthur explains",
    "published": "2026-12-26T08:32:58Z",
    "runs": 64,
+   "state": "screen"
+  },
+  {
+   "id": "9dUoLmPDQw4",
+   "search": "renewable-energy",
+   "title": "Renewable Energy 101",
+   "channel": "ARC Industries",
+   "published": "2026-12-27T21:04:56Z",
+   "runs": 5719,
    "state": "screen"
   },
   {
