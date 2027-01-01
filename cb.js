@@ -2856,7 +2856,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=94fcb2c2d9';
+    sheet.href = '/cb.css?v=9dd5265428';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -11707,6 +11707,88 @@
     return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
   }
 
+  /* A REACTION LARGE, WITH ITS NAME AND WHO PRESSED IT, WHEN THE POINTER OR THE
+     KEYBOARD IS ON IT (Ryan's ask, 2026-12-31: reactions were too small to make
+     out). Not a title: a browser draws that in small type nobody can enlarge,
+     and never for the keyboard. This follows Text size. It is a popover, so no
+     scrolling box cuts it off, and WCAG 1.4.13's: Escape puts it away, the
+     pointer can move onto it, and it stays until they leave. aria-hidden,
+     because the button's own label already says all of it. Nothing for a touch.
+     One at a time on a page; the forums use it too (window.loveEmojiTip). */
+  var TIP = null;             // { el, on, off }
+  function emojiWord(e) {
+    if (e.charAt(0) === ':') return e;
+    for (var i = 0; i < REACTIONS.length; i++) if (REACTIONS[i][0] === e) return REACTIONS[i][1];
+    var bare = e.replace(/\uFE0F/g, ''), plain = bare.replace(/[\u{1F3FB}-\u{1F3FF}]/gu, ''), near = '';
+    (window.loveEmoji || []).forEach(function (g) {
+      g[1].forEach(function (x) {
+        var c = x[0].replace(/\uFE0F/g, '');
+        if (c === bare) near = x[1];
+        else if (!near && c === plain) near = x[1];
+      });
+    });
+    return near;
+  }
+  function tipAway() { if (TIP) { TIP.off(); TIP = null; } }
+  function tipShow(b, emoji, who, byKey) {
+    if (TIP && TIP.on === b) return;
+    tipAway();
+    var tip = el('div', 'cb-rxtip'), leaving = 0;
+    if (!tip.showPopover) return;
+    tip.setAttribute('popover', 'manual');
+    tip.setAttribute('aria-hidden', 'true');
+    var big = el('span', 'cb-rxtip__big', emoji);
+    if (emoji.charAt(0) === ':') emojiSpans(big);
+    var name = el('span', 'cb-rxtip__name', emojiWord(emoji));
+    tip.appendChild(big);
+    tip.appendChild(name);
+    if (who) tip.appendChild(el('span', 'cb-rxtip__who', who));
+    function place() {
+      if (!b.isConnected) return;
+      var r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+      tip.style.top = (r.top - h - 4 >= 8 ? r.top - h - 4 : Math.min(r.bottom + 4, window.innerHeight - h - 8)) + 'px';
+    }
+    function moved(e) {
+      var path = e.composedPath();
+      if (path.indexOf(b) >= 0 || path.indexOf(tip) >= 0) { clearTimeout(leaving); leaving = 0; }
+      else if (!leaving) leaving = setTimeout(tipAway, 200);
+    }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tipAway(); } }
+    /* Tabbing to a reaction can scroll it into view just after it has the
+       keyboard, so there the card follows it; under a pointer it goes. */
+    function scrolled(e) { if (e.composedPath().indexOf(tip) >= 0) return; if (byKey) place(); else tipAway(); }
+    TIP = { el: tip, on: b, off: function () {
+      clearTimeout(leaving);
+      document.removeEventListener('pointermove', moved, true);
+      document.documentElement.removeEventListener('pointerleave', tipAway);
+      window.removeEventListener('keydown', key, true);
+      b.getRootNode().removeEventListener('scroll', scrolled, true);
+      window.removeEventListener('scroll', scrolled, true);
+      b.removeEventListener('blur', tipAway);
+      b.removeEventListener('click', tipAway);
+      tip.remove();
+    } };
+    (b.closest('.cb-radio, .fm') || b.parentNode).appendChild(tip);
+    tip.showPopover();
+    place();
+    if (!name.textContent) withEmojiList(function () { name.textContent = emojiWord(emoji); if (TIP && TIP.el === tip) place(); });
+    if (byKey) b.addEventListener('blur', tipAway);
+    else {
+      document.addEventListener('pointermove', moved, true);
+      document.documentElement.addEventListener('pointerleave', tipAway);
+    }
+    window.addEventListener('keydown', key, true);
+    b.getRootNode().addEventListener('scroll', scrolled, true);
+    window.addEventListener('scroll', scrolled, true);
+    b.addEventListener('click', tipAway);
+  }
+  window.loveEmojiTip = tipShow;
+  function tipOn(b, emoji, who) {
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') tipShow(b, emoji, who, false); });
+    b.addEventListener('focus', function () { if (b.matches(':focus-visible')) tipShow(b, emoji, who, true); });
+  }
+
   Radio.prototype.msgLi = function (id) {
     var lis = this.log.querySelectorAll(':scope > li');
     for (var i = 0; i < lis.length; i++) if (lis[i].dataset.id === id) return lis[i];
@@ -11742,6 +11824,7 @@
       b.appendChild(e);
       b.appendChild(el('span', 'cb-rx__who', names(x.who)));
       b.addEventListener('click', function () { send(x.emoji); });
+      tipOn(b, x.emoji, names(x.who));
       rx.appendChild(b);
     });
     if (on) { var again = rx.querySelector('[data-emoji="' + on + '"]'); if (again) again.focus(); }
@@ -11772,7 +11855,7 @@
         var p = el('button', 'cb-rx__pick', x[0]);
         p.type = 'button';
         p.setAttribute('aria-label', x[1]);
-        p.title = x[1];
+        tipOn(p, x[0], '');
         p.setAttribute('aria-pressed', String(!!here[x[0]]));
         p.addEventListener('click', function () {
           pick.remove(); b.setAttribute('aria-expanded', 'false'); b.focus();
@@ -19805,7 +19888,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=94fcb2c2d9';
+    sheet.href = '/cb.css?v=9dd5265428';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20315,7 +20398,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=94fcb2c2d9';
+    sheet.href = '/cb.css?v=9dd5265428';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20398,7 +20481,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=94fcb2c2d9';
+    sheet.href = '/cb.css?v=9dd5265428';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

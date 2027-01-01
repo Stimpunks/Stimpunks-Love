@@ -31,7 +31,7 @@
 .fm p { margin: 0; }
 .fm h2, .fm h3, .fm h4 { margin: 0; }
 /* On a wide window what is read keeps to its middle; the bars and the ground go edge to edge. */
-.fm > :not(.cb-apps-bar):not(.fm-bar):not(.cb-trim) { width: 100%; max-width: 1240px; margin-inline: auto; }
+.fm > :not(.cb-apps-bar):not(.fm-bar):not(.cb-trim):not(.cb-rxtip) { width: 100%; max-width: 1240px; margin-inline: auto; }
 
 /* THE APP'S OWN BAR, the radio's, under the switcher (apps.js). Its links are buttons in look only. */
 .fm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 0; cursor: default; user-select: auto; touch-action: auto; }
@@ -254,8 +254,8 @@ a.fm-card .fm-card__title { color: var(--cb-amber); text-decoration: underline; 
 /* REACTIONS: who pressed what, by name, never a number. Yours has the amber
    edge every pressed button on the radio has. */
 .fm-rx__btn { display: inline-flex; align-items: center; gap: 6px; }
-.fm-rx__emoji { font-size: calc(18px * var(--ease-text, 1)); line-height: 1; }
-.fm-rx__who { font-weight: 400; font-size: calc(13px * var(--ease-text, 1)); }
+.fm-rx__emoji, .fm-rx__quick { font-size: calc(26px * var(--ease-text, 1)); line-height: 1; }
+.fm-rx__who { font-weight: 400; font-size: calc(15px * var(--ease-text, 1)); }
 .fm-rx__pick { width: 100%; padding: 8px; border: 2px solid var(--cb-steel-2); border-radius: 6px; }
 .fm-rx__any { width: 9em; flex: none; }
 

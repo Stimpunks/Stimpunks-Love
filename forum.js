@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=94fcb2c2d9', '/forum.css?v=1ecf336fdc'].forEach(function (href) {
+  ['/cb.css?v=9dd5265428', '/forum.css?v=dd4880ec99'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -996,6 +996,13 @@
   var ROLE_SAYS = { administrator: 'Calls every administrator', board: 'Calls the board', director: 'Calls every director', moderator: 'Calls every moderator' };
   function mayCall() { return ((me && me.mention) || []).filter(function (r) { return ROLE_SAYS[r]; }); }
 
+  // A reaction large, with its name and who pressed it, on hover or focus: the radio's (tipShow in cb.js).
+  function tipOn(b, emoji, who) {
+    function show(byKey) { if (window.loveEmojiTip) window.loveEmojiTip(b, emoji, who, byKey); }
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(false); });
+    b.addEventListener('focus', function () { if (b.matches(':focus-visible')) show(true); });
+  }
+
   function reactions(t, p) {
     var line = el('div', 'fm-rx');
     (p.reactions || []).forEach(function (r) {
@@ -1007,6 +1014,7 @@
       b.appendChild(el('span', 'fm-rx__emoji', r.emoji));
       b.appendChild(el('span', 'fm-rx__who', r.who.join(', ')));
       b.addEventListener('click', function () { act({ action: 'react', t: t.id, p: p.id, emoji: r.emoji }, null); });
+      tipOn(b, r.emoji, r.who.join(', '));
       line.appendChild(b);
     });
     var add = el('button', 'cb-btn fm-small', 'React');
@@ -1020,10 +1028,10 @@
       pick.setAttribute('role', 'group');
       pick.setAttribute('aria-label', 'Reactions');
       quick.forEach(function (q) {
-        var b = el('button', 'cb-btn fm-rx__btn', q.emoji);
+        var b = el('button', 'cb-btn fm-rx__btn fm-rx__quick', q.emoji);
         b.type = 'button';
         b.setAttribute('aria-label', q.name);
-        b.title = q.name;
+        tipOn(b, q.emoji, '');
         b.addEventListener('click', function () { act({ action: 'react', t: t.id, p: p.id, emoji: q.emoji }, null); });
         pick.appendChild(b);
       });
