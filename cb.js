@@ -2857,7 +2857,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a170278e4';
+    sheet.href = '/cb.css?v=53df783a0f';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -8570,6 +8570,8 @@
     });
     // Beside the channels, or where the menu says: the bar's is up while they are out of sight on a phone.
     (pop.into || this.chatSec).appendChild(pop);
+    // In the browser's top layer: a call's window is a box of its own over the radio's, so no z-index in here is over it.
+    if (pop.showPopover) { pop.setAttribute('popover', 'manual'); pop.showPopover(); }
     this.chanPop = pop;
     if (pop.from && pop.from.hasAttribute('aria-expanded')) pop.from.setAttribute('aria-expanded', 'true');
     var row = pop.from.closest('li');
@@ -20170,7 +20172,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a170278e4';
+    sheet.href = '/cb.css?v=53df783a0f';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20680,7 +20682,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a170278e4';
+    sheet.href = '/cb.css?v=53df783a0f';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20763,7 +20765,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9a170278e4';
+    sheet.href = '/cb.css?v=53df783a0f';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

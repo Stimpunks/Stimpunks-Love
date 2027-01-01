@@ -60,7 +60,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9a170278e4', '/profile-page.css?v=143bf2e4af'].forEach(function (href) {
+  ['/cb.css?v=53df783a0f', '/profile-page.css?v=143bf2e4af'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
