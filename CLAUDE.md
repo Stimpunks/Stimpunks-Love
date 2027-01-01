@@ -5943,8 +5943,10 @@ our community, 2026-12-29, after Discord's Accessibility settings: Text size and
 my theme and how fast the radio speaks, in Comfort (`easeMake` in `cb.js`), kept in `love-cb` as `text`, `colour`, `plain` and
 `rate`. `comfortNow()`, one copy in `cb.js` and one in `love.js`, writes two custom properties on `<html>`, which every shadow root
 inherits. **So a new font size in `cb.css` or a CB page's stylesheet is `calc(Npx * var(--ease-text, 1))`**, a box somebody types
-in `max(16px, …)`, and `tools/check-comfort.py` refuses the rest; the bar, the phone's tabs and a small call's bar are full and keep
-their size. **Bolder text and More space** (`bold`, `space`; Ryan's ask, 2027-01-01, for blurry sight, over a theme
+in `max(16px, …)`, and `tools/check-comfort.py` refuses the rest; **the bars, the phone's tabs and the icons grow too since 2027-01-01**
+(Ryan's ask): at 100% every bar is one row in every theme, and from 125% it breaks in two, the rooms and messages over the size and Fold away, by a
+`flex-basis` that is 0 below 120% and the whole row above it; a phone's tabs are two rows of three (`cb-radio--bigtabs`), and the chat's rail and
+its column widen. Only a call at Small or Stamp keeps its bar. A new icon is `calc(Npx * var(--ease-text, 1))`. **Bolder text and More space** (`bold`, `space`; Ryan's ask, 2027-01-01, for blurry sight, over a theme
 made for it) are custom properties too: in those sheets 700 is `var(--ease-bold, 700)`, ordinary words `var(--ease-weight, 400)`, the face
 `var(--ease-face, 'Atkinson Hyperlegible')` and a line height of 1.3 or more `calc(N * var(--ease-lines, 1))`, which the tool refuses the lack of. Bolder is 600
 and 800 in Atkinson Hyperlegible Next, because the older cut's only heavier weight is 700 and every word would look like a name; the friendly

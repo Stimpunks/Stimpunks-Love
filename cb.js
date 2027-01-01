@@ -2860,7 +2860,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=32706695de';
+    sheet.href = '/cb.css?v=b0dfc19032';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -18909,6 +18909,7 @@
     foot.forEach(function (l) { l.scrollTop = l.scrollHeight; });
     this.easeShown();
     if (this.place) this.place();
+    if (this.appTabs) this.appPlaceCall();  // the bar and the tabs it stands between may be taller
   };
   /* The words above the button grow too, so whatever scrolls is moved by as much
      and the button stays under the finger that is pressing it again. */
@@ -18933,6 +18934,7 @@
     if (!this.textRows || !this.plainBtn) return;
     var s = this.state, t = s.text || 100, c = s.colour || 'full', rate = s.rate || 1, lc = window.loveCall;
     this.box.classList.toggle('cb-radio--bigtext', t >= 150);
+    this.box.classList.toggle('cb-radio--bigtabs', t >= 125);
     this.textRows.forEach(function (r) {
       r.now.textContent = t + '%';
       r.less.setAttribute('aria-disabled', String(t <= SIZES_TEXT[0]));
@@ -20191,7 +20193,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=32706695de';
+    sheet.href = '/cb.css?v=b0dfc19032';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20701,7 +20703,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=32706695de';
+    sheet.href = '/cb.css?v=b0dfc19032';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20784,7 +20786,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=32706695de';
+    sheet.href = '/cb.css?v=b0dfc19032';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

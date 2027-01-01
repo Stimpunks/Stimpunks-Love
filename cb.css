@@ -41,8 +41,9 @@
    custom properties on <html>, written by comfortNow() in cb.js and love.js out
    of love-cb, reach every shadow root the CB draws in.
      --ease-text    how much larger or smaller every word is. EVERY FONT SIZE in
-                    this sheet and in the CB's pages' own is multiplied by it, but
-                    for the bar's, the tabs' and a small call's, which are full.
+                    this sheet and in the CB's pages' own is multiplied by it, the
+                    bars' and their icons' too since 2027-01-01, but for a small
+                    call's bar, which is the size of a postage stamp.
                     tools/check-comfort.py refuses one written without it.
      --ease-colour  less colour, a filter over the radio and the CB's pages. Not
                     over a call, which is people's faces. A filtered box holds
@@ -55,8 +56,8 @@
      --ease-lines, --ease-gap, --ease-letters, --ease-words   More space: between
                     lines, messages and paragraphs, letters and words. Every line
                     height of 1.3 or more is multiplied by the first.
-                    The bars, the tabs and the chat's rail are full and take
-                    neither. A theme's display face is never thickened.
+                    The bars, the tabs and the chat's rail are short of room
+                    and bold already, and take neither. A theme's display face is never thickened.
    FOUR THEMES KEEP THEIR COLOUR, because in greys their words cannot be read:
    check-contrast.py works out which, and holds this list and call.js's to it. */
 .cb-radio, .cb-under, .fm, .tk, .of, .hm, .dr, .pp, .sp, .jn, dialog, :host([data-scheme]) .nt { filter: var(--ease-colour, none); }
@@ -490,8 +491,13 @@
 .cb-bar { flex-wrap: wrap; }
 .cb-bar .cb-btn, .cb-tp { white-space: nowrap; }
 .cb-bar .cb-btn { padding-left: 8px; padding-right: 8px; }
-/* The bar is full, and so is a call's, so their words keep their size when Text size changes. */
-.cb-radio .cb-bar .cb-btn, .cb-call-bar .cb-btn { font-size: 13px; }
+/* THE BARS GROW WITH TEXT SIZE (Ryan's ask, 2027-01-01), words and icons, and wrap onto a
+   second row when they no longer fit on one. At 100% each is one row in every theme, as it was. */
+.cb-radio .cb-bar .cb-btn, .cb-call-bar .cb-btn { font-size: calc(13px * var(--ease-text, 1)); }
+/* Two rows broken in a good place: from 125% the rooms and messages have the first and Move, the
+   size and Fold away the second, rather than one button left over. The basis is 0 below 120%. */
+.cb-radio:not(.cb-radio--large):not(.cb-radio--full):not(.cb-radio--icon) .cb-bar > .cb-name { flex-basis: clamp(0px, calc((var(--ease-text, 1) - 1.2) * 99999px), 100%); min-width: max-content; }
+@media (max-width: 479.98px) { .cb-radio--large .cb-bar > .cb-name { flex-basis: clamp(0px, calc((var(--ease-text, 1) - 1.2) * 99999px), 100%); min-width: max-content; } }
 /* On a 360px phone the widest names (Zelda's, Dig Dug's) were ten pixels over,
    so the spaces close up a little there and the row stays one row. */
 @media (max-width: 419px) { .cb-bar { gap: 6px; padding-left: 8px; } .cb-name { gap: 6px; } }
@@ -500,16 +506,16 @@
    scale, Fold away wrapped onto a second line. */
 /* Home, where the bar said CB (2026-10-27): a house with the radio's aerial,
    in the bar's own steel, a 44px-tall target no wider than the name was in most themes (13 to 30px, measured). */
-.cb-home { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; min-height: 44px; color: var(--cb-steel); border-radius: 6px; }
+.cb-home { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(26px * var(--ease-text, 1)); min-height: 44px; color: var(--cb-steel); border-radius: 6px; }
 .cb-home:hover { color: var(--cb-amber); }
 .cb-home[aria-current="page"] { color: var(--cb-amber); }
-.cb-home__art { width: 23px; height: 23px; }
-.cb-brand { font-family: var(--cb-display, 'Bungee'), system-ui, sans-serif; font-size: calc(15px * min(var(--cb-display-scale, 1), 1.1)); letter-spacing: var(--cb-display-track, .08em); text-transform: var(--cb-display-case, none); }
+.cb-home__art { width: calc(23px * var(--ease-text, 1)); height: calc(23px * var(--ease-text, 1)); }
+.cb-brand { font-family: var(--cb-display, 'Bungee'), system-ui, sans-serif; font-size: calc(15px * min(var(--ease-text, 1), 1.4) * min(var(--cb-display-scale, 1), 1.1)); letter-spacing: var(--cb-display-track, .08em); text-transform: var(--cb-display-case, none); }
 /* The teleporter sits where the channel number did, dressed as the same piece
    of readout, and is a real 44px button. */
 .cb-tp {
   min-height: 44px; padding: 2px 7px;
-  font-family: 'VT323', ui-monospace, monospace; font-size: 20px; line-height: 1;
+  font-family: 'VT323', ui-monospace, monospace; font-size: calc(20px * var(--ease-text, 1)); line-height: 1;
   color: var(--cb-amber); background: var(--cb-lcd);
   border: 2px solid var(--cb-steel-2); border-radius: 6px; cursor: pointer;
 }
@@ -553,8 +559,8 @@
    word was 82 to 84px, the pair 80 to 84 with the gap), because the bar was
    already full. Still 44px tall, as the bar's icons are. */
 .cb-tp--icon { display: inline-grid; place-items: center; min-width: 36px; padding: 2px 6px; }
-.cb-tp--icon .cb-icon-btn__art { width: 18px; height: 18px; }
-.cb-tp--icon > .cb-new { position: absolute; margin: 0; top: 5px; right: 5px; width: 7px; height: 7px; }
+.cb-tp--icon .cb-icon-btn__art { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); }
+.cb-tp--icon > .cb-new { position: absolute; margin: 0; top: 5px; right: 5px; width: calc(7px * var(--ease-text, 1)); height: calc(7px * var(--ease-text, 1)); }
 .cb-ib-btn { position: relative; }
 /* Chat (2026-10-30) is a link dressed as the same piece of readout. */
 a.cb-chat-bar { text-decoration: none; }
@@ -613,7 +619,7 @@ a.cb-chat-bar[hidden] { display: none; }
    keeps the keyboard and says it is at the end. A call's window has the same
    three (2026-10-25), so its bar takes the same rule. */
 .cb-bar .cb-icon-btn, .cb-call-bar .cb-icon-btn { min-width: 32px; padding: 0 4px; display: inline-grid; place-items: center; }
-.cb-icon-btn__art { width: 18px; height: 18px; display: block; }
+.cb-icon-btn__art { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); display: block; }
 .cb-sizer { display: inline-flex; gap: 3px; }
 .cb-sizer[hidden] { display: none; }
 /* The chat page's Back and Forward (cb.js, chatStep), the sizer's shape. */
@@ -699,7 +705,7 @@ a.cb-chat-bar[hidden] { display: none; }
 .cb-here-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; max-width: 100%; }
 .cb-here-acts > [hidden] { display: none; }
 .cb-head-call[hidden] { display: none; }
-.cb-head-call__art { width: 20px; height: 20px; flex: none; }
+.cb-head-call__art { width: calc(20px * var(--ease-text, 1)); height: calc(20px * var(--ease-text, 1)); flex: none; }
 .cb-head-call--in { color: var(--cb-lcd); background: var(--cb-amber); border-color: var(--cb-amber); }
 /* A part's heading in a row keeps the part heading's size. */
 .cb-sec > .cb-name-row > .cb-h { font-size: min(calc(18px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(19px * min(var(--ease-text, 1), 1.4))); }
@@ -717,7 +723,7 @@ a.cb-chat-bar[hidden] { display: none; }
    and one page beside it, each scrolling by itself. In the radio's own pairs:
    the one shown is filled, as every chosen thing on the radio is. */
 .cb-sets-btn { display: inline-flex; align-items: center; gap: 7px; }
-.cb-sets-btn__art { width: 18px; height: 18px; flex: none; }
+.cb-sets-btn__art { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); flex: none; }
 /* On the bar only where there is room for it (cb.js, setsBarBtn): Normal's bar
    is full in every theme, and on a phone Large is no wider than Normal. */
 /* Seasonal cheer, on the chat page's bar while a season is on (cb.js, cheerMake). */
@@ -879,7 +885,7 @@ button.cb-re { cursor: pointer; text-decoration: underline dotted; text-underlin
   color: var(--cb-amber); background: var(--cb-lcd); border: 1px solid transparent; border-radius: 4px;
 }
 .cb-acts > .cb-ico:hover, .cb-acts > .cb-ico[aria-expanded="true"] { border-color: var(--cb-amber); }
-.cb-ico__art { width: 20px; height: 20px; display: block; }
+.cb-ico__art { width: calc(20px * var(--ease-text, 1)); height: calc(20px * var(--ease-text, 1)); display: block; }
 /* SHOWN WHERE THE HAND IS: the strip is there while the pointer is on its
    message, while the keyboard is anywhere in the message, while its reactions
    or More are open, and always where nothing can point, since a phone has no
@@ -1007,7 +1013,7 @@ ol.cb-md-list { list-style: decimal; }
 /* WHAT IS NEW TO YOU (cb.js, newsShown): a dot in the button's own ink, so it
    brings no colour nobody measured, and the words to a screen reader. Never
    a number, and nothing about it moves. */
-.cb-new { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.cb-new { display: inline-block; width: calc(8px * var(--ease-text, 1)); height: calc(8px * var(--ease-text, 1)); margin-left: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .cb-new-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .cb-new-list > li { margin: 0; }
 .cb-follow-room[aria-pressed="true"] { border-color: var(--cb-amber); }
@@ -2043,8 +2049,8 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
   color: var(--cb-amber); background: var(--cb-lcd); border: 1px solid transparent; border-radius: 4px; cursor: pointer;
 }
 .cb-fico:hover, .cb-fico[aria-expanded="true"] { border-color: var(--cb-amber); }
-.cb-fico .cb-ico__art { width: 22px; height: 22px; }
-.cb-fico--gif .cb-ico__art { width: 26px; }
+.cb-fico .cb-ico__art { width: calc(22px * var(--ease-text, 1)); height: calc(22px * var(--ease-text, 1)); }
+.cb-fico--gif .cb-ico__art { width: calc(26px * var(--ease-text, 1)); }
 .cb-compose > .cb-send { align-self: stretch; }
 /* THE PICKER under the box: tabs, the tab's own panel, and Close. The panels
    keep the trays' looks; the emoji grid is the device's own emoji on the
@@ -2162,8 +2168,8 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-avatar__worn { font-size: calc(13px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700); color: var(--cb-amber); }
 /* THE AVATAR ON WHO'S ONLINE: the head and shoulders, round, beside the
    name, at the size of the line it is on. */
-.cb-online-face { display: inline-block; width: 28px; height: 28px; margin: 0 6px 0 0; vertical-align: middle; line-height: 0; }
-.cb-online-face svg { display: block; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--cb-steel-2); }
+.cb-online-face { display: inline-block; width: calc(28px * var(--ease-text, 1)); height: calc(28px * var(--ease-text, 1)); margin: 0 6px 0 0; vertical-align: middle; line-height: 0; }
+.cb-online-face svg { display: block; width: calc(28px * var(--ease-text, 1)); height: calc(28px * var(--ease-text, 1)); border-radius: 50%; border: 1px solid var(--cb-steel-2); }
 /* YOUR JOBS, and somebody's in their profile: the badges they make, then the
    jobs folded under them. A badge is drawn in the radio's own amber, the way
    its words are, so nothing new is measured here; it is a set of jobs and not
@@ -2481,7 +2487,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-chan-fold {
   display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; padding: 2px 4px;
   font: var(--ease-bold, 700) calc(15px * var(--ease-text, 1))/1.2 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--cb-steel); background: none; border: 0; border-radius: 4px; cursor: pointer; text-align: left;
+  color: var(--cb-steel); background: none; border: 0; border-radius: 4px; cursor: pointer; text-align: left; min-width: 0; overflow-wrap: anywhere;
 }
 .cb-chan-fold::before { content: '\25BE'; content: '\25BE' / ''; display: inline-block; width: 1em; text-align: center; }
 .cb-chan-fold[aria-expanded="false"]::before { content: '\25B8'; content: '\25B8' / ''; }
@@ -2534,14 +2540,14 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-rail__btn {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; box-sizing: border-box;
   padding: 5px 2px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--cb-steel); cursor: pointer;
-  font: var(--ease-weight, 400) calc(12px * min(var(--ease-text, 1), 1.3))/1.2 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+  font: var(--ease-weight, 400) calc(12px * min(var(--ease-text, 1), 1.5))/1.2 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
 }
-.cb-rail__btn > svg { width: 24px; height: 24px; flex: none; }
+.cb-rail__btn > svg { width: calc(24px * min(var(--ease-text, 1), 1.5)); height: calc(24px * min(var(--ease-text, 1), 1.5)); flex: none; }
 .cb-rail__words { max-width: 100%; overflow-wrap: anywhere; }
 .cb-rail__btn:hover { border-color: var(--cb-steel); }
 .cb-rail__btn[aria-current="true"] { background: var(--cb-lcd); color: var(--cb-amber); font-weight: var(--ease-bold, 700); }
 .cb-rail__btn:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: -3px; }
-.cb-rail__btn > .cb-new { position: absolute; margin: 0; top: 6px; left: calc(50% + 11px); }
+.cb-rail__btn > .cb-new { position: absolute; margin: 0; top: 6px; left: calc(50% + 11px * min(var(--ease-text, 1), 1.5)); }
 /* Pictures and GIFs, as many across as there is room for. */
 .cb-ib-list.cb-file-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 14px 12px; align-items: start; }
 .cb-file { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; min-width: 0; }
@@ -2590,8 +2596,8 @@ button.cb-help-btn[hidden] { display: none; }
    chat page's list (chatCallers), a small camera on the channel and the names
    stepped in from the channel's own words with a steel line down their side,
    the way Discord lists a voice channel's people. */
-.cb-chan-call { flex: none; align-self: center; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; color: var(--cb-steel); }
-.cb-chan-call svg { width: 18px; height: 18px; }
+.cb-chan-call { flex: none; align-self: center; display: inline-grid; place-items: center; width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); margin-left: 6px; color: var(--cb-steel); }
+.cb-chan-call svg { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); }
 .cb-radio .cb-chan[aria-current] > .cb-chan-call { color: var(--cb-amber); }
 .cb-call-folk { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .cb-call-person { margin: 0; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; overflow-wrap: anywhere; }
@@ -2841,9 +2847,9 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
 }
 .cb-me-btn:hover, .cb-me-btn[aria-expanded="true"] { border-color: var(--cb-steel); }
 .cb-me-btn:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 1px; }
-.cb-me-face { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; }
-.cb-me-face > .cb-online-face, .cb-me-face > .cb-online-face svg { width: 40px; height: 40px; margin: 0; }
-.cb-me-face > .cb-app-tab__art { width: 28px; height: 28px; }
+.cb-me-face { flex: none; display: inline-grid; place-items: center; width: calc(40px * min(var(--ease-text, 1), 1.5)); height: calc(40px * min(var(--ease-text, 1), 1.5)); }
+.cb-me-face > .cb-online-face, .cb-me-face > .cb-online-face svg { width: calc(40px * min(var(--ease-text, 1), 1.5)); height: calc(40px * min(var(--ease-text, 1), 1.5)); margin: 0; }
+.cb-me-face > .cb-app-tab__art { width: calc(28px * min(var(--ease-text, 1), 1.5)); height: calc(28px * min(var(--ease-text, 1), 1.5)); }
 .cb-me-words { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .cb-me-name { overflow-wrap: anywhere; }
 .cb-me-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: calc(13px * var(--ease-text, 1)); }
@@ -2876,12 +2882,12 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
   /* The rail stands in the first column with the lists and you and your call
      beside it, so every arrangement of columns keeps its numbers. */
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-rail {
-    display: flex; flex-direction: column; gap: 4px; grid-column: 1; grid-row: 1 / -1; justify-self: start; width: 76px; box-sizing: border-box; padding: 8px 5px;
+    display: flex; flex-direction: column; gap: 4px; grid-column: 1; grid-row: 1 / -1; justify-self: start; width: calc(76px * min(var(--ease-text, 1), 1.5)); box-sizing: border-box; padding: 8px 5px;
     background: var(--cb-bar); overflow-y: auto; z-index: 1;
   }
   .cb-rail > .cb-rail__btn { flex: none; }
-  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-col--a, .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me { margin-left: 76px; }
-  .cb-radio--app:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts { grid-template-columns: minmax(18.5rem, 1fr) minmax(0, 2.4fr) minmax(16rem, 1.05fr); }
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-col--a, .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me { margin-left: calc(76px * min(var(--ease-text, 1), 1.5)); }
+  .cb-radio--app:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts { grid-template-columns: minmax(max(18.5rem, min(calc(18.5rem * min(var(--ease-text, 1), 1.5)), 32vw)), 1fr) minmax(0, 2.4fr) minmax(16rem, 1.05fr); }
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-me {
     grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: 6px; padding: 6px 8px; border-top: 2px solid var(--cb-bar);
     /* With the words at their largest on a short window, the channels keep half. */
@@ -2897,7 +2903,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
 .cb-call-slot, .cb-side-flip, .cb-call-mid { display: none; }
 @media (min-width: 1000px) {
   .cb-radio--app.cb-radio--beside:not(.cb-radio--big).cb-radio--full:not(.cb-radio--folded) .cb-set--parts {
-    grid-template-columns: minmax(18.5rem, .9fr) minmax(0, 2.1fr) minmax(20rem, 1.35fr);
+    grid-template-columns: minmax(max(18.5rem, min(calc(18.5rem * min(var(--ease-text, 1), 1.5)), 26vw)), .9fr) minmax(0, 2.1fr) minmax(20rem, 1.35fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col--a { grid-column: 1; grid-row: 1 / 3; }
@@ -2950,8 +2956,8 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
     display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; overflow: clip;
   }
   .cb-radio--app .cb-set--parts > .cb-col { display: none; }
-  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-rail { display: flex; flex: none; gap: 4px; padding: 6px 8px; background: var(--cb-bar); }
-  .cb-rail > .cb-rail__btn { flex: 1 1 0; min-height: 48px; }
+  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-rail { display: flex; flex: none; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); }
+  .cb-rail > .cb-rail__btn { flex: 1 1 auto; min-height: 48px; }
   .cb-radio--app[data-pane="call"] .cb-set--parts > .cb-col--call,
   .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-col--a,
   .cb-radio--app[data-pane="people"] .cb-set--parts > .cb-col--c,
@@ -3030,9 +3036,15 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
     flex: 1 1 0; min-width: 0; min-height: 52px; position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     padding: 5px 2px 4px; border: 0; border-top: 3px solid transparent; border-radius: 0 0 8px 8px;
-    background: none; color: var(--cb-steel); font: inherit; font-size: 12px; line-height: 1.2; cursor: pointer;
+    background: none; color: var(--cb-steel); font: inherit; font-size: calc(12px * min(var(--ease-text, 1), 1.5)); line-height: 1.2; cursor: pointer;
   }
   .cb-app-tab__art { width: 24px; height: 24px; flex: none; }
+  /* From 125% the words no longer fit under a sixth of a phone, so the tabs stand in two rows of three, each
+     picture beside its word, which is barely taller than one row was. */
+  .cb-radio--bigtabs .cb-app-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cb-radio--bigtabs .cb-app-tab { flex-direction: row; gap: 5px; min-height: 44px; padding: 3px 2px; }
+  .cb-radio--bigtabs .cb-app-tab__art { width: 28px; height: 28px; }
+  .cb-radio--bigtabs .cb-app-tab > .cb-new { top: 4px; left: auto; right: 5px; }
   .cb-app-tab__words { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
   .cb-app-tab[aria-current="true"] { background: var(--cb-bar); border-top-color: var(--cb-amber); font-weight: 700; }
   .cb-app-tab:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: -3px; }
@@ -3142,13 +3154,14 @@ button.cb-ev-link {
    whole. On a phone at Regular the buttons do not fit beside any name, so the
    name has the first row to itself and every button is on the second, with
    Leave saying only Leave (call.js, CALL_NARROW). */
-.cb-call-bar { flex-wrap: nowrap; }
-.cb-call-name { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* From 125% of Text size the name takes the first row to itself, so the buttons have the second:
+   the basis is 0 below 120% and the whole row above it. */
+.cb-call-bar { flex-wrap: wrap; row-gap: 6px; }
+.cb-call-name { flex: 1 1 clamp(0px, calc((var(--ease-text, 1) - 1.2) * 99999px), 100%); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 599.98px) {
   .cb-call:not(.cb-call--small):not(.cb-call--stamp) .cb-call-bar { flex-wrap: wrap; row-gap: 6px; }
   .cb-call:not(.cb-call--small):not(.cb-call--stamp) .cb-call-name { flex: 1 0 100%; white-space: normal; overflow-wrap: anywhere; }
-  .cb-call.cb-call--app:not(.cb-call--small) .cb-call-bar { flex-wrap: nowrap; }
-  .cb-call.cb-call--app:not(.cb-call--small) .cb-call-name { flex: 1 1 0; white-space: nowrap; overflow-wrap: normal; }
+  .cb-call.cb-call--app:not(.cb-call--small) .cb-call-name { flex: 1 1 clamp(0px, calc((var(--ease-text, 1) - 1.2) * 99999px), 100%); white-space: nowrap; overflow-wrap: normal; }
 }
 /* IN THE CHAT APP ON A PHONE (call.js, dockTo; Ryan's ask, 2026-10-30, after
    Discord's mobile app): the call is the screen between the radio's bar and
@@ -3231,6 +3244,7 @@ button.cb-ev-link {
 .cb-call--small .cb-btn { min-height: 36px; min-width: 36px; padding: 4px 8px; font-size: 12px; }
 .cb-call--stamp .cb-btn { min-height: 32px; min-width: 32px; padding: 3px 6px; font-size: 12px; }
 .cb-call--small .cb-icon-btn, .cb-call--stamp .cb-icon-btn { min-width: 28px; padding: 0 3px; }
+.cb-call--small .cb-icon-btn__art, .cb-call--stamp .cb-icon-btn__art { width: 18px; height: 18px; }
 .cb-call--stamp .cb-call-screen { border-radius: 0 0 6px 6px; }
 .cb-call--large .cb-call-screen { aspect-ratio: auto; }
 /* Pop out is not offered at Small or Stamp, where the bar has no room for it;
@@ -3353,8 +3367,8 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .cb-apps-about { padding: 14px 18px 96px; font-size: calc(14px * var(--ease-text, 1)); }
 @media (max-width: 759px) {
   .cb-apps-bar { display: contents; }
-  .cb-apps-bar > .cb-apps { position: sticky; top: 0; z-index: 15; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-steel-2); }
-  .cb-apps-bar > .cb-apps > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 6px; }
+  .cb-apps-bar > .cb-apps { position: sticky; top: 0; z-index: 15; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-steel-2); }
+  .cb-apps-bar > .cb-apps > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 4px; }
   .cb-apps-more { padding: 6px 8px 0; background: var(--cb-bar); }
   .cb-apps__long { display: none; }
   .cb-apps__short { display: inline; }
@@ -3364,21 +3378,15 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .cb-apps--row { display: none; }
 @media (min-width: 1000px) {
   .cb-chat-forums { display: none; }
-  /* THE CHAT'S BAR IS THE SIZE OF THE OTHER APPS' (Ryan's ask, 2027-01-01). A bar
-     keeps its size when Text size changes because the radio's is full; on a wide
-     window the chat's is not, so its words grow as the Office's do, with the
-     Office's room round them, the same line under it and icons to match. */
+  /* THE CHAT'S BAR IS THE SIZE OF THE OTHER APPS' (Ryan's ask, 2027-01-01), with the
+     Office's room round its words and the same line under it. */
   .cb-radio--app .cb-bar { gap: 6px 8px; border-bottom: 2px solid var(--cb-steel-2); }
-  .cb-radio--app .cb-bar .cb-btn { font-size: calc(13px * var(--ease-text, 1)); }
   .cb-radio--app .cb-bar .cb-btn:not(.cb-icon-btn) { padding-left: 11px; padding-right: 11px; }
-  .cb-radio--app .cb-bar .cb-icon-btn__art, .cb-radio--app .cb-bar .cb-sets-btn__art { width: calc(18px * var(--ease-text, 1)); height: calc(18px * var(--ease-text, 1)); }
-  .cb-radio--app .cb-bar .cb-home { width: calc(26px * var(--ease-text, 1)); }
-  .cb-radio--app .cb-bar .cb-home__art { width: calc(23px * var(--ease-text, 1)); height: calc(23px * var(--ease-text, 1)); }
 }
 @media (max-width: 999.98px) {
   .cb-apps--bar { display: none; }
-  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }
-  .cb-apps--row > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 6px; }
+  .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }
+  .cb-apps--row > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 4px; }
 }
 
 @media print { .cb-radio, .cb-call, .cb-apps-bar, .cb-apps-about { display: none; } }

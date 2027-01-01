@@ -7,8 +7,10 @@ without it looks right to whoever wrote it, at 100%, and stays small for the
 person who asked for larger. Refused here:
 
   · A FONT SIZE WITHOUT --ease-text in cb.css or in the stylesheet of any page
-    drawn in the CB's clothes, but for what is named in FULL: the bar, the phone's
-    tabs and a small call's bar, which have no room, and drawings.
+    drawn in the CB's clothes, but for what is named in FULL: a small call's bar,
+    which is the size of a postage stamp, and drawings. The bars and the phone's
+    tabs were there until 2027-01-01 and grow now.
+  · AN ICON (ICONS) ON A BAR, THE RAIL OR A MESSAGE WITH A FIXED SIZE.
   · A WEIGHT, A FACE OR A LINE HEIGHT THAT BOLDER TEXT AND MORE SPACE CANNOT REACH
     (2027-01-01) in the same sheets: 700 is var(--ease-bold, 700), 400 or none is
     var(--ease-weight, 400), Atkinson Hyperlegible is var(--ease-face, …), and a line
@@ -32,7 +34,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice"]
-FULL = re.compile(r"\.cb-brand|\.cb-tp(?![\w-])|\.cb-bar |\.cb-app-tab|\.cb-call--(small|stamp)|\.cb-call-bar|\.pf-fx|\.cb-swatch")
+FULL = re.compile(r"\.cb-call--(small|stamp)|\.pf-fx|\.cb-swatch")
+# The pictures on the bars, the tabs, the rail and a message, which grow with the words beside them.
+ICONS = re.compile(r"\.cb-(home__art|icon-btn__art|sets-btn__art|ico__art|head-call__art|chan-call svg|online-face|rail__btn > svg)$")
+# The bars have no room for Bolder text, and their own words are bold already.
+BARS = re.compile(r"\.cb-app-tab|\.cb-bar |\.cb-call-bar")
 TYPED = re.compile(r"\.cb-say|\.fm-text|\.hm-pick|\.jn-in|\.of-text|\.tk-text")
 
 
@@ -54,6 +60,10 @@ def main():
                     bad.append(f"{name}.css: {sel[:70]} can go under 16px, and an iPhone zooms into a box that does.")
 
             if FULL.search(sel):
+                continue
+            if any(ICONS.search(x.strip()) for x in sel.split(",")) and re.search(r"(?<![\w-])(width|height):\s*\d+px", body):
+                bad.append(f"cb.css: {sel[:70]} is an icon that Text size does not change." if name == "cb" else f"{name}.css: {sel[:70]} is an icon that Text size does not change.")
+            if BARS.search(sel):
                 continue
             for prop, v in re.findall(r"(?<![\w-])(font|font-weight|font-family|line-height)\s*:\s*([^;}]*)", body):
                 v = v.strip()
