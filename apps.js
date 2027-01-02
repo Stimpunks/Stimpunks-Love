@@ -35,7 +35,7 @@
     ['forum', 'Forums', '/forum.html#/', 'forums'],
     ['tasks', 'Tasks', '/tasks.html#/', 'tasks'],
     ['office', 'Office', '/office.html#/dashboard', 'office'],
-    ['desk', 'Desk', '/desk.html#/dashboard', 'base'],
+    ['desk', 'Desk', '/desk.html#/dashboard', 'desk'],
   ];
   // Who reads tasks and the office: TASK_SEE in netlify/cb/lib.mjs.
   var TEAM = ['director', 'board', 'administrator'];
