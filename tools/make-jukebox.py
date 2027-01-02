@@ -90,7 +90,7 @@ for t in data["tracks"]:
         f'        {html.escape(t["title"])}\n'
         '        <span class="facade__play">▶ PRESS PLAY</span>\n'
         '      </button>\n'
-        f'      <p style="margin:9px 0 0;font-size:12px;color:#6b3a55;">on YouTube, '
+        f'      <p style="margin:9px 0 0;font-size:14px;color:#6b3a55;">on YouTube, '
         f'via {html.escape(t["channel"])}</p>\n'
         '    </li>')
 

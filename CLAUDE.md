@@ -5990,6 +5990,13 @@ radio "since it is one line"**, which breaks where it sits and how it drags, **T
 CB's to resize, **less colour over a call "to be consistent"**, which is people's faces, and **a contrast slider**, which lands on
 pairs nobody measured.
 
+**A ROOM'S WORDS READ AT ABOUT 18px, AND THE CB'S TEXT SIZE IS NOT WHAT MAKES THEM SO.** Ryan, 2027-01-02: rooms at 16px had him
+zooming the browser, and zoom stacks with the CB's own Text size. So a new room sets its reading text at 18px or more, captions and labels at
+about 15 or 16, and nothing anybody has to read under 13. It is a size and not a scale: rooms still differ, and a room that reads at 20 stays there.
+The Zine Table's sizes are its paper's, multiplied by `--zine-read` on a screen only, because it prints to one sheet. A room that belongs to one
+person keeps its own sizes. The friendly edits are **`zoom` on `<main>` "since it is one line"**, which moves what scripts measure, and **one type
+scale for the street**, which is the harmonising instinct with a readability badge on.
+
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation
 modes, and **Open in Chat** after it opens `chat.html#<the room you are in>` (World where the page is no room; not on
