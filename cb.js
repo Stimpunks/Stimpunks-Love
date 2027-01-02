@@ -1499,6 +1499,18 @@
     cog.appendChild(cogIcon());
     cog.addEventListener('click', function () { me.setsOpen(); });
     name.appendChild(cog);
+    /* HELP (Ryan's ask, 2027-01-02): the CB guide, opened at the chat's own
+       section, beside Settings where the bar has room for it, which is where
+       the switcher is on it; anywhere narrower it is beside Settings under
+       You. A link, so Back comes back here. Its address is apps.js's. */
+    if (chat && window.loveApps && window.loveApps.help) {
+      var help = window.loveApps.help('chat');
+      help.className = 'cb-tp cb-tp--icon cb-chat-bar cb-help-bar';
+      help.textContent = '';
+      help.setAttribute('aria-label', 'Help');
+      help.appendChild(helpIcon());
+      name.appendChild(help);
+    }
     if (chat) name.appendChild(this.cheerMake());
     bar.appendChild(name);
 
@@ -2405,6 +2417,11 @@
     setsBtn.appendChild(el('span', null, 'Settings'));
     setsBtn.addEventListener('click', function () { me.setsOpen(); });
     youTools.appendChild(setsBtn);
+    if (inChat() && window.loveApps && window.loveApps.help) {
+      var helpYou = window.loveApps.help('chat');
+      helpYou.classList.add('cb-help-you');
+      youTools.appendChild(helpYou);
+    }
     var petsBtn = this.petsBtn = el('button', 'cb-btn cb-pets-btn', 'Profile');
     petsBtn.type = 'button';
     petsBtn.setAttribute('aria-expanded', 'false');
@@ -2863,7 +2880,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a16124b8cb';
+    sheet.href = '/cb.css?v=e04131aeaf';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -12556,6 +12573,20 @@
     });
     return svg;
   }
+  // A question mark in a ring, for Help on the chat's bar. Here for cheerIcon's reason.
+  function helpIcon() {
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', 'cb-icon-btn__art');
+    ['M10 1.9a8.1 8.1 0 1 0 0 16.2a8.1 8.1 0 1 0 0-16.2', 'M7.6 7.9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.8', 'M10 14.5v.1'].forEach(function (d) {
+      var e = document.createElementNS(SVGNS, 'path'), at = { d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' };
+      for (var k in at) e.setAttribute(k, at[k]);
+      svg.appendChild(e);
+    });
+    return svg;
+  }
   // The seasons that are on, when there is more than one, for somebody to choose from.
   Radio.prototype.cheerMenu = function (on) {
     var me = this, items = [], pop = el('div', 'cb-chan-pop');
@@ -20592,7 +20623,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a16124b8cb';
+    sheet.href = '/cb.css?v=e04131aeaf';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21104,7 +21135,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a16124b8cb';
+    sheet.href = '/cb.css?v=e04131aeaf';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21187,7 +21218,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=a16124b8cb';
+    sheet.href = '/cb.css?v=e04131aeaf';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

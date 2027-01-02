@@ -8,6 +8,9 @@
    loveApps.bar(here)       the switcher and, beside it, the way back to the
                             street, Bodymind break and the Glitter dial, which
                             were in the page's nav line. For the four pages.
+   loveApps.help(here)      Help, a link to that app's own section of the CB guide
+                            (Ryan's ask, 2027-01-02). Last on the bar; the chat
+                            puts it on its bar and under You itself (cb.js).
    loveApps.about(box)      the page's own line about who can open it and what
                             it keeps, moved to the foot of the app: one copy.
    loveApps.know(me)        what the server said this pass reaches.
@@ -26,13 +29,13 @@
 (function () {
   'use strict';
 
-  // [key, its words, its address]
+  // [key, its words, its address, its section of the CB guide]
   var APPS = [
-    ['chat', 'Chat', '/chat.html'],
-    ['forum', 'Forums', '/forum.html#/'],
-    ['tasks', 'Tasks', '/tasks.html#/'],
-    ['office', 'Office', '/office.html#/dashboard'],
-    ['desk', 'Desk', '/desk.html#/dashboard'],
+    ['chat', 'Chat', '/chat.html', 'chat'],
+    ['forum', 'Forums', '/forum.html#/', 'forums'],
+    ['tasks', 'Tasks', '/tasks.html#/', 'tasks'],
+    ['office', 'Office', '/office.html#/dashboard', 'office'],
+    ['desk', 'Desk', '/desk.html#/dashboard', 'base'],
   ];
   // Who reads tasks and the office: TASK_SEE in netlify/cb/lib.mjs.
   var TEAM = ['director', 'board', 'administrator'];
@@ -76,6 +79,14 @@
     return box;
   }
 
+  // It says it is the guide, because the forums' Help desk is where people answer.
+  function help(here) {
+    var a = el('a', 'cb-btn cb-apps__link', 'Help');
+    APPS.forEach(function (x) { if (x[0] === here) a.href = '/cb-guide.html#' + x[3]; });
+    a.title = 'Help: the CB guide';
+    return a;
+  }
+
   function bar(here) {
     var box = el('div', 'cb-apps-bar'), more = el('div', 'cb-apps-more');
     box.appendChild(nav(here));
@@ -93,7 +104,7 @@
     var dial = window.loveApps.dial = el('button', 'cb-btn', 'Glitter dial');
     dial.type = 'button';
     dial.setAttribute('aria-expanded', 'false');
-    [home, rest, dial].forEach(function (x) { more.appendChild(x); });
+    [home, rest, dial, help(here)].forEach(function (x) { more.appendChild(x); });
     box.appendChild(more);
     return box;
   }
@@ -123,6 +134,7 @@
   window.loveApps = {
     nav: nav,
     bar: bar,
+    help: help,
     about: about,
     dial: null,
     know: function (me) {

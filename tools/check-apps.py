@@ -17,6 +17,9 @@ that took away, so none of it goes missing by a tidy edit:
   · What the page said about who can open it, and its links to what it keeps
     and how it works, are at the foot of the app, from one copy on the page.
 
+  · HELP OPENS THE APP'S OWN SECTION of the CB guide (2027-01-02), on every bar,
+    and under You in the chat where the bar has no room.
+
 The friendly edits are the page's heading and sign-off back "so it explains
 itself", a sixth app that is a room (a room is a place, and the teleporter and
 the Map are the ways to those), and the break or the dial dropped "since the
@@ -47,7 +50,8 @@ apps = code((ROOT / "apps.js").read_text())
 css = re.sub(r"/\*.*?\*/", "", (ROOT / "apps.css").read_text(), flags=re.S)
 lib = (ROOT / "netlify/cb/lib.mjs").read_text()
 
-listed = re.findall(r"\['(\w+)', '[^']+', '/([\w-]+\.html)[^']*'\]", apps)
+rows = re.findall(r"\['(\w+)', '[^']+', '/([\w-]+\.html)[^']*', '([\w-]+)'\]", apps)
+listed = [(k, p) for k, p, _ in rows]
 need({p for _, p in listed} == windows.APPS, f"apps.js lists {sorted(p for _, p in listed)} and tools/windows.py's APPS are {sorted(windows.APPS)}. They are one list.")
 need(not re.search(r"\bfetch\(|XMLHttpRequest|sendBeacon|setItem|sessionStorage|innerHTML|setInterval|setTimeout|requestAnimationFrame", apps),
      "apps.js sends, stores, writes markup from a string or runs a timer. It only draws links.")
@@ -59,6 +63,14 @@ for word, why in (("window.loveTakeBreak", "the bodymind break"), ("window.loveA
     need(word in apps, f"apps.js: the bar has lost {why}.")
 need("window.loveApps.dial" in (ROOT / "love.js").read_text() and "inBar" in (ROOT / "love.js").read_text(), "love.js no longer opens the dial from the apps' bar.")
 need("aria-current" in apps, "apps.js: nothing says which app you are in but its colour.")
+
+# HELP opens each app's own section of the guide, the one its foot links too.
+guide = (ROOT / "cb-guide.html").read_text()
+for key, page, part in rows:
+    need(f'id="{part}"' in guide, f"apps.js: {key}'s Help opens cb-guide.html#{part}, and the guide has no such section.")
+    need(key == "chat" or f'href="cb-guide.html#{part}"' in (ROOT / page).read_text(), f"{page}: its foot and its Help open different parts of the guide.")
+need("dial, help(here)]" in apps, "apps.js: the bar has lost Help.")
+need(code((ROOT / "cb.js").read_text()).count("window.loveApps.help('chat')") == 2, "cb.js: the chat has lost Help from its bar or from You.")
 
 for key, page in listed:
     html = (ROOT / page).read_text()

@@ -3454,7 +3454,9 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
   .cb-apps-bar { display: contents; }
   .cb-apps-bar > .cb-apps { position: sticky; top: 0; z-index: 15; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-steel-2); }
   .cb-apps-bar > .cb-apps > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 4px; }
-  .cb-apps-more { padding: 6px 8px 0; background: var(--cb-bar); }
+  .cb-apps-more { gap: 4px; padding: 6px 8px 0; background: var(--cb-bar); }
+  /* Closer, so Help keeps to the one row on a phone. */
+  .cb-apps-more > .cb-btn { padding-left: 6px; padding-right: 6px; }
   .cb-apps__long { display: none; }
   .cb-apps__short { display: inline; }
   .cb-apps-about { padding: 14px 12px 96px; }
@@ -3462,14 +3464,14 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 /* In the chat: on the bar where it is wide, over the lists on a phone. */
 .cb-apps--row { display: none; }
 @media (min-width: 1000px) {
-  .cb-chat-forums { display: none; }
+  .cb-chat-forums, .cb-radio .cb-help-you { display: none; }
   /* THE CHAT'S BAR IS THE SIZE OF THE OTHER APPS' (Ryan's ask, 2027-01-01), with the
      Office's room round its words and the same line under it. */
   .cb-radio--app .cb-bar { gap: 6px 8px; border-bottom: 2px solid var(--cb-steel-2); }
   .cb-radio--app .cb-bar .cb-btn:not(.cb-icon-btn) { padding-left: 11px; padding-right: 11px; }
 }
 @media (max-width: 999.98px) {
-  .cb-apps--bar { display: none; }
+  .cb-apps--bar, a.cb-help-bar { display: none; }
   .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }
   .cb-apps--row > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 4px; }
 }
