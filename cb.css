@@ -2514,7 +2514,7 @@ button.cb-help-btn[hidden] { display: none; }
 .cb-radio--chat .cb-move, .cb-radio--chat .cb-sizer, .cb-radio--chat .cb-fold, .cb-radio--chat .cb-side,
 .cb-radio--chat .cb-band-btn, .cb-radio--chat .cb-band-now, .cb-radio--chat .cb-here-name { display: none; }
 /* Its call is beside the channel's name there (cb-chan-top), so the room's name row has nothing to show. */
-.cb-radio--chat .cb-name-row:not(.cb-chan-top) { display: none; }
+.cb-radio--chat .cb-name-row:not(.cb-chan-top, .cb-dm-name) { display: none; }
 /* The channel's own head: its name is the part's heading, a size up. */
 .cb-radio--chat .cb-chan-top > .cb-h { font-size: min(calc(19px * min(var(--ease-text, 1), 1.4) * var(--cb-display-scale, 1)), calc(24px * min(var(--ease-text, 1), 1.4))); overflow-wrap: anywhere; }
 .cb-radio--chat .cb-chan-top > .cb-h:focus { outline: none; }
@@ -3560,6 +3560,9 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 .cb-dm-peek { margin: 0; font-size: calc(13px * var(--ease-text, 1)); overflow-wrap: anywhere; }
 .cb-dm-back { justify-self: start; }
 .cb-dm-with { margin: 2px 0 0; }
+/* Who it is with, and the conversation's call at the end of its line (cb.js, dmCallShown). */
+.cb-dm-talk > .cb-dm-name { align-self: stretch; }
+.cb-dm-name .cb-chan-acts > [hidden] { display: none; }
 .cb-dm-with:focus { outline: none; }
 .cb-dm-with:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-dm-state p { margin: 0 0 6px; font-size: calc(14px * var(--ease-text, 1)); }

@@ -280,6 +280,12 @@ def main():
         refuse("the radio offers disappearing messages in a conversation nobody has accepted.")
     if "this.dmStickBtn.hidden = !pics;" not in radio or "if (this.dmLive) acts.appendChild(this.reactBtn(" not in radio:
         refuse("the radio offers Sticker or React in a conversation nobody has accepted.")
+    # Its call is beside its name (2027-01-02), only once accepted, and a group's join never rings by itself.
+    shown = re.search(r"prototype\.dmCallShown = function.*?\n  \};", cb, re.S)
+    if not shown or "this.calls && this.dmCallOk" not in shown.group(0) or "this.dmCallOk = pics;" not in cb:
+        refuse("the radio has no Join the call beside a conversation's name, or offers it before the conversation is accepted.")
+    if "me.dmCallJoin(me.dmWith, false, callB)" not in cb or ":not(.cb-chan-top, .cb-dm-name)" not in (ROOT / "cb.css").read_text():
+        refuse("Join the call in a group rings everybody, or the chat page hides the row it is in.")
     sw = SW.read_text()
     if "d.kind === 'dm'" not in sw or "'/chat.html#cb=messages'" not in sw:
         refuse("cb-sw.js no longer shows a message's notification, or opens Messages from it.")

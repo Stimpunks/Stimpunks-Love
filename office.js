@@ -43,7 +43,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=9b378eb24d', '/office.css?v=15533c4e66'].forEach(function (href) {
+  ['/cb.css?v=c6c21c4741', '/office.css?v=15533c4e66'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;

@@ -171,7 +171,7 @@ function noticeWords(rooms) {
       if (typeof d.to === 'string' && /^group:[A-Za-z0-9_-]{32}$/.test(d.to)) {
         var named = typeof d.name === 'string' && d.name ? 'the group \u201c' + d.name.slice(0, 60) + '\u201d' : 'a group';
         return Promise.resolve({ title: sender + (d.call === true ? ' is ringing ' : d.asked ? ' asks you into ' : ' in ') + named,
-          body: d.call === true ? 'Open the group on the chat page to join: Join call is under the \u2026 beside it.'
+          body: d.call === true ? 'Open the group to join: Join the call is at the top, beside its name.'
             : d.asked ? 'Open Messages on the CB to see who is in it, and to join or say no.'
             : typeof d.text === 'string' && d.text ? d.text
             : d.what === 'picture' ? 'A picture. Open Messages on the CB to see it.'
@@ -182,7 +182,7 @@ function noticeWords(rooms) {
          opens the conversation, where Join call is, as a message does. */
       if (d.call === true) {
         return Promise.resolve({ title: sender + ' opened a call with you',
-          body: 'Open your conversation on the chat page to join it: Join call is under the \u2026 beside it.',
+          body: 'Open your conversation to join it: Join the call is at the top, beside their name.',
           url: '/chat.html#cb=messages', tag: 'cb-dmcall-' + sender, dm: d.handle ? sender : '' });
       }
       return Promise.resolve({ title: d.asked ? sender + ' asks to message you' : sender + ' sent you a message',

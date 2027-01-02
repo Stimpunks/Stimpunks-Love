@@ -2893,7 +2893,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9b378eb24d';
+    sheet.href = '/cb.css?v=c6c21c4741';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -8867,8 +8867,7 @@
   Radio.prototype.dmMenuItems = function (who, r, item, said) {
     var me = this;
     if (this.calls && r.state === 'open') {
-      var inIt = this.dmCallWith && fold(this.dmCallWith) === fold(who) && !!callOpenTag();
-      if (inIt) item('Leave call', function () { window.loveCall.leave(); });
+      if (this.dmInCall(who)) item('Leave call', function () { dmCallsIn().leave(); });
       else {
         item('Join call', function () { me.dmCallJoin(who); });
         // Joining a group's call tells nobody, or everybody joining would ring all the rest.
@@ -8881,22 +8880,61 @@
     }
   };
 
-  Radio.prototype.dmCallJoin = function (who, ring) {
-    var me = this, said = function (t) { me.chatMenuSaid.textContent = t; }, group = isGroup(who), name = dmName(who);
+  /* Where a conversation's call opens: this page, or from the radio's own
+     window the page it came from. It has no name a window of its own could ask
+     for again (call.js, open), so it cannot go where a room's call goes from
+     there (setCall). null where that page has no call window. */
+  function dmCallsIn() {
+    if (!inWindow()) return window.loveCall || null;
+    var w = streetDoc() && streetWindow();
+    return (w && w.loveCall) || null;
+  }
+  // Whether the call open is this conversation's: the call window says who it is with.
+  Radio.prototype.dmInCall = function (who) {
+    var lc = dmCallsIn(), c = lc && lc.current();
+    return !!(who && c && c.with && fold(c.with) === fold(who));
+  };
+  // The buttons beside the name of the conversation on the screen.
+  Radio.prototype.dmCallShown = function () {
+    if (!this.dmCallBtn) return;
+    var inIt = this.dmInCall(this.dmWith), can = this.calls && this.dmCallOk;
+    this.dmCallBtn.hidden = !inIt && !can;
+    var words = inIt ? 'Leave the call' : 'Join the call';
+    if (this.dmCallWords.textContent !== words) this.dmCallWords.textContent = words;
+    this.dmCallBtn.classList.toggle('cb-head-call--in', inIt);
+    this.dmRingBtn.hidden = inIt || !can || !isGroup(this.dmWith);
+  };
+
+  /* back is the button in the conversation it was pressed from: what happens
+     is said there, and it has the keyboard again when the call ends. From the
+     list's menu there is none, and it is said under the list. */
+  Radio.prototype.dmCallJoin = function (who, ring, back) {
+    var me = this, group = isGroup(who), name = dmName(who), lc = dmCallsIn();
+    var said = function (t) {
+      if (!back) me.chatMenuSaid.textContent = t;
+      else if (me.dmWith && fold(me.dmWith) === fold(who)) me.dmTold(t);
+    };
     var withIt = !group ? 'with ' + who : (groupsKnown[who] || {}).name ? 'in ' + name : name;
+    if (!lc) { said('The page this window came from cannot hold a call. Open the conversation on the chat page to join it.'); return; }
+    // A second press while it opens would ring them twice.
+    if (this.dmCallBusy) return;
+    this.dmCallBusy = true;
     said('Opening the call ' + withIt + '\u2026');
-    window.loveCall.open({ tag: 'dm', with: who, ring: !!ring, name: name, title: 'The call ' + withIt }, {
+    lc.open({ tag: 'dm', with: who, ring: !!ring, name: name, title: 'The call ' + withIt }, {
       left: function (why) {
         me.callShown();
         if (why === 'switch') return;
-        me.dmCallWith = null;
         said('You have left the call ' + withIt + '.');
+        if (back && back.getClientRects().length) back.focus();
       }
     }).then(function (r) {
+      me.dmCallBusy = false;
       if (r.status === 401) return me.lost();
-      if (r.ok) me.dmCallWith = who;
       me.callShown();
-      said(r.ok && group ? r.said + (ring ? ' Everybody else in the group is rung, on devices they switched on for calls, unless they muted it.' : ' Nobody was told: say so in the group, or Join and ring everybody.') : r.ok ? r.said + ' ' + who + ' is rung only on devices they switched on for calls from people they message, so say so in your conversation too.' : r.said);
+      var at = r.said;
+      if (r.ok && inWindow()) at = at.replace('at the foot of the page', 'at the foot of the page this window came from');
+      else if (r.ok) at = me.callWhere(at);
+      said(r.ok && group ? at + (ring ? ' Everybody else in the group is rung, on devices they switched on for calls, unless they muted it.' : ' Nobody was told: say so in the group, or leave and press Join and ring everybody.') : r.ok ? at + ' ' + who + ' is rung only on devices they switched on for calls from people they message, so say so in your conversation too.' : at);
     });
   };
 
@@ -13752,7 +13790,7 @@
         if (typeof d.to === 'string' && /^group:[A-Za-z0-9_-]{32}$/.test(d.to)) {
           var named = typeof d.name === 'string' && d.name ? 'the group \u201c' + d.name.slice(0, 60) + '\u201d' : 'a group';
           return Promise.resolve({ title: sender + (d.call === true ? ' is ringing ' : d.asked ? ' asks you into ' : ' in ') + named,
-            body: d.call === true ? 'Open the group on the chat page to join: Join call is under the \u2026 beside it.'
+            body: d.call === true ? 'Open the group to join: Join the call is at the top, beside its name.'
               : d.asked ? 'Open Messages on the CB to see who is in it, and to join or say no.'
               : typeof d.text === 'string' && d.text ? d.text
               : d.what === 'picture' ? 'A picture. Open Messages on the CB to see it.'
@@ -13763,7 +13801,7 @@
            opens the conversation, where Join call is, as a message does. */
         if (d.call === true) {
           return Promise.resolve({ title: sender + ' opened a call with you',
-            body: 'Open your conversation on the chat page to join it: Join call is under the \u2026 beside it.',
+            body: 'Open your conversation to join it: Join the call is at the top, beside their name.',
             url: '/chat.html#cb=messages', tag: 'cb-dmcall-' + sender, dm: d.handle ? sender : '' });
         }
         return Promise.resolve({ title: d.asked ? sender + ' asks to message you' : sender + ' sent you a message',
@@ -15329,7 +15367,33 @@
     var head = this.dmHead = el('h3', 'cb-h3 cb-dm-with');
     head.tabIndex = -1;
     head.id = 'cb-dm-with';
-    talk.appendChild(head);
+    /* THE CONVERSATION'S CALL, beside its name as a channel's is (Ryan's ask,
+       2027-01-02, after looking for it there and missing it in the list's
+       menu): Join the call, or Leave while you are in it, on any radio once
+       the conversation is accepted; and in a group, Join and ring everybody,
+       because joining a group's call tells nobody. See dmCallShown. */
+    var nameRow = el('div', 'cb-name-row cb-dm-name');
+    nameRow.appendChild(head);
+    var acts = el('div', 'cb-chan-acts');
+    var callB = this.dmCallBtn = el('button', 'cb-btn cb-head-call');
+    callB.type = 'button';
+    callB.hidden = true;
+    var callArt = appIcon('call');
+    callArt.setAttribute('class', 'cb-head-call__art');
+    callB.appendChild(callArt);
+    callB.appendChild(this.dmCallWords = el('span', null, 'Join the call'));
+    callB.addEventListener('click', function () {
+      if (me.dmInCall(me.dmWith)) dmCallsIn().leave();
+      else me.dmCallJoin(me.dmWith, false, callB);
+    });
+    var ringB = this.dmRingBtn = el('button', 'cb-btn', 'Join and ring everybody');
+    ringB.type = 'button';
+    ringB.hidden = true;
+    ringB.addEventListener('click', function () { me.dmCallJoin(me.dmWith, true, callB); });
+    acts.appendChild(callB);
+    acts.appendChild(ringB);
+    nameRow.appendChild(acts);
+    talk.appendChild(nameRow);
     this.dmState = el('div', 'cb-dm-state');
     talk.appendChild(this.dmState);
     // Disappearing messages, said above the messages while they are on.
@@ -15750,6 +15814,8 @@
     this.dmFirst = true;
     this.dmState.textContent = '';
     this.dmForm.hidden = true;
+    this.dmCallOk = false;
+    this.dmCallShown();
     this.dmLcd.hidden = true;
     this.dmBlockRow.textContent = '';
     this.dmGoRow.open = false;
@@ -15840,6 +15906,8 @@
     // So with a reply.
     if (!pics) this.dmReplyStop();
     this.dmLive = pics;
+    this.dmCallOk = pics;
+    this.dmCallShown();
     this.dmGoDraw(b, pics);
     var msgs = Array.isArray(b.messages) ? b.messages : [];
     this.dmDrawLog(msgs);
@@ -19833,7 +19901,9 @@
     // out into its own window from this room or any visit to it. In the forums
     // the page can have moved to another category under a call that stays up,
     // which is that category's call and not this one's.
-    var on = !!(open && open !== WORLD_CALL && (!here || open === here.tag)) || !!(away && here && away.tag === here.tag);
+    // And a conversation's call is no room's (dmCallShown).
+    var cur = open && window.loveCall.current ? window.loveCall.current() : null;
+    var on = !!(open && open !== WORLD_CALL && !(cur && cur.with) && (!here || open === here.tag)) || !!(away && here && away.tag === here.tag);
     var world = open === WORLD_CALL || !!(away && away.tag === WORLD_CALL);
     this.showWinBtn.hidden = !away;
     // In the World room its call is the World call, and Join World call is its button.
@@ -19853,6 +19923,8 @@
     this.headCall.hidden = wb.hidden;
     this.headCallWords.textContent = inIt ? 'Leave the call' : 'Join the call';
     this.headCall.classList.toggle('cb-head-call--in', inIt);
+    // And beside a conversation's name, its own.
+    this.dmCallShown();
     // A window that has just opened gets its who-is-in-the-call line at once.
     if (this.present) this.presenceShown();
     // An event's card says when you are in its call (evCallPart).
@@ -19860,6 +19932,17 @@
     if (inApp()) this.appCall();
     else this.lineCall();
     this.meCallShown();
+  };
+
+  // Where the call that has just opened is, in the words call.js answered with.
+  Radio.prototype.callWhere = function (said) {
+    // In the chat app on a phone the call is on its own tab, not at the foot of the page.
+    if (this.appCallOn) said = said.replace('The call is open at the foot of the page.', 'The call is on the Call tab, and it goes on while another tab is shown.');
+    // On a wide window it is in the middle, with the chat beside it.
+    else if (this.besideOn) said = said.replace('The call is open at the foot of the page.', 'The call is in the middle, with the chat beside it; Chat and In this channel, over that column, switch what it shows.');
+    // In a room on a wide window it stands under the room's screen.
+    else if (this.underBox && !this.underBox.slot.hidden) said = said.replace('The call is open at the foot of the page.', 'The call is under ' + this.underBox.name + '. Scrolled away from it, it is a window in the corner.');
+    return said;
   };
 
   /* One call at a time: joining the World call leaves this room's, and the
@@ -19911,12 +19994,7 @@
       // Said every time, because it is the thing about the World call that
       // nobody would guess: it is not a room's, and it still ends with the page.
       var said = r.said;
-      // In the chat app on a phone the call is on its own tab, not at the foot of the page.
-      if (r.ok && me.appCallOn) said = said.replace('The call is open at the foot of the page.', 'The call is on the Call tab, and it goes on while another tab is shown.');
-      // On a wide window it is in the middle, with the chat beside it.
-      else if (r.ok && me.besideOn) said = said.replace('The call is open at the foot of the page.', 'The call is in the middle, with the chat beside it; Chat and In this channel, over that column, switch what it shows.');
-      // In a room on a wide window it stands under the room's screen.
-      else if (r.ok && me.underBox && !me.underBox.slot.hidden) said = said.replace('The call is open at the foot of the page.', 'The call is under ' + me.underBox.name + '. Scrolled away from it, it is a window in the corner.');
+      if (r.ok) said = me.callWhere(said);
       me.tell(world && r.ok ? said + ' Going to another room hangs up, because every room is a page of its own.' : said);
     });
   };
@@ -20636,7 +20714,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9b378eb24d';
+    sheet.href = '/cb.css?v=c6c21c4741';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21148,7 +21226,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9b378eb24d';
+    sheet.href = '/cb.css?v=c6c21c4741';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21231,7 +21309,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=9b378eb24d';
+    sheet.href = '/cb.css?v=c6c21c4741';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

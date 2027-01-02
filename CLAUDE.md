@@ -5476,7 +5476,11 @@ name is never a room**: `roomAllows` refuses it and `callEventRoom` ignores it, 
 never on Who's online. **Opening it rings the other person** (Ryan's ask, the same day): `notifyDmCall`, from `/cb/call`
 after the token, to their devices switched on for `ringing` (off until switched on), saying who and nothing else, as a
 `dm` payload with `call: true`, which opens the conversation. It rings whoever opens it, the second person included,
-because nothing records who is in the call. The friendly edits are a who-is-in-it line "so the second person is not
+because nothing records who is in the call. **The same call is beside the name in the conversation itself**, on every
+radio (Ryan's ask, 2027-01-02, after missing it in the menu; `dmCallShown`, `dmCallJoin`), and whether you are in it is
+read off `loveCall.current().with`, never remembered by the radio. In a group **Join and ring everybody** is a button of
+its own. From the radio's own window it opens in the page that window came from (`dmCallsIn`), because it cannot pop
+out. The friendly edits are a who-is-in-it line "so the second person is not
 rung", which is a record kept of two people, and a ring that starts on.
 
 **BACK AND FORWARD ON THE CHAT PAGE ARE THE TAB'S HISTORY, AND A STEP HOLDS NO NAME.** Ryan's ask, 2026-10-29: two
