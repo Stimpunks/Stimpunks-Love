@@ -11,6 +11,8 @@
    loveApps.help(here)      Help, a link to that app's own section of the CB guide
                             (Ryan's ask, 2027-01-02). Last on the bar; the chat
                             puts it on its bar and under You itself (cb.js).
+   loveApps.street()        ← Street, the way back, on every bar; the chat puts it
+                            on its own (cb.js; Ryan's ask, 2027-01-02).
    loveApps.about(box)      the page's own line about who can open it and what
                             it keeps, moved to the foot of the app: one copy.
    loveApps.know(me)        what the server said this pass reaches.
@@ -87,12 +89,16 @@
     return a;
   }
 
+  function street() {
+    var a = el('a', 'cb-btn cb-apps__link backlink', '← Street');
+    a.href = '/';
+    a.title = 'Back to the street';
+    return a;
+  }
+
   function bar(here) {
     var box = el('div', 'cb-apps-bar'), more = el('div', 'cb-apps-more');
     box.appendChild(nav(here));
-    var home = el('a', 'cb-btn cb-apps__link backlink', '← Street');
-    home.href = '/';
-    home.title = 'Back to the street';
     // Break on a phone, the word the folded radio has for it, so the three keep to one row.
     var rest = el('button', 'cb-btn');
     rest.setAttribute('aria-label', 'Bodymind break');
@@ -104,7 +110,7 @@
     var dial = window.loveApps.dial = el('button', 'cb-btn', 'Glitter dial');
     dial.type = 'button';
     dial.setAttribute('aria-expanded', 'false');
-    [home, rest, dial, help(here)].forEach(function (x) { more.appendChild(x); });
+    [street(), rest, dial, help(here)].forEach(function (x) { more.appendChild(x); });
     box.appendChild(more);
     return box;
   }
@@ -135,6 +141,7 @@
     nav: nav,
     bar: bar,
     help: help,
+    street: street,
     about: about,
     dial: null,
     know: function (me) {

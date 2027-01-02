@@ -3519,14 +3519,15 @@ body.cb-appwin :focus-visible { outline: 3px solid var(--cb-amber); outline-offs
 /* In the chat: on the bar where it is wide, over the lists on a phone. */
 .cb-apps--row { display: none; }
 @media (min-width: 1000px) {
-  .cb-chat-forums, .cb-radio .cb-help-you { display: none; }
+  a.cb-street-icon, .cb-radio .cb-help-you { display: none; }
+  .cb-radio .cb-street-words { margin-left: 8px; }
   /* THE CHAT'S BAR IS THE SIZE OF THE OTHER APPS' (Ryan's ask, 2027-01-01), with the
      Office's room round its words and the same line under it. */
   .cb-radio--app .cb-bar { gap: 6px 8px; border-bottom: 2px solid var(--cb-steel-2); }
   .cb-radio--app .cb-bar .cb-btn:not(.cb-icon-btn) { padding-left: 11px; padding-right: 11px; }
 }
 @media (max-width: 999.98px) {
-  .cb-apps--bar, a.cb-help-bar { display: none; }
+  .cb-apps--bar, a.cb-help-bar, .cb-radio .cb-street-words { display: none; }
   .cb-radio--app[data-pane="chans"] .cb-set--parts > .cb-apps--row { display: flex; flex: none; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-case); }
   .cb-apps--row > .cb-apps__link { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px 4px; }
 }

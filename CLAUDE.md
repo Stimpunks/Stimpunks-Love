@@ -5270,7 +5270,7 @@ nothing new, and a listen per channel would tell us where everybody is reading.
 **THE TOP OF THE CHAT'S MIDDLE IS KEPT TO THREE ROWS, BECAUSE EVERY ROW THERE IS A ROW OF MESSAGES.** Ryan's ask, 2026-12-30: on a wide
 window Search is one row (its heading and label for a screen reader, `How to search` first under Filters), the channel's name has its buttons
 beside it, and what it is for shares a line with Go to the room and More, a moderator's Edit description under More (`chatAboutFit`). Forums is
-an icon on the chat page's bar and the World room's line is under Who's around; elsewhere the radio's bar is full, so both lines stay under the
+on the switcher and the World room's line is under Who's around; elsewhere the radio's bar is full, so both lines stay under the
 channel. The friendly edit is one more helpful line under the channel's name.
 
 **THE STRIP UNDER THE CHAT'S CHANNELS IS A SHORTCUT, AND IT NEVER SAYS WHAT IT CANNOT KNOW.** Ryan's ask and choice, 2026-12-30, after
@@ -5376,6 +5376,8 @@ the way back to the street, the bodymind break and the Glitter dial, whose box `
 `loveApps.dial`. **The four still scroll as pages**, because `steps.js` goes back by how far down the page was; `apps.css` is only the ground
 behind them, and `scroll-padding-top` keeps what is brought into view out from under the switcher. One Dock app holds all five, because Safari
 gives every Dock app its own storage and its own sign-on. **Help** (2027-01-02) is on every bar and under You in a narrow chat, and opens that app's own section of `cb-guide.html`, named in `apps.js`'s `APPS` and the same one its foot links.
+**← Street is on the chat's bar too** (Ryan's choice, 2027-01-02, `loveApps.street`): in words on a wide window, where Enlarge the chat became a
+picture to make the room, and a road on a phone in place of the Forums icon, because that bar is full. The friendly edit is the Forums icon back beside it.
 The friendly edits are **links of an app's own to the others on its bar**, **the
 heading and sign-off back "so it explains itself"** (each page's one line is at the app's foot), and **the break or the dial dropped "since the
 radio has them"**, which leaves somebody not signed on with neither. No notification sounds: that is open in `DECISIONS.md`.

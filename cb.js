@@ -1480,24 +1480,28 @@
     toChatBar.appendChild(barIcon('chat'));
     toChatBar.hidden = chat;
     name.appendChild(toChatBar);
-    /* THE FORUMS, on the chat page's bar (Ryan's ask, 2026-12-30), where a
-       line under the channel's name used to take a row from the messages.
-       Everywhere else the bar is full and the line stays. */
-    if (chat) {
-      var toForums = el('a', 'cb-tp cb-tp--icon cb-chat-bar cb-chat-forums');
-      toForums.href = '/forum.html';
-      toForums.setAttribute('aria-label', 'Forums');
-      toForums.title = 'Forums: for what needs longer than a channel';
-      toForums.appendChild(barIcon('forums'));
-      name.appendChild(toForums);
+    if (chat && window.loveApps) {
       /* THE CB'S APPS (apps.js; Ryan's ask, 2026-12-31): the switcher Tasks,
          the Office, the Desk and the forums have, on a wide window where the
-         bar has room for it, in the place of the icon above. On a phone the
-         bar is full, so it heads the Channels tab instead (railMake). */
-      if (window.loveApps) {
-        var apps = window.loveApps.nav('chat');
-        apps.classList.add('cb-apps--bar');
-        name.appendChild(apps);
+         bar has room for it. On a phone the bar is full, so it heads the
+         Channels tab instead (railMake). */
+      var apps = window.loveApps.nav('chat');
+      apps.classList.add('cb-apps--bar');
+      name.appendChild(apps);
+      /* THE WAY BACK TO THE STREET, as the other four have it (Ryan's ask,
+         2027-01-02): in words beside the switcher on a wide window, where
+         Enlarge the chat became a picture to make the room, and a road on a
+         phone, where the Forums icon was, because the switcher has Forums. */
+      if (window.loveApps.street) {
+        var toStreet = window.loveApps.street();
+        toStreet.classList.add('cb-street-words');
+        name.appendChild(toStreet);
+        var road = window.loveApps.street();
+        road.className = 'cb-tp cb-tp--icon cb-chat-bar cb-street-icon backlink';
+        road.textContent = '';
+        road.setAttribute('aria-label', 'Back to the street');
+        road.appendChild(roadIcon());
+        name.appendChild(road);
       }
     }
     /* SETTINGS ON THE BAR, WHERE IT FITS (Ryan's call, 2026-12-29): at Large and
@@ -1594,8 +1598,9 @@
       this.histSaid.setAttribute('role', 'status');
       hist.appendChild(this.histSaid);
       bar.appendChild(hist);
-      var big = this.bigBtn = el('button', 'cb-btn cb-big-btn', 'Enlarge the chat');
+      var big = this.bigBtn = el('button', 'cb-btn cb-icon-btn cb-big-btn');
       big.type = 'button';
+      this.bigSays();
       big.addEventListener('click', function () { me.setBig(!me.big); });
       bar.appendChild(big);
       var dim = this.bigDim = el('div', 'cb-big-dim');
@@ -2893,7 +2898,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=c6c21c4741';
+    sheet.href = '/cb.css?v=aeb5dab649';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -7243,6 +7248,17 @@
     return false;
   };
 
+  // A picture since 2027-01-02, when the words made room for ← Street. Its name says which way it goes.
+  Radio.prototype.bigSays = function () {
+    var b = this.bigBtn, says = this.big ? (inApp() ? 'Show every column' : 'Back into the page') : 'Enlarge the chat';
+    b.setAttribute('aria-label', says);
+    b.title = says;
+    b.textContent = '';
+    b.appendChild(this.big
+      ? lineIcon(['M8 3.5V8H3.5', 'M12 3.5V8h4.5', 'M8 16.5V12H3.5', 'M12 16.5V12h4.5'], '2')
+      : lineIcon(['M3.5 8V3.5H8', 'M16.5 8V3.5H12', 'M3.5 12v4.5H8', 'M16.5 12v4.5H12'], '2'));
+  };
+
   /* ENLARGED OR IN THE PAGE (see the bar's Enlarge the chat). The host keeps
      the height the radio had, so the page does not close up under it while
      it is out and is where it was when it comes back; a log that was at its
@@ -7261,7 +7277,7 @@
     this.box.classList.toggle('cb-radio--big', this.big);
     this.bigDim.classList.toggle('cb-big-dim--on', this.big);
     // In the app there is no page: enlarged is the middle alone, and back is every column.
-    this.bigBtn.textContent = this.big ? (inApp() ? 'Show every column' : 'Back into the page') : 'Enlarge the chat';
+    this.bigSays();
     logs.forEach(function (l) { l.scrollTop = l.scrollHeight; });
     if (this.thread) this.threadAgain(this.thread.dm);
     // A call beside the chat goes back to being a window while it is enlarged.
@@ -12626,13 +12642,20 @@
   }
   // A question mark in a ring, for Help on the chat's bar. Here for cheerIcon's reason.
   function helpIcon() {
+    return lineIcon(['M10 1.9a8.1 8.1 0 1 0 0 16.2a8.1 8.1 0 1 0 0-16.2', 'M7.6 7.9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.8', 'M10 14.5v.1'], '1.9');
+  }
+  // The street: a road going away, its line down the middle.
+  function roadIcon() {
+    return lineIcon(['M7.2 3 2.8 17', 'M12.8 3l4.4 14', 'M10 3.5v2.2', 'M10 8.8v2.6', 'M10 14.4V17'], '2');
+  }
+  function lineIcon(ds, w) {
     var svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('viewBox', '0 0 20 20');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     svg.setAttribute('class', 'cb-icon-btn__art');
-    ['M10 1.9a8.1 8.1 0 1 0 0 16.2a8.1 8.1 0 1 0 0-16.2', 'M7.6 7.9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.8', 'M10 14.5v.1'].forEach(function (d) {
-      var e = document.createElementNS(SVGNS, 'path'), at = { d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' };
+    ds.forEach(function (d) {
+      var e = document.createElementNS(SVGNS, 'path'), at = { d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
       for (var k in at) e.setAttribute(k, at[k]);
       svg.appendChild(e);
     });
@@ -20714,7 +20737,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=c6c21c4741';
+    sheet.href = '/cb.css?v=aeb5dab649';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21226,7 +21249,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=c6c21c4741';
+    sheet.href = '/cb.css?v=aeb5dab649';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21309,7 +21332,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=c6c21c4741';
+    sheet.href = '/cb.css?v=aeb5dab649';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

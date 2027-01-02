@@ -59,7 +59,7 @@ team = re.search(r"var TEAM = \[([^\]]*)\]", apps)
 see = re.search(r"TASK_SEE\s*=\s*\[([^\]]*)\]", lib)
 roles = lambda m: set(re.findall(r"['\"]([\w-]+)['\"]", m.group(1))) if m else None
 need(team and see and roles(team) == roles(see) | {"administrator"}, "apps.js: TEAM is not who lib.mjs's TASK_SEE lets read tasks and the office, with administrators.")
-for word, why in (("window.loveTakeBreak", "the bodymind break"), ("window.loveApps.dial", "the Glitter dial"), ("home.href = '/'", "the way back to the street")):
+for word, why in (("window.loveTakeBreak", "the bodymind break"), ("window.loveApps.dial", "the Glitter dial"), ("[street(), rest, dial", "the way back to the street")):
     need(word in apps, f"apps.js: the bar has lost {why}.")
 need("window.loveApps.dial" in (ROOT / "love.js").read_text() and "inBar" in (ROOT / "love.js").read_text(), "love.js no longer opens the dial from the apps' bar.")
 need("aria-current" in apps, "apps.js: nothing says which app you are in but its colour.")
@@ -71,6 +71,13 @@ for key, page, part in rows:
     need(key == "chat" or f'href="cb-guide.html#{part}"' in (ROOT / page).read_text(), f"{page}: its foot and its Help open different parts of the guide.")
 need("dial, help(here)]" in apps, "apps.js: the bar has lost Help.")
 need(code((ROOT / "cb.js").read_text()).count("window.loveApps.help('chat')") == 2, "cb.js: the chat has lost Help from its bar or from You.")
+
+# ← STREET IS ON THE CHAT'S BAR at every width: words on a wide window, a road on a narrow one.
+chat_js, chat_css = code((ROOT / "cb.js").read_text()), re.sub(r"/\*.*?\*/", "", (ROOT / "cb.css").read_text(), flags=re.S)
+need(chat_js.count("window.loveApps.street()") == 2 and "'Back to the street'" in chat_js, "cb.js: the chat's bar has lost ← Street, or its road has no name.")
+need(re.search(r"min-width: 1000px\) \{\s*a\.cb-street-icon\b", chat_css) and re.search(r"max-width: 999\.98px\) \{\s*[^{}]*\.cb-street-words \{ display: none", chat_css),
+     "cb.css: the chat must show ← Street in words or as a road, one of them at every width.")
+need("'Show every column'" in chat_js and "b.setAttribute('aria-label', says)" in chat_js, "cb.js: Enlarge the chat is a picture, so it must say its name.")
 
 for key, page in listed:
     html = (ROOT / page).read_text()
