@@ -3028,6 +3028,12 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
   .cb-radio--app.cb-radio--thread.cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col.cb-col--thread { grid-row: 2 / -1; }
   .cb-radio--app.cb-radio--thread.cb-radio--beside:not([data-side="chat"]):not(.cb-radio--big) .cb-set--parts > .cb-col.cb-col--thread { display: none; }
 }
+/* HELP OPEN BESIDE THE CHAT (help.js; Ryan's ask, 2027-01-02) stands where In this
+   channel does, until the window is wide enough for all four. */
+@media (min-width: 1000px) and (max-width: 1599.98px) {
+  :host([data-help]) .cb-radio--app:not(.cb-radio--big):not(.cb-radio--beside):not(.cb-radio--thread) .cb-set--parts > :is(.cb-col--c, .cb-col--d) { display: none; }
+  :host([data-help]) .cb-radio--app:not(.cb-radio--big):not(.cb-radio--beside):not(.cb-radio--thread).cb-radio--full:not(.cb-radio--folded) .cb-set--parts { grid-template-columns: minmax(18.5rem, 1fr) minmax(0, 2fr); }
+}
 @media (max-width: 999.98px) {
   .cb-radio--app.cb-radio--thread[data-pane="chat"] .cb-set--parts > .cb-col--b { display: none; }
   .cb-radio--app.cb-radio--thread[data-pane="chat"] .cb-set--parts > .cb-col.cb-col--thread {
@@ -3471,7 +3477,7 @@ body.cb-appwin {
 /* The dock is the screen and has the case's ground of its own, so a
    low-stimulation mode finds it already a ground and covers nothing new. */
 body.cb-appwin [data-cb-dock] {
-  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; overflow-y: auto;
+  position: fixed; top: 0; left: 0; right: var(--cb-help-w, 0px); height: 100vh; height: 100dvh; overflow-y: auto;
   background: var(--cb-case);
 }
 body.cb-appwin [data-cb-dock] > p { max-width: 40em; margin: 0; padding: 24px 16px; }

@@ -5376,6 +5376,10 @@ the way back to the street, the bodymind break and the Glitter dial, whose box `
 `loveApps.dial`. **The four still scroll as pages**, because `steps.js` goes back by how far down the page was; `apps.css` is only the ground
 behind them, and `scroll-padding-top` keeps what is brought into view out from under the switcher. One Dock app holds all five, because Safari
 gives every Dock app its own storage and its own sign-on. **Help** (2027-01-02) is on every bar and under You in a narrow chat, and opens that app's own section of `cb-guide.html`, named in `apps.js`'s `APPS` and the same one its foot links.
+**It opens beside the app, never in its place** (Ryan's choice, the same day, over a modal; `help.js`, `help.css`), because leaving the chat loses an unsent message and a
+modal covers the button the guide is describing. It reads its section off `cb-guide.html` on the press, so **the guide stays the one copy**, and **finds a section by its `h2[id]`, a child of
+`<main>`**, so a heading put inside a wrapper there is lost to it. `--cb-help-w` is the room the app gives up, and `loveHelp.room` what the radio and a call keep clear of; with under
+800px left for the app it is a modal over the whole window. The friendly edits are a modal at every width, the guide in a frame, and a second, shorter help text written for the panel.
 **← Street is on the chat's bar too** (Ryan's choice, 2027-01-02, `loveApps.street`): in words on a wide window, where Enlarge the chat became a
 picture to make the room, and a road on a phone in place of the Forums icon, because that bar is full. The friendly edit is the Forums icon back beside it.
 The friendly edits are **links of an app's own to the others on its bar**, **the

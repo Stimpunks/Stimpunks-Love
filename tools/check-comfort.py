@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice", "bodymind-break"]
+SHEETS = ["cb", "forum", "tasks", "office", "desk", "home", "directory", "profile-page", "social", "join", "notice", "bodymind-break", "help"]
 FULL = re.compile(r"\.cb-call--(small|stamp)|\.pf-fx|\.cb-swatch")
 # The pictures on the bars, the tabs, the rail and a message, which grow with the words beside them.
 ICONS = re.compile(r"\.cb-(home__art|icon-btn__art|sets-btn__art|ico__art|head-call__art|chan-call svg|online-face|rail__btn > svg)$")

@@ -18,7 +18,9 @@ that took away, so none of it goes missing by a tidy edit:
     and how it works, are at the foot of the app, from one copy on the page.
 
   · HELP OPENS THE APP'S OWN SECTION of the CB guide (2027-01-02), on every bar,
-    and under You in the chat where the bar has no room.
+    and under You in the chat where the bar has no room. It opens BESIDE the app
+    (help.js), not in its place and not as a modal over it where both fit, and it
+    reads the guide's own page, so there is one copy of the words.
 
 The friendly edits are the page's heading and sign-off back "so it explains
 itself", a sixth app that is a room (a room is a place, and the teleporter and
@@ -72,6 +74,21 @@ for key, page, part in rows:
 need("dial, help(here)]" in apps, "apps.js: the bar has lost Help.")
 need(code((ROOT / "cb.js").read_text()).count("window.loveApps.help('chat')") == 2, "cb.js: the chat has lost Help from its bar or from You.")
 
+# BESIDE THE APP: a press never leaves it, and the words are the guide's.
+helps = code((ROOT / "help.js").read_text())
+need("s.src = '/help.js'" in apps and "opens(a)" in apps and "e.metaKey" in apps, "apps.js: Help leaves the app, or a press with a key held no longer opens the guide as a link does.")
+need("'/cb-guide.html'" in helps and helps.count("fetch(") == 1 and "fetch(GUIDE)" in helps, "help.js: it must read the guide's own page, and ask for nothing else.")
+need("box.show()" in helps and "box.showModal()" in helps and "'Escape'" in helps and "from.focus(" in helps, "help.js: beside the app where there is room, over it where there is not, Escape closes it, and the keyboard goes back to Help.")
+need(not re.search(r"innerHTML|outerHTML|insertAdjacent|localStorage|sessionStorage|setInterval|setTimeout|requestAnimationFrame|scrollIntoView", helps), "help.js: it writes markup from a string, keeps something, runs a timer, or can scroll the app behind it.")
+for sheet in ("apps.css", "cb.css"):
+    need("var(--cb-help-w, 0px)" in (ROOT / sheet).read_text(), f"{sheet}: the app no longer makes room for Help, which would cover it.")
+need("window.loveHelp.room" in code((ROOT / "call.js").read_text()), "call.js: the radio and a call would stand over Help.")
+look = re.sub(r"/\*.*?\*/", "", (ROOT / "help.css").read_text(), flags=re.S)
+need(not re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|transition|animation", look), "help.css: a colour that is not the CB's, or something that moves.")
+main = guide[guide.index("<main"):guide.index("</main>")]
+for key, page, part in rows:
+    need(re.search(rf'\n  <h2 id="{part}"', main), f"cb-guide.html: #{part} is not a heading straight under <main>, which is where help.js looks for a section.")
+
 # ← STREET IS ON THE CHAT'S BAR at every width: words on a wide window, a road on a narrow one.
 chat_js, chat_css = code((ROOT / "cb.js").read_text()), re.sub(r"/\*.*?\*/", "", (ROOT / "cb.css").read_text(), flags=re.S)
 need(chat_js.count("window.loveApps.street()") == 2 and "'Back to the street'" in chat_js, "cb.js: the chat's bar has lost ← Street, or its road has no name.")
@@ -99,7 +116,7 @@ need("window.loveApps.know(me);" in code((ROOT / "forum.js").read_text()), "foru
 need(code((ROOT / "cb.js").read_text()).count("window.loveApps.nav('chat')") == 2, "cb.js: the chat has lost the switcher from its bar or from a phone's Channels tab.")
 need("overflow: hidden" not in re.sub(r"\.cb-apppage__h \{[^}]*\}", "", css), "apps.css: the page no longer scrolls, and steps.js puts a view back by how far down the page was.")
 need("scroll-padding-top" in css, "apps.css: what is brought into view would stop under the switcher.")
-need(set(re.findall(r"var\((--[\w-]+)", css)) <= {"--cb-case", "--cb-steel", "--cb-amber", "--ease-text"} and not re.search(r"#[0-9a-fA-F]{3,8}\b(?![^{]*\{)|rgba?\(", css), "apps.css: a colour that is not the CB's.")
+need(set(re.findall(r"var\((--[\w-]+)", css)) <= {"--cb-case", "--cb-steel", "--cb-amber", "--ease-text", "--cb-help-w"} and not re.search(r"#[0-9a-fA-F]{3,8}\b(?![^{]*\{)|rgba?\(", css), "apps.css: a colour that is not the CB's.")
 
 if bad:
     print("REFUSING:")

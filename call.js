@@ -159,11 +159,13 @@
     // A margin is room kept beside the box for what hangs off its sides: a
     // radio theme's side drawings, which the radio says it has.
     var side = EDGE + (this.margin ? this.margin() : 0);
-    var maxX = Math.max(side, window.innerWidth - b.offsetWidth - side);
+    // Help open down the right (help.js) is that much less window.
+    var help = window.loveHelp ? window.loveHelp.room : 0;
+    var maxX = Math.max(side, window.innerWidth - help - b.offsetWidth - side);
     var maxY = Math.max(EDGE, window.innerHeight - b.offsetHeight - EDGE);
     var x = Math.min(Math.max(side, s.x == null ? HOME : s.x), maxX);
     var y = Math.min(Math.max(EDGE, s.y == null ? HOME : s.y), maxY);
-    b.style[this.side] = x + 'px';
+    b.style[this.side] = x + (this.side === 'right' ? help : 0) + 'px';
     b.style.bottom = y + 'px';
     return { x: x, y: y };
   };
@@ -402,7 +404,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=aeb5dab649';
+    sheet.href = '/cb.css?v=6ecff6f78e';
     root.appendChild(sheet);
     var box = el('section', 'cb-call' + (whole ? ' cb-call--whole' : ''));
     box.setAttribute('aria-label', here.title || 'Call in ' + here.name);

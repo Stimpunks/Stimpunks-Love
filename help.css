@@ -1,0 +1,48 @@
+/* =============================================================================
+   Help, beside the app (help.js; Ryan's ask, 2027-01-02). In a shadow root with
+   cb.css, in the app's own theme: the case, the bar, its steel and its two
+   ambers, every pair one cb.css already makes. Nothing in it moves.
+   ============================================================================= */
+.hp {
+  position: fixed; z-index: 88; top: 0; right: 0; bottom: 0; left: auto;
+  width: var(--cb-help-w, 400px); height: auto; max-width: none; max-height: none;
+  margin: 0; padding: 0; box-sizing: border-box;
+  border: 0; border-left: 2px solid var(--cb-steel-2);
+  background: var(--cb-case); color: var(--cb-steel);
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.5 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+}
+.hp[open] { display: flex; flex-direction: column; }
+/* Where there is no room beside the app, the whole window. */
+.hp--over { left: 0; width: 100%; border-left: 0; }
+.hp *, .hp *::before, .hp *::after { box-sizing: border-box; }
+.hp a { color: var(--cb-amber); }
+.hp :focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.hp-body :focus:not(:focus-visible), .hp-body:focus:not(:focus-visible) { outline: none; }
+.hp-body:focus-visible { outline-offset: -3px; }
+.hp-head { flex: none; display: grid; gap: 8px; padding: 8px 12px 10px; background: var(--cb-bar); border-bottom: 2px solid var(--cb-steel-2); }
+.hp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; min-width: 0; }
+.hp-name { margin: 0; font-size: calc(18px * var(--ease-text, 1)); line-height: 1.25; }
+.hp-pick { flex: 1 1 9em; width: auto; }
+.hp-said, .hp-foot { flex: none; margin: 0; padding: 10px 14px; }
+.hp-said:empty { display: none; }
+.hp-foot { font-size: calc(14px * var(--ease-text, 1)); border-top: 2px solid var(--cb-bar); }
+.hp-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; overflow-wrap: break-word; }
+.hp--over > .hp-body > * { max-width: 44em; }
+.hp-body h2, .hp-body h3 { margin: 1.3em 0 .4em; line-height: 1.25; }
+.hp-body h2 { font-size: calc(22px * var(--ease-text, 1)); }
+.hp-body h3 { font-size: calc(18px * var(--ease-text, 1)); }
+.hp-body > :first-child { margin-top: 0; }
+.hp-body p { margin: 0 0 .9em; }
+.hp-body ul { margin: 0 0 .9em; padding-left: 1.2em; }
+.hp-body li { margin: 0 0 .4em; }
+.hp-body :is(b, strong, th) { font-weight: var(--ease-bold, 700); }
+.hp-body :is(kbd, code) { font: inherit; font-weight: var(--ease-bold, 700); }
+/* A table's rows, each its name and then its words. */
+.hp-body :is(table, tbody, tr, td) { display: block; }
+.hp-body thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hp-body table { position: relative; margin: 0 0 1em; }
+.hp-body tr { padding: 10px 0; border-top: 2px solid var(--cb-bar); }
+.hp-body td { padding: 0; }
+.hp-body td + td { margin-top: 4px; }
+.hp-body td:first-child:not(:last-child) { font-weight: var(--ease-bold, 700); }
+@media print { .hp { display: none; } }

@@ -7,8 +7,9 @@
    ============================================================================= */
 /* The switcher stays at the top of the window, so whatever is brought into view stops under it. */
 html:has(> body.cb-apppage) { scroll-padding-top: calc(64px * var(--ease-text, 1)); background: var(--cb-case); }
+/* Help open beside the app takes its width (help.js). */
 body.cb-apppage {
-  margin: 0; background: var(--cb-case); color: var(--cb-steel);
+  margin: 0; padding-right: var(--cb-help-w, 0px); background: var(--cb-case); color: var(--cb-steel);
   font: calc(16px * var(--ease-text, 1))/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 /* Before the app is up, or with no script: the page's own few words. */

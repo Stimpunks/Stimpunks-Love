@@ -9,7 +9,8 @@
                             street, Bodymind break and the Glitter dial, which
                             were in the page's nav line. For the four pages.
    loveApps.help(here)      Help, a link to that app's own section of the CB guide
-                            (Ryan's ask, 2027-01-02). Last on the bar; the chat
+                            (Ryan's ask, 2027-01-02), which a press opens beside
+                            the app instead of leaving it (help.js). Last on the bar; the chat
                             puts it on its bar and under You itself (cb.js).
    loveApps.street()        ← Street, the way back, on every bar; the chat puts it
                             on its own (cb.js; Ryan's ask, 2027-01-02).
@@ -81,12 +82,31 @@
     return box;
   }
 
+  // The guide beside the app (help.js), asked for on the first press of Help.
+  function beside(a) {
+    if (window.loveHelp) { window.loveHelp.open(a); return; }
+    var s = el('script');
+    s.src = '/help.js';
+    s.addEventListener('load', function () { window.loveHelp.open(a); });
+    s.addEventListener('error', function () { s.remove(); location.href = a.href; });
+    document.head.appendChild(s);
+  }
+
+  function opens(a) {
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      beside(a);
+    });
+    return a;
+  }
+
   // It says it is the guide, because the forums' Help desk is where people answer.
   function help(here) {
     var a = el('a', 'cb-btn cb-apps__link', 'Help');
     APPS.forEach(function (x) { if (x[0] === here) a.href = '/cb-guide.html#' + x[3]; });
     a.title = 'Help: the CB guide';
-    return a;
+    return opens(a);
   }
 
   function street() {
@@ -133,6 +153,8 @@
     var p = document.querySelector('[data-app-about]');
     if (!p) return;
     p.className = 'cb-apps-about';
+    var how = p.querySelector('a[href^="cb-guide.html#"]');
+    if (how) opens(how);
     box.appendChild(p);
     ground(box.getRootNode());
   }
