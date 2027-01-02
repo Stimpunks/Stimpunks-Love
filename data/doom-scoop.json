@@ -114,54 +114,54 @@
    ]
   }
  ],
- "set": "2027-01-01T12:16Z",
+ "set": "2027-01-02T12:16Z",
  "covered": {
   "meidastouch": [
    [
     "2026-12-23T16:30:33Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "closer-look": [
    [
     "2026-07-17T01:00:31Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "late-night-monologues": [
    [
     "2026-07-15T01:00:12Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "kimmel": [
    [
     "2026-12-04T04:35:23Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "jason-salmon": [
    [
     "2026-08-24T15:00:06Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "texas-paul": [
    [
     "2026-11-30T15:47:27Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "tennessee-brando": [
    [
     "2026-12-04T02:00:27Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "lawyer-oyer": [
    [
     "2026-09-01T01:12:06Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "hawk": [
@@ -191,230 +191,23 @@
    ],
    [
     "2027-01-01T01:00:15Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "daily-show": [
    [
     "2026-12-03T02:59:36Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ],
   "heather-cox-richardson": [
    [
     "2026-12-03T22:22:49Z",
-    "2027-01-01T12:16:26Z"
+    "2027-01-02T12:16:23Z"
    ]
   ]
  },
  "scoops": [
-  {
-   "id": "07U7AZwuI1Y",
-   "source": "meidastouch",
-   "title": "Trump IMPLODES ON CHRISTMAS!!!",
-   "published": "2026-12-25T12:00:04Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 748,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "u_Ts6mk5GWE",
-   "source": "meidastouch",
-   "title": "🚨 BREAKING: Trump ESCALATES IN IRAQ as WAR SPREADS!!!!",
-   "published": "2026-12-25T14:00:06Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 778,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "Zt4k1tJWOtY",
-   "source": "meidastouch",
-   "title": "All HELL BREAKS LOOSE as CEASEFIRE VIOLATED",
-   "published": "2026-12-25T16:00:27Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 807,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "sOKSGacND9c",
-   "source": "tennessee-brando",
-   "title": "I NEVER Thought I'd Hear a Tennessee Republican Say THIS!",
-   "published": "2026-12-25T16:32:35Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 591,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "EeoNNuG1Tag",
-   "source": "meidastouch",
-   "title": "🚨Trump ERUPTS AT PRESS in HOLIDAY DISASTER!!",
-   "published": "2026-12-25T18:00:31Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 1147,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "IPhSqnQhCtA",
-   "source": "hawk",
-   "title": "Merry Christmas :)",
-   "published": "2026-12-25T18:39:48Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 47,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "yQdq9qAI8uY",
-   "source": "meidastouch",
-   "title": "🚨 GOP Leaders COLLAPSE IN PUBLIC as DEMS STRIKE EARLY!!!",
-   "published": "2026-12-25T20:00:15Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 911,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "LG42UxF-tDg",
-   "source": "meidastouch",
-   "title": "Trump PANICS as GOP ADMIT BRUTAL TRUTH on CHRISTMAS!!",
-   "published": "2026-12-25T22:00:24Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 760,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "yqxPxAoheQw",
-   "source": "tennessee-brando",
-   "title": "I’m WARNING You About What Comes After Trump!",
-   "published": "2026-12-25T22:00:29Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 559,
-   "channel": "Tennessee Brando"
-  },
-  {
-   "id": "i5Wi5bGPULY",
-   "source": "meidastouch",
-   "title": "🚨 Trump Faces CIVIL WAR AT MAR-A-LAGO!!!!",
-   "published": "2026-12-26T00:00:23Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 770,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "rV1XdzqfFxs",
-   "source": "meidastouch",
-   "title": "🚨FURIOUS Pope BLASTS TRUMP!!!",
-   "published": "2026-12-26T02:00:08Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 862,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "BbNZUNI3cgE",
-   "source": "meidastouch",
-   "title": "Trump CRIES UNCLE after MAJOR LOSS!!",
-   "published": "2026-12-26T04:00:33Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 804,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "GOvRTSJZ2fs",
-   "source": "hawk",
-   "title": "It wasn’t that long ago",
-   "published": "2026-12-26T05:00:16Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 20,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "ugMmdKr5Ok4",
-   "source": "hawk",
-   "title": "I don’t know how they do it",
-   "published": "2026-12-26T06:00:19Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 169,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "nZKGsEoSsho",
-   "source": "meidastouch",
-   "title": "🚨 Hegseth Just GAVE IT AWAY…",
-   "published": "2026-12-26T06:00:21Z",
-   "edition": "2026-12-26",
-   "state": "screen",
-   "runs": 649,
-   "channel": "MeidasTouch"
-  },
-  {
-   "id": "AuL2f0j2qaU",
-   "source": "hawk",
-   "title": "Mustache Boy has Smallcox",
-   "published": "2026-12-26T07:00:35Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 120,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "fI0BKp34ntY",
-   "source": "hawk",
-   "title": "Democrats LOVE threatening other Democrats",
-   "published": "2026-12-26T08:00:24Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 179,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "nqCAgthJa6A",
-   "source": "hawk",
-   "title": "Tim Pool is BALD",
-   "published": "2026-12-26T09:00:21Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 36,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "hME20Fo03fw",
-   "source": "hawk",
-   "title": "SHAMEFUL",
-   "published": "2026-12-26T10:00:36Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 50,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
-  {
-   "id": "QH_OFNFu3KA",
-   "source": "hawk",
-   "title": "Follow the money",
-   "published": "2026-12-26T11:00:20Z",
-   "edition": "2026-12-26",
-   "state": "door",
-   "why": "no embedding",
-   "runs": 38,
-   "channel": "Hawk's Podcasts / mdg650hawk"
-  },
   {
    "id": "RAMfId6P7ik",
    "source": "meidastouch",
@@ -2495,7 +2288,315 @@
    "why": "no embedding",
    "runs": 59,
    "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "qc9IELxrrmc",
+   "source": "hawk",
+   "title": "Out of Step and Out of Touch",
+   "published": "2027-01-01T12:30:40Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 74,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "1n9U3ggiC8k",
+   "source": "meidastouch",
+   "title": "🚨 Trump Plots SWEARING-IN SABOTAGE!!!",
+   "published": "2027-01-01T14:00:14Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 776,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "wUA4WUxCzU0",
+   "source": "meidastouch",
+   "title": "🚨 FURIOUS World Leaders FINALLY SAY IT!!!",
+   "published": "2027-01-01T16:00:36Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 968,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "4AYvzahGWB8",
+   "source": "hawk",
+   "title": "World Liberty Financial - Corrupt As It Gets",
+   "published": "2027-01-01T16:15:49Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 61,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "4SCW-I519lI",
+   "source": "jason-salmon",
+   "title": "Weird Bombing #cuba #war #happynewyear #resolution #iran #drone #meta #ai #politics #comedy #shorts",
+   "published": "2027-01-01T16:18:15Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 180,
+   "channel": "Jason Salmon"
+  },
+  {
+   "id": "MNkTmJCJo4o",
+   "source": "meidastouch",
+   "title": "🚨 Trump's 2027 CRASHES on DAY ONE!!!",
+   "published": "2027-01-01T18:00:14Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 904,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "UqmZjCOoOK8",
+   "source": "tennessee-brando",
+   "title": "I’m Sounding the ALARM on Trump’s 2027 Plans!",
+   "published": "2027-01-01T19:00:03Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 694,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "DHPHB7U-N1M",
+   "source": "texas-paul",
+   "title": "Report on Epstein's Zorro Ranch gives Congressional Democrat's investigations clear road to Trump!",
+   "published": "2027-01-01T19:10:26Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 77,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "dRvbi73tQ_U",
+   "source": "meidastouch",
+   "title": "🚨 Fox News COLLAPSES ON AIR over TRUMP IMPEACHMENT!!!",
+   "published": "2027-01-01T20:00:36Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 1081,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "4wfBwxBrqvs",
+   "source": "heather-cox-richardson",
+   "title": "The Sun Sets on 2026",
+   "published": "2027-01-01T20:22:48Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 128,
+   "channel": "Heather Cox Richardson"
+  },
+  {
+   "id": "CZeCpmwx4mE",
+   "source": "meidastouch",
+   "title": "Trump JUST ORDERED IT!!!",
+   "published": "2027-01-01T22:00:39Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 860,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "I8u_clqvt9s",
+   "source": "texas-paul",
+   "title": "Israel and the US are bombing Iran again.  Now we know what Gadi Eisenkot is.",
+   "published": "2027-01-01T23:38:21Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 34,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "NATpcioET5I",
+   "source": "meidastouch",
+   "title": "🚨 BREAKING: TRUMP RESTARTS WAR!!!",
+   "published": "2027-01-01T23:51:48Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 664,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "uGW9PAcVI74",
+   "source": "tennessee-brando",
+   "title": "Trump Gets BRUTALLY Roasted on LIVE Television!",
+   "published": "2027-01-02T02:00:08Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 687,
+   "channel": "Tennessee Brando"
+  },
+  {
+   "id": "uBldJIGWci0",
+   "source": "meidastouch",
+   "title": "🚨 Iran RESPONDS as WAR EXPLODES!!!",
+   "published": "2027-01-02T02:00:46Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 1134,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "8_qfUEXv-RQ",
+   "source": "hawk",
+   "title": "I hope that absolutely destroy each other",
+   "published": "2027-01-02T02:39:24Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 179,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "4whP_xiRKQ4",
+   "source": "texas-paul",
+   "title": "Trump tries to justify his attack in Iran and tips his hand.  He's going to bomb Mexico.",
+   "published": "2027-01-02T02:39:44Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 38,
+   "channel": "Texas Paul"
+  },
+  {
+   "id": "51i0eluBNWI",
+   "source": "meidastouch",
+   "title": "🚨 New DEMS HIT BACK as Trump RESTARTS WAR!!!",
+   "published": "2027-01-02T04:00:08Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 807,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "DoUlSqxUw48",
+   "source": "hawk",
+   "title": "Iran Strikes Resume New Year's Day",
+   "published": "2027-01-02T04:59:18Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 58,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "m9AyOiib8sA",
+   "source": "hawk",
+   "title": "That’s a shame",
+   "published": "2027-01-02T05:00:01Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 46,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "MRlLWjOukxs",
+   "source": "meidastouch",
+   "title": "Trump’s Iran ATTACK BACKFIRES!!!",
+   "published": "2027-01-02T06:00:03Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 1359,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "YCipqRJV0dY",
+   "source": "hawk",
+   "title": "Covert misogyny",
+   "published": "2027-01-02T06:00:39Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 178,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "KjDp1pAHI8A",
+   "source": "hawk",
+   "title": "Iran air strikes",
+   "published": "2027-01-02T07:00:05Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 15,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "N43hHlHODzY",
+   "source": "hawk",
+   "title": "Who Really Controls Your Social Media?",
+   "published": "2027-01-02T07:05:41Z",
+   "edition": "2027-01-02",
+   "state": "screen",
+   "runs": 66,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "tkjPfTnQ6Tc",
+   "source": "hawk",
+   "title": "John Fetterman everyone",
+   "published": "2027-01-02T08:00:18Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 37,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "tZXxCC7FtCk",
+   "source": "hawk",
+   "title": "Impeach Trump Now",
+   "published": "2027-01-02T09:00:25Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 28,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "BBQykijHAW4",
+   "source": "hawk",
+   "title": "Who ya got for 2028?",
+   "published": "2027-01-02T10:00:30Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 30,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "IGQZsqAEWK0",
+   "source": "hawk",
+   "title": "They’re hitting back",
+   "published": "2027-01-02T11:00:22Z",
+   "edition": "2027-01-02",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 43,
+   "channel": "Hawk's Podcasts / mdg650hawk"
+  },
+  {
+   "id": "ZWaLhHDMkNM",
+   "source": "meidastouch",
+   "title": "Trump WAKES UP to IRAN DISASTER!!!",
+   "published": "2027-01-02T12:00:00Z",
+   "edition": "2027-01-03",
+   "state": "screen",
+   "runs": 1090,
+   "channel": "MeidasTouch"
+  },
+  {
+   "id": "9Dr5BtvB_84",
+   "source": "hawk",
+   "title": "White guys",
+   "published": "2027-01-02T12:00:07Z",
+   "edition": "2027-01-03",
+   "state": "door",
+   "why": "no embedding",
+   "runs": 54,
+   "channel": "Hawk's Podcasts / mdg650hawk"
   }
  ],
- "newest": "2027-01-01"
+ "newest": "2027-01-02"
 }
