@@ -68,8 +68,16 @@
   }
  ],
  "_rules": "What goes on the rack, all of it worked out by tools/pull-green-latest.py and refused otherwise by tools/make-the-green.py: a video put up in the last week, whose title carries its search's words, that plays here (not a door, not age-gated, not live, not gone), and that its own channel did not file under Gaming or Music, because a game called Solarpunk and a song are not places. One per channel and no title twice, because a channel that put up five in a morning, or a broadcast three stations carried, would otherwise be the rack. Each search takes a turn, newest first, until the rack holds twenty, and then the rack is shown newest first. A short is not told apart from a video: YouTube's search does not say which is which.",
- "set": "2027-01-01T12:23Z",
+ "set": "2027-01-02T12:22Z",
  "latest": [
+  {
+   "id": "a7a9_MuUd58",
+   "title": "Community Solar: Save 20 to 30% on Energy Without Owning a Home",
+   "channel": "Black Sustainability",
+   "published": "2027-01-02T05:00:34Z",
+   "runs": 124,
+   "search": "renewable-energy"
+  },
   {
    "id": "X9WlwmoR9j0",
    "title": "Ch 12: Green Buildings: GRIHA, LEED, SDGs, EIA & POE | Functional Performance of Buildings",
@@ -79,12 +87,44 @@
    "search": "green-building"
   },
   {
+   "id": "uZ8fCOpRs6M",
+   "title": "Somerville Urban Forestry Committee Meeting 12-17-2026",
+   "channel": "Somerville City Boards, Committees and Commissions",
+   "published": "2027-01-01T00:10:41Z",
+   "runs": 6851,
+   "search": "urban-forests"
+  },
+  {
+   "id": "1MSypzRAkrA",
+   "title": "Kids Harvest & Eat Fresh Veggies Straight from Our Backyard Food Forest in Australia! 🌿",
+   "channel": "Plantita Lyn in OZ",
+   "published": "2026-12-31T22:49:29Z",
+   "runs": 308,
+   "search": "edibles"
+  },
+  {
+   "id": "dKARHz43V3M",
+   "title": "Housing Think - NIMBY: Green space",
+   "channel": "Jeff Carroll",
+   "published": "2026-12-31T21:01:13Z",
+   "runs": 1456,
+   "search": "green-spaces"
+  },
+  {
    "id": "O2r7Lc1LzFs",
    "title": "Green Building Techniques and Their Impact on Energy Efficiency",
    "channel": "R-Value Associates",
    "published": "2026-12-31T18:34:07Z",
    "runs": 46,
    "search": "green-building"
+  },
+  {
+   "id": "LQH26UBCctk",
+   "title": "Closing Out the Year in Our Backyard Food Forest",
+   "channel": "Growing Lunch",
+   "published": "2026-12-31T18:30:01Z",
+   "runs": 2209,
+   "search": "edibles"
   },
   {
    "id": "5w7GKxZNGKQ",
@@ -135,12 +175,12 @@
    "search": "green-building"
   },
   {
-   "id": "DJbpy4XC_zA",
-   "title": "Build Functional, Sustainable Urban Green Spaces | Hydragreens Foundation",
-   "channel": "Hydragreens Foundation",
-   "published": "2026-12-30T08:34:46Z",
-   "runs": 13,
-   "search": "green-spaces"
+   "id": "CZD2G8zhLuA",
+   "title": "MY BACKYARD FOOD FOREST HARVEST & PLANT WITH MY SON! Jamaican In Australia",
+   "channel": "Islandboy Afrik i",
+   "published": "2026-12-30T17:37:27Z",
+   "runs": 953,
+   "search": "edibles"
   },
   {
    "id": "-WXwMcCbyBk",
@@ -149,14 +189,6 @@
    "published": "2026-12-30T06:00:10Z",
    "runs": 498,
    "search": "renewable-energy"
-  },
-  {
-   "id": "WmtatRhmFoI",
-   "title": "How to Turn Your Backyard Into a Food Forest | 7 Easy Steps for Beginners",
-   "channel": "Fixer Upper Friend",
-   "published": "2026-12-30T02:37:54Z",
-   "runs": 481,
-   "search": "edibles"
   },
   {
    "id": "-AnQ3Qb-omA",
@@ -183,44 +215,12 @@
    "search": "urban-forests"
   },
   {
-   "id": "zCSue223nGM",
-   "title": "December Garden Tour in Florida: What's Growing in My Backyard Food Forest",
-   "channel": "KiKi InTheGarden",
-   "published": "2026-12-29T13:21:22Z",
-   "runs": 756,
-   "search": "edibles"
-  },
-  {
    "id": "9So0Y1IzHN0",
    "title": "2026 Dec 28 Green Timbers Urban Forest Park Surrey BC",
    "channel": "carloruiz",
    "published": "2026-12-29T12:43:03Z",
    "runs": 145,
    "search": "urban-forests"
-  },
-  {
-   "id": "9dUoLmPDQw4",
-   "title": "Renewable Energy 101",
-   "channel": "ARC Industries",
-   "published": "2026-12-27T21:04:56Z",
-   "runs": 5719,
-   "search": "renewable-energy"
-  },
-  {
-   "id": "P2ZemTb1bic",
-   "title": "Digital Urban Forestry: Automatic Tree Detection and 3D Structural Analysis",
-   "channel": "Mustafa Zeybek",
-   "published": "2026-12-27T19:10:40Z",
-   "runs": 36,
-   "search": "urban-forests"
-  },
-  {
-   "id": "Nbh_Gh_pg54",
-   "title": "Crayfish Concerns, Meridian State Park, Austin Food Forest | Texas Parks & Wildlife Series",
-   "channel": "Texas Parks and Wildlife",
-   "published": "2026-12-27T17:00:01Z",
-   "runs": 1590,
-   "search": "edibles"
   },
   {
    "id": "OBw9Z6SALeU",
@@ -233,15 +233,6 @@
  ],
  "_seen": "Every result that carried its search's words, as its watch page answered the morning it first turned up, kept for a week so nobody's page is asked twice. state is screen, door, gone, pending (asked again if it turns up again) or left, with why. Nothing is kept but what the rack needs: no description, no thumbnail, no count of views.",
  "seen": [
-  {
-   "id": "ESH2lD1BZ9M",
-   "search": "green-spaces",
-   "title": "Small green space# terrace garden.",
-   "channel": "Terrace Eco Hub",
-   "published": "2026-12-25T21:00:27Z",
-   "runs": 15,
-   "state": "screen"
-  },
   {
    "id": "F4Ur_XAZk1E",
    "search": "green-spaces",
@@ -333,6 +324,15 @@
    "state": "screen"
   },
   {
+   "id": "dKARHz43V3M",
+   "search": "green-spaces",
+   "title": "Housing Think - NIMBY: Green space",
+   "channel": "Jeff Carroll",
+   "published": "2026-12-31T21:01:13Z",
+   "runs": 1456,
+   "state": "screen"
+  },
+  {
    "id": "FSIpXt6f2IA",
    "search": "green-building",
    "title": "Efficient & Green Building in Real Estate with Robert Politzer The Real Estate Investing Club",
@@ -378,30 +378,21 @@
    "state": "screen"
   },
   {
-   "id": "zl6vUMYXYaM",
-   "search": "urban-forests",
-   "title": "Visit at Urban Forest Bhavnagar",
-   "channel": "Rudra Soni",
-   "published": "2026-12-26T09:00:32Z",
-   "runs": 58,
-   "state": "screen"
-  },
-  {
-   "id": "3TleyzhnS4I",
-   "search": "urban-forests",
-   "title": "Seharian di Urban Forest Cipete: Christmas Market, Makan Vietnam, Kolam Ikan",
-   "channel": "Mumus Diary",
-   "published": "2026-12-26T09:53:02Z",
-   "runs": 1277,
-   "state": "screen"
-  },
-  {
    "id": "P2ZemTb1bic",
    "search": "urban-forests",
    "title": "Digital Urban Forestry: Automatic Tree Detection and 3D Structural Analysis",
    "channel": "Mustafa Zeybek",
    "published": "2026-12-27T19:10:40Z",
    "runs": 36,
+   "state": "screen"
+  },
+  {
+   "id": "ijTK-fV0nVc",
+   "search": "urban-forests",
+   "title": "Urban Forest Mens Wallet",
+   "channel": "Forestandocean 🌊 🎣",
+   "published": "2026-12-28T14:13:40Z",
+   "runs": 269,
    "state": "screen"
   },
   {
@@ -423,6 +414,15 @@
    "state": "screen"
   },
   {
+   "id": "uZ8fCOpRs6M",
+   "search": "urban-forests",
+   "title": "Somerville Urban Forestry Committee Meeting 12-17-2026",
+   "channel": "Somerville City Boards, Committees and Commissions",
+   "published": "2027-01-01T00:10:41Z",
+   "runs": 6851,
+   "state": "screen"
+  },
+  {
    "id": "OBw9Z6SALeU",
    "search": "urban-farms",
    "title": "Urban Farms Help South Africans Fight Hunger and Earn Money 🇿🇦 | News English",
@@ -438,15 +438,6 @@
    "channel": "Northern News Now",
    "published": "2026-12-29T22:50:14Z",
    "runs": 120,
-   "state": "screen"
-  },
-  {
-   "id": "XmwC-CeaI6Q",
-   "search": "edibles",
-   "title": "Urban Backyard Garden FULL of Fruit Trees! Tour Florida Winter Food Forest",
-   "channel": "The Food Forest Property",
-   "published": "2026-12-25T21:43:07Z",
-   "runs": 7816,
    "state": "screen"
   },
   {
@@ -486,89 +477,38 @@
    "state": "screen"
   },
   {
-   "id": "gwlUfDF4UZc",
-   "search": "solarpunk",
-   "title": "Solarpunk - Smart Bench - S2-E04",
-   "channel": "FurbabyChaos",
-   "published": "2026-12-25T13:00:02Z",
-   "runs": 2615,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "2qa2xobC3WU",
-   "search": "solarpunk",
-   "title": "Root Guardians - Solarpunk Tower Defense Game | Gameplay Trailer",
-   "channel": "HakanGames Dev",
-   "published": "2026-12-25T13:17:34Z",
-   "runs": 30,
+   "id": "CZD2G8zhLuA",
+   "search": "edibles",
+   "title": "MY BACKYARD FOOD FOREST HARVEST & PLANT WITH MY SON! Jamaican In Australia",
+   "channel": "Islandboy Afrik i",
+   "published": "2026-12-30T17:37:27Z",
+   "runs": 953,
    "state": "screen"
   },
   {
-   "id": "QOPRAG8zIog",
-   "search": "solarpunk",
-   "title": "What is Solarpunk?",
-   "channel": "Discriminant",
-   "published": "2026-12-25T14:09:38Z",
-   "runs": 2190,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "IhGENJei_TI",
-   "search": "solarpunk",
-   "title": "Blueprint progress & getting into Animal Husbandry! | Solarpunk Gameplay #5",
-   "channel": "313VeeGaming",
-   "published": "2026-12-25T20:00:34Z",
-   "runs": 4945,
-   "state": "left",
-   "why": "filed under Gaming"
-  },
-  {
-   "id": "1lwTuUx7hVM",
-   "search": "solarpunk",
-   "title": "Greenhouses of Hope: How Solarpunk Emerged | Neon & Canopy Ep. 3",
-   "channel": "IlluminatedSTEM",
-   "published": "2026-12-25T22:26:56Z",
-   "runs": 333,
+   "id": "LQH26UBCctk",
+   "search": "edibles",
+   "title": "Closing Out the Year in Our Backyard Food Forest",
+   "channel": "Growing Lunch",
+   "published": "2026-12-31T18:30:01Z",
+   "runs": 2209,
    "state": "screen"
   },
   {
-   "id": "dBSsDtLIRYI",
-   "search": "solarpunk",
-   "title": "The Bifurcation Ahead: What Cyberpunk & Solarpunk Reveal About the Future | Neon & Canopy Ep. 5",
-   "channel": "IlluminatedSTEM",
-   "published": "2026-12-25T22:27:59Z",
-   "runs": 312,
+   "id": "1MSypzRAkrA",
+   "search": "edibles",
+   "title": "Kids Harvest & Eat Fresh Veggies Straight from Our Backyard Food Forest in Australia! 🌿",
+   "channel": "Plantita Lyn in OZ",
+   "published": "2026-12-31T22:49:29Z",
+   "runs": 308,
    "state": "screen"
   },
   {
-   "id": "J6drI4vvuf0",
+   "id": "Fa5S_Vrd7ak",
    "search": "solarpunk",
-   "title": "🌤️ Solarpunk – First Solo Adventure! Cozy Survival Among the Floating Islands",
-   "channel": "BbyCloud",
-   "published": "2026-12-25T23:00:08Z",
-   "runs": 1180,
-   "state": "screen"
-  },
-  {
-   "id": "9eRA09J-F_w",
-   "search": "solarpunk",
-   "title": "FloraLink: Solarpunk Defense",
-   "channel": "DwiCoders",
-   "published": "2026-12-25T23:33:40Z",
-   "runs": 10,
-   "state": "screen"
-  },
-  {
-   "id": "li_05E18Mo0",
-   "search": "solarpunk",
-   "title": "Solarpunk Uncut Episode 9",
-   "channel": "Lonnie Leaflet",
-   "published": "2026-12-26T12:04:04Z",
-   "runs": 7411,
-   "state": "left",
-   "why": "filed under Gaming"
+   "title": "Lets Build a Paradise On This New Year In solarpunk – #gaming #livestream",
+   "state": "pending",
+   "why": "live, or not out yet"
   },
   {
    "id": "oIECLAcDqEE",
@@ -707,6 +647,15 @@
    "why": "filed under Gaming"
   },
   {
+   "id": "GuBdIoM8C2s",
+   "search": "solarpunk",
+   "title": "Solarpunk inventions. Food and Power Barge",
+   "channel": "Market Promotions",
+   "published": "2026-12-28T21:08:07Z",
+   "runs": 201,
+   "state": "screen"
+  },
+  {
    "id": "LEu8-NK8Ui8",
    "search": "solarpunk",
    "title": "Solarpunk #1 First Wood, Iron and many more No Commentary",
@@ -725,6 +674,16 @@
    "runs": 4760,
    "state": "left",
    "why": "filed under Gaming"
+  },
+  {
+   "id": "V6JOrPXPn9g",
+   "search": "solarpunk",
+   "title": "Solarpunk Metropolis in Motion 🌿 | Nearly 12 Hours of AI Future City Ambience",
+   "channel": "Cosmic Architect",
+   "published": "2026-12-29T01:28:10Z",
+   "runs": 42598,
+   "state": "left",
+   "why": "filed under Music"
   },
   {
    "id": "iBgPzCxv80w",
@@ -892,22 +851,64 @@
    "why": "filed under Gaming"
   },
   {
-   "id": "FGfYeD6I4Ec",
-   "search": "renewable-energy",
-   "title": "Riversdale: A Renewable Start | Episode 8 - Flip The Switch",
-   "channel": "Herholdt's Group",
-   "published": "2026-12-26T07:00:21Z",
-   "runs": 1410,
-   "state": "screen"
+   "id": "8WrLcwnwn3k",
+   "search": "solarpunk",
+   "title": "Drifting Away in a Solarpunk Metropolis | Futuristic Ambient Lofi",
+   "channel": "Solar Lofi",
+   "published": "2027-01-01T15:34:20Z",
+   "runs": 3720,
+   "state": "left",
+   "why": "filed under Music"
   },
   {
-   "id": "5b862cAfHVk",
-   "search": "renewable-energy",
-   "title": "COMMUNITY SOLAR GARDENS: HOW RENTERS & APARTMENTS GET CLEAN SOLAR SAVINGS WITH ZERO ROOFTOP PANELS",
-   "channel": "M.J Arthur explains",
-   "published": "2026-12-26T08:32:58Z",
-   "runs": 64,
-   "state": "screen"
+   "id": "FkcFZRGKVLE",
+   "search": "solarpunk",
+   "title": "A Snow-Covered Solarpunk Metropolis (4K HDR) — A Cinematic Journey",
+   "channel": "Windows to the world",
+   "published": "2027-01-01T18:00:38Z",
+   "runs": 18174,
+   "state": "left",
+   "why": "filed under Music"
+  },
+  {
+   "id": "bCmCbtvLwrk",
+   "search": "solarpunk",
+   "title": "Solarpunk  port city",
+   "channel": "TimelessTelemetry",
+   "published": "2027-01-01T22:27:10Z",
+   "runs": 5,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "6q_pptzzzyE",
+   "search": "solarpunk",
+   "title": "Fall Asleep to Solarpunk  🌙 you can rest here (no commentary)",
+   "channel": "Waffle Konez",
+   "published": "2027-01-01T23:00:20Z",
+   "runs": 11109,
+   "state": "left",
+   "why": "filed under Gaming"
+  },
+  {
+   "id": "cOvoRBeNHZ0",
+   "search": "solarpunk",
+   "title": "Solarpunk Future Metropolis – Live Sci-Fi Cityscapes & AI Worlds",
+   "channel": "Cosmic Architect",
+   "published": "2027-01-02T08:35:18Z",
+   "runs": 42599,
+   "state": "left",
+   "why": "filed under Music"
+  },
+  {
+   "id": "O4bKljK1RfY",
+   "search": "solarpunk",
+   "title": "Solarpunk Gameplay, multiplayer Fun, Walkthrough",
+   "channel": "ArmyMomStrong",
+   "published": "2027-01-02T12:00:28Z",
+   "runs": 3239,
+   "state": "left",
+   "why": "filed under Gaming"
   },
   {
    "id": "9dUoLmPDQw4",
@@ -916,6 +917,24 @@
    "channel": "ARC Industries",
    "published": "2026-12-27T21:04:56Z",
    "runs": 5719,
+   "state": "screen"
+  },
+  {
+   "id": "wlQVXoyPlH0",
+   "search": "renewable-energy",
+   "title": "Renewable Energy as Love: Bob Blake on Grief, Healing and Solar",
+   "channel": "Carly Jean Puch",
+   "published": "2026-12-28T14:10:23Z",
+   "runs": 4040,
+   "state": "screen"
+  },
+  {
+   "id": "c5loTu7oQwQ",
+   "search": "renewable-energy",
+   "title": "Transition from Renewable 1.0 to Renewable 2.0: From Installation to Generation & Storage",
+   "channel": "Aajay Explains | Solar • Energy • AI",
+   "published": "2026-12-28T16:27:58Z",
+   "runs": 163,
    "state": "screen"
   },
   {
@@ -934,6 +953,15 @@
    "channel": "Climate Frontlines",
    "published": "2026-12-30T06:00:10Z",
    "runs": 498,
+   "state": "screen"
+  },
+  {
+   "id": "a7a9_MuUd58",
+   "search": "renewable-energy",
+   "title": "Community Solar: Save 20 to 30% on Energy Without Owning a Home",
+   "channel": "Black Sustainability",
+   "published": "2027-01-02T05:00:34Z",
+   "runs": 124,
    "state": "screen"
   }
  ]
