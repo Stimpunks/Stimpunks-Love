@@ -6004,6 +6004,8 @@ type="date">` **already in its form**; `input.value` stays `2027-01-02` or empty
 no day are never sent as no day**: these forms say `noValidate`, so the box stops its own form. It is a `<dialog>`, because a menu in the radio's
 scrolling parts is clipped. `tools/check-comfort.py` holds it. The friendly edits are **`type="date"` back on phones "since theirs is good"**, which is
 Ryan's call, **01/02/2027 in the box**, which two countries read as two days, and **today's date as the placeholder**, which reads as chosen.
+**`window.loveTime` is the same for a time** (an event's start, the same day), and both go through one `dress()`: fix the box there, once. **A box
+remembers what it wrote** (`understood()`), because a date in Korean or Arabic is words `read()` cannot read, and without it the day was lost.
 
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation

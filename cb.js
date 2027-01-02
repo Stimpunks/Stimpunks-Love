@@ -806,16 +806,17 @@
     if (!linksAsked) { linksAsked = true; document.head.appendChild(s); }
     else setTimeout(function () { withLinks(then); }, 200);
   }
-  // The CB's own calendar on a box that takes a day, once datebox.js is here (the browsers' are a fixed, tiny size).
+  // The CB's own calendar on a box that takes a day, and its clock on one that takes a time, once datebox.js is here (the browsers' are a fixed, tiny size).
   var dayAsked = null;
   function dayBox(input) {
-    if (window.loveDate) return window.loveDate(input);
+    var kind = input.type === 'time' ? 'loveTime' : 'loveDate';
+    if (window[kind]) return window[kind](input);
     if (!dayAsked) {
       dayAsked = document.createElement('script');
       dayAsked.src = '/datebox.js';
       document.head.appendChild(dayAsked);
     }
-    dayAsked.addEventListener('load', function () { if (window.loveDate) window.loveDate(input); });
+    dayAsked.addEventListener('load', function () { if (window[kind]) window[kind](input); });
     return input;
   }
   function linkBox(box, said) {
@@ -2892,7 +2893,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=7789181d2b';
+    sheet.href = '/cb.css?v=9b378eb24d';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -9730,7 +9731,7 @@
     var time = el('input', 'cb-say cb-ev-in');
     time.type = 'time';
     time.value = start ? pad2(start.getHours()) + ':' + pad2(start.getMinutes()) : '';
-    field('Starts at', time, 'cb-ev-f-time', 'In your own time' + (myZone() ? ', ' + zoneWords(myZone()) : '') + '. Everybody else sees it in theirs.');
+    dayBox(field('Starts at', time, 'cb-ev-f-time', 'In your own time' + (myZone() ? ', ' + zoneWords(myZone()) : '') + '. Everybody else sees it in theirs.'));
     var len = el('select', 'cb-say cb-ev-in');
     var lens = EV_LENGTHS.slice(), m = editing ? e.mins : 60;
     if (lens.indexOf(m) < 0) { lens.push(m); lens.sort(function (a, b) { return a - b; }); }
@@ -20635,7 +20636,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=7789181d2b';
+    sheet.href = '/cb.css?v=9b378eb24d';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21147,7 +21148,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=7789181d2b';
+    sheet.href = '/cb.css?v=9b378eb24d';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21230,7 +21231,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=7789181d2b';
+    sheet.href = '/cb.css?v=9b378eb24d';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

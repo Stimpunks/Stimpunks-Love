@@ -27,7 +27,7 @@ person who asked for larger. Refused here:
   · A SETTING THAT ANOTHER TAB WOULD WRITE BACK (EASE), and the privacy page or
     the guide not naming them.
 
-  · A BOX FOR A DAY LEFT TO THE BROWSER'S CALENDAR (2027-01-02), which Safari and
+  · A BOX FOR A DAY OR A TIME LEFT TO THE BROWSER'S PICKER (2027-01-02), which Safari and
     Firefox draw at a fixed size: every one in a script goes through datebox.js, which
     must go on writing the month in letters, never dropping words that are no day, and
     keeping and sending nothing.
@@ -151,18 +151,18 @@ def main():
 
     for js in sorted(ROOT.glob("*.js")):
         src = re.sub(r"/\*.*?\*/", "", js.read_text(), flags=re.S)
-        made = len(re.findall(r"""type\s*=\s*['"]date['"]""", src))
+        made = len(re.findall(r"""type\s*=\s*['"](?:date|time)['"]""", src))
         # cb.js makes its three search days with one function, so what is counted there is that there is a dressing for each.
-        dressed = len(re.findall(r"window\.loveDate\((?!input)|(?<!function )dayBox\(", src))
+        dressed = len(re.findall(r"window\.love(?:Date|Time)\((?!input)|(?<!function )dayBox\(", src))
         if made and dressed < made:
-            bad.append(f"{js.name}: {made} boxes for a day and {dressed} through loveDate. The browser's own calendar is a fixed, tiny size.")
+            bad.append(f"{js.name}: {made} boxes for a day or a time and {dressed} through loveDate or loveTime. The browser's own calendar is a fixed, tiny size.")
     for page, app in (("tasks.html", "tasks.js"), ("office.html", "office.js"), ("forum.html", "forum.js")):
         html = (ROOT / page).read_text()
         if not -1 < html.find('src="datebox.js"') < html.find(f'src="{app}"'):
             bad.append(f"{page}: it must load datebox.js before {app}.")
     day = re.sub(r"^\s*//.*$", "", re.sub(r"/\*.*?\*/", "", (ROOT / "datebox.js").read_text(), flags=re.S), flags=re.M)
     for want, why in (("month: 'short'", "the month is not in letters, so 01/02 is anybody's guess"), ("stopImmediatePropagation", "a form can send words that are no day as no day"),
-                      ("showModal", "the calendar is not a dialog"), ("role', 'grid'", "the days are not a grid a keyboard can walk")):
+                      ("e.target.type === 'radio'", "Enter on the clock sends the form it stands in"), ("understood()", "a box can misread what it wrote itself, in a language read() does not know"), ("showModal", "the calendar is not a dialog"), ("role', 'grid'", "the days are not a grid a keyboard can walk")):
         if want not in day:
             bad.append(f"datebox.js: {why}.")
     if re.search(r"localStorage|sessionStorage|fetch\(|innerHTML|setInterval|XMLHttp", day):

@@ -2029,11 +2029,23 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
 .cb-dp__day[data-today] { border-color: var(--cb-amber); }
 .cb-dp__day[aria-selected="true"] { background: var(--cb-amber); color: var(--cb-lcd); font-weight: var(--ease-bold, 700); }
 .cb-dp__day:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+/* The clock: each group is radio buttons, one stop for Tab, the chosen one filled. */
+.cb-dp__set { margin: 0 0 8px; padding: 0; border: 0; min-width: 0; }
+.cb-dp__legend { padding: 0 0 4px; font-size: calc(15px * var(--ease-text, 1)); font-weight: var(--ease-bold, 700); color: var(--cb-steel); }
+.cb-dp__opts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 6px; background: var(--cb-lcd); border-radius: 6px; }
+.cb-dp__set--half .cb-dp__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-dp__opt { position: relative; display: grid; min-height: max(40px, min(calc(38px * var(--ease-text, 1)), 14vw)); cursor: pointer; }
+.cb-dp__opt > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cb-dp__opt > span { display: grid; place-items: center; border: 2px solid transparent; border-radius: 6px; color: var(--cb-amber); font-size: min(calc(17px * var(--ease-text, 1)), 6vw); font-variant-numeric: tabular-nums; }
+.cb-dp__opt:hover > span { border-color: var(--cb-amber-2); }
+.cb-dp__opt > input:checked + span { background: var(--cb-amber); color: var(--cb-lcd); font-weight: var(--ease-bold, 700); }
+.cb-dp__opt > input:focus-visible + span { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
 .cb-dp__foot { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
 label:has(+ .cb-date) { flex: none; }
-@media (max-height: 560px) { .cb-dp__day { min-height: 32px; } .cb-btn.cb-dp__to { min-height: 36px; } }
+@media (max-height: 560px) { .cb-dp__day, .cb-dp__opt { min-height: 32px; } .cb-btn.cb-dp__to { min-height: 36px; } }
 @media (forced-colors: active) {
-  .cb-dp__day { border-color: ButtonBorder; }
+  .cb-dp__day, .cb-dp__opt > span { border-color: ButtonBorder; }
+  .cb-dp__opt > input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .cb-dp__day[data-today] { border-width: 4px; }
   .cb-dp__day[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
 }
