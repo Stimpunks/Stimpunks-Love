@@ -43,7 +43,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=e04131aeaf', '/office.css?v=c9128c8c8a'].forEach(function (href) {
+  ['/cb.css?v=7789181d2b', '/office.css?v=15533c4e66'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -1246,9 +1246,9 @@
     amount.value = g && g.amount != null ? String(g.amount) : '';
     field('of-gamount', 'Amount, in whole dollars', amount);
     var sub = el('input', 'cb-say of-input'); sub.type = 'date'; sub.value = g && g.submitted ? g.submitted : '';
-    field('of-gsub', 'Submitted', sub);
+    window.loveDate(field('of-gsub', 'Submitted', sub));
     var closed = el('input', 'cb-say of-input'); closed.type = 'date'; closed.value = g && g.closed ? g.closed : '';
-    field('of-gclosed', 'Decided', closed, 'Cleared when it moves back to an open stage.');
+    window.loveDate(field('of-gclosed', 'Decided', closed, 'Cleared when it moves back to an open stage.'));
     var email = el('input', 'cb-say of-input'); email.type = 'email'; email.autocomplete = 'off';
     email.value = g ? (g.contactEmail || '') : (from ? from.email || '' : '');
     field('of-gcontact', 'Contact’s email', email, 'The email of a contact already in the office, to link them. Empty for none.');
@@ -2175,9 +2175,9 @@
       'A status that closes the case sets the day it closed, if none is given.');
     var prio = field('of-kprio', 'Priority', pick(settings.cases.priorities, k ? k.priority : settings.cases.default_priority));
     var sub = el('input', 'cb-say of-input'); sub.type = 'date'; sub.value = k && k.submitted ? k.submitted : '';
-    field('of-ksub', 'Submitted', sub);
+    window.loveDate(field('of-ksub', 'Submitted', sub));
     var closed = el('input', 'cb-say of-input'); closed.type = 'date'; closed.value = k && k.closed ? k.closed : '';
-    field('of-kclosed', 'Closed', closed, 'Cleared when it moves back to an open status.');
+    window.loveDate(field('of-kclosed', 'Closed', closed, 'Cleared when it moves back to an open status.'));
     var email = el('input', 'cb-say of-input'); email.type = 'email'; email.autocomplete = 'off';
     email.value = k ? (k.contactEmail || '') : (from ? from.email || '' : '');
     field('of-kcontact', 'Contact’s email', email, 'The email of a contact already in the office, to link them. Empty for none.');
@@ -3641,6 +3641,7 @@
     since.parentNode.appendChild(sinceHint);
     var thisYear = el('button', 'cb-btn of-small', 'This year'); thisYear.type = 'button';
     since.parentNode.appendChild(thisYear);
+    window.loveDate(since);
     settings.pipelines.forEach(function (x) { var o = el('option', null, x.name); o.value = x.name; ps.appendChild(o); });
     if (q.pipeline && settings.pipelines.some(function (x) { return x.name === q.pipeline; })) ps.value = q.pipeline;
     function stages() {

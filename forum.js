@@ -82,7 +82,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=e04131aeaf', '/forum.css?v=a3be2336bd'].forEach(function (href) {
+  ['/cb.css?v=7789181d2b', '/forum.css?v=a3be2336bd'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -1117,6 +1117,7 @@
     [pq, pc, pd].forEach(function (x) { x.addEventListener('input', changed); });
     pm.addEventListener('change', changed);
     [pql, pq, pcl, pc, pch, pml, pdl, pd].forEach(function (x) { pset.appendChild(x); });
+    window.loveDate(pd);
     var value = function () {
       var kind = kindIn.sealed.checked ? 'sealed' : 'hands';
       var closes = null, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pd.value);

@@ -5998,6 +5998,13 @@ one person were raised too (Ryan's call, the same day), and each is its person's
 fixed size grows with its words**: the record sleeves' titles ran out of the top, and no checker sees words past a box that does not clip. The friendly edits are **`zoom` on `<main>` "since it is one line"**, which moves what scripts measure, and **one type
 scale for the street**, which is the harmonising instinct with a readability badge on.
 
+**EVERY BOX FOR A DAY ON THE CB GOES THROUGH `datebox.js`, AND THE BROWSER NEVER DRAWS ITS CALENDAR.** Ryan's ask, 2027-01-02: Safari's is 139 by
+148 points at any zoom or text size and Firefox's is fixed too. `window.loveDate(input)` (`dayBox` in `cb.js`, which loads it) dresses an `<input
+type="date">` **already in its form**; `input.value` stays `2027-01-02` or empty, read and set, so nothing that uses a box changes. **Words that are
+no day are never sent as no day**: these forms say `noValidate`, so the box stops its own form. It is a `<dialog>`, because a menu in the radio's
+scrolling parts is clipped. `tools/check-comfort.py` holds it. The friendly edits are **`type="date"` back on phones "since theirs is good"**, which is
+Ryan's call, **01/02/2027 in the box**, which two countries read as two days, and **today's date as the placeholder**, which reads as chosen.
+
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
 Comfort on the radio, beside I need a bodymind break, **Glitter dial** opens the levels and the low-stimulation
 modes, and **Open in Chat** after it opens `chat.html#<the room you are in>` (World where the page is no room; not on

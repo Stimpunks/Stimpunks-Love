@@ -116,10 +116,10 @@
       // The day is for those still open: one already decided or closed keeps the day it has.
       var opens = kind.day ? going.filter(kind.isOpen).length : 0, decides = !!kind.day && !place.open && opens > 0, dd = null;
       if (decides) {
-        var dl = el('label', p + '-move'); dl.appendChild(el('span', null, kind.day + ' '));
-        dd = el('input', 'cb-say'); dd.type = 'date'; dd.value = pickDay || today(); dd.setAttribute('data-bulk', 'day');
+        var dl = el('div', p + '-move'), dw = el('label', null, kind.day + ' '); dw.htmlFor = p + '-bulk-day'; dl.appendChild(dw);
+        dd = el('input', 'cb-say'); dd.type = 'date'; dd.value = pickDay || today(); dd.id = p + '-bulk-day'; dd.setAttribute('data-bulk', 'day');
         dd.addEventListener('change', function () { pickDay = dd.value; if (into.querySelector('.' + p + '-sure')) again('day'); });
-        dl.appendChild(dd); into.appendChild(dl);
+        dl.appendChild(dd); into.appendChild(dl); window.loveDate(dd);
       }
       var label = function (v) { var x = places.filter(function (y) { return same(y.value, v); })[0]; return x ? x.label : v; };
       into.appendChild(button('Move ' + going.length + ' to ' + place.label, 'go', function (b) {

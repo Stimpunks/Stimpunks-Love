@@ -116,8 +116,8 @@ th[aria-sort] .of-sort { color: var(--cb-steel); text-decoration: underline; tex
 
 /* THE BOARD: a column for each stage, scrolling sideways in its own box on a
    narrow screen, never the page. A card is a bordered box in the case's own ink. */
-/* A tick box and a day picker are drawn light on a light theme: the page is dark, so an empty box came out solid dark and read as ticked. */
-:host([data-tone="light"]) .of :is(input[type="checkbox"], input[type="date"]) { color-scheme: light; }
+/* A tick box is drawn light on a light theme: the page is dark, so an empty box came out solid dark and read as ticked. */
+:host([data-tone="light"]) .of input[type="checkbox"] { color-scheme: light; }
 /* SEVERAL AT ONCE: the bar over the list and the board, which stays in sight under the switcher while something is selected. */
 .of-bulk { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-width: 0; }
 .of-bulk--on { padding: 8px 10px; border: 2px solid var(--cb-amber); border-radius: 6px; background: var(--cb-case); }

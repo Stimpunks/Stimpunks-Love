@@ -1994,6 +1994,49 @@ a.cb-now-go { text-decoration: none; display: inline-flex; align-items: center; 
   color: var(--cb-amber); background: var(--cb-lcd);
   border: 2px solid var(--cb-steel-2); border-radius: 6px;
 }
+/* THE CB'S ONE CALENDAR (datebox.js; Ryan's ask, 2027-01-02), on every box that
+   takes a day, here, in the forums, Tasks and the office. The browsers draw theirs
+   at a fixed size that Text size cannot reach. Every pair is one the radio already
+   makes: amber on the readout, and the chosen day the other way round. Today is a
+   ring and a word, never a colour alone. */
+.cb-date { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; min-width: 0; align-items: stretch; }
+.cb-date > .cb-say { flex: 1 1 6.5em; width: auto; min-width: 0; margin: 0; }
+.cb-date > .cb-say::placeholder { color: var(--cb-amber-2); opacity: 1; }
+.cb-btn.cb-date__open { flex: none; min-width: 44px; min-height: 44px; padding: 4px 8px; display: inline-grid; place-items: center; }
+.cb-date__art { display: block; width: calc(22px * var(--ease-text, 1)); height: calc(22px * var(--ease-text, 1)); }
+.cb-date__said { flex: 1 1 100%; font-size: calc(14px * var(--ease-text, 1)); color: var(--cb-steel); padding-left: 8px; border-left: 3px solid var(--cb-amber); }
+.cb-date__said:empty { display: none; }
+.cb-dp {
+  position: fixed; inset: auto; margin: 0; box-sizing: border-box; padding: calc(10px * min(var(--ease-text, 1), 1.4));
+  width: min(calc(330px * var(--ease-text, 1)), calc(100vw - 16px)); max-width: none;
+  max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain;
+  background: var(--cb-case); color: var(--cb-steel); border: 2px solid var(--cb-steel-2); border-radius: 10px;
+  font: var(--ease-weight, 400) calc(16px * var(--ease-text, 1))/calc(1.3 * var(--ease-lines, 1)) var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+  text-align: center; text-transform: none; letter-spacing: normal; cursor: auto;
+}
+.cb-dp::backdrop { background: rgba(0, 0, 0, .35); }
+.cb-dp__bar { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.cb-dp__month { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ease-bold, 700) min(calc(18px * var(--ease-text, 1)), 7vw)/1.2 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif; color: var(--cb-steel); }
+.cb-btn.cb-dp__to { flex: none; min-width: 40px; min-height: 44px; padding: 0 4px; font-size: min(calc(20px * var(--ease-text, 1)), 30px); line-height: 1; }
+.cb-dp__days { padding: 6px; background: var(--cb-lcd); border-radius: 6px; }
+.cb-dp__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cb-dp__wk { padding: 2px 0 6px; font-size: min(calc(13px * var(--ease-text, 1)), 3.6vw); color: var(--cb-amber-2); }
+.cb-dp__day {
+  min-height: max(40px, min(calc(38px * var(--ease-text, 1)), 14vw)); margin: 0; padding: 0; border: 2px solid transparent; border-radius: 6px; cursor: pointer;
+  background: none; color: var(--cb-amber); font: inherit; font-size: min(calc(17px * var(--ease-text, 1)), 6vw); font-variant-numeric: tabular-nums;
+}
+.cb-dp__day:hover { border-color: var(--cb-amber-2); }
+.cb-dp__day[data-today] { border-color: var(--cb-amber); }
+.cb-dp__day[aria-selected="true"] { background: var(--cb-amber); color: var(--cb-lcd); font-weight: var(--ease-bold, 700); }
+.cb-dp__day:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.cb-dp__foot { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+label:has(+ .cb-date) { flex: none; }
+@media (max-height: 560px) { .cb-dp__day { min-height: 32px; } .cb-btn.cb-dp__to { min-height: 36px; } }
+@media (forced-colors: active) {
+  .cb-dp__day { border-color: ButtonBorder; }
+  .cb-dp__day[data-today] { border-width: 4px; }
+  .cb-dp__day[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}
 /* The rooms under a # you are typing. Amber on the readout's black, and the
    one under the arrow the other way round -- the BASE tag's pair -- so nothing
    here is a colour check-contrast.py has not already measured. */

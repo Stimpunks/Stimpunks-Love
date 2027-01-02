@@ -42,7 +42,7 @@
   var root = host.attachShadow({ mode: 'open' });
   var waiting = 2;
   host.style.visibility = 'hidden';
-  ['/cb.css?v=e04131aeaf', '/tasks.css?v=0371081633'].forEach(function (href) {
+  ['/cb.css?v=7789181d2b', '/tasks.css?v=9dc523b48e'].forEach(function (href) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -2257,9 +2257,9 @@
     // With the availability each chose, so somebody out of office is not given a task unawares.
     var who = field('tk-whois', 'Assigned to', select(choices, t ? t.who : tpl && tpl.who ? tpl.who : mine, 'Nobody', function (h) { var a = availWords(h); return a ? h + ' (' + a + ')' : h; }));
     var start = el('input', 'cb-say tk-input'); start.type = 'date'; start.value = t && t.start ? t.start : tpl && tpl.startAfter != null ? plus(today(), tpl.startAfter) : '';
-    field('tk-start', 'Starts', start);
+    window.loveDate(field('tk-start', 'Starts', start));
     var due = el('input', 'cb-say tk-input'); due.type = 'date'; due.value = t && t.due ? t.due : tpl && tpl.dueAfter != null ? plus(today(), tpl.dueAfter) : '';
-    field('tk-duein', 'Due', due);
+    window.loveDate(field('tk-duein', 'Due', due));
 
     var withOn = t ? t.with : tpl ? tpl.with : [];
     var withAll = people.concat(withOn.filter(function (h) { return people.every(function (p) { return fold(p) !== fold(h); }); }));
@@ -2481,7 +2481,7 @@
     form.appendChild(nameHint);
     var repeats = field('tk-repeats', 'Comes round', select(settings.repeats, r ? r.repeats : settings.repeats[0]));
     var next = el('input', 'cb-say tk-input'); next.type = 'date'; next.value = r ? r.next : today();
-    field('tk-next', 'Next day it makes a task', next);
+    window.loveDate(field('tk-next', 'Next day it makes a task', next));
     function days(id, label, value) {
       var n = el('input', 'cb-say tk-input'); n.type = 'number'; n.min = '0'; n.max = String(settings.afterMax); n.step = '1'; n.inputMode = 'numeric'; n.value = String(value);
       return field(id, label, n);

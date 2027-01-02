@@ -806,6 +806,18 @@
     if (!linksAsked) { linksAsked = true; document.head.appendChild(s); }
     else setTimeout(function () { withLinks(then); }, 200);
   }
+  // The CB's own calendar on a box that takes a day, once datebox.js is here (the browsers' are a fixed, tiny size).
+  var dayAsked = null;
+  function dayBox(input) {
+    if (window.loveDate) return window.loveDate(input);
+    if (!dayAsked) {
+      dayAsked = document.createElement('script');
+      dayAsked.src = '/datebox.js';
+      document.head.appendChild(dayAsked);
+    }
+    dayAsked.addEventListener('load', function () { if (window.loveDate) window.loveDate(input); });
+    return input;
+  }
   function linkBox(box, said) {
     withLinks(function () {
       window.loveLinks.attach(box, { above: true, said: said, ask: function (q) {
@@ -2880,7 +2892,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=e04131aeaf';
+    sheet.href = '/cb.css?v=7789181d2b';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -8001,9 +8013,9 @@
     });
     fl.appendChild(hasSet);
     f.by = field('cb-search-by', 'Said by', choose([['any', 'Anybody'], ['person', 'People'], ['bot', 'The street’s bots']]));
-    f.since = field('cb-search-since', 'Sent on or after', day());
-    f.until = field('cb-search-until', 'Sent on or before', day());
-    f.on = field('cb-search-on', 'Sent on', day());
+    f.since = dayBox(field('cb-search-since', 'Sent on or after', day()));
+    f.until = dayBox(field('cb-search-until', 'Sent on or before', day()));
+    f.on = dayBox(field('cb-search-on', 'Sent on', day()));
     f.order = field('cb-search-order', 'Order', choose([['new', 'Newest first'], ['old', 'Oldest first']]));
     var clear = el('button', 'cb-btn cb-search-clear', 'Clear the filters');
     clear.type = 'button';
@@ -9714,7 +9726,7 @@
     var date = el('input', 'cb-say cb-ev-in');
     date.type = 'date';
     date.value = start ? localDate(e.start) : '';
-    field('Date', date, 'cb-ev-f-date');
+    dayBox(field('Date', date, 'cb-ev-f-date'));
     var time = el('input', 'cb-say cb-ev-in');
     time.type = 'time';
     time.value = start ? pad2(start.getHours()) + ':' + pad2(start.getMinutes()) : '';
@@ -20623,7 +20635,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=e04131aeaf';
+    sheet.href = '/cb.css?v=7789181d2b';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21135,7 +21147,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=e04131aeaf';
+    sheet.href = '/cb.css?v=7789181d2b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21218,7 +21230,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=e04131aeaf';
+    sheet.href = '/cb.css?v=7789181d2b';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
