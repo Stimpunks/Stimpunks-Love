@@ -5400,7 +5400,9 @@ over Discord's kind: `threadMake` to `threadSend` in `cb.js`, on the chat page o
 the messages the radio has (`aired`), on every `show()`, so there is no thread on the server to keep, sweep or seal. Its messages are
 `msgDraw`'s with `inRoom` and `inThread`, so **a new thing done to a message needs nothing more**, and one that goes to the channel goes
 through `goThen`. Where the thread stands in place of the channel (`threadAlone`: a phone, beside a call, enlarged), `readTick` marks
-nothing read, its own region says what is new, and `reveal()` closes it for whatever is under it. `make-chat.py` holds it. The friendly
+nothing read, its own region says what is new, and `reveal()` closes it for whatever is under it. **A conversation's or a
+group's thread is the same panel** (`thread.dm`, Ryan's ask the same day), drawn with `dmMsg` and kept in step from `dmDrawLog`, so a new
+thing on a conversation's message works there when it uses the `li` and the `m` it is given. `make-chat.py` holds it. The friendly
 edits are **"3 replies"**, **a thread whose messages stay off the channel, beside this one**, which is two kinds of thread, and **marking
 the channel read from inside one**.
 

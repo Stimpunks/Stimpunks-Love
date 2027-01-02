@@ -16,17 +16,24 @@
       <description>On the chat page, a New unreads button now sits over the foot of the list while a channel or a conversation with something new is further down than you can see, the way Discord has one. Press it and the list jumps to the next one. It opens nothing, marks nothing as read and never says how many. Ryan’s ask. How it works.</description>
     </item>
     <item>
+      <title>Threads in direct messages and groups</title>
+      <link>https://stimpunks.world/changelog.html#2027-01-02-threads-messages</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-02-threads-messages</guid>
+      <pubDate>Sat, 02 Jan 2027 11:59:00 GMT</pubDate>
+      <description>Show thread is now in the chat page’s direct messages and groups as well as its channels, and works the same way. Replies written in a thread are in the conversation too. Ryan’s ask. How threads work.</description>
+    </item>
+    <item>
       <title>Threads on the chat page</title>
       <link>https://stimpunks.world/changelog.html#2027-01-02-threads</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-02-threads</guid>
-      <pubDate>Sat, 02 Jan 2027 11:59:00 GMT</pubDate>
+      <pubDate>Sat, 02 Jan 2027 11:58:00 GMT</pubDate>
       <description>On the chat page, a message with replies now has Show thread under it. It puts that message and everything that answers it together beside the channel, or over it on a phone, with a box to reply from. The replies are still on the channel for everybody, so nobody misses one. It keeps nothing new and never says how many replies there are. Ryan’s ask. How threads work.</description>
     </item>
     <item>
       <title>Widdershins’ drawings have larger lettering</title>
       <link>https://stimpunks.world/changelog.html#2027-01-02-widdershins-labels</link>
       <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-02-widdershins-labels</guid>
-      <pubDate>Sat, 02 Jan 2027 11:58:00 GMT</pubDate>
+      <pubDate>Sat, 02 Jan 2027 11:57:00 GMT</pubDate>
       <description>Star Stuff made the labels in its diagrams bigger, so the ones Widdershins borrows are copied again. The drawings and their words are the same.</description>
     </item>
     <item>

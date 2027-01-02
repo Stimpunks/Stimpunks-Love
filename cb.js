@@ -2863,7 +2863,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=38edf6a4ff';
+    sheet.href = '/cb.css?v=a16124b8cb';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -4495,7 +4495,10 @@
      thread began with, or to the one you pressed Reply on. What you write there
      and do not send waits in this page's memory. The friendly edits are how
      many replies there are, and a thread whose messages stay off the channel,
-     which Ryan chose not to have (DECISIONS.md). */
+     which Ryan chose not to have (DECISIONS.md).
+     A CONVERSATION AND A GROUP HAVE THEM TOO (Ryan's ask, the same day), in
+     the same panel: `dm` is who it is with, folded, and everything in it is
+     drawn and sent as the conversation's own messages are (dmMsg, /cb/dm). */
   Radio.prototype.threadMake = function () {
     var me = this, col = el('div', 'cb-col cb-col--thread'), sec = el('div', 'cb-sec cb-sec--thread');
     this.thread = null;
@@ -4531,13 +4534,20 @@
     say.maxLength = MESSAGE_MAX;
     say.autocomplete = 'off';
     sendBox(say, 'send');
-    var hint = helpFold('cb-th-hint', 'Goes on the channel too.', 'Writing help', enterHint('Transmit', 'sends') + ' Markdown works, as in the channel\u2019s box. For a picture, a GIF or a sticker, press Reply on the message in the channel.');
+    var hint = helpFold('cb-th-hint', 'Goes on the channel too.', 'Writing help', '');
     say.setAttribute('aria-describedby', hint.cbIds);
     this.thRe = null;
     this.thBar = reBar('cb-th-re', hint.cbIds, function () { me.threadRe(null); say.focus(); });
     var send = el('button', 'cb-btn cb-send', 'Transmit');
     send.type = 'submit';
-    send.setAttribute('aria-label', 'Transmit your reply in this thread');
+    // What the panel says, for a channel's thread or a conversation's.
+    this.thWords = function (dm) {
+      hint.querySelector('#cb-th-hint').textContent = dm ? 'Goes in the conversation too.' : 'Goes on the channel too.';
+      hint.querySelector('.cb-help-more').textContent = enterHint(dm ? 'Send' : 'Transmit', 'sends') + ' Markdown works, as in the ' + (dm ? 'conversation' : 'channel') +
+        '\u2019s box. For a picture, a GIF or a sticker, press Reply on the message in the ' + (dm ? 'conversation' : 'channel') + '.';
+      send.textContent = dm ? 'Send' : 'Transmit';
+      send.setAttribute('aria-label', send.textContent + ' your reply in this thread');
+    };
     [this.thBar, lab, say, send, hint].forEach(function (x) { form.appendChild(x); });
     form.addEventListener('submit', function (e) { e.preventDefault(); me.threadSend(); });
     say.addEventListener('input', function () { me.grow(say); });
@@ -4557,10 +4567,13 @@
     var parts = this.box.querySelector('.cb-set--parts');
     parts.insertBefore(col, parts.querySelector('.cb-col--c'));
   };
-  // Whether a thread is standing where the channel was, so the channel is out of sight.
+  // Whether a thread is standing where its channel or conversation was, so that is out of sight.
   Radio.prototype.threadAlone = function () {
-    return !!this.thread && !!this.threadBox.getClientRects().length && !this.chatChan.getClientRects().length;
+    return !!this.thread && !!this.threadBox.getClientRects().length && !(this.thread.dm ? this.dmSec : this.chatChan).getClientRects().length;
   };
+  // What a thread is gathered from: a conversation's messages, or the channel's.
+  Radio.prototype.threadFrom = function (dm) { return (dm ? this.dmNow : this.aired) || []; };
+  Radio.prototype.threadAgain = function (dm) { this.threadShown(this.threadFrom(dm), false, !!dm); };
   /* The message a thread began with: up through what each answers, to one that
      answers nothing, or to one that has gone, whose id still holds it together. */
   function threadRoot(list, id) {
@@ -4576,25 +4589,26 @@
     return list.filter(function (m) { if (!ids[m.id] && m.re && ids[m.re]) ids[m.id] = true; return ids[m.id]; });
   }
   // After every hearing: Show thread under each message a thread began with, and the open thread as it is now.
-  Radio.prototype.threadShown = function (messages, mine) {
+  Radio.prototype.threadShown = function (messages, mine, dm) {
     if (!this.threadBox) return;
-    var me = this, at = {}, first = {};
+    var me = this, at = {}, first = {}, here = {}, lis = (dm ? this.dmLog : this.log).querySelectorAll(':scope > li');
+    lis.forEach(function (li) { here[li.dataset.id] = true; });
     messages.forEach(function (m) {
       if (!m.re) return;
       var root = threadRoot(messages, m.id);
       // What it began with has gone: it is under the first reply still here, if there is another.
-      if (me.msgLi(root)) at[root] = root;
+      if (here[root]) at[root] = root;
       else if (first[root]) at[first[root]] = root;
       else first[root] = m.id;
     });
-    this.log.querySelectorAll(':scope > li').forEach(function (li) {
+    lis.forEach(function (li) {
       var root = at[li.dataset.id], b = li.querySelector(':scope > .cb-th-btn');
       if (!root) { if (b) b.remove(); return; }
       if (!b) {
         b = el('button', 'cb-btn cb-th-btn');
         b.type = 'button';
         b.addEventListener('click', function () {
-          if (me.thread && me.thread.root === b.dataset.root) me.threadShut(true); else me.threadOpen(b.dataset.root);
+          if (me.thread && me.thread.root === b.dataset.root) me.threadShut(true); else me.threadOpen(b.dataset.root, dm);
         });
         li.insertBefore(b, li.querySelector(':scope > .cb-rx').nextSibling);
       }
@@ -4602,28 +4616,29 @@
       var words = me.thread && me.thread.root === root ? 'Close thread' : 'Show thread';
       if (b.textContent !== words) b.textContent = words;
     });
-    if (this.thread) this.threadDraw(messages, mine);
+    if (this.thread && !!this.thread.dm === !!dm) this.threadDraw(messages, mine);
   };
-  Radio.prototype.threadItem = function (m) {
+  Radio.prototype.threadItem = function (m, dm) {
     var me = this, b = el('button', 'cb-btn cb-copy', 'Show thread');
     b.type = 'button';
     b.setAttribute('aria-label', 'Show the thread ' + m.handle + '\u2019s message is in');
-    b.addEventListener('click', function () { me.threadOpen(threadRoot(me.aired || [], m.id)); });
+    b.addEventListener('click', function () { me.threadOpen(threadRoot(me.threadFrom(dm), m.id), dm); });
     return b;
   };
-  Radio.prototype.threadOpen = function (root) {
+  Radio.prototype.threadOpen = function (root, dm) {
     if (!this.threadBox || (this.thread && this.thread.root === root)) { if (this.thread) this.thH.focus(); return; }
     this.threadShut();
     // A channel out of sight keeps no place, so where it was is kept here (appTo's reason).
-    var log = this.log;
-    this.thread = { root: root, ids: {}, top: log.scrollTop, foot: log.scrollHeight - log.scrollTop - log.clientHeight < 24 };
+    var log = dm ? this.dmLog : this.log;
+    this.thread = { root: root, dm: dm ? fold(this.dmWith) : '', ids: {}, top: log.scrollTop, foot: log.scrollHeight - log.scrollTop - log.clientHeight < 24 };
     this.box.classList.add('cb-radio--thread');
     var tag = this.tunedRoom();
-    this.thWhere.textContent = tag ? 'On #' + ((byTag[tag] && byTag[tag].name) || chatRoom().name || tag) : 'On World';
+    this.thWords(dm);
+    this.thWhere.textContent = dm ? (isGroup(this.dmWith) ? 'In ' : 'With ') + dmName(this.dmWith) : tag ? 'On #' + ((byTag[tag] && byTag[tag].name) || chatRoom().name || tag) : 'On World';
     this.thSay.value = this.thDrafts[root] || '';
     delete this.thDrafts[root];
     this.thSaid.textContent = '';
-    this.threadShown(this.aired || []);
+    this.threadAgain(dm);
     this.grow(this.thSay);
     this.thList.scrollTop = this.thList.scrollHeight;
     this.thH.focus({ preventScroll: true });
@@ -4631,18 +4646,18 @@
   Radio.prototype.threadShut = function (back) {
     var t = this.thread;
     if (!t) return;
-    var alone = this.threadAlone();
+    var alone = this.threadAlone(), log = t.dm ? this.dmLog : this.log;
     if (this.thSay.value.trim()) this.thDrafts[t.root] = this.thSay.value;
     this.threadRe(null);
     this.thread = null;
     this.thList.textContent = '';
     this.thSay.value = '';
     this.box.classList.remove('cb-radio--thread');
-    if (alone) this.log.scrollTop = t.foot ? this.log.scrollHeight : t.top;
-    this.threadShown(this.aired || []);
+    if (alone) log.scrollTop = t.foot ? log.scrollHeight : t.top;
+    this.threadAgain(t.dm);
     if (!back) return;
-    var b = this.log.querySelector(':scope > li > .cb-th-btn[data-root="' + CSS.escape(t.root) + '"]');
-    (b && b.getClientRects().length ? b : this.say).focus();
+    var b = log.querySelector(':scope > li > .cb-th-btn[data-root="' + CSS.escape(t.root) + '"]');
+    (b && b.getClientRects().length ? b : t.dm ? this.dmSay : this.say).focus();
   };
   Radio.prototype.threadDraw = function (messages, mine) {
     var me = this, t = this.thread, ul = this.thList, want = {}, arrived = [], room = this.tunedRoom() || null;
@@ -4651,13 +4666,30 @@
     t.drawn = true;
     list.forEach(function (m) { want[m.id] = true; });
     Array.prototype.slice.call(ul.children).forEach(function (li) { if (want[li.dataset.id]) lis[li.dataset.id] = li; else li.remove(); });
-    if (this.thRe && !want[this.thRe.id]) { this.threadRe(null); this.thSaid.textContent = 'The message you were replying to has gone off the air. What you write now answers the thread.'; }
+    if (this.thRe && !want[this.thRe.id]) { this.threadRe(null); this.thSaid.textContent = 'The message you were replying to has gone. What you write now answers the thread.'; }
     var pos = ul.firstElementChild;
     list.forEach(function (x) {
       // One that answers the message above them all needs no quote of it.
       var m = Object.assign({}, x, { inRoom: room, inThread: true });
       if (m.re === t.root && want[t.root]) delete m.re;
       var li = lis[m.id];
+      if (t.dm) {
+        // The conversation's own message, kept in step as dmDrawLog keeps its.
+        if (!li) {
+          li = me.dmMsg(m);
+          me.drawRe(li, m, messages, ul, RE_GONE_DM);
+          ul.insertBefore(li, pos);
+          if (drawn && !m.mine && !me.hushOf(m.handle)) arrived.push(li);
+          return;
+        }
+        if (!li.dmEditing && (li.dmText !== m.text || li.dmEdited !== (m.edited || 0))) me.dmWords(li, m);
+        if (li.dmLive !== me.dmLive) me.dmDrawActs(li, m);
+        me.drawReactions(li, m, function (e) { me.dmReact(m.id, e); });
+        me.drawRe(li, m, messages, ul, RE_GONE_DM);
+        me.hushLi(li);
+        pos = li.nextElementSibling;
+        return;
+      }
       if (li) {
         me.drawWords(li, m);
         me.drawReactions(li, m, function (e) { me.reactIn(m, li, e); });
@@ -4671,11 +4703,12 @@
       ul.insertBefore(li, pos);
       if (drawn && !me.backfill && fold(x.handle) !== fold(me.state.handle) && !me.hushOf(li.cbHandle)) arrived.push(li);
     });
-    this.thClose.textContent = this.threadAlone() ? 'Back to the channel' : 'Close thread';
+    this.thClose.textContent = !this.threadAlone() ? 'Close thread' : t.dm ? 'Back to the conversation' : 'Back to the channel';
     ul.hidden = !list.length;
-    this.thForm.hidden = !list.length;
-    if (!list.length) this.thSaid.textContent = 'Everything in this thread has gone off the air.';
-    this.thBack.hidden = this.earlier.hidden || !!(want[t.root] && !list[0].re);
+    // A conversation takes replies only once it is accepted.
+    this.thForm.hidden = !list.length || (!!t.dm && !this.dmLive);
+    if (!list.length) this.thSaid.textContent = 'Everything in this thread has gone.';
+    this.thBack.hidden = !!t.dm || this.earlier.hidden || !!(want[t.root] && !list[0].re);
     if (held && !ul.contains(ul.getRootNode().activeElement)) this.thH.focus();
     // The channel's own region says what is new, unless the channel is out of sight.
     if (this.aloud() && this.threadAlone()) { hearNew(this.thHeard, arrived); if (mine) hear(this.thHeard, 'Sent.'); }
@@ -4691,8 +4724,9 @@
     var me = this, t = this.thread, text = this.thSay.value.trim();
     if (!t || this.thBusy) return;
     if (!text) { this.thSaid.textContent = 'Type something first.'; return; }
-    var list = threadOf(this.aired || [], t.root, t.ids), to = this.thRe || list.filter(function (m) { return m.id === t.root; })[0] || list[list.length - 1];
+    var list = threadOf(this.threadFrom(t.dm), t.root, t.ids), to = this.thRe || list.filter(function (m) { return m.id === t.root; })[0] || list[list.length - 1];
     if (!to) return;
+    if (t.dm) { this.threadSendDm(t, text, to); return; }
     var room = this.tunedRoom(), b = { text: text, re: to.id };
     if (room) b.room = room;
     var at = this.mentioned(text, list.map(function (m) { return m.handle; }));
@@ -4704,12 +4738,7 @@
       me.thBusy = false;
       if (r.status === 401) return me.lost();
       if (r.status === 200) {
-        if (me.thread === t) {
-          // Anything typed while it was going stays.
-          if (me.thSay.value.trim() === text) me.thSay.value = '';
-          me.threadRe(null);
-          me.grow(me.thSay);
-        } else if ((me.thDrafts[t.root] || '').trim() === text) delete me.thDrafts[t.root];
+        me.threadSent(t, text);
         say('');
         if (room === me.tunedRoom()) { me.showFrom(r.body.messages || [], true); me.readTick(r.body.messages || []); }
         return;
@@ -4718,6 +4747,34 @@
       if (r.status === 409 && room === me.tunedRoom() && r.body && r.body.messages) me.showFrom(r.body.messages);
       say(why(r, 'That did not go out. Try again.'));
     }).catch(function () { me.thBusy = false; say('No signal. That did not go out.'); });
+  };
+  // It went: out of the box, or out of what was put by, and anything typed while it was going stays.
+  Radio.prototype.threadSent = function (t, text) {
+    if (this.thread === t) {
+      if (this.thSay.value.trim() === text) this.thSay.value = '';
+      this.threadRe(null);
+      this.grow(this.thSay);
+    } else if ((this.thDrafts[t.root] || '').trim() === text) delete this.thDrafts[t.root];
+  };
+  // In a conversation or a group: an ordinary reply there (dmSend's rules).
+  Radio.prototype.threadSendDm = function (t, text, to) {
+    var me = this, who = this.dmWith;
+    function here() { return fold(me.dmWith || '') === t.dm; }
+    function say(w) { if (me.thread === t) me.thSaid.textContent = w; else if (here()) me.dmTold(w); }
+    this.thBusy = true;
+    this.thSaid.textContent = 'Sending\u2026';
+    call('/cb/dm', { body: { with: who, send: text, re: to.id } }, this.state.pass).then(function (r) {
+      me.thBusy = false;
+      if (r.status === 401) return me.lost();
+      if (r.status === 200 && r.body) {
+        me.threadSent(t, text);
+        say('');
+        if (here()) { me.dmJustSent = true; me.dmDrawTalk(r.body); }
+        return;
+      }
+      if (here() && me.groupGone(r)) return;
+      say(r.body && typeof r.body.error === 'string' ? r.body.error : 'That did not send just now. Your words are still in the box.');
+    }, function () { me.thBusy = false; say('The street could not be reached just now. It did not send; your words are still in the box.'); });
   };
   /* A quote pressed: the message it answers, brought into view in its list
      and given the keyboard, edged so you can see which. Small shows only the
@@ -7176,7 +7233,7 @@
     // In the app there is no page: enlarged is the middle alone, and back is every column.
     this.bigBtn.textContent = this.big ? (inApp() ? 'Show every column' : 'Back into the page') : 'Enlarge the chat';
     logs.forEach(function (l) { l.scrollTop = l.scrollHeight; });
-    if (this.thread) this.threadShown(this.aired || []);
+    if (this.thread) this.threadAgain(this.thread.dm);
     // A call beside the chat goes back to being a window while it is enlarged.
     if (inApp()) this.appCall();
     this.chatFilmDraw();
@@ -8269,7 +8326,8 @@
      picked, the marks and the channel's head every time it is asked. */
   Radio.prototype.chatShown = function () {
     if (!this.chatGroupsBox || !this.chatSure) return;
-    if (this.thread && this.chatView !== 'channel') this.threadShut();
+    // A thread goes when its channel or its conversation is not the one in the middle.
+    if (this.thread && (this.thread.dm ? this.chatView !== 'dm' || fold(this.dmWith || '') !== this.thread.dm : this.chatView !== 'channel')) this.threadShut();
     var groups = chatChannels(this.state);
     var sig = JSON.stringify(groups.map(function (g) { return [g.key + (g.again ? '|again' : ''), g.rooms.map(function (r) { return r.dm != null ? 'dm|' + r.dm + '|' + r.name + '|' + !!r.asking + !!(r.group && r.group.muted) : r.tag + '|' + r.name; })]; }));
     if (sig !== this.chatSig) { this.chatSig = sig; this.chatBuild(groups); }
@@ -14260,6 +14318,8 @@
   // A conversation open on the screen has been read up to its newest message.
   Radio.prototype.dmReadTick = function (msgs) {
     var who = this.dmWith, newest = 0;
+    // A thread where the conversation was: the rest of it is not being read.
+    if (this.threadAlone()) return;
     if (!who || this.state.folded || !forumPass(this.state.pass)) return;
     (msgs || []).forEach(function (m) { if (typeof m.t === 'number' && m.t > newest) newest = m.t; });
     if (this.news && this.news.dms) this.news.dms = this.news.dms.filter(function (h) { return fold(h) !== fold(who); });
@@ -15414,7 +15474,11 @@
 
   // One status line for the whole part, set only when it changes, so a
   // failure every few seconds is not read out every few seconds.
-  Radio.prototype.dmTold = function (t) { if (this.dmSaid.textContent !== t) this.dmSaid.textContent = t; };
+  Radio.prototype.dmTold = function (t) {
+    if (this.dmSaid.textContent !== t) this.dmSaid.textContent = t;
+    // And in a thread that stands where the conversation was.
+    if (this.thread && this.thread.dm && this.threadAlone() && this.thSaid.textContent !== t) this.thSaid.textContent = t;
+  };
 
   /* From listen(), while the part is open: the conversation on the screen, or
      the list. One request at a time for each. */
@@ -15863,7 +15927,9 @@
       hearNew(this.dmHeard, fresh);
     }
     if (added && this.dmJustSent) hear(this.dmHeard, 'Sent.');
+    var mine = this.dmJustSent;
     this.dmJustSent = false;
+    this.threadShown(msgs, mine, true);
   };
 
   /* A MESSAGE IS DRAWN AS THE CHANNEL'S ARE (Ryan's ask, 2026-10-20:
@@ -15929,7 +15995,7 @@
     li.dmLive = this.dmLive;
     var acts = el('div', 'cb-acts');
     if (this.dmLive) acts.appendChild(this.reactBtn(m, li, function (e) { me.dmReact(m.id, e); }));
-    if (this.dmLive) acts.appendChild(this.replyBtn(m, function () { me.dmReplyStart(m.id); }));
+    if (this.dmLive) acts.appendChild(this.replyBtn(m, function () { if (m.inThread) me.threadRe(m); else me.dmReplyStart(m.id); }));
     var more = this.dmMore(m, li);
     acts.appendChild(more.btn);
     li.appendChild(acts);
@@ -15940,6 +16006,7 @@
   Radio.prototype.dmMore = function (m, li) {
     var me = this, items = [];
     if (m.text) items.push(this.copyBtn(m, li, function (t) { me.dmTold(t); }));
+    if (this.threadBox && m.re && !m.inThread) items.push(this.threadItem(m, true));
     if (VOICE) items.push(this.readBtn(m, li, function (t) { me.dmTold(t); }));
     if (m.mine) {
       var ed = el('button', 'cb-btn cb-edit-btn', 'Edit');
@@ -18805,7 +18872,7 @@
   // The message box is its channel's own already: draftFor, from bandShown.
   Radio.prototype.retune = function () {
     this.editing = null;
-    this.threadShut();
+    if (this.thread && !this.thread.dm) this.threadShut();
     this.log.textContent = '';
     this.seen = {};
     this.heard = false;
@@ -20525,7 +20592,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=38edf6a4ff';
+    sheet.href = '/cb.css?v=a16124b8cb';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -21037,7 +21104,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=38edf6a4ff';
+    sheet.href = '/cb.css?v=a16124b8cb';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -21120,7 +21187,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=38edf6a4ff';
+    sheet.href = '/cb.css?v=a16124b8cb';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
