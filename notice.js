@@ -208,7 +208,7 @@
     // stood there at its size with no stylesheet, horns and all, and pushed the
     // whole page down and back (2026-12-28). A stylesheet loads either way.
     host.style.display = 'none';
-    ['/cb.css?v=7a56a55222', '/notice.css?v=636c0f93bb'].forEach(function (href) {
+    ['/cb.css?v=38edf6a4ff', '/notice.css?v=636c0f93bb'].forEach(function (href) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
       l.href = href;

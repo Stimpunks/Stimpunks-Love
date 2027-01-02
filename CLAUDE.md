@@ -5395,6 +5395,15 @@ neither. `make-chat.py` holds it. **A new group goes above the line unless it is
 friendly edits are **a number of channels beside a shut tag**, and **opening every tag with something new in it**, which is most
 of them, all open again.
 
+**A THREAD IS THE REPLIES THERE ALREADY ARE, GATHERED, AND EVERYTHING IN IT IS ON THE CHANNEL.** Ryan's ask and choice, 2027-01-02,
+over Discord's kind: `threadMake` to `threadSend` in `cb.js`, on the chat page only. `threadRoot` and `threadOf` work it out from `re` on
+the messages the radio has (`aired`), on every `show()`, so there is no thread on the server to keep, sweep or seal. Its messages are
+`msgDraw`'s with `inRoom` and `inThread`, so **a new thing done to a message needs nothing more**, and one that goes to the channel goes
+through `goThen`. Where the thread stands in place of the channel (`threadAlone`: a phone, beside a call, enlarged), `readTick` marks
+nothing read, its own region says what is new, and `reveal()` closes it for whatever is under it. `make-chat.py` holds it. The friendly
+edits are **"3 replies"**, **a thread whose messages stay off the channel, beside this one**, which is two kinds of thread, and **marking
+the channel read from inside one**.
+
 **NEW UNREADS OVER THE FOOT OF THE CHAT'S LIST JUMPS, AND NEVER COUNTS.** Ryan's ask, 2027-01-02, after Discord's: `belowMake`,
 `belowShown` and `belowGo` in `cb.js`, shown while something new is further down the list than it shows. **A channel counts only where
 the list first has it** (`seen`), because every channel is also under its tags, below, and counting those leaves the button up until

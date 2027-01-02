@@ -2935,6 +2935,50 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
   .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-below { grid-column: 1; grid-row: 1; align-self: end; margin-left: calc(76px * min(var(--ease-text, 1), 1.5)); }
   .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-below { grid-row: 1 / 3; }
 }
+/* A THREAD (cb.js, threadMake; Ryan's ask, 2027-01-02): a message and its
+   replies, in the right-hand column of a wide window in place of what is in
+   this channel, and where the channel is on a phone, beside a call and with
+   the chat enlarged. The messages are on the readout, as on the channel, and
+   take the height the box under them leaves, so every pair here is one
+   CB_ROLES already holds. Nothing moves. */
+.cb-msg > .cb-th-btn { grid-column: 1 / -1; grid-row: 9; justify-self: start; min-height: 32px; margin: 4px 0 0; padding: 2px 10px; font-size: calc(13px * var(--ease-text, 1)); color: var(--cb-amber); background: var(--cb-lcd); border-color: var(--cb-amber-2); }
+.cb-radio--app .cb-set--parts > .cb-col.cb-col--thread { display: none; }
+.cb-sec--thread { display: flex; flex-direction: column; gap: 8px; flex: 1 1 0; min-height: 0; }
+.cb-sec--thread > * { flex: none; }
+.cb-sec--thread > .cb-th-list { flex: 0 1 auto; min-height: 6rem; overflow-y: auto; overscroll-behavior: contain; }
+.cb-th-list > li { scroll-margin: 8px; }
+.cb-th-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.cb-th-top > .cb-h { margin: 0; }
+.cb-th-top > .cb-h:focus { outline: none; }
+.cb-th-top > .cb-h:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.cb-th-where { margin: 0; overflow-wrap: anywhere; }
+.cb-th-back { align-self: start; }
+.cb-th-back[hidden], .cb-th-go[hidden] { display: none; }
+.cb-th-go { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; }
+.cb-th-go > .cb-re-bar { margin: 0; }
+.cb-th-go > .cb-re-bar[hidden] { display: none; }
+.cb-th-go > .cb-say { width: 100%; box-sizing: border-box; }
+.cb-th-go > .cb-send { justify-self: start; }
+.cb-radio--app.cb-radio--big.cb-radio--thread .cb-set--parts > .cb-col--b { display: none; }
+.cb-radio--app.cb-radio--big.cb-radio--thread .cb-set--parts > .cb-col.cb-col--thread {
+  display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: min(100%, 72rem); margin: 0 auto; box-sizing: border-box; padding: 12px 16px;
+}
+@media (min-width: 1000px) {
+  .cb-radio--app.cb-radio--thread:not(.cb-radio--big) .cb-set--parts > .cb-col.cb-col--thread {
+    display: flex; flex-direction: column; grid-column: 3; border-left: 2px solid var(--cb-bar);
+  }
+  .cb-radio--app.cb-radio--thread:not(.cb-radio--big):not(.cb-radio--beside) .cb-set--parts > .cb-col--c,
+  .cb-radio--app.cb-radio--thread:not(.cb-radio--big):not(.cb-radio--beside) .cb-set--parts > .cb-col--d,
+  .cb-radio--app.cb-radio--thread.cb-radio--beside[data-side="chat"]:not(.cb-radio--big) .cb-set--parts > .cb-col--b { display: none; }
+  .cb-radio--app.cb-radio--thread.cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-col.cb-col--thread { grid-row: 2 / -1; }
+  .cb-radio--app.cb-radio--thread.cb-radio--beside:not([data-side="chat"]):not(.cb-radio--big) .cb-set--parts > .cb-col.cb-col--thread { display: none; }
+}
+@media (max-width: 999.98px) {
+  .cb-radio--app.cb-radio--thread[data-pane="chat"] .cb-set--parts > .cb-col--b { display: none; }
+  .cb-radio--app.cb-radio--thread[data-pane="chat"] .cb-set--parts > .cb-col.cb-col--thread {
+    display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 8px;
+  }
+}
 /* BESIDE THE CALL (cb.js, appMake and appCall; Ryan's ask, 2026-11-01, after
    Discord's): on a wide window a call open in the chat stands in the middle
    column, over the place kept for it, and the right-hand column holds the
@@ -3059,7 +3103,7 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
      the messages and the box always fit, and there is nothing to keep. */
   .cb-radio--app.cb-radio--full:not(.cb-radio--folded) { container: cb-app / size; }
   @container cb-app (max-height: 560px) {
-    .cb-sec--channel > .cb-chat-head:not(.cb-chat-head--editing), .cb-sec--channel > .cb-band, .cb-forum-line, .cb-world-line, .cb-tx .cb-help { display: none; }
+    .cb-sec--channel > .cb-chat-head:not(.cb-chat-head--editing), .cb-sec--channel > .cb-band, .cb-forum-line, .cb-world-line, .cb-tx .cb-help, .cb-th-where, .cb-th-go .cb-help { display: none; }
     .cb-set:has(textarea:focus, input:focus) ~ .cb-app-tabs { display: none; }
   }
   /* AT 150% AND OVER (Text size, under Comfort) the same lines step aside, and

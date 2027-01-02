@@ -566,6 +566,21 @@ if not views or not rows <= set(views.group(1).split("|")):
 railed = re.search(r"Radio\.prototype\.railMake = .*?(?=\n  function railIcon)", cb_code, re.S)
 if not railed or re.search(r"\bsave\(|localStorage|\bcall\(|setInterval|\.length \+", railed.group(0)):
     refuse("the rail keeps nothing, asks nothing and counts nothing: a dot at most.")
+# A THREAD (Ryan, 2027-01-02): the replies there already are, gathered. It asks nothing, keeps nothing, counts nothing,
+# sends only an ordinary reply, and never leaves a message off the channel.
+thread = re.search(r"Radio\.prototype\.threadMake = .*?(?=\n  Radio\.prototype\.reJump = )", cb_code, re.S)
+if not thread or "this.threadMake()" not in cb_code or "this.threadShown(messages, mine);" not in cb_code:
+    refuse("cb.js has lost the chat's thread view (threadMake to threadSend), or show() no longer keeps it in step.")
+else:
+    t = thread.group(0)
+    if re.findall(r"\bcall\('([^']*)'", t) != ["/cb/transmit"] or re.search(r"\bsave\(|localStorage|setInterval|setTimeout|smooth|innerHTML", t):
+        refuse("a thread must ask the server nothing, keep nothing and send only through /cb/transmit, as any reply goes.")
+    if re.search(r"\+ [\w.()]*\.length|\.length \+", t):
+        refuse("a thread must never say how many replies it has.")
+    if "re: to.id" not in t or "Goes on the channel too." not in t:
+        refuse("what is written in a thread is a reply on the channel, and its box must say so.")
+    if "if (this.threadAlone()) return;" not in cb_code:
+        refuse("readTick must not mark a channel read while a thread stands where it was.")
 # NEW UNREADS, over the foot of the list (Ryan, 2027-01-02): it jumps to the next one and never counts, asks, keeps or glides.
 below = re.search(r"Radio\.prototype\.belowMake = .*?(?=\n  // A to Z|\n  function chatNameKey)", cb_code, re.S)
 if not below or "this.belowMake()" not in cb_code:
