@@ -566,6 +566,15 @@ if not views or not rows <= set(views.group(1).split("|")):
 railed = re.search(r"Radio\.prototype\.railMake = .*?(?=\n  function railIcon)", cb_code, re.S)
 if not railed or re.search(r"\bsave\(|localStorage|\bcall\(|setInterval|\.length \+", railed.group(0)):
     refuse("the rail keeps nothing, asks nothing and counts nothing: a dot at most.")
+# NEW UNREADS, over the foot of the list (Ryan, 2027-01-02): it jumps to the next one and never counts, asks, keeps or glides.
+below = re.search(r"Radio\.prototype\.belowMake = .*?(?=\n  // A to Z|\n  function chatNameKey)", cb_code, re.S)
+if not below or "this.belowMake()" not in cb_code:
+    refuse("cb.js has lost New unreads over the foot of the chat's list (belowMake, belowShown, belowGo).")
+else:
+    if re.search(r"\bsave\(|localStorage|\bcall\(|setInterval|setTimeout|smooth|\.length \+|\+ [\w.()]*\.length|readUpTo|markRead", below.group(0)):
+        refuse("New unreads must only jump: no count, no glide, nothing asked or kept, and nothing marked as read.")
+    if "to.focus({ preventScroll: true })" not in below.group(0) or "further down the list" not in below.group(0):
+        refuse("New unreads must put the keyboard on what it brings into view, and say to a screen reader where that is.")
 found = re.search(r"Radio\.prototype\.foundLoad = function.*?\n  \};", cb_code, re.S)
 if not found or "call('/cb/search', { body: q }" not in found.group(0) or re.search(r"\btotal\b|localStorage|\bsave\(|setInterval", found.group(0)):
     refuse("Sent, Pictures and GIFs must be a search of the channels the reader can hear, asked when opened, and never kept nor counted.")

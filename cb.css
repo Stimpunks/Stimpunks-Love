@@ -2915,6 +2915,26 @@ mark.cb-hit-mark { background: none; color: inherit; font-weight: var(--ease-bol
     max-height: 50vh; max-height: 50dvh; box-sizing: border-box; overflow-y: auto;
   }
 }
+/* NEW UNREADS (cb.js, belowMake; Ryan's ask, 2027-01-02, after Discord's):
+   over the foot of the list while something new is further down it. Its box
+   has no height, so it takes none of the list's; the readout's own pair, as
+   the channel you are on has. Nothing about it moves. */
+.cb-below { position: relative; z-index: 1; height: 0; flex: none; pointer-events: none; }
+.cb-radio--big .cb-below { display: none; }
+.cb-radio .cb-below__btn {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); pointer-events: auto;
+  box-sizing: border-box; width: max-content; max-width: calc(100% - 16px); min-height: 36px; padding: 6px 14px; border: 2px solid var(--cb-amber); border-radius: 18px;
+  background: var(--cb-lcd); color: var(--cb-amber); cursor: pointer;
+  font: var(--ease-bold, 700) calc(14px * var(--ease-text, 1))/1.2 var(--ease-face, 'Atkinson Hyperlegible'), system-ui, sans-serif;
+}
+.cb-below__btn[hidden] { display: none !important; }
+.cb-below__btn::before { content: '\2193'; content: '\2193' / ''; margin-right: 6px; }
+.cb-below__btn:focus-visible { outline: 3px solid var(--cb-amber); outline-offset: 2px; }
+.cb-col--below { scroll-padding-bottom: calc(24px + 32px * var(--ease-text, 1)); }
+@media (min-width: 1000px) {
+  .cb-radio--app:not(.cb-radio--big) .cb-set--parts > .cb-below { grid-column: 1; grid-row: 1; align-self: end; margin-left: calc(76px * min(var(--ease-text, 1), 1.5)); }
+  .cb-radio--beside:not(.cb-radio--big) .cb-set--parts > .cb-below { grid-row: 1 / 3; }
+}
 /* BESIDE THE CALL (cb.js, appMake and appCall; Ryan's ask, 2026-11-01, after
    Discord's): on a wide window a call open in the chat stands in the middle
    column, over the place kept for it, and the right-hand column holds the

@@ -5395,6 +5395,13 @@ neither. `make-chat.py` holds it. **A new group goes above the line unless it is
 friendly edits are **a number of channels beside a shut tag**, and **opening every tag with something new in it**, which is most
 of them, all open again.
 
+**NEW UNREADS OVER THE FOOT OF THE CHAT'S LIST JUMPS, AND NEVER COUNTS.** Ryan's ask, 2027-01-02, after Discord's: `belowMake`,
+`belowShown` and `belowGo` in `cb.js`, shown while something new is further down the list than it shows. **A channel counts only where
+the list first has it** (`seen`), because every channel is also under its tags, below, and counting those leaves the button up until
+the very end; a shut tag is brought by its heading. Its box has no height (`.cb-below`), and the column's `scroll-padding-bottom` keeps
+the row the arrow keys reach out from under it. `make-chat.py` holds it. The friendly edits are **"5 new unreads"**, **a smooth
+scroll**, and **opening the channel on the press**, which marks it read.
+
 **STARRED IS WHERE SOMEBODY PUT IT, AND A STAR NEVER OUTLASTS ITS CONVERSATION.** A request from our community and Ryan's go,
 2026-12-31: Star in the ⋯ menu of a channel, conversation or group on the chat page puts it under Starred, first on both
 Channels and DMs (`chatStarred` in `cb.js`), and it stays in its own list too. **Follow says tell me, Star says keep it here**,

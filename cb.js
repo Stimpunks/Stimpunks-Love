@@ -2750,7 +2750,7 @@
     box.appendChild(trimFoot);
     box.appendChild(sideL);
     box.appendChild(sideR);
-    if (inApp()) { this.appMake(); this.meMake(); this.railMake(); }
+    if (inApp()) { this.appMake(); this.meMake(); this.belowMake(); this.railMake(); }
     if (window.ResizeObserver) new ResizeObserver(function () { me.drawArt(); }).observe(trimTop);
 
     fold.addEventListener('click', function () { me.setFolded(!me.state.folded); });
@@ -2863,7 +2863,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=03d51b3042';
+    sheet.href = '/cb.css?v=7a56a55222';
     host.style.visibility = 'hidden';
     function shown() {
       host.style.visibility = ''; me.place(); me.drawArt();
@@ -5316,6 +5316,66 @@
       } else if (!call && note) note.remove();
       markNew(g.button, shut && !!g.ul.querySelector('.cb-chan--new'));
     });
+    this.belowShown();
+  };
+  /* NEW UNREADS, OVER THE FOOT OF THE LIST (Ryan's ask, 2027-01-02, after
+     Discord's): a button there while a channel or a conversation with something
+     new is further down than the list shows. Pressing it brings the first of
+     them into view with the keyboard on it, and opens and reads nothing; a shut
+     tag is brought by its heading, which has the dot. A channel under several
+     tags is where the list first has it, or the button would stand there until
+     you had passed every one of its tags. It jumps and never glides, and asks
+     and keeps nothing. The friendly edit is how many there are. */
+  Radio.prototype.belowMake = function () {
+    var me = this, box = el('div', 'cb-below'), b = this.belowBtn = el('button', 'cb-below__btn', 'New unreads');
+    b.type = 'button';
+    b.hidden = true;
+    b.appendChild(el('span', 'sr', ', further down the list'));
+    b.addEventListener('click', function () { me.belowGo(); });
+    box.appendChild(b);
+    var col = this.belowCol = this.chatSec.closest('.cb-col');
+    // After the list and you and your call, so the Tab order has the list first.
+    col.parentNode.insertBefore(box, (this.meBtn ? this.meBtn.closest('.cb-me') : col).nextSibling);
+    col.addEventListener('scroll', function () { me.belowShown(); }, { passive: true });
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { me.belowShown(); });
+      ro.observe(col);
+      ro.observe(this.chatGroupsBox);
+    }
+    this.belowShown();
+  };
+  Radio.prototype.belowShown = function () {
+    if (!this.belowBtn) return;
+    var col = this.belowCol, to = null, under = null, seen = {};
+    if (col.clientHeight) {
+      var foot = col.getBoundingClientRect().top + col.clientHeight, groups = this.chatGroupEls || [];
+      (this.chatLinks || []).some(function (x) {
+        if (!x.a.classList.contains('cb-chan--new') || seen[x.tag] || x.li.hidden) return false;
+        var g = groups.filter(function (y) { return y.ul === x.li.parentNode; })[0];
+        if (!g || g.wrap.hidden) return false;
+        seen[x.tag] = true;
+        var at = g.ul.hidden ? g.button : x.a, box = at.getBoundingClientRect();
+        var mid = box.top + box.height / 2;
+        // One the button would stand over comes first when it is pressed.
+        if (!under && mid > foot - 44) under = at;
+        if (mid > foot) to = under;
+        return !!to;
+      });
+    }
+    this.belowTo = to;
+    this.belowBtn.hidden = !to;
+    // What the arrow keys reach stops above the button, not behind it.
+    col.classList.toggle('cb-col--below', !!to);
+  };
+  Radio.prototype.belowGo = function () {
+    this.belowShown();
+    var to = this.belowTo, col = this.belowCol;
+    if (!to) return;
+    var box = to.getBoundingClientRect();
+    col.scrollTop += box.top - col.getBoundingClientRect().top - (col.clientHeight - box.height) / 2;
+    if (to.classList.contains('cb-chan')) this.chatRove(to);
+    to.focus({ preventScroll: true });
+    this.belowShown();
   };
   // A to Z the way a library files titles: a leading The, A or An is passed
   // over, so The Den is with the Ds and The forums' categories stay together.
@@ -7041,6 +7101,7 @@
     var h = this.chatSec.querySelector(':scope > .cb-h');
     if (h.textContent !== name) { h.textContent = name; this.chatGroupsBox.setAttribute('aria-label', name); }
     if (turned) this.railBack();
+    this.belowShown();
   };
   function railIcon(kind) {
     if (kind === 'chans') return appIcon('chans');
@@ -20215,7 +20276,7 @@
     var host = el('div', 'cb-under-host'), root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=03d51b3042';
+    sheet.href = '/cb.css?v=7a56a55222';
     root.appendChild(sheet);
     var wrap = el('div', 'cb-under');
     var strip = el('div', 'cb-strip');
@@ -20725,7 +20786,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=03d51b3042';
+    sheet.href = '/cb.css?v=7a56a55222';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });
@@ -20808,7 +20869,7 @@
     var root = host.attachShadow({ mode: 'open' });
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/cb.css?v=03d51b3042';
+    sheet.href = '/cb.css?v=7a56a55222';
     host.style.visibility = 'hidden';
     sheet.addEventListener('load', function () { host.style.visibility = ''; });
     sheet.addEventListener('error', function () { host.style.visibility = ''; });

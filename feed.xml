@@ -7,7 +7,21 @@
     <description>Every change to the rooms, the street that joins them and the campground past the treeline, newest first — including the things that are not built yet. Generated from changelog.html by tools/make-feed.py, so the page and the feed cannot disagree.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>New unreads, over the foot of the chat’s list</title>
+      <link>https://stimpunks.world/changelog.html#2027-01-02-new-unreads</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-02-new-unreads</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:00 GMT</pubDate>
+      <description>On the chat page, a New unreads button now sits over the foot of the list while a channel or a conversation with something new is further down than you can see, the way Discord has one. Press it and the list jumps to the next one. It opens nothing, marks nothing as read and never says how many. Ryan’s ask. How it works.</description>
+    </item>
+    <item>
+      <title>Widdershins’ drawings have larger lettering</title>
+      <link>https://stimpunks.world/changelog.html#2027-01-02-widdershins-labels</link>
+      <guid isPermaLink="false">https://stimpunks.love/changelog.html#2027-01-02-widdershins-labels</guid>
+      <pubDate>Sat, 02 Jan 2027 11:59:00 GMT</pubDate>
+      <description>Star Stuff made the labels in its diagrams bigger, so the ones Widdershins borrows are copied again. The drawings and their words are the same.</description>
+    </item>
     <item>
       <title>The Feed stops repeating itself in the chat</title>
       <link>https://stimpunks.world/changelog.html#2027-01-01-feed-repeats</link>
