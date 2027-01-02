@@ -113,26 +113,6 @@
    "channel": "Austin City Limits"
   },
   {
-   "id": "69B5PdQnBSU",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - Tyler Richard (Live on KEXP)",
-   "published": "2026-12-02T14:00:30Z",
-   "state": "screen",
-   "runs": 191,
-   "channel": "KEXP"
-  },
-  {
-   "id": "J5vFMnMvW78",
-   "source": "kexp",
-   "form": "long",
-   "title": "Chanel Beads - Full Performance (Live on KEXP)",
-   "published": "2026-12-02T16:00:37Z",
-   "state": "screen",
-   "runs": 1580,
-   "channel": "KEXP"
-  },
-  {
    "id": "MtsKYpBKH1E",
    "source": "kexp",
    "form": "long",
@@ -843,16 +823,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "gTrTyiRreco",
-   "source": "kexp",
-   "form": "short",
-   "title": "Chanel Beads performs \"Song For the Messenger\" & more Live on KEXP",
-   "published": "2026-12-02T18:11:41Z",
-   "state": "screen",
-   "runs": 60,
-   "channel": "KEXP"
-  },
-  {
    "id": "DxebdYpY298",
    "source": "kexp",
    "form": "short",
@@ -983,26 +953,6 @@
    "channel": "KEXP"
   },
   {
-   "id": "szGR5sWp3tc",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Andrew Bird's first Grammy was an Emmy | KCRW Interview",
-   "published": "2026-12-02T14:00:11Z",
-   "state": "screen",
-   "runs": 542,
-   "channel": "KCRW"
-  },
-  {
-   "id": "4ciTviUbrGM",
-   "source": "kcrw",
-   "form": "long",
-   "title": "Andrew Bird: Live on KCRW",
-   "published": "2026-12-02T15:00:31Z",
-   "state": "screen",
-   "runs": 2917,
-   "channel": "KCRW"
-  },
-  {
    "id": "MSFZKmjIe5g",
    "source": "kcrw",
    "form": "long",
@@ -1108,13 +1058,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ]
   },
@@ -1122,13 +1072,13 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ]
   },
@@ -1136,16 +1086,16 @@
    "long": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ],
    "short": [
     [
      "2026-09-15T05:09:03Z",
-     "2027-01-01T12:29:02Z"
+     "2027-01-02T12:28:33Z"
     ]
    ]
   }
  },
- "set": "2027-01-01T12:29Z"
+ "set": "2027-01-02T12:28Z"
 }
