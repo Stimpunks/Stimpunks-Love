@@ -164,16 +164,6 @@
  ],
  "log": [
   {
-   "id": "4U9CWrk1beg",
-   "source": "americas-test-kitchen",
-   "form": "long",
-   "title": "How to Make the Absolute Best Jelly-Filled Doughnuts at Home | America’s Test Kitchen",
-   "published": "2026-12-02T16:59:58Z",
-   "state": "screen",
-   "runs": 583,
-   "channel": "America's Test Kitchen"
-  },
-  {
    "id": "5JS_kSt6L0A",
    "source": "americas-test-kitchen",
    "form": "long",
@@ -317,7 +307,7 @@
    "id": "XXlePz_g0Q4",
    "source": "americas-test-kitchen",
    "form": "long",
-   "title": "7 Easy Party Appetizers & Sides (Deviled Eggs, Artichoke Dip & More!) | America’s Test Kitchen",
+   "title": "7 Easy Appetizers and Sides Perfect for Any Gathering | America’s Test Kitchen",
    "published": "2026-12-31T16:59:49Z",
    "state": "screen",
    "runs": 2989,
@@ -482,16 +472,6 @@
    "state": "screen",
    "runs": 786,
    "channel": "Epicurious"
-  },
-  {
-   "id": "6FvCZqXEO_8",
-   "source": "nyt-cooking",
-   "form": "long",
-   "title": "Tiramisù, but Make It a Tiny Cookie | Samantha Seneviratne | Cookie Week | NYT Cooking",
-   "published": "2026-12-02T15:00:00Z",
-   "state": "screen",
-   "runs": 593,
-   "channel": "NYT Cooking"
   },
   {
    "id": "Ta_XWowtSlI",
@@ -682,16 +662,6 @@
    "state": "screen",
    "runs": 77,
    "channel": "Iron Chef Dad"
-  },
-  {
-   "id": "usPxG-3UIcU",
-   "source": "andy-cooks",
-   "form": "long",
-   "title": "Chinese food is easier than you think",
-   "published": "2026-12-03T06:00:06Z",
-   "state": "screen",
-   "runs": 1225,
-   "channel": "Andy Cooks"
   },
   {
    "id": "Af7BDSdJ_yQ",
@@ -933,6 +903,16 @@
    "channel": "Andy Cooks"
   },
   {
+   "id": "3yosaI1b6Io",
+   "source": "andy-cooks",
+   "form": "short",
+   "title": "Irish spice bag for @KETTAMAG-TOWN",
+   "published": "2027-01-02T10:00:30Z",
+   "state": "screen",
+   "runs": 89,
+   "channel": "Andy Cooks"
+  },
+  {
    "id": "Ic8gjQHBK8Y",
    "source": "back-of-house",
    "form": "long",
@@ -980,16 +960,6 @@
    "published": "2026-12-06T17:00:33Z",
    "state": "screen",
    "runs": 822,
-   "channel": "The Pasta Queen"
-  },
-  {
-   "id": "aasauWsJfHU",
-   "source": "the-pasta-queen",
-   "form": "short",
-   "title": "Lemon & Orange Ricotta Cake 🍋",
-   "published": "2026-12-02T20:20:48Z",
-   "state": "screen",
-   "runs": 89,
    "channel": "The Pasta Queen"
   },
   {
@@ -1221,26 +1191,6 @@
    "state": "screen",
    "runs": 89,
    "channel": "The Pasta Queen"
-  },
-  {
-   "id": "DyhQ7cMVHm4",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "15 Hours a Day! Kyoto Ramen Master Handles a Nonstop Fried Rice & Noodle Rush",
-   "published": "2026-12-02T22:00:36Z",
-   "state": "screen",
-   "runs": 2837,
-   "channel": "Japanese Food Noodles"
-  },
-  {
-   "id": "w7XVSoxRUDg",
-   "source": "japanese-food-noodles",
-   "form": "long",
-   "title": "A 27-Year-Old Onigiri Vendor Takes Her Cart to Fukuoka — No One Saw This Coming",
-   "published": "2026-12-03T00:00:14Z",
-   "state": "screen",
-   "runs": 4684,
-   "channel": "Japanese Food Noodles"
   },
   {
    "id": "898ZVaHs04M",
@@ -1696,7 +1646,7 @@
    "id": "ywuLTnfyBcI",
    "source": "japanese-food-noodles",
    "form": "long",
-   "title": "3AM → Clean-Up! How Japan’s Restaurant Runs LAST DAY of the Year?",
+   "title": "2AM → NO Seat! How Japan’s Restaurant Runs LAST DAY of the Year?",
    "published": "2026-12-29T02:00:21Z",
    "state": "screen",
    "runs": 2911,
@@ -1750,6 +1700,16 @@
    "published": "2026-12-31T22:00:33Z",
    "state": "screen",
    "runs": 2741,
+   "channel": "Japanese Food Noodles"
+  },
+  {
+   "id": "B4jr7n3GDk8",
+   "source": "japanese-food-noodles",
+   "form": "long",
+   "title": "This 44-Year-Old Chef Draws Crowds in Osaka With Her 500-Gram Hamburger Steak Stack",
+   "published": "2027-01-01T22:00:36Z",
+   "state": "screen",
+   "runs": 1688,
    "channel": "Japanese Food Noodles"
   },
   {
@@ -2000,16 +1960,6 @@
    "published": "2026-12-30T09:50:26Z",
    "state": "screen",
    "runs": 3609,
-   "channel": "Japanese Food Craftsman"
-  },
-  {
-   "id": "hL_UwKbw-go",
-   "source": "japanese-food-craftsman",
-   "form": "short",
-   "title": "日本トップクラスの若き研師の驚異的な技術!!",
-   "published": "2026-12-02T23:00:37Z",
-   "state": "screen",
-   "runs": 26,
    "channel": "Japanese Food Craftsman"
   },
   {
@@ -2333,16 +2283,6 @@
    "channel": "Bon Appétit"
   },
   {
-   "id": "MmcBYwo8EIw",
-   "source": "bon-appetit",
-   "form": "short",
-   "title": "No Party Season is Complete Without Pigs in a Blanket",
-   "published": "2026-12-02T17:00:26Z",
-   "state": "screen",
-   "runs": 51,
-   "channel": "Bon Appétit"
-  },
-  {
    "id": "-nIX4j0EEpI",
    "source": "bon-appetit",
    "form": "short",
@@ -2476,7 +2416,7 @@
    "id": "lRlOaca_9sY",
    "source": "insider-food",
    "form": "long",
-   "title": "Making $0 Profit Selling Hot Dogs In NYC | Small Business",
+   "title": "The Brutal Cost Of Selling Hot Dogs In NYC | Small Business",
    "published": "2026-12-30T22:13:57Z",
    "state": "screen",
    "runs": 484,
@@ -2521,16 +2461,6 @@
    "state": "screen",
    "runs": 121,
    "channel": "Insider Food"
-  },
-  {
-   "id": "omSERXlsZpg",
-   "source": "fallow",
-   "form": "long",
-   "title": "James Acaster Ranks Britain's Most Iconic Desserts",
-   "published": "2026-12-02T19:00:18Z",
-   "state": "screen",
-   "runs": 2118,
-   "channel": "Fallow"
   },
   {
    "id": "SR8BWTuxMgQ",
@@ -2580,16 +2510,6 @@
    "published": "2026-12-30T18:00:08Z",
    "state": "screen",
    "runs": 2020,
-   "channel": "Fallow"
-  },
-  {
-   "id": "nqRPBOXsSgc",
-   "source": "fallow",
-   "form": "short",
-   "title": "#ad We Made The Perfect Canapé to serve with S.Pellegrino over Christmas",
-   "published": "2026-12-02T16:17:02Z",
-   "state": "screen",
-   "runs": 62,
    "channel": "Fallow"
   },
   {
@@ -2783,13 +2703,13 @@
    "channel": "Guga"
   },
   {
-   "id": "RU5XaYFmsQ4",
+   "id": "4wqOdJkLluU",
    "source": "guga",
-   "form": "short",
-   "title": "How good is INDIAN Food?",
-   "published": "2026-12-03T01:45:05Z",
+   "form": "long",
+   "title": "They Call This the World’s #1 Cuisine… So I Tried It!",
+   "published": "2027-01-01T16:15:18Z",
    "state": "screen",
-   "runs": 60,
+   "runs": 777,
    "channel": "Guga"
   },
   {
@@ -2863,16 +2783,6 @@
    "channel": "mrnigelng"
   },
   {
-   "id": "5KwsiQ_T6bk",
-   "source": "eater",
-   "form": "long",
-   "title": "Spicy Buffalo Wings, Tacos, and NYC’s Best Pizza: A Chef’s Guide to NYC — Chef’s Day Off",
-   "published": "2026-12-02T15:00:31Z",
-   "state": "screen",
-   "runs": 888,
-   "channel": "Eater"
-  },
-  {
    "id": "kcZpjZoL99M",
    "source": "eater",
    "form": "long",
@@ -2930,6 +2840,16 @@
    "published": "2026-12-21T15:00:01Z",
    "state": "screen",
    "runs": 759,
+   "channel": "Eater"
+  },
+  {
+   "id": "PbFmFlJnMxs",
+   "source": "eater",
+   "form": "long",
+   "title": "Inside NYC’s Hottest New BBQ Joint Run by Two Texas Barbecue Superstars — Smoke Point",
+   "published": "2027-01-01T15:00:33Z",
+   "state": "screen",
+   "runs": 938,
    "channel": "Eater"
   },
   {
@@ -3083,16 +3003,6 @@
    "channel": "Eater"
   },
   {
-   "id": "6fbgHgTajUQ",
-   "source": "munchies",
-   "form": "long",
-   "title": "Is This London's Best Burger? | Word Of Mouth",
-   "published": "2026-12-02T16:00:00Z",
-   "state": "screen",
-   "runs": 659,
-   "channel": "Munchies"
-  },
-  {
    "id": "DbjsR9igY1k",
    "source": "munchies",
    "form": "long",
@@ -3173,16 +3083,6 @@
    "channel": "Joshua Weissman"
   },
   {
-   "id": "y_sTWCZ7C6o",
-   "source": "strictly-dumpling",
-   "form": "long",
-   "title": "ALL YOU CAN EAT Sushi & Grilled Oysters in Taipei Taiwan 🍣",
-   "published": "2026-12-02T19:00:00Z",
-   "state": "screen",
-   "runs": 1406,
-   "channel": "Strictly Dumpling"
-  },
-  {
    "id": "gcV9M0XuWGk",
    "source": "strictly-dumpling",
    "form": "long",
@@ -3240,6 +3140,16 @@
    "published": "2026-12-26T21:01:35Z",
    "state": "screen",
    "runs": 103,
+   "channel": "Strictly Dumpling"
+  },
+  {
+   "id": "gCqR4fhtECg",
+   "source": "strictly-dumpling",
+   "form": "short",
+   "title": "INSIDE Orlando's NEW All You Can Eat SUSHI & Chinese Buffet | ONLY $14.99!",
+   "published": "2027-01-01T19:01:33Z",
+   "state": "screen",
+   "runs": 180,
    "channel": "Strictly Dumpling"
   },
   {
@@ -3410,6 +3320,16 @@
    "published": "2026-12-31T17:00:04Z",
    "state": "screen",
    "runs": 58,
+   "channel": "JOLLY"
+  },
+  {
+   "id": "cgwUuEhl17k",
+   "source": "jolly",
+   "form": "short",
+   "title": "Brits fly to Boston for a Pilgrim Sandwich!",
+   "published": "2027-01-02T03:52:18Z",
+   "state": "screen",
+   "runs": 64,
    "channel": "JOLLY"
   },
   {
@@ -3621,6 +3541,16 @@
    "state": "screen",
    "runs": 77,
    "channel": "Japan Eat"
+  },
+  {
+   "id": "46XOIQUycbU",
+   "source": "japan-eat",
+   "form": "short",
+   "title": "Japan's chocolate curry has ruined the evening",
+   "published": "2027-01-02T03:00:36Z",
+   "state": "screen",
+   "runs": 69,
+   "channel": "Japan Eat"
   }
  ],
  "covered": {
@@ -3628,13 +3558,13 @@
    "long": [
     [
      "2026-09-05T15:59:57Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-27T17:30:12Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3642,13 +3572,13 @@
    "long": [
     [
      "2026-06-20T13:00:19Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3656,13 +3586,13 @@
    "long": [
     [
      "2026-03-07T14:00:27Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-06-29T20:30:33Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3670,13 +3600,13 @@
    "long": [
     [
      "2026-07-01T16:00:18Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-20T16:00:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3684,13 +3614,13 @@
    "long": [
     [
      "2026-08-28T18:00:15Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-26T20:25:43Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3698,13 +3628,13 @@
    "long": [
     [
      "2025-09-27T15:00:50Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-04-01T16:50:32Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3712,13 +3642,13 @@
    "long": [
     [
      "2026-06-25T07:00:11Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-08T11:00:39Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3726,13 +3656,13 @@
    "long": [
     [
      "2026-06-28T07:00:20Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3740,13 +3670,13 @@
    "long": [
     [
      "2026-04-08T16:01:42Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-03T18:44:36Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3754,13 +3684,13 @@
    "long": [
     [
      "2026-12-01T02:00:08Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3768,13 +3698,13 @@
    "long": [
     [
      "2026-03-06T21:24:39Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-02-23T23:44:24Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3782,13 +3712,13 @@
    "long": [
     [
      "2026-02-07T08:37:09Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-04T07:02:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3796,13 +3726,13 @@
    "long": [
     [
      "2025-12-12T09:00:14Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2024-05-17T09:00:00Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3810,13 +3740,13 @@
    "long": [
     [
      "2026-08-20T09:50:19Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-11-29T09:30:02Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3824,13 +3754,13 @@
    "long": [
     [
      "2026-08-13T16:00:07Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-07T16:00:13Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3838,13 +3768,13 @@
    "long": [
     [
      "2025-11-16T14:01:23Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-07-07T16:01:39Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3852,13 +3782,13 @@
    "long": [
     [
      "2026-06-23T17:00:11Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-11T14:40:23Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3866,13 +3796,13 @@
    "long": [
     [
      "2026-06-26T14:15:21Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-03-10T15:05:00Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3880,13 +3810,13 @@
    "long": [
     [
      "2026-02-01T14:00:17Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-05-25T06:24:14Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3894,13 +3824,13 @@
    "long": [
     [
      "2026-07-13T14:00:05Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-08-12T13:00:14Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3908,13 +3838,13 @@
    "long": [
     [
      "2026-06-24T15:00:35Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2025-09-18T21:45:00Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3922,13 +3852,13 @@
    "long": [
     [
      "2026-03-22T14:30:31Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-04-17T14:30:18Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3936,13 +3866,13 @@
    "long": [
     [
      "2026-08-08T17:03:29Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2025-10-15T20:26:40Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3950,13 +3880,13 @@
    "long": [
     [
      "2026-07-25T11:00:12Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-10-05T22:56:49Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3964,13 +3894,13 @@
    "long": [
     [
      "2026-06-09T16:00:06Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-09-25T16:32:47Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   },
@@ -3978,16 +3908,16 @@
    "long": [
     [
      "2026-12-01T13:06:20Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ],
    "short": [
     [
      "2026-12-17T03:00:20Z",
-     "2027-01-01T12:21:37Z"
+     "2027-01-02T12:21:00Z"
     ]
    ]
   }
  },
- "set": "2027-01-01T12:21Z"
+ "set": "2027-01-02T12:21Z"
 }
