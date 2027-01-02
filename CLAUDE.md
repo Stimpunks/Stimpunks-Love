@@ -5993,8 +5993,9 @@ pairs nobody measured.
 **A ROOM'S WORDS READ AT ABOUT 18px, AND THE CB'S TEXT SIZE IS NOT WHAT MAKES THEM SO.** Ryan, 2027-01-02: rooms at 16px had him
 zooming the browser, and zoom stacks with the CB's own Text size. So a new room sets its reading text at 18px or more, captions and labels at
 about 15 or 16, and nothing anybody has to read under 13. It is a size and not a scale: rooms still differ, and a room that reads at 20 stays there.
-The Zine Table's sizes are its paper's, multiplied by `--zine-read` on a screen only, because it prints to one sheet. A room that belongs to one
-person keeps its own sizes. The friendly edits are **`zoom` on `<main>` "since it is one line"**, which moves what scripts measure, and **one type
+The Zine Table's sizes are its paper's, multiplied by `--zine-read` on a screen only, because it prints to one sheet. The rooms that belong to
+one person were raised too (Ryan's call, the same day), and each is its person's to put back; an imported room's sizes are its artifact's. **A box of a
+fixed size grows with its words**: the record sleeves' titles ran out of the top, and no checker sees words past a box that does not clip. The friendly edits are **`zoom` on `<main>` "since it is one line"**, which moves what scripts measure, and **one type
 scale for the street**, which is the harmonising instinct with a readability badge on.
 
 **THE GLITTER DIAL ON THE CB IS THE PAGE'S DIAL, NOT A SECOND ONE.** A request from our community, 2026-10-24: under
